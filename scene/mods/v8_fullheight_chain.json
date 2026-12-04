@@ -2130,6 +2130,8 @@
    },
    "filler_blocked_by_furniture": {},
    "door_swing_blocked_by": [],
+   "narrowed_for_swing": null,
+   "width": 0.754,
    "obstructions": [],
    "created": [
     "v8_fullheight Maid's Room almirah",
@@ -2207,19 +2209,22 @@
    ],
    "walls": {
     "L": 0.020413959503173828,
-    "R": 0.0099573974609375,
+    "R": null,
     "B": 0.019347274780273437
    },
    "fillers": {
     "L": 0.020413959503173828,
     "L_part": null,
-    "R": 0.0099573974609375,
+    "R": 0.24388846206665038,
     "R_part": null
    },
    "filler_blocked_by_furniture": {},
-   "door_swing_blocked_by": [
-    "Utility / Drying \u2013 Decor"
+   "door_swing_blocked_by": [],
+   "narrowed_for_swing": [
+    "R",
+    0.251
    ],
+   "width": 0.736,
    "obstructions": [],
    "created": [
     "v8_fullheight Utility / Drying tall cupboard",

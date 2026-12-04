@@ -719,6 +719,17 @@ def build_decor(u, sc, dg, log, removed, modified):
     zc, zmax, cn, obs = _ceiling(sc, dg, F, (flo.x, fhi.x), (flo.y, fhi.y), 0.5, {o.name})
     if zc is None: return None, 'no ceiling found'
     top = zc - GAP
+    # function fix: if a loose part of the room's Decor mesh (e.g. the washer) stands in the leaves' swing, narrow the unit from that
+    # end so every leaf swings clear (min 0.6 m wide); the unit still goes to the ceiling
+    narrowed = None
+    if spec['style'] != 'maid':
+        sw = min(0.45, (fhi.x - flo.x) / 2) + 0.03
+        for q in _loose_parts(o):
+            a_ = [Fi @ Vector((x, y, z)) for x in (q['lo'].x, q['hi'].x) for y in (q['lo'].y, q['hi'].y) for z in (q['lo'].z, q['hi'].z)]
+            q0 = Vector([min(v[i] for v in a_) for i in range(3)]); q1 = Vector([max(v[i] for v in a_) for i in range(3)])
+            if q1.z < 0.15 or q0.y > flo.y or q1.y < flo.y - sw or q1.x < flo.x or q0.x > fhi.x: continue
+            if (q0.x + q1.x) / 2 < (flo.x + fhi.x) / 2 and q1.x + 0.03 < fhi.x - 0.6: flo.x = q1.x + 0.03; narrowed = ('L', round(q1.x + 0.03, 3))
+            elif q0.x - 0.03 > flo.x + 0.6: fhi.x = q0.x - 0.03; narrowed = ('R', round(q0.x - 0.03, 3))
     walls = _wall_limits(sc, dg, F, (flo.x, fhi.x), (flo.y, fhi.y), (1.2, 2.5), {o.name})
     fill = _side_fill(sc, dg, F, (flo.x, fhi.x), (flo.y, fhi.y), (1.0, 1.8), {o.name})
     blocked = {}
@@ -785,7 +796,7 @@ def build_decor(u, sc, dg, log, removed, modified):
     swing = _vol_hits(F, (xl, xh), (yf - min(0.45, (xh - xl) / 2), yf - 0.03), (plinth + 0.02, 2.0), set())   # the Decor mesh's other parts are real furniture
     return dict(unit=spec['unit'], kind='peacock-teal painted shaker almirah (re-made, same footprint)' if maid else "'Sage paint' shaker tall cupboard (re-made, same footprint)",
                 source=spec['source'], rooms=_rooms_of(o), old_top=round(old_top, 4), ceiling=round(zc, 4), ceiling_by=cn,
-                beam=(zmax - zc) > 0.005, new_top=round(top, 4), leaves=4, hardware_heights=hp, walls=walls, fillers=fill, filler_blocked_by_furniture=blocked, door_swing_blocked_by=swing, obstructions=obs,
+                beam=(zmax - zc) > 0.005, new_top=round(top, 4), leaves=4, hardware_heights=hp, walls=walls, fillers=fill, filler_blocked_by_furniture=blocked, door_swing_blocked_by=swing, narrowed_for_swing=narrowed, width=round(fhi.x - flo.x, 3), obstructions=obs,
                 created=[root.name] + [x.name for x in B.objs]), None
 
 
