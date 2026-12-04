@@ -6,7 +6,7 @@ Package `feature_light` · mod `scene/mods/v8_feature_light.py` · log `scene/mo
 
 ## How the numbers were measured
 
-Every number below was measured in the blend, using ray casts and mesh-to-mesh distances in the mod's own `check()`. Round 3 integrates the current packages: `v7_dining_ceiling` (apartment-13c @ 2e405dc, the beam ceiling) → `v8_living` (helper O, round 3 @ 024e414) → `v8_cane` → `v8_feature_light`, run on `v5.blend`.
+Every number below was measured in the blend, using ray casts and mesh-to-mesh distances in the mod's own `check()`. Round 3 integrates the current packages: `v7_dining_ceiling` (apartment-13c @ 2e405dc, the beam ceiling) → `v8_living` (helper O, round 4 @ 4ee6ba2) → `v8_cane` → `v8_feature_light`, run on `v5.blend`.
 
 Plan px → m: x = (px − 1051)/100, y = −(py − 1057)/100.
 
@@ -93,9 +93,8 @@ Plant #22 is removed by O, and the decor package removes it too. My rubber plant
 | Brick: paper / roots | 0.27 / 0.29 | ✔ |
 | Nearest timber (rafter 10, wall plate further) | 0.159 | ✔ |
 | Gallery spot 1 (rafter 10) / spot 0 | 0.36 / 0.41 | ✔ (dimming routed to the beams owner) |
-| O's art (kantha panel / Company School botanical, y 0.874–1.334, O r3) | 0.21 / 0.13 | ✔ no contact; O is moving this column north (open point 1) |
-| Pichwai (frame_02, re-hung by O) | 0.16 | ✔ |
-| Sofa (cushion) | 0.56 | ✔ |
+| O's gallery (round 4: kantha panel, kalamkari tree of life, Pichwai, arched mirror; all at y ≥ 1.30) | ≥ 0.47 (Pichwai) | ✔ the brick behind the lantern (y 0.54–1.06) is plain |
+| Sofa | 0.63 | ✔ |
 | Curtains | 0.84 | ✔ |
 | Dome pendant, in plan | 0.80 | ✔ |
 | Lounge chairs | 1.79 | ✔ |
@@ -109,7 +108,7 @@ The mod deletes art only when all three hold:
 - its name does not start with `v8_`;
 - it is not listed as created, moved or kept in `v8_living.json`.
 
-**On O round 3 the mod deletes nothing.** Frame_01, frame_01.001, the old ornate mirror, Plant #22 and floor lamp #21 are all removed by O. Everything O placed or moved is protected and untouched: the Pichwai (frame_02), the kantha panel, the Company School botanical, the arched mirror, and all v8_living objects.
+**On O rounds 3 and 4 the mod deletes nothing.** Frame_01, frame_01.001, the old ornate mirror, Plant #22 and floor lamp #21 are all removed by O. Everything O placed or moved is protected and untouched: the Pichwai (frame_02), the kantha panel, the Company School botanical, the arched mirror, and all v8_living objects.
 
 ## Views
 
@@ -125,7 +124,7 @@ Your driftwood lantern hangs in the brick corner at the end of the sofa. It is f
 
 ## Open points
 
-1. **O's art vs plain brick:** decided (coordinator, option A). O moves the kantha / Company School botanical column north (south edge at y ≥ 1.30), so the lantern gets plain brick behind it. These previews are chained on O round 3 (024e414), so **the art behind the lantern is still the pending round-3 position**. Re-render on O's next push.
+1. **O's art vs plain brick:** resolved. O round 4 moved the gallery north (nothing below y 1.30 on the brick), so the lantern hangs against plain brick. The mod still deletes nothing on O round 4.
 2. **Plant:** it is skipped while the 2.2 m sofa occupies the corner (accepted by the coordinator; the sofa end anchors the corner). No rubber plant and no petrol pot are added.
 3. **Skirting:** the brick/floor junction behind the sofa end is not in any preview frame. Skirting belongs to the skirting package.
 4. **Previews:** the renders set every interior light, and every plain emissive bulb, lens or LED, to about 2700 K for preview only (a stand-in for v8_lighting).
