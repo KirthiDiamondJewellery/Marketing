@@ -202,9 +202,101 @@ def fix_foyer(log=print, report=None):
     return rep
 
 
+# ------------------------------------------------------------------------------------------------------------- brass fittings
+BEAM_ROOMS = ('Dining', 'Living', 'Family Lounge', 'Kitchen')     # their fittings belong to the beam package
+BRASS_MATS = ('Decor brass aged', 'Baths aged bronze', 'Master aged brass', 'Lamp brass')   # first one present wins
+# semi-flush profile (radius, z below the ceiling), metres: canopy, stem, shallow inverted dish with a rolled rim
+BODY_PROFILE = [(0.0, 0.0), (0.065, 0.0), (0.065, -0.010), (0.059, -0.016), (0.013, -0.019), (0.012, -0.066), (0.030, -0.071),
+                (0.080, -0.088), (0.116, -0.110), (0.136, -0.132), (0.143, -0.144), (0.140, -0.150), (0.127, -0.150), (0.0, -0.150)]
+OPAL_PROFILE = [(0.0, -0.1495), (0.127, -0.1495), (0.125, -0.156), (0.108, -0.165), (0.060, -0.171), (0.0, -0.173)]
+FITTING_DROP = 0.173
+
+
+def _lathe(name, prof, mat, segs=48):
+    import bmesh
+    bm = bmesh.new()
+    vs = [bm.verts.new((r, 0.0, z)) for r, z in prof]
+    es = [bm.edges.new((vs[i], vs[i + 1])) for i in range(len(vs) - 1)]
+    bmesh.ops.spin(bm, geom=vs + es, cent=(0, 0, 0), axis=(0, 0, 1), angle=math.tau, steps=segs, use_duplicate=False)
+    bmesh.ops.remove_doubles(bm, verts=bm.verts, dist=1e-5)
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    me = bpy.data.meshes.new(name); bm.to_mesh(me); bm.free()
+    for p in me.polygons: p.use_smooth = True
+    me.materials.append(mat)
+    o = bpy.data.objects.new(name, me)
+    m = o.modifiers.new('micro bevel', 'BEVEL'); m.width = 0.002; m.segments = 2; m.limit_method = 'ANGLE'; m.angle_limit = math.radians(35)
+    try: m.harden_normals = True
+    except Exception: pass
+    return o
+
+
+def _opal_mat():
+    m = bpy.data.materials.get(PREFIX + 'opal glass')
+    if m: return m
+    m = bpy.data.materials.new(PREFIX + 'opal glass'); m.use_nodes = True
+    nt = m.node_tree; p = next(n for n in nt.nodes if n.type == 'BSDF_PRINCIPLED')
+    p.inputs['Base Color'].default_value = (0.93, 0.86, 0.74, 1); p.inputs['Roughness'].default_value = 0.35
+    for k, v in (('Transmission Weight', 0.25), ('Subsurface Weight', 0.15)):
+        if k in p.inputs: p.inputs[k].default_value = v
+    p.inputs['Emission Strength'].default_value = 2.0
+    _blackbody_into(nt, p.inputs['Emission Color'], WARM_K, (1.0, 1.0, 1.0), p.location.x, p.location.y - 300)
+    m[TAG] = 'created'
+    return m
+
+
+def _ceiling_z(x, y, z_guess):
+    sc = bpy.context.scene; dg = bpy.context.evaluated_depsgraph_get()
+    hit, loc, *_ = sc.ray_cast(dg, Vector((x, y, z_guess - 0.4)), Vector((0, 0, 1)), distance=1.5)
+    return loc.z if hit else z_guess
+
+
+def fix_fittings(log=print, report=None):
+    """flat white plan discs ('<room> – Light fixture') outside the beam rooms -> small antique-brass semi-flush fittings;
+    cream recessed downlight trims -> antique brass."""
+    rep = dict(removed=[], moved=[], created=[], recoloured=[])
+    brass = next((bpy.data.materials[k] for k in BRASS_MATS if k in bpy.data.materials), None)
+    if brass is None:
+        brass = bpy.data.materials.new(PREFIX + 'antique brass'); brass.use_nodes = True
+        p = next(n for n in brass.node_tree.nodes if n.type == 'BSDF_PRINCIPLED')
+        p.inputs['Base Color'].default_value = (0.42, 0.25, 0.08, 1); p.inputs['Metallic'].default_value = 1.0; p.inputs['Roughness'].default_value = 0.42
+    for disc in [o for o in bpy.data.objects if o.name.endswith(' – Light fixture') and o.parent is None]:
+        room = disc.name[:-len(' – Light fixture')]
+        if room in BEAM_ROOMS or room == 'Foyer': continue
+        name = f'{PREFIX}{room} – semi-flush fitting'
+        if bpy.data.objects.get(name): continue
+        bpy.context.view_layer.update()
+        lo, hi = _wbounds([disc]); cx, cy = (lo.x + hi.x) / 2, (lo.y + hi.y) / 2
+        me = disc.data; rep['removed'].append(disc.name); bpy.data.objects.remove(disc, do_unlink=True)
+        if me is not None and me.users == 0: bpy.data.meshes.remove(me)
+        cz = _ceiling_z(cx, cy, hi.z)
+        coll = bpy.data.collections.get(room) or bpy.context.scene.collection
+        body = _lathe(name, BODY_PROFILE, brass); body.location = (cx, cy, cz - 0.0005); coll.objects.link(body)
+        opal = _lathe(f'{PREFIX}{room} – semi-flush diffuser', OPAL_PROFILE, _opal_mat()); opal.modifiers.clear()
+        coll.objects.link(opal); opal.parent = body; opal.location = (0, 0, 0)
+        rep['created'] += [body.name, opal.name]
+        li = bpy.data.objects.get(f'{room} – Light')
+        if li is not None and li.type == 'LIGHT':
+            old = tuple(round(v, 3) for v in li.matrix_world.translation)
+            li.parent = None; li.location = (cx, cy, cz - FITTING_DROP - 0.075)
+            li.data.shadow_soft_size = min(float(li.data.shadow_soft_size), 0.06)
+            try: li.visible_glossy = False
+            except AttributeError: pass
+            rep['moved'].append(dict(name=li.name, old=old, new=tuple(round(v, 3) for v in li.location), why='under the new semi-flush fitting'))
+        log(f'v8_lighting: {room}: white disc -> antique-brass semi-flush at ({cx:.2f}, {cy:.2f}, {cz:.3f})')
+    for o in bpy.data.objects:
+        if o.type == 'MESH' and re.search(r' – downlight \d+ trim$', o.name):
+            for s in o.material_slots:
+                if s.material and s.material.name == 'Baths downlight trim':
+                    s.material = brass; rep['recoloured'].append(o.name)
+    if rep['recoloured']: log(f'v8_lighting: {len(rep["recoloured"])} cream downlight trims -> antique brass')
+    if report is not None: report['fittings'] = rep
+    return rep
+
+
 def apply(log=print):
     report = {}
     fix_foyer(log, report)
+    fix_fittings(log, report)
     fix_lights(log, report)
     fix_emissives(log, report)
     return report
