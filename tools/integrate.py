@@ -223,6 +223,7 @@ POST = {'write_log': hook_write_log}
 
 # ---- global step: Door teak -> old teak
 TEAK_LO, TEAK_HI, TEAK_TARGET = '#6b4428', '#8a5a30', '#7a4f2c'
+WORKDIR = os.path.expanduser('~/w')          # set from --workdir in main()
 
 
 def _hex2lin(h):
@@ -368,12 +369,28 @@ def step_finish_family_retune(log):
     teak = [m for m in bpy.data.materials if m.users and m.use_nodes and 'teak' in m.name.lower() and not any(k.lower() in m.name.lower() for k in TEAK_SKIP)]
     brass = [m for m in bpy.data.materials if m.users and m.use_nodes and 'brass' in m.name.lower()
              and not any(k in m.name.lower() for k in ('glow', 'emit', 'bulb', 'light'))]
+    # helper Z (18:9x): teak materials still on the OAK veneer scan render mauve / red -> re-point to the flat's teak_veneer scan, then grade
+    rep['repointed'] = []; swapped = set()
+    tmaps = os.path.join(WORKDIR, 'assets', 'tex', 'teak_veneer', 'maps.json')
+    tm = json.load(open(tmaps)) if os.path.exists(tmaps) else {}
+    kinds = (('_diff_', 'Diffuse'), ('_rough_', 'Rough'), ('_nor_gl_', 'nor_gl'), ('_disp_', 'Displacement'), ('_ao_', 'AO'), ('_arm_', 'arm'))
+    for m in teak:
+        for nd in m.node_tree.nodes:
+            if nd.type != 'TEX_IMAGE' or nd.image is None or 'oak_veneer' not in (nd.image.name + nd.image.filepath).lower(): continue
+            key = next((k for tag, k in kinds if tag in nd.image.name.lower()), None)
+            if key is None or key not in tm: continue
+            cs = nd.image.colorspace_settings.name; old = nd.image.name
+            nd.image = bpy.data.images.load(tm[key], check_existing=True); nd.image.colorspace_settings.name = cs
+            try: nd.image.pack()
+            except Exception: pass
+            rep['repointed'].append(dict(material=m.name, old=old, new=nd.image.name)); swapped.add(m.name)
+    for m in swapped: log(f'[global] teak re-point {m}: oak_veneer scan -> teak_veneer scan')
     alb = bake_albedo(teak + brass)
     for m in teak:
         b = alb.get(m.name)
         if not b: rep['kept'].append(dict(material=m.name, why='bake failed')); continue
         h = _lin2hex(b)
-        if _in_range(h, TEAK_LO, TEAK_HI): rep['kept'].append(dict(material=m.name, hex=h)); continue
+        if _in_range(h, TEAK_LO, TEAK_HI) and m.name not in swapped: rep['kept'].append(dict(material=m.name, hex=h)); continue
         how = _retune_mat(m, TEAK_TARGET, b); after = _lin2hex(bake_albedo([m])[m.name])
         rep['teak'].append(dict(material=m.name, before=h, after=after, how=how)); log(f'[global] teak retune {m.name}: {h} -> {after} ({how})')
     lum = lambda h: sum(w * c for w, c in zip((0.2126, 0.7152, 0.0722), _hex_rgb(h)))
@@ -391,7 +408,9 @@ def step_finish_family_retune(log):
             m.node_tree.links.new(r.links[0].from_socket, mx.inputs[0]); m.node_tree.links.new(mx.outputs[0], r); how += f'; roughness max({BRASS_ROUGH})'
         after = _lin2hex(bake_albedo([m])[m.name])
         rep['brass'].append(dict(material=m.name, before=h, after=after, how=how)); log(f'[global] brass retune {m.name}: {h} -> {after} ({how})')
-    log(f"[global] finish families: {len(rep['teak'])} teak + {len(rep['brass'])} brass retuned, {len(rep['kept'])} kept")
+    rep['teak_on_walnut_scan'] = sorted({m.name for m in teak for nd in m.node_tree.nodes if nd.type == 'TEX_IMAGE' and nd.image and 'walnut' in nd.image.name.lower()})
+    log(f"[global] finish families: {len({d['material'] for d in rep['repointed']})} teak re-pointed oak->teak scan, {len(rep['teak'])} teak + {len(rep['brass'])} brass retuned, "
+        f"{len(rep['kept'])} kept; teak-named on the WALNUT scan (left, report): {rep['teak_on_walnut_scan']}")
     return rep
 
 
@@ -434,6 +453,7 @@ def main():
     ap.add_argument('--checkpoint-every', type=int, default=0)
     a = ap.parse_args(sys.argv[sys.argv.index('--') + 1:] if '--' in sys.argv else sys.argv[1:])
     man = json.load(open(a.manifest)); work = os.path.expanduser(a.workdir)
+    global WORKDIR; WORKDIR = work
     out_blend = os.path.expanduser(a.out or man['out_blend']); base = os.path.expanduser(man['base_blend'])
     idir = os.path.join(work, 'out', 'integration'); rdir = os.path.join(idir, 'reports'); os.makedirs(rdir, exist_ok=True)
     ckdir = os.path.join(work, 'out', 'ckpt'); os.makedirs(ckdir, exist_ok=True)
