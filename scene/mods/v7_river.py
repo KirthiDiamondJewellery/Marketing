@@ -1,0 +1,424 @@
+"""v7 RIVER BACKDROP generator: a procedural 3D river landscape rendered ONCE into a float panorama band, used as the window view.
+
+    python3 mods/v7_river.py <src.blend> <out.exr> [width=7168] [samples=64] [persp:<az>,<pitch>,<lens>,<out.jpg>]...
+
+The landscape is built in a copy of the source scene (its 'Sun golden' lamp and its world sky image + mapping rotation are kept so the sun
+direction, colour and the sky reflected in the water are exactly the scene's), everything else is deleted, and an equirectangular camera at the
+deck eye point renders latitudes LAT0..LAT1 (deg) to an RGBA EXR (film transparent: alpha = 0 where the sky shows).
+
+World (camera at the origin = deck eye, 1.5 m above the apartment floor; the floor is 40 m above the ground -> ground z = -41.5):
+  - the building stands on the north bank of a wide (0.8-0.9 km) river that runs WSW -> ENE ~140 m south of it and bends north ~0.6 km east,
+    so the lounge (looking S) and the bar (looking E) both look over water;
+  - near bank: a riverside park (grass, a pale stone promenade with a low embankment, scattered trees, palms on the bank);
+  - water: dark olive, low-roughness, rippled, reflecting the scene sky and the golden sun (glitter path in the SE);
+  - a sand bar in the river, three wooden country boats;
+  - far bank: a riparian tree line, fields in a patchwork with groves, then wooded low hills (60-250 m) and a hazy ridge at 9-16 km;
+  - aerial perspective: every landscape material fades towards the scene's own horizon sky colour in the view direction with distance.
+"""
+import bpy, bmesh, math, os, sys, random
+import numpy as np
+from mathutils import Vector, Matrix, noise as mnoise
+
+Z0 = -41.5          # ground below the deck eye
+ZW = Z0 - 3.0       # water surface
+LAT0, LAT1 = -60.0, 10.0
+EYE = (3.8, -2.4, 1.5)   # deck eye point in apartment coordinates (the pano centre)
+# river centre line (x, y, half width) in metres relative to the pano centre
+RIVER = np.array([(-14000, -3400, 560), (-9000, -2300, 520), (-5000, -1450, 480), (-2500, -950, 450), (-900, -660, 430), (0, -590, 430),
+                  (520, -470, 410), (840, -170, 390), (960, 260, 380), (1020, 900, 380), (1250, 1900, 390), (1900, 3300, 400),
+                  (3100, 5200, 420), (5200, 8200, 450), (8000, 12500, 480)], dtype=np.float64)
+R_MIN, R_MAX, N_A, N_R = 18.0, 16500.0, 1536, 640
+
+def _col(h):
+    h = h.lstrip('#'); v = np.array([int(h[i:i + 2], 16) / 255 for i in (0, 2, 4)])
+    return np.where(v <= 0.04045, v / 12.92, ((v + 0.055) / 1.055) ** 2.4)
+
+# ------------------------------------------------------------------------------------------------ numpy noise
+_PERM = np.random.RandomState(7).permutation(4096)
+def _hash(ix, iy, s=0):
+    return _PERM[(_PERM[(ix + s * 131) & 4095] + iy * 7 + s * 17) & 4095] / 4095.0
+def vnoise(x, y, s=0):
+    ix = np.floor(x).astype(np.int64); iy = np.floor(y).astype(np.int64); fx = x - ix; fy = y - iy
+    ux = fx * fx * (3 - 2 * fx); uy = fy * fy * (3 - 2 * fy)
+    a = _hash(ix, iy, s); b = _hash(ix + 1, iy, s); c = _hash(ix, iy + 1, s); d = _hash(ix + 1, iy + 1, s)
+    return (a * (1 - ux) + b * ux) * (1 - uy) + (c * (1 - ux) + d * ux) * uy
+def fbm(x, y, oct=5, s=0, lac=2.03, gain=0.5):
+    t = np.zeros_like(x); a = 1.0; n = 0.0; f = 1.0
+    for o in range(oct):
+        t += a * vnoise(x * f + 17.3 * o, y * f - 9.1 * o, s + o); n += a; a *= gain; f *= lac
+    return t / n
+def sstep(e0, e1, x):
+    t = np.clip((x - e0) / (e1 - e0), 0, 1); return t * t * (3 - 2 * t)
+
+def river_dist(X, Y):
+    """distance to the centre line, interpolated half width, side (+1 = the building's (north/west) side)"""
+    best = np.full(X.shape, 1e12); hw = np.zeros(X.shape); side = np.zeros(X.shape)
+    for (ax, ay, aw), (bx, by, bw) in zip(RIVER[:-1], RIVER[1:]):
+        dx, dy = bx - ax, by - ay; L2 = dx * dx + dy * dy
+        t = np.clip(((X - ax) * dx + (Y - ay) * dy) / L2, 0, 1); px = ax + t * dx; py = ay + t * dy
+        d = np.hypot(X - px, Y - py); m = d < best
+        best = np.where(m, d, best); hw = np.where(m, aw + t * (bw - aw), hw)
+        cr = dx * (Y - ay) - dy * (X - ax); side = np.where(m, np.sign(cr), side)
+    s0 = np.sign(RIVER_SIDE0) if RIVER_SIDE0 else 1.0
+    return best, hw, side * s0
+RIVER_SIDE0 = 0.0
+def _side_of_origin():
+    global RIVER_SIDE0
+    RIVER_SIDE0 = 1.0; _, _, s = river_dist(np.array([0.0]), np.array([0.0])); RIVER_SIDE0 = float(s[0])
+
+# ------------------------------------------------------------------------------------------------ terrain
+def terrain(X, Y):
+    """-> z, albedo (N,3 linear), tree density, palm density (per m2)"""
+    r = np.hypot(X, Y); th = np.arctan2(Y, X)
+    dist, hw, side = river_dist(X, Y); d = dist - hw                          # d < 0 in the water
+    near = side > 0
+    # sand bar in the river SW of the building
+    bx, by = (X + 380.0) / 260.0, (Y + 760.0) / 55.0; sb = 1.0 - (bx * bx + by * by)
+    # land relief
+    undul = (fbm(X / 180.0, Y / 180.0, 4, 1) - 0.5) * 3.0
+    hills = (sstep(1800, 6500, r) * sstep(200, 1600, d)) * (40 + 230 * fbm(X / 2600.0, Y / 2600.0, 5, 2) ** 1.6)
+    ridge_amp = 420 + 520 * fbm(np.cos(th) * 3.0 + 11, np.sin(th) * 3.0 + 5, 4, 3) + 160 * fbm(X / 1500.0, Y / 1500.0, 4, 4)
+    ridge = sstep(8500, 15500, r) * ridge_amp
+    land = Z0 + undul * sstep(60, 400, r) + hills + ridge
+    land = np.where(near & (r < 400), Z0 + undul * sstep(60, 400, r) * 0.4, land)
+    # banks: a 1.6 m embankment on the near side, a 25-70 m soft bank on the far side
+    bank_w = np.where(near, 6.0, 25.0 + 45.0 * fbm(X / 300.0, Y / 300.0, 3, 5))
+    z = ZW + (land - ZW) * sstep(0.0, bank_w, d)
+    bed = ZW - 1.5 - 3.0 * sstep(0, 60, -d)
+    z = np.where(d < 0, bed, z)
+    sbz = ZW + 0.35 + 0.9 * np.clip(sb, 0, 1) - 0.6
+    z = np.where(sb > 0, np.maximum(z, sbz), z)
+    # ---------------------------------------------------------------- albedo
+    g1, g2, g3 = _col('#4a5a2a'), _col('#6b6c3a'), _col('#3c4f25')
+    n1 = fbm(X / 35.0, Y / 35.0, 4, 6)[:, None]; n2 = fbm(X / 9.0, Y / 9.0, 3, 7)[:, None]
+    dry = sstep(0.55, 0.75, fbm(X / 70.0, Y / 70.0, 3, 13))[:, None]
+    alb = g1 * (1 - n1) + g2 * n1; alb = alb * (1 - dry * 0.6) + _col('#8a7f55') * dry * 0.6; alb = alb * (0.8 + 0.3 * n2)
+    sand = _col('#bba684'); mud = _col('#8d7a5c')
+    wet = sstep(ZW + 1.4, ZW + 0.2, z)[:, None]
+    alb = alb * (1 - wet) + (sand * 0.8 + mud * 0.2) * wet
+    # near-bank promenade (pale stone) + embankment top
+    prom = (near & (d > 7.5) & (d < 12.0)).astype(float)[:, None]
+    alb = alb * (1 - prom) + _col('#c4bba8') * (0.9 + 0.2 * n2) * prom
+    # far side: field patchwork between 60 m and 2.6 km from the bank, groves
+    ca, sa = math.cos(0.35), math.sin(0.35); u = (X * ca + Y * sa); v = (-X * sa + Y * ca)
+    cu = np.floor(u / (90 + 60 * vnoise(v / 400.0, u / 400.0, 8))); cv = np.floor(v / 140.0)
+    fid = _hash(cu.astype(np.int64), cv.astype(np.int64), 9)
+    pal = np.array([_col(h) for h in ('#7f8c3f', '#9aa152', '#a7945f', '#6c8a3a', '#8c9246', '#b39a63', '#5f7d34')])
+    fcol = pal[(fid * len(pal)).astype(int) % len(pal)] * (0.9 + 0.2 * n2)
+    fields = ((~near) & (d > 60) & (d < 2600) & (r < 5000)).astype(float)
+    grove = sstep(0.56, 0.64, fbm(X / 420.0, Y / 420.0, 4, 10))
+    fz = (fields * (1 - grove))[:, None]; alb = alb * (1 - fz) + fcol * fz
+    forest = _col('#34492a') * (0.8 + 0.4 * n1)
+    fo = np.clip(grove * (~near) + sstep(2600, 4200, d) + sstep(1800, 4000, r) * 0.6, 0, 1)[:, None] * (1 - wet)
+    alb = alb * (1 - fo) + forest * fo
+    rock = sstep(0.62, 0.72, fbm(X / 900.0, Y / 900.0, 4, 11)) * sstep(3000, 8000, r)
+    alb = alb * (1 - rock[:, None] * 0.6) + _col('#8a7d60') * rock[:, None] * 0.6
+    # ---------------------------------------------------------------- trees
+    clump = fbm(X / 60.0, Y / 60.0, 3, 12)
+    rip = sstep(4.0, 10.0, d) * sstep(70.0, 40.0, d) * np.where(near, 0.6, 1.0)
+    clump2 = fbm(X / 140.0, Y / 140.0, 4, 14)
+    park = (near & (d > 14) & (r > 32)) * (sstep(0.38, 0.52, clump2) * 1.4 + 0.15)
+    far_grove = (~near) * grove * sstep(60, 120, d)
+    td = 0.022 * (rip * (0.5 + clump)) + 0.012 * park + 0.016 * far_grove + 0.0005 * fields + 0.012 * sstep(1800, 3000, r) * (d > 200)
+    td = td * sstep(3600, 3000, r) * (d > 3) * (sb < 0)
+    pd = 0.009 * sstep(3.0, 7.0, d) * sstep(35.0, 20.0, d) + 0.0003 * (near & (d > 14) & (r > 30) & (r < 400)) * clump
+    pd = pd * (sb < 0) * sstep(2500, 2000, r)
+    return z, alb, td, pd
+
+def build_terrain(coll):
+    _side_of_origin()
+    rr = R_MIN * (R_MAX / R_MIN) ** (np.arange(N_R) / (N_R - 1)); aa = np.arange(N_A) * 2 * math.pi / N_A
+    A, Rr = np.meshgrid(aa, rr); X = (Rr * np.cos(A)).ravel(); Y = (Rr * np.sin(A)).ravel()
+    # centre cap
+    X = np.concatenate([[0.0], X]); Y = np.concatenate([[0.0], Y])
+    z, alb, td, pd = terrain(X, Y)
+    nv = len(X); co = np.column_stack([X, Y, z]).astype(np.float32)
+    faces = []
+    idx = lambda i, j: 1 + i * N_A + (j % N_A)
+    J = np.arange(N_A)
+    tri0 = np.column_stack([np.zeros(N_A, int), idx(0, J), idx(0, J + 1)])
+    I, JJ = np.meshgrid(np.arange(N_R - 1), J, indexing='ij'); I = I.ravel(); JJ = JJ.ravel()
+    q = np.column_stack([idx(I, JJ), idx(I + 1, JJ), idx(I + 1, JJ + 1), idx(I, JJ + 1)])
+    me = bpy.data.meshes.new('RV terrain')
+    loops = np.concatenate([tri0.ravel(), q.ravel()]).astype(np.int32)
+    sizes = np.concatenate([np.full(N_A, 3), np.full(len(q), 4)]).astype(np.int32); starts = np.concatenate([[0], np.cumsum(sizes)[:-1]]).astype(np.int32)
+    me.vertices.add(nv); me.vertices.foreach_set('co', co.ravel())
+    me.loops.add(len(loops)); me.loops.foreach_set('vertex_index', loops)
+    me.polygons.add(len(sizes)); me.polygons.foreach_set('loop_start', starts)
+    me.update(calc_edges=True); me.validate()
+    for nm, val in (('tdens', td), ('pdens', pd)):
+        at = me.attributes.new(nm, 'FLOAT', 'POINT'); at.data.foreach_set('value', val.astype(np.float32))
+    ca = me.color_attributes.new('alb', 'FLOAT_COLOR', 'POINT')
+    ca.data.foreach_set('color', np.column_stack([alb, np.ones(nv)]).astype(np.float32).ravel())
+    me.shade_smooth() if hasattr(me, 'shade_smooth') else None
+    o = bpy.data.objects.new('RV terrain', me); coll.objects.link(o)
+    print('terrain verts', nv, 'trees ~', int(_area_sum(X, Y, td)), 'palms ~', int(_area_sum(X, Y, pd)), flush=True)
+    return o
+
+def _area_sum(X, Y, dens):
+    r = np.hypot(X, Y)[1:].reshape(N_R, N_A); dd = dens[1:].reshape(N_R, N_A)
+    rr = r[:, 0]; dr = np.gradient(rr); return float((dd * (rr * dr)[:, None] * (2 * math.pi / N_A)).sum())
+
+# ------------------------------------------------------------------------------------------------ materials
+def _N(nt, kind, **kw):
+    n = nt.nodes.new(kind if kind.startswith(('Shader', 'Geometry', 'Function')) else 'ShaderNode' + kind)
+    for k, v in kw.items():
+        if k.startswith('_'): setattr(n, k[1:], v)
+        else: n.inputs[k.replace('_', ' ')].default_value = v
+    return n
+def _M(nt, op, a, b=None, clamp=False):
+    n = _N(nt, 'Math', _operation=op, _use_clamp=clamp)
+    for s, v in zip(n.inputs, (a, b)):
+        if v is None: continue
+        if isinstance(v, (int, float)): s.default_value = v
+        else: nt.links.new(v, s)
+    return n.outputs[0]
+
+SKY = {}
+def haze(m, surf, k=9000.0, amax=0.82, warm=1.0):
+    """surface shader -> mix towards a smooth horizon haze colour (mean horizon colour of the scene sky, brightened towards the sun)"""
+    nt = m.node_tree; L = nt.links.new
+    geo = _N(nt, 'NewGeometry'); dt = _N(nt, 'VectorMath', _operation='DOT_PRODUCT'); L(geo.outputs['Incoming'], dt.inputs[0]); dt.inputs[1].default_value = tuple(-c for c in SKY['sun'])
+    g = _M(nt, 'POWER', _M(nt, 'MAXIMUM', dt.outputs['Value'], 0.0), 6.0)
+    em = _N(nt, 'Emission'); em.inputs['Color'].default_value = (*SKY['hcol'], 1)
+    L(_M(nt, 'MULTIPLY', _M(nt, 'ADD', 1.0, _M(nt, 'MULTIPLY', g, 1.6)), SKY['strength'] * warm), em.inputs['Strength'])
+    cam = _N(nt, 'CameraData')
+    f = _M(nt, 'MULTIPLY', _M(nt, 'SUBTRACT', 1.0, _M(nt, 'EXPONENT', _M(nt, 'DIVIDE', cam.outputs['View Distance'], -k))), amax)
+    mx = _N(nt, 'MixShader'); L(f, mx.inputs[0]); L(surf, mx.inputs[1]); L(em.outputs[0], mx.inputs[2])
+    out = next(n for n in nt.nodes if n.type == 'OUTPUT_MATERIAL'); L(mx.outputs[0], out.inputs['Surface'])
+
+def _newmat(name):
+    m = bpy.data.materials.new(name); m.use_nodes = True; nt = m.node_tree
+    p = next(n for n in nt.nodes if n.type == 'BSDF_PRINCIPLED'); return m, nt, p
+
+def m_terrain():
+    m, nt, p = _newmat('RV terrain'); L = nt.links.new
+    at = _N(nt, 'Attribute', _attribute_name='alb'); tc = _N(nt, 'TexCoord')
+    n = _N(nt, 'TexNoise', Scale=0.08, Detail=6.0, Roughness=0.62); L(tc.outputs['Object'], n.inputs['Vector'])
+    n2 = _N(nt, 'TexNoise', Scale=0.9, Detail=3.0); L(tc.outputs['Object'], n2.inputs['Vector'])
+    mul = _N(nt, 'Mix', _data_type='RGBA', _blend_type='MULTIPLY'); mul.inputs[0].default_value = 1.0
+    L(at.outputs['Color'], mul.inputs[6])
+    mr = _N(nt, 'MapRange'); L(n.outputs[0], mr.inputs[0]); mr.inputs[1].default_value = 0.3; mr.inputs[2].default_value = 0.7; mr.inputs[3].default_value = 0.72; mr.inputs[4].default_value = 1.2
+    cm = _N(nt, 'CombineColor'); [L(mr.outputs[0], cm.inputs[i]) for i in range(3)]; L(cm.outputs[0], mul.inputs[7])
+    L(mul.outputs[2], p.inputs['Base Color']); p.inputs['Roughness'].default_value = 0.92
+    b = _N(nt, 'Bump', Strength=0.35, Distance=0.6); L(n2.outputs[0], b.inputs['Height']); L(b.outputs[0], p.inputs['Normal'])
+    haze(m, p.outputs[0]); return m
+
+def m_water():
+    m, nt, p = _newmat('RV water'); L = nt.links.new
+    p.inputs['Base Color'].default_value = (0.018, 0.026, 0.020, 1); p.inputs['Roughness'].default_value = 0.045; p.inputs['IOR'].default_value = 1.333
+    tc = _N(nt, 'TexCoord'); mp = _N(nt, 'Mapping'); mp.inputs['Scale'].default_value = (1.0, 3.2, 1.0); L(tc.outputs['Object'], mp.inputs['Vector'])
+    n1 = _N(nt, 'TexNoise', Scale=0.18, Detail=4.0, Roughness=0.55); L(mp.outputs[0], n1.inputs['Vector'])
+    n2 = _N(nt, 'TexNoise', Scale=1.6, Detail=2.0); L(mp.outputs[0], n2.inputs['Vector'])
+    h = _M(nt, 'ADD', n1.outputs[0], _M(nt, 'MULTIPLY', n2.outputs[0], 0.35))
+    b = _N(nt, 'Bump', Strength=0.22, Distance=0.25); L(h, b.inputs['Height']); L(b.outputs[0], p.inputs['Normal'])
+    # slow broad current streaks: slightly rougher bands
+    n3 = _N(nt, 'TexNoise', Scale=0.004, Detail=2.0); L(mp.outputs[0], n3.inputs['Vector'])
+    L(_M(nt, 'ADD', 0.03, _M(nt, 'MULTIPLY', n3.outputs[0], 0.06)), p.inputs['Roughness'])
+    haze(m, p.outputs[0], k=11000.0, amax=0.7); return m
+
+def m_leaves():
+    m, nt, p = _newmat('RV leaves'); L = nt.links.new
+    oi = _N(nt, 'ObjectInfo'); rp = _N(nt, 'ValToRGB'); el = rp.color_ramp.elements
+    stops = [(0.0, '#1f2d17'), (0.3, '#2a3c1f'), (0.55, '#344824'), (0.8, '#425229'), (1.0, '#5b6232')]
+    for i, (pos, h) in enumerate(stops):
+        e = el[i] if i < 2 else el.new(pos); e.position = pos; e.color = (*_col(h), 1)
+    L(oi.outputs['Random'], rp.inputs[0])
+    tc = _N(nt, 'TexCoord'); n = _N(nt, 'TexNoise', Scale=2.2, Detail=3.0); L(tc.outputs['Object'], n.inputs['Vector'])
+    mr = _N(nt, 'MapRange'); L(n.outputs[0], mr.inputs[0]); mr.inputs[3].default_value = 0.65; mr.inputs[4].default_value = 1.25
+    mul = _N(nt, 'Mix', _data_type='RGBA', _blend_type='MULTIPLY'); mul.inputs[0].default_value = 1.0; L(rp.outputs[0], mul.inputs[6])
+    cm = _N(nt, 'CombineColor'); [L(mr.outputs[0], cm.inputs[i]) for i in range(3)]; L(cm.outputs[0], mul.inputs[7])
+    L(mul.outputs[2], p.inputs['Base Color']); p.inputs['Roughness'].default_value = 0.7
+    vo = _N(nt, 'TexVoronoi', Scale=2.6); L(tc.outputs['Object'], vo.inputs['Vector'])
+    hh = _M(nt, 'ADD', _M(nt, 'MULTIPLY', vo.outputs['Distance'], -1.0), _M(nt, 'MULTIPLY', n.outputs[0], 0.5))
+    b = _N(nt, 'Bump', Strength=1.0, Distance=0.35); L(hh, b.inputs['Height']); L(b.outputs[0], p.inputs['Normal'])
+    dk = _N(nt, 'MapRange'); L(vo.outputs['Distance'], dk.inputs[0]); dk.inputs[1].default_value = 0.0; dk.inputs[2].default_value = 0.6; dk.inputs[3].default_value = 1.0; dk.inputs[4].default_value = 0.55
+    cm2 = _N(nt, 'CombineColor'); [L(dk.outputs[0], cm2.inputs[i]) for i in range(3)]
+    mul2 = _N(nt, 'Mix', _data_type='RGBA', _blend_type='MULTIPLY'); mul2.inputs[0].default_value = 1.0; L(mul.outputs[2], mul2.inputs[6]); L(cm2.outputs[0], mul2.inputs[7])
+    L(mul2.outputs[2], p.inputs['Base Color'])
+    tr = _N(nt, 'BsdfTranslucent'); L(mul.outputs[2], tr.inputs['Color'])
+    mx = _N(nt, 'MixShader'); mx.inputs[0].default_value = 0.18; L(p.outputs[0], mx.inputs[1]); L(tr.outputs[0], mx.inputs[2])
+    haze(m, mx.outputs[0]); return m
+
+def m_simple(name, hexc, rough=0.8):
+    m, nt, p = _newmat(name); p.inputs['Base Color'].default_value = (*_col(hexc), 1); p.inputs['Roughness'].default_value = rough
+    haze(m, p.outputs[0]); return m
+
+# ------------------------------------------------------------------------------------------------ prototypes
+def _blob(bm, c, r, seed, squash=0.85, sub=2):
+    g = bmesh.ops.create_icosphere(bm, subdivisions=sub, radius=1.0)
+    for v in g['verts']:
+        p = v.co.copy(); k = 1.0 + 0.32 * mnoise.noise(p * 1.7 + Vector((seed, seed * 0.3, 0))) + 0.18 * mnoise.noise(p * 4.1 + Vector((seed, 2, 1)))
+        v.co = Vector((c[0] + p.x * r * k, c[1] + p.y * r * k, c[2] + p.z * r * k * squash))
+
+def _trunk(bm, base, top, r0, r1, seg=6):
+    d = Vector(top) - Vector(base); q = d.to_track_quat('Z', 'Y').to_matrix().to_4x4()
+    g = bmesh.ops.create_cone(bm, cap_ends=False, segments=seg, radius1=r0, radius2=r1, depth=d.length)
+    bmesh.ops.transform(bm, matrix=Matrix.Translation((Vector(base) + Vector(top)) / 2) @ q, verts=g['verts'])
+
+def make_tree(name, kind, seed, leaves, bark, coll):
+    rng = random.Random(seed); bmL = bmesh.new(); bmT = bmesh.new()
+    if kind == 'broad':
+        H = rng.uniform(9, 14); cr = rng.uniform(3.8, 5.8); zc = H * 0.66
+        _trunk(bmT, (0, 0, -0.5), (0, 0, H * 0.5), 0.36, 0.24, 7)
+        for k in range(4):
+            a = rng.uniform(0, 2 * math.pi); _trunk(bmT, (0, 0, H * 0.42), (math.cos(a) * cr * 0.5, math.sin(a) * cr * 0.5, zc), 0.16, 0.08, 5)
+        for k in range(rng.randint(16, 24)):
+            while True:
+                q = Vector((rng.uniform(-1, 1), rng.uniform(-1, 1), rng.uniform(-1, 1)))
+                if q.length <= 1: break
+            c = (q.x * cr * 0.72, q.y * cr * 0.72, zc + q.z * cr * 0.42); r = cr * rng.uniform(0.26, 0.42)
+            _blob(bmL, c, r, seed * 10 + k, 0.78)
+    elif kind == 'tall':
+        H = rng.uniform(14, 20); cr = rng.uniform(2.2, 3.2)
+        _trunk(bmT, (0, 0, -0.5), (0.3, 0.2, H * 0.75), 0.22, 0.1)
+        for k in range(14):
+            c = (rng.uniform(-1.3, 1.3) + 0.3, rng.uniform(-1.3, 1.3) + 0.2, H * rng.uniform(0.5, 0.95)); _blob(bmL, c, cr * rng.uniform(0.3, 0.5), seed * 10 + k, 1.1)
+    elif kind == 'bush':
+        H = rng.uniform(2.5, 4.5)
+        for k in range(4):
+            c = (rng.uniform(-1.5, 1.5), rng.uniform(-1.5, 1.5), H * 0.45); _blob(bmL, c, H * rng.uniform(0.35, 0.55), seed * 10 + k, 0.75)
+    elif kind == 'palm':
+        H = rng.uniform(10, 16); lean = Vector((rng.uniform(-1, 1), rng.uniform(-1, 1), 0)).normalized() * rng.uniform(0.8, 2.0)
+        pts = [Vector((0, 0, -0.5)) + lean * (t * t) + Vector((0, 0, H * t)) for t in np.linspace(0, 1, 7)]
+        for a, b in zip(pts[:-1], pts[1:]): _trunk(bmT, a, b, 0.2, 0.17, 6)
+        top = pts[-1]
+        for k in range(14):
+            az = 2 * math.pi * k / 14 + rng.uniform(-0.2, 0.2); el = rng.uniform(-0.1, 0.75); Lf = rng.uniform(3.2, 4.6)
+            dirv = Vector((math.cos(az) * math.cos(el), math.sin(az) * math.cos(el), math.sin(el))); side = Vector((-math.sin(az), math.cos(az), 0))
+            prev = None
+            for i in range(7):
+                t = i / 6; p = top + dirv * (Lf * t) - Vector((0, 0, 1.6 * t * t * Lf / 4.0)); w = 0.75 * math.sin(math.pi * min(1, t * 1.15)) + 0.05
+                row = [bmL.verts.new(p - side * w + Vector((0, 0, -0.15 * w))), bmL.verts.new(p + Vector((0, 0, 0.05))), bmL.verts.new(p + side * w + Vector((0, 0, -0.15 * w)))]
+                if prev:
+                    bmL.faces.new((prev[0], prev[1], row[1], row[0])); bmL.faces.new((prev[1], prev[2], row[2], row[1]))
+                prev = row
+    # one mesh object per prototype (leaves = slot 0, wood = slot 1) so 'Separate Children' instances whole trees
+    for f in bmT.faces: f.material_index = 1
+    me_t = bpy.data.meshes.new('tmp'); bmT.to_mesh(me_t); bmT.free(); bmL.from_mesh(me_t); bpy.data.meshes.remove(me_t)
+    me = bpy.data.meshes.new(name); bmL.to_mesh(me); bmL.free(); me.materials.append(leaves); me.materials.append(bark)
+    for pl in me.polygons: pl.use_smooth = True
+    o = bpy.data.objects.new(name, me); coll.objects.link(o)
+    return o
+
+def build_prototypes():
+    leaves = m_leaves(); bark = m_simple('RV bark', '#4a3b2e', 0.85); palmleaf = leaves
+    ct = bpy.data.collections.new('RV tree protos'); cp = bpy.data.collections.new('RV palm protos')
+    k = 0
+    for kind, n in (('broad', 6), ('tall', 2), ('bush', 2)):
+        for i in range(n): make_tree(f'RV tree {kind} {i}', kind, 100 + k, leaves, bark, ct); k += 1
+    for i in range(3): make_tree(f'RV palm {i}', 'palm', 500 + i, palmleaf, bark, cp)
+    return ct, cp
+
+# ------------------------------------------------------------------------------------------------ scatter (geometry nodes)
+def add_scatter(terr, ct, cp):
+    ng = bpy.data.node_groups.new('RV scatter', 'GeometryNodeTree')
+    ng.interface.new_socket('Geometry', in_out='INPUT', socket_type='NodeSocketGeometry'); ng.interface.new_socket('Geometry', in_out='OUTPUT', socket_type='NodeSocketGeometry')
+    N = ng.nodes; L = ng.links.new; gi = N.new('NodeGroupInput'); go = N.new('NodeGroupOutput'); join = N.new('GeometryNodeJoinGeometry')
+    L(gi.outputs[0], join.inputs[0])
+    for att, coll, seed, smin, smax in (('tdens', ct, 3, 0.75, 1.3), ('pdens', cp, 9, 0.85, 1.2)):
+        na = N.new('GeometryNodeInputNamedAttribute'); na.data_type = 'FLOAT'; na.inputs['Name'].default_value = att
+        dp = N.new('GeometryNodeDistributePointsOnFaces'); dp.distribute_method = 'RANDOM'; dp.inputs['Seed'].default_value = seed
+        L(gi.outputs[0], dp.inputs['Mesh']); L(na.outputs[0] if na.outputs[0].enabled else [s for s in na.outputs if s.enabled][0], dp.inputs['Density'])
+        ci = N.new('GeometryNodeCollectionInfo'); ci.inputs['Collection'].default_value = coll; ci.inputs['Separate Children'].default_value = True; ci.inputs['Reset Children'].default_value = True
+        rv = N.new('FunctionNodeRandomValue'); rv.data_type = 'FLOAT_VECTOR'
+        mins = [s for s in rv.inputs if s.name == 'Min' and s.enabled]; maxs = [s for s in rv.inputs if s.name == 'Max' and s.enabled]
+        mins[0].default_value = (0, 0, 0); maxs[0].default_value = (0, 0, 2 * math.pi); rv.inputs['Seed'].default_value = seed + 1
+        e2r = N.new('FunctionNodeEulerToRotation'); L([s for s in rv.outputs if s.enabled][0], e2r.inputs[0])
+        rs = N.new('FunctionNodeRandomValue'); rs.data_type = 'FLOAT'
+        [s for s in rs.inputs if s.name == 'Min' and s.enabled][0].default_value = smin; [s for s in rs.inputs if s.name == 'Max' and s.enabled][0].default_value = smax; rs.inputs['Seed'].default_value = seed + 2
+        ri = N.new('FunctionNodeRandomValue'); ri.data_type = 'INT'
+        [s for s in ri.inputs if s.name == 'Min' and s.enabled][0].default_value = 0; [s for s in ri.inputs if s.name == 'Max' and s.enabled][0].default_value = 99; ri.inputs['Seed'].default_value = seed + 3
+        ip = N.new('GeometryNodeInstanceOnPoints'); L(dp.outputs['Points'], ip.inputs['Points']); L(ci.outputs[0], ip.inputs['Instance'])
+        ip.inputs['Pick Instance'].default_value = True; L([s for s in ri.outputs if s.enabled][0], ip.inputs['Instance Index'])
+        L(e2r.outputs[0], ip.inputs['Rotation']); L([s for s in rs.outputs if s.enabled][0], ip.inputs['Scale'])
+        L(ip.outputs[0], join.inputs[0])
+    L(join.outputs[0], go.inputs[0])
+    md = terr.modifiers.new('RV scatter', 'NODES'); md.node_group = ng
+
+def build_boats(coll):
+    wood = m_simple('RV boat wood', '#5a3a22', 0.7); canopy = m_simple('RV boat canopy', '#6d5a3c', 0.9); paint = m_simple('RV boat paint', '#2d5d6a', 0.6)
+    for i, (x, y, az, L_, cov) in enumerate(((210, -330, 15, 8.5, True), (-420, -540, -5, 7.0, False), (640, -120, 60, 9.0, True), (-80, -910, 10, 6.5, False))):
+        bm = bmesh.new(); g = bmesh.ops.create_uvsphere(bm, u_segments=16, v_segments=8, radius=1.0)
+        for v in g['verts']:
+            if v.co.z > 0: v.co.z = 0.0
+            v.co = Vector((v.co.x * L_ / 2, v.co.y * 0.85, v.co.z * 0.75 + 0.25 + 0.25 * (abs(v.co.x)) ** 4))
+        me = bpy.data.meshes.new(f'RV boat {i}'); bm.to_mesh(me); bm.free(); me.materials.append(wood if i % 2 else paint)
+        o = bpy.data.objects.new(f'RV boat {i}', me); coll.objects.link(o); o.location = (x, y, ZW - 0.3); o.rotation_euler = (0, 0, math.radians(az))
+        if cov:
+            bm = bmesh.new(); g = bmesh.ops.create_uvsphere(bm, u_segments=12, v_segments=8, radius=1.0)
+            for v in g['verts']: v.co = Vector((v.co.x * L_ * 0.18, v.co.y * 0.8, max(0.0, v.co.z) * 0.9 + 0.3))
+            me = bpy.data.meshes.new(f'RV boat cover {i}'); bm.to_mesh(me); bm.free(); me.materials.append(canopy)
+            c = bpy.data.objects.new(f'RV boat cover {i}', me); coll.objects.link(c); c.parent = o; c.location = (-L_ * 0.1, 0, 0.2)
+
+def build_water(coll):
+    bm = bmesh.new(); bmesh.ops.create_circle(bm, cap_ends=True, segments=256, radius=R_MAX * 1.02)
+    me = bpy.data.meshes.new('RV water'); bm.to_mesh(me); bm.free(); me.materials.append(m_water())
+    o = bpy.data.objects.new('RV water', me); coll.objects.link(o); o.location = (0, 0, ZW); return o
+
+# ------------------------------------------------------------------------------------------------ scene
+def setup(src):
+    bpy.ops.wm.open_mainfile(filepath=src)
+    sc = bpy.context.scene; w = sc.world; nt = w.node_tree
+    env = next(n for n in nt.nodes if n.type == 'TEX_ENVIRONMENT' and n.image and n.image.name.startswith('sky'))
+    mp = next(n for n in nt.nodes if n.type == 'MAPPING'); bg = next(n for n in nt.nodes if n.type == 'BACKGROUND')
+    SKY.update(img=env.image, rot=tuple(mp.inputs['Rotation'].default_value), strength=bg.inputs['Strength'].default_value)
+    sun = bpy.data.objects['Sun golden']
+    sd = (sun.matrix_world.to_3x3() @ Vector((0, 0, 1))).normalized(); SKY['sun'] = (sd.x, sd.y, 0.0) if False else tuple(sd)
+    im = SKY['img']; w_, h_ = im.size; px = np.empty(w_ * h_ * 4, np.float32); im.pixels.foreach_get(px); px = px.reshape(h_, w_, 4)
+    r0 = int((0.5 + 1.0 / 180) * h_); r1 = int((0.5 + 5.0 / 180) * h_); band = px[r0:r1, :, :3].reshape(-1, 3)
+    lum = band @ np.array([0.2126, 0.7152, 0.0722]); keep = lum < np.percentile(lum, 85)
+    SKY['hcol'] = tuple(float(v) for v in band[keep].mean(0)); print('haze colour', SKY['hcol'], 'sun', SKY['sun'], flush=True)
+    for o in list(bpy.data.objects):
+        if o != sun: bpy.data.objects.remove(o, do_unlink=True)
+    for c in list(bpy.data.collections): bpy.data.collections.remove(c)
+    if sun.name not in sc.collection.objects: sc.collection.objects.link(sun)
+    for n in list(nt.nodes):
+        if n not in (env, mp, bg) and n.type not in ('OUTPUT_WORLD', 'TEX_COORD'): nt.nodes.remove(n)
+    tc = next(n for n in nt.nodes if n.type == 'TEX_COORD')
+    nt.links.new(tc.outputs['Generated'], mp.inputs['Vector']); nt.links.new(mp.outputs[0], env.inputs['Vector']); nt.links.new(env.outputs['Color'], bg.inputs['Color'])
+    for m in list(bpy.data.materials): bpy.data.materials.remove(m)
+    for me in list(bpy.data.meshes): bpy.data.meshes.remove(me)
+    coll = bpy.data.collections.new('RV landscape'); sc.collection.children.link(coll)
+    ter = build_terrain(coll); ter.data.materials.append(m_terrain())
+    ct, cp = build_prototypes(); add_scatter(ter, ct, cp)
+    build_water(coll); build_boats(coll)
+    c = sc.cycles; c.device = 'CPU'; c.use_adaptive_sampling = True; c.adaptive_threshold = 0.02; c.use_denoising = True
+    try: c.denoiser = 'OPENIMAGEDENOISE'
+    except Exception: pass
+    c.max_bounces = 4; c.diffuse_bounces = 2; c.glossy_bounces = 2; c.transmission_bounces = 2; c.transparent_max_bounces = 4; c.sample_clamp_indirect = 8.0
+    sc.render.film_transparent = True; sc.render.threads_mode = 'FIXED'; sc.render.threads = 4
+    return sc
+
+def pano_camera(sc, width):
+    cd = bpy.data.cameras.new('RV pano'); cd.type = 'PANO'
+    try: cd.panorama_type = 'EQUIRECTANGULAR'
+    except Exception: cd.cycles.panorama_type = 'EQUIRECTANGULAR'
+    cd.latitude_min = math.radians(LAT0); cd.latitude_max = math.radians(LAT1); cd.clip_start = 0.5; cd.clip_end = 60000
+    cam = bpy.data.objects.new('RV pano', cd); sc.collection.objects.link(cam); sc.camera = cam; cam.rotation_euler = (math.pi / 2, 0, -math.pi / 2)
+    sc.render.resolution_x = width; sc.render.resolution_y = int(round(width * (LAT1 - LAT0) / 360.0)); sc.render.resolution_percentage = 100
+    return cam
+
+def persp_camera(sc, az, pitch, lens, res=(1280, 800)):
+    cd = bpy.data.cameras.new('RV persp'); cd.lens = lens; cd.clip_start = 0.5; cd.clip_end = 60000
+    cam = bpy.data.objects.new('RV persp', cd); sc.collection.objects.link(cam); sc.camera = cam
+    cam.rotation_euler = (math.radians(90 + pitch), 0, math.radians(az - 90)); sc.render.resolution_x, sc.render.resolution_y = res
+    return cam
+
+def main(argv):
+    src, out = argv[0], argv[1]; width = int(argv[2]) if len(argv) > 2 else 7168; spp = int(argv[3]) if len(argv) > 3 else 64
+    sc = setup(src); sc.cycles.samples = spp
+    for a in argv[4:]:
+        if a.startswith('persp:'):
+            az, pitch, lens, path = a[6:].split(','); persp_camera(sc, float(az), float(pitch), float(lens))
+            sc.render.film_transparent = False
+            sc.render.image_settings.file_format = 'JPEG'; sc.render.filepath = path; bpy.ops.render.render(write_still=True); print('wrote', path, flush=True)
+            sc.render.film_transparent = True
+    if out != '-':
+        pano_camera(sc, width)
+        st = sc.render.image_settings; st.file_format = 'OPEN_EXR'; st.color_depth = '16'; st.exr_codec = 'ZIP'; st.color_mode = 'RGBA'
+        sc.render.filepath = out; bpy.ops.render.render(write_still=True); print('wrote', out, flush=True)
+    if os.environ.get('RV_SAVE'): bpy.ops.wm.save_as_mainfile(filepath=os.environ['RV_SAVE'])
+
+if __name__ == '__main__':
+    main(sys.argv[1:])
