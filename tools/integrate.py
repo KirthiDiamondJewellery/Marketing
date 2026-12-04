@@ -465,7 +465,7 @@ def step_door_leaf_heights(log):
         me = lin.evaluated_get(dg).to_mesh(); mw = lin.matrix_world; n3 = mw.to_3x3().inverted().transposed(); head = None
         for f in me.polygons:
             nz = (n3 @ f.normal).normalized().z; c = mw @ f.center
-            if nz < -0.9 and c.z > hi.z - 0.005 and lo.x - 0.05 <= c.x <= hi.x + 0.05 and lo.y - 0.05 <= c.y <= hi.y + 0.05:
+            if nz < -0.9 and c.z > max(1.8, hi.z - 0.005):              # the head soffit anywhere on the lining (leaves may stand open)
                 head = c.z if head is None else min(head, c.z)
         lin.evaluated_get(dg).to_mesh_clear()
         if head is None: rep['skipped'].append(dict(door=r.name, why='no lining head found above the leaf')); continue
