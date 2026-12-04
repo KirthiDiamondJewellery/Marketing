@@ -174,60 +174,75 @@ def _motif_image(name, variant, N_=256):
     px = np.ones((N_, N_, 4), np.float32); px[..., 0] = px[..., 1] = px[..., 2] = mask
     im.pixels.foreach_set(px.ravel()); im.pack(); return im
 
-def _mat_print(name, ground_hex, ink_hex, variant, repeat=0.085, kind='cotton'):
-    """hand block-printed cotton/linen: ground colour with a small repeating motif in ink, fine weave bump"""
+def _mat_print(name, ground_hex, ink_hex, variant, repeat=0.085, kind='cotton', ink2_hex=None, variant2=None, stitch_bump=0.0):
+    """hand block-printed cotton: ground + motif in ink with uneven ink density, a slightly misregistered second impression
+    (ink2 / variant2, offset ~1.5 mm), fine weave bump; stitch_bump > 0 raises the motif (kantha running stitch)"""
     m = bpy.data.materials.get(name)
     if m: return m
     m = bpy.data.materials.new(name); m.use_nodes = True; nt = m.node_tree; N = nt.nodes.new; L = nt.links.new; p = _principled(m)
-    tc = N('ShaderNodeTexCoord'); mp = N('ShaderNodeMapping'); mp.inputs['Scale'].default_value = (1 / repeat, 1 / repeat, 1); L(tc.outputs['UV'], mp.inputs['Vector'])
-    t = N('ShaderNodeTexImage'); t.image = _motif_image(PFX + 'motif ' + variant, variant); L(mp.outputs['Vector'], t.inputs['Vector'])
-    ma = N('ShaderNodeMath'); ma.operation = 'MULTIPLY'; ma.inputs[1].default_value = 0.9; L(t.outputs['Color'], ma.inputs[0])
-    mx = N('ShaderNodeMix'); mx.data_type = 'RGBA'; L(ma.outputs[0], mx.inputs[0]); mx.inputs[6].default_value = (*_srgb2lin(ground_hex), 1); mx.inputs[7].default_value = (*_srgb2lin(ink_hex), 1)
-    # weave: fine noise in base + bump
+    tc = N('ShaderNodeTexCoord')
+    def layer(var, off, rep):
+        mp = N('ShaderNodeMapping'); mp.inputs['Scale'].default_value = (1 / rep, 1 / rep, 1); mp.inputs['Location'].default_value = (off[0], off[1], 0); L(tc.outputs['UV'], mp.inputs['Vector'])
+        t = N('ShaderNodeTexImage'); t.image = _motif_image(PFX + 'motif ' + var, var); t.interpolation = 'Cubic'; L(mp.outputs['Vector'], t.inputs['Vector']); return t.outputs['Color']
+    # ink density: blotchy hand pressure (0.65..1)
+    ib = N('ShaderNodeTexNoise'); ib.inputs['Scale'].default_value = 1.0 / (repeat * 0.6); ib.inputs['Detail'].default_value = 4.0; L(tc.outputs['UV'], ib.inputs['Vector'])
+    dn = N('ShaderNodeMapRange'); dn.inputs['To Min'].default_value = 0.62; dn.inputs['To Max'].default_value = 1.0; L(ib.outputs['Fac'], dn.inputs['Value'])
+    a = N('ShaderNodeMath'); a.operation = 'MULTIPLY'; L(layer(variant, (0, 0), repeat), a.inputs[0]); L(dn.outputs[0], a.inputs[1])
+    col = N('ShaderNodeMix'); col.data_type = 'RGBA'; L(a.outputs[0], col.inputs[0]); col.inputs[6].default_value = (*_srgb2lin(ground_hex), 1); col.inputs[7].default_value = (*_srgb2lin(ink_hex), 1)
+    out = col.outputs[2]
+    if ink2_hex:
+        b2 = N('ShaderNodeMath'); b2.operation = 'MULTIPLY'; L(layer(variant2 or variant, (0.012, 0.009) if variant2 is None else (0.5, 0.5), repeat), b2.inputs[0]); L(dn.outputs[0], b2.inputs[1])
+        c2 = N('ShaderNodeMix'); c2.data_type = 'RGBA'; L(b2.outputs[0], c2.inputs[0]); L(out, c2.inputs[6]); c2.inputs[7].default_value = (*_srgb2lin(ink2_hex), 1); out = c2.outputs[2]
     w = N('ShaderNodeTexNoise'); w.inputs['Scale'].default_value = 900.0; w.inputs['Detail'].default_value = 1.0; L(tc.outputs['UV'], w.inputs['Vector'])
     mr = N('ShaderNodeMapRange'); mr.inputs['To Min'].default_value = 0.9; mr.inputs['To Max'].default_value = 1.05; L(w.outputs['Fac'], mr.inputs['Value'])
-    vm = N('ShaderNodeVectorMath'); vm.operation = 'SCALE'; L(mx.outputs[2], vm.inputs[0]); L(mr.outputs[0], vm.inputs['Scale']); L(vm.outputs['Vector'], p.inputs['Base Color'])
-    b = N('ShaderNodeBump'); b.inputs['Strength'].default_value = 0.35; b.inputs['Distance'].default_value = 0.0008; L(w.outputs['Fac'], b.inputs['Height']); L(b.outputs['Normal'], p.inputs['Normal'])
+    vm = N('ShaderNodeVectorMath'); vm.operation = 'SCALE'; L(out, vm.inputs[0]); L(mr.outputs[0], vm.inputs['Scale']); L(vm.outputs['Vector'], p.inputs['Base Color'])
+    h = w.outputs['Fac']
+    if stitch_bump > 0:
+        hs = N('ShaderNodeMath'); hs.operation = 'MULTIPLY_ADD'; hs.inputs[1].default_value = stitch_bump; L(a.outputs[0], hs.inputs[0]); L(w.outputs['Fac'], hs.inputs[2]); h = hs.outputs[0]
+    b = N('ShaderNodeBump'); b.inputs['Strength'].default_value = 0.45; b.inputs['Distance'].default_value = 0.001; L(h, b.inputs['Height']); L(b.outputs['Normal'], p.inputs['Normal'])
     p.inputs['Roughness'].default_value = 0.9; p.inputs['Sheen Weight'].default_value = 0.3; p.inputs['Sheen Roughness'].default_value = 0.5; p.inputs['Specular IOR Level'].default_value = 0.3
     return m
 
 def _mat_teak_antique():
+    """old teak #6b4423-#7a4d2a: scan grain luminance re-coloured to the target, per-board tone, AO grime in carving and joints, waxed satin 0.45-0.6"""
     m = bpy.data.materials.get(PFX + 'teak antique')
     if m: return m
-    # 'Wood trunk' is box-mapped in object space and needs no vertex attributes (the carved-teak materials multiply by a cavity attribute)
-    m = _mat_copy(['Wood trunk', 'Baths teak', 'Wood #8a5a33'], PFX + 'teak antique', fallback=('#6a4326', 0.5, 0.0))
-    # darken / warm a touch and add wear: multiply base by a slow noise (patina), raise roughness (oiled, not lacquered)
+    m = _mat_copy(['Wood trunk', 'Baths teak', 'Wood #8a5a33'], PFX + 'teak antique', fallback=('#74492a', 0.5, 0.0))
     nt = m.node_tree; p = _principled(m); N = nt.nodes.new; L = nt.links.new
-    tc = N('ShaderNodeTexCoord'); nz = N('ShaderNodeTexNoise'); nz.inputs['Scale'].default_value = 6.0; nz.inputs['Detail'].default_value = 3.0; L(tc.outputs['Object'], nz.inputs['Vector'])
-    mr = N('ShaderNodeMapRange'); mr.inputs['To Min'].default_value = 0.40; mr.inputs['To Max'].default_value = 0.52; L(nz.outputs['Fac'], mr.inputs['Value'])
-    hs = N('ShaderNodeHueSaturation'); hs.inputs['Hue'].default_value = 0.485; hs.inputs['Saturation'].default_value = 1.05; hs.inputs['Value'].default_value = 1.0
-    if p.inputs['Base Color'].links: L(p.inputs['Base Color'].links[0].from_socket, hs.inputs['Color'])
-    else: hs.inputs['Color'].default_value = p.inputs['Base Color'].default_value
-    vm = N('ShaderNodeVectorMath'); vm.operation = 'SCALE'; L(hs.outputs['Color'], vm.inputs[0])
-    at = N('ShaderNodeAttribute'); at.attribute_name = 'v8_board'; ab = N('ShaderNodeMapRange'); ab.inputs['To Min'].default_value = 0.84; ab.inputs['To Max'].default_value = 1.12; L(at.outputs['Fac'], ab.inputs['Value'])
-    ao = N('ShaderNodeAmbientOcclusion'); ao.inputs['Distance'].default_value = 0.015; ao.samples = 8
-    ag = N('ShaderNodeMapRange'); ag.inputs['To Min'].default_value = 0.45; ag.inputs['To Max'].default_value = 1.0; L(ao.outputs['AO'], ag.inputs['Value'])
-    f1 = N('ShaderNodeMath'); f1.operation = 'MULTIPLY'; L(mr.outputs[0], f1.inputs[0]); L(ab.outputs[0], f1.inputs[1])
-    f2 = N('ShaderNodeMath'); f2.operation = 'MULTIPLY'; L(f1.outputs[0], f2.inputs[0]); L(ag.outputs[0], f2.inputs[1])
-    L(f2.outputs[0], vm.inputs['Scale']); L(vm.outputs['Vector'], p.inputs['Base Color'])
-    # satin oil finish with roughness variation (worn, handled areas a little glossier)
-    rn = N('ShaderNodeTexNoise'); rn.inputs['Scale'].default_value = 14.0; rn.inputs['Detail'].default_value = 4.0; L(tc.outputs['Object'], rn.inputs['Vector'])
-    rr = N('ShaderNodeMapRange'); rr.inputs['To Min'].default_value = 0.38; rr.inputs['To Max'].default_value = 0.62; L(rn.outputs['Fac'], rr.inputs['Value']); L(rr.outputs[0], p.inputs['Roughness'])
-    try: p.inputs['Coat Weight'].default_value = 0.08
+    tc = N('ShaderNodeTexCoord')
+    src = p.inputs['Base Color'].links[0].from_socket if p.inputs['Base Color'].links else None
+    g = N('ShaderNodeMapRange'); g.inputs['From Min'].default_value = 0.15; g.inputs['From Max'].default_value = 0.65; g.inputs['To Min'].default_value = 0.72; g.inputs['To Max'].default_value = 1.18
+    if src is not None:
+        bw = N('ShaderNodeRGBToBW'); L(src, bw.inputs['Color']); L(bw.outputs[0], g.inputs['Value'])
+    else: g.inputs['Value'].default_value = 0.4
+    at = N('ShaderNodeAttribute'); at.attribute_name = 'v8_board'; ab = N('ShaderNodeMapRange'); ab.inputs['To Min'].default_value = 0.86; ab.inputs['To Max'].default_value = 1.10; L(at.outputs['Fac'], ab.inputs['Value'])
+    ao = N('ShaderNodeAmbientOcclusion'); ao.inputs['Distance'].default_value = 0.03; ao.samples = 8
+    ag = N('ShaderNodeMapRange'); ag.inputs['To Min'].default_value = 0.38; ag.inputs['To Max'].default_value = 1.0; L(ao.outputs['AO'], ag.inputs['Value'])
+    nz = N('ShaderNodeTexNoise'); nz.inputs['Scale'].default_value = 6.0; nz.inputs['Detail'].default_value = 3.0; L(tc.outputs['Object'], nz.inputs['Vector'])
+    pt = N('ShaderNodeMapRange'); pt.inputs['To Min'].default_value = 0.88; pt.inputs['To Max'].default_value = 1.06; L(nz.outputs['Fac'], pt.inputs['Value'])
+    f = g.outputs[0]
+    for s in (ab.outputs[0], ag.outputs[0], pt.outputs[0]):
+        mm = N('ShaderNodeMath'); mm.operation = 'MULTIPLY'; L(f, mm.inputs[0]); L(s, mm.inputs[1]); f = mm.outputs[0]
+    vm = N('ShaderNodeVectorMath'); vm.operation = 'SCALE'; vm.inputs[0].default_value = _srgb2lin('#74492a'); L(f, vm.inputs['Scale']); L(vm.outputs['Vector'], p.inputs['Base Color'])
+    rn = N('ShaderNodeTexNoise'); rn.inputs['Scale'].default_value = 11.0; rn.inputs['Detail'].default_value = 4.0; L(tc.outputs['Object'], rn.inputs['Vector'])
+    rr = N('ShaderNodeMapRange'); rr.inputs['To Min'].default_value = 0.45; rr.inputs['To Max'].default_value = 0.62; L(rn.outputs['Fac'], rr.inputs['Value']); L(rr.outputs[0], p.inputs['Roughness'])
+    try: p.inputs['Coat Weight'].default_value = 0.0; p.inputs['Specular IOR Level'].default_value = 0.35
     except Exception: pass
     return m
 
 def _mat_brass():
-    """antique brass, not mirror gold: shared 'Antique brass' if another package created it, else our own with patina and roughness variation"""
+    """antique brass, not mirror gold: shared 'Antique brass' if another package created it, else ours: oxidised in recesses (AO), rubbed brighter on high points"""
     m = bpy.data.materials.get('Antique brass') or bpy.data.materials.get(PFX + 'antique brass')
     if m: return m
     m = bpy.data.materials.new(PFX + 'antique brass'); m.use_nodes = True; nt = m.node_tree; N = nt.nodes.new; L = nt.links.new; p = _principled(m)
-    tc = N('ShaderNodeTexCoord'); nz = N('ShaderNodeTexNoise'); nz.inputs['Scale'].default_value = 35.0; nz.inputs['Detail'].default_value = 6.0; L(tc.outputs['Object'], nz.inputs['Vector'])
-    cr = N('ShaderNodeValToRGB'); L(nz.outputs['Fac'], cr.inputs['Fac'])
-    cr.color_ramp.elements[0].position = 0.35; cr.color_ramp.elements[0].color = (*_srgb2lin('#5e4a2a'), 1)        # darkened, oxidised
-    cr.color_ramp.elements[1].position = 0.7; cr.color_ramp.elements[1].color = (*_srgb2lin('#b08a4a'), 1)         # rubbed brass
-    L(cr.outputs['Color'], p.inputs['Base Color']); p.inputs['Metallic'].default_value = 1.0
-    rr = N('ShaderNodeMapRange'); rr.inputs['To Min'].default_value = 0.55; rr.inputs['To Max'].default_value = 0.3; L(nz.outputs['Fac'], rr.inputs['Value']); L(rr.outputs[0], p.inputs['Roughness'])
+    tc = N('ShaderNodeTexCoord'); nz = N('ShaderNodeTexNoise'); nz.inputs['Scale'].default_value = 60.0; nz.inputs['Detail'].default_value = 6.0; L(tc.outputs['Object'], nz.inputs['Vector'])
+    ao = N('ShaderNodeAmbientOcclusion'); ao.inputs['Distance'].default_value = 0.01; ao.samples = 8
+    mix = N('ShaderNodeMath'); mix.operation = 'MULTIPLY'; L(nz.outputs['Fac'], mix.inputs[0]); L(ao.outputs['AO'], mix.inputs[1])
+    cr = N('ShaderNodeValToRGB'); L(mix.outputs[0], cr.inputs['Fac'])
+    cr.color_ramp.elements[0].position = 0.2; cr.color_ramp.elements[0].color = (*_srgb2lin('#3e3020'), 1)
+    cr.color_ramp.elements[1].position = 0.75; cr.color_ramp.elements[1].color = (*_srgb2lin('#9c7a42'), 1)
+    L(cr.outputs['Color'], p.inputs['Base Color']); p.inputs['Metallic'].default_value = 0.9
+    rr = N('ShaderNodeMapRange'); rr.inputs['To Min'].default_value = 0.62; rr.inputs['To Max'].default_value = 0.35; L(mix.outputs[0], rr.inputs['Value']); L(rr.outputs[0], p.inputs['Roughness'])
     return m
 
 # ------------------------------------------------------------------------------------------------ mesh helpers
@@ -334,40 +349,64 @@ def _bvh_local(objs):
         off = len(V); V += [tuple(c.matrix_local @ v.co) for v in c.data.vertices]; F += [tuple(off + i for i in p.vertices) for p in c.data.polygons]
     return BVHTree.FromPolygons(V, F)
 
-def _simulate_throw(name, colliders, x0, x1, yc, width, z, mat, frames=80):
-    """cloth-simulated folded throw: a strip (x0..x1 along X, `width` along Y) dropped from height z onto the collider objects.
-    Returns the mesh object (modifiers applied, 5 mm thick, straight stripe UVs: V runs along the drape)."""
-    nx, ny = 48, 18
-    bm = bmesh.new(); grid = []
+def _simulate_throw(name, colliders, x0, x1, yc, width, z, mat, frames=100, yaw=0.0):
+    """cloth-simulated woven throw (folded in thirds, ~5 mm): a strip x0..x1 along X, `width` along Y, turned `yaw` in plan, dropped from z onto the colliders.
+    Soft bending so it folds over the arm crown, high friction so it stays; a little initial ripple seeds natural folds. V runs along the drape (stripes across)."""
+    nx, ny = 64, 30; cx = (x0 + x1) / 2
+    bm = bmesh.new(); grid = []; R = Matrix.Rotation(yaw, 3, 'Z'); rng = np.random.default_rng(17)
+    ph = rng.uniform(0, 6.28, 3)
     for i in range(nx + 1):
         row = []
         for j in range(ny + 1):
-            row.append(bm.verts.new((x0 + (x1 - x0) * i / nx, yc - width / 2 + width * j / ny, z)))
+            u = i / nx; v = j / ny
+            p = Vector((x0 + (x1 - x0) * u - cx, -width / 2 + width * v, 0.0))
+            p.z = 0.012 * math.sin(6.0 * u + ph[0]) * math.sin(3.0 * v + ph[1]) + 0.006 * math.sin(13 * u + 5 * v + ph[2])
+            row.append(bm.verts.new(R @ p + Vector((cx, yc, z))))
         grid.append(row)
     for i in range(nx):
         for j in range(ny): bm.faces.new((grid[i][j], grid[i + 1][j], grid[i + 1][j + 1], grid[i][j + 1]))
-    uv = bm.loops.layers.uv.new('UVMap')
+    uv = bm.loops.layers.uv.new('UVMap'); idx = {grid[i][j]: (i, j) for i in range(nx + 1) for j in range(ny + 1)}
     for f in bm.faces:
-        for l in f.loops: l[uv].uv = (l.vert.co.y - (yc - width / 2), l.vert.co.x - x0)     # U across the throw, V along it (stripes run across)
+        for l in f.loops: i, j = idx[l.vert]; l[uv].uv = (width * j / ny, (x1 - x0) * i / nx)
     me = bpy.data.meshes.new(name); bm.to_mesh(me); bm.free()
     o = bpy.data.objects.new(name, me); bpy.context.scene.collection.objects.link(o); me.materials.append(mat)
     for f in me.polygons: f.use_smooth = True
+    # temporary floor so nothing can fall away if it slips off the arm
+    fme = bpy.data.meshes.new('_v8_floor'); fme.from_pydata([(-5, -5, 0.0), (5, -5, 0.0), (5, 5, 0.0), (-5, 5, 0.0)], [], [(0, 1, 2, 3)])
+    flo = bpy.data.objects.new('_v8_floor', fme); bpy.context.scene.collection.objects.link(flo); flo.matrix_world = colliders[0].parent.matrix_world if colliders and colliders[0].parent else Matrix.Identity(4)
+    colliders = list(colliders) + [flo]
     cols = []
     for c in colliders:
-        m = c.modifiers.new('v8_collision', 'COLLISION'); c.collision.thickness_outer = 0.004; c.collision.cloth_friction = 40.0; c.collision.damping = 0.6; cols.append(c)
+        c.modifiers.new('v8_collision', 'COLLISION'); c.collision.thickness_outer = 0.004; c.collision.cloth_friction = 40.0; c.collision.damping = 0.6; cols.append(c)
     cl = o.modifiers.new('cloth', 'CLOTH'); s = cl.settings
-    s.quality = 8; s.mass = 0.45; s.air_damping = 3.0
+    s.quality = 12; s.mass = 0.4; s.air_damping = 3.0; s.bending_stiffness = 0.15
     cl.collision_settings.distance_min = 0.004; cl.collision_settings.friction = 40.0; cl.collision_settings.use_self_collision = False
     cl.point_cache.frame_start = 1; cl.point_cache.frame_end = frames
     sc = bpy.context.scene; f0 = sc.frame_current
     for f in range(1, frames + 1): sc.frame_set(f)
-    dg = bpy.context.evaluated_depsgraph_get(); ev = o.evaluated_get(dg); nm = bpy.data.meshes.new_from_object(ev)
-    sc.frame_set(f0)
+    dg = bpy.context.evaluated_depsgraph_get(); nm = bpy.data.meshes.new_from_object(o.evaluated_get(dg)); sc.frame_set(f0)
     o.modifiers.clear(); old = o.data; o.data = nm; nm.name = name; bpy.data.meshes.remove(old)
     for c in cols:
         for m in [m for m in c.modifiers if m.name == 'v8_collision']: c.modifiers.remove(m)
-    # thickness (woven throw folded in thirds ~ 5 mm) and soft shading
-    bm = bmesh.new(); bm.from_mesh(o.data); bmesh.ops.solidify(bm, geom=list(bm.faces), thickness=0.005); bm.to_mesh(o.data); bm.free()
+    bpy.data.objects.remove(flo, do_unlink=True); bpy.data.meshes.remove(fme)
+    bm = bmesh.new(); bm.from_mesh(o.data)
+    for _ in range(2):                                                          # pull any stray simulated vertex back to its neighbours
+        for v in bm.verts:
+            nb = [e.other_vert(v).co for e in v.link_edges]
+            if nb:
+                avg = sum(nb, Vector()) / len(nb)
+                if (v.co - avg).length > 0.04: v.co = avg
+    bmesh.ops.smooth_vert(bm, verts=bm.verts, factor=0.5, use_axis_x=True, use_axis_y=True, use_axis_z=True)
+    bmesh.ops.subdivide_edges(bm, edges=bm.edges, cuts=1, use_grid_fill=True, smooth=1.0)
+    def _declip(th):
+        for _ in range(3):
+            for v in bm.verts:
+                nb = [e.other_vert(v).co for e in v.link_edges]
+                if nb:
+                    avg = sum(nb, Vector()) / len(nb)
+                    if (v.co - avg).length > th: v.co = avg
+    _declip(0.03)
+    bmesh.ops.solidify(bm, geom=list(bm.faces), thickness=0.005); _declip(0.03); bm.to_mesh(o.data); bm.free()
     for f in o.data.polygons: f.use_smooth = True
     return o
 
@@ -387,52 +426,65 @@ def _fringe(o, xend_world_sign, length=0.03, mat=None):
                 p0 = a + Vector((0, 0.004 * k, 0)); _add_cyl(parts, 0.0018, 0.0012, length, p0 + d * length / 2, segs=5, rot=d.to_track_quat('Z', 'Y').to_matrix())
     return _mesh_obj(o.name + '_fringe', _merge(parts), mat or o.data.materials[0], 60) if parts else None
 
-def build_sofa(center, rotz, width=1.9, depth=1.0):
+def build_sofa(center, rotz, width=2.35, depth=1.0, arm_k=0.74):
+    """deep cream boucle sofa: builder sofa (2 seats under 2 backs), arms slimmed to ~19 cm with a tighter roll, closed upholstered base,
+    teak plinth recessed 20 mm inside the upholstered bottom outline, cloth-simmed throw over the +X arm, three plump printed cushions"""
     import seating
     cream = _mat_boucle(PFX + 'boucle cream e9e1d3', '#e9e1d3')
-    root = seating.make_sofa(PFX + 'Sofa', width=width, depth=depth, style='boucle', color='#e9e1d3', seats=3, scatter=None, throw_color=None)
+    root = seating.make_sofa(PFX + 'Sofa', width=width, depth=depth, style='boucle', color='#e9e1d3', seats=2, scatter=None, throw_color=None)
     W, D = width, depth; aw, foot, deck, seat_t, bt, ah = 0.27, 0.055, 0.265, 0.17, 0.17, 0.62; IW = W - 2 * aw
-    dz = 0.015                                         # raise the upholstery onto a 70 mm plinth
-    kids = list(root.children)
-    for c in kids:
+    dz = 0.015
+    for c in list(root.children):
         if c.name.endswith('_feet'): bpy.data.objects.remove(c, do_unlink=True); continue
-        if c.type == 'MESH':
-            c.data.materials.clear(); c.data.materials.append(cream); c.location.z += dz
+        if c.type == 'MESH': c.data.materials.clear(); c.data.materials.append(cream); c.location.z += dz
     up = next(c for c in root.children if c.name.endswith('_upholstery'))
-    # the builder's seat deck is an open shell (top + front only) that stops short of the arms: remove it, build a closed base block instead
-    deck_isl = []
+    xin = IW / 2 + 0.006                                                        # inner face of each arm
+    deck_isl = []; nar = 0
     for isl in _mesh_islands(up):
         P = np.array([up.data.vertices[i].co for i in isl])
-        if P[:, 2].max() < deck + 0.004 and P[:, 2].min() > foot - 0.004 and P[:, 0].max() - P[:, 0].min() > IW: deck_isl += isl
+        if P[:, 2].max() < deck + 0.004 and P[:, 2].min() > foot - 0.004 and P[:, 0].max() - P[:, 0].min() > IW: deck_isl += isl; continue
+        for sd in (-1, 1):                                                      # slim the arm islands toward their inner face
+            if (sd > 0 and P[:, 0].min() > IW / 2 - 0.02) or (sd < 0 and P[:, 0].max() < -IW / 2 + 0.02):
+                for i in isl:
+                    v = up.data.vertices[i]; v.co.x = sd * xin + (v.co.x - sd * xin) * arm_k
+                nar += 1
+    LOG['notes'].append(f'sofa: {nar} arm pieces slimmed x{arm_k}; overall length {IW + 2 * (0.006 + (aw - 0.012) * arm_k):.3f} m')
     if deck_isl: _delete_verts(up, deck_isl)
-    else: LOG['notes'].append('sofa deck island not found; base block added in front of it')
-    base = []; y_front = -D / 2 + 0.012 + 0.012; y_back = D / 2 - 0.03; hb = deck - foot
+    base = []; y_front = -D / 2 + 0.024; y_back = D / 2 - 0.03; hb = deck - foot
     _add_box(base, (IW + 0.03, y_back - y_front, hb), (0, (y_front + y_back) / 2, foot + dz + hb / 2), bevel=0.022, segs=4)
-    for z in (foot + dz + hb - 0.012, foot + dz + 0.012):                               # welts along the front top and bottom edges
+    for z in (foot + dz + hb - 0.012, foot + dz + 0.012):
         _add_cyl(base, 0.004, 0.004, IW - 0.02, (0, y_front + 0.004, z), segs=8, rot=Matrix.Rotation(math.pi / 2, 3, 'Y'))
     bo = _mesh_obj(PFX + 'Sofa_base', _merge(base), cream, 50); _parent(root, bo)
-    # continuous teak plinth under arms and base: 70 mm, recessed 20 mm, 2 mm bevel
-    teak = _mat_copy(['seat_wood_6e4528', 'cg_wood_6e4528_teak_veneer', 'Wood #6a4326', 'Door teak'], PFX + 'teak oiled', fallback=('#6e4528', 0.5, 0.0))
-    pl = []; _add_box(pl, (W - 0.04, D - 0.04, foot + dz), (0, 0, (foot + dz) / 2), bevel=0.002, segs=2)
-    po = _mesh_obj(PFX + 'Sofa_plinth', _merge(pl), teak, 30); _parent(root, po)
     bpy.context.view_layer.update()
-    # plump scatter cushions leaning on the back: rust kantha 60, olive block print 50, ivory/rust buti lumbar 35x55 (piped)
-    backs = [c for c in root.children if c.type == 'MESH' and not c.name.endswith(('_plinth',))]
+    # plinth: the bottom outline of the upholstery (verts within 12 mm of its underside), inset 20 mm on every side, 70 mm tall, 2 mm bevel
+    B = np.concatenate([np.array([c.matrix_local @ v.co for v in c.data.vertices]) for c in (up, bo)])
+    Bb = B[B[:, 2] < foot + dz + 0.012]
+    x0_, y0_ = Bb[:, 0].min() + 0.02, Bb[:, 1].min() + 0.02; x1_, y1_ = Bb[:, 0].max() - 0.02, Bb[:, 1].max() - 0.02
+    teak = _mat_copy(['seat_wood_6e4528', 'cg_wood_6e4528_teak_veneer', 'Wood #6a4326', 'Door teak'], PFX + 'teak oiled', fallback=('#6e4528', 0.5, 0.0))
+    pl = []; _add_box(pl, (x1_ - x0_, y1_ - y0_, foot + dz), ((x0_ + x1_) / 2, (y0_ + y1_) / 2, (foot + dz) / 2), bevel=0.002, segs=2)
+    po = _mesh_obj(PFX + 'Sofa_plinth', _merge(pl), teak, 30); _parent(root, po)
+    LOG['notes'].append(f'sofa plinth {x1_ - x0_:.3f} x {y1_ - y0_:.3f} m, set 20 mm inside the upholstered underside')
+    bpy.context.view_layer.update()
+    # cushions: 60 rust kantha + 50 peacock-teal block print at the +X end, 35x55 mustard lumbar at the -X end; feather-plump, sinking into seat and back
+    backs = [c for c in root.children if c.type == 'MESH' and not c.name.endswith('_plinth')]
     bvh = _bvh_local(backs); z_seat = deck + seat_t + dz
-    specs = [((0.56, 0.56, 0.16), IW / 2 - 0.30, 22, -11, 0.0, 0.015, _mat_print(PFX + 'kantha rust', '#a4462a', '#efe4d0', 'kantha', repeat=0.20)),
-             ((0.47, 0.47, 0.15), IW / 2 - 0.66, 24, -5, 0.0, 0.012, _mat_print(PFX + 'block print peacock teal jaal', '#0e6b72', '#e0ab2a', 'jaal', repeat=0.16)),
-             ((0.55, 0.35, 0.14), 0.12, 12, 4, 0.0035, 0.0, _mat_print(PFX + 'block print mustard-rust buti', '#d6a31c', '#9e3f22', 'buti', repeat=0.16))]
+    kantha = _mat_print(PFX + 'kantha rust stitched', '#a4462a', '#efe4d0', 'kantha', repeat=0.20, stitch_bump=1.2)
+    teal = _mat_print(PFX + 'dabu print peacock teal', '#0e6b72', '#e0ab2a', 'jaal', repeat=0.11, ink2_hex='#a4462a', variant2='buti')
+    must = _mat_print(PFX + 'bagru print mustard', '#d6a31c', '#8f3a20', 'buti', repeat=0.11, ink2_hex='#3d2a1c')
+    specs = [((0.60, 0.60, 0.19), IW / 2 - 0.33, 20, -12, 0.0, 0.016, kantha),
+             ((0.50, 0.50, 0.18), IW / 2 - 0.62, 23, -4, 0.0035, 0.012, teal),
+             ((0.55, 0.35, 0.16), -IW / 2 + 0.36, 13, 6, 0.0, 0.0, must)]
     placed = []
     for k, (sz, x, tilt, yaw, pipe, chop, m) in enumerate(specs):
-        p = seating._pillow(sz[0], sz[1], sz[2], 9100 + k, n=16, pinch=0.06, plump=0.5, piping=pipe, chop=chop)
-        seating._lean_pillow(bvh, p, x, z_seat + 0.006, sz, tilt=tilt, yaw=yaw, roll=(2, -3, 1)[k], press=0.03 if k < 2 else 0.015)
+        p = seating._pillow(sz[0], sz[1], sz[2], 9100 + k, n=18, pinch=0.07, plump=0.36, piping=pipe, chop=chop)
+        seating._lean_pillow(bvh, p, x, z_seat + 0.004, sz, tilt=tilt, yaw=yaw, roll=(2, -3, 1)[k], sink=0.025, press=0.035 if k < 2 else 0.02)
         ob = seating._obj(f'{PFX}Sofa_cushion{k}', [p], m); _parent(root, ob); placed.append(ob)
         bvh = _bvh_local(backs + placed)
-    # cloth-simulated throw (oatmeal handloom with rust stripes) folded over the right arm, spilling onto the seat and the outside face
+    # throw over the +X arm (opposite the lumbar), diagonal, ~30 cm down the outside face, crumpling onto the front corner of the seat
     tm = _mat_print(PFX + 'throw peacock teal handloom', '#0f6f74', '#e0ab2a', 'stripe', repeat=0.9)
-    xa = -(W / 2 - aw / 2)                                    # left arm (north end in the room); cushions sit toward the other end
+    xa = xin + (aw - 0.012) * arm_k / 2
     col = [c for c in root.children if c.type == 'MESH' and c.name.endswith(('_upholstery', '_base'))] + placed
-    th = _simulate_throw(PFX + 'Sofa_throw', col, xa - 0.36, xa + 0.58, -D / 2 + 0.30, 0.46, ah + dz + 0.05, tm)
+    th = _simulate_throw(PFX + 'Sofa_throw', col, xa - 0.56, xa + 0.40, -D / 2 + 0.27, 0.42, ah + dz + 0.05, tm, yaw=math.radians(-12))
     _parent(root, th)
     fr = _fringe(th, 1, 0.03, _mat_print(PFX + 'throw fringe', '#d3a43a', '#d3a43a', 'stripe', repeat=0.9))
     if fr: _parent(root, fr)
@@ -609,19 +661,24 @@ def _merge_keep_uv(parts):
 
 # ------------------------------------------------------------------------------------------------ 5. gallery wall: antiqued mirror, one gilt frame, Indian miniature, frame depth
 def _mat_mirror_glass():
+    """antiqued mirror: ~82% warm smoky reflectance, roughness 0.03-0.05, foxing / desilvering concentrated toward the edges (Generated coords of the glass)"""
     m = bpy.data.materials.get(PFX + 'antique mirror glass')
     if m: return m
     m = bpy.data.materials.new(PFX + 'antique mirror glass'); m.use_nodes = True; nt = m.node_tree; N = nt.nodes.new; L = nt.links.new; p = _principled(m)
-    tc = N('ShaderNodeTexCoord')
-    fox = N('ShaderNodeTexVoronoi'); fox.inputs['Scale'].default_value = 22.0; L(tc.outputs['Object'], fox.inputs['Vector'])
-    nz = N('ShaderNodeTexNoise'); nz.inputs['Scale'].default_value = 9.0; nz.inputs['Detail'].default_value = 6.0; L(tc.outputs['Object'], nz.inputs['Vector'])
-    spots = N('ShaderNodeMapRange'); spots.inputs['From Min'].default_value = 0.0; spots.inputs['From Max'].default_value = 0.12; spots.inputs['To Min'].default_value = 1.0; spots.inputs['To Max'].default_value = 0.0
-    L(fox.outputs['Distance'], spots.inputs['Value'])
-    cl = N('ShaderNodeMath'); cl.operation = 'MULTIPLY'; L(spots.outputs[0], cl.inputs[0]); g = N('ShaderNodeMath'); g.operation = 'GREATER_THAN'; g.inputs[1].default_value = 0.55; L(nz.outputs['Fac'], g.inputs[0]); L(g.outputs[0], cl.inputs[1])
-    mx = N('ShaderNodeMix'); mx.data_type = 'RGBA'; L(cl.outputs[0], mx.inputs[0]); mx.inputs[6].default_value = (*_srgb2lin('#ece3d2'), 1); mx.inputs[7].default_value = (*_srgb2lin('#7a6a52'), 1)
+    tc = N('ShaderNodeTexCoord'); sep = N('ShaderNodeSeparateXYZ'); L(tc.outputs['Generated'], sep.inputs['Vector'])
+    def edge(sock):
+        a = N('ShaderNodeMath'); a.operation = 'SUBTRACT'; a.inputs[0].default_value = 1.0; L(sock, a.inputs[1])
+        b = N('ShaderNodeMath'); b.operation = 'MINIMUM'; L(sock, b.inputs[0]); L(a.outputs[0], b.inputs[1]); return b.outputs[0]
+    e = N('ShaderNodeMath'); e.operation = 'MINIMUM'; L(edge(sep.outputs['Y']), e.inputs[0]); L(edge(sep.outputs['Z']), e.inputs[1])
+    em = N('ShaderNodeMapRange'); em.inputs['From Min'].default_value = 0.0; em.inputs['From Max'].default_value = 0.16; em.inputs['To Min'].default_value = 1.0; em.inputs['To Max'].default_value = 0.0; L(e.outputs[0], em.inputs['Value'])
+    nz = N('ShaderNodeTexNoise'); nz.inputs['Scale'].default_value = 14.0; nz.inputs['Detail'].default_value = 8.0; nz.inputs['Roughness'].default_value = 0.7; L(tc.outputs['Object'], nz.inputs['Vector'])
+    vo = N('ShaderNodeTexVoronoi'); vo.inputs['Scale'].default_value = 60.0; L(tc.outputs['Object'], vo.inputs['Vector'])
+    sp = N('ShaderNodeMapRange'); sp.inputs['From Max'].default_value = 0.08; sp.inputs['To Min'].default_value = 0.6; sp.inputs['To Max'].default_value = 0.0; L(vo.outputs['Distance'], sp.inputs['Value'])
+    f = N('ShaderNodeMath'); f.operation = 'MULTIPLY_ADD'; L(nz.outputs['Fac'], f.inputs[0]); L(em.outputs[0], f.inputs[1]); L(sp.outputs[0], f.inputs[2])
+    fc = N('ShaderNodeMapRange'); fc.inputs['From Min'].default_value = 0.35; fc.inputs['From Max'].default_value = 0.8; L(f.outputs[0], fc.inputs['Value'])
+    mx = N('ShaderNodeMix'); mx.data_type = 'RGBA'; L(fc.outputs[0], mx.inputs[0]); mx.inputs[6].default_value = (*_srgb2lin('#e9e0cc'), 1); mx.inputs[7].default_value = (*_srgb2lin('#5c4a33'), 1)
     L(mx.outputs[2], p.inputs['Base Color']); p.inputs['Metallic'].default_value = 1.0
-    rr = N('ShaderNodeMapRange'); rr.inputs['To Min'].default_value = 0.06; rr.inputs['To Max'].default_value = 0.10; L(nz.outputs['Fac'], rr.inputs['Value'])
-    ra = N('ShaderNodeMath'); ra.operation = 'MULTIPLY_ADD'; ra.inputs[1].default_value = 0.25; L(cl.outputs[0], ra.inputs[0]); L(rr.outputs[0], ra.inputs[2]); L(ra.outputs[0], p.inputs['Roughness'])
+    rr = N('ShaderNodeMapRange'); rr.inputs['To Min'].default_value = 0.03; rr.inputs['To Max'].default_value = 0.16; L(fc.outputs[0], rr.inputs['Value']); L(rr.outputs[0], p.inputs['Roughness'])
     return m
 
 def _tinted_copy(src, new, mul_hex=None, img=None, mapping=None):
@@ -646,57 +703,46 @@ def _tinted_copy(src, new, mul_hex=None, img=None, mapping=None):
         L(mxn.outputs[2], p.inputs['Base Color'])
     return m
 
-def fix_gallery():
-    # mirror: antiqued glass on the glass faces, frame toned down to aged brass, tilted 4 deg forward so it reflects the room below eye level
-    mr = _find('Living – gallery ornate_mirror_01', None)
-    if mr is not None:
-        g = _mat_mirror_glass(); fr = _tinted_copy('ornate_mirror_01', PFX + 'mirror frame aged brass', mul_hex='#8f7a5e')
-        for c in _family(mr):
-            if c.type != 'MESH': continue
-            me = c.data; Mw = c.matrix_world; R3 = Mw.to_3x3()
-            if fr: me.materials[0] = fr
-            me.materials.append(g); gi = len(me.materials) - 1
-            xs = [(Mw @ p.center).x for p in me.polygons if (R3 @ p.normal).normalized().x < -0.98]
-            if not xs: continue
-            # the glass is the largest flat sheet facing the room: the most common front x among room-facing faces (by area)
-            area = {}
-            for p in me.polygons:
-                if (R3 @ p.normal).normalized().x < -0.98: k = round((Mw @ p.center).x, 3); area[k] = area.get(k, 0) + p.area
-            kx = max(area, key=area.get); n = 0
-            for p in me.polygons:
-                if (R3 @ p.normal).normalized().x < -0.98 and abs((Mw @ p.center).x - kx) < 0.0006: p.material_index = gi; n += 1
-            # the asset's custom split normals are wavy across the glass (blurred, warped reflection): make the glass loops exactly flat
-            if me.has_custom_normals:
-                try: cn = [Vector(c.vector) for c in me.corner_normals]
-                except AttributeError: me.calc_normals_split(); cn = [Vector(l.normal) for l in me.loops]
-                for p in me.polygons:
-                    if p.material_index == gi:
-                        for li in p.loop_indices: cn[li] = p.normal.copy()
-                me.normals_split_custom_set([tuple(v) for v in cn])
-            LOG['notes'].append(f'mirror glass faces re-surfaced: {n}')
-        mn, mx = _hbounds(mr); piv = Vector((mx.x, (mn.y + mx.y) / 2, mn.z))
-        T = Matrix.Translation(piv) @ Matrix.Rotation(math.radians(-4), 4, 'Y') @ Matrix.Translation(-piv)
-        mr.matrix_world = T @ mr.matrix_world; bpy.context.view_layer.update()
-        LOG['moved'].append(dict(name=mr.name, why='antiqued glass (rough 0.06-0.10, smoky, foxing), frame toned to aged brass, top tilted 4 deg off the brick so it reflects the room, not the ceiling'))
-    # main painting: Indian miniature in the one gilt frame; frame depth 50 mm, hung 7 mm off the brick
-    f2 = _find('Living – gallery fancy_picture_frame_02', None)
+def fix_gallery(sofa_cy=1.85, base_z=0.95, gap=0.07):
+    """re-hang the brick gallery as one group centred on the sofa, lowest edges 20-25 cm above the sofa back, 7 cm gaps:
+    south: Company-School botanical (slim brass) under a block-print/kantha textile panel (teak) | centre: the Pichwai in the single gilt frame | north: arched antique mirror"""
+    import decor
+    BX = BRICK_X
+    # --- centre: Pichwai in the gilt frame (miniature canvas, 50 mm deep, 7 mm off the brick)
+    f2 = _find('Living – gallery fancy_picture_frame_02', None); py0 = sofa_cy - 0.445; py1 = sofa_cy + 0.445
     if f2 is not None:
         img = bpy.data.images.get('art_miniature_s4_a068_v1.png')
         cm = _tinted_copy('fancy_picture_frame_02_canvas', PFX + 'canvas Indian miniature', img=img, mapping=((1.4104, 0.958), (-0.2045, 0.0239))) if img else None
         mn0, mx0 = _hbounds(f2); depth0 = mx0.x - mn0.x
         for c in _family(f2):
             if c.type == 'MESH' and cm and 'canvas' in c.name: c.data.materials[0] = cm
-        s = 0.05 / max(depth0, 1e-3)
-        f2.scale.y *= s; bpy.context.view_layer.update(); mn, mx = _hbounds(f2); f2.location.x += (BRICK_X - 0.007) - mx.x; bpy.context.view_layer.update()
-        LOG['moved'].append(dict(name=f2.name, why=f'canvas swapped to an Indian miniature (art_miniature_s4); frame depth {depth0:.3f} -> 0.050 m, 7 mm off the brick (removes the dark slab)'))
-    # the two small gilt frames become dark teak so only one ornate gilt frame remains on the wall
-    tf = _tinted_copy('fancy_picture_frame_01', PFX + 'picture frame dark teak', mul_hex='#5c3d26')
+        f2.scale.y *= 0.05 / max(depth0, 1e-3); bpy.context.view_layer.update()
+        mn, mx = _hbounds(f2)
+        f2.location += Vector(((BX - 0.007) - mx.x, sofa_cy - (mn.y + mx.y) / 2, base_z - mn.z)); bpy.context.view_layer.update()
+        mn, mx = _hbounds(f2); py0, py1 = mn.y, mx.y; top = mx.z
+        LOG['moved'].append(dict(name=f2.name, why=f'Pichwai (art_miniature_s4) in the one gilt frame; 50 mm deep, 7 mm off the brick; centred on the sofa (y {sofa_cy:.2f}), bottom {base_z:.2f} m'))
+    else: top = base_z + 1.04
+    # --- remove the two near-identical English cottage landscapes
     for nm in ('Living – gallery fancy_picture_frame_01', 'Living – gallery fancy_picture_frame_01.001'):
-        o = _find(nm, None)
-        if o is None or tf is None: continue
-        for c in _family(o):
-            if c.type == 'MESH' and 'canvas' not in c.name: c.data.materials[0] = tf
-        LOG['moved'].append(dict(name=o.name, why='frame finish gilt -> dark teak (one gilt frame per wall)'))
+        _remove(_find(nm, None), 'near-duplicate European cottage landscape (review r2): replaced by two different Indian pieces')
+    # --- south column: botanical (brass) below, textile panel (teak) above, tops aligned with the Pichwai
+    colw = 0.46; cy = py0 - gap - colw / 2; h1 = 0.60; h2 = max(0.30, (top - base_z) - h1 - gap)
+    rot = -math.pi / 2                                                            # builder faces -Y with the wall at +Y -> face -X with the wall at +X
+    a1 = decor.make_art(PFX + 'Art Company School botanical', width=colw, height=h1, style='botanical', frame='brass', seed=1, glass=True)
+    a1.rotation_euler = (0, 0, rot); a1.location = (BX - 0.006, cy, base_z + h1 / 2)
+    a2 = decor.make_art(PFX + 'Art block-print kantha panel', width=colw, height=h2, style='textile', frame='teak', seed=2, glass=False)
+    a2.rotation_euler = (0, 0, rot); a2.location = (BX - 0.006, cy, base_z + h1 + gap + h2 / 2)
+    for a in (a1, a2): _created(a)
+    # --- north: new arched mirror replaces the thin-framed ornate one
+    _remove(_find('Living – gallery ornate_mirror_01', None), 'thin dark frame read weak and milky (review r2): replaced by an arched antique mirror in a 60 mm antique-brass frame')
+    gw, gh, fw = 0.42, 0.70, 0.06
+    mr = build_arched_mirror(PFX + 'Arched antique mirror', (py1 + gap + fw + gw / 2, base_z + fw), gw, gh, fw); _created(mr)
+    # generated art images: pack them so the blend stays self-contained
+    for im in bpy.data.images:
+        if im.filepath and not im.packed_file and ('gen' in im.filepath.replace('\\', '/').split('/')):
+            try: im.pack()
+            except Exception as e: LOG['notes'].append(f'could not pack {im.name}: {e!r}')
+    bpy.context.view_layer.update()
 
 # ------------------------------------------------------------------------------------------------ 6. jute rug
 def _mat_jute():
@@ -745,15 +791,40 @@ def _mat_jute():
     except Exception: pass
     return m
 
+def _mat_ajrakh():
+    """Ajrakh-style hand-block print for the hero pouf: madder-rust ground, peacock-teal trellis, mustard stars, dark outline impression"""
+    return _mat_print(PFX + 'ajrakh rust teal mustard', '#8f3420', '#0f6f74', 'jaal', repeat=0.10, ink2_hex='#e0ab2a', variant2='buti')
+
+def build_arched_mirror(name, center_yz, glass_w=0.42, glass_h=0.70, frame_w=0.06, depth=0.035, wall_x=BRICK_X):
+    """arched antique mirror on the brick (wall at +X, facing -X): flat antiqued glass, 60 mm antique-brass frame with a rounded profile, hung 8 mm off the wall"""
+    R = glass_w / 2; zs = glass_h - R
+    def loop(off):
+        r = R + off; pts = [(-r, -off)]
+        pts += [(r * math.cos(math.pi - math.pi * i / 32), zs + r * math.sin(math.pi - math.pi * i / 32)) for i in range(33)]
+        pts += [(r, -off)]; return pts
+    gl = bmesh.new(); vs = [gl.verts.new((0, y, z)) for y, z in loop(0.0)]; gl.faces.new(vs)
+    fr = bmesh.new(); prof = [(0.0, 0.0), (0.008, 0.014), (0.024, 0.030), (0.040, 0.034), (0.052, 0.026), (frame_w, 0.012), (frame_w, 0.0)]
+    rings = [[fr.verts.new((-d, y, z)) for y, z in loop(o)] for o, d in prof]
+    n = len(rings[0])
+    for a in range(len(rings) - 1):                                             # closed loop: arch + straight bottom rail
+        for i in range(n): fr.faces.new((rings[a][i], rings[a][(i + 1) % n], rings[a + 1][(i + 1) % n], rings[a + 1][i]))
+    for i in range(n): fr.faces.new((rings[-1][i], rings[0][i], rings[0][(i + 1) % n], rings[-1][(i + 1) % n]))
+    gm = _mesh_obj(name + '_glass', _merge_keep_uv([gl]), _mat_mirror_glass(), 5); fm = _mesh_obj(name + '_frame', _merge([fr]), _mat_brass(), 50)
+    # the glass sits 6 mm behind the frame face
+    for v in gm.data.vertices: v.co.x = -0.006
+    root = _root(name); _parent(root, gm, fm)
+    root.location = (wall_x - 0.008, center_yz[0], center_yz[1]); root['dims'] = (glass_w + 2 * frame_w, depth, glass_h + frame_w)
+    return root
+
 # ------------------------------------------------------------------------------------------------ layout
 LAYOUT = dict(
-    sofa=(3.94, 1.98, -math.pi / 2, 1.9, 1.0),       # centre x, y, rotation (front faces -X / west), width, depth  -> x 3.44..4.44, y 1.03..2.93
-    trunk=(2.78, 1.98, math.pi / 2),                 # long axis along y, hasp facing the sofa (east)        -> x 2.505..3.055, y 1.48..2.48
+    sofa=(3.94, 1.85, -math.pi / 2, 2.35, 1.0),      # centre x, y, rotation (front faces -X / west), builder width (arms slimmed -> 2.20 m), depth  -> y 0.75..2.95
+    trunk=(2.78, 1.85, math.pi / 2),                 # long axis along y, centred on the sofa                -> x 2.505..3.055, y 1.35..2.35
     lounge=(1.95, 1.15, math.radians(137)),          # front (-Y) turned to face the chest (north-east)
     plant=(4.13, 0.70),                              # bird of paradise beside the sofa's south end
     plant_box=(3.80, 0.47, 4.43, 0.94),              # its foliage stays inside this plan box: off the slider approach (y>=0.46), 9 cm off the sofa arm, off the brick
     side19=(1.31, 1.60),                             # teak side table + clay table lamp between the two chairs: the corner's one light
-    pouf23=(2.80, 2.74),
+    pouf23=(2.80, 2.62),                             # the room's patterned hero piece (Ajrakh), at the chest's north end
     pouf24=(2.60, 0.78),                             # teal pouf beside the planter's chair, clear of the chest
     rug11=(2.84, 1.87),
     arm13=(1.904, 2.52, math.radians(-19)),          # cane armchair: north, turned toward the chest
@@ -784,8 +855,7 @@ def apply(layout=None):
     bpy.context.view_layer.update()
     # plant: the shared potted_plant_01 is replaced by a different species in a different pot
     pl = _find('Living – Plant #22', None)
-    _remove(pl, 'duplicate of the potted_plant_01 used flat-wide; replaced by a bird of paradise in a ribbed terracotta pot (audit #20 position fix)')
-    st = build_strelitzia(lay['plant'], lay['plant_box']); _created(st)
+    _remove(pl, 'duplicate potted_plant_01; its brick corner now belongs to the client\'s driftwood lantern (v8_feature_light) and the sofa grows to 2.2 m, so no plant replaces it here')
     t19 = _find('Living – Round table #19', None); l20 = _find('Living – Table lamp #20', None)
     if t19 is not None:
         mn, mx = _hbounds(t19); c19 = ((mn.x + mx.x) / 2, (mn.y + mx.y) / 2)
@@ -812,19 +882,26 @@ def apply(layout=None):
     a13 = _find('Living – Armchair #13', None)
     if a13 is not None: _move_xy(a13, lay['arm13'][0], lay['arm13'][1], 'moved north and turned toward the chest: >= 25 cm from the lounge chair', rot=lay['arm13'][2])
     p23 = _find('Living – Pouf #23', None); p24 = _find('Living – Pouf #24', None)
-    if p23 is not None: _move_xy(p23, *lay['pouf23'], 'at the chest\'s north end')
+    if p23 is not None:
+        _move_xy(p23, *lay['pouf23'], 'at the chest\'s north end; re-covered in an Ajrakh hand-block print (the room\'s one patterned hero upholstery piece)')
+        aj = _mat_ajrakh()
+        for c in _family(p23):
+            if c.type == 'MESH':
+                for i, ms in enumerate(c.material_slots):
+                    if ms.material and 'boucle' in ms.material.name.lower(): c.material_slots[i].material = aj
     if p24 is not None: _move_xy(p24, *lay['pouf24'], 'beside the lounge chair, clear of the chest and Armchair #13 (audit #41)')
     fp = _find('Foyer – Plant #9', None)
     if fp is not None:
         fx, fy, fs = lay['foyer_plant']; fp.scale = fp.scale * fs; bpy.context.view_layer.update()
         _move_xy(fp, fx, fy, f'out of the living corridor and the entrance-door swing (hinge y 5.27, radius 0.94); scaled x{fs}')
-    fix_gallery()
+    fix_gallery(sofa_cy=lay['sofa'][1])
     LOG['notes'] += [
         'COLOUR (client: colour and clash of colours): hero colours rust #a4462a, peacock teal #0f6f74, mustard #d6a31c on the warm base (cream sofa, brick, teak, brass). '
-        'Rust: kantha cushion, rug outer border, lumbar print ink. Teal: jaal cushion, handloom throw, rug inner band, pouf #24. Mustard: lumbar cushion, throw stripes, rug pin-stripe, pouf #23. '
+        'Rust: kantha cushion, Ajrakh pouf ground, rug outer border, lumbar ink. Teal: dabu cushion, throw, rug band, pouf #24, Ajrakh trellis. Mustard: lumbar, throw stripes, rug pin-stripe, Ajrakh stars, block-print art panel. '
         'Walls, ceiling and floor are left calm; the miniature brings rani pink and leaf green.',
-        'PRINTS: the sofa stays solid cream (the v8_cane statement chairs carry the hero print). Printed accents only on cushions and the throw: hand-block buti and jaal, kantha running stitch, handloom stripe; '
-        'UV-mapped at real scale (buti sprig and jaal diamond about 6-8 cm, kantha rows 2.5 cm apart). Cushions are small accents grouped on one sofa, so there are no two large prints in one sightline.',
+        'PRINTS: the sofa stays solid cream. The room\'s one patterned hero upholstery piece is Pouf #23 in an Ajrakh-style hand-block print (madder-rust ground, peacock-teal trellis, mustard stars); '
+        'if v8_cane gives the statement chair a hero print, the pouf can drop back to a solid. Accents: 60 cm rust kantha with raised running stitch, 50 cm teal dabu print with a misregistered rust second impression, '
+        '35x55 mustard bagru lumbar, teal handloom throw. Prints are UV-mapped at real scale (motifs about 3.5-6 cm, uneven ink density).',
         'COORDINATION v8_feature_light (applied after this package): the floor lamp is removed; the only lamp left in the chair corner is the small table lamp #20. '
         'This package adds no pendant, sconce or art and nothing taller than 1.5 m in the living corners (the bird of paradise is 1.27 m); the ceiling above the corners is untouched.',
         'COORDINATION v8_cane (applied after this package): this package adds no other cane, rattan or woven pieces. The lounge chair \'v8_living Lounge chair (teak + cane)\' '

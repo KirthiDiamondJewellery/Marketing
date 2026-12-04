@@ -1,14 +1,16 @@
 == bounds / support
-v8_living Sofa                                       x 3.441..4.440  y 1.028..2.952  z 0.0000..0.965
-v8_living Antique sandook (carved teak chest)        x 2.480..3.083  y 1.460..2.500  z 0.0009..0.422
+v8_living Sofa                                       x 3.442..4.440  y 0.712..2.959  z 0.0000..0.996
+v8_living Antique sandook (carved teak chest)        x 2.480..3.083  y 1.330..2.370  z 0.0009..0.422
 v8_living Lounge chair (teak + cane)                 x 1.340..2.577  y 0.530..1.787  z 0.0000..1.029
-v8_living Plant (bird of paradise)                   x 3.838..4.430  y 0.489..0.930  z 0.0000..1.275
-Living – Urli #17                                    x 2.629..2.931  y 1.829..2.131  z 0.4205..0.507
+v8_living Art Company School botanical               x 4.431..4.460  y 0.874..1.334  z 0.9500..1.550
+v8_living Art block-print kantha panel               x 4.431..4.460  y 0.874..1.334  z 1.6200..1.991
+v8_living Arched antique mirror                      x 4.425..4.459  y 2.366..2.906  z 0.9500..1.770
+Living – Urli #17                                    x 2.629..2.931  y 1.699..2.001  z 0.4205..0.507
 Living – Round table #19                             x 1.097..1.522  y 1.388..1.812  z 0.0000..0.550
 Living – Table lamp #20                              x 1.132..1.488  y 1.422..1.778  z 0.5505..1.071
 Living – Rug #11                                     x 1.843..3.837  y 0.525..3.215  z 0.0040..0.018
 Living – Armchair #13                                x 1.440..2.379  y 2.051..2.962  z 0.0000..0.758
-Living – Pouf #23                                    x 2.575..3.025  y 2.514..2.966  z 0.0000..0.391
+Living – Pouf #23                                    x 2.575..3.025  y 2.394..2.846  z 0.0000..0.391
 Living – Pouf #24                                    x 2.414..2.786  y 0.595..0.965  z 0.0000..0.391
 Foyer – Plant #9                                     x 2.901..3.199  y 4.010..4.330  z 0.0000..0.683
 == intersections (mine vs walls/openings/other furniture/mine)
@@ -16,7 +18,9 @@ Foyer – Plant #9                                     x 2.901..3.199  y 4.010..
   v8_living Sofa: on floor (zmin 0.0000)
   v8_living Antique sandook (carved teak chest): on floor (zmin 0.0009)
   v8_living Lounge chair (teak + cane): on floor (zmin 0.0000)
-  v8_living Plant (bird of paradise): on floor (zmin 0.0000)
+  v8_living Art Company School botanical: wall-hung, gap to brick 6.5 mm  OK
+  v8_living Art block-print kantha panel: wall-hung, gap to brick 6.5 mm  OK
+  v8_living Arched antique mirror: wall-hung, gap to brick 8.0 mm  OK
   Living – Urli #17: zmin 0.4205, gap to support below 0.0020000040531158447  OK
   Living – Round table #19: on floor (zmin 0.0000)
   Living – Table lamp #20: zmin 0.5505, gap to support below -0.0  OK

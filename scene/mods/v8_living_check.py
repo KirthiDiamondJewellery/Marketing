@@ -56,6 +56,10 @@ allb = [walls] + [bvh_of(fam(o))[0] for o, _, _ in others] + [B[n][0] for n in m
 for n in mine:
     V = B[n][1]; zmin = V[:, 2].min()
     if zmin < 0.012: print(f'  {n}: on floor (zmin {zmin:.4f})'); continue
+    if V[:, 0].max() > 4.40 and zmin > 0.5:                                    # wall-hung on the brick (face x 4.467)
+        gap = 4.467 - V[:, 0].max(); st = 'OK' if 0.0 <= gap <= 0.012 else '!! OFF THE WALL'
+        if st != 'OK': ok = False
+        print(f'  {n}: wall-hung, gap to brick {gap*1000:.1f} mm  {st}'); continue
     low = V[V[:, 2] < zmin + 0.003]; c = low.mean(0); best = None
     for bb in allb:
         if bb is None or bb is B[n][0]: continue
