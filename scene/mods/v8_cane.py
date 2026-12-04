@@ -312,33 +312,52 @@ def _blur(f, s):
     return np.real(np.fft.ifft2(np.fft.fft2(f) * np.exp(-2 * (np.pi * s) ** 2 * (kx ** 2 + ky ** 2))))
 
 def jacquard_image(N=1024, size_m=0.32):
-    """the client chair's back fabric: crisp ochre-gold motifs (4-9 cm) each ringed by a broken black brush outline, 2.6-3.8 mm with a heavier 5-6 mm loaded-brush side, with a few
-    dry-brush breaks, short black veins inside the larger motifs, on warm cream chenille with 3.5 mm ribs.  ~11 % gold, ~20 % black.
-    Seamless 32 cm repeat (all filtering is periodic).  The motif mask is also returned in alpha for the pile bump."""
-    px = N / (size_m * 1000)                                                    # px per mm
-    blob = _band_noise(N, 4.6, 4.4, 11, (0.5, 1.6)); iso = _band_noise(N, 3.0, 4.0, 53, (0.6, 1.7))
-    hair = _fft_noise(N, 1.8, 41, aniso=(6.0, 0.5)); fine = _fft_noise(N, 1.6, 37); wob = _fft_noise(N, 2.4, 61)
-    e = blob + 0.012 * (_blur(hair, 3) - 0.5)
-    gold = e > np.quantile(e, 0.74)
-    gold = _blur(gold.astype(float), 2.0) > 0.5
-    gold = _dil(_ero(gold, 2.5 * px), 2.5 * px)                                    # no crumbs or 'eye' dots under ~6 mm
-    heavy = _dil(np.roll(np.roll(gold, int(3.0 * px), 0), int(-2.5 * px), 1), 3.6 * px)            # loaded-brush side (lower left)
-    outline = (np.where(wob > 0.5, _dil(gold, 4.6 * px), _dil(gold, 3.4 * px)) | (heavy & (wob > 0.25))) & ~_ero(gold, 1.0 * px)
-    outline &= ~((hair > 0.86) & (wob < 0.35))                                  # dry-brush breaks
-    core = _ero(gold, 6 * px)
-    gy2, gx2 = np.gradient(np.pad(iso, 1, mode='wrap')); g2 = np.hypot(gx2, gy2)[1:-1, 1:-1] + 1e-9
-    s5 = (iso * 5) % 1.0; dist2 = np.minimum(s5, 1 - s5) / 5 / g2 / px
-    black = outline | (core & (dist2 < 1.3 + 1.0 * wob))
-    ribs = 0.5 + 0.5 * np.sin(2 * np.pi * np.arange(N)[:, None] / (N * 0.0035 / size_m) + 6 * fine)      # ribs run along the pad
-    cream = _hex01('#EEE7D6'); cream2 = _hex01('#DDD3BD'); ink = _hex01('#17130E'); og = _hex01('#946319'); og2 = _hex01('#C69440')
-    rgb = cream * (1 - 0.15 * (1 - ribs[..., None])) + (cream2 - cream) * (0.5 * (hair[..., None] - 0.5))
-    depth = np.clip(_blur(gold.astype(float), 6), 0, 1)
-    g = og2 + (og - og2) * (1 - depth[..., None]) * 0.8 + (og - og2) * 0.3 * (fine[..., None] - 0.5)
-    gm = gold & ~black
-    rgb = np.where(gm[..., None], g * (0.85 + 0.15 * ribs[..., None]), rgb)
-    rgb = np.where(black[..., None], ink * (0.8 + 0.4 * ribs[..., None]), rgb)
-    LOG['notes'].append(f'jacquard coverage: gold {gm.mean() * 100:.1f} %, black {black.mean() * 100:.1f} %')
-    return _img(PFX + 'jacquard cream-black-ochre 32cm v3', rgb.astype(np.float32), size_m)
+    """r3 client-chair back fabric: OPEN calligraphic brush strokes (2-6 mm, tapered, with gaps, nothing enclosed or filled) in ochre and
+    black ink, grouped in loose 6-9 cm gestures, with small ink dashes and dots between motifs, on #EEE7D6 cream chenille with 3.5 mm ribs.
+    Seamless 32 cm repeat (strokes are drawn with wrap-around).  Drawn at 2x and box-filtered down."""
+    from PIL import Image as _I, ImageDraw as _D
+    S = 2 * N; px = S / (size_m * 1000); rng = np.random.default_rng(23)
+    ochre = _I.new('L', (S, S), 0); ink = _I.new('L', (S, S), 0); dO = _D.Draw(ochre); dI = _D.Draw(ink)
+    def stroke(d, x0, y0, ang, L, w0, w1, bend):
+        n = max(8, int(L * px / 3)); pts = []
+        for i in range(n + 1):
+            t = i / n; th = ang + bend * (t - 0.5)
+            x = x0 + L * px * (t * math.cos(ang) - 0.5 * bend * t * t * math.sin(ang) * 0.5)
+            y = y0 + L * px * (t * math.sin(ang) + 0.5 * bend * t * t * math.cos(ang) * 0.5)
+            w = (w0 + (w1 - w0) * math.sin(math.pi * t) ** 0.6) * px / 2      # tapered both ends, widest mid-stroke
+            if rng.random() < 0.035: continue                                   # dry-brush skips
+            for ox in (-S, 0, S):
+                for oy in (-S, 0, S):
+                    d.ellipse((x + ox - w, y + oy - w, x + ox + w, y + oy + w), fill=255)
+    cells = 4; cw = S / cells                                                   # 16 gestures per 32 cm repeat on a jittered grid
+    for gy in range(cells):
+        for gx in range(cells):
+            cx = (gx + 0.5 + rng.uniform(-0.25, 0.25)) * cw + (cw / 2 if gy % 2 else 0); cy = (gy + 0.5 + rng.uniform(-0.2, 0.2)) * cw
+            base = rng.uniform(-0.5, 0.5) - 0.35
+            for k in range(rng.integers(2, 4)):                                 # 2-3 ochre sweeps, fanned, open
+                a_ = base + k * rng.uniform(0.35, 0.6); L = rng.uniform(38, 70)
+                stroke(dO, cx + rng.uniform(-12, 12) * px, cy + k * 9 * px, a_, L, 2.0, rng.uniform(4.5, 6.0), rng.uniform(-1.2, 1.2))
+            for k in range(rng.integers(1, 3)):                                 # 1-2 black ink strokes riding beside them, thinner
+                a_ = base + rng.uniform(-0.2, 0.8); L = rng.uniform(25, 55)
+                stroke(dI, cx + rng.uniform(-18, 18) * px, cy + rng.uniform(-4, 22) * px, a_, L, 1.2, rng.uniform(2.0, 3.5), rng.uniform(-1.5, 1.5))
+    for _ in range(70):                                                         # ink dashes and dots in the gaps
+        x, y = rng.uniform(0, S), rng.uniform(0, S)
+        if rng.random() < 0.55: stroke(dI, x, y, rng.uniform(0, math.pi), rng.uniform(4, 9), 1.0, 2.2, 0.0)
+        else:
+            r_ = rng.uniform(1.0, 1.8) * px
+            for ox in (-S, 0, S):
+                for oy in (-S, 0, S): dI.ellipse((x + ox - r_, y + oy - r_, x + ox + r_, y + oy + r_), fill=255)
+    ds = lambda im: np.asarray(im, np.float32).reshape(N, 2, N, 2).mean((1, 3)) / 255.0
+    go = ds(ochre); gi = ds(ink); gi = np.maximum(gi, 0); go = go * (1 - gi)
+    fine = _fft_noise(N, 1.6, 37); hair = _fft_noise(N, 1.8, 41, aniso=(6.0, 0.5))
+    ribs = 0.5 + 0.5 * np.sin(2 * np.pi * np.arange(N)[:, None] / (N * 0.0035 / size_m) + 6 * fine)
+    cream = _hex01('#EEE7D6'); cream2 = _hex01('#DDD3BD'); inkc = _hex01('#17130E'); og = _hex01('#A87424'); og2 = _hex01('#C69440')
+    rgb = cream * (1 - 0.12 * (1 - ribs[..., None])) + (cream2 - cream) * (0.5 * (hair[..., None] - 0.5))
+    g = og2 + (og - og2) * fine[..., None]
+    rgb = rgb * (1 - go[..., None]) + g * (0.88 + 0.12 * ribs[..., None]) * go[..., None]
+    rgb = rgb * (1 - gi[..., None]) + inkc * (0.85 + 0.3 * ribs[..., None]) * gi[..., None]
+    LOG['notes'].append(f'jacquard v4 (calligraphic): ochre {(go > 0.5).mean() * 100:.1f} %, ink {(gi > 0.5).mean() * 100:.1f} %')
+    return _img(PFX + 'jacquard cream-black-ochre 32cm v4 calligraphic', np.clip(rgb, 0, 1).astype(np.float32), size_m)
 
 def ikat_image(N=512, size_m=0.18):
     """warp ikat: lozenges (9 cm repeat) in rust + mustard on ivory, feathered edges, a petrol pin line between columns"""
@@ -453,7 +472,7 @@ def m_boucle(key, hexcol, loop_scale=285):
     vor2 = N('ShaderNodeTexVoronoi'); vor2.feature = 'SMOOTH_F1'; vor2.inputs['Scale'].default_value = 110; L(tc.outputs['Object'], vor2.inputs['Vector'])
     loops = N('ShaderNodeMath'); loops.operation = 'PINGPONG'; loops.inputs[1].default_value = 0.22; L(vor.outputs['Distance'], loops.inputs[0])
     mix = N('ShaderNodeMath'); mix.operation = 'MULTIPLY_ADD'; L(vor2.outputs['Distance'], mix.inputs[0]); mix.inputs[1].default_value = 0.9; L(loops.outputs[0], mix.inputs[2])
-    bump = N('ShaderNodeBump'); bump.inputs['Strength'].default_value = 1.0; bump.inputs['Distance'].default_value = 0.0055
+    bump = N('ShaderNodeBump'); bump.inputs['Strength'].default_value = 1.0; bump.inputs['Distance'].default_value = 0.0085   # r3: loops legible at 1 m
     L(mix.outputs[0], bump.inputs['Height']); L(bump.outputs['Normal'], p.inputs['Normal'])
     noi = N('ShaderNodeTexNoise'); noi.inputs['Scale'].default_value = 35; L(tc.outputs['Object'], noi.inputs['Vector'])
     base = Vector(lin(hexcol))
@@ -487,7 +506,7 @@ def m_velvet(key, hexcol, ao=0.0):
     if 'Sheen Tint' in p.inputs: p.inputs['Sheen Tint'].default_value = (*[min(1, c * 1.5 + 0.04) for c in base], 1)
     return m
 
-def m_image_fabric(name, img, size_m, rib_axis='X', rib_mm=3.5, sheen=0.5, rough=0.8, bump_img=0.25, pile=0.0, proj='UV'):
+def m_image_fabric(name, img, size_m, rib_axis='X', rib_mm=3.5, sheen=0.5, rough=0.8, bump_img=0.25, pile=0.0, proj='UV', rib_strength=0.45):
     m, new = _new_mat(name)
     if not new: return m
     nt = m.node_tree; N = nt.nodes.new; L = nt.links.new; p = _P(m)
@@ -509,7 +528,7 @@ def m_image_fabric(name, img, size_m, rib_axis='X', rib_mm=3.5, sheen=0.5, rough
         hsv = N('ShaderNodeSeparateColor'); hsv.mode = 'HSV'; L(t.outputs['Color'], hsv.inputs['Color'])
         add2 = N('ShaderNodeMath'); add2.operation = 'MULTIPLY_ADD'; L(hsv.outputs[1], add2.inputs[0]); add2.inputs[1].default_value = pile; L(add.outputs[0], add2.inputs[2])
         add = add2
-    bump = N('ShaderNodeBump'); bump.inputs['Strength'].default_value = 0.45; bump.inputs['Distance'].default_value = 0.0012
+    bump = N('ShaderNodeBump'); bump.inputs['Strength'].default_value = rib_strength; bump.inputs['Distance'].default_value = 0.0012
     L(add.outputs[0], bump.inputs['Height']); L(bump.outputs['Normal'], p.inputs['Normal'])
     _set(p, Roughness=rough, Sheen_Weight=sheen, Sheen_Roughness=0.5)
     return m
@@ -815,7 +834,7 @@ def _remove(o, why):
 def _mats():
     jimg = jacquard_image(); iimg = ikat_image()
     return dict(wood=m_wood(), brass=m_brass(),
-                jacquard=m_image_fabric(PFX + 'jacquard chenille cream-black-ochre v3', jimg, 0.32, rib_axis='Y', rib_mm=3.5, sheen=0.45, rough=0.82, pile=1.6, proj='XZ'),
+                jacquard=m_image_fabric(PFX + 'jacquard chenille cream-black-ochre v4', jimg, 0.32, rib_axis='Y', rib_mm=3.5, sheen=0.45, rough=0.82, pile=0.6, proj='XZ', rib_strength=0.4),
                 ikat=m_image_fabric(PFX + 'ikat cotton rust-mustard', iimg, 0.18, rib_axis='Y', rib_mm=1.2, sheen=0.2, rough=0.85, bump_img=0.1),
                 velvet=m_velvet('petrol', VELVET_LOUNGE, ao=0.03), piping=m_velvet('rust piping', PIPING_LOUNGE),
                 seat=dict((k, m_boucle(k + ' v3', v)) for k, v in SEAT.items()))
@@ -1177,7 +1196,7 @@ def build_balcony_chair_master(teak, pad):
     for sx in (-1, 1):
         join_bm(bm, bar_bm((sx * xo, -0.24, 0.0), (sx * xo, -0.24, 0.630), lw, lw))                       # front leg up to the arm
         join_bm(bm, bar_bm((sx * xo, 0.22, 0.0), (sx * xo, 0.22, 0.415), lw, lw))                         # back leg
-        join_bm(bm, bar_bm((sx * xo, 0.22, 0.395), (sx * xo, rake(0.835), 0.835), lw, lw, bevel=0.006, segs=3))  # raked back post, ends flush with the crest
+        join_bm(bm, bar_bm((sx * xo, 0.22, 0.395), (sx * xo, rake(0.752), 0.752), lw, lw, bevel=0.004, segs=2))  # raked back post, cut flush under the crest
         join_bm(bm, bar_bm((sx * xo, -0.24 + lw / 2, 0.365), (sx * xo, 0.22 - lw / 2, 0.365), 0.022, 0.07))  # side rail
         join_bm(bm, bar_bm((sx * xo, -0.24 + lw / 2, 0.08), (sx * xo, 0.22 - lw / 2, 0.08), 0.022, 0.04))    # low stretcher
     for y in (-0.24, 0.22): join_bm(bm, bar_bm((-xo + lw / 2, y, 0.365), (xo - lw / 2, y, 0.365), 0.07, 0.022))   # front / back rail
@@ -1187,8 +1206,8 @@ def build_balcony_chair_master(teak, pad):
     for z, h in ((0.520, 0.055), (0.600, 0.055), (0.680, 0.055)):                                     # back slats, raked
         y = rake(z) + 0.004
         join_bm(bm, bar_bm((-xo + lw / 2 - 0.004, y, z), (xo - lw / 2 + 0.004, y, z), h, 0.018))
-    yc = rake(0.79) + 0.004                                                                            # deeper crest rail spans the posts and caps them
-    join_bm(bm, bar_bm((-xo - lw / 2 - 0.004, yc, 0.79), (xo + lw / 2 + 0.004, yc, 0.79), 0.092, 0.030, bevel=0.012, segs=4))
+    yc = rake(0.795)                                                                                   # 9 cm crest rail sits ON the posts, 1 cm overhang each end
+    join_bm(bm, bar_bm((-xo - lw / 2 - 0.010, yc, 0.795), (xo + lw / 2 + 0.010, yc, 0.795), 0.090, 0.048, bevel=0.014, segs=5))
     for sx in (-1, 1):                                                                                 # softly rounded arms
         join_bm(bm, bar_bm((sx * xo, -0.285, 0.6435), (sx * xo, rake(0.645), 0.6435), 0.045, 0.027, bevel=0.0125, segs=5))   # 45 mm arm, rounded front end
     parts['frame'] = mk_obj(PFX + 'balcony teak chair frame', bm, teak, angle=40)
@@ -1211,7 +1230,14 @@ def do_balcony():
     teak = m_wood(PFX + 'old teak outdoor oiled satin', TEAK_OUT_HEX, rough=(0.42, 0.55), coat=0.08)
     pad = m_linen('outdoor canvas mustard c9961c v2', BALC_PAD_HEX, sheen=0.05, rough=(0.84, 0.88), weave_mm=1.4, spec=0.1)
     master = build_balcony_chair_master(teak, pad); deps = bpy.context.evaluated_depsgraph_get()
+    SLIDER_X, WALK = -7.94, 0.90                                       # r3: face each other along the balcony, >= 0.9 m walkway from the slider face
+    GAP_Y = {'186': (1.880, 0.0), '187': (0.975, math.pi), '188': (-2.900, 0.0), '189': (-3.920, math.pi)}   # centred in the gaps between the parapet ferns
+    def place(x, y, rz, old):
+        g = GAP_Y.get(old.split('#')[-1])
+        if g is None or x > SLIDER_X: return x, y, rz
+        return SLIDER_X - WALK - 0.305, g[0], g[1]                    # front is local -Y: rz 0 faces -Y, rz pi faces +Y
     for x, y, rz, old in slots:
+        x, y, rz = place(x, y, rz, old)
         name = PFX + 'Balcony teak chair ' + old.split('#')[-1]
         root = new_root(name, (x, y, 0), rz)
         for k, o in master.items():
@@ -1219,8 +1245,17 @@ def do_balcony():
         bpy.context.view_layer.update(); excl = {q.name for q in fam(root)}
         zs = []
         for f in ((-0.25, -0.24), (0.25, -0.24), (-0.25, 0.22), (0.25, 0.22)):
-            w = root.matrix_world @ Vector((f[0], f[1], 0)); hit = _ray_down(w.x, w.y, 0.3, excl, deps); zs.append(hit[0] if hit else 0.0)
-        root.location.z = max(zs); bpy.context.view_layer.update()
+            w = root.matrix_world @ Vector((f[0], f[1], 0)); hit = _ray_down(w.x, w.y, 0.3, excl | {q.name for q in bpy.data.objects if 'fern' in q.name}, deps); zs.append(hit[0] if hit else 0.0)
+        root.location.z = max(zs); bpy.context.view_layer.update()   # the floor, not a fern frond
+        fr = bpy.data.objects.get(f'{name} frame')                      # the balcony floor steps down 10 mm at the planter strip: lengthen those legs
+        if fr and max(zs) - min(zs) > 0.002:
+            fr.data = fr.data.copy()
+            for (fx, fy), zf in zip(((-0.25, -0.24), (0.25, -0.24), (-0.25, 0.22), (0.25, 0.22)), zs):
+                dz = root.location.z - zf
+                if dz < 0.002: continue
+                for v in fr.data.vertices:
+                    if v.co.z < 0.003 and abs(v.co.x - fx) < 0.03 and abs(v.co.y - fy) < 0.03: v.co.z -= dz
+            fr.data.update()
         LOG['created'].append(dict(name=name, replaces=old, at=[round(x, 3), round(y, 3)], rz_deg=round(math.degrees(rz)), floor_z=[round(z, 4) for z in zs],
                                    what=f'old-teak outdoor armchair {TEAK_OUT_HEX} oiled satin, slatted seat + back, rounded arms, 2.5 mm arrises, solid mustard pad'))
     for o in master.values(): bpy.data.objects.remove(o, do_unlink=True)
@@ -1483,11 +1518,11 @@ def do_lamps():
 
 PENDANTS = {   # review r2: the dome stays in the living room only; every room gets its own khadi shade (max 2 of any piece)
     'Bedroom 1 – Ceiling pendant': ('drum', 0.22, 0.30),          # pleated khadi drum, 44 cm
-    'Bedroom 2 – Ceiling pendant': ('drum', 0.18, 0.25),          # pleated khadi drum, 36 cm
+    'Bedroom 2 – Ceiling pendant': ('taper', 0.18, 0.25),         # tapered pleated khadi shade, 36 cm base, 26 cm top
     'Bedroom 3 – Ceiling pendant': ('lantern', 0.14, 0.52),       # tall khadi lantern
     'Master Walk-in – cane pendant': ('globe', 0.15, 0.30),       # small paper globe (in the shipped chain v8_wallfix has replaced it: skipped)
 }
-PENDANT_ROOTS = ('Living – Ceiling pendant',) + tuple(PENDANTS)
+PENDANT_ROOTS = tuple(PENDANTS)   # r3 ownership: the living dome belongs to v8_living (O, brass dome): v8_cane never touches it
 
 def _wb(o):
     M = o.matrix_world; co = np.array([(M @ v.co)[:] for v in o.data.vertices]); return co.min(0), co.max(0)
@@ -1497,14 +1532,15 @@ def _circle(R, z, n, cx=0.0, cy=0.0): return [Vector((cx + R * math.cos(2 * math
 def _shade_bm(kind, R, H, ztop, cx, cy):
     """paper part and brass part (two bmeshes) of a khadi shade whose top is at ztop, axis at (cx, cy); returns (paper, brass, z_top_ring)"""
     paper = bmesh.new(); brass = bmesh.new()
-    if kind == 'drum':
-        n = 40; a = 0.0065; rings = []
+    if kind in ('drum', 'taper'):                                       # r3: real accordion pleats, 2.5 cm pitch, 9 mm deep
+        n = max(24, round(2 * math.pi * R / 0.025)); a = 0.009; rings = []; tp = 0.72 if kind == 'taper' else 1.0
+        rad = lambda k: R * (tp + (1 - tp) * k / 6)                    # k = 0 at the top ring
         for k in range(7):
-            z = ztop - H * k / 6
-            rings.append([Vector((cx + (R + (a if i % 2 else 0.0)) * math.cos(math.pi * i / n), cy + (R + (a if i % 2 else 0.0)) * math.sin(math.pi * i / n), z)) for i in range(2 * n)])
+            z = ztop - H * k / 6; rk = rad(k)
+            rings.append([Vector((cx + (rk + (a if i % 2 else 0.0)) * math.cos(math.pi * i / n), cy + (rk + (a if i % 2 else 0.0)) * math.sin(math.pi * i / n), z)) for i in range(2 * n)])
         ring_sweep(paper, rings, cap=False)
-        for z in (ztop, ztop - H): join_bm(brass, tube_bm(_circle(R + a / 2, z, 96, cx, cy), 0.0028, 8, closed=True))
-        spokes = [Vector((cx + (R + a / 2) * math.cos(t), cy + (R + a / 2) * math.sin(t), ztop)) for t in (0.3, 0.3 + 2.094, 0.3 + 4.189)]
+        for k, z in ((0, ztop), (6, ztop - H)): join_bm(brass, tube_bm(_circle(rad(k) + a / 2, z, 96, cx, cy), 0.0028, 8, closed=True))
+        spokes = [Vector((cx + (rad(0) + a / 2) * math.cos(t), cy + (rad(0) + a / 2) * math.sin(t), ztop)) for t in (0.3, 0.3 + 2.094, 0.3 + 4.189)]
         hub = Vector((cx, cy, ztop + 0.0)); return paper, brass, spokes, hub
     if kind == 'lantern':
         z0 = ztop - H
@@ -1570,7 +1606,7 @@ def do_pendants(M):
         kind, R, H = PENDANTS[rn]
         dlo, dhi = _wb(dome); blo, bhi = _wb(bulb); cx, cy = (dlo[0] + dhi[0]) / 2, (dlo[1] + dhi[1]) / 2
         zc_bulb = (blo[2] + bhi[2]) / 2; zcord = _wb(cord)[0][2] if cord else dhi[2]
-        ztop = min(zcord - 0.012, zc_bulb + (0.07 if kind == 'drum' else 0.09 if kind == 'lantern' else 0.12))
+        ztop = min(zcord - 0.012, zc_bulb + (0.07 if kind in ('drum', 'taper') else 0.09 if kind == 'lantern' else 0.12))
         if kind == 'globe': ztop = min(zcord - 0.01, zc_bulb + 0.10)
         pbm, bbm, spokes, hub = _shade_bm(kind, R, H, ztop, cx, cy)
         hub_z = zcord - 0.004                                          # fitter under the stem; three brass spokes out to the top ring
@@ -1581,9 +1617,9 @@ def do_pendants(M):
             o.hide_render = True
             try: o.hide_set(True)
             except Exception: pass
-        if kind == 'drum': join_bm(pbm, _disc(cx, cy, ztop - H + 0.004, R - 0.002, 1))           # opal diffuser across the open bottom
+        if kind in ('drum', 'taper'): join_bm(pbm, _disc(cx, cy, ztop - H + 0.004, R - 0.002, 1))           # opal diffuser across the open bottom
         elif kind == 'lantern': join_bm(pbm, _disc(cx, cy, ztop - H + 0.004, R * 0.80 - 0.002, 1))
-        po = mk_obj(f'{PFX}{rn} {kind} khadi shade', pbm, [paper_m, opal], angle=35 if kind == 'drum' else 60)
+        po = mk_obj(f'{PFX}{rn} {kind} khadi shade', pbm, [paper_m, opal], angle=35 if kind in ('drum', 'taper') else 60)
         bo = mk_obj(f'{PFX}{rn} {kind} brass fittings', bbm, brass, angle=40)
         for o in (po, bo):                                             # built in world space; parented to the pendant root keeping that
             o.parent = r; o.matrix_parent_inverse = r.matrix_world.inverted()
@@ -1625,7 +1661,7 @@ def do_headboard_fill():
                 for y in e.link_faces:
                     if y.material_index == idx and y.index not in seen: seen.add(y.index); st.append(y)
         groups.append(g)
-    deps = bpy.context.evaluated_depsgraph_get(); sc = bpy.context.scene; out = bmesh.new(); n = 0
+    deps = bpy.context.evaluated_depsgraph_get(); sc = bpy.context.scene; out = bmesh.new(); fil = bmesh.new(); n = 0
     for g in groups:
         pts = np.array([(M @ v.co)[:] for f in g for v in f.verts]); lo, hi = pts.min(0), pts.max(0)
         nrm = (N3 @ sum((f.normal for f in g), Vector())).normalized()
@@ -1638,10 +1674,16 @@ def do_headboard_fill():
         z1 = hit[1].z - 0.0008; size = [hi[0] - lo[0], hi[1] - lo[1], z1 - (hi[2] - 0.004)]; size[ax] = 0.004
         ctr = [(lo[0] + hi[0]) / 2, (lo[1] + hi[1]) / 2, (z1 + hi[2] - 0.004) / 2]; ctr[ax] = face - sgn * 0.0021
         join_bm(out, rbox_bm(tuple(size), tuple(ctr), 0.0008, 1, axis=2)); n += 1
+        fs = [hi[0] - lo[0] + 0.012, hi[1] - lo[1] + 0.012, 0.010]; fs[ax] = 0.012          # r3: 10 mm teak fillet tight under the rail
+        fc = [(lo[0] + hi[0]) / 2, (lo[1] + hi[1]) / 2, z1 - 0.005]; fc[ax] = face + sgn * 0.004
+        join_bm(fil, rbox_bm(tuple(fs), tuple(fc), 0.0015, 2, axis=2))
     bm.free()
     if n:
         f = mk_obj(PFX + 'master headboard inset fill (block print)', out, bp, angle=30)
         f.parent = o; f.matrix_parent_inverse = o.matrix_world.inverted()
+        tk = next((sl.material for sl in o.material_slots if sl.material and 'teak' in sl.material.name.lower()), None) or m_wood(PFX + 'old teak oiled satin', TEAK_OUT_HEX)
+        ff = mk_obj(PFX + 'master headboard teak fillets', fil, tk, angle=30); ff.parent = o; ff.matrix_parent_inverse = o.matrix_world.inverted()
+        LOG['created'].append(dict(name=ff.name, what=f'{n} x 10 mm teak fillets under the top rail (r3: no black slits)'))
         LOG['created'].append(dict(name=f.name, what=f'{n} block-print inset extensions up to the rail above (closes the black voids)'))
 
 def apply(log=print):

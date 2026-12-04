@@ -184,14 +184,14 @@
    "name": "v8_cane Balcony teak chair 186",
    "replaces": "West Balcony \u2013 Chair #186",
    "at": [
-    -8.486,
-    1.917
+    -9.145,
+    1.88
    ],
-   "rz_deg": 90,
+   "rz_deg": 0,
    "floor_z": [
+    -0.03,
     -0.02,
-    -0.02,
-    -0.02,
+    -0.03,
     -0.02
    ],
    "what": "old-teak outdoor armchair #7A4F2C oiled satin, slatted seat + back, rounded arms, 2.5 mm arrises, solid mustard pad"
@@ -200,15 +200,15 @@
    "name": "v8_cane Balcony teak chair 187",
    "replaces": "West Balcony \u2013 Chair #187",
    "at": [
-    -8.486,
-    1.11
+    -9.145,
+    0.975
    ],
-   "rz_deg": 90,
+   "rz_deg": 180,
    "floor_z": [
     -0.02,
+    -0.03,
     -0.02,
-    -0.02,
-    -0.02
+    -0.03
    ],
    "what": "old-teak outdoor armchair #7A4F2C oiled satin, slatted seat + back, rounded arms, 2.5 mm arrises, solid mustard pad"
   },
@@ -216,14 +216,14 @@
    "name": "v8_cane Balcony teak chair 188",
    "replaces": "West Balcony \u2013 Chair #188",
    "at": [
-    -8.486,
-    -3.647
+    -9.145,
+    -2.9
    ],
-   "rz_deg": 90,
+   "rz_deg": 0,
    "floor_z": [
+    -0.03,
     -0.02,
-    -0.02,
-    -0.02,
+    -0.03,
     -0.02
    ],
    "what": "old-teak outdoor armchair #7A4F2C oiled satin, slatted seat + back, rounded arms, 2.5 mm arrises, solid mustard pad"
@@ -232,15 +232,15 @@
    "name": "v8_cane Balcony teak chair 189",
    "replaces": "West Balcony \u2013 Chair #189",
    "at": [
-    -8.486,
-    -4.454
+    -9.145,
+    -3.92
    ],
-   "rz_deg": 90,
+   "rz_deg": 180,
    "floor_z": [
     -0.02,
+    -0.03,
     -0.02,
-    -0.02,
-    -0.02
+    -0.03
    ],
    "what": "old-teak outdoor armchair #7A4F2C oiled satin, slatted seat + back, rounded arms, 2.5 mm arrises, solid mustard pad"
   },
@@ -253,23 +253,23 @@
    "why": "modelled cane lattice -> solid teak panel"
   },
   {
-   "name": "v8_cane Living \u2013 Ceiling pendant opal diffuser",
-   "what": "opal diffuser disc in the dome rim: no visible bulb core"
-  },
-  {
    "name": "v8_cane Bedroom 1 \u2013 Ceiling pendant drum khadi shade",
    "replaces": "Bedroom 1 \u2013 Ceiling pendant dome",
    "what": "drum khadi shade 44 x 30 cm, antique-brass rings, spider and fitter; dome hidden"
   },
   {
-   "name": "v8_cane Bedroom 2 \u2013 Ceiling pendant drum khadi shade",
+   "name": "v8_cane Bedroom 2 \u2013 Ceiling pendant taper khadi shade",
    "replaces": "Bedroom 2 \u2013 Ceiling pendant dome",
-   "what": "drum khadi shade 36 x 25 cm, antique-brass rings, spider and fitter; dome hidden"
+   "what": "taper khadi shade 36 x 25 cm, antique-brass rings, spider and fitter; dome hidden"
   },
   {
    "name": "v8_cane Bedroom 3 \u2013 Ceiling pendant lantern khadi shade",
    "replaces": "Bedroom 3 \u2013 Ceiling pendant dome",
    "what": "lantern khadi shade 28 x 52 cm, antique-brass rings, spider and fitter; dome hidden"
+  },
+  {
+   "name": "v8_cane master headboard teak fillets",
+   "what": "5 x 10 mm teak fillets under the top rail (r3: no black slits)"
   },
   {
    "name": "v8_cane master headboard inset fill (block print)",
@@ -559,20 +559,6 @@
    "why": "woven-cane inset (v8_wallfix headboard) -> madder + indigo block-print cotton inset, the master bedroom's one print accent"
   },
   {
-   "object": "Living \u2013 Ceiling pendant canopy",
-   "root": "Living \u2013 Ceiling pendant",
-   "old": "Lamp black metal",
-   "new": "Antique brass",
-   "why": "pendant canopy / stem -> antique brass"
-  },
-  {
-   "object": "Living \u2013 Ceiling pendant cord",
-   "root": "Living \u2013 Ceiling pendant",
-   "old": "Lamp black metal",
-   "new": "Antique brass",
-   "why": "pendant canopy / stem -> antique brass"
-  },
-  {
    "object": "Bedroom 1 \u2013 Ceiling pendant canopy",
    "root": "Bedroom 1 \u2013 Ceiling pendant",
    "old": "Lamp black metal",
@@ -650,7 +636,7 @@
   ]
  },
  "notes": [
-  "jacquard coverage: gold 17.8 %, black 29.7 %",
+  "jacquard v4 (calligraphic): ochre 9.4 %, ink 3.0 %",
   "lounge pair: 0.25 m apart, 12 deg toe-in, 2.15 m from the sofa centre",
   "block print: indigo 31 % of the printed area",
   "hidden (kept in file): Bedroom 1 \u2013 Armchair #84_cane -> v8_cane Bedroom 1 \u2013 Armchair #84_cane solid",
