@@ -142,7 +142,7 @@ def _wall_faces(dg, R, zs):
     """list of face records: dict(room, n(2d), d(2d), off, u0, u1, mat)"""
     F = []
     for o in bpy.data.objects:
-        if o.type != 'MESH' or not o.name.startswith('Walls') or o.hide_render: continue
+        if o.hide_render or not _is_wall(o): continue
         V, P = _world_mesh(o, dg)
         for idx, mname in P:
             pts = [V[i] for i in idx]
@@ -266,7 +266,7 @@ def _blockers(dg, skip_names, floor_z=0.0):
         if ob.type != 'MESH': continue
         orig = ob.original
         nm = orig.name
-        if nm in skip_names or nm.startswith('Walls') or nm.startswith('Floor') or nm == 'Ceilings': continue
+        if nm in skip_names or _is_wall(orig) or nm.startswith('Floor') or nm == 'Ceilings': continue
         if nm.startswith(PKG) and 'architrave' not in nm: continue
         if orig.hide_render: continue
         low = nm.lower()
@@ -417,7 +417,7 @@ def _line_isect(p, r, q, s):
     return p + r * t
 
 
-def _compute_joins(pieces, tol=0.004):
+def _compute_joins(pieces, tol=0.008):
     for pc in pieces: pc['join'] = [None, None]
     ends = []
     for i, pc in enumerate(pieces):
@@ -903,6 +903,58 @@ def _v5(name):
     return name[len('v8_wallfix '):] if name.startswith('v8_wallfix ') else name
 
 
+WALL_MAT_WORDS = ('plaster', 'limewash', 'wallpaper', 'paint')
+NOT_WALL_WORDS = ('door', 'window', 'vent', 'sliding', 'lining', 'architrave', 'frame', 'run', 'panel', 'headboard', 'skirting',
+                  'grille', 'bench', 'curtain', 'sheer', 'rug', 'runner')
+
+
+def _is_wall(o):
+    """the master 'Walls*' meshes, plus storey-high plastered solids that v8_wallfix adds (piers, columns, stubs, nibs,
+    alcove walls, partitions): their faces get skirting like any wall and they are never pushed or cut around"""
+    if o.type != 'MESH': return False
+    if o.name.startswith('Walls'): return True
+    if not o.name.startswith('v8_wallfix '): return False
+    low = o.name.lower()
+    if any(w in low for w in NOT_WALL_WORDS): return False
+    if not any(m and any(w in m.name.lower() for w in WALL_MAT_WORDS) for m in o.data.materials): return False
+    bb = [o.matrix_world @ Vector(c) for c in o.bound_box]
+    return min(v.z for v in bb) <= 0.03 and max(v.z for v in bb) >= 2.4
+
+
+def _wall_bvhs(dg):
+    """BVH (world space) of every wall solid: v8_wallfix piers / columns / stubs overlap the master walls, so a master
+    wall face can lie inside one of them"""
+    from mathutils.bvhtree import BVHTree
+    out = []
+    for o in bpy.data.objects:
+        if o.hide_render or not _is_wall(o): continue
+        V, P = _world_mesh(o, dg)
+        if P: out.append(BVHTree.FromPolygons(V, [p for p, _ in P]))
+    return out
+
+
+def _outside_solids(WB, L, a, b, z, step=0.02, probe=0.015):
+    """split [a, b] of line L into the parts whose air in front of the face (probe m out) is not inside a wall solid"""
+    if not WB or b - a < 1e-4: return [(a, b)]
+    n3 = Vector((L['n'].x, L['n'].y, 0.0))
+    def inside(u):
+        p = L['d'] * u + L['n'] * (L['off'] + probe); P = Vector((p.x, p.y, z))
+        for bvh in WB:
+            loc, nrm, _i, dist = bvh.find_nearest(P, 0.5)
+            if loc is not None and dist > 1e-5 and (P - loc).dot(nrm) < 0 and dist < 0.45: return True
+        return False
+    k = max(2, int((b - a) / step) + 1)
+    us = [a + (b - a) * i / (k - 1) for i in range(k)]
+    out = []; cur = None
+    for i, u in enumerate(us):
+        if not inside(min(max(u, a + 0.003), b - 0.003)):
+            if cur is None: cur = u if i == 0 else (us[i - 1] + u) / 2
+        elif cur is not None:
+            out.append((cur, (us[i - 1] + u) / 2)); cur = None
+    if cur is not None: out.append((cur, b))
+    return out
+
+
 def _safe(report, label, fn, *a, **k):
     """run one optional step; a failure is logged in the report and never stops the chain"""
     try:
@@ -971,16 +1023,18 @@ def _apply(report):
     B = _blockers(dg, set(), floor_z=min((r['z'] for r in R.values()), default=0.0))
     hits = {}
     pieces = []
+    WB = _safe(report, 'wall solids', _wall_bvhs, dg) or []
     for L in lines:
         rn = L['room']; spec = specs[rn]
         if L['tiled'] or not L['segs0']: continue
         # the face must also exist at this room's board height
         run = dict(L, z0=R[rn]['z'] + LIFT, segs=list(L['segs0']))
         _cut_by_blockers(run, B, spec, hits)
-        for a, b in run['segs']:
-            if b - a < MIN_RUN_JOINED: continue
-            pieces.append(dict(n=L['n'], d=L['d'], off=L['off'], a=a, b=b, room=rn, z0=run['z0'], T=spec['T'], spec=spec,
-                               reveal=L.get('reveal', False)))
+        for a0, b0 in run['segs']:
+            for a, b in _outside_solids(WB, L, a0, b0, run['z0'] + 0.05):
+                if b - a < MIN_RUN_JOINED: continue
+                pieces.append(dict(n=L['n'], d=L['d'], off=L['off'], a=a, b=b, room=rn, z0=run['z0'], T=spec['T'], spec=spec,
+                                   reveal=L.get('reveal', False)))
     # joins and short-piece cleanup (iterate until stable). Reveals of lining-less openings are kept: the board returns
     # round the arris (see _returns); lined openings have no reveal face left after the lining cut.
     def settle(pieces):
