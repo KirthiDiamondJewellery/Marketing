@@ -18,7 +18,7 @@ apply() works on whatever blend is open. All skirting is generated at run time f
   is added on both faces; the skirting stops square against the architrave foot.
 - Timber rooms: 100 x 14 mm teak skirting with a 4 mm rounded top arris and 1.5 mm arrises on every visible edge; 'Master
   teak' veneer mapped by the board's own UVs (grain along the board, every board on its own patch, value/hue varied per board,
-  satin), toned one step darker than the door linings. Wet rooms: 80 x 12 mm skirting cut from the room's own floor tile/stone,
+  satin), toned one step darker than the door linings. Wet rooms: 100 x 12 mm honed skirting (3 mm top chamfer) cut from the room's own floor tile/stone,
   only on plaster faces (fully tiled bathrooms get none); a dark tile is lifted to read at the floor's value. A stand-alone
   threshold slab into a wet room takes that room's floor material.
 - Skipped: rooms that already have skirting or a wainscot base (master suite, powder room, Bathroom 1), Bedroom 1 / nursery
@@ -31,7 +31,7 @@ from mathutils import Vector, Matrix
 
 PKG = 'v8_skirting'
 TIMBER = dict(kind='timber', H=0.100, T=0.014, c=0.004)   # c = radius of the rounded top arris
-STONE = dict(kind='stone', H=0.080, T=0.012, c=0.003)
+STONE = dict(kind='stone', H=0.100, T=0.012, c=0.003)   # STYLE.md: 100 x 12 honed stone, 3 mm chamfer
 GAP_WALL = 0.0003      # back of the board off the wall face (no coplanar faces)
 LIFT = 0.0005          # bottom of the board above the finished floor
 CLEAR = 0.002          # clearance to any obstacle along the run
