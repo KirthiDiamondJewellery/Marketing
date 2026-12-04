@@ -251,6 +251,25 @@
   {
    "name": "v8_cane Master Balcony \u2013 Chair #215_cane solid",
    "why": "modelled cane lattice -> solid teak panel"
+  },
+  {
+   "name": "v8_cane Bedroom 1 \u2013 Ceiling pendant drum khadi shade",
+   "replaces": "Bedroom 1 \u2013 Ceiling pendant dome",
+   "what": "drum khadi shade 44 x 30 cm, antique-brass rings, spider and fitter; dome hidden"
+  },
+  {
+   "name": "v8_cane Bedroom 2 \u2013 Ceiling pendant drum khadi shade",
+   "replaces": "Bedroom 2 \u2013 Ceiling pendant dome",
+   "what": "drum khadi shade 36 x 25 cm, antique-brass rings, spider and fitter; dome hidden"
+  },
+  {
+   "name": "v8_cane Bedroom 3 \u2013 Ceiling pendant lantern khadi shade",
+   "replaces": "Bedroom 3 \u2013 Ceiling pendant dome",
+   "what": "lantern khadi shade 28 x 52 cm, antique-brass rings, spider and fitter; dome hidden"
+  },
+  {
+   "name": "v8_cane master headboard inset fill (block print)",
+   "what": "5 block-print inset extensions up to the rail above (closes the black voids)"
   }
  ],
  "moved": [
@@ -269,7 +288,155 @@
   },
   "Powder Room \u2013 marble vanity rolled towel: scaled to 0.82 about the pot centre and lifted 7 mm onto its curved floor (was clipping)",
   "Powder Room \u2013 marble vanity rolled towel.001: scaled to 0.90 about the pot centre and lifted 0 mm onto its curved floor (was clipping)",
-  "Powder Room \u2013 marble vanity rolled towel.002: scaled to 0.82 about the pot centre and lifted 7 mm onto its curved floor (was clipping)"
+  "Powder Room \u2013 marble vanity rolled towel.002: scaled to 0.82 about the pot centre and lifted 7 mm onto its curved floor (was clipping)",
+  {
+   "name": "Bathroom 1 \u2013 black sconce lamp",
+   "what": "lamp emitter -> 2700 K blackbody"
+  },
+  {
+   "name": "Bathroom 2 \u2013 sconce 0 lamp",
+   "what": "lamp emitter -> 2700 K blackbody"
+  },
+  {
+   "name": "Bathroom 2 \u2013 sconce 1 lamp",
+   "what": "lamp emitter -> 2700 K blackbody"
+  },
+  {
+   "name": "Bathroom 3 \u2013 sconce 0 lamp",
+   "what": "lamp emitter -> 2700 K blackbody"
+  },
+  {
+   "name": "Bathroom 3 \u2013 sconce 1 lamp",
+   "what": "lamp emitter -> 2700 K blackbody"
+  },
+  {
+   "name": "Bedroom 1 \u2013 Light",
+   "what": "lamp emitter -> 2700 K blackbody"
+  },
+  {
+   "name": "Bedroom 2 \u2013 Light",
+   "what": "lamp emitter -> 2700 K blackbody"
+  },
+  {
+   "name": "Bedroom 3 \u2013 Light",
+   "what": "lamp emitter -> 2700 K blackbody"
+  },
+  {
+   "name": "Foyer \u2013 Light",
+   "what": "lamp emitter -> 2700 K blackbody"
+  },
+  {
+   "name": "Lamp 0",
+   "what": "lamp emitter -> 2700 K blackbody"
+  },
+  {
+   "name": "Lamp 1",
+   "what": "lamp emitter -> 2700 K blackbody"
+  },
+  {
+   "name": "Lamp 10",
+   "what": "lamp emitter -> 2700 K blackbody"
+  },
+  {
+   "name": "Lamp 14",
+   "what": "lamp emitter -> 2700 K blackbody"
+  },
+  {
+   "name": "Lamp 15",
+   "what": "lamp emitter -> 2700 K blackbody"
+  },
+  {
+   "name": "Lamp 16",
+   "what": "lamp emitter -> 2700 K blackbody"
+  },
+  {
+   "name": "Lamp 17",
+   "what": "lamp emitter -> 2700 K blackbody"
+  },
+  {
+   "name": "Lamp 19",
+   "what": "lamp emitter -> 2700 K blackbody"
+  },
+  {
+   "name": "Lamp 2",
+   "what": "lamp emitter -> 2700 K blackbody"
+  },
+  {
+   "name": "Lamp 20",
+   "what": "lamp emitter -> 2700 K blackbody"
+  },
+  {
+   "name": "Lamp 21",
+   "what": "lamp emitter -> 2700 K blackbody"
+  },
+  {
+   "name": "Lamp 27",
+   "what": "lamp emitter -> 2700 K blackbody"
+  },
+  {
+   "name": "Lamp 29",
+   "what": "lamp emitter -> 2700 K blackbody"
+  },
+  {
+   "name": "Lamp 30",
+   "what": "lamp emitter -> 2700 K blackbody"
+  },
+  {
+   "name": "Lamp 31",
+   "what": "lamp emitter -> 2700 K blackbody"
+  },
+  {
+   "name": "Lamp 4",
+   "what": "lamp emitter -> 2700 K blackbody"
+  },
+  {
+   "name": "Lamp 5",
+   "what": "lamp emitter -> 2700 K blackbody"
+  },
+  {
+   "name": "Lamp 6",
+   "what": "lamp emitter -> 2700 K blackbody"
+  },
+  {
+   "name": "Lamp 7",
+   "what": "lamp emitter -> 2700 K blackbody"
+  },
+  {
+   "name": "Lamp 8",
+   "what": "lamp emitter -> 2700 K blackbody"
+  },
+  {
+   "name": "Lamp 9",
+   "what": "lamp emitter -> 2700 K blackbody"
+  },
+  {
+   "name": "Maid's Bathroom \u2013 Light",
+   "what": "lamp emitter -> 2700 K blackbody"
+  },
+  {
+   "name": "Maid's Room \u2013 Light",
+   "what": "lamp emitter -> 2700 K blackbody"
+  },
+  {
+   "name": "Passage & Linen \u2013 Light",
+   "what": "lamp emitter -> 2700 K blackbody"
+  },
+  {
+   "name": "Utility / Drying \u2013 Light",
+   "what": "lamp emitter -> 2700 K blackbody"
+  },
+  {
+   "name": "v8_family Kuthuvilakku lamp small glow",
+   "what": "lamp emitter -> 2700 K blackbody"
+  },
+  {
+   "name": "v8_family Kuthuvilakku lamp tall glow",
+   "what": "lamp emitter -> 2700 K blackbody"
+  },
+  {
+   "name": "Wet Kitchen \u2013 Light",
+   "what": "lamp emitter -> 2700 K blackbody"
+  }
  ],
  "material_swaps": [
   {
@@ -283,7 +450,7 @@
    "object": "Bedroom 1 \u2013 Armchair #84_cane",
    "root": "Bedroom 1 \u2013 Armchair #84",
    "old": "seat_cane",
-   "new": "v8_cane boucle cream e9e1d3",
+   "new": "v8_cane boucle cream v3 ede4d3",
    "why": "cane panel -> cream boucle-linen panel (nursery: soft cream glider family)"
   },
   {
@@ -325,7 +492,7 @@
    "object": "Bedroom 3 \u2013 Bed #140 cane",
    "root": "Bedroom 3 \u2013 Bed #140",
    "old": "bed cane webbing",
-   "new": "v8_cane linen terracotta b4622d matte",
+   "new": "v8_cane linen terracotta b4622d matte v3",
    "why": "cane-webbing headboard panel -> upholstered terracotta linen"
   },
   {
@@ -376,6 +543,62 @@
    "old": "Lamp cane weave",
    "new": "v8_cane block print cotton madder-indigo",
    "why": "woven-cane inset (v8_wallfix headboard) -> madder + indigo block-print cotton inset, the master bedroom's one print accent"
+  },
+  {
+   "object": "Living \u2013 Ceiling pendant canopy",
+   "root": "Living \u2013 Ceiling pendant",
+   "old": "Lamp black metal",
+   "new": "Antique brass",
+   "why": "pendant canopy / stem -> antique brass"
+  },
+  {
+   "object": "Living \u2013 Ceiling pendant cord",
+   "root": "Living \u2013 Ceiling pendant",
+   "old": "Lamp black metal",
+   "new": "Antique brass",
+   "why": "pendant canopy / stem -> antique brass"
+  },
+  {
+   "object": "Bedroom 1 \u2013 Ceiling pendant canopy",
+   "root": "Bedroom 1 \u2013 Ceiling pendant",
+   "old": "Lamp black metal",
+   "new": "Antique brass",
+   "why": "pendant canopy / stem -> antique brass"
+  },
+  {
+   "object": "Bedroom 1 \u2013 Ceiling pendant cord",
+   "root": "Bedroom 1 \u2013 Ceiling pendant",
+   "old": "Lamp black metal",
+   "new": "Antique brass",
+   "why": "pendant canopy / stem -> antique brass"
+  },
+  {
+   "object": "Bedroom 2 \u2013 Ceiling pendant canopy",
+   "root": "Bedroom 2 \u2013 Ceiling pendant",
+   "old": "Lamp black metal",
+   "new": "Antique brass",
+   "why": "pendant canopy / stem -> antique brass"
+  },
+  {
+   "object": "Bedroom 2 \u2013 Ceiling pendant cord",
+   "root": "Bedroom 2 \u2013 Ceiling pendant",
+   "old": "Lamp black metal",
+   "new": "Antique brass",
+   "why": "pendant canopy / stem -> antique brass"
+  },
+  {
+   "object": "Bedroom 3 \u2013 Ceiling pendant canopy",
+   "root": "Bedroom 3 \u2013 Ceiling pendant",
+   "old": "Lamp black metal",
+   "new": "Antique brass",
+   "why": "pendant canopy / stem -> antique brass"
+  },
+  {
+   "object": "Bedroom 3 \u2013 Ceiling pendant cord",
+   "root": "Bedroom 3 \u2013 Ceiling pendant",
+   "old": "Lamp black metal",
+   "new": "Antique brass",
+   "why": "pendant canopy / stem -> antique brass"
   }
  ],
  "kept_cane": [
@@ -406,10 +629,13 @@
   ]
  },
  "notes": [
-  "jacquard coverage: gold 12.5 %, black 16.7 %",
+  "jacquard coverage: gold 17.8 %, black 29.7 %",
   "lounge pair: 0.25 m apart, 12 deg toe-in, 2.15 m from the sofa centre",
+  "block print: indigo 31 % of the printed area",
   "hidden (kept in file): Bedroom 1 \u2013 Armchair #84_cane -> v8_cane Bedroom 1 \u2013 Armchair #84_cane solid",
-  "hidden (kept in file): Master Balcony \u2013 Chair #215_cane -> v8_cane Master Balcony \u2013 Chair #215_cane solid"
+  "hidden (kept in file): Master Balcony \u2013 Chair #215_cane -> v8_cane Master Balcony \u2013 Chair #215_cane solid",
+  "37 lamp point lights set to 2700 K blackbody",
+  "pendants: 3 new khadi shades, canopies + stems antique brass"
  ],
  "check": {
   "intersections": [],
