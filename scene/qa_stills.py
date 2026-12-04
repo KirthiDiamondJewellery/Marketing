@@ -3,7 +3,7 @@ import bpy, sys, os, time
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path[:0] = [HERE, os.path.join(HERE, 'mods')]
 E = os.environ.get
 bpy.ops.wm.open_mainfile(filepath=os.path.join(HERE, E('BLEND', 'out/v4.blend')))
-if os.environ.get('DOORS6', '1') == '1':                   # v6: open the Bathroom 1 door + bed 2 nudges (mods/v6_doors.py)
+if os.environ.get('DOORS6', '1') == '1':                   # v6: open the Bathroom 1 door + bed 1/bed 2 furniture nudges (mods/v6_doors.py)
     sys.path.insert(0, os.path.join(HERE, 'mods')); import v6_doors; v6_doors.apply()
 import campath as cp, detglass
 detglass.fix_scene_glass()

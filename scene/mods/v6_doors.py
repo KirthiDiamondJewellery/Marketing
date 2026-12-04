@@ -15,7 +15,8 @@ def _rotate_leaf(door, angle, log):
     leaf = bpy.data.objects.get(f'{door} leaf')
     if not leaf: log('v6_doors: no leaf for', door); return
     bpy.context.view_layer.update()
-    hp = leaf.matrix_world.translation.copy()                       # the leaf origin is on the hinge axis
+    hg = bpy.data.objects.get(f'{door} hinge 1')                    # pivot = hinge knuckle axis (as v5_baths._door_ajar used)
+    hp = (hg or leaf).matrix_world.translation.copy(); hp.z = 0.0
     R = Matrix.Translation(hp) @ Matrix.Rotation(angle, 4, 'Z') @ Matrix.Translation(-hp)
     moved = []
     for o in bpy.data.objects:
