@@ -13,6 +13,7 @@ packages' committed json logs (<workdir>/stage/committed/). Owner of an object =
   (f) 'Walls' horizontal faces with z between 1.9 and 2.39 m inside a door-lining footprint (soffit leftovers after the 2.40 head raise)
   (g) lights and emissive materials not at 2700 K (candles / oil flames 1900-2200 K listed separately)
   (h) materials with the same name (X, X.001 ...) but a different albedo (Cycles diffuse-colour bake)
+  (j) finish families (antique brass, teak, sage, terrazzo, oak, lime) made separately by packages: albedo spread
   (i) Utility door (moved by v8_walkin_pantry): leaf swing sweep obstacles, washer front clearance, 0.9 m approach both sides of the maid's door
 """
 import bpy, bmesh, os, sys, json, math, re, time, argparse, collections
@@ -29,7 +30,7 @@ ARCH = ('Walls', 'Ceilings', 'Structure')
 
 def args():
     ap = argparse.ArgumentParser(); ap.add_argument('--blend', default='~/w/out/v8.blend'); ap.add_argument('--workdir', default='~/w')
-    ap.add_argument('--only', default='abcdefghi'); ap.add_argument('--md', default=os.path.join(REPO, 'audit', 'integration_report.md')); ap.add_argument('--idir', default='')
+    ap.add_argument('--only', default='abcdefghij'); ap.add_argument('--md', default=os.path.join(REPO, 'audit', 'integration_report.md')); ap.add_argument('--idir', default='')
     ap.add_argument('--json', default=os.path.join(REPO, 'audit', 'integration_checks.json'))
     return ap.parse_args(sys.argv[sys.argv.index('--') + 1:] if '--' in sys.argv else sys.argv[1:])
 
@@ -378,20 +379,86 @@ def check_h(tol=10):
     return sorted(out, key=lambda d: -d['spread_8bit'])
 
 
+FAMILIES = {'antique brass': ('antique brass', 'aged brass', 'brass'), 'old teak': ('teak',), 'sage paint': ('sage',), 'terrazzo': ('terrazzo',),
+            'oak': ('oak',), 'lime plaster': ('lime', 'limewash')}
+
+
+def check_h_families(owner, tol=24):
+    """materials of one finish family made by different packages (names differ, so Blender never merged them): mean albedo per material;
+    STYLE.md wants ONE shared material per family - spread over tol (8-bit) is reported with the outliers"""
+    out = []; jobs = []
+    for fam, keys in FAMILIES.items():
+        ms = [m for m in bpy.data.materials if m.users and m.use_nodes and any(k in m.name.lower() for k in keys)
+              and not any(x in m.name.lower() for x in ('bulb', 'glow', 'emit', 'light'))]
+        if len(ms) < 2: continue
+        jobs.append((fam, ms[:60]))
+    # who uses what, then empty the scene IN MEMORY (never saved) so each Cycles bake syncs only the bake plane, not the 6 GB flat
+    users = collections.defaultdict(set)
+    for o in bpy.data.objects:
+        if o.type == 'MESH':
+            for sl in o.material_slots:
+                if sl.material: users[sl.material.name].add(owner_pkg(owner, o.name))
+    for o in list(bpy.data.objects): bpy.data.objects.remove(o, do_unlink=True)
+    alb = bake_albedo([m for _, ms in jobs for m in ms], res=24)
+    for fam, ms in jobs:
+        rows = []
+        for m in ms:
+            c = alb.get(m.name)
+            if not c: continue
+            rows.append(dict(material=m.name, hex=_lin2hex(c), packages=sorted(users[m.name])))
+        if len(rows) < 2: continue
+        rgb = np.array([[int(r['hex'][i:i + 2], 16) for i in (1, 3, 5)] for r in rows]); med = np.median(rgb, 0)
+        for r, v in zip(rows, rgb): r['dev'] = int(np.max(np.abs(v - med)))
+        spread = int((rgb.max(0) - rgb.min(0)).max())
+        out.append(dict(family=fam, n=len(rows), spread_8bit=spread, median='#%02x%02x%02x' % tuple(int(x) for x in med),
+                        outliers=sorted([r for r in rows if r['dev'] > tol], key=lambda r: -r['dev'])[:15], all=rows))
+    return out
+
+
 
 # =============================================================================================== (i) utility door after the pantry move
 FLOORISH = ('Floor', 'Walls', 'Ceilings', 'rug', 'runner', 'dhurrie', 'mat', 'skirting', 'threshold')
 
 
 def _door_parts(pat):
+    """door roots (EMPTY, usually parented to 'Openings', any package prefix) whose name matches pat; lining / leaf by name"""
     out = []
     for r in bpy.data.objects:
-        if r.parent is None and re.match(pat, r.name):
-            fam = family(r)
+        if r.type == 'EMPTY' and re.search(pat, r.name):
+            fam = [r] + list(r.children_recursive)
             lin = next((o for o in fam if o.type == 'MESH' and o.name.endswith('lining')), None)
-            leaf = next((o for o in fam if o.type == 'MESH' and 'leaf' in o.name.lower()), None)
+            leaf = next((o for o in fam if o.type == 'MESH' and o.name.endswith('leaf')), None)
             out.append((r, lin, leaf, fam))
     return out
+
+
+def _appliances(geo):
+    """washer / dryer: the 'V7 appliance enamel' loose parts of the merged 'Utility / Drying – Decor' mesh (v7_kitchen re-materials them)"""
+    o = bpy.data.objects.get('Utility / Drying – Decor'); out = []
+    if o is None: return out
+    me = o.data; mw = o.matrix_world
+    slots = {i for i, sl in enumerate(o.material_slots) if sl.material and 'appliance enamel' in sl.material.name.lower()}
+    bm = bmesh.new(); bm.from_mesh(me); bm.faces.ensure_lookup_table(); seen = set()
+    for f in bm.faces:
+        if f.index in seen or f.material_index not in slots: continue
+        stack = [f]; part = []
+        while stack:
+            g = stack.pop()
+            if g.index in seen: continue
+            seen.add(g.index); part.append(g)
+            for e in g.edges:
+                for h in e.link_faces:
+                    if h.index not in seen and h.material_index in slots: stack.append(h)
+        pts = np.array([tuple(mw @ v.co) for g in part for v in g.verts])
+        if len(pts): out.append((pts.min(0), pts.max(0)))
+    bm.free()
+    # merge overlapping boxes (one appliance = several loose parts)
+    merged = []
+    for lo, hi in sorted(out, key=lambda b: -np.prod(b[1] - b[0])):
+        for k, (a, b) in enumerate(merged):
+            if (lo[:2] < b[:2] + 0.02).all() and (hi[:2] > a[:2] - 0.02).all(): merged[k] = (np.minimum(a, lo), np.maximum(b, hi)); break
+        else: merged.append((lo, hi))
+    return [(lo, hi) for lo, hi in merged if (hi - lo)[2] > 0.5]
 
 
 def _intruders(geo, inside, exclude, zlo=0.03, zhi=2.0):
@@ -412,7 +479,7 @@ def _intruders(geo, inside, exclude, zlo=0.03, zhi=2.0):
 
 def check_i(owner, geo):
     res = dict(doors=[], washer=[], maid_door=[])
-    for r, lin, leaf, fam in _door_parts(r'^Door .*Utility / Drying'):
+    for r, lin, leaf, fam in _door_parts(r'Door Utility / Drying – Wet Kitchen$'):
         if lin is None or leaf is None: res['doors'].append(dict(door=r.name, error='lining or leaf not found')); continue
         gl, gf = geo.get(lin), geo.get(leaf)
         hx, hy = leaf.matrix_world.translation.x, leaf.matrix_world.translation.y          # leaf origin = hinge axis
@@ -431,32 +498,29 @@ def check_i(owner, geo):
                                  hinge=[round(hx, 3), round(hy, 3)], leaf_radius=round(R, 3), leaf_angle_deg=round(ang, 1), swings_into=room_side,
                                  swing_sweep_obstacles=[dict(root=n, verts=k, pkg=owner_pkg(owner, n)) for n, k in hits[:15]],
                                  ok=not hits))
-    for o in bpy.data.objects:
-        if o.parent is None and re.search(r'wash(er|ing)', o.name, re.I) and 'basin' not in o.name.lower():
-            fam = [c for c in family(o) if c.type == 'MESH' and geo.get(c) is not None]
-            if not fam: continue
-            lo = np.min([geo.get(c)['lo'] for c in fam], 0); hi = np.max([geo.get(c)['hi'] for c in fam], 0)
-            fl = bpy.data.objects.get('Floor Utility / Drying'); 
-            # front = the side facing the room centre
-            rc = (np.array(geo.get(fl)['lo']) + np.array(geo.get(fl)['hi'])) / 2 if fl and geo.get(fl) else (lo + hi) / 2
-            cx, cy = ((lo + hi) / 2)[:2]
-            if abs(rc[0] - cx) / max(hi[0] - lo[0], 1e-3) > abs(rc[1] - cy) / max(hi[1] - lo[1], 1e-3):
-                ax, s_ = 0, np.sign(rc[0] - cx)
-            else: ax, s_ = 1, np.sign(rc[1] - cy)
-            face = hi[ax] if s_ > 0 else lo[ax]; other = 1 - ax
-            def inside(x, y, ax=ax, s_=s_, face=face, lo=lo, hi=hi, other=other):
-                a = x if ax == 0 else y; b = y if ax == 0 else x
-                return ((a - face) * s_ > 0.002) & ((a - face) * s_ < 0.90) & (b > lo[other]) & (b < hi[other])
-            hits = _intruders(geo, inside, {o.name} | {c.name for c in family(o)})
-            near = []
-            for n, k in hits:
-                ff = [c for c in family(bpy.data.objects[n]) if c.type == 'MESH' and geo.get(c) is not None]
-                pts = np.concatenate([geo.get(c)['co'] for c in ff]); pts = pts[inside(pts[:, 0], pts[:, 1])]
-                near.append(dict(root=n, pkg=owner_pkg(owner, n), clear_m=round(float(np.min(np.abs((pts[:, ax]) - face))), 3)))
-            res['washer'].append(dict(washer=o.name, owner=owner_pkg(owner, o.name), front=('+' if s_ > 0 else '-') + 'xy'[ax], front_face=round(float(face), 3),
-                                      obstacles_within_0_9m=sorted(near, key=lambda d: d['clear_m'])[:10],
-                                      front_clear_m=min([d['clear_m'] for d in near], default=0.9)))
-    for r, lin, leaf, fam in _door_parts(r"^Door .*Maid's Room"):
+    fl = bpy.data.objects.get('Floor Utility / Drying')
+    rc = ((np.array(geo.get(fl)['lo']) + np.array(geo.get(fl)['hi'])) / 2) if fl is not None and geo.get(fl) is not None else None
+    deco = bpy.data.objects.get('Utility / Drying – Decor')
+    for k, (lo, hi) in enumerate(_appliances(geo)):
+        cx, cy = ((lo + hi) / 2)[:2]
+        if rc is None: rc = np.array([cx, cy, 0])
+        if abs(rc[0] - cx) / max(hi[0] - lo[0], 1e-3) > abs(rc[1] - cy) / max(hi[1] - lo[1], 1e-3): ax, s_ = 0, np.sign(rc[0] - cx) or 1
+        else: ax, s_ = 1, np.sign(rc[1] - cy) or 1
+        face = hi[ax] if s_ > 0 else lo[ax]; other = 1 - ax
+        def inside(x, y, ax=ax, s_=s_, face=face, lo=lo, hi=hi, other=other):
+            a = x if ax == 0 else y; b = y if ax == 0 else x
+            return ((a - face) * s_ > 0.002) & ((a - face) * s_ < 0.90) & (b > lo[other]) & (b < hi[other])
+        hits = _intruders(geo, inside, {deco.name} if deco else set(), zlo=0.03, zhi=1.0)
+        near = []
+        for n, _k in hits:
+            ff = [c for c in family(bpy.data.objects[n]) if c.type == 'MESH' and geo.get(c) is not None]
+            pts = np.concatenate([geo.get(c)['co'] for c in ff]); pts = pts[(pts[:, 2] > 0.03) & (pts[:, 2] < 1.0)]; pts = pts[inside(pts[:, 0], pts[:, 1])]
+            if len(pts): near.append(dict(root=n, pkg=owner_pkg(owner, n), clear_m=round(float(np.min(np.abs(pts[:, ax] - face))), 3)))
+        # the Utility door leaf sweep against the appliance front zone
+        res['washer'].append(dict(appliance=f'Utility / Drying – Decor appliance {k + 1} (V7 appliance enamel)', box=[[round(float(v), 3) for v in lo], [round(float(v), 3) for v in hi]],
+                                  front=('+' if s_ > 0 else '-') + 'xy'[ax], front_face=round(float(face), 3),
+                                  obstacles_within_0_9m=sorted(near, key=lambda d: d['clear_m'])[:10], front_clear_m=min([d['clear_m'] for d in near], default=0.9)))
+    for r, lin, leaf, fam in _door_parts(r"Door Maid's Room – Utility / Drying$"):
         if lin is None: continue
         gl = geo.get(lin); lo, hi = gl['lo'], gl['hi']
         along = 0 if (hi[0] - lo[0]) > (hi[1] - lo[1]) else 1
@@ -488,6 +552,8 @@ def main():
     t = time.time(); bpy.ops.wm.open_mainfile(filepath=os.path.expanduser(a.blend)); print('opened', round(time.time() - t, 1), flush=True)
     dg = bpy.context.evaluated_depsgraph_get(); geo = Geo(dg)
     R = {}; T = {}
+    if a.only != 'abcdefghij' and os.path.exists(a.json):          # partial run: keep the other checks' results
+        R = {k: v for k, v in json.load(open(a.json)).items() if k != 'timings'}
     def run(k, f):
         if k not in a.only: return
         t = time.time()
@@ -498,9 +564,9 @@ def main():
         json.dump(R, open(a.json, 'w'), indent=1, ensure_ascii=False, default=str)
     run('a', lambda: None)
     ab = check_ab(B, os.path.join(idir, 'reports'), os.path.join(work, 'stage', 'committed')) if ('a' in a.only or 'b' in a.only) else (None, None, None)
-    R['a'], R['b'], R['b_multi'] = ab
+    if ab[0] is not None: R['a'], R['b'], R['b_multi'] = ab
     run('c', lambda: check_c(owner, geo)); run('d', lambda: check_d(owner, geo)); run('e', lambda: check_e(owner, geo))
-    run('f', lambda: check_f(geo)); run('g', check_g); run('h', check_h); run('i', lambda: check_i(owner, geo))
+    run('f', lambda: check_f(geo)); run('g', check_g); run('h', check_h); run('i', lambda: check_i(owner, geo)); run('j', lambda: check_h_families(owner))   # j empties the scene: last
     R['timings'] = T
     for k in [k for k in R if k.endswith('_error')]: print('CHECK ERROR', k, R[k], flush=True)
     json.dump(R, open(a.json, 'w'), indent=1, ensure_ascii=False, default=str)
@@ -539,6 +605,11 @@ def write_md(path, B, R):
         L.append(f'\n## (g) Lights / emissives not at 2700 K\n\n### Lights ({len(li)})\n\n' + md_table(li, ['light', 'kelvin', 'how', 'candle', 'energy'], 120))
         L.append(f'\n### Emissive materials ({len(em)}; unverified = textured colour)\n\n' + md_table(em, ['material', 'kelvin', 'how', 'candle', 'strength', 'unverified', 'used_by'], 120))
     if 'h' in R: L.append(f"\n## (h) Same-name materials with different colours ({len(R['h'])})\n\n" + md_table(R['h'], ['name', 'spread_8bit', 'variants', 'users'], 80))
+    if 'j' in R:
+        L.append('\n### Finish families across packages (different names, same finish; STYLE.md: one shared material per family)\n\n')
+        for f in R['j']:
+            L.append(f"- **{f['family']}**: {f['n']} materials, median {f['median']}, spread {f['spread_8bit']}/255; outliers (> 24 from median):\n")
+            for o in f['outliers']: L.append(f"  - `{o['material']}` {o['hex']} (dev {o['dev']}) used by {', '.join(o['packages'][:4])}\n")
     if 'i' in R:
         I = R['i']
         L.append('\n## (i) Utility door after v8_walkin_pantry moved it 0.371 m south (wallfix SWING_FLIP, C utility tall cupboard)\n\n### Door swing\n\n')
