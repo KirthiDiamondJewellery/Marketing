@@ -1,0 +1,1246 @@
+{
+ "utility": [
+  {
+   "label": "utility body leaf0",
+   "hinge": [
+    -6.811,
+    5.184
+   ],
+   "free_edge_radius": 0.33,
+   "steps": [
+    {
+     "angle": 0,
+     "overlap": [],
+     "min_dist": 0.092,
+     "nearest": "Walls"
+    },
+    {
+     "angle": 5,
+     "overlap": [],
+     "min_dist": 0.092,
+     "nearest": "Walls"
+    },
+    {
+     "angle": 10,
+     "overlap": [],
+     "min_dist": 0.094,
+     "nearest": "Walls"
+    },
+    {
+     "angle": 15,
+     "overlap": [],
+     "min_dist": 0.098,
+     "nearest": "Walls"
+    },
+    {
+     "angle": 20,
+     "overlap": [],
+     "min_dist": 0.105,
+     "nearest": "Walls"
+    },
+    {
+     "angle": 25,
+     "overlap": [],
+     "min_dist": 0.114,
+     "nearest": "Walls"
+    },
+    {
+     "angle": 30,
+     "overlap": [],
+     "min_dist": 0.126,
+     "nearest": "Walls"
+    },
+    {
+     "angle": 35,
+     "overlap": [],
+     "min_dist": 0.14,
+     "nearest": "Walls"
+    },
+    {
+     "angle": 40,
+     "overlap": [],
+     "min_dist": 0.156,
+     "nearest": "Walls"
+    },
+    {
+     "angle": 45,
+     "overlap": [],
+     "min_dist": 0.174,
+     "nearest": "Walls"
+    },
+    {
+     "angle": 50,
+     "overlap": [],
+     "min_dist": 0.194,
+     "nearest": "Walls"
+    },
+    {
+     "angle": 55,
+     "overlap": [],
+     "min_dist": 0.216,
+     "nearest": "Walls"
+    },
+    {
+     "angle": 60,
+     "overlap": [],
+     "min_dist": 0.239,
+     "nearest": "Walls"
+    },
+    {
+     "angle": 65,
+     "overlap": [],
+     "min_dist": 0.263,
+     "nearest": "Walls"
+    },
+    {
+     "angle": 70,
+     "overlap": [],
+     "min_dist": 0.289,
+     "nearest": "Walls"
+    },
+    {
+     "angle": 75,
+     "overlap": [],
+     "min_dist": 0.317,
+     "nearest": "Walls"
+    },
+    {
+     "angle": 80,
+     "overlap": [],
+     "min_dist": 0.345,
+     "nearest": "Walls"
+    },
+    {
+     "angle": 85,
+     "overlap": [],
+     "min_dist": 0.373,
+     "nearest": "Walls"
+    },
+    {
+     "angle": 90,
+     "overlap": [],
+     "min_dist": 0.387,
+     "nearest": "Walls"
+    }
+   ]
+  },
+  {
+   "label": "utility body leaf1",
+   "hinge": [
+    -7.144,
+    5.184
+   ],
+   "free_edge_radius": 0.33,
+   "steps": [
+    {
+     "angle": 0,
+     "overlap": [],
+     "min_dist": 0.137,
+     "nearest": "Utility / Drying \u2013 Decor"
+    },
+    {
+     "angle": 5,
+     "overlap": [],
+     "min_dist": 0.136,
+     "nearest": "Utility / Drying \u2013 Decor"
+    },
+    {
+     "angle": 10,
+     "overlap": [],
+     "min_dist": 0.136,
+     "nearest": "Utility / Drying \u2013 Decor"
+    },
+    {
+     "angle": 15,
+     "overlap": [],
+     "min_dist": 0.136,
+     "nearest": "Utility / Drying \u2013 Decor"
+    },
+    {
+     "angle": 20,
+     "overlap": [],
+     "min_dist": 0.136,
+     "nearest": "Utility / Drying \u2013 Decor"
+    },
+    {
+     "angle": 25,
+     "overlap": [],
+     "min_dist": 0.136,
+     "nearest": "Utility / Drying \u2013 Decor"
+    },
+    {
+     "angle": 30,
+     "overlap": [],
+     "min_dist": 0.135,
+     "nearest": "Utility / Drying \u2013 Decor"
+    },
+    {
+     "angle": 35,
+     "overlap": [],
+     "min_dist": 0.135,
+     "nearest": "Utility / Drying \u2013 Decor"
+    },
+    {
+     "angle": 40,
+     "overlap": [],
+     "min_dist": 0.135,
+     "nearest": "Utility / Drying \u2013 Decor"
+    },
+    {
+     "angle": 45,
+     "overlap": [],
+     "min_dist": 0.135,
+     "nearest": "Utility / Drying \u2013 Decor"
+    },
+    {
+     "angle": 50,
+     "overlap": [],
+     "min_dist": 0.132,
+     "nearest": "Utility / Drying \u2013 Decor"
+    },
+    {
+     "angle": 55,
+     "overlap": [],
+     "min_dist": 0.127,
+     "nearest": "Utility / Drying \u2013 Decor"
+    },
+    {
+     "angle": 60,
+     "overlap": [],
+     "min_dist": 0.121,
+     "nearest": "Utility / Drying \u2013 Decor"
+    },
+    {
+     "angle": 65,
+     "overlap": [],
+     "min_dist": 0.116,
+     "nearest": "Utility / Drying \u2013 Decor"
+    },
+    {
+     "angle": 70,
+     "overlap": [],
+     "min_dist": 0.11,
+     "nearest": "Utility / Drying \u2013 Decor"
+    },
+    {
+     "angle": 75,
+     "overlap": [],
+     "min_dist": 0.105,
+     "nearest": "Utility / Drying \u2013 Decor"
+    },
+    {
+     "angle": 80,
+     "overlap": [],
+     "min_dist": 0.1,
+     "nearest": "Utility / Drying \u2013 Decor"
+    },
+    {
+     "angle": 85,
+     "overlap": [],
+     "min_dist": 0.085,
+     "nearest": "Utility / Drying \u2013 Decor"
+    },
+    {
+     "angle": 90,
+     "overlap": [],
+     "min_dist": 0.062,
+     "nearest": "Utility / Drying \u2013 Decor"
+    }
+   ]
+  },
+  {
+   "label": "utility loft leaf0",
+   "hinge": [
+    -6.811,
+    5.184
+   ],
+   "free_edge_radius": 0.33,
+   "steps": [
+    {
+     "angle": 0,
+     "overlap": [],
+     "min_dist": 0.092,
+     "nearest": "Walls"
+    },
+    {
+     "angle": 5,
+     "overlap": [],
+     "min_dist": 0.092,
+     "nearest": "Walls"
+    },
+    {
+     "angle": 10,
+     "overlap": [],
+     "min_dist": 0.094,
+     "nearest": "Walls"
+    },
+    {
+     "angle": 15,
+     "overlap": [],
+     "min_dist": 0.098,
+     "nearest": "Walls"
+    },
+    {
+     "angle": 20,
+     "overlap": [],
+     "min_dist": 0.105,
+     "nearest": "Walls"
+    },
+    {
+     "angle": 25,
+     "overlap": [],
+     "min_dist": 0.114,
+     "nearest": "Walls"
+    },
+    {
+     "angle": 30,
+     "overlap": [],
+     "min_dist": 0.126,
+     "nearest": "Walls"
+    },
+    {
+     "angle": 35,
+     "overlap": [],
+     "min_dist": 0.14,
+     "nearest": "Walls"
+    },
+    {
+     "angle": 40,
+     "overlap": [],
+     "min_dist": 0.156,
+     "nearest": "Walls"
+    },
+    {
+     "angle": 45,
+     "overlap": [],
+     "min_dist": 0.174,
+     "nearest": "Walls"
+    },
+    {
+     "angle": 50,
+     "overlap": [],
+     "min_dist": 0.194,
+     "nearest": "Walls"
+    },
+    {
+     "angle": 55,
+     "overlap": [],
+     "min_dist": 0.216,
+     "nearest": "Walls"
+    },
+    {
+     "angle": 60,
+     "overlap": [],
+     "min_dist": 0.239,
+     "nearest": "Walls"
+    },
+    {
+     "angle": 65,
+     "overlap": [],
+     "min_dist": 0.263,
+     "nearest": "Walls"
+    },
+    {
+     "angle": 70,
+     "overlap": [],
+     "min_dist": 0.289,
+     "nearest": "Walls"
+    },
+    {
+     "angle": 75,
+     "overlap": [],
+     "min_dist": 0.316,
+     "nearest": "Walls"
+    },
+    {
+     "angle": 80,
+     "overlap": [],
+     "min_dist": 0.343,
+     "nearest": "Walls"
+    },
+    {
+     "angle": 85,
+     "overlap": [],
+     "min_dist": 0.371,
+     "nearest": "Walls"
+    },
+    {
+     "angle": 90,
+     "overlap": [],
+     "min_dist": 0.387,
+     "nearest": "Walls"
+    }
+   ]
+  },
+  {
+   "label": "utility loft leaf1",
+   "hinge": [
+    -7.144,
+    5.184
+   ],
+   "free_edge_radius": 0.33,
+   "steps": [
+    {
+     "angle": 0,
+     "overlap": [],
+     "min_dist": 0.245,
+     "nearest": "v8_wallfix Z7 100 x 400 pier stub 1"
+    },
+    {
+     "angle": 5,
+     "overlap": [],
+     "min_dist": 0.246,
+     "nearest": "v8_wallfix Z7 100 x 400 pier stub 1"
+    },
+    {
+     "angle": 10,
+     "overlap": [],
+     "min_dist": 0.246,
+     "nearest": "v8_wallfix Z7 100 x 400 pier stub 1"
+    },
+    {
+     "angle": 15,
+     "overlap": [],
+     "min_dist": 0.246,
+     "nearest": "v8_wallfix Z7 100 x 400 pier stub 1"
+    },
+    {
+     "angle": 20,
+     "overlap": [],
+     "min_dist": 0.246,
+     "nearest": "v8_wallfix Z7 100 x 400 pier stub 1"
+    },
+    {
+     "angle": 25,
+     "overlap": [],
+     "min_dist": 0.246,
+     "nearest": "v8_wallfix Z7 100 x 400 pier stub 1"
+    },
+    {
+     "angle": 30,
+     "overlap": [],
+     "min_dist": 0.246,
+     "nearest": "v8_wallfix Z7 100 x 400 pier stub 1"
+    },
+    {
+     "angle": 35,
+     "overlap": [],
+     "min_dist": 0.246,
+     "nearest": "v8_wallfix Z7 100 x 400 pier stub 1"
+    },
+    {
+     "angle": 40,
+     "overlap": [],
+     "min_dist": 0.246,
+     "nearest": "v8_wallfix Z7 100 x 400 pier stub 1"
+    },
+    {
+     "angle": 45,
+     "overlap": [],
+     "min_dist": 0.246,
+     "nearest": "v8_wallfix Z7 100 x 400 pier stub 1"
+    },
+    {
+     "angle": 50,
+     "overlap": [],
+     "min_dist": 0.246,
+     "nearest": "v8_wallfix Z7 100 x 400 pier stub 1"
+    },
+    {
+     "angle": 55,
+     "overlap": [],
+     "min_dist": 0.246,
+     "nearest": "v8_wallfix Z7 100 x 400 pier stub 1"
+    },
+    {
+     "angle": 60,
+     "overlap": [],
+     "min_dist": 0.246,
+     "nearest": "v8_wallfix Z7 100 x 400 pier stub 1"
+    },
+    {
+     "angle": 65,
+     "overlap": [],
+     "min_dist": 0.246,
+     "nearest": "v8_wallfix Z7 100 x 400 pier stub 1"
+    },
+    {
+     "angle": 70,
+     "overlap": [],
+     "min_dist": 0.246,
+     "nearest": "v8_wallfix Z7 100 x 400 pier stub 1"
+    },
+    {
+     "angle": 75,
+     "overlap": [],
+     "min_dist": 0.246,
+     "nearest": "v8_wallfix Z7 100 x 400 pier stub 1"
+    },
+    {
+     "angle": 80,
+     "overlap": [],
+     "min_dist": 0.246,
+     "nearest": "v8_wallfix Z7 100 x 400 pier stub 1"
+    },
+    {
+     "angle": 85,
+     "overlap": [],
+     "min_dist": 0.246,
+     "nearest": "v8_wallfix Z7 100 x 400 pier stub 1"
+    },
+    {
+     "angle": 90,
+     "overlap": [],
+     "min_dist": 0.245,
+     "nearest": "v8_wallfix Z7 100 x 400 pier stub 1"
+    }
+   ]
+  }
+ ],
+ "bed2": [
+  {
+   "label": "bed2 lower leaf2",
+   "hinge": [
+    -4.329,
+    -4.231
+   ],
+   "free_edge_radius": 0.533,
+   "steps": [
+    {
+     "angle": 0,
+     "overlap": [],
+     "min_dist": 0.574,
+     "nearest": "Walls"
+    },
+    {
+     "angle": 5,
+     "overlap": [],
+     "min_dist": 0.574,
+     "nearest": "Walls"
+    },
+    {
+     "angle": 10,
+     "overlap": [],
+     "min_dist": 0.579,
+     "nearest": "Walls"
+    },
+    {
+     "angle": 15,
+     "overlap": [],
+     "min_dist": 0.587,
+     "nearest": "Walls"
+    },
+    {
+     "angle": 20,
+     "overlap": [],
+     "min_dist": 0.599,
+     "nearest": "Walls"
+    },
+    {
+     "angle": 25,
+     "overlap": [],
+     "min_dist": 9.0,
+     "nearest": null
+    },
+    {
+     "angle": 30,
+     "overlap": [],
+     "min_dist": 9.0,
+     "nearest": null
+    },
+    {
+     "angle": 35,
+     "overlap": [],
+     "min_dist": 9.0,
+     "nearest": null
+    },
+    {
+     "angle": 40,
+     "overlap": [],
+     "min_dist": 9.0,
+     "nearest": null
+    },
+    {
+     "angle": 45,
+     "overlap": [],
+     "min_dist": 9.0,
+     "nearest": null
+    },
+    {
+     "angle": 50,
+     "overlap": [],
+     "min_dist": 9.0,
+     "nearest": null
+    },
+    {
+     "angle": 55,
+     "overlap": [],
+     "min_dist": 9.0,
+     "nearest": null
+    },
+    {
+     "angle": 60,
+     "overlap": [],
+     "min_dist": 9.0,
+     "nearest": null
+    },
+    {
+     "angle": 65,
+     "overlap": [],
+     "min_dist": 9.0,
+     "nearest": null
+    },
+    {
+     "angle": 70,
+     "overlap": [],
+     "min_dist": 9.0,
+     "nearest": null
+    },
+    {
+     "angle": 75,
+     "overlap": [],
+     "min_dist": 9.0,
+     "nearest": null
+    },
+    {
+     "angle": 80,
+     "overlap": [],
+     "min_dist": 9.0,
+     "nearest": null
+    },
+    {
+     "angle": 85,
+     "overlap": [],
+     "min_dist": 9.0,
+     "nearest": null
+    },
+    {
+     "angle": 90,
+     "overlap": [],
+     "min_dist": 9.0,
+     "nearest": null
+    }
+   ]
+  },
+  {
+   "label": "bed2 lower leaf3",
+   "hinge": [
+    -4.329,
+    -4.767
+   ],
+   "free_edge_radius": 0.533,
+   "steps": [
+    {
+     "angle": 0,
+     "overlap": [],
+     "min_dist": 0.038,
+     "nearest": "Walls"
+    },
+    {
+     "angle": 5,
+     "overlap": [],
+     "min_dist": 0.038,
+     "nearest": "Walls"
+    },
+    {
+     "angle": 10,
+     "overlap": [],
+     "min_dist": 0.042,
+     "nearest": "Walls"
+    },
+    {
+     "angle": 15,
+     "overlap": [],
+     "min_dist": 0.051,
+     "nearest": "Walls"
+    },
+    {
+     "angle": 20,
+     "overlap": [],
+     "min_dist": 0.063,
+     "nearest": "Walls"
+    },
+    {
+     "angle": 25,
+     "overlap": [],
+     "min_dist": 0.079,
+     "nearest": "Walls"
+    },
+    {
+     "angle": 30,
+     "overlap": [],
+     "min_dist": 0.099,
+     "nearest": "Walls"
+    },
+    {
+     "angle": 35,
+     "overlap": [],
+     "min_dist": 0.122,
+     "nearest": "Walls"
+    },
+    {
+     "angle": 40,
+     "overlap": [],
+     "min_dist": 0.149,
+     "nearest": "Walls"
+    },
+    {
+     "angle": 45,
+     "overlap": [],
+     "min_dist": 0.179,
+     "nearest": "Walls"
+    },
+    {
+     "angle": 50,
+     "overlap": [],
+     "min_dist": 0.168,
+     "nearest": "v8_rooms Bedroom 2 bedside ledge E"
+    },
+    {
+     "angle": 55,
+     "overlap": [],
+     "min_dist": 0.149,
+     "nearest": "v8_rooms Bedroom 2 bedside ledge E"
+    },
+    {
+     "angle": 60,
+     "overlap": [],
+     "min_dist": 0.138,
+     "nearest": "v8_rooms Bedroom 2 bedside ledge E"
+    },
+    {
+     "angle": 65,
+     "overlap": [],
+     "min_dist": 0.142,
+     "nearest": "v8_rooms Bedroom 2 bedside ledge E"
+    },
+    {
+     "angle": 70,
+     "overlap": [],
+     "min_dist": 0.162,
+     "nearest": "v8_rooms Bedroom 2 bedside ledge E"
+    },
+    {
+     "angle": 75,
+     "overlap": [],
+     "min_dist": 0.191,
+     "nearest": "v8_rooms Bedroom 2 bedside ledge E"
+    },
+    {
+     "angle": 80,
+     "overlap": [],
+     "min_dist": 0.226,
+     "nearest": "v8_rooms Bedroom 2 bedside ledge E"
+    },
+    {
+     "angle": 85,
+     "overlap": [],
+     "min_dist": 0.265,
+     "nearest": "v8_rooms Bedroom 2 bedside ledge E"
+    },
+    {
+     "angle": 90,
+     "overlap": [],
+     "min_dist": 0.306,
+     "nearest": "v8_rooms Bedroom 2 bedside ledge E"
+    }
+   ]
+  },
+  {
+   "label": "bed2 door leaf2",
+   "hinge": [
+    -4.329,
+    -4.231
+   ],
+   "free_edge_radius": 0.533,
+   "steps": [
+    {
+     "angle": 0,
+     "overlap": [],
+     "min_dist": 0.574,
+     "nearest": "Walls"
+    },
+    {
+     "angle": 5,
+     "overlap": [],
+     "min_dist": 0.574,
+     "nearest": "Walls"
+    },
+    {
+     "angle": 10,
+     "overlap": [],
+     "min_dist": 0.579,
+     "nearest": "Walls"
+    },
+    {
+     "angle": 15,
+     "overlap": [],
+     "min_dist": 0.587,
+     "nearest": "Walls"
+    },
+    {
+     "angle": 20,
+     "overlap": [],
+     "min_dist": 0.599,
+     "nearest": "Walls"
+    },
+    {
+     "angle": 25,
+     "overlap": [],
+     "min_dist": 9.0,
+     "nearest": null
+    },
+    {
+     "angle": 30,
+     "overlap": [],
+     "min_dist": 9.0,
+     "nearest": null
+    },
+    {
+     "angle": 35,
+     "overlap": [],
+     "min_dist": 9.0,
+     "nearest": null
+    },
+    {
+     "angle": 40,
+     "overlap": [],
+     "min_dist": 9.0,
+     "nearest": null
+    },
+    {
+     "angle": 45,
+     "overlap": [],
+     "min_dist": 9.0,
+     "nearest": null
+    },
+    {
+     "angle": 50,
+     "overlap": [],
+     "min_dist": 9.0,
+     "nearest": null
+    },
+    {
+     "angle": 55,
+     "overlap": [],
+     "min_dist": 9.0,
+     "nearest": null
+    },
+    {
+     "angle": 60,
+     "overlap": [],
+     "min_dist": 9.0,
+     "nearest": null
+    },
+    {
+     "angle": 65,
+     "overlap": [],
+     "min_dist": 9.0,
+     "nearest": null
+    },
+    {
+     "angle": 70,
+     "overlap": [],
+     "min_dist": 9.0,
+     "nearest": null
+    },
+    {
+     "angle": 75,
+     "overlap": [],
+     "min_dist": 9.0,
+     "nearest": null
+    },
+    {
+     "angle": 80,
+     "overlap": [],
+     "min_dist": 9.0,
+     "nearest": null
+    },
+    {
+     "angle": 85,
+     "overlap": [],
+     "min_dist": 9.0,
+     "nearest": null
+    },
+    {
+     "angle": 90,
+     "overlap": [],
+     "min_dist": 9.0,
+     "nearest": null
+    }
+   ]
+  },
+  {
+   "label": "bed2 door leaf3",
+   "hinge": [
+    -4.329,
+    -4.767
+   ],
+   "free_edge_radius": 0.533,
+   "steps": [
+    {
+     "angle": 0,
+     "overlap": [],
+     "min_dist": 0.038,
+     "nearest": "Walls"
+    },
+    {
+     "angle": 5,
+     "overlap": [],
+     "min_dist": 0.038,
+     "nearest": "Walls"
+    },
+    {
+     "angle": 10,
+     "overlap": [],
+     "min_dist": 0.042,
+     "nearest": "Walls"
+    },
+    {
+     "angle": 15,
+     "overlap": [],
+     "min_dist": 0.051,
+     "nearest": "Walls"
+    },
+    {
+     "angle": 20,
+     "overlap": [],
+     "min_dist": 0.063,
+     "nearest": "Walls"
+    },
+    {
+     "angle": 25,
+     "overlap": [],
+     "min_dist": 0.079,
+     "nearest": "Walls"
+    },
+    {
+     "angle": 30,
+     "overlap": [],
+     "min_dist": 0.099,
+     "nearest": "Walls"
+    },
+    {
+     "angle": 35,
+     "overlap": [],
+     "min_dist": 0.122,
+     "nearest": "Walls"
+    },
+    {
+     "angle": 40,
+     "overlap": [],
+     "min_dist": 0.149,
+     "nearest": "Walls"
+    },
+    {
+     "angle": 45,
+     "overlap": [],
+     "min_dist": 0.179,
+     "nearest": "Walls"
+    },
+    {
+     "angle": 50,
+     "overlap": [],
+     "min_dist": 0.212,
+     "nearest": "Walls"
+    },
+    {
+     "angle": 55,
+     "overlap": [],
+     "min_dist": 0.238,
+     "nearest": "v8_rooms Bedroom 2 sconce shade"
+    },
+    {
+     "angle": 60,
+     "overlap": [],
+     "min_dist": 0.24,
+     "nearest": "v8_rooms Bedroom 2 sconce shade"
+    },
+    {
+     "angle": 65,
+     "overlap": [],
+     "min_dist": 0.249,
+     "nearest": "v8_rooms Bedroom 2 sconce shade"
+    },
+    {
+     "angle": 70,
+     "overlap": [],
+     "min_dist": 0.265,
+     "nearest": "v8_rooms Bedroom 2 sconce shade"
+    },
+    {
+     "angle": 75,
+     "overlap": [],
+     "min_dist": 0.288,
+     "nearest": "v8_rooms Bedroom 2 sconce shade"
+    },
+    {
+     "angle": 80,
+     "overlap": [],
+     "min_dist": 0.317,
+     "nearest": "v8_rooms Bedroom 2 sconce shade"
+    },
+    {
+     "angle": 85,
+     "overlap": [],
+     "min_dist": 0.35,
+     "nearest": "v8_rooms Bedroom 2 sconce shade"
+    },
+    {
+     "angle": 90,
+     "overlap": [],
+     "min_dist": 0.386,
+     "nearest": "v8_rooms Bedroom 2 sconce shade"
+    }
+   ]
+  },
+  {
+   "label": "bed2 loft leaf2",
+   "hinge": [
+    -4.329,
+    -4.231
+   ],
+   "free_edge_radius": 0.533,
+   "steps": [
+    {
+     "angle": 0,
+     "overlap": [],
+     "min_dist": 0.574,
+     "nearest": "Walls"
+    },
+    {
+     "angle": 5,
+     "overlap": [],
+     "min_dist": 0.574,
+     "nearest": "Walls"
+    },
+    {
+     "angle": 10,
+     "overlap": [],
+     "min_dist": 0.579,
+     "nearest": "Walls"
+    },
+    {
+     "angle": 15,
+     "overlap": [],
+     "min_dist": 0.587,
+     "nearest": "Walls"
+    },
+    {
+     "angle": 20,
+     "overlap": [],
+     "min_dist": 0.599,
+     "nearest": "Walls"
+    },
+    {
+     "angle": 25,
+     "overlap": [],
+     "min_dist": 9.0,
+     "nearest": null
+    },
+    {
+     "angle": 30,
+     "overlap": [],
+     "min_dist": 9.0,
+     "nearest": null
+    },
+    {
+     "angle": 35,
+     "overlap": [],
+     "min_dist": 9.0,
+     "nearest": null
+    },
+    {
+     "angle": 40,
+     "overlap": [],
+     "min_dist": 9.0,
+     "nearest": null
+    },
+    {
+     "angle": 45,
+     "overlap": [],
+     "min_dist": 9.0,
+     "nearest": null
+    },
+    {
+     "angle": 50,
+     "overlap": [],
+     "min_dist": 9.0,
+     "nearest": null
+    },
+    {
+     "angle": 55,
+     "overlap": [],
+     "min_dist": 9.0,
+     "nearest": null
+    },
+    {
+     "angle": 60,
+     "overlap": [],
+     "min_dist": 9.0,
+     "nearest": null
+    },
+    {
+     "angle": 65,
+     "overlap": [],
+     "min_dist": 9.0,
+     "nearest": null
+    },
+    {
+     "angle": 70,
+     "overlap": [],
+     "min_dist": 9.0,
+     "nearest": null
+    },
+    {
+     "angle": 75,
+     "overlap": [],
+     "min_dist": 9.0,
+     "nearest": null
+    },
+    {
+     "angle": 80,
+     "overlap": [],
+     "min_dist": 9.0,
+     "nearest": null
+    },
+    {
+     "angle": 85,
+     "overlap": [],
+     "min_dist": 9.0,
+     "nearest": null
+    },
+    {
+     "angle": 90,
+     "overlap": [],
+     "min_dist": 9.0,
+     "nearest": null
+    }
+   ]
+  },
+  {
+   "label": "bed2 loft leaf3",
+   "hinge": [
+    -4.329,
+    -5.3
+   ],
+   "free_edge_radius": 0.533,
+   "steps": [
+    {
+     "angle": 0,
+     "overlap": [],
+     "min_dist": 0.038,
+     "nearest": "Walls"
+    },
+    {
+     "angle": 5,
+     "overlap": [],
+     "min_dist": 0.038,
+     "nearest": "Walls"
+    },
+    {
+     "angle": 10,
+     "overlap": [],
+     "min_dist": 0.038,
+     "nearest": "Walls"
+    },
+    {
+     "angle": 15,
+     "overlap": [],
+     "min_dist": 0.038,
+     "nearest": "Walls"
+    },
+    {
+     "angle": 20,
+     "overlap": [],
+     "min_dist": 0.039,
+     "nearest": "Walls"
+    },
+    {
+     "angle": 25,
+     "overlap": [],
+     "min_dist": 0.039,
+     "nearest": "Walls"
+    },
+    {
+     "angle": 30,
+     "overlap": [],
+     "min_dist": 0.039,
+     "nearest": "Walls"
+    },
+    {
+     "angle": 35,
+     "overlap": [],
+     "min_dist": 0.039,
+     "nearest": "Walls"
+    },
+    {
+     "angle": 40,
+     "overlap": [],
+     "min_dist": 0.039,
+     "nearest": "Walls"
+    },
+    {
+     "angle": 45,
+     "overlap": [],
+     "min_dist": 0.039,
+     "nearest": "Walls"
+    },
+    {
+     "angle": 50,
+     "overlap": [],
+     "min_dist": 0.039,
+     "nearest": "Walls"
+    },
+    {
+     "angle": 55,
+     "overlap": [],
+     "min_dist": 0.039,
+     "nearest": "Walls"
+    },
+    {
+     "angle": 60,
+     "overlap": [],
+     "min_dist": 0.039,
+     "nearest": "Walls"
+    },
+    {
+     "angle": 65,
+     "overlap": [],
+     "min_dist": 0.039,
+     "nearest": "Walls"
+    },
+    {
+     "angle": 70,
+     "overlap": [],
+     "min_dist": 0.038,
+     "nearest": "Walls"
+    },
+    {
+     "angle": 75,
+     "overlap": [],
+     "min_dist": 0.038,
+     "nearest": "Walls"
+    },
+    {
+     "angle": 80,
+     "overlap": [],
+     "min_dist": 0.038,
+     "nearest": "Walls"
+    },
+    {
+     "angle": 85,
+     "overlap": [],
+     "min_dist": 0.038,
+     "nearest": "Walls"
+    },
+    {
+     "angle": 90,
+     "overlap": [],
+     "min_dist": 0.018,
+     "nearest": "Walls"
+    }
+   ]
+  }
+ ]
+}
