@@ -1115,6 +1115,32 @@ def curtain_rods_r3(extra=0.15):
             upd(); R['modified'].append({'name': name, 'change': f"rod {'+' if sign > 0 else '-'}{'x' if ax.x else 'y'} end shortened by {-delta:.2f} m to {extra:.2f} m past the stack, finial/bracket moved in", 'why': 'review r2: bare rod past the curtain'})
 
 
+def no_cane_r4():
+    """STYLE.md: no cane anywhere except the master nightstands. The v5 cane-dome pendants in Bedrooms 2 and 3 become antique-brass
+    pendants (a different model in each room, dropped to 2.25 m so they sit higher in the frame), the room light moves to the new bulb;
+    the cane back panels of the West and Master balcony chairs become solid walnut."""
+    try:
+        import lamps
+    except Exception as e:
+        R['skipped'].append(f'no_cane_r4: {e!r}'); return
+    for room, style, rad in (('Bedroom 2', 'brass_cone', 0.21), ('Bedroom 3', 'brass_lantern', 0.17)):
+        old = get(f'{room} – Ceiling pendant')
+        if not old or get(P + f'{room} pendant'): continue
+        lo, hi = fb(old); top = old.matrix_world.translation.copy(); top.x, top.y = (lo.x + hi.x) / 2, (lo.y + hi.y) / 2; top.z = hi.z
+        delete(old, 'STYLE: no cane - cane dome pendant replaced by an antique-brass pendant')
+        pd = lamps.make_pendant(P + f'{room} pendant', style, rad, 0.65)
+        pd.matrix_world = Matrix.Translation(top); upd()
+        for q in meshes(pd):
+            for sl in q.material_slots:
+                if sl.material and sl.material.name == 'Lamp brass': sl.material = _antique_brass()
+        b = pd.get('bulb'); lt = get(f'{room} – Light')
+        if lt and b is not None: lt.matrix_world = Matrix.Translation(top + Vector(b)); upd()
+        created(pd, f'{style} pendant in Antique brass (drop 0.65 m), the room light moved to its bulb')
+    for n in ('West Balcony – Chair #186', 'West Balcony – Chair #187', 'West Balcony – Chair #188', 'West Balcony – Chair #189', 'Master Balcony – Chair #215'):
+        o = get(n); wm = bpy.data.materials.get('seat_wood_5a3620')
+        if o and wm: swap_mat(o, 'seat_cane', wm, 'STYLE: no cane - solid walnut back panel')
+
+
 # ---------------------------------------------------------------- West Balcony tree  (#13)
 def _bark_mat():
     m = bpy.data.materials.get(P + 'frangipani bark')
@@ -1208,11 +1234,11 @@ def make_frangipani(name, seed=7, height=1.55, pot_r=0.25, pot_h=0.40):
             else: tips.append((q, dq))
     fork(top, rng.uniform(0, 6.28), 0, 0.032)
     for k, (p, dd) in enumerate(tips):
-        nl = rng.randint(13, 17)
+        nl = rng.randint(11, 18); sc_ = rng.uniform(0.72, 1.18)              # rosettes of varied size
         for m in range(nl):
             az = 2 * math.pi * m / nl + rng.uniform(-0.2, 0.2)
-            leaf(p + dd * 0.01, az, math.radians(rng.uniform(20, 70)), rng.uniform(0.28, 0.40), rng.uniform(0.045, 0.062))
-        if k % 3 != 1:
+            leaf(p + dd * 0.01, az, math.radians(rng.uniform(20, 70)), sc_ * rng.uniform(0.26, 0.40), sc_ * rng.uniform(0.042, 0.062))
+        if rng.random() < 0.8:
             for f in range(rng.randint(5, 9)):
                 a = rng.uniform(0, 2 * math.pi); off = Vector((math.cos(a), math.sin(a), 0)) * rng.uniform(0.015, 0.05)
                 flower(p + dd * rng.uniform(0.07, 0.12) + off, (dd + off * 4).normalized())
@@ -1345,7 +1371,7 @@ def apply(log=print):
     sc = bpy.context.scene
     if sc.get('v8_rooms_applied'): log('v8_rooms: already applied'); return R
     upd()
-    for step in (soffit_leftovers, bedroom2, bedroom3, master, maid, maid_almirah, maid_finish, balcony_tree, curtains, colour_story, bedroom2_r2, bedroom3_r2, maid_r2, curtain_rings_tidy, bedroom2_r3, bedroom3_r3, maid_r3, balustrade_r3, curtain_rods_r3):
+    for step in (soffit_leftovers, bedroom2, bedroom3, master, maid, maid_almirah, maid_finish, balcony_tree, curtains, colour_story, bedroom2_r2, bedroom3_r2, maid_r2, curtain_rings_tidy, bedroom2_r3, bedroom3_r3, maid_r3, balustrade_r3, curtain_rods_r3, no_cane_r4):
         try: step()
         except Exception as e:
             import traceback; traceback.print_exc(); R['skipped'].append(f'{step.__name__}: ERROR {e!r}')

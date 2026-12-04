@@ -1,7 +1,7 @@
 {
  "package": "rooms",
  "prefix": "v8_rooms ",
- "source": "wf2.blend",
+ "source": "wf3.blend",
  "removed": [
   {
    "name": "Bedroom 2 – Nightstand #97 lamp",
@@ -121,6 +121,28 @@
    "name": "v8_rooms Maid's Bath flush plate",
    "parts": [],
    "why": "moved to the wall above the ledge"
+  },
+  {
+   "name": "Bedroom 2 – Ceiling pendant",
+   "parts": [
+    "Bedroom 2 – Ceiling pendant bulb",
+    "Bedroom 2 – Ceiling pendant canopy",
+    "Bedroom 2 – Ceiling pendant cord",
+    "Bedroom 2 – Ceiling pendant dome",
+    "Bedroom 2 – Ceiling pendant rim"
+   ],
+   "why": "STYLE: no cane - cane dome pendant replaced by an antique-brass pendant"
+  },
+  {
+   "name": "Bedroom 3 – Ceiling pendant",
+   "parts": [
+    "Bedroom 3 – Ceiling pendant bulb",
+    "Bedroom 3 – Ceiling pendant canopy",
+    "Bedroom 3 – Ceiling pendant cord",
+    "Bedroom 3 – Ceiling pendant dome",
+    "Bedroom 3 – Ceiling pendant rim"
+   ],
+   "why": "STYLE: no cane - cane dome pendant replaced by an antique-brass pendant"
   }
  ],
  "moved": [
@@ -379,7 +401,7 @@
    "name": "West Balcony – Shrub #209",
    "delta": [
     0.04,
-    -0.48,
+    -0.51,
     0.0
    ],
    "why": "#13 fern clump clear of the new frangipani pot (and 4 cm off the parapet it clipped)"
@@ -750,12 +772,20 @@
   {
    "name": "v8_rooms Master balcony shoe channel 2",
    "why": "review r2: continuous 44 mm antique-brass shoe channel along the glass base (replaces the lone spigot block look)"
+  },
+  {
+   "name": "v8_rooms Bedroom 2 pendant",
+   "why": "brass_cone pendant in Antique brass (drop 0.65 m), the room light moved to its bulb"
+  },
+  {
+   "name": "v8_rooms Bedroom 3 pendant",
+   "why": "brass_lantern pendant in Antique brass (drop 0.65 m), the room light moved to its bulb"
   }
  ],
  "modified": [
   {
    "name": "Walls",
-   "change": "removed 215 leftover old door-head soffit faces (z 2.10) inside the raised openings",
+   "change": "removed 207 leftover old door-head soffit faces (z 2.10) inside the raised openings",
    "why": "review r2: floating pale plank in door openings (v8_wallfix head cut leftover)"
   },
   {
@@ -947,6 +977,31 @@
    "name": "Balustrade Master Balcony glass and rail",
    "change": "material Glass edge -> v8_rooms glass edge neutral",
    "why": "review r2: neutral low-tint glass edge (no cyan line)"
+  },
+  {
+   "name": "West Balcony – Chair #186",
+   "change": "material seat_cane -> seat_wood_5a3620",
+   "why": "STYLE: no cane - solid walnut back panel"
+  },
+  {
+   "name": "West Balcony – Chair #187",
+   "change": "material seat_cane -> seat_wood_5a3620",
+   "why": "STYLE: no cane - solid walnut back panel"
+  },
+  {
+   "name": "West Balcony – Chair #188",
+   "change": "material seat_cane -> seat_wood_5a3620",
+   "why": "STYLE: no cane - solid walnut back panel"
+  },
+  {
+   "name": "West Balcony – Chair #189",
+   "change": "material seat_cane -> seat_wood_5a3620",
+   "why": "STYLE: no cane - solid walnut back panel"
+  },
+  {
+   "name": "Master Balcony – Chair #215",
+   "change": "material seat_cane -> seat_wood_5a3620",
+   "why": "STYLE: no cane - solid walnut back panel"
   }
  ],
  "skipped": [],
