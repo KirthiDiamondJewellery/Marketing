@@ -76,8 +76,7 @@ def room_of(p):
 # Per-light overrides (take precedence). 'Foyer – Light' now sits at the lantern bulb with the lantern's cap / canopy
 # not casting shadows, so more of it reaches the walls and ceiling than when it sat above the pendant: 0.8 matches the
 # old room level. (Gains were re-measured after the 3500 K view white balance, which by itself lifts lamp-lit Y.)
-LIGHT_GAIN = {'Foyer – Light': 0.8, 'Passage & Linen – Light': 1.0 * 1.3,   # + the removed passage sconce's share
-             
+LIGHT_GAIN = {'Foyer – Light': 0.8,
               # Bedroom 2: pendant -30 %, bedside + table lamps +30 % (relative to the room gain 0.95) -> layered, not one hot dome
               'Bedroom 2 – Light': 0.665,
               # fan light-kit lights moved inside the opal lose output to the fan housing: x1.5 restores the room level
@@ -589,23 +588,54 @@ def _fluted_shade(name, mat, flutes=16, depth=0.05, segs=96):
     return o
 
 
+SCONCE_X = -3.53
+
+
 def fix_sconce(log=print, report=None):
-    """passage wall sconce: it sits 0.22 m from the Bed 1 door opening with its shade in front of the architrave, and the
-    passage has no wall position clear of both bedroom doors and the linen wardrobe (the east end is open) -> the sconce
-    is removed (hidden) with its lamp; the passage semi-flush takes over its share (+30 %)"""
+    """passage wall sconce: faceted white globe -> smooth fluted opal tulip shade, light centred inside it, glass glows by
+    itself (not lit by its own lamp). The sconce slides along its 250 mm wall stub, away from the Bed 1 door casing, to
+    x = -3.53 (backplate ~135 mm clear of the door lining; the stub ends at the open passage mouth -3.47)"""
     rep = dict(removed=[], moved=[], created=[])
     root = bpy.data.objects.get('Passage & Linen – Wall sconce #89')
-    if root is not None and not root.get(TAG + '_removed'):
-        bpy.context.view_layer.update()
-        fam = _family(root); lo, hi = _wbounds(fam) or (None, None)
-        for o in fam:
-            o.hide_render = True; rep['removed'].append(o.name + ' (hidden)')
-        if lo is not None:
-            c = (lo + hi) / 2
-            for o in [o for o in bpy.data.objects if o.type == 'LIGHT' and (o.matrix_world.translation - c).length < 0.35]:
-                rep['removed'].append(o.name); bpy.data.objects.remove(o, do_unlink=True)
-        root[TAG + '_removed'] = 1
-        log('v8_lighting: passage sconce removed (no wall position clear of the doors)')
+    glob_ = bpy.data.objects.get('Passage & Linen – Wall sconce #89 globe')
+    name = PREFIX + 'Passage & Linen – sconce shade'
+    if root is None or bpy.data.objects.get(name) is not None or glob_ is None:
+        if report is not None: report['sconce'] = rep
+        return rep
+    bpy.context.view_layer.update()
+    flo, fhi = _wbounds([o for o in _family(root) if o.name.endswith(' plate')] or _family(root))
+    dx = SCONCE_X - (flo.x + fhi.x) / 2
+    sc = bpy.context.scene; dg = bpy.context.evaluated_depsgraph_get()
+    h, loc, *_ = sc.ray_cast(dg, Vector((SCONCE_X + 0.05, (flo.y + fhi.y) / 2 - 0.3, (flo.z + fhi.z) / 2)), Vector((0, 1, 0)), distance=0.6)
+    h2, loc2, *_ = sc.ray_cast(dg, Vector((SCONCE_X - 0.05, (flo.y + fhi.y) / 2 - 0.3, (flo.z + fhi.z) / 2)), Vector((0, 1, 0)), distance=0.6)
+    if abs(dx) > 0.003 and h and h2 and abs(loc.y - fhi.y) < 0.03 and abs(loc2.y - fhi.y) < 0.03:   # plate stays on plain wall
+        root.location.x += dx; bpy.context.view_layer.update()
+        rep['moved'].append(dict(name=root.name, old=round((flo.x + fhi.x) / 2, 3), new=SCONCE_X, why='away from the Bed 1 door casing'))
+    lo, hi = _wbounds([glob_]); c = (lo + hi) / 2
+    cup = bpy.data.objects.get('Passage & Linen – Wall sconce #89 cup')
+    if cup is not None:
+        clo, chi = _wbounds([cup]); c = Vector(((clo.x + chi.x) / 2, (clo.y + chi.y) / 2, chi.z + 0.068))
+    me = glob_.data; rep['removed'].append(glob_.name); bpy.data.objects.remove(glob_, do_unlink=True)
+    if me.users == 0: bpy.data.meshes.remove(me)
+    shade = _fluted_shade(name, _opal_mat()); shade.location = c; shade.visible_shadow = False
+    (root.users_collection[0] if root.users_collection else bpy.context.scene.collection).objects.link(shade)
+    rep['created'].append(shade.name)
+    li = min((o for o in bpy.data.objects if o.type == 'LIGHT' and (o.matrix_world.translation - c).length < 0.35),
+             key=lambda o: (o.matrix_world.translation - c).length, default=None)      # the sconce's own lamp, by position
+    if li is not None and li.type == 'LIGHT':
+        old = tuple(round(v, 3) for v in li.matrix_world.translation)
+        li.parent = None; li.location = c + Vector((0, 0, 0.005)); li.data.shadow_soft_size = 0.02
+        try: li.visible_glossy = False
+        except AttributeError: pass
+        _light_exclude(li, [shade], PREFIX + 'sconce shade not lit by own lamp')
+        rep['moved'].append(dict(name=li.name, old=old, new=tuple(round(v, 3) for v in li.location), why='centred in the new sconce shade'))
+    bulb = bpy.data.objects.get('Passage & Linen – Wall sconce #89 bulb')     # was sitting on the backplate, glowing
+    if bulb is not None:
+        blo, bhi = _wbounds([bulb]); old = tuple(round(v, 3) for v in (blo + bhi) / 2)
+        mw = bulb.matrix_world.copy(); bulb.parent = None; mw.translation += c - (blo + bhi) / 2 + Vector((0, 0, 0.005)); bulb.matrix_world = mw
+        bulb.visible_shadow = False
+        rep['moved'].append(dict(name=bulb.name, old=old, new=tuple(round(v, 3) for v in c + Vector((0, 0, 0.005))), why='bulb into the shade (was on the backplate)'))
+    log('v8_lighting: passage sconce globe -> fluted opal shade')
     if report is not None: report['sconce'] = rep
     return rep
 
