@@ -512,7 +512,7 @@ def _ajrakh_print(name='Kitchen v7 Ajrakh tile print'):
     rim = node('ShaderNodeMath', operation='LESS_THAN'); rim.inputs[1].default_value = 0.35; L.new(star.outputs[0], rim.inputs[0])
     dot = node('ShaderNodeMath', operation='LESS_THAN'); dot.inputs[1].default_value = 0.06; L.new(v.outputs['Distance'], dot.inputs[0])
     c1 = node('ShaderNodeMix', data_type='RGBA'); c1.inputs[7].default_value = (*col('#1f2c55'), 1); L.new(ch.outputs['Color'], c1.inputs[6]); L.new(rim.outputs[0], c1.inputs[0])
-    c2 = node('ShaderNodeMix', data_type='RGBA'); c2.inputs[7].default_value = (*col('#c08a22'), 1); L.new(c1.outputs[2], c2.inputs[6]); L.new(med.outputs[0], c2.inputs[0])
+    c2 = node('ShaderNodeMix', data_type='RGBA'); c2.inputs[7].default_value = (*col('#b3821f'), 1); L.new(c1.outputs[2], c2.inputs[6]); L.new(med.outputs[0], c2.inputs[0])
     c3 = node('ShaderNodeMix', data_type='RGBA'); c3.inputs[7].default_value = (*col('#ecdfc2'), 1); L.new(c2.outputs[2], c3.inputs[6]); L.new(dot.outputs[0], c3.inputs[0])
     L.new(c3.outputs[2], p.inputs['Base Color']); p.inputs['Roughness'].default_value = 0.85; p.inputs['Sheen Weight'].default_value = 0.15
     K._bump(nt, p, K._noise(nt, vec, 900.0, 1.0), 0.2, 0.0006)
@@ -654,6 +654,18 @@ def _pendant(B, x, y, z_bottom=WT1 + 0.78, z_top=CEIL, rose=True):
     return Vector((x, y, zt - 0.105))
 
 PRINT_Y, PRINT_Z = 6.66, 1.90
+def _picture_light(B, y=None, ztop=None, L=0.30, reach=0.13):
+    """short antique-brass picture light centred over the botanical print: round wall plate, swan arm, 300 mm hood tube with a warm
+    2700 K strip under it. Returns the light location (a low-power spot aimed down the frame)."""
+    y = PRINT_Y if y is None else y; ztop = (PRINT_Z + 0.35) if ztop is None else ztop
+    zp = ztop + 0.07; xt = WX1 - reach; zt = ztop + 0.10
+    B.add('brass', _lathe([(0.0, 0.0), (0.03, 0.0), (0.03, 0.006), (0.026, 0.011), (0.0, 0.012)], 24), _T(WX1, y, zp) @ _RY(-90))
+    B.add('brass', _sweep([(WX1 - 0.01, y, zp), (WX1 - 0.06, y, zp + 0.02), (xt + 0.02, y, zt + 0.012), (xt, y, zt)], 0.006, 10))
+    tube = _lathe([(0.0, -L / 2), (0.022, -L / 2), (0.024, -L / 2 + 0.006), (0.024, L / 2 - 0.006), (0.022, L / 2), (0.0, L / 2)], 24)
+    B.add('brass', tube, _T(xt, y, zt) @ _RX(90))
+    B.add('bulb', _box(xt - 0.008, xt + 0.008, y - L / 2 + 0.02, y + L / 2 - 0.02, zt - 0.026, zt - 0.023))
+    return Vector((xt, y, zt - 0.03))
+
 def _sconce(B, y, z=1.72):
     """small antique-brass wall sconce with a frosted glass shade on the east wall"""
     M = _T(WX1, y, z) @ _RZ(-90)
@@ -698,7 +710,7 @@ def _print_image():
     im.resize((W, H), Image.LANCZOS).save(path); return path
 
 def _rug_image():
-    path = os.path.join(GEN, 'runner_flatweave_mustardband_700x2000.png')
+    path = os.path.join(GEN, 'runner_flatweave_band85_700x2000.png')
     if os.path.exists(path): return path
     import numpy as np
     from PIL import Image
@@ -710,9 +722,9 @@ def _rug_image():
     img = base[None, None, :] * (1 + rib + slub)[..., None]
     # woven border: two taupe lines with a row of small dashes between, ~7 cm in from the edge
     dx = np.minimum(x, W - 1 - x); dy = np.minimum(y, H - 1 - y); dd = np.minimum(dx, dy)
-    taupe = np.array([179, 130, 31], np.float32); dark = np.array([150, 106, 22], np.float32)          # true mustard #b3821f woven border (solid)
-    m = dd < 63; img[m] = taupe * (1 + slub[m][:, None] * 0.5)                                   # solid 70 mm mustard band (900 px / m)
-    rust = np.array([142, 58, 36], np.float32); m = (dd >= 44) & (dd < 48); img[m] = rust * (1 + slub[m][:, None] * 0.5)   # thin rust pinstripe
+    taupe = np.array([192, 144, 32], np.float32); dark = np.array([150, 106, 22], np.float32)          # saturated mustard #c09020 woven border (solid)
+    m = dd < 77; img[m] = taupe * (1 + slub[m][:, None] * 0.3)                                   # solid 85 mm mustard band (900 px / m)
+    rust = np.array([138, 46, 30], np.float32); m = (dd >= 52) & (dd < 58); img[m] = rust * (1 + slub[m][:, None] * 0.3)   # 7 mm madder #8a2e1e pinstripe
     np.clip(img, 0, 255, out=img); Image.fromarray(img.astype(np.uint8)).save(path); return path
 
 def _uv_plane(name, corners, uvs, material):
@@ -745,7 +757,7 @@ def _print(root, B):
 def _rug(root):
     # 0.7 x 2.0 m in the work aisle only: clear of the island (y 5.72) and the north-run plinths (y ~7.04) by >= 0.3 m
     t = 0.007; x0, x1 = -2.10, -0.10; yc = (IS_Y1 + 7.043) / 2; y0, y1 = yc - 0.35, yc + 0.35
-    m = _image_material('Kitchen v7 runner rug band', _rug_image(), 0.85, bump=0.25)
+    m = _image_material('Kitchen v7 runner rug band85', _rug_image(), 0.85, bump=0.25)
     bm = bmesh.new(); uvl = bm.loops.layers.uv.new('UVMap')
     top = [bm.verts.new(c) for c in ((x0, y0, t), (x1, y0, t), (x1, y1, t), (x0, y1, t))]
     bot = [bm.verts.new(c) for c in ((x0, y0, 0.001), (x1, y0, 0.001), (x1, y1, 0.001), (x0, y1, 0.001))]
@@ -920,7 +932,7 @@ def apply(verbose=True):
         else:
             for o in [o for o in bpy.data.objects if o.name.startswith('Kitchen – pendant block canopy')]: bpy.data.objects.remove(o)
             blk = []; pts = [_pendant(B, cx_is + dx, py, z_top=ptop) for dx in PENDANT_DX]
-        scs = [_sconce(B, PRINT_Y - 0.62)]                                                    # one sconce, ~180 mm clear of the frame
+        scs = [_picture_light(B)]                                                             # brass picture light over the print (no sconce)
         allb = _beams(); spots = []
         for by, sx, tgt in SPOT_PLAN:
             cand = [b for b in allb if b[0] + 0.06 < sx < b[1] - 0.06]
@@ -939,7 +951,10 @@ def apply(verbose=True):
     sk, sk_runs = _skirting(root, M)
     if sk: objs.append(sk)
     for i, p in enumerate(pts): objs.append(_light(root, f'Kitchen v7 – pendant light {i + 1}', p, 28.0))
-    for i, sc in enumerate(scs): objs.append(_light(root, f'Kitchen v7 – sconce light {i + 1}', sc, 6.0, radius=0.02))
+    for i, sc in enumerate(scs):
+        o = _light(root, f'Kitchen v7 – picture light {i + 1}', sc, 3.0, radius=0.02, kind='SPOT'); objs.append(o)
+        o.data.spot_size = math.radians(80); o.data.spot_blend = 0.6
+        o.rotation_euler = (Vector((WX1, PRINT_Y, PRINT_Z)) - sc).to_track_quat('-Z', 'Y').to_euler()
     for i, (loc, d, (en, deg)) in enumerate(spots):
         o = _light(root, f'Kitchen v7 – beam spot {i + 1}', loc, en, radius=0.025, kind='SPOT')
         o.data.spot_size = math.radians(deg); o.data.spot_blend = 0.55; o.rotation_euler = d.to_track_quat('-Z', 'Y').to_euler(); objs.append(o)
