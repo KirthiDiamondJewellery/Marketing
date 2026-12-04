@@ -132,7 +132,7 @@ def mat_brass():
     tc = N('ShaderNodeTexCoord'); n = N('ShaderNodeTexNoise'); n.inputs['Scale'].default_value = 60.0; n.inputs['Detail'].default_value = 6.0
     L(tc.outputs['Object'], n.inputs['Vector'])
     ao = N('ShaderNodeAmbientOcclusion'); ao.inputs['Distance'].default_value = 0.004; ao.samples = 8
-    r = N('ShaderNodeValToRGB'); r.color_ramp.elements[0].color = (*_srgb('#5a4526'), 1); r.color_ramp.elements[1].color = (*_srgb('#a8823e'), 1)
+    r = N('ShaderNodeValToRGB'); r.color_ramp.elements[0].color = (*_srgb('#5e5628'), 1); r.color_ramp.elements[1].color = (*_srgb('#b4ad5a'), 1)   # yellow-shifted albedo: renders antique gold under 2700 K
     r.color_ramp.elements[0].position = 0.55; r.color_ramp.elements[1].position = 0.95
     mm = N('ShaderNodeMath'); mm.operation = 'MULTIPLY_ADD'; mm.inputs[1].default_value = 0.25; L(n.outputs['Fac'], mm.inputs[0]); L(ao.outputs['AO'], mm.inputs[2])
     L(mm.outputs[0], r.inputs[0]); L(r.outputs[0], p.inputs['Base Color'])
@@ -192,28 +192,31 @@ def _pack(name, rgb):
 def _c(h): h = h.lstrip('#'); return [int(h[i:i + 2], 16) / 255 for i in (0, 2, 4)]
 
 def bagru_tile(name=PFX + 'bagru tile', N_=256):
-    """one 48 mm repeat of a Bagru-style hand-block print: two staggered madder-rust buta (paisley) with black outline, saffron eye and
-    a little black dot-and-leaf sprig between, on unbleached cream with slight block unevenness"""
+    """one 80 mm repeat of a Bagru-style hand-block print: two staggered solid madder-rust paisley buta (tear-drop with a curled tip,
+    thin black outline, small saffron eye near the base) with a black three-leaf sprig between, on unbleached cream"""
     img = bpy.data.images.get(name)
     if img: return img
     import numpy as np
     r = np.random.default_rng(5); yy, xx = np.mgrid[0:N_, 0:N_] / N_
-    out = np.ones((N_, N_, 3)) * np.array(_c('#e9dfc8')) * (0.96 + 0.04 * r.random((N_, N_, 1)))
-    def paste(mask, col): out[mask] = np.array(_c(col)) * (0.9 + 0.1 * r.random((mask.sum(), 1)))
-    for cx, cy in ((0.25, 0.27), (0.75, 0.77), (0.75, -0.23), (-0.25, 0.77), (1.25, 0.27), (0.25, 1.27)):
-        dx, dy = xx - cx, yy - cy
-        body = (dx / 0.13) ** 2 + ((dy + 0.03) / 0.17) ** 2 < 1.0                       # tear-drop body
-        tip = ((dx - 0.07 - 0.12 * (dy + 0.15)) ** 2 + (dy + 0.17) ** 2 < 0.045 ** 2)     # curled tip
-        shape = body | tip
-        dx2, dy2 = xx - cx, yy - cy
-        outline = ((dx2 / 0.155) ** 2 + ((dy2 + 0.03) / 0.195) ** 2 < 1.0) & ~shape
-        paste(outline, '#1f1a17'); paste(shape, '#a8432a')
-        inner = (dx / 0.07) ** 2 + ((dy + 0.04) / 0.10) ** 2 < 1.0; paste(inner & ~((dx / 0.05) ** 2 + ((dy + 0.04) / 0.075) ** 2 < 1.0), '#e9dfc8')
-        eye = (dx ** 2 + (dy + 0.04) ** 2) < 0.03 ** 2; paste(eye, '#d6a31c')
-    for cx, cy in ((0.75, 0.27), (0.25, 0.77)):                                            # sprig: black dot cluster
-        for k in range(6):
-            a = k * math.pi / 3; m_ = ((xx - cx - 0.05 * math.cos(a)) ** 2 + (yy - cy - 0.05 * math.sin(a)) ** 2) < 0.014 ** 2; paste(m_, '#1f1a17')
-        m_ = ((xx - cx) ** 2 + (yy - cy) ** 2) < 0.02 ** 2; paste(m_, '#a8432a')
+    out = np.ones((N_, N_, 3)) * np.array(_c('#e9dfc8')) * (0.95 + 0.05 * r.random((N_, N_, 1)))
+    def paste(mask, col): out[mask] = np.array(_c(col)) * (0.88 + 0.12 * r.random((mask.sum(), 1)))
+    def buta(cx, cy, s):
+        dx, dy = (xx - cx) / s, (yy - cy) / s
+        body = (dx / 0.16) ** 2 + ((dy - 0.04) / 0.20) ** 2 < 1.0                      # round base
+        neck = (np.abs(dx - 0.10 * (dy + 0.10) - 0.02) < 0.10 * np.clip((dy + 0.24) / 0.2, 0, 1)) & (dy < -0.0) & (dy > -0.24)
+        tip = ((dx - 0.09) ** 2 + (dy + 0.26) ** 2 < 0.035 ** 2)                        # curled tip
+        return body | neck | tip
+    for cx, cy in ((0.27, 0.30), (0.77, 0.80), (0.77, -0.20), (-0.23, 0.80), (1.27, 0.30), (0.27, 1.30), (-0.23, -0.20), (1.27, 1.30)):
+        outer = buta(cx, cy, 1.12); inner = buta(cx, cy, 1.0)
+        paste(outer & ~inner, '#1f1a17'); paste(inner, '#a8432a')
+        eye = ((xx - cx) ** 2 + (yy - cy - 0.06) ** 2) < 0.04 ** 2; paste(eye, '#d6a31c')
+    for cx, cy in ((0.77, 0.30), (0.27, 0.80)):
+        for k in range(3):
+            a = -math.pi / 2 + (k - 1) * 0.8
+            leaf = (((xx - cx - 0.06 * math.cos(a)) * math.cos(a) + (yy - cy - 0.06 * math.sin(a)) * math.sin(a)) / 0.05) ** 2 + \
+                   (((xx - cx - 0.06 * math.cos(a)) * -math.sin(a) + (yy - cy - 0.06 * math.sin(a)) * math.cos(a)) / 0.022) ** 2 < 1
+            paste(leaf, '#1f1a17')
+        paste(((xx - cx) ** 2 + (yy - cy) ** 2) < 0.022 ** 2, '#a8432a')
     return _pack(name, out)
 
 def bagru_border(name=PFX + 'bagru border', N_=256):
@@ -612,7 +615,7 @@ def apply(seed=30):
         bx(teak, XB + BACK, XU, ya, yb, LEDGE[1], FASCIA, grain='z')
     for b0, b1 in bays:
         bx(teak, XB + BACK, XL - 0.03, b0, b1, 0.500, 0.520, grain='y')                          # linen shelf
-    peacock = mat_paint('peacock petrol eggshell', '#0b3c7a')   # pushed blue so it still reads petrol after the 2700 K white balance
+    peacock = mat_paint('peacock petrol eggshell', '#0c3e88')   # albedo pushed blue: under 2700 K it renders petrol (hue ~200), not teal
     for b0, b1 in lib:
         for zb in shelf_bot:      # one solid 28 mm teak shelf with an eased front edge
             bx(teak, XB + BACK, XU - 0.004, b0 + 0.0015, b1 - 0.0015, zb, zb + SH_T, grain='y', bevel=0.005, seg=3)
@@ -636,15 +639,14 @@ def apply(seed=30):
     # the emitter is invisible to camera and glossy rays, so only the glow shows
     led_lights = []
     for li, zb in enumerate(shelf_bot + [FASCIA]):
-        if li == 4: continue                   # no light at the cornice
-        if li in (1, 3):                       # unlit rows get only a faint hidden fill so they read deep petrol, not black
+        if li in (1, 3, 4):                    # top row: a faint fill hidden behind the 40 mm downstand (no visible source)                       # unlit rows get only a faint hidden fill so they read deep petrol, not black
             for bi, (b0, b1) in enumerate(lib):
-                lf = _light(PFX + 'shelf fill %d-%d' % (li, bi), 'AREA', (XU - 0.040, (b0 + b1) / 2, zb - 0.003), 0.25,
+                lf = _light(PFX + 'shelf fill %d-%d' % (li, bi), 'AREA', (XU - 0.040, (b0 + b1) / 2, zb - (0.030 if li == 4 else 0.003)), 0.7,
                             size=0.012, size_y=b1 - b0 - 0.06, rot=(0, math.radians(40), 0), parent=root)
                 led_lights.append(lf)
             continue
         for bi, (b0, b1) in enumerate(lib):
-            lo_ = _light(PFX + 'shelf LED %d-%d' % (li, bi), 'AREA', (XU - 0.040, (b0 + b1) / 2, zb - (0.042 if li == 4 else 0.003)), 0.9,
+            lo_ = _light(PFX + 'shelf LED %d-%d' % (li, bi), 'AREA', (XU - 0.045, (b0 + b1) / 2, zb - (0.042 if li == 4 else 0.003)), 0.75,
                          size=0.012, size_y=b1 - b0 - 0.06, rot=(0, math.radians(40), 0), parent=root)
             try: lo_.data.spread = math.radians(80)
             except Exception: pass
@@ -692,7 +694,7 @@ def apply(seed=30):
     white = terry('linen white', '#f1ece2'); cream = terry('linen cream', '#e6dac0')
     indigo = mat_cotton('cotton indigo', '#3a5aa0')
     saffron = mat_cotton('cotton saffron', '#d6a31c')
-    bagru = mat_image('bagru hand-block print', bagru_tile(), scale=1.0 / 0.048); bagru_edge = mat_image('bagru border', bagru_border(), scale=1.0 / 0.048)
+    bagru = mat_image('bagru hand-block print', bagru_tile(), scale=1.0 / 0.080); bagru_edge = mat_image('bagru border', bagru_border(), scale=1.0 / 0.040)
     saffron_rib = mat_plain('ribbon saffron cotton', '#d6a31c', 0.6, bump=0.15, bump_scale=1800)
     rust = mat_cotton('cotton rust', '#a4502e')
     sand = mat_cotton('cotton sand', '#d2bc93')
@@ -704,9 +706,9 @@ def apply(seed=30):
         fan > 0 pushes each higher layer that much further forward; tie='band' adds one loose cotton band over the top and down front/back"""
         z = zbase + 0.0005; w = sy1 - sy0 - 0.010; fronts, backs = [], []
         for k, m in enumerate(mats):
-            t = rnd.uniform(tmin, tmax); dy = rnd.uniform(-0.006, 0.006); dx = rnd.choice([-1, 1]) * rnd.uniform(0.003, 0.008) * 0.6 + fan * k
-            if fan and k == len(mats) - 1: dx += 0.012                     # top napkin fanned forward so the border shows
-            wk = w * rnd.uniform(0.95, 1.0); dk = depth * rnd.uniform(0.95, 1.0); rz = math.radians(rnd.choice([-1, 1]) * rnd.uniform(0.8, 2.0))
+            t = rnd.uniform(tmin, tmax); dy = rnd.uniform(-0.008, 0.008); dx = rnd.choice([-1, 1]) * rnd.uniform(0.004, 0.010) + fan * k
+            if fan and k == len(mats) - 1: dx += 0.018                     # top napkin fanned forward so the border shows
+            wk = w * rnd.uniform(0.92, 1.0); dk = depth * rnd.uniform(0.93, 1.0); rz = math.radians(rnd.choice([-1, 1]) * rnd.uniform(1.2, 2.8))
             cx, cy = xc + dx, (sy0 + sy1) / 2 + dy
             sag = 0.0 if (tie and k == len(mats) - 1) else rnd.uniform(0.001, 0.002)
             Ln.fold(m, wk, dk, t, M=_T(cx, cy, z) @ _Rz(rz), sag=sag, m_edge=edge)
@@ -714,7 +716,7 @@ def apply(seed=30):
             fronts.append(cx + dk / 2 + abs(math.sin(rz)) * wk / 2); backs.append(cx - dk / 2 - abs(math.sin(rz)) * wk / 2)
         if tie:   # one loose saffron cotton band: over the top, down the front and the back, slightly askew
             cy = (sy0 + sy1) / 2 + 0.02; zt_ = z - 0.0006; xf, xb_ = max(fronts) + 0.004, min(backs) - 0.004
-            Mb = _T(0, cy, 0) @ _Rz(math.radians(4)) @ _T(0, -cy, 0)
+            cxm = (xf + xb_) / 2; Mb = _T(cxm, cy, 0) @ _Rz(math.radians(4)) @ _T(-cxm, -cy, 0)
             tm = tie_mat or ribbon
             Ln.box(tm, xb_, xf, cy - 0.011, cy + 0.011, zt_ + 0.0004, zt_ + 0.0028, grain='x', M=Mb, bevel=0.0006)
             Ln.box(tm, xf - 0.0025, xf, cy - 0.011, cy + 0.011, zbase + 0.006, zt_ + 0.0028, grain='z', M=Mb, bevel=0.0006)
@@ -794,10 +796,11 @@ def apply(seed=30):
         # cream label, at varied heights and sizes -- never the same type on two neighbouring books
         def band(mat_, z0_, hh, inset=0.22):
             Bk.box(mat_, -sb * 0.3, 0.0004, t * inset, t * (1 - inset), z0_, min(h - 0.004, z0_ + hh), grain='y', M=M, bevel=0)
-        kinds = ['none'] * 8 + ['rules'] * 4 + ['top'] * 3 + ['mid'] * 2 + ['black'] * 2 + ['cream'] * 1
+        kinds = ['none'] * 8 + ['rules'] * 4 + ['top'] * 3 + ['mid'] * 3 + ['black'] * 1 + ['cream'] * 1
+        if LBL.get('cluster'): kinds = ['none'] * 2 + ['rules'] * 4 + ['top'] * 3 + ['mid'] * 3 + ['black'] * 1 + ['cream'] * 1
         kind = 'none' if paper else rnd.choice(kinds)
-        while kind != 'none' and kind == LBL['prev']: kind = rnd.choice(kinds)
-        LBL['prev'] = kind
+        while kind != 'none' and kind in (LBL['prev'], LBL.get('prev2')): kind = rnd.choice(kinds)
+        LBL['prev2'] = LBL['prev']; LBL['prev'] = kind
         if kind == 'rules':
             zt0 = rnd.uniform(0.82, 0.94) * h; band(gilt, zt0, 0.0016); band(gilt, zt0 + rnd.uniform(0.004, 0.010), 0.0016)
             if rnd.random() < 0.5: zb0 = rnd.uniform(0.04, 0.10) * h; band(gilt, zb0, 0.0016); band(gilt, zb0 + rnd.uniform(0.004, 0.008), 0.0016)
@@ -925,7 +928,7 @@ def apply(seed=30):
                 if y + t > lim: break
                 pb = push + gpush + (rnd.uniform(0.008, 0.020) if rnd.random() < 0.45 else rnd.uniform(0.0, 0.004))
                 d = 0.11 if paper else min(DU - BACK - 0.035 - pb, 0.115 + (h - 0.18) * 0.55 + rnd.uniform(-0.015, 0.035))
-                m_ = rnd.choice(cpal) if (cpal and rnd.random() < 0.65) else pick_cover()
+                m_ = rnd.choice(cpal) if (cpal and rnd.random() < 0.65) else pick_cover(); LBL['cluster'] = bool(cpal)
                 book(y, zb, t, h, d, m_, front - pb, paper=paper); state['last'] = (y, t, h); y += t + rnd.uniform(0.0003, 0.0015)
         def lean():
             nonlocal y

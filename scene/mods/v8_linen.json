@@ -91,7 +91,9 @@
   "v8_linen shelf fill 1-0",
   "v8_linen shelf fill 1-1",
   "v8_linen shelf fill 3-0",
-  "v8_linen shelf fill 3-1"
+  "v8_linen shelf fill 3-1",
+  "v8_linen shelf fill 4-0",
+  "v8_linen shelf fill 4-1"
  ],
  "warnings": [
   "ladder lean limited by 'Passage & Linen \u2013 Rug #88_body'",
@@ -129,11 +131,11 @@
   "intersections": [],
   "floating": [],
   "supports": {
-   "v8_linen carcass": 96,
+   "v8_linen carcass": 89,
    "v8_linen folded linens": 20,
    "v8_linen books": 6,
    "Floor Passage & Linen": 6
   },
-  "placed_items": 128
+  "placed_items": 121
  }
 }
