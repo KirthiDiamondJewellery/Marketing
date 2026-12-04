@@ -1282,6 +1282,293 @@ def r4_fixes():
         R['created'].append({'name': P + n + ' slat 0..3', 'why': 'STYLE CANE: 4 horizontal slats in oiled old teak #7A4F2C (matches helper V), 12 mm gaps'})
 
 
+# ---------------------------------------------------------------- round 5 (review r4)
+def _nt(m):
+    nt = m.node_tree; return nt, nt.nodes.new, nt.links.new
+
+
+def _jitter(m, colour_hex, amp=0.04, scale=60.0, stretch=None):
+    """base colour = true albedo x (1 +- amp) object-space noise (optionally stretched = slub)"""
+    nt, N, L = _nt(m); pr = next(n for n in nt.nodes if n.type == 'BSDF_PRINCIPLED')
+    for l in list(pr.inputs['Base Color'].links): nt.links.remove(l)
+    tc = N('ShaderNodeTexCoord'); nz = N('ShaderNodeTexNoise'); nz.inputs['Scale'].default_value = scale; nz.inputs['Detail'].default_value = 3.0
+    if stretch:
+        vm = N('ShaderNodeVectorMath'); vm.operation = 'MULTIPLY'; vm.inputs[1].default_value = stretch; L(tc.outputs['Object'], vm.inputs[0]); L(vm.outputs[0], nz.inputs['Vector'])
+    else: L(tc.outputs['Object'], nz.inputs['Vector'])
+    mr = N('ShaderNodeMapRange'); mr.inputs['To Min'].default_value = 1 - amp; mr.inputs['To Max'].default_value = 1 + amp
+    mr.inputs['From Min'].default_value = 0.3; mr.inputs['From Max'].default_value = 0.7; L(nz.outputs['Fac'], mr.inputs['Value'])
+    mx = N('ShaderNodeMix'); mx.data_type = 'RGBA'; mx.blend_type = 'MULTIPLY'; mx.inputs[0].default_value = 1.0
+    mx.inputs['A'].default_value = (*_lin(colour_hex), 1); L(mr.outputs['Result'], mx.inputs['B']); L(mx.outputs['Result'], pr.inputs['Base Color'])
+    return nt, N, L, pr, tc
+
+
+def _bump(m, pr, tc, kind, scale, strength, distance=0.002, extra=None):
+    nt, N, L = _nt(m)
+    if kind == 'weave':                                        # two orthogonal fine band sets = plain weave
+        a = N('ShaderNodeTexWave'); a.wave_type = 'BANDS'; a.bands_direction = 'X'; a.inputs['Scale'].default_value = scale
+        b = N('ShaderNodeTexWave'); b.wave_type = 'BANDS'; b.bands_direction = 'Y'; b.inputs['Scale'].default_value = scale
+        for w in (a, b): L(tc.outputs['Object'], w.inputs['Vector'])
+        h = N('ShaderNodeMath'); h.operation = 'MULTIPLY'; L(a.outputs['Fac'], h.inputs[0]); L(b.outputs['Fac'], h.inputs[1]); hs = h.outputs[0]
+    else:                                                      # slub / crease noise
+        nz = N('ShaderNodeTexNoise'); nz.inputs['Scale'].default_value = scale; nz.inputs['Detail'].default_value = 4.0; L(tc.outputs['Object'], nz.inputs['Vector']); hs = nz.outputs['Fac']
+    if extra is not None:
+        ad = N('ShaderNodeMath'); ad.operation = 'ADD'; L(hs, ad.inputs[0]); L(extra, ad.inputs[1]); hs = ad.outputs[0]
+    bp = N('ShaderNodeBump'); bp.inputs['Strength'].default_value = strength; bp.inputs['Distance'].default_value = distance; L(hs, bp.inputs['Height'])
+    old = pr.inputs['Normal'].links[0].from_socket if pr.inputs['Normal'].links else None
+    if old: L(old, bp.inputs['Normal'])
+    L(bp.outputs['Normal'], pr.inputs['Normal']); return bp
+
+
+def _fabric(name, hexcol, rough, amp=0.04, sheen=0.0):
+    m = bpy.data.materials.get(name)
+    if m: return m, None
+    m = bpy.data.materials.new(name); m.use_nodes = True
+    nt, N, L, pr, tc = _jitter(m, hexcol, amp, 45.0)
+    pr.inputs['Roughness'].default_value = rough; pr.inputs['Specular IOR Level'].default_value = 0.3
+    pr.inputs['Sheen Weight'].default_value = sheen; pr.inputs['Sheen Tint'].default_value = (*_lin(hexcol), 1)
+    try: pr.inputs['Coat Weight'].default_value = 0.0
+    except Exception: pass
+    m.diffuse_color = (*_lin(hexcol), 1); return m, tc
+
+
+def _slot_set(o, mat, why, only=None):
+    if not o or o.type != 'MESH': return
+    if o.data.users > 1: o.data = o.data.copy()
+    for i, s in enumerate(o.material_slots):
+        if only is None or i in only: s.material = mat
+    R['modified'].append({'name': o.name, 'change': f'material -> {mat.name}', 'why': why})
+
+
+def _frame_flange(o, mat, w=0.010, t=0.004):
+    """10 mm flat flange around a pillow's outline in its two largest local dims, at mid-thickness (parented)"""
+    lo = Vector([min(c[i] for c in o.bound_box) for i in range(3)]); hi = Vector([max(c[i] for c in o.bound_box) for i in range(3)])
+    d = hi - lo; ax = sorted(range(3), key=lambda i: -d[i]); a, b, c = ax; mid = (lo[c] + hi[c]) / 2
+    bm = bmesh.new()
+    def V(u, v, z):
+        p = [0, 0, 0]; p[a] = u; p[b] = v; p[c] = z; return bm.verts.new(p)
+    # the cushion edge sits ~25 mm inside its bbox; flange runs from 30 mm inside to 10 mm outside
+    ins = 0.03
+    O = [(lo[a] - w, lo[b] - w), (hi[a] + w, lo[b] - w), (hi[a] + w, hi[b] + w), (lo[a] - w, hi[b] + w)]
+    I = [(lo[a] + ins, lo[b] + ins), (hi[a] - ins, lo[b] + ins), (hi[a] - ins, hi[b] - ins), (lo[a] + ins, hi[b] - ins)]
+    for z in (mid - t / 2, mid + t / 2):
+        ov = [V(u, v, z) for u, v in O]; iv = [V(u, v, z) for u, v in I]
+        for k in range(4): bm.faces.new((ov[k], ov[(k + 1) % 4], iv[(k + 1) % 4], iv[k]))
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    me = bpy.data.meshes.new(o.name + ' flange'); bm.to_mesh(me); bm.free(); me.materials.append(mat)
+    f = link(bpy.data.objects.new(P + o.name + ' flange', me)); f.parent = o; f.matrix_parent_inverse.identity(); f.matrix_basis.identity(); return f
+
+
+def _fringe(o, mat, length=0.06, pitch=0.012):
+    """knotted fringe along the lowest boundary edges (the hanging ends) of a draped textile"""
+    dg = bpy.context.evaluated_depsgraph_get(); ev = o.evaluated_get(dg); me = ev.to_mesh(); mw = o.matrix_world
+    bm = bmesh.new(); bm.from_mesh(me); ev.to_mesh_clear()
+    bnd = [e for e in bm.edges if e.is_boundary]
+    zs = sorted((mw @ v.co).z for e in bnd for v in e.verts); zmin = zs[0] if zs else 0
+    low = [((mw @ e.verts[0].co), (mw @ e.verts[1].co)) for e in bnd if max((mw @ v.co).z for v in e.verts) < zmin + 0.03]
+    bm.free()
+    out = bmesh.new(); n = 0
+    cen = sum((mw @ Vector(c) for c in o.bound_box), Vector()) / 8
+    def box(c, sx, sy, sz):
+        r = bmesh.ops.create_cube(out, size=1.0)['verts']; bmesh.ops.scale(out, vec=(sx, sy, sz), verts=r); bmesh.ops.translate(out, vec=c, verts=r)
+    for p0, p1 in low:
+        L_ = (p1 - p0).length; k = max(1, int(L_ / pitch))
+        for i in range(k):
+            p = p0.lerp(p1, (i + 0.5) / k); ln = length * (0.9 + 0.2 * ((n * 7919) % 13) / 13)
+            od = Vector((p.x - cen.x, p.y - cen.y, 0)); od = (od / od.length * 0.012) if od.length > 1e-6 else Vector(); p = p + od
+            box(p + Vector((0, 0, -ln / 2)), 0.0035, 0.0035, ln); n += 1
+            if n % 4 == 0: box(p + Vector((0, 0, -0.014)), 0.012, 0.012, 0.009)
+    if not n: out.free(); return None
+    m2 = bpy.data.meshes.new(o.name + ' fringe'); out.to_mesh(m2); out.free(); m2.materials.append(mat)
+    f = link(bpy.data.objects.new(P + o.name + ' fringe', m2)); return f
+
+
+def _translucent_shade(m, amount=0.3):
+    if not m or m.get('v8_transl'): return
+    nt, N, L = _nt(m); pr = next((n for n in nt.nodes if n.type == 'BSDF_PRINCIPLED'), None); out = next((n for n in nt.nodes if n.type == 'OUTPUT_MATERIAL'), None)
+    if not pr or not out: return
+    tr = N('ShaderNodeBsdfTranslucent')
+    if pr.inputs['Base Color'].links: L(pr.inputs['Base Color'].links[0].from_socket, tr.inputs['Color'])
+    else: tr.inputs['Color'].default_value = pr.inputs['Base Color'].default_value
+    mx = N('ShaderNodeMixShader'); mx.inputs[0].default_value = amount; L(pr.outputs[0], mx.inputs[1]); L(tr.outputs[0], mx.inputs[2]); L(mx.outputs[0], out.inputs['Surface'])
+    m['v8_transl'] = 1
+
+
+def _aged_pot(pot):
+    """unglazed aged terracotta: true #a65a3c, salt bloom (whitish, noise-masked, stronger near the rim), roughness 0.9"""
+    m = bpy.data.materials.get(P + 'aged terracotta')
+    if not m:
+        m = bpy.data.materials.new(P + 'aged terracotta'); m.use_nodes = True
+        nt, N, L, pr, tc = _jitter(m, '#a65a3c', 0.06, 18.0)
+        mx = pr.inputs['Base Color'].links[0].from_node
+        nz = N('ShaderNodeTexNoise'); nz.inputs['Scale'].default_value = 9.0; nz.inputs['Detail'].default_value = 6.0; L(tc.outputs['Object'], nz.inputs['Vector'])
+        sep = N('ShaderNodeSeparateXYZ'); L(tc.outputs['Object'], sep.inputs[0])
+        ad = N('ShaderNodeMath'); ad.operation = 'ADD'; L(nz.outputs['Fac'], ad.inputs[0]); L(sep.outputs['Z'], ad.inputs[1])
+        rp = N('ShaderNodeMapRange'); rp.inputs['From Min'].default_value = 0.78; rp.inputs['From Max'].default_value = 0.95; L(ad.outputs[0], rp.inputs['Value'])
+        bl = N('ShaderNodeMix'); bl.data_type = 'RGBA'; L(rp.outputs['Result'], bl.inputs[0]); L(mx.outputs['Result'], bl.inputs['A'])
+        bl.inputs['B'].default_value = (*_lin('#d9d2c3'), 1); L(bl.outputs['Result'], pr.inputs['Base Color'])
+        pr.inputs['Roughness'].default_value = 0.92; pr.inputs['Specular IOR Level'].default_value = 0.25
+        _bump(m, pr, tc, 'noise', 40.0, 0.25)
+    for q in [pot] + list(pot.children_recursive):
+        if q.type == 'MESH' and q.material_slots:
+            if q.data.users > 1: q.data = q.data.copy()
+            names = [s.material.name.lower() if s.material else '' for s in q.material_slots]
+            for i, s in enumerate(q.material_slots):
+                if 'soil' not in names[i] and 'earth' not in names[i] and 'mulch' not in names[i]: s.material = m
+    # rim chip: a small dark notch box on the rim
+    lo, hi = fb(pot); c = (lo + hi) / 2; r = (hi.x - lo.x) / 2
+    ch = _box(P + pot.name + ' rim chip', (c.x + r * 0.62, c.y - r * 0.80, hi.z - 0.018), (c.x + r * 0.62 + 0.03, c.y - r * 0.80 + 0.014, hi.z + 0.001), bpy.data.materials.get(P + 'aged terracotta'))
+    ch.parent = pot; ch.matrix_parent_inverse = pot.matrix_world.inverted()
+
+
+def r5_fixes():
+    WARM = '#e9dfcf'
+    # 1. walls: TRUE warm lime albedo on every plaster slot of these rooms, plaster roughness 0.88, keep the plaster normal
+    for mn in ('Plaster Paint Bedroom 2', 'Plaster Paint Bedroom 3', 'Plaster Paint Family Lounge', 'Plaster Paint Living', "Plaster Paint Maid's Room"):
+        m = bpy.data.materials.get(mn)
+        if not m or m.get('v8_r5'): continue
+        nt, N, L, pr, tc = _jitter(m, WARM, 0.025, 6.0)
+        for l in list(pr.inputs['Roughness'].links): nt.links.remove(l)
+        pr.inputs['Roughness'].default_value = 0.88; m['v8_r5'] = 1; m.diffuse_color = (*_lin(WARM), 1)
+        R['modified'].append({'name': mn, 'change': f'base colour = TRUE albedo {WARM} x (1 +- 2.5 %) noise (old 4-stage tint chain bypassed), roughness 0.88, plaster normal kept', 'why': 'review r4: walls read lavender'})
+    # 2. bedding: one ivory linen with slub, roughness 0.8, light creases; 10 mm flange on the shams
+    ivory, tc = _fabric(P + 'ivory linen', '#efe8da', 0.8, 0.03, sheen=0.15)
+    if tc is not None:
+        nt, N, L = _nt(ivory); pr = next(n for n in nt.nodes if n.type == 'BSDF_PRINCIPLED')
+        cr = N('ShaderNodeTexNoise'); cr.inputs['Scale'].default_value = 3.0; cr.inputs['Detail'].default_value = 2.0; L(tc.outputs['Object'], cr.inputs['Vector'])
+        crm = N('ShaderNodeMath'); crm.operation = 'MULTIPLY'; crm.inputs[1].default_value = 3.0; L(cr.outputs['Fac'], crm.inputs[0])
+        _bump(ivory, pr, tc, 'noise', 260.0, 0.18, 0.003, extra=crm.outputs[0])
+        # slub: stretch the colour noise along X
+        cn = next(n for n in nt.nodes if n.type == 'TEX_NOISE' and n.inputs['Scale'].default_value == 45.0)
+        vm = N('ShaderNodeVectorMath'); vm.operation = 'MULTIPLY'; vm.inputs[1].default_value = (1.0, 12.0, 12.0); L(tc.outputs['Object'], vm.inputs[0]); L(vm.outputs[0], cn.inputs['Vector'])
+    for bn in ('Bedroom 2 – Bed #95', 'Bedroom 3 – Bed #140'):
+        for part in ('pillow 1', 'pillow 2', 'sheet'):
+            o = get(f'{bn} {part}')
+            if not o: continue
+            _slot_set(o, ivory, 'review r4: ivory linen #efe8da (true albedo, slub, roughness 0.8)')
+            if part.startswith('pillow') and not get(P + o.name + ' flange'):
+                created(_frame_flange(o, ivory), '10 mm flange (Oxford sham) at mid-thickness')
+    # 3. Bed 2 throw: true terracotta handloom, waffle weave, 6 mm thick, 60 mm knotted fringe at both hanging ends
+    th = get('Bedroom 2 – Bed #95 runner')
+    if th:
+        tm, tc = _fabric(P + 'terracotta handloom', '#b5562f', 0.85, 0.04)
+        if tc is not None:
+            pr = next(n for n in tm.node_tree.nodes if n.type == 'BSDF_PRINCIPLED'); _bump(tm, pr, tc, 'weave', 160.0, 0.35, 0.002)
+        _slot_set(th, tm, 'review r4: throw #b5562f, roughness 0.85, no sheen/coat, waffle weave')
+        if not get(P + th.name + ' fringe'):
+            fr = _fringe(th, tm)
+            if fr: created(fr, '60 mm knotted fringe along both hanging ends')
+            else: R['skipped'].append('throw fringe: no hanging boundary edges found')
+        if not th.modifiers.get('v8 thickness'):
+            md = th.modifiers.new('v8 thickness', 'SOLIDIFY'); md.thickness = 0.006; md.offset = 1.0
+    # 4. Bed 3 rani bedspread: khadi weave, kantha running stitch every 40 mm, 9 mm thick at the drop
+    dv = get('Bedroom 3 – Bed #140 duvet')
+    if dv:
+        km, tc = _fabric(P + 'rani khadi kantha', '#b8306e', 0.8, 0.04)
+        if tc is not None:
+            nt, N, L = _nt(km); pr = next(n for n in nt.nodes if n.type == 'BSDF_PRINCIPLED')
+            rv = N('ShaderNodeTexNoise'); rv.inputs['Scale'].default_value = 25.0; L(tc.outputs['Object'], rv.inputs['Vector'])
+            rr = N('ShaderNodeMapRange'); rr.inputs['To Min'].default_value = 0.74; rr.inputs['To Max'].default_value = 0.86; L(rv.outputs['Fac'], rr.inputs['Value']); L(rr.outputs['Result'], pr.inputs['Roughness'])
+            st = N('ShaderNodeTexWave'); st.wave_type = 'BANDS'; st.bands_direction = 'Y'; st.wave_profile = 'SAW'; st.inputs['Scale'].default_value = 1.0 / 0.040 / 1.0
+            L(tc.outputs['Object'], st.inputs['Vector'])
+            dash = N('ShaderNodeTexWave'); dash.wave_type = 'BANDS'; dash.bands_direction = 'X'; dash.wave_profile = 'SAW'; dash.inputs['Scale'].default_value = 1.0 / 0.008; L(tc.outputs['Object'], dash.inputs['Vector'])
+            g1 = N('ShaderNodeMath'); g1.operation = 'GREATER_THAN'; g1.inputs[1].default_value = 0.93; L(st.outputs['Fac'], g1.inputs[0])
+            g2 = N('ShaderNodeMath'); g2.operation = 'GREATER_THAN'; g2.inputs[1].default_value = 0.45; L(dash.outputs['Fac'], g2.inputs[0])
+            sm = N('ShaderNodeMath'); sm.operation = 'MULTIPLY'; L(g1.outputs[0], sm.inputs[0]); L(g2.outputs[0], sm.inputs[1])
+            base = pr.inputs['Base Color'].links[0].from_socket
+            sc_ = N('ShaderNodeMix'); sc_.data_type = 'RGBA'; L(sm.outputs[0], sc_.inputs[0]); L(base, sc_.inputs['A']); sc_.inputs['B'].default_value = (*_lin('#c9547f'), 1)
+            L(sc_.outputs['Result'], pr.inputs['Base Color'])
+            neg = N('ShaderNodeMath'); neg.operation = 'MULTIPLY'; neg.inputs[1].default_value = -0.6; L(sm.outputs[0], neg.inputs[0])
+            _bump(km, pr, tc, 'weave', 420.0, 0.3, 0.0015, extra=neg.outputs[0])
+        _slot_set(dv, km, 'review r4: rani khadi #b8306e (true albedo), weave, kantha stitch lines at 40 mm')
+        if not dv.modifiers.get('v8 thickness'):
+            md = dv.modifiers.new('v8 thickness', 'SOLIDIFY'); md.thickness = 0.009; md.offset = -1.0
+    # 5. Bed 3 lamps: remove the r4 panel lights; 2700 K bulb inside each shade; shade translucency 0.3
+    for n in ('Bedroom 3 – Nightstand #141 lamp', 'Bedroom 3 – Nightstand #142 lamp'):
+        old = get(P + n + ' light')
+        if old: delete(old, 'review r4: separate panel hotspot light removed')
+        lp = get(n); sh = get(n + ' shade'); bl = get(n + ' bulb')
+        if not lp or not sh: continue
+        _translucent_shade(sh.active_material, 0.3)
+        if not get(P + n + ' bulb light'):
+            slo, shi = fb(sh); c = ((slo + shi) / 2) if not bl else sum(fb(bl), Vector()) / 2
+            c.z = max(c.z, slo.z + 0.35 * (shi.z - slo.z))
+            ld = bpy.data.lights.new(P + n + ' bulb light', 'POINT'); ld.energy = 14; ld.color = (1.0, 0.655, 0.34); ld.shadow_soft_size = 0.06
+            lo_ = link(bpy.data.objects.new(P + n + ' bulb light', ld)); lo_.location = c; lo_.parent = lp; lo_.matrix_parent_inverse = lp.matrix_world.inverted()
+            created(lo_, '2700 K bulb inside the shade (shade linen translucency 0.3)')
+    # 6. Bed 2: the shared old teak (helper C's 'v8 old teak') on the bed, ledges and desk
+    try:
+        import importlib, v8_fullheight as fh
+        tk = None
+        for fn in ('teak', '_old_teak', 'old_teak'):
+            if hasattr(fh, fn): tk = getattr(fh, fn)(); break
+    except Exception as e:
+        tk = None; R['skipped'].append(f'old teak import: {e!r}')
+    if tk:
+        for n in ('Bedroom 2 – Bed #95 wood X', 'Bedroom 2 – Bed #95 wood Y', 'Bedroom 2 – Bed #95 wood Z'):
+            _slot_set(get(n), tk, 'review r4: shared old teak (v8 old teak) on the Bed 2 bed')
+        for o in [q for q in bpy.data.objects if q.name.startswith(P + 'Bedroom 2') and ('drawer' in q.name or 'desk' in q.name) and q.type == 'MESH']:
+            for i, s in enumerate(o.material_slots):
+                if s.material and 'teak' in s.material.name: s.material = tk
+            R['modified'].append({'name': o.name, 'change': 'teak slots -> v8 old teak', 'why': 'review r4: one shared old teak'})
+    # 7. Bed 3 corner plant out of the hero headboard frame
+    o = get('Bedroom 3 – Plant #147')
+    if o: delete(o, 'review r4: plant cut by the headboard frame - dropped (the room keeps the botanical print for green)')
+    # 8. Family curtain: 2x fullness - each stack widened to 0.65 m from its outer edge; rings re-spaced over the new stack
+    for nm, outer_sign in (('Family Lounge – Curtains #138_cloth1', -1), ('Family Lounge – Curtains #138_cloth0', 1)):
+        cl = get(nm)
+        if not cl or cl.get('v8_full'): continue
+        lo, hi = fb(cl); w0 = hi.y - lo.y; y0 = lo.y if outer_sign < 0 else hi.y; k = 0.65 / w0
+        if cl.data.users > 1: cl.data = cl.data.copy()
+        mw = cl.matrix_world; mi = mw.inverted()
+        for v in cl.data.vertices:
+            p = mw @ v.co; p.y = y0 + (p.y - y0) * k; v.co = mi @ p
+        cl['v8_full'] = 1
+        R['modified'].append({'name': nm, 'change': f'stack {w0:.2f} -> 0.65 m (about 2x fullness), outer edge fixed', 'why': 'review r4: skimpy panel'})
+        rg = get('Family Lounge – Curtains #138_rings')
+        if rg:
+            if rg.data.users > 1: rg.data = rg.data.copy()
+            bm = bmesh.new(); bm.from_mesh(rg.data); rmw = rg.matrix_world
+            seen = set(); isl = []
+            for v in bm.verts:
+                if v in seen: continue
+                st = [v]; comp = []
+                while st:
+                    q = st.pop()
+                    if q in seen: continue
+                    seen.add(q); comp.append(q); st.extend(e.other_vert(q) for e in q.link_edges)
+                isl.append(comp)
+            for comp in isl:
+                cy = sum((rmw @ q.co).y for q in comp) / len(comp)
+                if (outer_sign < 0 and cy < y0 + w0 + 0.03) or (outer_sign > 0 and cy > y0 - w0 - 0.03):
+                    dy = (y0 + (cy - y0) * k) - cy
+                    for q in comp:
+                        p = rmw @ q.co; p.y += dy; q.co = rmw.inverted() @ p
+            bm.to_mesh(rg.data); bm.free()
+    # 9. frangipani: richer crown + aged unglazed pot (West Balcony); master balcony gets a different species (tulsi)
+    wf = get(P + 'West Balcony frangipani')
+    if wf and not wf.get('v8_r5'):
+        for q in list(wf.children):
+            if q.name.endswith(' pot'): _aged_pot(q)
+        wf['v8_r5'] = 1
+    mf = get(P + 'Master Balcony frangipani')
+    if mf and not get(P + 'Master Balcony tulsi'):
+        lo, hi = fb(mf); pot = next((q for q in mf.children if q.name.endswith(' pot')), None); plo, phi = fb(pot) if pot else (lo, hi)
+        c = (plo + phi) / 2
+        try:
+            import decor
+            tu = decor.make_tulsi(P + 'Master Balcony tulsi', 0.95); tl, th_ = fb(tu); tc_ = (tl + th_) / 2
+            tu.matrix_world = Matrix.Translation((c.x - tc_.x, c.y - tc_.y, plo.z - tl.z)) @ tu.matrix_world; upd()
+            delete(mf, 'review r4 (max 2 rule): master balcony gets a different species')
+            created(tu, 'tulsi in a planter in place of the second frangipani')
+            pt = next((q for q in [tu] + list(tu.children_recursive) if 'pot' in q.name.lower() or 'planter' in q.name.lower()), None)
+            if pt: _aged_pot(pt)
+        except Exception as e: R['skipped'].append(f'master tulsi: {e!r}')
+    R['notes'] = R.get('notes', []) + [
+        'Living curtain-end "bar" behind the sheer = Deck & Terrace Garden - Jhoola swing #154 beam (Pergola teak) on the deck at y -1.5..-1.65, seen through the sheer: real geometry, not a stray head plank (not this package).',
+        'Bed 2 ledge-drawers stay 0.24 m wide: the E one sits between the bed (x -5.113) and the hinged wardrobe leaf whose swing reaches x -4.87; 0.45 m would block the door. W matches E as a pair.',
+        'Family rod runs the full 4.5 m window head because the window is dressed with two stacks (N and S ends) that draw across it; each stack is now 0.65 m.']
+
+
 # ---------------------------------------------------------------- West Balcony tree  (#13)
 def _bark_mat():
     m = bpy.data.materials.get(P + 'frangipani bark')
@@ -1512,7 +1799,7 @@ def apply(log=print):
     sc = bpy.context.scene
     if sc.get('v8_rooms_applied'): log('v8_rooms: already applied'); return R
     upd()
-    for step in (soffit_leftovers, bedroom2, bedroom3, master, maid, maid_almirah, maid_finish, balcony_tree, curtains, colour_story, bedroom2_r2, bedroom3_r2, maid_r2, curtain_rings_tidy, bedroom2_r3, bedroom3_r3, maid_r3, balustrade_r3, curtain_rods_r3, no_cane_r4, r4_fixes):
+    for step in (soffit_leftovers, bedroom2, bedroom3, master, maid, maid_almirah, maid_finish, balcony_tree, curtains, colour_story, bedroom2_r2, bedroom3_r2, maid_r2, curtain_rings_tidy, bedroom2_r3, bedroom3_r3, maid_r3, balustrade_r3, curtain_rods_r3, no_cane_r4, r4_fixes, r5_fixes):
         try: step()
         except Exception as e:
             import traceback; traceback.print_exc(); R['skipped'].append(f'{step.__name__}: ERROR {e!r}')

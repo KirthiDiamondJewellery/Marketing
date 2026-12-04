@@ -184,6 +184,37 @@
    "name": "Master Balcony – Chair #215_cane",
    "parts": [],
    "why": "STYLE CANE: balcony chair back -> slatted old teak"
+  },
+  {
+   "name": "v8_rooms Bedroom 3 – Nightstand #141 lamp light",
+   "parts": [],
+   "why": "review r4: separate panel hotspot light removed"
+  },
+  {
+   "name": "v8_rooms Bedroom 3 – Nightstand #142 lamp light",
+   "parts": [],
+   "why": "review r4: separate panel hotspot light removed"
+  },
+  {
+   "name": "Bedroom 3 – Plant #147",
+   "parts": [
+    "potted_plant_01_leaves.010",
+    "potted_plant_01_pebbles.010",
+    "potted_plant_01_pot.010",
+    "potted_plant_01_stem.010"
+   ],
+   "why": "review r4: plant cut by the headboard frame - dropped (the room keeps the botanical print for green)"
+  },
+  {
+   "name": "v8_rooms Master Balcony frangipani",
+   "parts": [
+    "v8_rooms Master Balcony frangipani flowers",
+    "v8_rooms Master Balcony frangipani leaves",
+    "v8_rooms Master Balcony frangipani pot",
+    "v8_rooms Master Balcony frangipani pot pot",
+    "v8_rooms Master Balcony frangipani trunk"
+   ],
+   "why": "review r4 (max 2 rule): master balcony gets a different species"
   }
  ],
  "moved": [
@@ -869,6 +900,38 @@
   {
    "name": "v8_rooms Master Balcony – Chair #215 slat 0..3",
    "why": "STYLE CANE: 4 horizontal slats in oiled old teak #7A4F2C (matches helper V), 12 mm gaps"
+  },
+  {
+   "name": "v8_rooms Bedroom 2 – Bed #95 pillow 1 flange",
+   "why": "10 mm flange (Oxford sham) at mid-thickness"
+  },
+  {
+   "name": "v8_rooms Bedroom 2 – Bed #95 pillow 2 flange",
+   "why": "10 mm flange (Oxford sham) at mid-thickness"
+  },
+  {
+   "name": "v8_rooms Bedroom 3 – Bed #140 pillow 1 flange",
+   "why": "10 mm flange (Oxford sham) at mid-thickness"
+  },
+  {
+   "name": "v8_rooms Bedroom 3 – Bed #140 pillow 2 flange",
+   "why": "10 mm flange (Oxford sham) at mid-thickness"
+  },
+  {
+   "name": "v8_rooms Bedroom 2 – Bed #95 runner fringe",
+   "why": "60 mm knotted fringe along both hanging ends"
+  },
+  {
+   "name": "v8_rooms Bedroom 3 – Nightstand #141 lamp bulb light",
+   "why": "2700 K bulb inside the shade (shade linen translucency 0.3)"
+  },
+  {
+   "name": "v8_rooms Bedroom 3 – Nightstand #142 lamp bulb light",
+   "why": "2700 K bulb inside the shade (shade linen translucency 0.3)"
+  },
+  {
+   "name": "v8_rooms Master Balcony tulsi",
+   "why": "tulsi in a planter in place of the second frangipani"
   }
  ],
  "modified": [
@@ -1111,6 +1174,161 @@
    "name": "Wallpaper leaf_light",
    "change": "print recoloured (baked, packed leaf_light_hero): sage -> teal, olive -> ochre, blush -> terracotta on the cream ground",
    "why": "review r3: the one print shares the hero colours"
+  },
+  {
+   "name": "Plaster Paint Bedroom 2",
+   "change": "base colour = TRUE albedo #e9dfcf x (1 +- 2.5 %) noise (old 4-stage tint chain bypassed), roughness 0.88, plaster normal kept",
+   "why": "review r4: walls read lavender"
+  },
+  {
+   "name": "Plaster Paint Bedroom 3",
+   "change": "base colour = TRUE albedo #e9dfcf x (1 +- 2.5 %) noise (old 4-stage tint chain bypassed), roughness 0.88, plaster normal kept",
+   "why": "review r4: walls read lavender"
+  },
+  {
+   "name": "Plaster Paint Family Lounge",
+   "change": "base colour = TRUE albedo #e9dfcf x (1 +- 2.5 %) noise (old 4-stage tint chain bypassed), roughness 0.88, plaster normal kept",
+   "why": "review r4: walls read lavender"
+  },
+  {
+   "name": "Plaster Paint Living",
+   "change": "base colour = TRUE albedo #e9dfcf x (1 +- 2.5 %) noise (old 4-stage tint chain bypassed), roughness 0.88, plaster normal kept",
+   "why": "review r4: walls read lavender"
+  },
+  {
+   "name": "Plaster Paint Maid's Room",
+   "change": "base colour = TRUE albedo #e9dfcf x (1 +- 2.5 %) noise (old 4-stage tint chain bypassed), roughness 0.88, plaster normal kept",
+   "why": "review r4: walls read lavender"
+  },
+  {
+   "name": "Bedroom 2 – Bed #95 pillow 1",
+   "change": "material -> v8_rooms ivory linen",
+   "why": "review r4: ivory linen #efe8da (true albedo, slub, roughness 0.8)"
+  },
+  {
+   "name": "Bedroom 2 – Bed #95 pillow 2",
+   "change": "material -> v8_rooms ivory linen",
+   "why": "review r4: ivory linen #efe8da (true albedo, slub, roughness 0.8)"
+  },
+  {
+   "name": "Bedroom 2 – Bed #95 sheet",
+   "change": "material -> v8_rooms ivory linen",
+   "why": "review r4: ivory linen #efe8da (true albedo, slub, roughness 0.8)"
+  },
+  {
+   "name": "Bedroom 3 – Bed #140 pillow 1",
+   "change": "material -> v8_rooms ivory linen",
+   "why": "review r4: ivory linen #efe8da (true albedo, slub, roughness 0.8)"
+  },
+  {
+   "name": "Bedroom 3 – Bed #140 pillow 2",
+   "change": "material -> v8_rooms ivory linen",
+   "why": "review r4: ivory linen #efe8da (true albedo, slub, roughness 0.8)"
+  },
+  {
+   "name": "Bedroom 3 – Bed #140 sheet",
+   "change": "material -> v8_rooms ivory linen",
+   "why": "review r4: ivory linen #efe8da (true albedo, slub, roughness 0.8)"
+  },
+  {
+   "name": "Bedroom 2 – Bed #95 runner",
+   "change": "material -> v8_rooms terracotta handloom",
+   "why": "review r4: throw #b5562f, roughness 0.85, no sheen/coat, waffle weave"
+  },
+  {
+   "name": "Bedroom 3 – Bed #140 duvet",
+   "change": "material -> v8_rooms rani khadi kantha",
+   "why": "review r4: rani khadi #b8306e (true albedo), weave, kantha stitch lines at 40 mm"
+  },
+  {
+   "name": "Bedroom 2 – Bed #95 wood X",
+   "change": "material -> v8 old teak",
+   "why": "review r4: shared old teak (v8 old teak) on the Bed 2 bed"
+  },
+  {
+   "name": "Bedroom 2 – Bed #95 wood Y",
+   "change": "material -> v8 old teak",
+   "why": "review r4: shared old teak (v8 old teak) on the Bed 2 bed"
+  },
+  {
+   "name": "Bedroom 2 – Bed #95 wood Z",
+   "change": "material -> v8 old teak",
+   "why": "review r4: shared old teak (v8 old teak) on the Bed 2 bed"
+  },
+  {
+   "name": "v8_rooms Bedroom 2 bedside drawer E",
+   "change": "teak slots -> v8 old teak",
+   "why": "review r4: one shared old teak"
+  },
+  {
+   "name": "v8_rooms Bedroom 2 bedside drawer E pull",
+   "change": "teak slots -> v8 old teak",
+   "why": "review r4: one shared old teak"
+  },
+  {
+   "name": "v8_rooms Bedroom 2 bedside drawer E reveal",
+   "change": "teak slots -> v8 old teak",
+   "why": "review r4: one shared old teak"
+  },
+  {
+   "name": "v8_rooms Bedroom 2 bedside drawer W",
+   "change": "teak slots -> v8 old teak",
+   "why": "review r4: one shared old teak"
+  },
+  {
+   "name": "v8_rooms Bedroom 2 bedside drawer W pull",
+   "change": "teak slots -> v8 old teak",
+   "why": "review r4: one shared old teak"
+  },
+  {
+   "name": "v8_rooms Bedroom 2 bedside drawer W reveal",
+   "change": "teak slots -> v8 old teak",
+   "why": "review r4: one shared old teak"
+  },
+  {
+   "name": "v8_rooms Bedroom 2 desk art frame",
+   "change": "teak slots -> v8 old teak",
+   "why": "review r4: one shared old teak"
+  },
+  {
+   "name": "v8_rooms Bedroom 2 desk books books",
+   "change": "teak slots -> v8 old teak",
+   "why": "review r4: one shared old teak"
+  },
+  {
+   "name": "v8_rooms Bedroom 2 desk ceramic vase",
+   "change": "teak slots -> v8 old teak",
+   "why": "review r4: one shared old teak"
+  },
+  {
+   "name": "v8_rooms Bedroom 2 wall desk drawer box",
+   "change": "teak slots -> v8 old teak",
+   "why": "review r4: one shared old teak"
+  },
+  {
+   "name": "v8_rooms Bedroom 2 wall desk pull 0",
+   "change": "teak slots -> v8 old teak",
+   "why": "review r4: one shared old teak"
+  },
+  {
+   "name": "v8_rooms Bedroom 2 wall desk pull 1",
+   "change": "teak slots -> v8 old teak",
+   "why": "review r4: one shared old teak"
+  },
+  {
+   "name": "v8_rooms Bedroom 2 wall desk top",
+   "change": "teak slots -> v8 old teak",
+   "why": "review r4: one shared old teak"
+  },
+  {
+   "name": "Family Lounge – Curtains #138_cloth1",
+   "change": "stack 0.37 -> 0.65 m (about 2x fullness), outer edge fixed",
+   "why": "review r4: skimpy panel"
+  },
+  {
+   "name": "Family Lounge – Curtains #138_cloth0",
+   "change": "stack 0.45 -> 0.65 m (about 2x fullness), outer edge fixed",
+   "why": "review r4: skimpy panel"
   }
  ],
  "skipped": [],
@@ -1121,10 +1339,14 @@
   "Maid's almirah: footprint x -5.878..-5.124 y 8.578..9.102, front faces south at y 8.578; clear to the S wall 1.080 m",
   "Maid's room: bed x -7.864..-5.914; almirah front zone y 7.978..8.578 at x -5.878..-5.124 is clear; corridor S wall -> bed 0.655 m",
   "Bedroom 3 r3: field y -0.338..2.753 (centre 1.207); bed y 0.332..2.082; the S side is a bedside (nightstand), not a route",
+  "Living curtain-end \"bar\" behind the sheer = Deck & Terrace Garden - Jhoola swing #154 beam (Pergola teak) on the deck at y -1.5..-1.65, seen through the sheer: real geometry, not a stray head plank (not this package).",
+  "Bed 2 ledge-drawers stay 0.24 m wide: the E one sits between the bed (x -5.113) and the hinged wardrobe leaf whose swing reaches x -4.87; 0.45 m would block the door. W matches E as a pair.",
+  "Family rod runs the full 4.5 m window head because the window is dressed with two stacks (N and S ends) that draw across it; each stack is now 0.65 m.",
   "packed generated image art_botanical_s1_a069_v1.png",
   "packed generated image art_miniature_s0_a066_v1.png",
   "packed generated image art_textile_s3_a068_v1.png",
   "packed generated image print_block_2b3f63_f1eadb_v1.png",
+  "packed generated image tulsi_paint_v1.png.001",
   "packed generated image weave_plain_v1.png.001",
   "packed generated image wood_grain_v2.png",
   "packed generated image wood_grain_v2_h.png"

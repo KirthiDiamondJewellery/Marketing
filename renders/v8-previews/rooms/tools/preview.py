@@ -40,10 +40,11 @@ sc.view_settings.use_white_balance=True; sc.view_settings.white_balance_temperat
 sc.render.engine='CYCLES'; c=sc.cycles; c.device='CPU'; c.samples=int(os.environ.get('SPP',64)); c.use_adaptive_sampling=True
 c.use_denoising=True; c.denoiser='OPENIMAGEDENOISE'; c.denoising_input_passes='RGB_ALBEDO_NORMAL'
 c.max_bounces=8; c.diffuse_bounces=4; c.glossy_bounces=4; c.transmission_bounces=8; c.transparent_max_bounces=12; c.sample_clamp_indirect=10
-sc.render.resolution_x, sc.render.resolution_y, sc.render.resolution_percentage = 1280, 800, 100
+sc.render.resolution_x, sc.render.resolution_y, sc.render.resolution_percentage = 1280, 800, int(os.environ.get('PCT',100))
 sc.render.use_persistent_data=True; sc.render.image_settings.file_format='JPEG'; sc.render.image_settings.quality=90
 cam=sc.camera
-DAYLIGHT={'bed3_from_entry','bed2_desk_walkway','bed2_wide','family_curtain_end','west_balcony_frangipani','living_curtain_end','master_balustrade'}
+WB_DAY=int(os.environ.get('WB_DAY',5500))
+DAYLIGHT=set(SHOTS)
 for n,(eye,tgt,lens,shift) in SHOTS.items():
     if want and n not in want: continue
     p=os.path.join(out,n+'.jpg')
@@ -51,6 +52,6 @@ for n,(eye,tgt,lens,shift) in SHOTS.items():
     cam.data.lens=lens; cam.data.sensor_width=36; cam.data.sensor_fit='HORIZONTAL'; cam.data.clip_start=0.05; cam.data.shift_x=0; cam.data.shift_y=shift
     if cam.animation_data: cam.animation_data_clear()
     if cam.data.animation_data: cam.data.animation_data_clear()
-    sc.view_settings.white_balance_temperature = 4300 if n in DAYLIGHT else 3500   # STYLE RENDER GRADE: daylight-dominant views 4000-4500 K
+    sc.view_settings.white_balance_temperature = WB_DAY if n in DAYLIGHT else 3500   # all current previews are daytime frames -> 5500 K (measured: 3500-4250 K turns daylight-lit true albedos blue)
     sc.render.filepath=p; t=time.time(); bpy.ops.render.render(write_still=True); print('rendered',n,round(time.time()-t),'s',flush=True)
 print('done')
