@@ -1,7 +1,7 @@
-"""build the preview chain as it ships: v5 -> v8_wallfix -> v7_kitchen -> v7_dining_ceiling -> v8_walkin_pantry
+"""build the preview chain as it ships: v5 -> v8_wallfix -> v7_kitchen -> v7_dining_ceiling -> v8_walkin_pantry -> v7_main_kitchen (helper Y)
    (python3 build.py v7  = v5 -> v7_kitchen -> v7_dining_ceiling only)
    PREVIEW-ONLY stand-ins for other packages (not in any module; coordinator r2): palm wall -> peacock-teal limewash #0f5a60 (Option B,
-   dining + family-lounge west wall and the passage-arch face, lime reveals), cane dining chairs + tan leather lounge sofa hidden."""
+   dining + family-lounge west wall and the passage-arch face, lime reveals), cane dining chairs, tan leather lounge sofa + cane lounge armchair hidden."""
 import bpy, sys, os
 W = os.environ.get('V8_WORK', os.path.expanduser('~/w'))   # holds out/v5.blend and a copy of scene/ (V8_PLAN0/V8_PLAN1 -> plans/*.json for wallfix)
 sys.path.insert(0, os.path.join(W, 'scene', 'mods'))
@@ -34,13 +34,14 @@ def preview_standins():
             if p.normal.x > 0.9: p.material_index = k
     hid = []
     for o in bpy.data.objects:
-        if o.parent is None and (o.name.startswith('Dining – Chair') or o.name == 'Family Lounge – Sofa #126'):
+        if o.parent is None and (o.name.startswith('Dining – Chair') or o.name in ('Family Lounge – Sofa #126', 'Family Lounge – Armchair #133')):
             for q in C.family(o): q.hide_render = True
             hid.append(o.name)
     print('PREVIEW stand-ins: teal on %d wall faces + passage-arch face; hidden %s' % (n, hid))
 
 if full:
     import v8_walkin_pantry; v8_walkin_pantry.apply()
+    import v7_main_kitchen; v7_main_kitchen.apply()          # helper Y (apartment-13c-helper-y f450f79): the main kitchen seen through the arch in 04
     if os.environ.get('PREVIEW_STANDINS', '1') == '1': preview_standins()
 dst = os.path.join(W, 'out', 'v8.blend' if full else 'v7.blend')
 bpy.ops.wm.save_as_mainfile(filepath=dst, copy=True); print('SAVED', dst)

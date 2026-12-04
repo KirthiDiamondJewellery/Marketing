@@ -60,7 +60,7 @@ LV = [0.12, 0.50, 0.90, 1.25, 1.60, 1.90]                   # W + back run shelf
 LVE = [1.41, 1.60, 1.90]                                    # E run shelf tops above the ledge
 TOP0, TOPZ = 0.87, 0.91
 DOOR = 'Door Utility / Drying – Wet Kitchen'; DY = -0.371; UHEAD = 2.40          # apartment-wide door head after v8_wallfix
-UPARK = 72.0       # leaf parked 72 deg open on the floor stop: ~25 mm clear of the washer porthole under the Utility window
+UPARK = 45.0       # r4: leaf parked 45 deg open on the floor stop (hides the bright Utility window from 01; washer well clear)
 PIVOT = [None]
 UHINGE = -1        # S jamb (y 5.473): the open leaf lies along the S wall of the Utility, so the walk N to the maid's door and the washer stay clear
 RUNNER = 'Wet Kitchen – cream flatweave runner'; RUNNER_Y = (YT + PY0) / 2
@@ -73,7 +73,7 @@ PENDANT = 'Wet Kitchen – copper bell pendant'
 RAFTERS = ((5.19, 5.31), (6.04, 6.16)); RFZ = 2.74                 # same section / line as 'Kitchen – rafter' and '.001'
 SPOTS = ((-5.95, 5.25), (-4.12, 5.25))                              # brass cylinder spots under the south rafter
 SOCK_Y, SOCK_Z = (6.78, 7.06), 1.20
-WU0, WU_D, HB = 1.45, 0.35, 1.58                                    # v7 wall-unit underside / depth, hood bottom
+WU0, WU_D = 1.60, 0.35; HB = WU0 - 0.028                            # r4: uppers lifted to 1.60 so the hood band bottom = the upper bottoms (0.66 above the hob)
 HX0, HX1 = -5.534, -4.524                                           # hood = gap between the wall units (v7 hood 0.94 + 2 x 35 mm)
 INDIGO, SAFFRON = '#2b3a6b', '#e39a2b'
 GAP = 0.003
@@ -491,7 +491,7 @@ def build_wet_uppers(M, root):
     def fr(a, b_, z0, z1, hg, kz): K._front(B, FS, lx(b_), lx(a), z0, z1, yw, 'sage', shaker=True, hw='knob', hinge=hg, hwkey='bronze', knob_z=kz)
     FILL = 0.06                                                      # fixed sage end panels between each upper and the hood: no door
     for xa, xb in ((HX0 - FILL, HX0), (HX1, HX1 + FILL)):            # stile sits behind the canopy, so every door opens
-        B.add('sage', K._box(xa, xb, WY0, yu + 0.002, WU0 - 0.028, zc, bevel=0.0015, seg=1))
+        B.add('sage', K._box(xa, xb, WY0, yu, WU0 - 0.028, zc, bevel=0.0015, seg=1))                                # flush with the door faces
     for a, b_ in ((WX0, HX0 - FILL), (HX1 + FILL, WX1)):
         B.add('sage_in', K._box(a, b_, WY0, yu - K.DT - 0.0015, WU0, zc))                                                   # carcass
         B.add('sage', K._box(a, b_, WY0, yu + 0.002, WU0, WU0 + 0.018, bevel=0.002, seg=1))                                # underside
@@ -504,7 +504,7 @@ def build_wet_uppers(M, root):
     B.add('sage', K._box(WX0, WX1, WY0, yu + 0.02, zc, H + 0.002, bevel=0.004, seg=2))
     B.add('sage', K._box(WX0, WX1, WY0, yu + 0.032, zc + 0.012, zc + 0.04, bevel=0.008, seg=3))
     # hood: profile in (y, z) extruded between the unit ends; flat sides die into the units, front curves back to the door plane at 2.30
-    yb, yf0, zb0 = WY0 + 0.016, WY0 + 0.52, HB + 0.05
+    yb, yf0, zb0 = WY0 + 0.016, WY0 + 0.47, HB + 0.05                # r4: shallower bell (0.47) so it does not lap the uppers in 01
     prof = [(yb, zb0), (yf0, zb0)]
     for i in range(1, 13):
         t = i / 12; e = 0.5 - 0.5 * math.cos(math.pi * t); prof.append((yf0 - (yf0 - yu) * e, zb0 + (2.30 - zb0) * t))
@@ -529,8 +529,8 @@ def build_wet_uppers(M, root):
         B.add('graphite', K._lathe([(0.0, 0.0), (0.034, 0.0), (0.034, 0.002), (0.0, 0.002)], 32), _T(x, y, RFZ - 0.097))     # dark baffle
         B.add('spot', K._lathe([(0.0, 0.0), (0.014, 0.0), (0.014, 0.002), (0.0, 0.002)], 24), _T(x, y, RFZ - 0.096))
         li = VB._light(PFX + 'rafter spot %d' % i, 'SPOT', (x, y, RFZ - 0.102), 18.0, aim=(x, y, 0.0), size=0.02, spot=55); li.visible_camera = False; lights.append(li)
-    for nm, loc, aim, e, sx_, sy_ in (('fill tall-unit wall', (-4.25, 6.05, 2.80), (-4.0, 6.6, 1.0), 9.0, 0.5, 0.3),        # low 2700 K fills (hidden)
-                                       ('fill hood alcove', (-5.03, 5.95, 2.55), (-5.03, 4.85, 1.9), 7.0, 0.7, 0.25)):
+    for nm, loc, aim, e, sx_, sy_ in (('fill tall-unit wall', (-4.20, 6.10, 2.75), (-4.0, 6.75, 1.2), 22.0, 0.6, 0.3),       # low 2700 K fills (hidden), 30 x 60
+                                       ('fill hood alcove', (-5.03, 5.75, 2.45), (-5.03, 4.90, 1.8), 16.0, 0.6, 0.3)):
         li = VB._light(PFX + nm, 'AREA', loc, e, aim=aim, sx=sx_, sy=sy_); li.visible_camera = False; li.visible_glossy = False; lights.append(li)
     objs = B.flush(root, PFX + 'wet uppers', M); adopt(root, *lights)
     pd = bpy.data.objects.get(PENDANT)
@@ -560,21 +560,63 @@ def jar(parts, M, R, u, z, r, h, fill_m, name, label=True, v=None):
         V7._jar(parts, nm, p.x, p.y, z, 0.058, hh, 0.72, fill_m, M['oak']); PLACED.append((nm, p.x, p.y, z))
         _label(parts, M, R, Vector((p.x, p.y, 0)), 0.060, z + hh * 0.55, nm + ' label'); return
     k = JAR_N[0] % 7; JAR_N[0] += 1
-    if k in (2, 5): return
-    r = min(r, R.d / 2 - 0.02) * (1 + rnd.uniform(-0.10, 0.08)); h *= 1 + rnd.uniform(-0.12, 0.10)
-    if k in (0, 4):                                                  # barni: bellied stoneware jar, lid + knob, two glazes
-        gl = (M['cream'], M['indigo_glaze'], M['terra'], decor._m_ceramic('#8a8f72'))[(JAR_N[0] // 7 + k) % 4]
-        o = V7._lathe_obj(nm + ' barni', [(0.0, 0.0), (r * 0.62, 0.0), (r * 0.9, h * 0.18), (r, h * 0.45), (r * 0.86, h * 0.78), (r * 0.58, h * 0.9),
-                                          (r * 0.6, h * 0.95), (r * 0.62, h), (r * 0.3, h + 0.012), (r * 0.12, h + 0.03), (0.0, h + 0.034)], gl, 40)
-    elif k == 1:                                                     # brass dabba: straight canister, stepped lid
-        o = V7._lathe_obj(nm + ' brass dabba', [(0.0, 0.0), (r * 0.95, 0.0), (r, 0.006), (r, h * 0.86), (r * 1.03, h * 0.87), (r * 1.03, h), (r * 0.4, h + 0.006),
-                                                (r * 0.4, h + 0.016), (0.0, h + 0.018)], M['bronze'], 48)
-    elif k == 3:                                                     # enamel tin, indigo / saffron alternating (hero colours)
-        tin(parts, M, R, u, z, r, h, M['indigo_en'] if (JAR_N[0] // 7) % 2 else M['saffron_en'], name); return
-    else:                                                            # low lidded stoneware pot
-        o = V7._lathe_obj(nm + ' pot', [(0.0, 0.0), (r * 0.8, 0.0), (r, h * 0.3), (r * 0.95, h * 0.7), (r * 0.8, h * 0.78), (r * 0.82, h * 0.8), (r * 0.5, h * 0.9),
-                                        (r * 0.15, h * 0.92), (r * 0.15, h * 0.98), (0.0, h)], M['white'], 40)
+    if name == 'W top jar 0': tiffin(parts, M, R, u, z, name); return              # r4 extras: stacked brass tiffin
+    if name == 'E jar 160 0': ribbed_jar(parts, M, R, u, z, fill_m, name); return   # ribbed glass dal jar, brass lid
+    if k in (2, 5): return                                           # ~30 % of the shelf left empty
+    r = min(r, R.d / 2 - 0.02) * (1 + rnd.uniform(-0.10, 0.08)); h *= 1 + rnd.uniform(-0.15, 0.12)
+    if k == 3:                                                       # labelled enamel tin, indigo / saffron
+        tin(parts, M, R, u, z, r, h, M['indigo_en'] if rnd.random() < 0.5 else M['saffron_en'], name)
+        _label(parts, M, R, Vector((p.x, p.y, 0)), r + 0.003, z + h * 0.5, nm + ' label'); return
+    if k == 1 and rnd.random() < 0.6:                                # brass dabba, each its own proportions
+        lr = rnd.uniform(0.35, 0.55)
+        o = V7._lathe_obj(nm + ' brass dabba', [(0.0, 0.0), (r * 0.95, 0.0), (r, 0.006), (r * rnd.uniform(0.96, 1.04), h * 0.5), (r, h * 0.86), (r * 1.03, h * 0.87),
+                                                (r * 1.03, h), (r * lr, h + 0.006), (r * lr, h + 0.016), (0.0, h + 0.018)], M['bronze'], 48)
+    else:                                                            # one-off stoneware: seeded profile (belly, shoulder, neck, lid) + glaze
+        b, sh, nk = rnd.uniform(0.25, 0.6), rnd.uniform(0.7, 0.9), rnd.uniform(0.45, 0.8)
+        glz = [M['cream'], M['indigo_glaze'], M['terra'], decor._m_ceramic('#8a8f72'), decor._m_ceramic('#c48a3c'), decor._m_ceramic('#3b2f2a'),
+               decor._m_ceramic('#b7c4a8'), M['white'], decor._m_ceramic('#7a4a3a'), decor._m_ceramic('#d9cdb4')]
+        gl = glz[int(rnd.random() * len(glz))]
+        prof = [(0.0, 0.0), (r * rnd.uniform(0.55, 0.8), 0.0), (r, h * b), (r * rnd.uniform(0.8, 0.95), h * sh), (r * nk, h * 0.95), (r * nk * 1.04, h)]
+        if rnd.random() < 0.7: prof += [(r * nk * 0.5, h + 0.012), (r * 0.12, h + rnd.uniform(0.02, 0.04)), (0.0, h + 0.045)]       # lid + knob
+        else: prof += [(r * nk * 0.9, h), (r * nk * 0.9, h * 0.94), (0.0, h * 0.94)]                                               # open crock
+        o = V7._lathe_obj(nm + ' stoneware', prof, gl, 40)
     o.location = (p.x, p.y, z); parts.append(o); PLACED.append((nm, p.x, p.y, z))
+
+def tiffin(parts, M, R, u, z, name):
+    """stacked brass tiffin: three tiers, lid, side clip bars and a carry handle"""
+    p = R.w(u, R.d / 2, 0); r = 0.065; br = M['bronze']; zz = z
+    for i in range(3):
+        o = V7._lathe_obj(PFX + name + ' tiffin tier %d' % i, [(0.0, 0.0), (r * 0.94, 0.0), (r, 0.006), (r, 0.062), (r * 1.03, 0.066), (r * 0.96, 0.07), (0.0, 0.07)], br, 48)
+        o.location = (p.x, p.y, zz); parts.append(o); zz += 0.07
+    l = V7._lathe_obj(PFX + name + ' tiffin lid', [(0.0, 0.0), (r * 1.02, 0.0), (r * 0.8, 0.018), (r * 0.2, 0.025), (0.0, 0.026)], br, 48); l.location = (p.x, p.y, zz); parts.append(l)
+    hb = decor._B(); d = R.face.cross(Vector((0, 0, 1))).normalized()
+    pts = [Vector((p.x, p.y, z + 0.02)) + d * (r + 0.006), Vector((p.x, p.y, zz + 0.05)) + d * (r + 0.006), Vector((p.x, p.y, zz + 0.07)),
+           Vector((p.x, p.y, zz + 0.05)) - d * (r + 0.006), Vector((p.x, p.y, z + 0.02)) - d * (r + 0.006)]
+    hb.tube(pts, 0.004, br, seg=8); parts.append(hb.obj(PFX + name + ' tiffin handle')); PLACED.append((PFX + name, p.x, p.y, z))
+
+def ribbed_jar(parts, M, R, u, z, fill_m, name):
+    """ribbed (faceted) glass jar of dal with an antique-brass screw lid"""
+    p = R.w(u, R.d / 2, 0); g = VB.m_clear_glass('V7 jar glass', '#eef3ef', 0.03); r, h = 0.06, 0.19
+    o = C.cyl(PFX + name + ' ribbed glass', r, h, (p.x, p.y, z + h / 2), g, segments=20)
+    for pl in o.data.polygons: pl.use_smooth = False
+    parts += [o, C.cyl(PFX + name + ' dal', r - 0.007, h * 0.7, (p.x, p.y, z + h * 0.35 + 0.004), fill_m, segments=20),
+              C.cyl(PFX + name + ' brass lid', r + 0.004, 0.022, (p.x, p.y, z + h + 0.011), M['bronze'], segments=40, bevel=0.004)]
+    PLACED.append((PFX + name, p.x, p.y, z))
+
+def teak_crate(parts, M, R, u, z, w, d, h, fill, name, rng):
+    """slatted old-teak crate (replaces a brass pot on the bottom shelf), produce inside"""
+    p = R.w(u, R.d / 2, 0); B = K._Batch(); teak = V7.m_old_teak()
+    for i in range(4):
+        zz = 0.012 + i * (h - 0.012) / 4
+        for sx, sy, ln, ax in ((0, -d / 2, w, 'x'), (0, d / 2, w, 'x'), (-w / 2, 0, d, 'y'), (w / 2, 0, d, 'y')):
+            if ax == 'x': B.add('teak', K._box(-ln / 2, ln / 2, sy - 0.006, sy + 0.006, zz, zz + 0.035, bevel=0.002, seg=1))
+            else: B.add('teak', K._box(sx - 0.006, sx + 0.006, -ln / 2, ln / 2, zz, zz + 0.035, bevel=0.002, seg=1))
+    B.add('teak', K._box(-w / 2, w / 2, -d / 2, d / 2, 0.0, 0.012, bevel=0.002, seg=1))
+    for cx in (-w / 2, w / 2):
+        for cy in (-d / 2, d / 2): B.add('teak', K._box(cx - 0.012, cx + 0.012, cy - 0.012, cy + 0.012, 0.0, h, bevel=0.002, seg=1))
+    for o in B.flush(None, PFX + name, {'teak': teak}):
+        o.matrix_world = _T(p.x, p.y, z) @ _RZ(R.yaw()) @ o.matrix_world; parts.append(o)
+    PLACED.append((PFX + name, p.x, p.y, z))
 
 BOT_N = [0]
 def bottle(parts, M, R, u, z, r, h, name):
@@ -590,11 +632,12 @@ def bottle(parts, M, R, u, z, r, h, name):
     parts.append(C.cyl(PFX + name + ' cork', r * 0.33, 0.03, (p.x, p.y, z + h + 0.008), M['cork'], segments=16, bevel=0.002))
 
 def crock(parts, M, R, u, z, r, h, m, name, lid=True):
-    p = R.w(u, R.d / 2, 0)
-    o = V7._lathe_obj(PFX + name, [(0.0, 0.0), (r * 0.8, 0.0), (r, h * 0.25), (r, h * 0.8), (r * 0.82, h * 0.97), (r * 0.82, h), (r * 0.76, h), (r * 0.76, h * 0.9), (0.0, h * 0.9)], m, 40)
+    p = R.w(u, R.d / 2, 0); q = random.Random(name); b, nk = q.uniform(0.2, 0.55), q.uniform(0.7, 0.88)
+    o = V7._lathe_obj(PFX + name, [(0.0, 0.0), (r * q.uniform(0.7, 0.9), 0.0), (r, h * b), (r * q.uniform(0.9, 1.0), h * 0.8), (r * nk, h * 0.97), (r * nk, h), (r * (nk - 0.06), h),
+                                   (r * (nk - 0.06), h * 0.9), (0.0, h * 0.9)], m, 40)
     o.location = (p.x, p.y, z); _add(parts, o, p.x, p.y, z)
     if lid:
-        l = V7._lathe_obj(PFX + name + ' lid', [(0.0, 0.0), (r * 0.86, 0.0), (r * 0.86, 0.008), (r * 0.6, 0.02), (r * 0.18, 0.026), (r * 0.2, 0.04), (0.0, 0.045)], m, 40)
+        l = V7._lathe_obj(PFX + name + ' lid', [(0.0, 0.0), (r * (nk + 0.04), 0.0), (r * (nk + 0.04), 0.008), (r * 0.6, 0.02), (r * 0.18, 0.026), (r * 0.2, 0.04), (0.0, 0.045)], m, 40)
         l.location = (p.x, p.y, z + h); parts.append(l)
 
 def matka(parts, M, R, u, z, r, h, name):
@@ -721,7 +764,7 @@ def build_styling(M, root):
     for k, (u, f) in enumerate(((6.93, 'jaggery'), (7.06, 'rajma'))): jar(parts, M, RW, u, 1.90, 0.05, 0.14, g[f], 'W top jar %d' % k)
     # ---------------- back run (faces south)
     basket(parts, M, RB, -5.68, 0.12, 0.36, 0.25, 0.18, 'garlic', 'B basket garlic', rng)
-    degchi(parts, M, RB, -5.27, 0.12, 0.13, 0.20, 'B brass pot')
+    teak_crate(parts, M, RB, -5.25, 0.12, 0.30, 0.24, 0.20, 'potato', 'B teak crate', rng)
     for k, (u, f) in enumerate(((-5.80, 'rice'), (-5.635, 'atta'), (-5.47, 'toor'))): jar(parts, M, RB, u, 0.50, 0.07, 0.26, g[f], 'B big jar %d' % k)
     bowls(parts, M, RB, -5.20, 0.50, 'B bowls', M['white'], r0=0.12)
     for k, (u, f, h) in enumerate(((-5.83, 'chana', 0.22), (-5.69, 'rajma', 0.22), (-5.55, 'moong', 0.19), (-5.41, 'masoor', 0.19))): jar(parts, M, RB, u, 0.90, 0.058, h, g[f], 'B jar 090 %d' % k)
@@ -826,10 +869,12 @@ def utility_warmth(root):
     if fl and terra:
         for sl in fl.material_slots: sl.link = 'OBJECT'; sl.material = terra
         REP['modified'].append('Floor Utility / Drying -> PBR Floor terra (object slot)')
-    cyl = V7._brass_cylinder(PFX + 'utility brass ceiling cylinder', -7.10, 6.10, energy=70.0, spot=110)
+    cyl = V7._brass_cylinder(PFX + 'utility brass ceiling cylinder', -7.10, 6.10, energy=120.0, spot=120)
     for q in C.family(cyl):
         if q.type == 'LIGHT': q.visible_camera = False
-    adopt(root, cyl); REP['created'].append(cyl.name)
+    fl_ = VB._light(PFX + 'utility warm fill', 'AREA', (-6.85, 5.95, 2.55), 40.0, aim=(-6.7, 5.8, 0.6), sx=0.6, sy=0.3)   # warms the leaf + floor
+    fl_.visible_camera = False; fl_.visible_glossy = False
+    adopt(root, cyl, fl_); REP['created'] += [cyl.name, fl_.name]
 
 def build_door_stop(root):
     """floor-mounted antique-brass dome stop on the Utility floor on the leaf's leading face, 0.62 m from the hinge: holds the leaf at UPARK

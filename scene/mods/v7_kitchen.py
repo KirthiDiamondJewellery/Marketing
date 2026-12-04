@@ -66,7 +66,7 @@ def _kill(name):
     LOG('v7: removed', name)
 
 # ================================================================================================ materials
-SAGE = '#a0b197'
+SAGE = '#9caf94'                                                     # r4: the greener end of the client band, authored true
 def m_terrazzo():
     """honed cream terrazzo: cream #e8e2d6 ground, three chip layers - dense 2-4 mm greys, 5-10 mm warm brown/terracotta, sparse 12-18 mm stone"""
     m = bpy.data.materials.get('Terrazzo worktop')
@@ -95,10 +95,10 @@ def m_antique_brass():
     m, nt, p = VB._new('Antique brass'); L = nt.links.new; vec = VB._wpos(nt)
     ao = _N(nt, 'AmbientOcclusion', Distance=0.015); ao.samples = 8
     n1 = _noise(nt, vec, 40.0, 4.0, 0.6)
-    base = _mixc(nt, _math(nt, 'MULTIPLY', n1, 0.6), col('#8c6f3a'), col('#a08648'))           # yellow brass, not rose: worn highs lighter
-    base = _mixc(nt, _math(nt, 'SUBTRACT', 1.0, ao.outputs['AO']), base, col('#4a4024'))           # olive-brown patina in recesses
+    base = _mixc(nt, _math(nt, 'MULTIPLY', n1, 0.6), col('#967a40'), col('#a88f52'))           # yellow brass (G/R ~0.8), worn highs lighter
+    base = _mixc(nt, _math(nt, 'SUBTRACT', 1.0, ao.outputs['AO']), base, col('#4d4528'))           # olive-brown patina in recesses
     L(base, p.inputs['Base Color']); p.inputs['Metallic'].default_value = 1.0
-    L(_math(nt, 'MULTIPLY_ADD', _noise(nt, vec, 90.0, 3.0), 0.20, 0.35), p.inputs['Roughness'])
+    L(_math(nt, 'MULTIPLY_ADD', _noise(nt, vec, 90.0, 3.0), 0.15, 0.35), p.inputs['Roughness'])       # 0.35-0.50
     L(_bump(nt, _noise(nt, vec, 400.0, 2.0), 0.05, 0.0002), p.inputs['Normal']); return m
 
 def _eggshell(m):
@@ -106,6 +106,7 @@ def _eggshell(m):
     powder-blue hood, olive / teal doors in shade). Idempotent."""
     p = next((n for n in m.node_tree.nodes if n.type == 'BSDF_PRINCIPLED'), None)
     if not p or m.get('v8_eggshell'): return m
+    if not p.inputs['Base Color'].is_linked: p.inputs['Base Color'].default_value = (*col(SAGE), 1)   # ONE sage, whoever created it
     for l in list(p.inputs['Roughness'].links):
         fr = l.from_node
         if fr.type == 'MAP_RANGE': fr.inputs[3].default_value, fr.inputs[4].default_value = 0.55, 0.65
@@ -188,12 +189,11 @@ def m_lime():
     m = bpy.data.materials.get('Lime plaster')
     if m: return m
     m, nt, p = VB._new('Lime plaster'); L = nt.links.new; vec = VB._wpos(nt); base = col('#efe9df')
-    cl = _noise(nt, vec, 1.6, 4.0, 0.62, 0.4)                                  # broad trowel clouds
-    c = _ramp(nt, cl, [(0.3, tuple(v * 0.955 for v in base)), (0.5, base), (0.72, tuple(min(1, v * 1.025) for v in base))])
-    c = _mixc(nt, _math(nt, 'MULTIPLY', _noise(nt, vec, 0.7, 2.0), 0.18), c, col('#e9dcc8'))     # faint warm ochre wash
+    cl = _noise(nt, vec, 2.5, 4.0, 0.62, 0.4)                                  # visible trowel clouds, 0.3-0.6 m
+    c = _ramp(nt, cl, [(0.3, tuple(v * 0.96 for v in base)), (0.5, base), (0.7, tuple(min(1, v * 1.04) for v in base))])   # +-4 % albedo
     L(c, p.inputs['Base Color'])
     L(_math(nt, 'MULTIPLY_ADD', cl, 0.10, 0.85, clamp=True), p.inputs['Roughness'])            # 0.85-0.95
-    L(_bump(nt, _noise(nt, vec, 6.0, 4.0, 0.6), 0.03, 0.002, _bump(nt, _noise(nt, vec, 420.0, 2.0), 0.05, 0.0002)), p.inputs['Normal']); return m
+    L(_bump(nt, cl, 0.03, 0.004, _bump(nt, _noise(nt, vec, 420.0, 2.0), 0.05, 0.0002)), p.inputs['Normal']); return m
 def _trim_stubs(A, Bx, y0, y1, inset=0.004):
     """v8_wallfix (run first) leaves kitchen/dining wall stubs inside the arch wall that poke into the opening (E stub x 0.181..0.781, W stub
     ..-2.769): clamp their vertices back to the jamb lines, 4 mm inside the reveal (clear of the 12 mm arris); the stubs stay, hidden in the wall"""
