@@ -126,12 +126,12 @@
   "intersections": [],
   "floating": [],
   "supports": {
-   "v8_linen carcass": 91,
-   "v8_linen folded linens": 11,
+   "v8_linen carcass": 89,
+   "v8_linen folded linens": 13,
    "v8_linen terry towels": 4,
-   "v8_linen books": 6,
+   "v8_linen books": 8,
    "Floor Passage & Linen": 2
   },
-  "placed_items": 114
+  "placed_items": 116
  }
 }

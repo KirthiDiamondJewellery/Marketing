@@ -5,43 +5,43 @@
     "wb": 3000,
     "plaster_RB": 1.0,
     "plaster_V": 0.47,
-    "petrol_h": 202.3,
-    "teak_h": 5.7
+    "petrol_h": 200.0,
+    "teak_h": 5.6
    },
    {
     "wb": 3250,
     "plaster_RB": 15.0,
     "plaster_V": 0.48,
-    "petrol_h": 200.1,
-    "teak_h": 11.8
+    "petrol_h": 197.6,
+    "teak_h": 11.9
    },
    {
     "wb": 3500,
     "plaster_RB": 26.0,
     "plaster_V": 0.5,
-    "petrol_h": 198.0,
-    "teak_h": 14.8
+    "petrol_h": 195.2,
+    "teak_h": 14.5
    },
    {
     "wb": 3800,
     "plaster_RB": 36.0,
     "plaster_V": 0.51,
-    "petrol_h": 196.0,
-    "teak_h": 17.2
+    "petrol_h": 192.5,
+    "teak_h": 17.1
    },
    {
     "wb": 4200,
     "plaster_RB": 47.0,
     "plaster_V": 0.52,
-    "petrol_h": 192.4,
-    "teak_h": 18.5
+    "petrol_h": 188.2,
+    "teak_h": 18.4
    },
    {
     "wb": 5000,
-    "plaster_RB": 64.0,
+    "plaster_RB": 63.0,
     "plaster_V": 0.54,
-    "petrol_h": 181.3,
-    "teak_h": 20.4
+    "petrol_h": 175.5,
+    "teak_h": 20.3
    }
   ],
   "chosen": 5000,
@@ -53,43 +53,43 @@
     "wb": 3000,
     "plaster_RB": -14.0,
     "plaster_V": 0.46,
-    "petrol_h": 203.1,
-    "teak_h": 346.3
+    "petrol_h": 199.7,
+    "teak_h": 344.7
    },
    {
     "wb": 3250,
     "plaster_RB": -3.0,
     "plaster_V": 0.43,
-    "petrol_h": 200.2,
-    "teak_h": 3.6
+    "petrol_h": 196.6,
+    "teak_h": 2.3
    },
    {
     "wb": 3500,
     "plaster_RB": 8.0,
     "plaster_V": 0.44,
-    "petrol_h": 197.7,
-    "teak_h": 11.4
+    "petrol_h": 193.7,
+    "teak_h": 10.4
    },
    {
     "wb": 3800,
     "plaster_RB": 20.0,
     "plaster_V": 0.45,
-    "petrol_h": 195.5,
-    "teak_h": 15.3
+    "petrol_h": 190.7,
+    "teak_h": 14.6
    },
    {
     "wb": 4200,
     "plaster_RB": 31.0,
     "plaster_V": 0.47,
-    "petrol_h": 192.5,
-    "teak_h": 18.1
+    "petrol_h": 186.6,
+    "teak_h": 18.0
    },
    {
     "wb": 5000,
     "plaster_RB": 47.0,
     "plaster_V": 0.49,
-    "petrol_h": 183.8,
-    "teak_h": 21.1
+    "petrol_h": 176.1,
+    "teak_h": 20.6
    }
   ],
   "chosen": 5000,
@@ -101,42 +101,42 @@
     "wb": 3000,
     "plaster_RB": -9.0,
     "plaster_V": 0.43,
-    "petrol_h": 202.9,
-    "teak_h": 3.0
+    "petrol_h": 200.4,
+    "teak_h": 2.9
    },
    {
     "wb": 3250,
     "plaster_RB": 3.0,
     "plaster_V": 0.41,
-    "petrol_h": 200.1,
-    "teak_h": 9.4
+    "petrol_h": 197.5,
+    "teak_h": 9.5
    },
    {
     "wb": 3500,
     "plaster_RB": 15.0,
     "plaster_V": 0.42,
-    "petrol_h": 197.5,
-    "teak_h": 13.2
+    "petrol_h": 194.5,
+    "teak_h": 13.3
    },
    {
     "wb": 3800,
     "plaster_RB": 23.0,
     "plaster_V": 0.43,
-    "petrol_h": 195.4,
-    "teak_h": 15.9
+    "petrol_h": 191.7,
+    "teak_h": 15.8
    },
    {
     "wb": 4200,
     "plaster_RB": 34.0,
     "plaster_V": 0.45,
-    "petrol_h": 192.6,
+    "petrol_h": 188.3,
     "teak_h": 18.0
    },
    {
     "wb": 5000,
     "plaster_RB": 51.0,
     "plaster_V": 0.47,
-    "petrol_h": 184.7,
+    "petrol_h": 179.4,
     "teak_h": 19.8
    }
   ],
@@ -148,43 +148,43 @@
    {
     "wb": 3000,
     "plaster_RB": -3.0,
-    "plaster_V": 0.52,
-    "petrol_h": 203.8,
+    "plaster_V": 0.53,
+    "petrol_h": 199.9,
     "teak_h": 1.1
    },
    {
     "wb": 3250,
-    "plaster_RB": 10.0,
+    "plaster_RB": 12.0,
     "plaster_V": 0.52,
-    "petrol_h": 201.0,
-    "teak_h": 11.1
+    "petrol_h": 196.7,
+    "teak_h": 11.3
    },
    {
     "wb": 3500,
-    "plaster_RB": 21.0,
+    "plaster_RB": 22.0,
     "plaster_V": 0.52,
-    "petrol_h": 198.6,
+    "petrol_h": 193.7,
     "teak_h": 15.5
    },
    {
     "wb": 3800,
     "plaster_RB": 31.0,
-    "plaster_V": 0.52,
-    "petrol_h": 196.3,
+    "plaster_V": 0.53,
+    "petrol_h": 190.4,
     "teak_h": 18.5
    },
    {
     "wb": 4200,
-    "plaster_RB": 42.0,
+    "plaster_RB": 44.0,
     "plaster_V": 0.54,
-    "petrol_h": 192.8,
+    "petrol_h": 185.2,
     "teak_h": 20.9
    },
    {
     "wb": 5000,
-    "plaster_RB": 59.0,
+    "plaster_RB": 61.0,
     "plaster_V": 0.56,
-    "petrol_h": 182.4,
+    "petrol_h": 172.6,
     "teak_h": 22.9
    }
   ],
@@ -198,7 +198,7 @@
     "plaster_RB": -11.0,
     "plaster_V": 0.4,
     "petrol_h": null,
-    "teak_h": 8.6
+    "teak_h": 8.7
    },
    {
     "wb": 3250,
@@ -209,7 +209,7 @@
    },
    {
     "wb": 3500,
-    "plaster_RB": 14.0,
+    "plaster_RB": 12.0,
     "plaster_V": 0.39,
     "petrol_h": null,
     "teak_h": 15.9
@@ -223,10 +223,10 @@
    },
    {
     "wb": 4200,
-    "plaster_RB": 36.0,
+    "plaster_RB": 35.0,
     "plaster_V": 0.42,
     "petrol_h": null,
-    "teak_h": 19.1
+    "teak_h": 19.2
    },
    {
     "wb": 5000,

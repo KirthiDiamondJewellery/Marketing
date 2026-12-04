@@ -42,8 +42,9 @@ OPENING_KEEP = 0.15                                      # keep the first 0.15 m
 WALKWAY = 0.90
 STRIP_W = 1.0                                            # W per concealed cupboard strip (2700 K)
 LED_SCALE = 0.70                                         # library LED power (-30% vs r11)
-BAY_FILL_W = 0.08                                         # W per lower library row (petrol back fill)
+BAY_FILL_W = 0.11                                         # W per lower library row (petrol back fill)
 LED_LIP = 0.028                                          # library shelf lip depth
+STRIP_TOP = 0.30                                         # upper-compartment strip scale (saffron top V0.75-0.82)
 STRIP_LOW = 0.25                                         # lower-compartment strip scale (terry towels sit right under it)
 FACE_FILL_W = 3.5                                        # W, light-linked fill on the folded linens only (passage bounce through the open door)
 
@@ -721,7 +722,7 @@ def _apply(seed=30):
             bx(limewash, XB + BACK + 0.003, XL - 0.03, ys_[0], ys_[1], 0.5205, TOP[0] - 0.001, grain='z', bevel=0)
         bx(teak, XL - 0.048, XL - 0.030, b0 + 0.001, b1 - 0.001, 0.480, 0.500, grain='y', bevel=0.002)          # 20 mm lip hiding the shelf strip
         bx(teak, XL - 0.046, XL - 0.028, b0 + 0.001, b1 - 0.001, TOP[0] - 0.020, TOP[0], grain='y', bevel=0.002)  # 20 mm lip under the top
-    peacock = mat_paint('peacock petrol eggshell', '#0e5566')   # true DESIGN petrol (#0b4a63-#0d5068); previews use the 3500 K grade
+    peacock = mat_paint('peacock petrol eggshell', '#0f5a60')   # true DESIGN petrol (#0b4a63-#0d5068); previews use the 3500 K grade
     for b0, b1 in lib:
         for zb in shelf_bot:      # one solid 28 mm teak shelf with an eased front edge
             bx(teak, XB + BACK, XU - 0.004, b0 + 0.0015, b1 - 0.0015, zb, zb + SH_T, grain='y', bevel=0.005, seg=3)
@@ -752,10 +753,10 @@ def _apply(seed=30):
     for li, zb in enumerate(shelf_bot + [FASCIA]):
         for bi, (b0, b1) in enumerate(lib):
             if li == 4:      # top bay: a dim strip behind the 40 mm downstand aimed forward at the book fronts, off the petrol back
-                lo_ = _light(PFX + 'shelf fill %d-%d' % (li, bi), 'AREA', (XU - 0.040, (b0 + b1) / 2, zb - 0.030), 0.7 * LED_SCALE * 0.5,
+                lo_ = _light(PFX + 'shelf fill %d-%d' % (li, bi), 'AREA', (XU - 0.040, (b0 + b1) / 2, zb - 0.030), 0.7 * LED_SCALE * 0.5 * 1.15,
                              size=0.012, size_y=b1 - b0 - 0.06, rot=(0, math.radians(-30), 0), parent=root)
             elif li in (1, 3):   # faint fill so these rows read deep petrol, not black
-                lo_ = _light(PFX + 'shelf fill %d-%d' % (li, bi), 'AREA', (XU - 0.095, (b0 + b1) / 2, zb - 0.018), 0.7 * LED_SCALE,
+                lo_ = _light(PFX + 'shelf fill %d-%d' % (li, bi), 'AREA', (XU - 0.095, (b0 + b1) / 2, zb - 0.018), 0.7 * LED_SCALE * 1.15,
                              size=0.012, size_y=b1 - b0 - 0.06, rot=(0, math.radians(30), 0), parent=root)
             else:
                 lo_ = _light(PFX + 'shelf LED %d-%d' % (li, bi), 'AREA', (XU - 0.095, (b0 + b1) / 2, zb - 0.018), 0.29 * LED_SCALE,
@@ -824,7 +825,7 @@ def _apply(seed=30):
     # concealed 2700 K strips behind the 20 mm lips, aimed down and back at the stacks (emitters invisible to camera / glossy)
     for bi, (b0, b1) in enumerate(bays[:2]):
         for tag, zs in (('shelf', 0.478), ('top', TOP[0] - 0.022)):
-            ls_ = _light(PFX + 'cupboard strip %s %d' % (tag, bi), 'AREA', (XL - 0.058, (b0 + b1) / 2, zs), STRIP_W * (STRIP_LOW if tag == 'shelf' else 1.0),
+            ls_ = _light(PFX + 'cupboard strip %s %d' % (tag, bi), 'AREA', (XL - 0.058, (b0 + b1) / 2, zs), STRIP_W * (STRIP_LOW if tag == 'shelf' else STRIP_TOP),
                          size=0.012, size_y=b1 - b0 - 0.04, rot=(0, math.radians(35), 0), parent=root)
             try: ls_.data.spread = math.radians(100)
             except Exception: pass
@@ -843,7 +844,7 @@ def _apply(seed=30):
     terry_sand = mat_cotton('terry towel sand', '#d2bc93', terry=True); terry_white = mat_cotton('terry towel white', '#e2dccf', terry=True)
     white = terry('linen white', '#f1ece2'); cream = terry('linen cream', '#e6dac0')
     indigo = mat_cotton('waffle indigo', '#2d3f6b')
-    saffron = mat_plain('saffron cotton towel', '#d8a752', 0.9, bump=0.12, bump_scale=900)   # plain folded towel, h38 S0.62
+    saffron = mat_plain('saffron cotton towel', '#d08a1e', 0.9, bump=0.18, bump_scale=900)   # true saffron h36 S0.75, weave bump
     oat = mat_cotton('waffle oatmeal', '#d8ccb4')
     bagru = mat_image('bagru hand-block print', bagru_tile(), scale=1.0 / 0.045); bagru_edge = mat_image('bagru border', bagru_border(), scale=1.0 / 0.040)
     saffron_rib = mat_plain('ribbon saffron cotton', '#d6a31c', 0.6, bump=0.15, bump_scale=1800)
@@ -859,7 +860,7 @@ def _apply(seed=30):
         z = zbase + (0.0022 if tie else 0.0005); w = sy1 - sy0 - 0.010; fronts, backs = [], []
         for k, m in enumerate(mats):
             t = rnd.uniform(tmin, tmax); dy = rnd.uniform(-0.008, 0.008); dx = rnd.choice([-1, 1]) * rnd.uniform(0.004, 0.010) + fan * k
-            if tie: dy = rnd.uniform(-0.004, 0.004); dx = rnd.choice([-1, 1]) * rnd.uniform(0.002, 0.004)   # napkins: 2-4 mm offsets
+            if tie or tmax < 0.01: dy = rnd.uniform(-0.004, 0.004); dx = rnd.choice([-1, 1]) * rnd.uniform(0.002, 0.004)   # thin cloths: 2-4 mm offsets
             if (fan or tie) and k == len(mats) - 1: dx += 0.012            # top item fanned 12 mm forward so the border shows
             wk = w * rnd.uniform(0.92, 1.0); dk = depth * rnd.uniform(0.93, 1.0); rz = math.radians(rnd.choice([-1, 1]) * rnd.uniform(1.2, 2.8))
             cx, cy = xc + dx, (sy0 + sy1) / 2 + dy
@@ -913,9 +914,10 @@ def _apply(seed=30):
                  M=_T(bcx, yc, z0b + wt + rr * 1.06 + 0.0005) @ _Ry(math.pi / 2) @ _Rz(rnd.uniform(0, 3)), seg=36, ribs=14, rib_amp=0.06)   # fluffy rolled towel
         PLACED.append(('rolled towel', bcx, yc, z0b + wt + 0.0005))
     stack(b0 + 0.012, b0 + 0.012 + sw - 0.012, BOT[1], [terry_sand, terry_white, terry_sand, terry_white, terry_sand], tmin=0.034, tmax=0.042, fan=0.003, acc=Tw)
-    stack(b1 - 0.014 - 0.20, b1 - 0.014, 0.520, [bagru] * 6, tie=True, tmin=0.0045, tmax=0.006, depth=0.22, xc=XB + 0.40, tie_mat=saffron_rib, soft=True,
-          fan=0.0, edge=bagru_edge)
-    stack(b0 + 0.012, b0 + 0.012 + sw, 0.520, [oat, indigo, oat, saffron], tmin=0.032, tmax=0.040, soft=True)   # waffle cotton in linen tones
+    stack(b1 - 0.014 - 0.20, b1 - 0.014, 0.520, [bagru] * 6, tie=False, tmin=0.0045, tmax=0.0055, depth=0.22, xc=XB + 0.40, tie_mat=saffron_rib, soft=True,
+          fan=1e-6, edge=bagru_edge)   # fan>0: top napkin 12 mm forward
+    zt_w = stack(b0 + 0.012, b0 + 0.012 + sw, 0.520, [oat, indigo, oat], tmin=0.032, tmax=0.040, soft=True)
+    stack(b0 + 0.012, b0 + 0.012 + sw, zt_w - 0.0004, [saffron] * 3, tmin=0.0055, tmax=0.0065, soft=True)   # saffron towel folded in thirds   # waffle cotton in linen tones
     Ln.build(PFX + 'folded linens', smooth_angle=50, parent=root)
     Tw.build(PFX + 'terry towels', smooth_angle=50, parent=root)
     # the folded fronts face the open door, 45 mm from the door plane, so the cupboard strips only graze them: a soft area fill in front
@@ -931,8 +933,8 @@ def _apply(seed=30):
     except Exception as e: rep['warnings'].append('linen face fill: %s' % e)
 
     # ---- books
-    cloth_cols = ['#8a3a22', '#a1482a', '#b5532e', '#c98f26', '#d6a31c', '#cf9a22', '#24305e', '#2b3f78', '#283766', '#e8dcc4', '#a8865a', '#96703f']   # rust / saffron / indigo + cream + kraft only
-    cloths = [mat_plain('book cloth ' + c.lstrip('#'), c, 0.8, bump=0.35, bump_scale=1400, detail=2) for c in cloth_cols]
+    cloth_cols = ['#8a3a22', '#94401f', '#a1482a', '#c98f26', '#d6a31c', '#cf9a22', '#0e2560', '#10296a', '#0c2258', '#e8dcc4', '#a8865a', '#96703f']   # rust / saffron / deep indigo + cream + kraft only
+    cloths = [mat_plain('book cloth ' + c.lstrip('#'), c, 0.65 if c in ('#0e2560', '#10296a', '#0c2258') else 0.8, bump=0.35, bump_scale=1400, detail=2) for c in cloth_cols]
     leathers = [mat_plain('book leather ' + c.lstrip('#'), c, 0.48, bump=0.28, bump_scale=160, detail=6) for c in ('#5a2a1e', '#7b4a2a', '#3a2418', '#6a3420')]
     def fade(c):     # sun-faded toward old paper tan (never pink)
         r_, g_, b_ = [int(c[i:i + 2], 16) for i in (1, 3, 5)]
@@ -950,7 +952,7 @@ def _apply(seed=30):
         if r < 0.36: return rnd.choice(faded)
         return rnd.choice(cloths)
     clusters = [[mat_plain('book cloth ' + c.lstrip('#'), c, 0.8, bump=0.35, bump_scale=1400, detail=2) for c in fam]
-                for fam in (('#d6a31c', '#c4901a', '#e2b846'), ('#a1482a', '#8a3a22', '#b5532e'), ('#24305e', '#2b3f78', '#283766'))]
+                for fam in (('#d6a31c', '#c4901a', '#e2b846'), ('#a1482a', '#8a3a22', '#94401f'), ('#0e2560', '#10296a', '#0c2258'))]
     Bk = Acc(); LBL = {'prev': None}
     def worn(m0):
         mw = bpy.data.materials.get(m0.name + ' worn')
@@ -971,7 +973,8 @@ def _apply(seed=30):
         poly = outer + inner
         if flat: M = _T(xfront, y + h, z) @ _Rx(math.pi / 2)
         else: M = _T(xfront, y, z) @ _Rx(lean)
-        if not paper and rnd.random() < 0.2: m = worn(m)      # 1 in 5 shows edge wear
+        bc_ = tuple(_P(m).inputs['Base Color'].default_value)[:3] if m.node_tree else (0, 0, 0)
+        if not paper and rnd.random() < 0.2 and bc_[2] <= bc_[0]: m = worn(m)      # 1 in 5 shows edge wear (never indigo: worn indigo reads lilac)
         Bk.prism(m, poly, 0.0, h, grain='z', M=M, bevel=0.0 if paper else 0.0011)
         Bk.box(rnd.choice(pagesv), -d + 0.003, -sb - 0.0004, c + 0.0002, t - c - 0.0002, 0.0035, h - 0.0035, grain='z', M=M, bevel=0)
         if not paper:     # headcaps: the spine cloth rolled over at head and tail
