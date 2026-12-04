@@ -358,7 +358,7 @@ def _in_range(h, lo, hi, tol=8):
     return all(l_[i] - tol <= a[i] <= u[i] + tol for i in range(3))
 
 
-TEAK_SKIP = ('fabric', 'cover', 'cushion', 'groove', 'accent', 'walnut', 'end grain', 'ebonised', 'ebonized', 'glow', 'emit', 'bulb', 'light', 'Door teak')
+TEAK_SKIP = ('fabric', 'cover', 'cushion', 'groove', 'accent', 'walnut', 'end grain', 'ebonised', 'ebonized', 'glow', 'emit', 'bulb', 'light')
 BRASS_TARGET, BRASS_ROUGH = '#ad8649', 0.35
 
 
@@ -366,7 +366,8 @@ def step_finish_family_retune(log):
     """orchestrator (Dec 4, 17:43): every teak-named material outside old teak #6b4428-#8a5a30 -> #7a4f2c; bright / polished brass -> antique
     brass #ad8649 with roughness >= 0.35. Oak is left alone (the pantry oak is deliberate). Each change is logged with its measured albedo."""
     bpy = _bpy(); rep = dict(teak=[], brass=[], kept=[])
-    teak = [m for m in bpy.data.materials if m.users and m.use_nodes and 'teak' in m.name.lower() and not any(k.lower() in m.name.lower() for k in TEAK_SKIP)]
+    teak = [m for m in bpy.data.materials if m.users and m.use_nodes and 'teak' in m.name.lower() and m.name != 'Door teak'      # 'Door teak' has its own step
+            and not any(k.lower() in m.name.lower() for k in TEAK_SKIP)]
     brass = [m for m in bpy.data.materials if m.users and m.use_nodes and 'brass' in m.name.lower()
              and not any(k in m.name.lower() for k in ('glow', 'emit', 'bulb', 'light'))]
     for m in teak + brass:                     # idempotent re-run (--global-only): measure WITHOUT an earlier retune node
