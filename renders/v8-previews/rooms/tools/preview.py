@@ -1,0 +1,46 @@
+"""python3 preview.py BLEND OUTDIR [shot ...]  -> Cycles CPU 1280x800 64spp OIDN jpgs, v6_doors applied as in walk3"""
+import bpy, sys, os, math, time
+from mathutils import Vector
+sys.path[:0]=[os.path.expanduser('~/w/scene/mods'), os.path.expanduser('~/w/scene/tools'), os.path.expanduser('~/w/scene')]
+blend, out = sys.argv[1], sys.argv[2]; want=set(sys.argv[3:]); os.makedirs(out, exist_ok=True)
+SHOTS = {   # name: (eye xy, look-at xy, lens mm, shift_y) - level camera at 1.5 m (verticals straight)
+ 'bed2_from_door':      ((-4.55,-2.30), (-6.4,-4.8), 24, -0.12),
+ 'bed2_wardrobe_clear': ((-7.30,-2.50), (-4.6,-4.7), 24, -0.15),
+ 'bed2_desk_walkway':   ((-5.20,-4.60), (-6.0,-2.0), 24, -0.10),
+ 'bed2_slider_path':    ((-5.40,-2.55), (-7.8,-4.6), 24, -0.08),
+ 'bed3_plant_slider':   ((8.40,3.00), (7.9,-0.3), 24, -0.15),
+ 'bed3_desk':           ((8.70,1.00), (7.3,3.8), 24, -0.10),
+ 'bed3_curtain_end':    ((8.30,1.40), (9.15,-0.35), 28, 0.12),
+ 'master_door':         ((-1.80,-8.40), (0.3,-5.6), 24, -0.05),
+ 'master_from_family':  ((0.55,-3.20), (0.5,-7.2), 24, -0.05),
+ 'master_plant_curtain':((-1.20,-7.00), (0.8,-9.0), 24, -0.05),
+ 'master_balustrade':   ((-1.10,-7.85), (2.5,-8.3), 28, -0.05),
+ 'maid_room':           ((-5.40,7.80), (-7.6,8.6), 24, -0.12),
+ 'maid_bath':           ((-3.98,7.58), (-4.6,9.1), 24, -0.30),
+ 'utility_frangipani':  ((-6.60,5.70), (-8.6,6.7), 24, 0.0),
+ 'kitchen_to_utility':  ((-1.30,6.40), (-8.6,6.75), 32, 0.0),
+ 'living_curtain_end':  ((2.80,1.30), (4.45,-0.45), 28, 0.15),
+ 'family_curtain_end':  ((-0.70,-3.70), (1.0,-5.36), 28, 0.15),
+}
+bpy.ops.wm.open_mainfile(filepath=blend); sc=bpy.context.scene
+import v6_doors; v6_doors.apply(log=lambda *a: None)
+ceil=bpy.data.objects.get('Ceilings')
+if ceil: ceil.hide_render=False
+try:
+    import detglass; detglass.fix_scene_glass()
+except Exception as e: print('detglass', e)
+sc.render.engine='CYCLES'; c=sc.cycles; c.device='CPU'; c.samples=int(os.environ.get('SPP',64)); c.use_adaptive_sampling=True
+c.use_denoising=True; c.denoiser='OPENIMAGEDENOISE'; c.denoising_input_passes='RGB_ALBEDO_NORMAL'
+c.max_bounces=8; c.diffuse_bounces=4; c.glossy_bounces=4; c.transmission_bounces=8; c.transparent_max_bounces=12; c.sample_clamp_indirect=10
+sc.render.resolution_x, sc.render.resolution_y, sc.render.resolution_percentage = 1280, 800, 100
+sc.render.use_persistent_data=True; sc.render.image_settings.file_format='JPEG'; sc.render.image_settings.quality=90
+cam=sc.camera
+for n,(eye,tgt,lens,shift) in SHOTS.items():
+    if want and n not in want: continue
+    p=os.path.join(out,n+'.jpg')
+    yaw=math.atan2(tgt[1]-eye[1], tgt[0]-eye[0]); cam.location=(eye[0],eye[1],1.5); cam.rotation_mode='XYZ'; cam.rotation_euler=(math.pi/2,0,yaw-math.pi/2)
+    cam.data.lens=lens; cam.data.sensor_width=36; cam.data.sensor_fit='HORIZONTAL'; cam.data.clip_start=0.05; cam.data.shift_x=0; cam.data.shift_y=shift
+    if cam.animation_data: cam.animation_data_clear()
+    if cam.data.animation_data: cam.data.animation_data_clear()
+    sc.render.filepath=p; t=time.time(); bpy.ops.render.render(write_still=True); print('rendered',n,round(time.time()-t),'s',flush=True)
+print('done')

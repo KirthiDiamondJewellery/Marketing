@@ -1,0 +1,750 @@
+"""v8 package 'rooms': placement, design-rule and material fixes in Bedroom 2, Bedroom 3, the Master Bedroom/balcony, the Maid's room/bath,
+the West Balcony (seen through the utility window) and the curtains flat-wide (audit findings #7 #13 #16 #17 #19 #21 #36 #40 #42 #43 #45).
+
+    import v8_rooms; report = v8_rooms.apply()          # on whatever blend is open (idempotent, guarded by scene['v8_rooms_applied'])
+    python3 v8_rooms.py in.blend out.blend               # CLI; also writes v8_rooms.json next to this file
+
+Every object this module creates is named 'v8_rooms ...'. Objects are found by name; anything missing is skipped and logged, so the module can
+run before or after the other v7/v8 mods.
+
+Render-time consistency with mods/v6_doors.py (walk3.py applies it at render time): v6 nudges 'Bedroom 2 – Chair #100' and
+'Bedroom 2 – Pouf #102'. Both are removed here (Bedroom 2 is re-planned for 0.9 m walkways), so v6 just logs them as missing and nothing in
+Bedroom 2 moves after this module. If v6_doors.py ever gains a Bedroom 2 bed-group nudge it must be dropped: the bed group is already
+re-planned here (scene['v8_rooms_bed2_replanned'] = 1). The v6 Bathroom 1 door and Bedroom 1 nudges are untouched.
+"""
+import bpy, bmesh, math, os, sys, json
+from mathutils import Vector, Matrix
+from mathutils.bvhtree import BVHTree
+
+HERE = os.path.dirname(os.path.abspath(__file__)); S = os.path.dirname(HERE)
+for _p in (HERE, os.path.join(S, 'tools')):
+    if _p not in sys.path: sys.path.insert(0, _p)
+
+P = 'v8_rooms '
+WALL_GAP = 0.025                        # curtain rods / stacks stop 2-3 cm off the side walls
+
+R = {'removed': [], 'moved': [], 'created': [], 'modified': [], 'skipped': [], 'notes': []}
+_log = print
+
+
+# ---------------------------------------------------------------- helpers
+def get(name):
+    o = bpy.data.objects.get(name)
+    if o: return o
+    for q in bpy.data.objects:                                # tolerate '.001' suffixes from appends
+        if q.name.startswith(name + '.') and q.name[len(name) + 1:].isdigit(): return q
+    return None
+
+def need(name, why):
+    o = get(name)
+    if not o: R['skipped'].append(f'{name}: missing ({why})'); _log('v8_rooms: missing', name, '-', why)
+    return o
+
+def fam(o): return [o] + list(o.children_recursive)
+def meshes(o): return [q for q in fam(o) if q.type == 'MESH']
+
+def upd(): bpy.context.view_layer.update()
+
+def bounds(objs):
+    lo = Vector((1e9,) * 3); hi = Vector((-1e9,) * 3)
+    for q in objs:
+        if q.type != 'MESH': continue
+        for c in q.bound_box:
+            w = q.matrix_world @ Vector(c)
+            lo = Vector(map(min, lo, w)); hi = Vector(map(max, hi, w))
+    return lo, hi
+
+def fb(o): return bounds(meshes(o))
+def r3(v): return [round(x, 3) for x in v]
+
+def move(o, d, why):
+    d = Vector(d)
+    if d.length < 1e-6: return
+    o.matrix_world = Matrix.Translation(d) @ o.matrix_world; upd()
+    R['moved'].append({'name': o.name, 'delta': r3(d), 'why': why})
+    _log('v8_rooms: moved', o.name, r3(d), '-', why)
+
+def delete(o, why):
+    names = [q.name for q in fam(o)]
+    for q in reversed(fam(o)): bpy.data.objects.remove(q, do_unlink=True)
+    R['removed'].append({'name': names[0], 'parts': names[1:], 'why': why}); _log('v8_rooms: removed', names[0], '-', why)
+
+def link(o):
+    bpy.context.scene.collection.objects.link(o); return o
+
+def created(o, why):
+    R['created'].append({'name': o.name, 'why': why}); _log('v8_rooms: created', o.name)
+
+_BVH = {}
+def walls_bvh():
+    if 'w' in _BVH: return _BVH['w']
+    w = get('Walls')
+    if not w: _BVH['w'] = None; return None
+    dg = bpy.context.evaluated_depsgraph_get(); ev = w.evaluated_get(dg); me = ev.to_mesh()
+    vs = [w.matrix_world @ v.co for v in me.vertices]; ps = [tuple(p.vertices) for p in me.polygons]
+    ev.to_mesh_clear(); _BVH['w'] = BVHTree.FromPolygons(vs, ps); return _BVH['w']
+
+def wall_dist(origin, direction, maxd=12.0):
+    b = walls_bvh()
+    if not b: return None
+    hit = b.ray_cast(Vector(origin), Vector(direction).normalized(), maxd)
+    return hit[3] if hit[0] is not None else None
+
+def ground_z(x, y, exclude=()):
+    """highest surface under (x, y) among floor-like objects (raycast down from 1.5 m)"""
+    dg = bpy.context.evaluated_depsgraph_get(); best = None
+    for o in bpy.data.objects:
+        if o.type != 'MESH' or o.name in exclude or not (o.name.startswith('Floor') or 'soil' in o.name.lower()): continue
+        hit, loc, *_ = o.evaluated_get(dg).ray_cast(o.matrix_world.inverted() @ Vector((x, y, 1.5)), o.matrix_world.inverted().to_3x3() @ Vector((0, 0, -1)))
+        if hit:
+            z = (o.matrix_world @ loc).z
+            if best is None or z > best: best = z
+    return best
+
+def copy_mat(src_name, new_name):
+    m = bpy.data.materials.get(new_name)
+    if m: return m
+    src = bpy.data.materials.get(src_name)
+    if not src: return None
+    m = src.copy(); m.name = new_name; R['created'].append({'name': 'material ' + new_name, 'why': f'copy of {src_name}'}); return m
+
+def swap_mat(o, old, new, why):
+    n = 0
+    for q in meshes(o):
+        if new and q.data.users > 1 and any(s.material and s.material.name == old and s.link == 'DATA' for s in q.material_slots):
+            q.data = q.data.copy()                                             # never recolour another room's shared mesh
+        for s in q.material_slots:
+            if s.material and s.material.name == old and new:
+                s.material = new; n += 1
+    if n: R['modified'].append({'name': o.name, 'change': f'material {old} -> {new.name}', 'why': why}); _log('v8_rooms:', o.name, old, '->', new.name)
+    return n
+
+def drop_to_floor(o, extra=(), why='#40 floating', floor=0.0):
+    lo, _ = fb(o); dz = floor - lo.z
+    if abs(dz) < 0.002: return 0.0
+    for q in (o, *extra):
+        if q: move(q, (0, 0, dz), why)
+    return dz
+
+
+# ---------------------------------------------------------------- Bedroom 2  (#16, #19, #40, #45)
+BED2_PATH = 0.90        # walkway beside the bed to the open (south) half of the balcony slider, and along the bed foot
+BED2_QUEEN = 1.75       # frame width: the 2.10 m king frame cannot leave 0.9 m walkways in a 4.30 x 3.35 m room with a 0.71 m wardrobe
+
+def bedroom2():
+    """Re-plan. Constraints in the 4.30 x 3.35 m room: wardrobe on the east wall (front x=-4.357), slider to the balcony on the west wall
+    (open half y -5.0..-4.1), doors to the passage and Bathroom 2 in the north wall. King frame 2.10 + 0.9 m path to the slider + 0.75 m in
+    front of the wardrobe does not fit (3.75 > 3.51), so the frame becomes a queen (1.75 m, scaled about its centre). Bed head stays on the
+    south wall: 0.90 m clear to the west curtains, >= 0.75 m in front of the wardrobe. Bed foot -> north wall leaves 1.23 m, so the 0.50 m
+    oak desk + chair (which left 0.26 m) become a slim 0.32 m teak writing desk with a cane stool tucked under it: 0.9 m along the bed foot.
+    East nightstand (blocked wardrobe drawer 3) -> wall-hung teak ledge + brass sconce south of the wardrobe; pouf removed (no free spot)."""
+    bed = need('Bedroom 2 – Bed #95', 'bed 2 re-plan'); wr = need('Bedroom 2 – Wardrobe #98', 'bed 2 re-plan')
+    if not (bed and wr): return
+    ns_w, ns_wl = get('Bedroom 2 – Nightstand #96'), get('Bedroom 2 – Nightstand #96 lamp')
+    rug = get('Bedroom 2 – Rug #94'); cur = get('Bedroom 2 – Curtains #103')
+    for n, w in (('Bedroom 2 – Nightstand #97 lamp', 'lamp of the removed nightstand'),
+                 ('Bedroom 2 – Nightstand #97', '#19 stood in front of wardrobe drawer 3; no room east of the re-planned bed'),
+                 ('Bedroom 2 – Pouf #102', 'no free spot once the 0.9 m walkways are kept (calm, uncluttered)'),
+                 ('Bedroom 2 – Chair #100', '#16 replaced by a cane stool that tucks fully under the slim desk'),
+                 ('Bedroom 2 – Table #99', '#16 replaced by a 0.32 m deep teak writing desk (0.9 m walkway along the bed foot)')):
+        o = get(n)
+        if o: delete(o, w)
+    if ns_w: drop_to_floor(ns_w, (ns_wl,))                                     # #40
+    wlo, whi = fb(wr); front = wlo.x
+    blo, bhi = fb(bed); W = bhi.x - blo.x
+    if W > BED2_QUEEN + 0.01:                                                  # king -> queen about the bed centre
+        cx = (blo.x + bhi.x) / 2; k = BED2_QUEEN / W
+        bed.matrix_world = Matrix.Translation((cx, 0, 0)) @ Matrix.Diagonal((k, 1, 1, 1)) @ Matrix.Translation((-cx, 0, 0)) @ bed.matrix_world; upd()
+        R['modified'].append({'name': bed.name, 'change': f'frame width {W:.3f} -> {BED2_QUEEN:.3f} m (king -> queen, scaled in x about its centre)', 'why': '#19 0.9 m walkways'})
+        blo, bhi = fb(bed)
+    cxw = fb(cur)[1].x if cur else -7.763
+    x0 = cxw + BED2_PATH                                                       # bed west edge
+    dx = x0 - blo.x
+    nlo, nhi = fb(ns_w) if ns_w else (None, None)
+    for o in (bed, rug):
+        if o: move(o, (dx, 0, 0), '#19 bed: 0.9 m path to the balcony slider on the west, >= 0.75 m in front of the wardrobe on the east')
+    blo, bhi = fb(bed)
+    if rug:                                                                    # rug centred on the bed
+        rlo, rhi = fb(rug); move(rug, ((blo.x + bhi.x) / 2 - (rlo.x + rhi.x) / 2, 0, 0), 'rug centred under the re-planned bed')
+    if ns_w:
+        nlo, nhi = fb(ns_w); d = Vector(((blo.x - 0.03) - nhi.x, 0, 0))
+        for o in (ns_w, ns_wl):
+            if o: move(o, d, 'west nightstand beside the re-planned bed head')
+    R['notes'].append(f'Bedroom 2: bed x {blo.x:.3f}..{bhi.x:.3f}; path to the west curtains {blo.x - cxw:.3f} m; clear in front of the wardrobe {front - bhi.x:.3f} m')
+    # ledge + sconce east of the bed head, south of the wardrobe footprint (its doors and drawers still open)
+    sw = wall_dist((bhi.x + 0.2, blo.y + 0.5, 1.0), (0, -1, 0))
+    wall_y = (blo.y + 0.5 - sw) if sw else blo.y - 0.04
+    lx0, lx1 = bhi.x + 0.05, bhi.x + 0.33
+    depth = min(0.20, (wlo.y - 0.03) - wall_y)
+    teak = bpy.data.materials.get('cg_wood_8a5a33_teak_veneer')
+    if depth > 0.12:
+        led = _teak_box(P + 'Bedroom 2 bedside ledge', (lx1 - lx0, depth, 0.035), ((lx0 + lx1) / 2, wall_y + depth / 2 + 0.001, 0.535), teak)
+        created(led, '#19 wall-hung teak bedside ledge replacing Nightstand #97 (outside the wardrobe clearance)')
+        try:
+            import lamps
+            sc = lamps.make_sconce(P + 'Bedroom 2 sconce', 'shade')
+            sc.matrix_world = Matrix.Translation(((lx0 + lx1) / 2, wall_y + 0.001, 1.22)) @ Matrix.Rotation(math.pi, 4, 'Z')
+            created(sc, '#19 antique-brass wall sconce over the ledge (reading light)')
+            import decor
+            vs = decor.make_vase(P + 'Bedroom 2 ledge vase', 0.16, 'ceramic', '#cb9a3f'); vlo, vhi = fb(vs)
+            vs.matrix_world = Matrix.Translation(((lx0 + lx1) / 2 + 0.05 - (vlo.x + vhi.x) / 2, wall_y + depth / 2 - (vlo.y + vhi.y) / 2, 0.5525 - vlo.z)) @ vs.matrix_world
+            upd(); created(vs, 'styling: one small ochre ceramic bud vase on the ledge')
+        except Exception as e: R['skipped'].append(f'Bedroom 2 sconce: {e}')
+    # slim writing desk + cane stool on the north wall between the two doors
+    nw = wall_dist(((blo.x + bhi.x) / 2, bhi.y + 0.3, 1.0), (0, 1, 0))
+    north = (bhi.y + 0.3 + nw) if nw else -2.013
+    DD = max(0.30, min(0.34, (north - bhi.y) - BED2_PATH - 0.005))
+    try:
+        import casegoods, seating
+        dk = casegoods.make_table(P + 'Bedroom 2 writing desk', 1.10, DD, 0.76, 'desk', '#8a5a33')
+        dcx = -5.95
+        dk.matrix_world = Matrix.Translation((dcx, north - 0.005 - DD / 2, 0)); upd()
+        for q in meshes(dk):
+            for s in q.material_slots:
+                if s.material and s.material.name.startswith('cg_wood_') and s.material.name.endswith('_gen'):
+                    s.material = _desk_teak()
+        created(dk, f'#16 slim teak writing desk 1.10 x {DD:.2f} m (front {north - 0.005 - DD:.3f}; bed foot {bhi.y:.3f})')
+        st = seating.make_stool(P + 'Bedroom 2 desk stool', 0.46, '#8a5a33', None); upd()
+        slo, shi = fb(st); ks = min(1.0, (DD - 0.012) / (shi.y - slo.y))          # fits fully under the desk top
+        st.matrix_world = Matrix.Diagonal((ks, ks, ks, 1)) @ st.matrix_world; upd(); slo, shi = fb(st)
+        st.matrix_world = Matrix.Translation((dcx + 0.12 - (slo.x + shi.x) / 2, (north - 0.008) - shi.y, 0)) @ st.matrix_world; upd()
+        # stool front must not reach into the walkway
+        slo, shi = fb(st); over = slo.y - (bhi.y + BED2_PATH)
+        created(st, f'#16 teak and cane stool tucked under the desk (front y {slo.y:.3f}, walkway {slo.y - bhi.y:.3f} m)')
+        lamp = get('Bedroom 2 – Table lamp #101')
+        if lamp:
+            llo, lhi = fb(lamp); dlo, dhi = fb(dk)
+            move(lamp, ((dlo.x + 0.22) - (llo.x + lhi.x) / 2, (north - 0.015) - lhi.y, dhi.z - llo.z), 'onto the west end of the new desk (shade 1.5 cm off the wall)')
+        import decor
+        bk = decor.make_books(P + 'Bedroom 2 desk books', 3, 0.21); blo2, bhi2 = fb(bk); dlo, dhi = fb(dk)
+        bk.matrix_world = Matrix.Translation(((dhi.x - 0.2) - (blo2.x + bhi2.x) / 2, (dlo.y + dhi.y) / 2 + 0.01 - (blo2.y + bhi2.y) / 2, dhi.z - blo2.z)) @ Matrix.Rotation(math.radians(-7), 4, 'Z') @ bk.matrix_world
+        upd(); created(bk, 'styling: a short stack of cloth-bound books on the desk')
+        art = decor.make_art(P + 'Bedroom 2 desk art', 0.56, 0.76, 'miniature', 'teak', 0)  # Pichwai teal lotus pond with cows (walk-in uses the night pond) over the desk (calm, Indian; leaf mural is on the bed wall)
+        art.matrix_world = Matrix.Translation(((dlo.x + dhi.x) / 2 + 0.13, north - 0.002, 1.68)); upd()   # wall at +Y already; clear of the lamp shade
+        created(art, 'styling: one framed warm abstract over the desk, teak frame')
+    except Exception as e:
+        import traceback; traceback.print_exc(); R['skipped'].append(f'Bedroom 2 desk: {e!r}')
+    bpy.context.scene['v8_rooms_bed2_replanned'] = 1
+
+
+def _desk_teak():
+    m = copy_mat('cg_wood_8a5a33_teak_veneer', P + 'desk teak')
+    mp = next((n for n in m.node_tree.nodes if n.type == 'MAPPING'), None) if m else None
+    if mp: mp.inputs['Rotation'].default_value[2] = math.pi / 2               # grain along the desk length, as on the oak desks
+    return m
+
+
+def _teak_box(name, size, loc, material, bevel=0.003):
+    bm = bmesh.new(); bm.loops.layers.uv.new('UVMap'); bmesh.ops.create_cube(bm, size=1.0)
+    bmesh.ops.scale(bm, vec=size, verts=bm.verts)
+    bmesh.ops.bevel(bm, geom=list(bm.edges), offset=bevel, segments=2, profile=0.5, affect='EDGES', clamp_overlap=True)
+    uv = bm.loops.layers.uv.active                                             # world-size UVs (1 UV unit = 1 m) so the grain is not stretched
+    for f in bm.faces:
+        nx, ny, nz = (abs(c) for c in f.normal)
+        for l in f.loops:
+            co = l.vert.co
+            l[uv].uv = (co.x, co.y) if nz >= max(nx, ny) else ((co.x, co.z) if ny >= nx else (co.y, co.z))
+    import random; rng = random.Random(name)
+    cg = bm.loops.layers.float_color.new('cg')                                 # casegoods convention: R = board tone, G = wear in recesses
+    for f in bm.faces:
+        tone = rng.uniform(0.9, 1.02)
+        for l in f.loops: l[cg] = (tone, 0.0, 0.0, 1.0)
+    me = bpy.data.meshes.new(name); bm.to_mesh(me); bm.free()
+    for p in me.polygons: p.use_smooth = True
+    if material: me.materials.append(material)
+    o = link(bpy.data.objects.new(name, me)); o.location = loc; return o
+
+
+def wood_swaps(desk, chair, room):
+    if desk:
+        m = copy_mat('cg_wood_8a5a33_teak_veneer', P + 'desk teak')
+        if m:
+            mp = next((n for n in m.node_tree.nodes if n.type == 'MAPPING'), None)
+            if mp: mp.inputs['Rotation'].default_value[2] = math.pi / 2     # same grain direction as the oak desk material
+            swap_mat(desk, 'cg_wood_c7a274_oak_veneer_01', m, '#45 desk teak, not blonde oak')
+    if chair:
+        m = bpy.data.materials.get(P + 'chair teak')
+        if not m:
+            m = copy_mat('seat_wood_c7a274', P + 'chair teak')
+            if m:
+                nt = m.node_tree
+                for n in nt.nodes:
+                    if n.type == 'TEX_IMAGE' and n.image and 'oak_veneer_01' in n.image.name:
+                        im = bpy.data.images.get(n.image.name.replace('oak_veneer_01', 'teak_veneer'))
+                        if im: n.image = im
+                mx = [n for n in nt.nodes if n.type == 'MIX']
+                for n in mx:
+                    if n.name == 'Mix': n.inputs['B'].default_value = (0.587, 0.456, 0.348, 1.0)        # as cg teak veneer
+                    if n.name == 'Mix.001': n.inputs['A'].default_value = (0.433, 0.224, 0.095, 1.0)
+        swap_mat(chair, 'seat_wood_c7a274', m, '#45 desk chair teak, not blonde oak')
+
+
+# ---------------------------------------------------------------- Bedroom 3  (#17, #40, #45)
+def bedroom3():
+    for n in ('Bedroom 3 – Nightstand #141', 'Bedroom 3 – Nightstand #142'):
+        o = need(n, '#40')
+        if o: drop_to_floor(o, (get(n + ' lamp'),))
+    pl = need('Bedroom 3 – Plant #147', '#17')
+    if pl:
+        lo, hi = fb(pl); c = (lo + hi) / 2
+        move(pl, (7.14 - c.x, -0.05 - c.y, 0), '#17 out of the open half of the balcony slider, into the corner west of the curtain rod')
+    tb = get('Bedroom 3 – Table #144')
+    wood_swaps(tb, get('Bedroom 3 – Chair #145'), 'Bedroom 3')
+    if tb and not get(P + 'Bedroom 3 desk art'):
+        try:
+            import decor
+            dlo, dhi = fb(tb); nw = wall_dist(((dlo.x + dhi.x) / 2, dlo.y, 1.6), (0, 1, 0))
+            if nw:
+                art = decor.make_art(P + 'Bedroom 3 desk art', 0.52, 0.70, 'botanical', 'brass', 1)   # areca frond, slim antique-brass frame
+                art.matrix_world = Matrix.Translation(((dlo.x + dhi.x) / 2 + 0.08, dlo.y + nw - 0.002, 1.60)); upd()
+                created(art, 'styling: one framed botanical over the desk (bare wall)')
+        except Exception as e: R['skipped'].append(f'Bedroom 3 art: {e!r}')
+
+
+# ---------------------------------------------------------------- Master  (#7, #21, #36, #40)
+def master_door():
+    tname, dname = 'Door Living – Bed 3', 'Door Family Lounge – Master Bed'
+    if get(P + 'Master door'): return
+    if get(dname + ' leaf'): R['skipped'].append('#7 master door: a leaf already exists'); return
+    lin = need(dname + ' lining', '#7'); tl = need(tname + ' lining', '#7 template'); th = get(tname + ' hinge 1')
+    if not (lin and tl and th): return
+    tlo, thi = bounds([tl]); hlo, hhi = bounds([th]); H1 = (hlo + hhi) / 2
+    llo, lhi = bounds([lin])
+    # template: hinge at the north end of an x-facing lining, leaf open 90 deg along +x (into Bedroom 3).
+    # target : lining along x on the master's north wall; hinge at its WEST end, leaf open 90 deg along -y into the master
+    #          (clear of Nightstand E and the camera path at x ~ 0.6). Mirror map  x' = H2x - (y - H1y), y' = H2y - (x - H1x).
+    H2 = Vector((llo.x + (thi.y - H1.y), llo.y - (H1.x - thi.x), 0))
+    M = Matrix(((0, -1, 0, H2.x + H1.y), (-1, 0, 0, H2.y + H1.x), (0, 0, 1, 0), (0, 0, 0, 1)))
+    k = (lhi.x - llo.x) / (thi.y - tlo.y)                       # narrower opening: shorten the leaf
+    root = link(bpy.data.objects.new(P + 'Master door', None)); root.empty_display_size = 0.2; root.location = H2; upd()
+    created(root, '#7 master-bedroom door (teak leaf, brass hinges and handle copied from the Bedroom 3 door), opened 90 deg into the master')
+    for part in ('leaf', 'handle', 'hinge 1', 'hinge 2', 'hinge 3'):
+        t = get(f'{tname} {part}')
+        if not t: R['skipped'].append(f'#7 template part {part} missing'); continue
+        A = t.matrix_world.copy()
+        if part == 'leaf':
+            A = Matrix.Translation((H1.x, 0, 0)) @ Matrix.Diagonal((k, 1, 1, 1)) @ Matrix.Translation((-H1.x, 0, 0)) @ A
+        elif part == 'handle':
+            lo, hi = bounds([t]); vc = (lo.x + hi.x) / 2 - H1.x
+            A = Matrix.Translation(((k - 1) * vc, 0, 0)) @ A
+        me = t.data.copy(); me.name = f'{P}Master door {part}'
+        me.transform(Matrix.Translation(-H2) @ M @ A)
+        if (M @ A).determinant() < 0: me.flip_normals()
+        me.update()
+        o = bpy.data.objects.new(f'{P}Master door {part}', me); link(o); o.parent = root; o.matrix_parent_inverse = Matrix.Identity(4)
+        created(o, f'#7 master door {part}')
+    upd()
+
+
+def master():
+    master_door()
+    bal = get('Balustrade Master Balcony glass and rail')
+    if bal:
+        m = copy_mat('Baths aged bronze', P + 'antique bronze rail')
+        if not m: m = bpy.data.materials.get(P + 'antique bronze rail')
+        if not swap_mat(bal, 'Steel brushed', m, '#21 no brushed steel: antique-bronze handrail and standoffs'):
+            R['skipped'].append('#21: balustrade has no Steel brushed slot (already recoloured?)')
+    else: R['skipped'].append('#21: Balustrade Master Balcony glass and rail missing')
+    pl = need('Master Bedroom – Plant #122', '#36')
+    if pl:
+        lo, hi = fb(pl); c = (lo + hi) / 2
+        cur = get('Master Bedroom – Curtains #123'); tx = 0.71
+        if cur: tx = min(tx, fb(cur)[0].x - 0.03 - (hi.x - lo.x) / 2)        # leaves clear of the curtain stack
+        move(pl, (tx - c.x, -8.80 - c.y, 0), '#36 out of the south wall and window seat, clear of the curtains')
+    bp = get('Master Balcony – Plant #216')                                    # same potted_plant_01 as Plant #122 one metre away: vary it
+    if bp and not get(P + 'Master Balcony frangipani'):
+        lo, hi = fb(bp); c = (lo + hi) / 2; delete(bp, 'repetition: identical to Master Plant #122 in the same view; replaced by a small frangipani')
+        t = make_frangipani(P + 'Master Balcony frangipani', seed=3, height=1.15, pot_r=0.21, pot_h=0.34)
+        z = ground_z(c.x, c.y); t.matrix_world = Matrix.Translation((c.x - 0.05, c.y + 0.12, 0.0 if z is None else z)) @ Matrix.Rotation(2.2, 4, 'Z'); upd()
+        bal = get('Balustrade Master Balcony glass and rail'); fr = get('Sliding door Master Bed – outside frame')
+        if bal:                                                                # crown inside the glass line and off the facade
+            blo, bhi = bounds([bal]); x0 = (bounds([fr])[1].x if fr else blo.x) + 0.06
+            _fit_xy(t, x0, bhi.x - 0.06, blo.y + 0.06, -7.95)
+        created(t, 'varied balcony planting: small potted frangipani (procedural) instead of a second potted_plant_01')
+    for n in ('Master Bedroom – Nightstand E', 'Master Bedroom – Nightstand W'):
+        o = get(n)
+        if o:
+            lo, _ = fb(o)
+            if lo.z > 0.005: drop_to_floor(o, ())
+            else: R['notes'].append(f'{n}: already on the floor (z={lo.z:.3f}), unchanged')
+
+
+# ---------------------------------------------------------------- Maid's room and bath  (#42)
+def maid():
+    fl = get("Floor Maid's Bathroom"); wc = need("Maid's Bathroom – WC #64", '#42'); sh = get("Maid's Bathroom – Shower #66")
+    if wc and fl:
+        flo, fhi = bounds([fl]); lo, hi = fb(wc)
+        dx = ((bounds(meshes(sh))[1].x + 0.02) - lo.x) if sh else 0.03
+        move(wc, (max(dx, 0), (fhi.y - 0.005) - hi.y, -lo.z), '#42 WC out of the wall, off the shower, onto the floor')
+    fl = get("Floor Maid's Room")
+    bed = need("Maid's Room – Bed #61", '#42')
+    if bed and fl:
+        flo, fhi = bounds([fl]); lo, hi = fb(bed)
+        if hi.y > fhi.y - 0.005: move(bed, (0, (fhi.y - 0.005) - hi.y, 0), '#42 bed out of the north wall')
+    tb = need("Maid's Room – Table #62", '#42'); ln = get("Door Maid's Room – Utility / Drying lining")
+    if tb and ln:
+        lo, hi = fb(tb); llo, _ = bounds([ln]); flo, _ = bounds([fl])
+        x0, x1 = flo.x + 0.004, llo.x - 0.003                 # between the west wall and the door lining
+        if hi.x > x1:
+            w = hi.x - lo.x
+            if w > x1 - x0:                                    # 4 mm too wide for the gap: trim the top/frame width a touch
+                k = (x1 - x0) / w; cx = (lo.x + hi.x) / 2
+                M = Matrix.Translation((cx, 0, 0)) @ Matrix.Diagonal((k, 1, 1, 1)) @ Matrix.Translation((-cx, 0, 0))
+                for q in meshes(tb): q.matrix_world = M @ q.matrix_world
+                upd(); R['modified'].append({'name': tb.name, 'change': f'width {w:.3f} -> {x1 - x0:.3f} m', 'why': '#42 fit between the wall and the utility door'})
+                lo, hi = fb(tb)
+            move(tb, (x1 - hi.x, 0, 0), '#42 table clear of the utility door (and of the west wall)')
+
+
+def maid_finish():
+    """quality bar: the maid's room bed and table were pale blonde oak (CG-looking, off-family): same teak family as the bedrooms,
+    plus one small framed block-print over the bed (bare walls)."""
+    bed = get("Maid's Room – Bed #61"); tb = get("Maid's Room – Table #62")
+    bw = bpy.data.materials.get('bed wood #8a5a33')
+    if bed and bw: swap_mat(bed, 'bed wood #c7a274', bw, 'teak family (no blonde oak)')
+    if tb: swap_mat(tb, 'cg_wood_c7a274_oak_veneer_01', _desk_teak(), 'teak family (no blonde oak)')
+    ud = get('Utility / Drying – Decor')                                     # stainless appliance tower seen from the kitchen: warm enamel
+    if ud:
+        en = bpy.data.materials.get(P + 'appliance enamel')
+        if not en:
+            import common; en = common.mat(P + 'appliance enamel', '#e6e0d3', 0.32, 0.0, Coat_Weight=0.4)
+        swap_mat(ud, 'steel', en, 'STYLE: no stainless visible; warm white enamel appliance fronts')
+    br = bpy.data.materials.get('Baths aged bronze')                          # STYLE: antique brass/bronze fittings, no matte black
+    for n in ("Maid's Bathroom – Shower #66", "Maid's Bathroom – Vanity #65", "Maid's Bathroom – bidet spray"):
+        o = get(n)
+        if o and br: swap_mat(o, 'Baths matte black metal', br, 'fittings in aged bronze like the other bathrooms')
+    if bed and not get(P + "Maid's Room art"):
+        try:
+            import decor
+            lo, hi = fb(bed); nw = wall_dist(((lo.x + hi.x) / 2, lo.y + 0.2, 1.4), (0, 1, 0))
+            if nw:
+                art = decor.make_art(P + "Maid's Room art", 0.42, 0.56, 'textile', 'teak', 3)
+                art.matrix_world = Matrix.Translation(((lo.x + hi.x) / 2 + 0.25, lo.y + 0.2 + nw - 0.002, 1.45)); upd()
+                created(art, 'styling: one small framed block-print over the bed')
+        except Exception as e: R['skipped'].append(f'maid art: {e!r}')
+
+
+# ---------------------------------------------------------------- colour story (client, Dec 4): 2-3 clashing hero colours per bedroom,
+# each repeated at least twice; at most ONE printed furniture/bedding accent per room, a different print per room; no new cane.
+def _lin(h):
+    h = h.lstrip('#'); c = [int(h[i:i + 2], 16) / 255 for i in (0, 2, 4)]
+    return [x / 12.92 if x <= 0.04045 else ((x + 0.055) / 1.055) ** 2.4 for x in c]
+
+def _set_mix_b(mname, hexcol, gain):
+    m = bpy.data.materials.get(mname)
+    mx = next((n for n in m.node_tree.nodes if n.type == 'MIX' and n.blend_type == 'MULTIPLY'), None) if m else None
+    if not mx: R['skipped'].append(f'colour: {mname} has no multiply tint'); return False
+    mx.inputs['B'].default_value = (*[v * gain for v in _lin(hexcol)], 1.0); return True
+
+def _ikat(mname, cols, gain=1.35, S=3.6):
+    """hand-dyed double-ikat diamond lattice on the bedspread: diamonds with feathered, thread-jagged edges (bleed along the warp)"""
+    m = bpy.data.materials.get(mname)
+    if not m or m.get('v8_ikat'): return
+    nt = m.node_tree; mx = next((n for n in nt.nodes if n.type == 'MIX' and n.blend_type == 'MULTIPLY'), None)
+    if not mx: return
+    N = nt.nodes.new; L = nt.links.new
+    tc = N('ShaderNodeTexCoord'); sp = N('ShaderNodeSeparateXYZ'); L(tc.outputs['Object'], sp.inputs[0])
+    def math(op, a, b=None, v=None):
+        n = N('ShaderNodeMath'); n.operation = op
+        for i, x in enumerate((a, b)):
+            if x is None: continue
+            if isinstance(x, (int, float)): n.inputs[i].default_value = x
+            else: L(x, n.inputs[i])
+        return n.outputs[0]
+    cx = N('ShaderNodeCombineXYZ'); L(math('MULTIPLY', sp.outputs['X'], 70.0), cx.inputs['X']); L(math('MULTIPLY', sp.outputs['Y'], 1.5), cx.inputs['Y'])
+    nz = N('ShaderNodeTexNoise'); nz.inputs['Scale'].default_value = 1.0; nz.inputs['Detail'].default_value = 3.0; L(cx.outputs[0], nz.inputs['Vector'])
+    jag = math('MULTIPLY', math('SUBTRACT', nz.outputs['Fac'], 0.5), 0.07)
+    vj = math('ADD', sp.outputs['Y'], jag)
+    a = math('ABSOLUTE', math('SUBTRACT', math('FRACT', math('MULTIPLY', sp.outputs['X'], S)), 0.5))
+    b = math('ABSOLUTE', math('SUBTRACT', math('FRACT', math('MULTIPLY', vj, S * 0.62)), 0.5))
+    nz2 = N('ShaderNodeTexNoise'); nz2.inputs['Scale'].default_value = 30.0; L(tc.outputs['Object'], nz2.inputs['Vector'])
+    d = math('ADD', math('ADD', a, b), math('MULTIPLY', math('SUBTRACT', nz2.outputs['Fac'], 0.5), 0.05))
+    rp = N('ShaderNodeValToRGB'); rp.color_ramp.interpolation = 'CONSTANT'; L(d, rp.inputs['Fac'])
+    els = rp.color_ramp.elements
+    stops = [(0.0, cols[1]), (0.11, cols[3]), (0.17, cols[2]), (0.29, cols[3]), (0.35, cols[0])]
+    while len(els) < len(stops): els.new(0.5)
+    for e, (pos, hx) in zip(els, stops): e.position = pos; e.color = (*[v * gain for v in _lin(hx)], 1)
+    L(rp.outputs['Color'], mx.inputs['B']); m['v8_ikat'] = 1
+
+def colour_story():
+    TEAL, SAFFRON, TERRA, IVORY, RANI = '#1f6f6a', '#e39b26', '#b5532f', '#efe6d2', '#c2306f'
+    # Bedroom 2 - teal / saffron / terracotta. Print accent: double-ikat bedspread (teal ground, saffron + terracotta diamonds).
+    #   teal: ikat ground, Pichwai art, kilim rug | saffron: ikat, velvet bolster, ceramic lamp, bud vase | terracotta: ikat, throw, niwar stool seat, kilim
+    if get('Bedroom 2 – Bed #95'):
+        _ikat('Bedroom 2 – Bed #95 cover', (TEAL, SAFFRON, TERRA, IVORY))
+        _set_mix_b('Bedroom 2 – Bed #95 runner', TERRA, 1.3)
+        R['modified'].append({'name': 'Bedroom 2 – Bed #95', 'change': 'bedspread -> hand-dyed double ikat (teal/saffron/terracotta on ivory); foot throw -> terracotta wool', 'why': 'client colour story; the room\'s one print accent'})
+    st = get(P + 'Bedroom 2 desk stool')
+    if st:
+        nw = copy_mat('soft_cotton_b45a36', P + 'niwar terracotta')
+        swap_mat(st, 'seat_cane', nw, 'no new cane (client): woven niwar cotton-tape seat in terracotta')
+    # Bedroom 3 - teal / mustard / rani pink. Its one print is the existing paisley feature wall, so no printed furniture here.
+    #   teal: wall ground, ceramic lamps, throw | mustard: paisleys, cushions, brass | rani pink: bedspread, desk-chair seat
+    if get('Bedroom 3 – Bed #140'):
+        _set_mix_b('Bedroom 3 – Bed #140 cover', RANI, 1.9)
+        R['modified'].append({'name': 'Bedroom 3 – Bed #140', 'change': 'bedspread cream -> rani pink cotton (turn-down stays ivory)', 'why': 'client colour story: clash with the teal/mustard paisley'})
+    ch = get('Bedroom 3 – Chair #145')
+    if ch:
+        m = copy_mat('seat_linen_8f9c7c', P + 'seat linen rani')
+        vm = next((n for n in m.node_tree.nodes if n.type == 'VECT_MATH' and n.operation == 'SCALE' and not n.inputs[0].links), None) if m else None
+        if vm: vm.inputs[0].default_value = _lin(RANI)
+        swap_mat(ch, 'seat_linen_8f9c7c', m, 'rani pink seat repeats the bedspread')
+
+
+# ---------------------------------------------------------------- West Balcony tree  (#13)
+def _bark_mat():
+    m = bpy.data.materials.get(P + 'frangipani bark')
+    if m: return m
+    m = bpy.data.materials.new(P + 'frangipani bark'); m.use_nodes = True; nt = m.node_tree; p = nt.nodes['Principled BSDF']
+    tc = nt.nodes.new('ShaderNodeTexCoord'); n = nt.nodes.new('ShaderNodeTexNoise'); n.inputs['Scale'].default_value = 60; n.inputs['Detail'].default_value = 6
+    ramp = nt.nodes.new('ShaderNodeValToRGB'); ramp.color_ramp.elements[0].color = (0.055, 0.047, 0.038, 1); ramp.color_ramp.elements[1].color = (0.16, 0.145, 0.12, 1)
+    bump = nt.nodes.new('ShaderNodeBump'); bump.inputs['Strength'].default_value = 0.35; bump.inputs['Distance'].default_value = 0.002
+    nt.links.new(tc.outputs['Object'], n.inputs['Vector']); nt.links.new(n.outputs['Fac'], ramp.inputs['Fac']); nt.links.new(ramp.outputs['Color'], p.inputs['Base Color'])
+    nt.links.new(n.outputs['Fac'], bump.inputs['Height']); nt.links.new(bump.outputs['Normal'], p.inputs['Normal']); p.inputs['Roughness'].default_value = 0.85
+    return m
+
+def _vc_mat(name, rough, sss=0.0, transl=0.0):
+    """Principled driven by the 'tint' colour attribute, optionally mixed with a little translucency (leaves)"""
+    m = bpy.data.materials.get(name)
+    if m: return m
+    m = bpy.data.materials.new(name); m.use_nodes = True; nt = m.node_tree; p = nt.nodes['Principled BSDF']; out = nt.nodes['Material Output']
+    at = nt.nodes.new('ShaderNodeAttribute'); at.attribute_name = 'tint'; at.attribute_type = 'GEOMETRY'
+    nt.links.new(at.outputs['Color'], p.inputs['Base Color']); p.inputs['Roughness'].default_value = rough
+    if sss: p.inputs['Subsurface Weight'].default_value = sss
+    if transl:
+        tr = nt.nodes.new('ShaderNodeBsdfTranslucent'); mx = nt.nodes.new('ShaderNodeMixShader'); mx.inputs['Fac'].default_value = transl
+        nt.links.new(at.outputs['Color'], tr.inputs['Color']); nt.links.new(p.outputs['BSDF'], mx.inputs[1]); nt.links.new(tr.outputs['BSDF'], mx.inputs[2])
+        nt.links.new(mx.outputs['Shader'], out.inputs['Surface'])
+    return m
+
+def make_frangipani(name, seed=7, height=1.55, pot_r=0.25, pot_h=0.40):
+    """Potted frangipani (Plumeria) on z=0: aged terracotta pot (decor.make_planter), a short grey bark trunk forking into candelabra
+    branches, rosettes of long drooping leaves at the branch tips and a few cream-yellow flower clusters. ~25k triangles."""
+    import random
+    rng = random.Random(seed)
+    root = link(bpy.data.objects.new(name, None)); root.empty_display_size = 0.2
+    try:
+        import decor
+        pot = decor.make_planter(name + ' pot', pot_r, pot_h, 'terracotta'); soil = pot.get('soil_z', pot_h - 0.03)
+        pot.parent = root
+    except Exception as e:
+        R['skipped'].append(f'frangipani pot: {e!r}'); soil = 0.0
+    bark = bmesh.new(); leaves = bmesh.new(); flowers = bmesh.new()
+    lt = leaves.loops.layers.color.new('tint'); ft = flowers.loops.layers.color.new('tint')
+    def tube(pts, r0, r1, seg=9):
+        rings = []
+        for i, p in enumerate(pts):
+            t = i / (len(pts) - 1); r = r0 + (r1 - r0) * t
+            d = (pts[min(i + 1, len(pts) - 1)] - pts[max(i - 1, 0)]).normalized()
+            a = d.orthogonal().normalized(); b = d.cross(a)
+            rings.append([bark.verts.new(p + (a * math.cos(2 * math.pi * k / seg) + b * math.sin(2 * math.pi * k / seg)) * r * (1 + 0.08 * rng.random())) for k in range(seg)])
+        for r0_, r1_ in zip(rings, rings[1:]):
+            for k in range(seg): bark.faces.new((r0_[k], r0_[(k + 1) % seg], r1_[(k + 1) % seg], r1_[k]))
+        bark.faces.new(rings[-1][::-1])
+    def branch(p0, d, L, r0, r1, n=6, bend=0.25):
+        pts = [p0]; dd = d.copy()
+        for i in range(1, n + 1):
+            dd = (dd + Vector((rng.uniform(-1, 1) * 0.12, rng.uniform(-1, 1) * 0.12, bend / n))).normalized()
+            pts.append(pts[-1] + dd * (L / n))
+        tube(pts, r0, r1); return pts[-1], dd
+    def leaf(base, az, el, L, W):
+        d = Vector((math.cos(az) * math.cos(el), math.sin(az) * math.cos(el), math.sin(el))); side = Vector((-math.sin(az), math.cos(az), 0))
+        up = side.cross(d).normalized(); n = 7; g = Vector((rng.uniform(0.20, 0.30), rng.uniform(0.36, 0.46), rng.uniform(0.08, 0.13)))
+        prev = None                                        # byte colour layer: sRGB values
+        for i in range(n + 1):
+            t = i / n; w = W * (math.sin(math.pi * min(1, t * 1.08)) ** 0.7) * (1 - 0.25 * t) + 0.002
+            c = base + d * (L * t) + Vector((0, 0, -0.45 * L * t * t)); fold = up * (0.18 * w)
+            row = [leaves.verts.new(c - side * w + fold), leaves.verts.new(c), leaves.verts.new(c + side * w + fold)]
+            if prev:
+                for a_, b_ in ((0, 1), (1, 2)):
+                    f = leaves.faces.new((prev[a_], prev[b_], row[b_], row[a_]))
+                    for l in f.loops: l[lt] = (*(g * (0.85 + 0.3 * rng.random() if l.vert in row else 1.0)), 1)
+            prev = row
+    def flower(c, d):
+        side = d.orthogonal().normalized(); up = d.cross(side)
+        for k in range(5):
+            a = 2 * math.pi * k / 5 + rng.uniform(-0.1, 0.1); r = Vector(side * math.cos(a) + up * math.sin(a))
+            tip = c + r * 0.034 + d * 0.012; mid = c + r * 0.018 + d * 0.012 + r.cross(d) * 0.012
+            vs = [flowers.verts.new(c), flowers.verts.new(mid), flowers.verts.new(tip), flowers.verts.new(c + r * 0.02 - r.cross(d) * 0.006 + d * 0.008)]
+            f = flowers.faces.new(vs)
+            for l in f.loops: l[ft] = (0.85, 0.55, 0.08, 1) if l.vert is vs[0] else (0.92, 0.88, 0.74, 1)
+    # short trunk, then 3 levels of candelabra forks -> 10-14 leafy tips forming a rounded crown
+    z0 = soil; trunk_h = height * 0.32
+    top, d = branch(Vector((0, 0, z0 - 0.02)), Vector((0.04, 0.02, 1)).normalized(), trunk_h, 0.042, 0.036, n=5, bend=0.0)
+    tips = []
+    def fork(p, az, level, r):
+        n = 3 if level == 0 else 2
+        for i in range(n):
+            a = az + (2 * math.pi * i / n if level == 0 else (i - 0.5) * rng.uniform(0.9, 1.3)) + rng.uniform(-0.3, 0.3)
+            spread = (1.25, 0.8, 0.5)[level]
+            dd = Vector((math.cos(a) * spread, math.sin(a) * spread, 1)).normalized()
+            L = height * (0.13, 0.10, 0.075)[level] * rng.uniform(0.85, 1.15)
+            q, dq = branch(p, dd, L, r, r * 0.8, n=4, bend=0.25)
+            if level < 2 and not (level == 1 and rng.random() < 0.25): fork(q, a, level + 1, r * 0.78)
+            else: tips.append((q, dq))
+    fork(top, rng.uniform(0, 6.28), 0, 0.032)
+    for k, (p, dd) in enumerate(tips):
+        nl = rng.randint(13, 17)
+        for m in range(nl):
+            az = 2 * math.pi * m / nl + rng.uniform(-0.2, 0.2)
+            leaf(p + dd * 0.01, az, math.radians(rng.uniform(20, 70)), rng.uniform(0.28, 0.40), rng.uniform(0.045, 0.062))
+        if k % 3 != 1:
+            for f in range(rng.randint(5, 9)):
+                a = rng.uniform(0, 2 * math.pi); off = Vector((math.cos(a), math.sin(a), 0)) * rng.uniform(0.015, 0.05)
+                flower(p + dd * rng.uniform(0.07, 0.12) + off, (dd + off * 4).normalized())
+    objs = []
+    for bm, nm, mt in ((bark, 'trunk', _bark_mat()), (leaves, 'leaves', _vc_mat(P + 'frangipani leaf', 0.42, transl=0.4)), (flowers, 'flowers', _vc_mat(P + 'frangipani flower', 0.5, sss=0.15))):
+        me = bpy.data.meshes.new(f'{name} {nm}'); bm.to_mesh(me); bm.free(); me.materials.append(mt)
+        for p in me.polygons: p.use_smooth = True
+        o = link(bpy.data.objects.new(f'{name} {nm}', me)); o.parent = root; objs.append(o)
+    upd(); return root
+
+
+def _fit_xy(t, x0, x1, y0, y1):
+    """shrink a plant's crown in plan (about its pot centre) to fit the box, then slide it inside"""
+    lo, hi = fb(t); pot = next((q for q in t.children if q.name.endswith(' pot')), None)
+    plo, phi = fb(pot) if pot else (lo, hi); c = (plo + phi) / 2
+    k = min(1.0, (x1 - x0) / (hi.x - lo.x), (y1 - y0) / (hi.y - lo.y))
+    if k < 1.0:
+        t.matrix_world = Matrix.Translation((c.x, c.y, 0)) @ Matrix.Diagonal((k, k, 1, 1)) @ Matrix.Translation((-c.x, -c.y, 0)) @ t.matrix_world; upd()
+        lo, hi = fb(t)
+    d = Vector((max(0, x0 - lo.x) + min(0, x1 - hi.x), max(0, y0 - lo.y) + min(0, y1 - hi.y), 0))
+    if d.length: t.matrix_world = Matrix.Translation(d) @ t.matrix_world; upd()
+
+
+def balcony_tree():
+    dec = get('West Balcony – Decor')
+    if dec and dec.type == 'MESH':
+        me = dec.data
+        idx = {i for i, s in enumerate(dec.material_slots) if s.material and s.material.name in ('leaf', 'leaf2', 'Wood trunk')}
+        if idx:
+            if me.users > 1: me = dec.data = me.copy()
+            bm = bmesh.new(); bm.from_mesh(me)
+            dead = [f for f in bm.faces if f.material_index in idx]
+            n = len(dead); bmesh.ops.delete(bm, geom=dead, context='FACES'); bm.to_mesh(me); bm.free(); me.update()
+            R['modified'].append({'name': dec.name, 'change': f'removed the cartoon blob tree ({n} faces: trunk, leaf, leaf2); brass lanterns kept', 'why': '#13'})
+    else: R['skipped'].append('#13: West Balcony – Decor missing')
+    if get(P + 'West Balcony frangipani'): return
+    x, y = -8.62, 6.75
+    z = ground_z(x, y); z = 0.0 if z is None else z
+    t = make_frangipani(P + 'West Balcony frangipani')
+    t.matrix_world = Matrix.Translation((x, y, z)) @ Matrix.Rotation(0.6, 4, 'Z'); upd()
+    lo, hi = fb(t)
+    wd = wall_dist((x, y, 0.5), (1, 0, 0))                                     # keep the canopy 12 cm off the utility wall / window
+    if wd is not None and hi.x > x + wd - 0.12: t.matrix_world = Matrix.Translation((x + wd - 0.12 - hi.x, 0, 0)) @ t.matrix_world; upd()
+    fl = get('Floor West Balcony'); flo = bounds([fl])[0] if fl else Vector((-9.52, 0, 0))
+    _fit_xy(t, flo.x + 0.07, x + (wd if wd else 0.6) - 0.12, 5.75, 7.40)        # crown inside the parapet and off the utility wall
+    lo, hi = fb(t)
+    pot = next((q for q in t.children if q.name.endswith(' pot')), None)       # ground-cover ferns step aside for the pot
+    if pot:
+        plo, phi = fb(pot)
+        for o in [q for q in bpy.data.objects if q.parent is None and q.name.startswith('West Balcony – Shrub')]:
+            slo, shi = fb(o)
+            if slo.x < phi.x and shi.x > plo.x and slo.y < phi.y and shi.y > plo.y:
+                c = ((slo.y + shi.y) / 2) < ((plo.y + phi.y) / 2)
+                move(o, (0.04, (plo.y - 0.04 - shi.y) if c else (phi.y + 0.04 - slo.y), 0), '#13 fern clump clear of the new frangipani pot (and 4 cm off the parapet it clipped)')
+    created(t, f'#13 believable potted frangipani (procedural, terracotta pot, {hi.z - lo.z:.2f} m) instead of the cartoon blob tree; not another copy of potted_plant_01')
+
+
+# ---------------------------------------------------------------- curtains  (#43)
+def _remap_end(objs_v, objs_t, axis, sign, p, E, L):
+    """compress coordinates beyond p (towards the end E, along axis*sign) so that E lands on L. objs_v: vertices remapped, objs_t: translated."""
+    a = Vector(axis) * sign
+    def f(s): return s if s <= p else p + (s - p) * (L - p) / (E - p)
+    for o in objs_v:
+        me = o.data; mw = o.matrix_world; inv = mw.inverted()
+        for v in me.vertices:
+            w = mw @ v.co; s = w.dot(a)
+            if s > p: v.co = inv @ (w + a * (f(s) - s))
+        me.update()
+    for o in objs_t:
+        lo, hi = bounds([o]); c = (lo + hi) / 2; s = c.dot(a)
+        if s > p: o.matrix_world = Matrix.Translation(a * (f(s) - s)) @ o.matrix_world
+    upd()
+
+def curtains():
+    for name in ('Living – Curtains #26', 'Family Lounge – Curtains #138', 'Bedroom 3 – Curtains #148', 'Master Bedroom – Curtains #123'):
+        root = need(name, '#43')
+        if not root: continue
+        parts = meshes(root); rod = next((q for q in parts if q.name.endswith('_rod')), None)
+        if not rod: R['skipped'].append(f'{name}: no rod'); continue
+        rlo, rhi = bounds([rod]); ax = Vector((1, 0, 0)) if (rhi.x - rlo.x) > (rhi.y - rlo.y) else Vector((0, 1, 0))
+        rc = (rlo + rhi) / 2; alo, ahi = bounds(parts)
+        changed = []
+        for sign in (1, -1):
+            a = ax * sign
+            d = wall_dist(rc, a)
+            ext = max(ahi.dot(a), alo.dot(a))                    # outermost point at this end (finial)
+            if d is None or d > (ext - rc.dot(a)) + 0.6: continue  # no side wall at this end
+            L = rc.dot(a) + d - WALL_GAP
+            if ext <= L + 1e-4: continue
+            cloths = [q for q in parts if '_cloth' in q.name]
+            endc = max(cloths, key=lambda q: ((bounds([q])[0] + bounds([q])[1]) / 2).dot(a)) if cloths else None
+            clo, chi = bounds([endc]) if endc else (rc, rc)
+            p = min(clo.dot(a), chi.dot(a))                      # inner edge of the stack at this end
+            p = min(p, L - 0.25)
+            vobjs = [q for q in parts if q.name.endswith('_rod') or q.name.endswith('_rings') or q is endc]
+            tobjs = [q for q in parts if q not in vobjs and q is not endc and not ('_cloth' in q.name)]
+            _remap_end(vobjs, tobjs, ax, sign, p, ext, L)
+            changed.append(f"{'+' if sign > 0 else '-'}{'x' if ax.x else 'y'} end {ext:.3f} -> {L:.3f} (wall at {rc.dot(a) + d:.3f})")
+        if changed:
+            R['modified'].append({'name': name, 'change': '; '.join(changed), 'why': '#43 rod, finial and stack stop 2.5 cm off the side wall'})
+            _log('v8_rooms:', name, changed)
+        else: R['notes'].append(f'{name}: no side-wall overlap found')
+    _gather_bed3_stack()
+
+
+def _gather_bed3_stack(width=0.24):
+    """#17 follow-up: the Bedroom 3 east sheer stack hangs inside the open half of the slider (x 8.66-9.50); gather it tighter against the
+    wall end (stack width -> 0.24 m, like a tied-back panel) so the opening is clear. Only the cloth and its rings change."""
+    root = get('Bedroom 3 – Curtains #148')
+    if not root: return
+    parts = meshes(root); cloths = [q for q in parts if '_cloth' in q.name]; rings = next((q for q in parts if q.name.endswith('_rings')), None)
+    if not cloths: return
+    endc = max(cloths, key=lambda q: bounds([q])[1].x); lo, hi = bounds([endc]); W = hi.x - lo.x
+    if W <= width + 0.01: return
+    p0, L = lo.x - 0.005, hi.x
+    for o in [endc] + ([rings] if rings else []):
+        me = o.data; mw = o.matrix_world; inv = mw.inverted()
+        for v in me.vertices:
+            w = mw @ v.co
+            if w.x > p0: v.co = inv @ Vector((L - (L - w.x) * width / (L - p0), w.y, w.z))
+        me.update()
+    upd(); R['modified'].append({'name': endc.name, 'change': f'east sheer stack gathered {W:.2f} -> {width:.2f} m against the wall end', 'why': '#17 slider opening clear'})
+
+
+# ---------------------------------------------------------------- entry points
+def apply(log=print):
+    global _log; _log = log
+    for k in list(R): R[k] = []
+    _BVH.clear()
+    sc = bpy.context.scene
+    if sc.get('v8_rooms_applied'): log('v8_rooms: already applied'); return R
+    upd()
+    for step in (bedroom2, bedroom3, master, maid, maid_finish, balcony_tree, curtains, colour_story):
+        try: step()
+        except Exception as e:
+            import traceback; traceback.print_exc(); R['skipped'].append(f'{step.__name__}: ERROR {e!r}')
+    upd()
+    for im in bpy.data.images:                                                 # images generated by the builders live in assets/gen: pack them
+        if im.packed_file is None and im.filepath and 'assets' in im.filepath and os.path.exists(bpy.path.abspath(im.filepath)) and im.users:
+            try: im.pack(); R['notes'].append(f'packed generated image {im.name}')
+            except Exception as e: R['skipped'].append(f'pack {im.name}: {e}')
+    R['wardrobes'] = []                                       # for v8_fullheight: wardrobes in this package's rooms (not moved here)
+    for n in ('Bedroom 2 – Wardrobe #98', 'Bedroom 3 – Wardrobe #143'):
+        o = get(n)
+        if o:
+            lo, hi = fb(o); R['wardrobes'].append({'name': o.name, 'moved': False, 'root_location': r3(o.matrix_world.translation), 'bounds_min': r3(lo), 'bounds_max': r3(hi)})
+    sc['v8_rooms_applied'] = 1
+    return R
+
+
+if __name__ == '__main__':
+    argv = sys.argv[sys.argv.index('--') + 1:] if '--' in sys.argv else sys.argv[1:]
+    src, dst = argv[0], argv[1]
+    bpy.ops.wm.open_mainfile(filepath=os.path.abspath(src))
+    rep = apply()
+    bpy.ops.wm.save_as_mainfile(filepath=os.path.abspath(dst), compress=True)
+    out = {'package': 'rooms', 'prefix': P, 'source': os.path.basename(src), **rep}
+    with open(os.path.join(HERE, 'v8_rooms.json'), 'w') as fh: json.dump(out, fh, indent=1, ensure_ascii=False)
+    print('v8_rooms: saved', dst, '| removed', len(rep['removed']), 'moved', len(rep['moved']), 'created', len(rep['created']), 'skipped', rep['skipped'])

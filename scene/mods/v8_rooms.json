@@ -1,0 +1,477 @@
+{
+ "package": "rooms",
+ "prefix": "v8_rooms ",
+ "source": "v5.blend",
+ "removed": [
+  {
+   "name": "Bedroom 2 – Nightstand #97 lamp",
+   "parts": [
+    "Bedroom 2 – Nightstand #97 lamp base",
+    "Bedroom 2 – Nightstand #97 lamp bulb",
+    "Bedroom 2 – Nightstand #97 lamp shade",
+    "Bedroom 2 – Nightstand #97 lamp stem"
+   ],
+   "why": "lamp of the removed nightstand"
+  },
+  {
+   "name": "Bedroom 2 – Nightstand #97",
+   "parts": [
+    "Bedroom 2 – Nightstand #97 mesh"
+   ],
+   "why": "#19 stood in front of wardrobe drawer 3; no room east of the re-planned bed"
+  },
+  {
+   "name": "Bedroom 2 – Pouf #102",
+   "parts": [
+    "Bedroom 2 – Pouf #102_body",
+    "Bedroom 2 – Pouf #102_button",
+    "Bedroom 2 – Pouf #102_seam0",
+    "Bedroom 2 – Pouf #102_seam1",
+    "Bedroom 2 – Pouf #102_seam2",
+    "Bedroom 2 – Pouf #102_seam3",
+    "Bedroom 2 – Pouf #102_seam4",
+    "Bedroom 2 – Pouf #102_seam5",
+    "Bedroom 2 – Pouf #102_seam6",
+    "Bedroom 2 – Pouf #102_seam7"
+   ],
+   "why": "no free spot once the 0.9 m walkways are kept (calm, uncluttered)"
+  },
+  {
+   "name": "Bedroom 2 – Chair #100",
+   "parts": [
+    "Bedroom 2 – Chair #100_seat",
+    "Bedroom 2 – Chair #100_wood"
+   ],
+   "why": "#16 replaced by a cane stool that tucks fully under the slim desk"
+  },
+  {
+   "name": "Bedroom 2 – Table #99",
+   "parts": [
+    "Bedroom 2 – Table #99 mesh"
+   ],
+   "why": "#16 replaced by a 0.32 m deep teak writing desk (0.9 m walkway along the bed foot)"
+  },
+  {
+   "name": "Master Balcony – Plant #216",
+   "parts": [
+    "potted_plant_01_leaves.016",
+    "potted_plant_01_pebbles.016",
+    "potted_plant_01_pot.016",
+    "potted_plant_01_stem.016"
+   ],
+   "why": "repetition: identical to Master Plant #122 in the same view; replaced by a small frangipani"
+  }
+ ],
+ "moved": [
+  {
+   "name": "Bedroom 2 – Nightstand #96",
+   "delta": [
+    0.0,
+    0.0,
+    -0.05
+   ],
+   "why": "#40 floating"
+  },
+  {
+   "name": "Bedroom 2 – Nightstand #96 lamp",
+   "delta": [
+    0.0,
+    0.0,
+    -0.05
+   ],
+   "why": "#40 floating"
+  },
+  {
+   "name": "Bedroom 2 – Bed #95",
+   "delta": [
+    -0.246,
+    0.0,
+    0.0
+   ],
+   "why": "#19 bed: 0.9 m path to the balcony slider on the west, >= 0.75 m in front of the wardrobe on the east"
+  },
+  {
+   "name": "Bedroom 2 – Rug #94",
+   "delta": [
+    -0.246,
+    0.0,
+    0.0
+   ],
+   "why": "#19 bed: 0.9 m path to the balcony slider on the west, >= 0.75 m in front of the wardrobe on the east"
+  },
+  {
+   "name": "Bedroom 2 – Rug #94",
+   "delta": [
+    0.003,
+    0.0,
+    0.0
+   ],
+   "why": "rug centred under the re-planned bed"
+  },
+  {
+   "name": "Bedroom 2 – Nightstand #96",
+   "delta": [
+    -0.147,
+    0.0,
+    0.0
+   ],
+   "why": "west nightstand beside the re-planned bed head"
+  },
+  {
+   "name": "Bedroom 2 – Nightstand #96 lamp",
+   "delta": [
+    -0.147,
+    0.0,
+    0.0
+   ],
+   "why": "west nightstand beside the re-planned bed head"
+  },
+  {
+   "name": "Bedroom 2 – Table lamp #101",
+   "delta": [
+    0.231,
+    0.069,
+    0.02
+   ],
+   "why": "onto the west end of the new desk (shade 1.5 cm off the wall)"
+  },
+  {
+   "name": "Bedroom 3 – Nightstand #141",
+   "delta": [
+    0.0,
+    0.0,
+    -0.05
+   ],
+   "why": "#40 floating"
+  },
+  {
+   "name": "Bedroom 3 – Nightstand #141 lamp",
+   "delta": [
+    0.0,
+    0.0,
+    -0.05
+   ],
+   "why": "#40 floating"
+  },
+  {
+   "name": "Bedroom 3 – Nightstand #142",
+   "delta": [
+    0.0,
+    0.0,
+    -0.05
+   ],
+   "why": "#40 floating"
+  },
+  {
+   "name": "Bedroom 3 – Nightstand #142 lamp",
+   "delta": [
+    0.0,
+    0.0,
+    -0.05
+   ],
+   "why": "#40 floating"
+  },
+  {
+   "name": "Bedroom 3 – Plant #147",
+   "delta": [
+    -2.13,
+    -0.03,
+    0.0
+   ],
+   "why": "#17 out of the open half of the balcony slider, into the corner west of the curtain rod"
+  },
+  {
+   "name": "Master Bedroom – Plant #122",
+   "delta": [
+    -0.063,
+    0.263,
+    0.0
+   ],
+   "why": "#36 out of the south wall and window seat, clear of the curtains"
+  },
+  {
+   "name": "Maid's Bathroom – WC #64",
+   "delta": [
+    0.033,
+    -0.125,
+    -0.02
+   ],
+   "why": "#42 WC out of the wall, off the shower, onto the floor"
+  },
+  {
+   "name": "Maid's Room – Bed #61",
+   "delta": [
+    0.0,
+    -0.051,
+    0.0
+   ],
+   "why": "#42 bed out of the north wall"
+  },
+  {
+   "name": "Maid's Room – Table #62",
+   "delta": [
+    -0.132,
+    0.0,
+    0.0
+   ],
+   "why": "#42 table clear of the utility door (and of the west wall)"
+  },
+  {
+   "name": "West Balcony – Shrub #209",
+   "delta": [
+    0.04,
+    -0.48,
+    0.0
+   ],
+   "why": "#13 fern clump clear of the new frangipani pot (and 4 cm off the parapet it clipped)"
+  }
+ ],
+ "created": [
+  {
+   "name": "v8_rooms Bedroom 2 bedside ledge",
+   "why": "#19 wall-hung teak bedside ledge replacing Nightstand #97 (outside the wardrobe clearance)"
+  },
+  {
+   "name": "v8_rooms Bedroom 2 sconce",
+   "why": "#19 antique-brass wall sconce over the ledge (reading light)"
+  },
+  {
+   "name": "v8_rooms Bedroom 2 ledge vase",
+   "why": "styling: one small ochre ceramic bud vase on the ledge"
+  },
+  {
+   "name": "material v8_rooms desk teak",
+   "why": "copy of cg_wood_8a5a33_teak_veneer"
+  },
+  {
+   "name": "v8_rooms Bedroom 2 writing desk",
+   "why": "#16 slim teak writing desk 1.10 x 0.32 m (front -2.341; bed foot -3.241)"
+  },
+  {
+   "name": "v8_rooms Bedroom 2 desk stool",
+   "why": "#16 teak and cane stool tucked under the desk (front y -2.332, walkway 0.909 m)"
+  },
+  {
+   "name": "v8_rooms Bedroom 2 desk books",
+   "why": "styling: a short stack of cloth-bound books on the desk"
+  },
+  {
+   "name": "v8_rooms Bedroom 2 desk art",
+   "why": "styling: one framed warm abstract over the desk, teak frame"
+  },
+  {
+   "name": "material v8_rooms chair teak",
+   "why": "copy of seat_wood_c7a274"
+  },
+  {
+   "name": "v8_rooms Bedroom 3 desk art",
+   "why": "styling: one framed botanical over the desk (bare wall)"
+  },
+  {
+   "name": "v8_rooms Master door",
+   "why": "#7 master-bedroom door (teak leaf, brass hinges and handle copied from the Bedroom 3 door), opened 90 deg into the master"
+  },
+  {
+   "name": "v8_rooms Master door leaf",
+   "why": "#7 master door leaf"
+  },
+  {
+   "name": "v8_rooms Master door handle",
+   "why": "#7 master door handle"
+  },
+  {
+   "name": "v8_rooms Master door hinge 1",
+   "why": "#7 master door hinge 1"
+  },
+  {
+   "name": "v8_rooms Master door hinge 2",
+   "why": "#7 master door hinge 2"
+  },
+  {
+   "name": "v8_rooms Master door hinge 3",
+   "why": "#7 master door hinge 3"
+  },
+  {
+   "name": "material v8_rooms antique bronze rail",
+   "why": "copy of Baths aged bronze"
+  },
+  {
+   "name": "v8_rooms Master Balcony frangipani",
+   "why": "varied balcony planting: small potted frangipani (procedural) instead of a second potted_plant_01"
+  },
+  {
+   "name": "v8_rooms Maid's Room art",
+   "why": "styling: one small framed block-print over the bed"
+  },
+  {
+   "name": "v8_rooms West Balcony frangipani",
+   "why": "#13 believable potted frangipani (procedural, terracotta pot, 1.44 m) instead of the cartoon blob tree; not another copy of potted_plant_01"
+  },
+  {
+   "name": "material v8_rooms niwar terracotta",
+   "why": "copy of soft_cotton_b45a36"
+  },
+  {
+   "name": "material v8_rooms seat linen rani",
+   "why": "copy of seat_linen_8f9c7c"
+  }
+ ],
+ "modified": [
+  {
+   "name": "Bedroom 2 – Bed #95",
+   "change": "frame width 2.103 -> 1.750 m (king -> queen, scaled in x about its centre)",
+   "why": "#19 0.9 m walkways"
+  },
+  {
+   "name": "Bedroom 3 – Table #144",
+   "change": "material cg_wood_c7a274_oak_veneer_01 -> v8_rooms desk teak",
+   "why": "#45 desk teak, not blonde oak"
+  },
+  {
+   "name": "Bedroom 3 – Chair #145",
+   "change": "material seat_wood_c7a274 -> v8_rooms chair teak",
+   "why": "#45 desk chair teak, not blonde oak"
+  },
+  {
+   "name": "Balustrade Master Balcony glass and rail",
+   "change": "material Steel brushed -> v8_rooms antique bronze rail",
+   "why": "#21 no brushed steel: antique-bronze handrail and standoffs"
+  },
+  {
+   "name": "Maid's Room – Table #62",
+   "change": "width 0.817 -> 0.810 m",
+   "why": "#42 fit between the wall and the utility door"
+  },
+  {
+   "name": "Maid's Room – Bed #61",
+   "change": "material bed wood #c7a274 -> bed wood #8a5a33",
+   "why": "teak family (no blonde oak)"
+  },
+  {
+   "name": "Maid's Room – Table #62",
+   "change": "material cg_wood_c7a274_oak_veneer_01 -> v8_rooms desk teak",
+   "why": "teak family (no blonde oak)"
+  },
+  {
+   "name": "Utility / Drying – Decor",
+   "change": "material steel -> v8_rooms appliance enamel",
+   "why": "STYLE: no stainless visible; warm white enamel appliance fronts"
+  },
+  {
+   "name": "Maid's Bathroom – Shower #66",
+   "change": "material Baths matte black metal -> Baths aged bronze",
+   "why": "fittings in aged bronze like the other bathrooms"
+  },
+  {
+   "name": "Maid's Bathroom – Vanity #65",
+   "change": "material Baths matte black metal -> Baths aged bronze",
+   "why": "fittings in aged bronze like the other bathrooms"
+  },
+  {
+   "name": "Maid's Bathroom – bidet spray",
+   "change": "material Baths matte black metal -> Baths aged bronze",
+   "why": "fittings in aged bronze like the other bathrooms"
+  },
+  {
+   "name": "West Balcony – Decor",
+   "change": "removed the cartoon blob tree (1192 faces: trunk, leaf, leaf2); brass lanterns kept",
+   "why": "#13"
+  },
+  {
+   "name": "Living – Curtains #26",
+   "change": "+x end 4.604 -> 4.442 (wall at 4.467)",
+   "why": "#43 rod, finial and stack stop 2.5 cm off the side wall"
+  },
+  {
+   "name": "Family Lounge – Curtains #138",
+   "change": "-y end 5.438 -> 5.338 (wall at 5.363)",
+   "why": "#43 rod, finial and stack stop 2.5 cm off the side wall"
+  },
+  {
+   "name": "Bedroom 3 – Curtains #148",
+   "change": "+x end 9.670 -> 9.526 (wall at 9.551)",
+   "why": "#43 rod, finial and stack stop 2.5 cm off the side wall"
+  },
+  {
+   "name": "Master Bedroom – Curtains #123",
+   "change": "-y end 9.137 -> 9.088 (wall at 9.113)",
+   "why": "#43 rod, finial and stack stop 2.5 cm off the side wall"
+  },
+  {
+   "name": "Bedroom 3 – Curtains #148_cloth0",
+   "change": "east sheer stack gathered 0.44 -> 0.24 m against the wall end",
+   "why": "#17 slider opening clear"
+  },
+  {
+   "name": "Bedroom 2 – Bed #95",
+   "change": "bedspread -> hand-dyed double ikat (teal/saffron/terracotta on ivory); foot throw -> terracotta wool",
+   "why": "client colour story; the room's one print accent"
+  },
+  {
+   "name": "v8_rooms Bedroom 2 desk stool",
+   "change": "material seat_cane -> v8_rooms niwar terracotta",
+   "why": "no new cane (client): woven niwar cotton-tape seat in terracotta"
+  },
+  {
+   "name": "Bedroom 3 – Bed #140",
+   "change": "bedspread cream -> rani pink cotton (turn-down stays ivory)",
+   "why": "client colour story: clash with the teal/mustard paisley"
+  },
+  {
+   "name": "Bedroom 3 – Chair #145",
+   "change": "material seat_linen_8f9c7c -> v8_rooms seat linen rani",
+   "why": "rani pink seat repeats the bedspread"
+  }
+ ],
+ "skipped": [],
+ "notes": [
+  "Bedroom 2: bed x -6.863..-5.113; path to the west curtains 0.900 m; clear in front of the wardrobe 0.757 m",
+  "Master Bedroom – Nightstand E: already on the floor (z=0.000), unchanged",
+  "Master Bedroom – Nightstand W: already on the floor (z=0.000), unchanged",
+  "packed generated image art_botanical_s1_a069_v1.png",
+  "packed generated image art_miniature_s0_a066_v1.png",
+  "packed generated image art_textile_s3_a068_v1.png",
+  "packed generated image wood_grain_v2.png",
+  "packed generated image wood_grain_v2_h.png"
+ ],
+ "wardrobes": [
+  {
+   "name": "Bedroom 2 – Wardrobe #98",
+   "moved": false,
+   "root_location": [
+    -3.994,
+    -3.975,
+    0.0
+   ],
+   "bounds_min": [
+    -4.357,
+    -5.095,
+    0.0
+   ],
+   "bounds_max": [
+    -3.649,
+    -2.855,
+    2.35
+   ]
+  },
+  {
+   "name": "Bedroom 3 – Wardrobe #143",
+   "moved": false,
+   "root_location": [
+    9.23,
+    2.699,
+    0.0
+   ],
+   "bounds_min": [
+    8.911,
+    1.579,
+    0.0
+   ],
+   "bounds_max": [
+    9.531,
+    3.819,
+    2.35
+   ]
+  }
+ ]
+}
