@@ -89,7 +89,7 @@
   "Family Lounge – Sofa #126 (+11.5 mm in z: all legs on the new rug, level)"
  ],
  "modified": [
-  "Walls: material slots \"Plaster Paint Family Lounge\" (2) -> \"Warm limewash\" (all lounge plaster faces)",
+  "Walls: material slots \"Plaster Paint Family Lounge\" (1) -> \"Warm limewash\" (all lounge plaster faces)",
   "Family Lounge – brick TV wall (reclaimed brick: de-tiled colour, per-brick variation, a few sooty bricks, recessed dark mortar)",
   "Family Lounge – Armchair #133_cushion (rani pink velvet pad)",
   "Family Lounge – Console #127 mesh (old teak, antique-brass knobs; cane panels -> teak)",
@@ -211,6 +211,7 @@
  ],
  "check_problems": [],
  "applied_after": [
+  "v8_wallfix",
   "v7_dining_ceiling"
  ]
 }
