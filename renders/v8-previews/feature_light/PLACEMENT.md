@@ -6,7 +6,7 @@ Package `feature_light` · mod `scene/mods/v8_feature_light.py` · log `scene/mo
 
 ## How the numbers were measured
 
-Every number below was measured in the blend, using ray casts and mesh-to-mesh distances in the mod's own `check()`. Round 3 integrates the current packages: `v7_dining_ceiling` (apartment-13c @ 2e405dc, the beam ceiling) → `v8_living` (helper O, round 4 @ 4ee6ba2) → `v8_cane` → `v8_feature_light`, run on `v5.blend`.
+Every number below was measured in the blend, using ray casts and mesh-to-mesh distances in the mod's own `check()`. Round 3 integrates the current packages: `v7_dining_ceiling` (apartment-13c @ 2e405dc, the beam ceiling) → `v8_living` (helper O, round 5 @ 118c583) → `v8_cane` → `v8_feature_light`, run on `v5.blend`.
 
 Plan px → m: x = (px − 1051)/100, y = −(py − 1057)/100.
 
@@ -74,11 +74,13 @@ The beam ceiling runs E–W rafters (0.10 × 0.14) at about 0.656 m c/c. The han
 
 The original energy is stored on the light, so a re-run never compounds the factor. **Gallery spots 0 / 1** (on rafters 09 / 10, washing the brick behind the lantern) are routed by the coordinator to the beams owner, so this mod does not change them.
 
-## Living dome pendant (moved in round 1, softened in round 2)
+## Living dome pendant
 
-- **Position:** it moved along its own living main beam to **(2.755, 2.15)**, over the sandook / seating group. It was raised 0.30 m to a semi-flush fitting (cord 0.06 m, bottom 2.314). Its canopy stays on the beam underside.
-- **Diffuser (round 2):** a warm **opal diffuser disc** (Ø 0.65 m, `v8_feature_light dome opal diffuser`) closes its open underside 1.5 mm inside the shell rim, so it no longer reads as a flat white disc.
-- **Distance:** 0.80 m from the lantern in plan.
+- **Position:** from O round 5 the pendant's place belongs to the living package. O slides it along the living beam to **(2.755, 1.85)**, over the sandook, bottom 2.01 m. Because `v8_living.json` lists it as moved, this mod leaves its position and height alone (logged).
+- **What this mod still does:**
+  - adds a warm **opal diffuser disc** (Ø 0.65 m, `v8_feature_light dome opal diffuser`) across the open underside, 1.5 mm inside the rim, so it no longer reads as a white disc (review r2);
+  - dims its light `Living – Light` to 40 % (70 → 28 W). The original is stored, so a re-run never compounds the factor.
+- **Distance:** it sits wholly inside the hero and context frames, not cut.
 
 ## Corner plant
 
@@ -93,7 +95,7 @@ Plant #22 is removed by O, and the decor package removes it too. My rubber plant
 | Brick: paper / roots | 0.27 / 0.29 | ✔ |
 | Nearest timber (rafter 10, wall plate further) | 0.159 | ✔ |
 | Gallery spot 1 (rafter 10) / spot 0 | 0.36 / 0.41 | ✔ (dimming routed to the beams owner) |
-| O's gallery (round 4: kantha panel, kalamkari tree of life, Pichwai, arched mirror; all at y ≥ 1.30) | ≥ 0.47 (Pichwai) | ✔ the brick behind the lantern (y 0.54–1.06) is plain |
+| O's gallery (round 5: kalamkari tree of life / kantha panel y 1.18–1.54, Pichwai 1.61–2.36, arched mirror 2.43–2.89) | 0.29 (kalamkari) / 0.37 (kantha) / 0.71 (Pichwai) | ✔ ≥ 0.12; the brick behind the lantern (y 0.54–1.06) is plain |
 | Sofa | 0.63 | ✔ |
 | Curtains | 0.84 | ✔ |
 | Dome pendant, in plan | 0.80 | ✔ |
@@ -108,7 +110,7 @@ The mod deletes art only when all three hold:
 - its name does not start with `v8_`;
 - it is not listed as created, moved or kept in `v8_living.json`.
 
-**On O rounds 3 and 4 the mod deletes nothing.** Frame_01, frame_01.001, the old ornate mirror, Plant #22 and floor lamp #21 are all removed by O. Everything O placed or moved is protected and untouched: the Pichwai (frame_02), the kantha panel, the Company School botanical, the arched mirror, and all v8_living objects.
+**On O rounds 3, 4 and 5 the mod deletes nothing.** Frame_01, frame_01.001, the old ornate mirror, Plant #22 and floor lamp #21 are all removed by O. Everything O placed or moved is protected and untouched: the Pichwai (frame_02), the kantha panel, the Company School botanical, the arched mirror, and all v8_living objects.
 
 ## Views
 
@@ -124,7 +126,7 @@ Your driftwood lantern hangs in the brick corner at the end of the sofa. It is f
 
 ## Open points
 
-1. **O's art vs plain brick:** resolved. O round 4 moved the gallery north (nothing below y 1.30 on the brick), so the lantern hangs against plain brick. The mod still deletes nothing on O round 4.
+1. **O's art vs plain brick:** resolved. O round 5 keeps the gallery north of y 1.18, so the lantern hangs against plain brick, with the nearest art 0.29 m away. The mod deletes nothing on O rounds 3–5.
 2. **Plant:** it is skipped while the 2.2 m sofa occupies the corner (accepted by the coordinator; the sofa end anchors the corner). No rubber plant and no petrol pot are added.
 3. **Skirting:** the brick/floor junction behind the sofa end is not in any preview frame. Skirting belongs to the skirting package.
 4. **Previews:** the renders set every interior light, and every plain emissive bulb, lens or LED, to about 2700 K for preview only (a stand-in for v8_lighting). The global render grade is on: camera white balance 3500 K (STYLE.md @0db415c). All albedos are at their true colours, with no pre-compensation.

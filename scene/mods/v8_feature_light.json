@@ -34,6 +34,7 @@
   "v8_living Art block-print kantha panel",
   "v8_living Art block-print kantha panel frame",
   "v8_living Art kalamkari tree of life",
+  "v8_living Art kalamkari tree of life_backing",
   "v8_living Art kalamkari tree of life_frame",
   "v8_living Art kalamkari tree of life_textile",
   "v8_living Lounge chair (teak + cane)",
@@ -60,46 +61,15 @@
  "moved": [
   {
    "name": "Living – Ceiling pendant",
-   "from_xy": [
-    2.755,
-    1.362
-   ],
-   "to_xy": [
-    2.755,
-    2.15
-   ],
-   "raised_m": 0.3,
-   "hangs_from": "Living – ceiling main beam",
-   "why": "review r1: the dome competed with the lantern; now over the sandook/seating group as a semi-flush fitting",
-   "new_bounds": [
-    [
-     2.416,
-     1.811,
-     2.314
-    ],
-    [
-     3.094,
-     2.489,
-     2.632
-    ]
-   ]
-  },
-  {
-   "name": "Living – Light",
-   "to": [
-    2.755,
-    2.15,
-    2.432
-   ],
-   "why": "the dome pendant's light, moved with it"
+   "note": "placed by v8_living (listed in v8_living.json); position and height left as that package set them"
   }
  ],
  "dome_diffuser": {
   "name": "v8_feature_light dome opal diffuser",
   "centre": [
    2.755,
-   2.15,
-   2.324
+   1.85,
+   2.024
   ],
   "radius": 0.326
  },
@@ -294,8 +264,8 @@
    "to Foyer – Pendant lamp #10": 3.641,
    "to Kitchen – globe pendant": 6.096,
    "to Kitchen – globe pendant.001": 5.351,
-   "to Living – Ceiling pendant": 0.803,
-   "to Living – gallery fancy_picture_frame_02": 0.468,
+   "to Living – Ceiling pendant": 0.636,
+   "to Living – gallery fancy_picture_frame_02": 0.35,
    "to Master Bedroom – Ceiling fan": 8.546,
    "to Master Walk-in – cane pendant": 10.16,
    "to Powder Room – glass pendant 0": 8.9,

@@ -844,6 +844,8 @@ def move_dome(D):
         r = next((o for o in bpy.data.objects if o.parent is None and o.name.startswith('Living') and 'pendant' in o.name.lower()
                   and not o.name.startswith(PFX)), None)
     if r is None: return [dict(name=D['name'], note='not found, nothing moved')]
+    if r.name in _protected_names() and TAG + '_orig' not in r:
+        return [dict(name=r.name, note='placed by v8_living (listed in v8_living.json); position and height left as that package set them')]
     cord = next((c for c in r.children if 'cord' in c.name.lower() or 'rod' in c.name.lower()), None)
     if TAG + '_orig' not in r:
         r[TAG + '_orig'] = list(r.location); r[TAG + '_raised'] = 0.0
