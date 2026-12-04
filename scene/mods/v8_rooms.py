@@ -1464,16 +1464,16 @@ def r5_fixes():
             nt, N, L = _nt(km); pr = next(n for n in nt.nodes if n.type == 'BSDF_PRINCIPLED')
             rv = N('ShaderNodeTexNoise'); rv.inputs['Scale'].default_value = 25.0; L(tc.outputs['Object'], rv.inputs['Vector'])
             rr = N('ShaderNodeMapRange'); rr.inputs['To Min'].default_value = 0.74; rr.inputs['To Max'].default_value = 0.86; L(rv.outputs['Fac'], rr.inputs['Value']); L(rr.outputs['Result'], pr.inputs['Roughness'])
-            st = N('ShaderNodeTexWave'); st.wave_type = 'BANDS'; st.bands_direction = 'Y'; st.wave_profile = 'SAW'; st.inputs['Scale'].default_value = 1.0 / 0.040 / 1.0
+            st = N('ShaderNodeTexWave'); st.wave_type = 'BANDS'; st.bands_direction = 'Y'; st.wave_profile = 'SAW'; st.inputs['Scale'].default_value = 1.0 / 0.032
             L(tc.outputs['Object'], st.inputs['Vector'])
             dash = N('ShaderNodeTexWave'); dash.wave_type = 'BANDS'; dash.bands_direction = 'X'; dash.wave_profile = 'SAW'; dash.inputs['Scale'].default_value = 1.0 / 0.008; L(tc.outputs['Object'], dash.inputs['Vector'])
-            g1 = N('ShaderNodeMath'); g1.operation = 'GREATER_THAN'; g1.inputs[1].default_value = 0.93; L(st.outputs['Fac'], g1.inputs[0])
+            g1 = N('ShaderNodeMath'); g1.operation = 'GREATER_THAN'; g1.inputs[1].default_value = 0.90; L(st.outputs['Fac'], g1.inputs[0])
             g2 = N('ShaderNodeMath'); g2.operation = 'GREATER_THAN'; g2.inputs[1].default_value = 0.45; L(dash.outputs['Fac'], g2.inputs[0])
             sm = N('ShaderNodeMath'); sm.operation = 'MULTIPLY'; L(g1.outputs[0], sm.inputs[0]); L(g2.outputs[0], sm.inputs[1])
             base = pr.inputs['Base Color'].links[0].from_socket
-            sc_ = N('ShaderNodeMix'); sc_.data_type = 'RGBA'; L(sm.outputs[0], sc_.inputs[0]); L(base, sc_.inputs['A']); sc_.inputs['B'].default_value = (*_lin('#c9547f'), 1)
+            sc_ = N('ShaderNodeMix'); sc_.data_type = 'RGBA'; L(sm.outputs[0], sc_.inputs[0]); L(base, sc_.inputs['A']); sc_.inputs['B'].default_value = (*_lin('#dc7ea4'), 1)
             L(sc_.outputs['Result'], pr.inputs['Base Color'])
-            neg = N('ShaderNodeMath'); neg.operation = 'MULTIPLY'; neg.inputs[1].default_value = -0.6; L(sm.outputs[0], neg.inputs[0])
+            neg = N('ShaderNodeMath'); neg.operation = 'MULTIPLY'; neg.inputs[1].default_value = -1.6; L(sm.outputs[0], neg.inputs[0])
             _bump(km, pr, tc, 'weave', 420.0, 0.3, 0.0015, extra=neg.outputs[0])
         _slot_set(dv, km, 'review r4: rani khadi #b8306e (true albedo), weave, kantha stitch lines at 40 mm')
         if not dv.modifiers.get('v8 thickness'):
@@ -1583,6 +1583,187 @@ def r5_fixes():
         'Family rod runs the full 4.5 m window head because the window is dressed with two stacks (N and S ends) that draw across it; each stack is now 0.65 m.']
 
 
+# ---------------------------------------------------------------- round 6 (review r5)
+def _soft_pillow(name, W, H, T, fl=0.05, slump=0.02, mat=None, nu=30, nv=22):
+    """closed soft pillow in local XY (face) x Z (thickness): crowned body, 50 mm stitched flange (4 mm thick) with corner ears,
+    slight slump of the top edge; origin at the bottom-centre of the face (y = 0 is the lower edge)."""
+    bm = bmesh.new(); X0, X1 = -W / 2 - fl, W / 2 + fl; Y0, Y1 = -fl, H + fl
+    def crown(x, y):
+        u = min(1.0, abs(x) / (W / 2)); v = min(1.0, abs(y - H / 2) / (H / 2))
+        if abs(x) > W / 2 or y < 0 or y > H: return 0.002
+        c = ((1 - u ** 2.6) * (1 - v ** 2.6)) ** 0.55
+        return max(0.002, T / 2 * c)
+    top, bot = [], []
+    for j in range(nv + 1):
+        rt, rb = [], []
+        for i in range(nu + 1):
+            x = X0 + (X1 - X0) * i / nu; y = Y0 + (Y1 - Y0) * j / nv; t = crown(x, y)
+            ys = y - slump * max(0.0, 1 - (2 * x / (W + 2 * fl)) ** 2) * max(0.0, (y - H * 0.5) / (H * 0.5 + fl))
+            rt.append(bm.verts.new((x, ys, t))); rb.append(bm.verts.new((x, ys, -t * 0.92)))
+        top.append(rt); bot.append(rb)
+    for j in range(nv):
+        for i in range(nu):
+            bm.faces.new((top[j][i], top[j][i + 1], top[j + 1][i + 1], top[j + 1][i]))
+            bm.faces.new((bot[j][i], bot[j + 1][i], bot[j + 1][i + 1], bot[j][i + 1]))
+    ring = [(0, i) for i in range(nu)] + [(j, nu) for j in range(nv)] + [(nv, i) for i in range(nu, 0, -1)] + [(j, 0) for j in range(nv, 0, -1)]
+    for k in range(len(ring)):
+        (a, b), (c, d) = ring[k], ring[(k + 1) % len(ring)]
+        bm.faces.new((top[a][b], bot[a][b], bot[c][d], top[c][d]))
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    me = bpy.data.meshes.new(name); bm.to_mesh(me); bm.free()
+    for p in me.polygons: p.use_smooth = True
+    if mat: me.materials.append(mat)
+    o = link(bpy.data.objects.new(name, me)); sd = o.modifiers.new('soft', 'SUBSURF'); sd.levels = 1; sd.render_levels = 2
+    return o
+
+
+def _block_print(name, ground, ink, scale=22.0):
+    """hand block print: mustard ground, teal buta grid (ring + dot per half-drop cell), slight ink bleed; cotton weave bump"""
+    m = bpy.data.materials.get(name)
+    if m: return m
+    m, tc = _fabric(name, ground, 0.82, 0.03)
+    nt, N, L = _nt(m); pr = next(n for n in nt.nodes if n.type == 'BSDF_PRINCIPLED'); base = pr.inputs['Base Color'].links[0].from_socket
+    vo = N('ShaderNodeTexVoronoi'); vo.inputs['Scale'].default_value = scale; vo.voronoi_dimensions = '3D'
+    try: vo.inputs['Randomness'].default_value = 0.0
+    except Exception: pass
+    L(tc.outputs['Object'], vo.inputs['Vector'])
+    nz = N('ShaderNodeTexNoise'); nz.inputs['Scale'].default_value = 180.0; L(tc.outputs['Object'], nz.inputs['Vector'])
+    jit = N('ShaderNodeMath'); jit.operation = 'MULTIPLY_ADD'; jit.inputs[1].default_value = 0.06; jit.inputs[2].default_value = -0.03; L(nz.outputs['Fac'], jit.inputs[0])
+    d = N('ShaderNodeMath'); d.operation = 'ADD'; L(vo.outputs['Distance'], d.inputs[0]); L(jit.outputs[0], d.inputs[1])
+    ring = N('ShaderNodeValToRGB'); ring.color_ramp.interpolation = 'CONSTANT'; el = ring.color_ramp.elements
+    el[0].position = 0.0; el[0].color = (1, 1, 1, 1); el[1].position = 0.12; el[1].color = (0, 0, 0, 1)
+    e3 = el.new(0.26); e3.color = (1, 1, 1, 1); e4 = el.new(0.34); e4.color = (0, 0, 0, 1)
+    L(d.outputs[0], ring.inputs['Fac'])
+    mx = N('ShaderNodeMix'); mx.data_type = 'RGBA'; L(ring.outputs['Color'], mx.inputs[0]); L(base, mx.inputs['A']); mx.inputs['B'].default_value = (*_lin(ink), 1)
+    L(mx.outputs['Result'], pr.inputs['Base Color'])
+    _bump(m, pr, tc, 'weave', 380.0, 0.3, 0.0015)
+    return m
+
+
+def r6_fixes():
+    TEAL, SAFFRON, TERRA, IVORY, MUSTARD = '#1f6f6a', '#e39b26', '#b5532f', '#efe8da', '#d4a22a'
+    # M1. Bed 2 hero: teal-ground double ikat bedspread (saffron + ivory diamonds, terracotta accent), weave, 9 mm at the drop
+    dv = get('Bedroom 2 – Bed #95 duvet')
+    if dv and not bpy.data.materials.get(P + 'ikat teal saffron'):
+        im = bpy.data.materials.new(P + 'ikat teal saffron'); im.use_nodes = True
+        nt, N, L = _nt(im); pr = next(n for n in nt.nodes if n.type == 'BSDF_PRINCIPLED')
+        mx = N('ShaderNodeMix'); mx.data_type = 'RGBA'; mx.blend_type = 'MULTIPLY'; mx.inputs[0].default_value = 1.0; mx.inputs['A'].default_value = (1, 1, 1, 1)
+        L(mx.outputs['Result'], pr.inputs['Base Color']); pr.inputs['Roughness'].default_value = 0.8; pr.inputs['Specular IOR Level'].default_value = 0.3
+        _ikat(im.name, (TEAL, SAFFRON, TERRA, IVORY), gain=1.0, S=4.5)
+        tc = N('ShaderNodeTexCoord'); _bump(im, pr, tc, 'weave', 400.0, 0.3, 0.0015)
+        im.diffuse_color = (*_lin(TEAL), 1)
+        _slot_set(dv, im, 'review r5 M1: Bed 2 hero textile = teal-ground double ikat (saffron/ivory diamonds, terracotta accent), cotton weave, roughness 0.8')
+        if not dv.modifiers.get('v8 thickness'):
+            md = dv.modifiers.new('v8 thickness', 'SOLIDIFY'); md.thickness = 0.009; md.offset = -1.0
+    # M2. Bed 3: kantha reads (r5 material strengthened at creation) + 35 mm mustard hem border by object-space height; block-print cushion pair
+    dv3 = get('Bedroom 3 – Bed #140 duvet'); km = bpy.data.materials.get(P + 'rani khadi kantha')
+    if dv3 and km and not km.get('v8_border'):
+        zmin = min(v.co.z for v in dv3.data.vertices)
+        nt, N, L = _nt(km); pr = next(n for n in nt.nodes if n.type == 'BSDF_PRINCIPLED'); base = pr.inputs['Base Color'].links[0].from_socket
+        tc = N('ShaderNodeTexCoord'); sp = N('ShaderNodeSeparateXYZ'); L(tc.outputs['Object'], sp.inputs[0])
+        lt = N('ShaderNodeMath'); lt.operation = 'LESS_THAN'; lt.inputs[1].default_value = zmin + 0.035; L(sp.outputs['Z'], lt.inputs[0])
+        bd = N('ShaderNodeMix'); bd.data_type = 'RGBA'; L(lt.outputs[0], bd.inputs[0]); L(base, bd.inputs['A']); bd.inputs['B'].default_value = (*_lin(MUSTARD), 1)
+        L(bd.outputs['Result'], pr.inputs['Base Color']); km['v8_border'] = 1
+        R['modified'].append({'name': km.name, 'change': f'35 mm mustard {MUSTARD} hem border (object z < {zmin + 0.035:.3f}) along the drop', 'why': 'review r5 M2'})
+    bp = _block_print(P + 'block print mustard teal', MUSTARD, TEAL)
+    for n in ('Bedroom 3 – Bed #140 cushion 1', 'Bedroom 3 – Bed #140 cushion 2'):
+        c = get(n)
+        if not c: continue
+        _slot_set(c, bp, 'review r5 M2: the patterned piece = mustard/teal hand-block-print cushion pair (weave)')
+    # M3. Bed 2 pillows: soft crowned volumes with 50 mm stitched flanges; two sleeping pillows flat, one upright pair leaning in front
+    old = [get(f'Bedroom 2 – Bed #95 pillow {k}') for k in (1, 2)]
+    if all(old) and not get(P + 'Bedroom 2 sleeping pillow L'):
+        lo = Vector((min(fb(o)[0].x for o in old), min(fb(o)[0].y for o in old), min(fb(o)[0].z for o in old)))
+        hi = Vector((max(fb(o)[1].x for o in old), max(fb(o)[1].y for o in old), max(fb(o)[1].z for o in old)))
+        ivory = bpy.data.materials.get(P + 'ivory linen'); cx = (lo.x + hi.x) / 2; hy = lo.y; z0 = lo.z
+        for o in old:
+            for q in [q for q in bpy.data.objects if q.parent is o]: delete(q, 'review r5 M3: replaced with soft pillows')
+            delete(o, 'review r5 M3: flat-board pillow replaced by soft crowned pillows')
+        made = []
+        for side, sx in (('L', -1), ('R', 1)):                    # sleeping pillows, flat on the sheet, 10 mm off the headboard
+            p = _soft_pillow(P + f'Bedroom 2 sleeping pillow {side}', 0.70, 0.46, 0.14, 0.04, 0.0, ivory)
+            p.matrix_world = Matrix.Translation((cx + sx * 0.395, hy + 0.05, z0 + 0.066)) @ Matrix.Rotation(sx * 0.03, 4, 'Z')
+            made.append(p)
+        for side, sx, tilt, lean in (('L', -1, 0.09, 17), ('R', 1, -0.07, 25)):   # upright pair, each leaning and twisted differently, 60 mm apart
+            p = _soft_pillow(P + f'Bedroom 2 sham {side}', 0.56, 0.48, 0.24, 0.05, 0.035, ivory)
+            p.matrix_world = (Matrix.Translation((cx + sx * 0.37, hy + 0.64, z0 + 0.092)) @ Matrix.Rotation(tilt, 4, 'Z')
+                              @ Matrix.Rotation(math.radians(lean), 4, 'X') @ Matrix.Rotation(math.pi, 4, 'Z') @ Matrix.Rotation(math.pi / 2, 4, 'X'))
+            made.append(p)
+        upd()
+        for p in made: created(p, 'review r5 M3: soft pillow (crowned, slumped top, corner ears, 50 mm stitched flange with thickness)')
+        bo = get('Bedroom 2 – Bed #95 bolster')
+        if bo:
+            sl, sh = fb(get(P + 'Bedroom 2 sham L')); bl, bh = fb(bo)
+            dy = max(0.0, sh.y + 0.01 - bl.y)
+            move(bo, (0, dy, 0), 'review r5 M3: bolster forward, in front of the upright sham pair')
+    # M4. frangipani: richer pot (mottle, salt bloom near the rim, damp band at the foot) - the crown is rebuilt in make_frangipani (r6 structure)
+    m = bpy.data.materials.get(P + 'aged terracotta')
+    if m and not m.get('v8_r6'):
+        nt, N, L = _nt(m); pr = next(n for n in nt.nodes if n.type == 'BSDF_PRINCIPLED')
+        for n_ in nt.nodes:
+            if n_.type == 'MAP_RANGE' and abs(n_.inputs['To Max'].default_value - 0.35) < 1e-6: n_.inputs['To Max'].default_value = 0.55; n_.inputs['From Min'].default_value = 0.86
+            if n_.type == 'MAP_RANGE' and abs(n_.inputs['To Min'].default_value - 0.94) < 1e-6: n_.inputs['To Min'].default_value = 0.84; n_.inputs['To Max'].default_value = 1.12
+        src = pr.inputs['Base Color'].links[0].from_socket
+        tc = N('ShaderNodeTexCoord'); sp = N('ShaderNodeSeparateXYZ'); L(tc.outputs['Generated'], sp.inputs[0])
+        dm = N('ShaderNodeMapRange'); dm.inputs['From Min'].default_value = 0.16; dm.inputs['From Max'].default_value = 0.02; L(sp.outputs['Z'], dm.inputs['Value'])
+        dk = N('ShaderNodeMix'); dk.data_type = 'RGBA'; L(dm.outputs['Result'], dk.inputs[0]); L(src, dk.inputs['A']); dk.inputs['B'].default_value = (*_lin('#6e3a26'), 1)
+        L(dk.outputs['Result'], pr.inputs['Base Color']); m['v8_r6'] = 1
+        R['modified'].append({'name': m.name, 'change': 'stronger mottle (+-14 %), salt bloom up to 55 % near the rim, damp darker band over the bottom 16 %', 'why': 'review r5 M4'})
+    #     West Balcony parapet + walls inside the balcony: warm exterior plaster (true #e9dfcf) on those faces only
+    w = get('Walls'); fr = get(P + 'West Balcony frangipani')
+    if w and fr and not bpy.data.materials.get(P + 'balcony plaster warm'):
+        src = bpy.data.materials.get('Plaster ext')
+        wm = src.copy() if src else bpy.data.materials.new(P + 'balcony plaster warm'); wm.name = P + 'balcony plaster warm'
+        if not wm.use_nodes: wm.use_nodes = True
+        _jitter(wm, '#e9dfcf', 0.03, 5.0); wm.diffuse_color = (*_lin('#e9dfcf'), 1)
+        flo, fhi = fb(fr); x0, x1, y0, y1 = flo.x - 0.45, fhi.x + 0.35, flo.y - 0.45, fhi.y + 0.45
+        if w.data.users > 1: w.data = w.data.copy()
+        w.data.materials.append(wm); si = len(w.data.materials) - 1; ext = [i for i, s in enumerate(w.material_slots) if s.material and s.material.name == 'Plaster ext']
+        mw = w.matrix_world; k = 0
+        for p in w.data.polygons:
+            if p.material_index in ext:
+                c = mw @ p.center
+                if x0 <= c.x <= x1 and y0 <= c.y <= y1 and -0.1 <= c.z <= 3.2: p.material_index = si; k += 1
+        R['modified'].append({'name': 'Walls', 'change': f'{k} West Balcony parapet / balcony-wall faces: Plaster ext -> warm exterior plaster (true #e9dfcf)', 'why': 'review r5 M4: parapet read blue-grey'})
+    # LOW: throw weave bump x2; rani shades get an ivory liner (warm-white transmitted light) and matte linen
+    tm = bpy.data.materials.get(P + 'terracotta handloom')
+    if tm:
+        for n_ in tm.node_tree.nodes:
+            if n_.type == 'BUMP': n_.inputs['Strength'].default_value = 0.7
+    sm = bpy.data.materials.get(P + 'shade rani linen')
+    if sm:
+        for n_ in sm.node_tree.nodes:
+            if n_.type == 'BSDF_TRANSLUCENT':
+                for l in list(n_.inputs['Color'].links): sm.node_tree.links.remove(l)
+                n_.inputs['Color'].default_value = (*_lin('#f2e6cf'), 1)
+            if n_.type == 'BSDF_PRINCIPLED': n_.inputs['Roughness'].default_value = 0.95; n_.inputs['Specular IOR Level'].default_value = 0.15
+        R['modified'].append({'name': sm.name, 'change': 'ivory liner (transmitted colour #f2e6cf), matte linen 0.95', 'why': 'review r5 low: pink spill'})
+    # walkway (review r5): the wall desk front is 0.900 m from the footboard, so the seat must tuck fully under the desk ->
+    #   backless old-teak stool 0.40 x 0.28 x 0.44 m with a terracotta cushion replaces the writing chair
+    dk = get(P + 'Bedroom 2 wall desk'); chr_ = get(P + 'Bedroom 2 writing chair')
+    if dk and chr_ and not get(P + 'Bedroom 2 tuck stool'):
+        dlo, dhi = fb(dk); delete(chr_, 'review r5 walkway: chair could not tuck under a 0.32 m wall desk (0.448 m left at the footboard)')
+        tk = bpy.data.materials.get('v8 old teak') or _desk_teak(); cu = _fabric(P + 'stool cushion terracotta', '#b5562f', 0.85, 0.04)[0]
+        cx_, y1 = (dlo.x + dhi.x) / 2, dhi.y - 0.03; y0 = y1 - 0.28; x0, x1 = cx_ - 0.20, cx_ + 0.20
+        root = link(bpy.data.objects.new(P + 'Bedroom 2 tuck stool', None)); parts = []
+        for (ax, ay) in ((x0, y0), (x1 - 0.032, y0), (x0, y1 - 0.032), (x1 - 0.032, y1 - 0.032)):
+            parts.append(_teak_box(P + 'Bedroom 2 tuck stool leg', (0.032, 0.032, 0.375), (ax + 0.016, ay + 0.016, 0.1875), tk))
+        for (lo_, hi_) in (((x0, y0, 0.325), (x1, y0 + 0.02, 0.375)), ((x0, y1 - 0.02, 0.325), (x1, y1, 0.375)), ((x0, y0, 0.325), (x0 + 0.02, y1, 0.375)), ((x1 - 0.02, y0, 0.325), (x1, y1, 0.375))):
+            c = Vector(((lo_[0] + hi_[0]) / 2, (lo_[1] + hi_[1]) / 2, (lo_[2] + hi_[2]) / 2)); sz = Vector(hi_) - Vector(lo_)
+            parts.append(_teak_box(P + 'Bedroom 2 tuck stool rail', tuple(sz), tuple(c), tk))
+        parts.append(_teak_box(P + 'Bedroom 2 tuck stool top', (0.40, 0.28, 0.022), (cx_, (y0 + y1) / 2, 0.386), tk))
+        cs = _soft_pillow(P + 'Bedroom 2 tuck stool cushion', 0.37, 0.25, 0.05, 0.004, 0.0, cu)
+        cs.matrix_world = Matrix.Translation((cx_, y0 + 0.015 + 0.004, 0.397 + 0.024)); parts.append(cs)
+        for q in parts: q.parent = root; q.matrix_parent_inverse = root.matrix_world.inverted()
+        upd(); created(root, 'review r5 walkway: backless old-teak stool with terracotta cushion, fully tucked under the wall desk')
+    # LOW: walkway numbers on this build
+    bed = get('Bedroom 2 – Bed #95'); st = get(P + 'Bedroom 2 tuck stool')
+    if bed and st and dk:
+        blo, bhi = fb(bed); slo, shi = fb(st); dlo, dhi = fb(dk)
+        R['notes'].append(f'Bedroom 2 walkway (plan check): footboard y {bhi.y:.3f}; desk front y {dlo.y:.3f}; stool y {slo.y:.3f}..{shi.y:.3f} (inside the desk footprint); '
+                          f'clear foot -> desk/stool {min(dlo.y, slo.y) - bhi.y:.3f} m with the stool at rest; a stool drawn out to sit on occupies that zone only while in use')
+
+
 # ---------------------------------------------------------------- West Balcony tree  (#13)
 def _bark_mat():
     m = bpy.data.materials.get(P + 'frangipani bark')
@@ -1663,27 +1844,36 @@ def make_frangipani(name, seed=7, height=1.55, pot_r=0.25, pot_h=0.40):
     # short trunk, then 3 levels of candelabra forks -> 10-14 leafy tips forming a rounded crown
     z0 = soil; trunk_h = height * 0.32
     top, d = branch(Vector((0, 0, z0 - 0.02)), Vector((0.04, 0.02, 1)).normalized(), trunk_h, 0.042, 0.036, n=5, bend=0.0)
-    tips = []
+    tips = []; nodes = []
     def fork(p, az, level, r):
-        n = 3 if level == 0 else 2
+        n = rng.choice((3, 4)) if level == 0 else 2
         for i in range(n):
-            a = az + (2 * math.pi * i / n if level == 0 else (i - 0.5) * rng.uniform(0.9, 1.3)) + rng.uniform(-0.3, 0.3)
-            spread = (1.25, 0.8, 0.5)[level]
+            a = az + (2 * math.pi * i / n if level == 0 else (i - 0.5) * rng.uniform(0.9, 1.4)) + rng.uniform(-0.35, 0.35)
+            spread = (1.0, 0.65)[level] * rng.uniform(0.7, 1.3)
             dd = Vector((math.cos(a) * spread, math.sin(a) * spread, 1)).normalized()
-            L = height * (0.13, 0.10, 0.075)[level] * rng.uniform(0.85, 1.15)
-            q, dq = branch(p, dd, L, r, r * 0.8, n=4, bend=0.25)
-            if level < 2 and not (level == 1 and rng.random() < 0.25): fork(q, a, level + 1, r * 0.78)
+            L = height * (0.17, 0.12)[level] * rng.uniform(0.6, 1.45)
+            q, dq = branch(p, dd, L, r, r * 0.82, n=4, bend=0.22)
+            if level == 0 and rng.random() < 0.6 and len(tips) + (n - i) < 7:
+                nodes.append((q, dq, r * 0.82)); fork(q, a, 1, r * 0.75)
             else: tips.append((q, dq))
-    fork(top, rng.uniform(0, 6.28), 0, 0.032)
+    fork(top, rng.uniform(0, 6.28), 0, 0.034); nodes.append((top, d, 0.036))
+    while len(tips) < 5:                                                       # always 5-8 rosettes
+        q, dq = tips.pop(0); a = math.atan2(dq.y, dq.x)
+        for s_ in (-1, 1):
+            dd = Vector((math.cos(a + s_ * 0.6) * 0.6, math.sin(a + s_ * 0.6) * 0.6, 1)).normalized(); tips.append(branch(q, dd, height * 0.09, 0.02, 0.016, n=3, bend=0.2))
+        nodes.append((q, dq, 0.024))
+    for q, dq, r in nodes:                                                     # thickened fork nodes
+        tube([q - dq * 0.03, q, q + dq * 0.03], r * 1.35, r * 1.2)
+    fl_tips = set(rng.sample(range(len(tips)), min(len(tips), rng.choice((3, 4)))))
     for k, (p, dd) in enumerate(tips):
-        nl = rng.randint(11, 18); sc_ = rng.uniform(0.72, 1.18)              # rosettes of varied size
+        nl = rng.randint(12, 17); sc_ = rng.uniform(0.85, 1.15)                # rosettes of long 25-35 cm leaves
         for m in range(nl):
             az = 2 * math.pi * m / nl + rng.uniform(-0.2, 0.2)
-            leaf(p + dd * 0.01, az, math.radians(rng.uniform(20, 70)), sc_ * rng.uniform(0.26, 0.40), sc_ * rng.uniform(0.042, 0.062))
-        if rng.random() < 0.8:
-            for f in range(rng.randint(5, 9)):
-                a = rng.uniform(0, 2 * math.pi); off = Vector((math.cos(a), math.sin(a), 0)) * rng.uniform(0.015, 0.05)
-                flower(p + dd * rng.uniform(0.07, 0.12) + off, (dd + off * 4).normalized())
+            leaf(p + dd * 0.01, az, math.radians(rng.uniform(15, 65)), sc_ * rng.uniform(0.25, 0.35), sc_ * rng.uniform(0.045, 0.065))
+        if k in fl_tips:
+            for f in range(rng.randint(7, 11)):
+                a = rng.uniform(0, 2 * math.pi); off = Vector((math.cos(a), math.sin(a), 0)) * rng.uniform(0.015, 0.06)
+                flower(p + dd * rng.uniform(0.08, 0.14) + off, (dd + off * 4).normalized())
     objs = []
     for bm, nm, mt in ((bark, 'trunk', _bark_mat()), (leaves, 'leaves', _vc_mat(P + 'frangipani leaf', 0.42, transl=0.4)), (flowers, 'flowers', _vc_mat(P + 'frangipani flower', 0.5, sss=0.15))):
         me = bpy.data.meshes.new(f'{name} {nm}'); bm.to_mesh(me); bm.free(); me.materials.append(mt)
@@ -1813,7 +2003,7 @@ def apply(log=print):
     sc = bpy.context.scene
     if sc.get('v8_rooms_applied'): log('v8_rooms: already applied'); return R
     upd()
-    for step in (soffit_leftovers, bedroom2, bedroom3, master, maid, maid_almirah, maid_finish, balcony_tree, curtains, colour_story, bedroom2_r2, bedroom3_r2, maid_r2, curtain_rings_tidy, bedroom2_r3, bedroom3_r3, maid_r3, balustrade_r3, curtain_rods_r3, no_cane_r4, r4_fixes, r5_fixes):
+    for step in (soffit_leftovers, bedroom2, bedroom3, master, maid, maid_almirah, maid_finish, balcony_tree, curtains, colour_story, bedroom2_r2, bedroom3_r2, maid_r2, curtain_rings_tidy, bedroom2_r3, bedroom3_r3, maid_r3, balustrade_r3, curtain_rods_r3, no_cane_r4, r4_fixes, r5_fixes, r6_fixes):
         try: step()
         except Exception as e:
             import traceback; traceback.print_exc(); R['skipped'].append(f'{step.__name__}: ERROR {e!r}')

@@ -1,7 +1,7 @@
 {
  "package": "rooms",
  "prefix": "v8_rooms ",
- "source": "wf3.blend",
+ "source": "wf6.blend",
  "removed": [
   {
    "name": "Bedroom 2 – Nightstand #97 lamp",
@@ -245,6 +245,34 @@
    "name": "Lamp 31",
    "parts": [],
    "why": "review r4: stray v5 table-lamp light at (6.94, 3.74, 1.12) left behind by a moved/removed lamp (wall/panel hotspot)"
+  },
+  {
+   "name": "v8_rooms Bedroom 2 – Bed #95 pillow 1 flange",
+   "parts": [],
+   "why": "review r5 M3: replaced with soft pillows"
+  },
+  {
+   "name": "Bedroom 2 – Bed #95 pillow 1",
+   "parts": [],
+   "why": "review r5 M3: flat-board pillow replaced by soft crowned pillows"
+  },
+  {
+   "name": "v8_rooms Bedroom 2 – Bed #95 pillow 2 flange",
+   "parts": [],
+   "why": "review r5 M3: replaced with soft pillows"
+  },
+  {
+   "name": "Bedroom 2 – Bed #95 pillow 2",
+   "parts": [],
+   "why": "review r5 M3: flat-board pillow replaced by soft crowned pillows"
+  },
+  {
+   "name": "v8_rooms Bedroom 2 writing chair",
+   "parts": [
+    "v8_rooms Bedroom 2 writing chair_seat",
+    "v8_rooms Bedroom 2 writing chair_wood"
+   ],
+   "why": "review r5 walkway: chair could not tuck under a 0.32 m wall desk (0.448 m left at the footboard)"
   }
  ],
  "moved": [
@@ -503,7 +531,7 @@
    "name": "West Balcony – Shrub #209",
    "delta": [
     0.04,
-    -0.51,
+    -0.528,
     0.0
    ],
    "why": "#13 fern clump clear of the new frangipani pot (and 4 cm off the parapet it clipped)"
@@ -624,6 +652,15 @@
     0.0
    ],
    "why": "review r2: bed + nightstands centred on the paisley/teak field"
+  },
+  {
+   "name": "Bedroom 2 – Bed #95 bolster",
+   "delta": [
+    0.0,
+    0.531,
+    0.0
+   ],
+   "why": "review r5 M3: bolster forward, in front of the upright sham pair"
   }
  ],
  "created": [
@@ -681,7 +718,7 @@
   },
   {
    "name": "v8_rooms West Balcony frangipani",
-   "why": "#13 believable potted frangipani (procedural, terracotta pot, 1.44 m) instead of the cartoon blob tree; not another copy of potted_plant_01"
+   "why": "#13 believable potted frangipani (procedural, terracotta pot, 1.49 m) instead of the cartoon blob tree; not another copy of potted_plant_01"
   },
   {
    "name": "material v8_rooms niwar saffron",
@@ -966,14 +1003,29 @@
   {
    "name": "v8_rooms Bedroom 2 – Nightstand #96 lamp bulb light",
    "why": "2700 K bulb inside the shade (replaces the stray v5 light)"
+  },
+  {
+   "name": "v8_rooms Bedroom 2 sleeping pillow L",
+   "why": "review r5 M3: soft pillow (crowned, slumped top, corner ears, 50 mm stitched flange with thickness)"
+  },
+  {
+   "name": "v8_rooms Bedroom 2 sleeping pillow R",
+   "why": "review r5 M3: soft pillow (crowned, slumped top, corner ears, 50 mm stitched flange with thickness)"
+  },
+  {
+   "name": "v8_rooms Bedroom 2 sham L",
+   "why": "review r5 M3: soft pillow (crowned, slumped top, corner ears, 50 mm stitched flange with thickness)"
+  },
+  {
+   "name": "v8_rooms Bedroom 2 sham R",
+   "why": "review r5 M3: soft pillow (crowned, slumped top, corner ears, 50 mm stitched flange with thickness)"
+  },
+  {
+   "name": "v8_rooms Bedroom 2 tuck stool",
+   "why": "review r5 walkway: backless old-teak stool with terracotta cushion, fully tucked under the wall desk"
   }
  ],
  "modified": [
-  {
-   "name": "Walls",
-   "change": "removed 207 leftover old door-head soffit faces (z 2.10) inside the raised openings",
-   "why": "review r2: floating pale plank in door openings (v8_wallfix head cut leftover)"
-  },
   {
    "name": "Bedroom 2 – Wardrobe #98",
    "change": "length 2.239 -> 2.215 m",
@@ -1363,6 +1415,41 @@
    "name": "Family Lounge – Curtains #138_cloth0",
    "change": "stack 0.45 -> 0.65 m (about 2x fullness), outer edge fixed",
    "why": "review r4: skimpy panel"
+  },
+  {
+   "name": "Bedroom 2 – Bed #95 duvet",
+   "change": "material -> v8_rooms ikat teal saffron",
+   "why": "review r5 M1: Bed 2 hero textile = teal-ground double ikat (saffron/ivory diamonds, terracotta accent), cotton weave, roughness 0.8"
+  },
+  {
+   "name": "v8_rooms rani khadi kantha",
+   "change": "35 mm mustard #d4a22a hem border (object z < 0.197) along the drop",
+   "why": "review r5 M2"
+  },
+  {
+   "name": "Bedroom 3 – Bed #140 cushion 1",
+   "change": "material -> v8_rooms block print mustard teal",
+   "why": "review r5 M2: the patterned piece = mustard/teal hand-block-print cushion pair (weave)"
+  },
+  {
+   "name": "Bedroom 3 – Bed #140 cushion 2",
+   "change": "material -> v8_rooms block print mustard teal",
+   "why": "review r5 M2: the patterned piece = mustard/teal hand-block-print cushion pair (weave)"
+  },
+  {
+   "name": "v8_rooms aged terracotta",
+   "change": "stronger mottle (+-14 %), salt bloom up to 55 % near the rim, damp darker band over the bottom 16 %",
+   "why": "review r5 M4"
+  },
+  {
+   "name": "Walls",
+   "change": "14 West Balcony parapet / balcony-wall faces: Plaster ext -> warm exterior plaster (true #e9dfcf)",
+   "why": "review r5 M4: parapet read blue-grey"
+  },
+  {
+   "name": "v8_rooms shade rani linen",
+   "change": "ivory liner (transmitted colour #f2e6cf), matte linen 0.95",
+   "why": "review r5 low: pink spill"
   }
  ],
  "skipped": [],
@@ -1376,6 +1463,7 @@
   "Living curtain-end \"bar\" behind the sheer = Deck & Terrace Garden - Jhoola swing #154 beam (Pergola teak) on the deck at y -1.5..-1.65, seen through the sheer: real geometry, not a stray head plank (not this package).",
   "Bed 2 ledge-drawers stay 0.24 m wide: the E one sits between the bed (x -5.113) and the hinged wardrobe leaf whose swing reaches x -4.87; 0.45 m would block the door. W matches E as a pair.",
   "Family rod runs the full 4.5 m window head because the window is dressed with two stacks (N and S ends) that draw across it; each stack is now 0.65 m.",
+  "Bedroom 2 walkway (plan check): footboard y -3.241; desk front y -2.341; stool y -2.328..-2.048 (inside the desk footprint); clear foot -> desk/stool 0.900 m with the stool at rest; a stool drawn out to sit on occupies that zone only while in use",
   "packed generated image art_botanical_s1_a069_v1.png",
   "packed generated image art_miniature_s0_a066_v1.png",
   "packed generated image art_textile_s3_a068_v1.png",
