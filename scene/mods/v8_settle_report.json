@@ -1,6 +1,6 @@
 {
  "pkg": "v8_settle",
- "objects_checked": 337,
+ "objects_checked": 375,
  "moved": [
   "Maid's Bathroom \u2013 brass towel shelf",
   "West Balcony \u2013 Chair #188",
@@ -13,23 +13,22 @@
   "West Balcony \u2013 Pot plant #195",
   "Living \u2013 Pouf #23",
   "Deck & Terrace Garden \u2013 Plant #160",
-  "Master Bedroom \u2013 Plant #122",
+  "Master Bedroom \u2013 Jaipur rug",
   "Family Lounge \u2013 Plant #136",
   "Deck & Terrace Garden \u2013 Lantern #165",
   "Maid's Room \u2013 Bed #61",
-  "Master Bedroom \u2013 Jaipur rug",
   "Bedroom 1 \u2013 Nightstand #78",
   "Bedroom 1 \u2013 Nightstand #78 lamp",
   "Bedroom 1 \u2013 Nightstand #79",
   "Bedroom 1 \u2013 Nightstand #79 lamp",
+  "Bedroom 3 \u2013 Nightstand #142",
+  "Bedroom 3 \u2013 Nightstand #142 lamp",
   "Bedroom 2 \u2013 Nightstand #96",
   "Bedroom 2 \u2013 Nightstand #96 lamp",
   "Bedroom 2 \u2013 Nightstand #97",
   "Bedroom 2 \u2013 Nightstand #97 lamp",
   "Bedroom 3 \u2013 Nightstand #141",
   "Bedroom 3 \u2013 Nightstand #141 lamp",
-  "Bedroom 3 \u2013 Nightstand #142",
-  "Bedroom 3 \u2013 Nightstand #142 lamp",
   "Dining \u2013 Chair #33",
   "Dining \u2013 Chair #34",
   "Deck & Terrace Garden \u2013 Pot plant #183",
@@ -43,7 +42,6 @@
   "Deck & Terrace Garden \u2013 Pot plant #166",
   "Deck & Terrace Garden \u2013 Pot plant #167",
   "West Balcony \u2013 Pot plant #193",
-  "West Balcony \u2013 Pot plant #194",
   "Deck & Terrace Garden \u2013 Pot plant #168",
   "Master Balcony \u2013 Plant #216",
   "Deck & Terrace Garden \u2013 Lantern #162",
@@ -83,6 +81,7 @@
  ],
  "hidden": [
   "Bedroom 1 \u2013 Armchair #84",
+  "Master Bedroom \u2013 Plant #122",
   "Living \u2013 Pouf #24",
   "Bedroom 1 \u2013 Plant #85",
   "Bedroom 2 \u2013 Pouf #102",
@@ -94,9 +93,9 @@
   "Kitchen \u2013 Pot plant #57"
  ],
  "created": [
-  "Maid's Room \u2013 Bedside table (v8_settle)",
-  "Master Bedroom \u2013 Plant #122 saucer (v8_settle)"
+  "Maid's Room \u2013 Bedside table (v8_settle)"
  ],
+ "errors": [],
  "objects": [
   {
    "name": "Maid's Bathroom \u2013 brass towel shelf",
@@ -441,57 +440,33 @@
    "dist": 0.2455
   },
   {
-   "name": "Master Bedroom \u2013 Plant #122",
-   "kind": "movable",
-   "class": "free-standing",
+   "name": "Master Bedroom \u2013 Jaipur rug",
+   "kind": "soft",
+   "class": "floor covering",
    "actions": [
     {
-     "action": "pot reduced to 35 cm (was 38 cm)"
-    },
-    {
-     "action": "placed on the window-wall side of the corner, 4 cm off the wall, leaves 18 cm clear of the curtain stack",
-     "dx": -0.1931,
-     "dy": 0.2028,
-     "dz": 0.0,
-     "dist": 0.2801
-    },
-    {
-     "action": "pulled back toward the corner: leaves 11 cm off the sheer (was 18 cm)",
-     "dx": 0.07,
-     "dy": 0.0,
-     "dz": 0.0,
-     "dist": 0.07
-    },
-    {
-     "action": "set into a 2 cm terracotta saucer (grounds the foot)",
+     "action": "slid 19 cm: under >= 2/3 of the bed from the foot, nightstand legs fully off it",
      "dx": 0.0,
-     "dy": 0.0,
-     "dz": 0.008,
-     "dist": 0.008
-    },
-    {
-     "action": "created saucer 35 cm dia under the pot"
-    },
-    {
-     "action": "pulled 0.5 cm out so no leaf passes a wall face (2 cm clear)",
-     "dx": 0.0,
-     "dy": 0.005,
+     "dy": 0.1932,
      "dz": 0.0,
-     "dist": 0.005
+     "dist": 0.1932
     },
     {
-     "action": "leaf/pot clearance to the y- wall face (-9.113): 2.0 cm"
+     "action": "bed coverage 80% from the foot; head -y; nightstand gap 3.0 cm, 3.0 cm"
+    },
+    {
+     "action": "fringe regenerated (387 tassels: 6-8 cm, 3-4 mm, random length/angle/bend, drooping flat, warm ecru)"
     }
    ],
-   "support": "Master Bedroom \u2013 Plant #122 saucer (v8_settle)",
-   "gap": 0.0,
+   "support": "Floor Master Bedroom",
+   "gap": -0.0,
    "sink": 0.0,
    "moved": [
-    -0.1231,
-    0.2078,
-    0.008
+    0.0,
+    0.1932,
+    0.0
    ],
-   "dist": 0.2417
+   "dist": 0.1932
   },
   {
    "name": "Family Lounge \u2013 Plant #136",
@@ -584,32 +559,6 @@
     0.0
    ],
    "dist": 0.1228
-  },
-  {
-   "name": "Master Bedroom \u2013 Jaipur rug",
-   "kind": "soft",
-   "class": "floor covering",
-   "actions": [
-    {
-     "action": "slid toward the bed head so it runs under the lower 2/3 of the king bed",
-     "dx": 0.0,
-     "dy": 0.1176,
-     "dz": 0.0,
-     "dist": 0.1176
-    },
-    {
-     "action": "fringe regenerated (387 tassels: 6-8 cm, 3-4 mm, random length/angle/bend, drooping flat, warm ecru)"
-    }
-   ],
-   "support": "Floor Master Bedroom",
-   "gap": -0.0,
-   "sink": 0.0,
-   "moved": [
-    0.0,
-    0.1176,
-    0.0
-   ],
-   "dist": 0.1176
   },
   {
    "name": "Bedroom 1 \u2013 Nightstand #78",
@@ -889,14 +838,19 @@
    "class": "free-standing",
    "actions": [
     {
-     "action": "dropped onto Floor Bedroom 3 (5.0 cm gap)",
+     "action": "interpenetration logged (nudge blocked)",
+     "other": "v8_wallfix M11 RCC pier 300, projects 190 into bed3 2",
+     "depth": 0.145
+    },
+    {
+     "action": "dropped onto v8_wallfix M11 RCC pier 300, projects 190 into bed3 2 (5.0 cm gap)",
      "dx": 0.0,
      "dy": 0.0,
      "dz": -0.05,
      "dist": 0.05
     }
    ],
-   "support": "Floor Bedroom 3",
+   "support": "v8_wallfix M11 RCC pier 300, projects 190 into bed3 2",
    "gap": 0.05,
    "sink": 0.0,
    "moved": [
@@ -912,7 +866,12 @@
    "class": "free-standing",
    "actions": [
     {
-     "action": "carried (dropped onto Floor Bedroom 3 (5.0 cm gap) of Bedroom 3 \u2013 Nightstand #142)",
+     "action": "interpenetration logged",
+     "other": "v8_wallfix M11 RCC pier 300, projects 190 into bed3 2",
+     "depth": 0.0734
+    },
+    {
+     "action": "carried (dropped onto v8_wallfix M11 RCC pier 300, projects 190 into bed3 2 (5.0 cm gap) of Bedroom 3 \u2013 Nightstand #142)",
      "dx": 0.0,
      "dy": 0.0,
      "dz": -0.05,
@@ -1176,6 +1135,16 @@
      "action": "leaf/pot clearance to the x+ wall face (-8.069): 2.0 cm"
     },
     {
+     "action": "interpenetration logged",
+     "other": "v8_wallfix NW-5/M2 external duct box 30 x 83 on the west ba 1",
+     "depth": 0.0416
+    },
+    {
+     "action": "interpenetration logged",
+     "other": "v8_wallfix NW-5/M2 hatched ledge slab S 1",
+     "depth": 0.1422
+    },
+    {
      "action": "dropped onto Floor West Balcony (2.0 cm gap)",
      "dx": 0.0,
      "dy": 0.0,
@@ -1379,29 +1348,6 @@
   },
   {
    "name": "West Balcony \u2013 Pot plant #193",
-   "kind": "movable",
-   "class": "free-standing",
-   "actions": [
-    {
-     "action": "dropped onto Floor West Balcony (2.0 cm gap)",
-     "dx": 0.0,
-     "dy": 0.0,
-     "dz": -0.02,
-     "dist": 0.02
-    }
-   ],
-   "support": "Floor West Balcony",
-   "gap": 0.02,
-   "sink": 0.0,
-   "moved": [
-    0.0,
-    0.0,
-    -0.02
-   ],
-   "dist": 0.02
-  },
-  {
-   "name": "West Balcony \u2013 Pot plant #194",
    "kind": "movable",
    "class": "free-standing",
    "actions": [
@@ -3031,6 +2977,11 @@
    "class": "free-standing",
    "actions": [
     {
+     "action": "interpenetration logged",
+     "other": "v8_wallfix M11 RCC pier 300, projects 190 into bed3 2",
+     "depth": 0.1525
+    },
+    {
      "action": "bed: rug runs under the lower 68% (foot legs on, head legs off by design)",
      "rug": "Bedroom 3 \u2013 Rug #139",
      "on": 96,
@@ -3038,7 +2989,7 @@
     }
    ],
    "support": "Floor Bedroom 3",
-   "gap": 0.0,
+   "gap": -0.0,
    "sink": -0.0,
    "moved": [
     0.0,
@@ -5211,44 +5162,6 @@
    "dist": 0.0
   },
   {
-   "name": "Master Bedroom \u2013 Bedside lamp E",
-   "kind": "movable",
-   "class": "free-standing",
-   "actions": [
-    {
-     "action": "ok"
-    }
-   ],
-   "support": "Master Bedroom \u2013 Nightstand E",
-   "gap": 0.0,
-   "sink": 0.0,
-   "moved": [
-    0.0,
-    0.0,
-    0.0
-   ],
-   "dist": 0.0
-  },
-  {
-   "name": "Master Bedroom \u2013 Bedside lamp W",
-   "kind": "movable",
-   "class": "free-standing",
-   "actions": [
-    {
-     "action": "ok"
-    }
-   ],
-   "support": "Master Bedroom \u2013 Nightstand W",
-   "gap": 0.0,
-   "sink": 0.0,
-   "moved": [
-    0.0,
-    0.0,
-    0.0
-   ],
-   "dist": 0.0
-  },
-  {
    "name": "Master Bedroom \u2013 Ceiling fan",
    "kind": "static",
    "class": "structure/door/beam/ceiling",
@@ -5303,7 +5216,7 @@
    "class": "free-standing",
    "actions": [
     {
-     "action": "bed: rug runs under the lower 68% (foot legs on, head legs off by design)",
+     "action": "bed: rug runs under the lower 80% (foot legs on, head legs off by design)",
      "rug": "Master Bedroom \u2013 Jaipur rug",
      "on": 32,
      "of": 64
@@ -5358,20 +5271,16 @@
    "dist": 0.0
   },
   {
-   "name": "Master Bedroom \u2013 Plant #122 saucer (v8_settle)",
-   "kind": "static",
-   "class": "saucer (created)",
+   "name": "Master Bedroom \u2013 Plant #122",
+   "kind": "movable",
+   "class": "free-standing",
    "actions": [
     {
-     "action": "checked (not movable)"
+     "action": "hidden (kept in file): master re-laid by v8_wallfix: corner between Nightstand E and the curtains is 38 cm (plant 48 cm); west side is the walk-in walkway, north wall holds the entry door, arch approach and carved panel"
     }
    ],
-   "moved": [
-    0.0,
-    0.0,
-    0.0
-   ],
-   "dist": 0.0
+   "dist": 0,
+   "hidden": true
   },
   {
    "name": "Master Bedroom \u2013 antique carved door panel",
@@ -5408,7 +5317,7 @@
   {
    "name": "Master Bedroom \u2013 ceiling beam 1",
    "kind": "static",
-   "class": "world-assembled (origin at 0,0,0)",
+   "class": "structure/door/beam/ceiling",
    "actions": [
     {
      "action": "checked (not movable)"
@@ -5424,441 +5333,7 @@
   {
    "name": "Master Bedroom \u2013 ceiling beam 2",
    "kind": "static",
-   "class": "world-assembled (origin at 0,0,0)",
-   "actions": [
-    {
-     "action": "checked (not movable)"
-    }
-   ],
-   "moved": [
-    0.0,
-    0.0,
-    0.0
-   ],
-   "dist": 0.0
-  },
-  {
-   "name": "Master Bedroom \u2013 ceiling spot",
-   "kind": "static",
    "class": "structure/door/beam/ceiling",
-   "actions": [
-    {
-     "action": "checked (not movable)"
-    }
-   ],
-   "moved": [
-    0.0,
-    0.0,
-    0.0
-   ],
-   "dist": 0.0
-  },
-  {
-   "name": "Master Bedroom \u2013 chik blinds",
-   "kind": "static",
-   "class": "world-assembled (origin at 0,0,0)",
-   "actions": [
-    {
-     "action": "checked (not movable)"
-    }
-   ],
-   "moved": [
-    0.0,
-    0.0,
-    0.0
-   ],
-   "dist": 0.0
-  },
-  {
-   "name": "Master Bedroom \u2013 teak skirting",
-   "kind": "static",
-   "class": "world-assembled (origin at 0,0,0)",
-   "actions": [
-    {
-     "action": "checked (not movable)"
-    }
-   ],
-   "moved": [
-    0.0,
-    0.0,
-    0.0
-   ],
-   "dist": 0.0
-  },
-  {
-   "name": "Master Bedroom \u2013 terracotta arch panel",
-   "kind": "static",
-   "class": "world-assembled (origin at 0,0,0)",
-   "actions": [
-    {
-     "action": "checked (not movable)"
-    }
-   ],
-   "moved": [
-    0.0,
-    0.0,
-    0.0
-   ],
-   "dist": 0.0
-  },
-  {
-   "name": "Master Walk-in \u2013 LED strip hanging",
-   "kind": "static",
-   "class": "world-assembled (origin at 0,0,0)",
-   "actions": [
-    {
-     "action": "checked (not movable)"
-    }
-   ],
-   "moved": [
-    0.0,
-    0.0,
-    0.0
-   ],
-   "dist": 0.0
-  },
-  {
-   "name": "Master Walk-in \u2013 LED strip shelves",
-   "kind": "static",
-   "class": "world-assembled (origin at 0,0,0)",
-   "actions": [
-    {
-     "action": "checked (not movable)"
-    }
-   ],
-   "moved": [
-    0.0,
-    0.0,
-    0.0
-   ],
-   "dist": 0.0
-  },
-  {
-   "name": "Master Walk-in \u2013 aisle runner",
-   "kind": "soft",
-   "class": "floor covering",
-   "actions": [
-    {
-     "action": "fringe regenerated (90 tassels: 6-8 cm, 3-4 mm, random length/angle/bend, drooping flat, warm ecru)"
-    }
-   ],
-   "support": "Floor Master Bedroom",
-   "gap": -0.0,
-   "sink": 0.0,
-   "moved": [
-    0.0,
-    0.0,
-    0.0
-   ],
-   "dist": 0.0
-  },
-  {
-   "name": "Master Walk-in \u2013 arch architrave east",
-   "kind": "static",
-   "class": "world-assembled (origin at 0,0,0)",
-   "actions": [
-    {
-     "action": "checked (not movable)"
-    }
-   ],
-   "moved": [
-    0.0,
-    0.0,
-    0.0
-   ],
-   "dist": 0.0
-  },
-  {
-   "name": "Master Walk-in \u2013 arch architrave west",
-   "kind": "static",
-   "class": "world-assembled (origin at 0,0,0)",
-   "actions": [
-    {
-     "action": "checked (not movable)"
-    }
-   ],
-   "moved": [
-    0.0,
-    0.0,
-    0.0
-   ],
-   "dist": 0.0
-  },
-  {
-   "name": "Master Walk-in \u2013 arch lining",
-   "kind": "static",
-   "class": "world-assembled (origin at 0,0,0)",
-   "actions": [
-    {
-     "action": "checked (not movable)"
-    }
-   ],
-   "moved": [
-    0.0,
-    0.0,
-    0.0
-   ],
-   "dist": 0.0
-  },
-  {
-   "name": "Master Walk-in \u2013 basket 1",
-   "kind": "movable",
-   "class": "free-standing",
-   "actions": [
-    {
-     "action": "ok"
-    }
-   ],
-   "support": "Master Walk-in \u2013 shelves and drawers",
-   "gap": 0.002,
-   "sink": 0.0,
-   "moved": [
-    0.0,
-    0.0,
-    0.0
-   ],
-   "dist": 0.0
-  },
-  {
-   "name": "Master Walk-in \u2013 basket 2",
-   "kind": "movable",
-   "class": "free-standing",
-   "actions": [
-    {
-     "action": "ok"
-    }
-   ],
-   "support": "Master Walk-in \u2013 shelves and drawers",
-   "gap": 0.002,
-   "sink": 0.0,
-   "moved": [
-    0.0,
-    0.0,
-    0.0
-   ],
-   "dist": 0.0
-  },
-  {
-   "name": "Master Walk-in \u2013 basket 3",
-   "kind": "movable",
-   "class": "free-standing",
-   "actions": [
-    {
-     "action": "ok"
-    }
-   ],
-   "support": "Master Walk-in \u2013 shelves and drawers",
-   "gap": 0.0014,
-   "sink": 0.0,
-   "moved": [
-    0.0,
-    0.0,
-    0.0
-   ],
-   "dist": 0.0
-  },
-  {
-   "name": "Master Walk-in \u2013 cane pendant",
-   "kind": "static",
-   "class": "wall-mounted/hung/light",
-   "actions": [
-    {
-     "action": "checked (not movable)"
-    }
-   ],
-   "moved": [
-    0.0,
-    0.0,
-    0.0
-   ],
-   "dist": 0.0
-  },
-  {
-   "name": "Master Walk-in \u2013 dressing bench",
-   "kind": "movable",
-   "class": "free-standing",
-   "actions": [
-    {
-     "action": "ok"
-    }
-   ],
-   "support": "Master Walk-in \u2013 dressing dhurrie",
-   "gap": -0.0002,
-   "sink": 0.0,
-   "moved": [
-    0.0,
-    0.0,
-    0.0
-   ],
-   "dist": 0.0
-  },
-  {
-   "name": "Master Walk-in \u2013 dressing dhurrie",
-   "kind": "soft",
-   "class": "floor covering",
-   "actions": [
-    {
-     "action": "fringe regenerated (100 tassels: 6-8 cm, 3-4 mm, random length/angle/bend, drooping flat, warm ecru)"
-    }
-   ],
-   "support": "Floor Master Bedroom",
-   "gap": -0.0,
-   "sink": 0.0,
-   "moved": [
-    0.0,
-    0.0,
-    0.0
-   ],
-   "dist": 0.0
-  },
-  {
-   "name": "Master Walk-in \u2013 dressing mirror frame",
-   "kind": "static",
-   "class": "world-assembled (origin at 0,0,0)",
-   "actions": [
-    {
-     "action": "checked (not movable)"
-    }
-   ],
-   "moved": [
-    0.0,
-    0.0,
-    0.0
-   ],
-   "dist": 0.0
-  },
-  {
-   "name": "Master Walk-in \u2013 dressing mirror glass",
-   "kind": "static",
-   "class": "world-assembled (origin at 0,0,0)",
-   "actions": [
-    {
-     "action": "checked (not movable)"
-    }
-   ],
-   "moved": [
-    0.0,
-    0.0,
-    0.0
-   ],
-   "dist": 0.0
-  },
-  {
-   "name": "Master Walk-in \u2013 dressing mirror rail",
-   "kind": "static",
-   "class": "world-assembled (origin at 0,0,0)",
-   "actions": [
-    {
-     "action": "checked (not movable)"
-    }
-   ],
-   "moved": [
-    0.0,
-    0.0,
-    0.0
-   ],
-   "dist": 0.0
-  },
-  {
-   "name": "Master Walk-in \u2013 flush light",
-   "kind": "static",
-   "class": "world-assembled (origin at 0,0,0)",
-   "actions": [
-    {
-     "action": "checked (not movable)"
-    }
-   ],
-   "moved": [
-    0.0,
-    0.0,
-    0.0
-   ],
-   "dist": 0.0
-  },
-  {
-   "name": "Master Walk-in \u2013 hanging rails",
-   "kind": "static",
-   "class": "world-assembled (origin at 0,0,0)",
-   "actions": [
-    {
-     "action": "checked (not movable)"
-    }
-   ],
-   "moved": [
-    0.0,
-    0.0,
-    0.0
-   ],
-   "dist": 0.0
-  },
-  {
-   "name": "Master Walk-in \u2013 miniature",
-   "kind": "static",
-   "class": "wall-mounted/hung/light",
-   "actions": [
-    {
-     "action": "checked (not movable)"
-    }
-   ],
-   "moved": [
-    0.0,
-    0.0,
-    0.0
-   ],
-   "dist": 0.0
-  },
-  {
-   "name": "Master Walk-in \u2013 mirror sconce 1",
-   "kind": "static",
-   "class": "wall-mounted/hung/light",
-   "actions": [
-    {
-     "action": "checked (not movable)"
-    }
-   ],
-   "moved": [
-    0.0,
-    0.0,
-    0.0
-   ],
-   "dist": 0.0
-  },
-  {
-   "name": "Master Walk-in \u2013 mirror sconce 2",
-   "kind": "static",
-   "class": "wall-mounted/hung/light",
-   "actions": [
-    {
-     "action": "checked (not movable)"
-    }
-   ],
-   "moved": [
-    0.0,
-    0.0,
-    0.0
-   ],
-   "dist": 0.0
-  },
-  {
-   "name": "Master Walk-in \u2013 shelves and drawers",
-   "kind": "static",
-   "class": "world-assembled (origin at 0,0,0)",
-   "actions": [
-    {
-     "action": "checked (not movable)"
-    }
-   ],
-   "moved": [
-    0.0,
-    0.0,
-    0.0
-   ],
-   "dist": 0.0
-  },
-  {
-   "name": "Master Walk-in \u2013 shoes",
-   "kind": "static",
-   "class": "world-assembled (origin at 0,0,0)",
    "actions": [
     {
      "action": "checked (not movable)"
@@ -6223,7 +5698,7 @@
    "actions": [
     {
      "action": "blocks door approach (clear 0.12 m of 0.66 m), log only",
-     "other": "Door Maid's Room \u2013 Utility / Drying"
+     "other": "v8_wallfix Door Maid's Room \u2013 Utility / Drying"
     }
    ],
    "moved": [
@@ -6258,6 +5733,42 @@
      "action": "checked (not movable)"
     }
    ],
+   "moved": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dist": 0.0
+  },
+  {
+   "name": "West Balcony \u2013 Pot plant #194",
+   "kind": "movable",
+   "class": "free-standing",
+   "actions": [
+    {
+     "action": "interpenetration logged",
+     "other": "v8_wallfix NW-5/M2 external duct box 30 x 83 on the west ba 1",
+     "depth": 0.1094
+    },
+    {
+     "action": "interpenetration logged",
+     "other": "v8_wallfix NW-5/M2 external duct box 30 x 83 on the west ba 2",
+     "depth": 0.2672
+    },
+    {
+     "action": "interpenetration logged",
+     "other": "v8_wallfix NW-5/M2 external duct box 30 x 83 on the west ba 3",
+     "depth": 0.0898
+    },
+    {
+     "action": "interpenetration logged",
+     "other": "v8_wallfix NW-5/M2 external duct box 30 x 83 on the west ba 4",
+     "depth": 0.0695
+    }
+   ],
+   "support": "v8_wallfix NW-5/M2 external duct box 30 x 83 on the west ba 2",
+   "gap": -0.0007,
+   "sink": 0.0,
    "moved": [
     0.0,
     0.0,
@@ -6633,6 +6144,1099 @@
     0.0
    ],
    "dist": 0.0
+  },
+  {
+   "name": "v8_wallfix M10 Bedroom 3 alcove walls (41, 42, 30 ext)",
+   "kind": "static",
+   "class": "structure",
+   "actions": [
+    {
+     "action": "checked (not movable)"
+    }
+   ],
+   "moved": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dist": 0.0
+  },
+  {
+   "name": "v8_wallfix M11 RCC pier 300, projects 190 into bed3 1",
+   "kind": "static",
+   "class": "built by another v8 package (obstacle, never moved)",
+   "actions": [
+    {
+     "action": "checked (not movable)"
+    }
+   ],
+   "moved": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dist": 0.0
+  },
+  {
+   "name": "v8_wallfix M11 RCC pier 300, projects 190 into bed3 2",
+   "kind": "static",
+   "class": "built by another v8 package (obstacle, never moved)",
+   "actions": [
+    {
+     "action": "checked (not movable)"
+    }
+   ],
+   "moved": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dist": 0.0
+  },
+  {
+   "name": "v8_wallfix M6/M3z 250 RCC column beside the bed2 door, fam 1",
+   "kind": "static",
+   "class": "built by another v8 package (obstacle, never moved)",
+   "actions": [
+    {
+     "action": "checked (not movable)"
+    }
+   ],
+   "moved": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dist": 0.0
+  },
+  {
+   "name": "v8_wallfix M6d structural column 74 x 74 in the terrace 1",
+   "kind": "static",
+   "class": "built by another v8 package (obstacle, never moved)",
+   "actions": [
+    {
+     "action": "checked (not movable)"
+    }
+   ],
+   "moved": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dist": 0.0
+  },
+  {
+   "name": "v8_wallfix M6d structural column 74 x 74 in the terrace 2",
+   "kind": "static",
+   "class": "built by another v8 package (obstacle, never moved)",
+   "actions": [
+    {
+     "action": "checked (not movable)"
+    }
+   ],
+   "moved": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dist": 0.0
+  },
+  {
+   "name": "v8_wallfix M6d structural column 74 x 74 in the terrace 3",
+   "kind": "static",
+   "class": "built by another v8 package (obstacle, never moved)",
+   "actions": [
+    {
+     "action": "checked (not movable)"
+    }
+   ],
+   "moved": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dist": 0.0
+  },
+  {
+   "name": "v8_wallfix MZ-03 SE RCC block; 100 mm nib into the bedroo 1",
+   "kind": "static",
+   "class": "built by another v8 package (obstacle, never moved)",
+   "actions": [
+    {
+     "action": "checked (not movable)"
+    }
+   ],
+   "moved": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dist": 0.0
+  },
+  {
+   "name": "v8_wallfix MZ-03 SE RCC block; 100 mm nib into the bedroo 2",
+   "kind": "static",
+   "class": "built by another v8 package (obstacle, never moved)",
+   "actions": [
+    {
+     "action": "checked (not movable)"
+    }
+   ],
+   "moved": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dist": 0.0
+  },
+  {
+   "name": "v8_wallfix MZ-03 SE RCC block; 100 mm nib into the bedroo 3",
+   "kind": "static",
+   "class": "built by another v8 package (obstacle, never moved)",
+   "actions": [
+    {
+     "action": "checked (not movable)"
+    }
+   ],
+   "moved": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dist": 0.0
+  },
+  {
+   "name": "v8_wallfix MZ-03 external ledge / duct (crossed box, 526) 1",
+   "kind": "static",
+   "class": "built by another v8 package (obstacle, never moved)",
+   "actions": [
+    {
+     "action": "checked (not movable)"
+    }
+   ],
+   "moved": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dist": 0.0
+  },
+  {
+   "name": "v8_wallfix MZ-03 ledge outer wall 110 1",
+   "kind": "static",
+   "class": "built by another v8 package (obstacle, never moved)",
+   "actions": [
+    {
+     "action": "checked (not movable)"
+    }
+   ],
+   "moved": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dist": 0.0
+  },
+  {
+   "name": "v8_wallfix MZ-09 RCC block 240 deep at the bedroom NW (15 1",
+   "kind": "static",
+   "class": "built by another v8 package (obstacle, never moved)",
+   "actions": [
+    {
+     "action": "checked (not movable)"
+    }
+   ],
+   "moved": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dist": 0.0
+  },
+  {
+   "name": "v8_wallfix MZ-12 RCC column 50 mm proud of the east wall  1",
+   "kind": "static",
+   "class": "built by another v8 package (obstacle, never moved)",
+   "actions": [
+    {
+     "action": "checked (not movable)"
+    }
+   ],
+   "moved": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dist": 0.0
+  },
+  {
+   "name": "v8_wallfix Master Bedroom \u2013 bedside sconce E",
+   "kind": "static",
+   "class": "built by another v8 package (obstacle, never moved)",
+   "actions": [
+    {
+     "action": "checked (not movable)"
+    }
+   ],
+   "moved": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dist": 0.0
+  },
+  {
+   "name": "v8_wallfix Master Bedroom \u2013 bedside sconce W",
+   "kind": "static",
+   "class": "built by another v8 package (obstacle, never moved)",
+   "actions": [
+    {
+     "action": "checked (not movable)"
+    }
+   ],
+   "moved": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dist": 0.0
+  },
+  {
+   "name": "v8_wallfix Master Bedroom \u2013 brass ceiling spot",
+   "kind": "static",
+   "class": "built by another v8 package (obstacle, never moved)",
+   "actions": [
+    {
+     "action": "checked (not movable)"
+    }
+   ],
+   "moved": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dist": 0.0
+  },
+  {
+   "name": "v8_wallfix Master Bedroom \u2013 end-of-bed bench",
+   "kind": "static",
+   "class": "built by another v8 package (obstacle, never moved)",
+   "actions": [
+    {
+     "action": "checked (not movable)"
+    }
+   ],
+   "moved": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dist": 0.0
+  },
+  {
+   "name": "v8_wallfix Master Bedroom \u2013 teak and cane headboard panel",
+   "kind": "static",
+   "class": "built by another v8 package (obstacle, never moved)",
+   "actions": [
+    {
+     "action": "checked (not movable)"
+    }
+   ],
+   "moved": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dist": 0.0
+  },
+  {
+   "name": "v8_wallfix Master Bedroom \u2013 teak skirting",
+   "kind": "static",
+   "class": "built by another v8 package (obstacle, never moved)",
+   "actions": [
+    {
+     "action": "checked (not movable)"
+    }
+   ],
+   "moved": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dist": 0.0
+  },
+  {
+   "name": "v8_wallfix Master Bedroom \u2013 terracotta arch panel (south wall)",
+   "kind": "static",
+   "class": "built by another v8 package (obstacle, never moved)",
+   "actions": [
+    {
+     "action": "checked (not movable)"
+    }
+   ],
+   "moved": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dist": 0.0
+  },
+  {
+   "name": "v8_wallfix Master Walk-in \u2013 LED channel hanging",
+   "kind": "static",
+   "class": "built by another v8 package (obstacle, never moved)",
+   "actions": [
+    {
+     "action": "checked (not movable)"
+    }
+   ],
+   "moved": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dist": 0.0
+  },
+  {
+   "name": "v8_wallfix Master Walk-in \u2013 LED channel shelf 1.62",
+   "kind": "static",
+   "class": "built by another v8 package (obstacle, never moved)",
+   "actions": [
+    {
+     "action": "checked (not movable)"
+    }
+   ],
+   "moved": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dist": 0.0
+  },
+  {
+   "name": "v8_wallfix Master Walk-in \u2013 LED channel shelf 1.98",
+   "kind": "static",
+   "class": "built by another v8 package (obstacle, never moved)",
+   "actions": [
+    {
+     "action": "checked (not movable)"
+    }
+   ],
+   "moved": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dist": 0.0
+  },
+  {
+   "name": "v8_wallfix Master Walk-in \u2013 LED strip hanging",
+   "kind": "static",
+   "class": "built by another v8 package (obstacle, never moved)",
+   "actions": [
+    {
+     "action": "checked (not movable)"
+    }
+   ],
+   "moved": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dist": 0.0
+  },
+  {
+   "name": "v8_wallfix Master Walk-in \u2013 LED strip shelf 1.62",
+   "kind": "static",
+   "class": "built by another v8 package (obstacle, never moved)",
+   "actions": [
+    {
+     "action": "checked (not movable)"
+    }
+   ],
+   "moved": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dist": 0.0
+  },
+  {
+   "name": "v8_wallfix Master Walk-in \u2013 LED strip shelf 1.98",
+   "kind": "static",
+   "class": "built by another v8 package (obstacle, never moved)",
+   "actions": [
+    {
+     "action": "checked (not movable)"
+    }
+   ],
+   "moved": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dist": 0.0
+  },
+  {
+   "name": "v8_wallfix Master Walk-in \u2013 W2 sheer",
+   "kind": "static",
+   "class": "built by another v8 package (obstacle, never moved)",
+   "actions": [
+    {
+     "action": "checked (not movable)"
+    }
+   ],
+   "moved": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dist": 0.0
+  },
+  {
+   "name": "v8_wallfix Master Walk-in \u2013 aisle runner",
+   "kind": "static",
+   "class": "built by another v8 package (obstacle, never moved)",
+   "actions": [
+    {
+     "action": "checked (not movable)"
+    }
+   ],
+   "moved": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dist": 0.0
+  },
+  {
+   "name": "v8_wallfix Master Walk-in \u2013 arch architrave bedroom face",
+   "kind": "static",
+   "class": "built by another v8 package (obstacle, never moved)",
+   "actions": [
+    {
+     "action": "checked (not movable)"
+    }
+   ],
+   "moved": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dist": 0.0
+  },
+  {
+   "name": "v8_wallfix Master Walk-in \u2013 arch architrave walk-in face",
+   "kind": "static",
+   "class": "built by another v8 package (obstacle, never moved)",
+   "actions": [
+    {
+     "action": "checked (not movable)"
+    }
+   ],
+   "moved": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dist": 0.0
+  },
+  {
+   "name": "v8_wallfix Master Walk-in \u2013 arch lining",
+   "kind": "static",
+   "class": "built by another v8 package (obstacle, never moved)",
+   "actions": [
+    {
+     "action": "checked (not movable)"
+    }
+   ],
+   "moved": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dist": 0.0
+  },
+  {
+   "name": "v8_wallfix Master Walk-in \u2013 brass globe pendant",
+   "kind": "static",
+   "class": "built by another v8 package (obstacle, never moved)",
+   "actions": [
+    {
+     "action": "checked (not movable)"
+    }
+   ],
+   "moved": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dist": 0.0
+  },
+  {
+   "name": "v8_wallfix Master Walk-in \u2013 brass lota",
+   "kind": "static",
+   "class": "built by another v8 package (obstacle, never moved)",
+   "actions": [
+    {
+     "action": "checked (not movable)"
+    }
+   ],
+   "moved": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dist": 0.0
+  },
+  {
+   "name": "v8_wallfix Master Walk-in \u2013 drawers and shelves run",
+   "kind": "static",
+   "class": "built by another v8 package (obstacle, never moved)",
+   "actions": [
+    {
+     "action": "checked (not movable)"
+    }
+   ],
+   "moved": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dist": 0.0
+  },
+  {
+   "name": "v8_wallfix Master Walk-in \u2013 dressing mirror frame",
+   "kind": "static",
+   "class": "built by another v8 package (obstacle, never moved)",
+   "actions": [
+    {
+     "action": "blocks door approach (clear 0.00 m of 0.80 m), log only",
+     "other": "v8_wallfix Door Master Bath \u2013 Master Bed"
+    }
+   ],
+   "moved": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dist": 0.0
+  },
+  {
+   "name": "v8_wallfix Master Walk-in \u2013 dressing mirror glass",
+   "kind": "static",
+   "class": "built by another v8 package (obstacle, never moved)",
+   "actions": [
+    {
+     "action": "blocks door approach (clear 0.00 m of 0.80 m), log only",
+     "other": "v8_wallfix Door Master Bath \u2013 Master Bed"
+    }
+   ],
+   "moved": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dist": 0.0
+  },
+  {
+   "name": "v8_wallfix Master Walk-in \u2013 dressing mirror rail",
+   "kind": "static",
+   "class": "built by another v8 package (obstacle, never moved)",
+   "actions": [
+    {
+     "action": "blocks door approach (clear 0.00 m of 0.80 m), log only",
+     "other": "v8_wallfix Door Master Bath \u2013 Master Bed"
+    }
+   ],
+   "moved": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dist": 0.0
+  },
+  {
+   "name": "v8_wallfix Master Walk-in \u2013 flush light",
+   "kind": "static",
+   "class": "built by another v8 package (obstacle, never moved)",
+   "actions": [
+    {
+     "action": "checked (not movable)"
+    }
+   ],
+   "moved": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dist": 0.0
+  },
+  {
+   "name": "v8_wallfix Master Walk-in \u2013 hanging run",
+   "kind": "static",
+   "class": "built by another v8 package (obstacle, never moved)",
+   "actions": [
+    {
+     "action": "checked (not movable)"
+    }
+   ],
+   "moved": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dist": 0.0
+  },
+  {
+   "name": "v8_wallfix Master Walk-in \u2013 mirror sconce 1",
+   "kind": "static",
+   "class": "built by another v8 package (obstacle, never moved)",
+   "actions": [
+    {
+     "action": "blocks door approach (clear 0.00 m of 0.80 m), log only",
+     "other": "v8_wallfix Door Master Bath \u2013 Master Bed"
+    }
+   ],
+   "moved": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dist": 0.0
+  },
+  {
+   "name": "v8_wallfix Master Walk-in \u2013 mirror sconce 2",
+   "kind": "static",
+   "class": "built by another v8 package (obstacle, never moved)",
+   "actions": [
+    {
+     "action": "checked (not movable)"
+    }
+   ],
+   "moved": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dist": 0.0
+  },
+  {
+   "name": "v8_wallfix Master Walk-in \u2013 shoes",
+   "kind": "static",
+   "class": "built by another v8 package (obstacle, never moved)",
+   "actions": [
+    {
+     "action": "checked (not movable)"
+    }
+   ],
+   "moved": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dist": 0.0
+  },
+  {
+   "name": "v8_wallfix Master Walk-in \u2013 teak skirting",
+   "kind": "static",
+   "class": "built by another v8 package (obstacle, never moved)",
+   "actions": [
+    {
+     "action": "blocks door approach (clear 0.00 m of 0.80 m), log only",
+     "other": "v8_wallfix Door Master Bath \u2013 Master Bed"
+    }
+   ],
+   "moved": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dist": 0.0
+  },
+  {
+   "name": "v8_wallfix Master Walk-in \u2013 window bench",
+   "kind": "static",
+   "class": "built by another v8 package (obstacle, never moved)",
+   "actions": [
+    {
+     "action": "checked (not movable)"
+    }
+   ],
+   "moved": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dist": 0.0
+  },
+  {
+   "name": "v8_wallfix NW-1 RCC section of the dining/bed1 wall, 250 1",
+   "kind": "static",
+   "class": "built by another v8 package (obstacle, never moved)",
+   "actions": [
+    {
+     "action": "checked (not movable)"
+    }
+   ],
+   "moved": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dist": 0.0
+  },
+  {
+   "name": "v8_wallfix NW-5/M2 external duct box 30 x 83 on the west ba 1",
+   "kind": "static",
+   "class": "built by another v8 package (obstacle, never moved)",
+   "actions": [
+    {
+     "action": "checked (not movable)"
+    }
+   ],
+   "moved": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dist": 0.0
+  },
+  {
+   "name": "v8_wallfix NW-5/M2 external duct box 30 x 83 on the west ba 2",
+   "kind": "static",
+   "class": "built by another v8 package (obstacle, never moved)",
+   "actions": [
+    {
+     "action": "checked (not movable)"
+    }
+   ],
+   "moved": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dist": 0.0
+  },
+  {
+   "name": "v8_wallfix NW-5/M2 external duct box 30 x 83 on the west ba 3",
+   "kind": "static",
+   "class": "built by another v8 package (obstacle, never moved)",
+   "actions": [
+    {
+     "action": "checked (not movable)"
+    }
+   ],
+   "moved": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dist": 0.0
+  },
+  {
+   "name": "v8_wallfix NW-5/M2 external duct box 30 x 83 on the west ba 4",
+   "kind": "static",
+   "class": "built by another v8 package (obstacle, never moved)",
+   "actions": [
+    {
+     "action": "checked (not movable)"
+    }
+   ],
+   "moved": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dist": 0.0
+  },
+  {
+   "name": "v8_wallfix NW-5/M2 hatched ledge slab N 1",
+   "kind": "static",
+   "class": "built by another v8 package (obstacle, never moved)",
+   "actions": [
+    {
+     "action": "checked (not movable)"
+    }
+   ],
+   "moved": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dist": 0.0
+  },
+  {
+   "name": "v8_wallfix NW-5/M2 hatched ledge slab N 2",
+   "kind": "static",
+   "class": "built by another v8 package (obstacle, never moved)",
+   "actions": [
+    {
+     "action": "checked (not movable)"
+    }
+   ],
+   "moved": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dist": 0.0
+  },
+  {
+   "name": "v8_wallfix NW-5/M2 hatched ledge slab N 3",
+   "kind": "static",
+   "class": "built by another v8 package (obstacle, never moved)",
+   "actions": [
+    {
+     "action": "checked (not movable)"
+    }
+   ],
+   "moved": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dist": 0.0
+  },
+  {
+   "name": "v8_wallfix NW-5/M2 hatched ledge slab S 1",
+   "kind": "static",
+   "class": "built by another v8 package (obstacle, never moved)",
+   "actions": [
+    {
+     "action": "checked (not movable)"
+    }
+   ],
+   "moved": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dist": 0.0
+  },
+  {
+   "name": "v8_wallfix Utility \u2013 drying-yard grille (Z3)",
+   "kind": "static",
+   "class": "built by another v8 package (obstacle, never moved)",
+   "actions": [
+    {
+     "action": "checked (not movable)"
+    }
+   ],
+   "moved": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dist": 0.0
+  },
+  {
+   "name": "v8_wallfix Z4-2 kitchen/dining stub E 60 1",
+   "kind": "static",
+   "class": "built by another v8 package (obstacle, never moved)",
+   "actions": [
+    {
+     "action": "checked (not movable)"
+    }
+   ],
+   "moved": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dist": 0.0
+  },
+  {
+   "name": "v8_wallfix Z4-2 kitchen/dining stub W 70 1",
+   "kind": "static",
+   "class": "built by another v8 package (obstacle, never moved)",
+   "actions": [
+    {
+     "action": "checked (not movable)"
+    }
+   ],
+   "moved": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dist": 0.0
+  },
+  {
+   "name": "v8_wallfix Z4-4 290 hatched block above D2 1",
+   "kind": "static",
+   "class": "built by another v8 package (obstacle, never moved)",
+   "actions": [
+    {
+     "action": "checked (not movable)"
+    }
+   ],
+   "moved": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dist": 0.0
+  },
+  {
+   "name": "v8_wallfix Z4-4 290 hatched block above D2 2",
+   "kind": "static",
+   "class": "built by another v8 package (obstacle, never moved)",
+   "actions": [
+    {
+     "action": "checked (not movable)"
+    }
+   ],
+   "moved": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dist": 0.0
+  },
+  {
+   "name": "v8_wallfix Z4-4 290 hatched block above D2 3",
+   "kind": "static",
+   "class": "built by another v8 package (obstacle, never moved)",
+   "actions": [
+    {
+     "action": "checked (not movable)"
+    }
+   ],
+   "moved": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dist": 0.0
+  },
+  {
+   "name": "v8_wallfix Z7 100 x 400 pier stub 1",
+   "kind": "static",
+   "class": "built by another v8 package (obstacle, never moved)",
+   "actions": [
+    {
+     "action": "checked (not movable)"
+    }
+   ],
+   "moved": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dist": 0.0
+  },
+  {
+   "name": "v8_wallfix infill wall 0 u-4.67",
+   "kind": "static",
+   "class": "structure",
+   "actions": [
+    {
+     "action": "checked (not movable)"
+    }
+   ],
+   "moved": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dist": 0.0
+  },
+  {
+   "name": "v8_wallfix infill wall 1 u-1.31",
+   "kind": "static",
+   "class": "structure",
+   "actions": [
+    {
+     "action": "checked (not movable)"
+    }
+   ],
+   "moved": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dist": 0.0
+  },
+  {
+   "name": "v8_wallfix infill wall 1 u-1.46",
+   "kind": "static",
+   "class": "structure",
+   "actions": [
+    {
+     "action": "checked (not movable)"
+    }
+   ],
+   "moved": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dist": 0.0
+  },
+  {
+   "name": "v8_wallfix infill wall 1 u3.62",
+   "kind": "static",
+   "class": "structure",
+   "actions": [
+    {
+     "action": "checked (not movable)"
+    }
+   ],
+   "moved": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dist": 0.0
+  },
+  {
+   "name": "v8_wallfix infill wall 20 u-7.79",
+   "kind": "static",
+   "class": "structure",
+   "actions": [
+    {
+     "action": "checked (not movable)"
+    }
+   ],
+   "moved": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dist": 0.0
+  },
+  {
+   "name": "v8_wallfix infill wall 22 u-3.53",
+   "kind": "static",
+   "class": "structure",
+   "actions": [
+    {
+     "action": "checked (not movable)"
+    }
+   ],
+   "moved": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dist": 0.0
+  },
+  {
+   "name": "v8_wallfix infill wall 25 u5.13",
+   "kind": "static",
+   "class": "structure",
+   "actions": [
+    {
+     "action": "checked (not movable)"
+    }
+   ],
+   "moved": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dist": 0.0
   }
  ],
  "overlap_pairs": [
@@ -6641,6 +7245,24 @@
    "b": "Bedroom 2 \u2013 Wardrobe #98",
    "depth": 0.0039,
    "action": "ok (<= 1 cm)"
+  },
+  {
+   "a": "Bedroom 3 \u2013 Bed #140",
+   "b": "v8_wallfix M11 RCC pier 300, projects 190 into bed3 2",
+   "depth": 0.1525,
+   "action": "logged, not simple (depth > 15 cm)"
+  },
+  {
+   "a": "Bedroom 3 \u2013 Nightstand #142",
+   "b": "v8_wallfix M11 RCC pier 300, projects 190 into bed3 2",
+   "depth": 0.145,
+   "action": "logged, nudge blocked by Bedroom 3 \u2013 Bed #140"
+  },
+  {
+   "a": "Bedroom 3 \u2013 Nightstand #142 lamp",
+   "b": "v8_wallfix M11 RCC pier 300, projects 190 into bed3 2",
+   "depth": 0.0734,
+   "action": "logged, Bedroom 3 \u2013 Nightstand #142 lamp rests on Bedroom 3 \u2013 Nightstand #142 (moves only with it)"
   },
   {
    "a": "Dining \u2013 Chair #33",
@@ -6655,32 +7277,63 @@
    "action": "nudged Dining \u2013 Chair #34 by 0.0417 m"
   },
   {
-   "a": "Master Bedroom \u2013 Bedside lamp E",
-   "b": "Master Bedroom \u2013 terracotta arch panel",
-   "depth": 0.0053,
-   "action": "ok (<= 1 cm)"
+   "a": "v8_wallfix NW-5/M2 external duct box 30 x 83 on the west ba 1",
+   "b": "West Balcony \u2013 Plant #191",
+   "depth": 0.0416,
+   "action": "logged, not simple (multiple overlaps)"
   },
   {
-   "a": "Master Bedroom \u2013 Bedside lamp W",
-   "b": "Master Bedroom \u2013 terracotta arch panel",
-   "depth": 0.0053,
-   "action": "ok (<= 1 cm)"
+   "a": "v8_wallfix NW-5/M2 external duct box 30 x 83 on the west ba 1",
+   "b": "West Balcony \u2013 Pot plant #194",
+   "depth": 0.1094,
+   "action": "logged, not simple (multiple overlaps)"
   },
   {
-   "a": "Master Bedroom \u2013 King bed (antique teak)",
-   "b": "Master Bedroom \u2013 terracotta arch panel",
-   "depth": 0.0045,
-   "action": "ok (<= 1 cm)"
+   "a": "v8_wallfix NW-5/M2 external duct box 30 x 83 on the west ba 2",
+   "b": "West Balcony \u2013 Pot plant #194",
+   "depth": 0.2672,
+   "action": "logged, not simple (depth > 15 cm)"
+  },
+  {
+   "a": "v8_wallfix NW-5/M2 external duct box 30 x 83 on the west ba 3",
+   "b": "West Balcony \u2013 Pot plant #194",
+   "depth": 0.0898,
+   "action": "logged, not simple (multiple overlaps)"
+  },
+  {
+   "a": "v8_wallfix NW-5/M2 external duct box 30 x 83 on the west ba 4",
+   "b": "West Balcony \u2013 Pot plant #194",
+   "depth": 0.0695,
+   "action": "logged, not simple (multiple overlaps)"
+  },
+  {
+   "a": "v8_wallfix NW-5/M2 hatched ledge slab S 1",
+   "b": "West Balcony \u2013 Plant #191",
+   "depth": 0.1422,
+   "action": "logged, not simple (multiple overlaps)"
   }
  ],
  "doorway_blockers": [
   {
-   "door": "Door Maid's Room \u2013 Utility / Drying",
+   "door": "v8_wallfix Door Maid's Room \u2013 Utility / Drying",
    "side": "a",
    "opening_m": 0.663,
    "clear_m": 0.122,
    "pieces": [
     "Utility / Drying \u2013 Decor"
+   ]
+  },
+  {
+   "door": "v8_wallfix Door Master Bath \u2013 Master Bed",
+   "side": "b",
+   "opening_m": 0.8,
+   "clear_m": 0.0,
+   "pieces": [
+    "v8_wallfix Master Walk-in \u2013 dressing mirror frame",
+    "v8_wallfix Master Walk-in \u2013 dressing mirror glass",
+    "v8_wallfix Master Walk-in \u2013 dressing mirror rail",
+    "v8_wallfix Master Walk-in \u2013 mirror sconce 1",
+    "v8_wallfix Master Walk-in \u2013 teak skirting"
    ]
   }
  ],

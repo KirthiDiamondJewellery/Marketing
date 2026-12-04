@@ -2,8 +2,7 @@
  "pkg": "v8_settle",
  "tested_on": "v5.blend",
  "created": [
-  "Maid's Room \u2013 Bedside table (v8_settle)",
-  "Master Bedroom \u2013 Plant #122 saucer (v8_settle)"
+  "Maid's Room \u2013 Bedside table (v8_settle)"
  ],
  "removed": [
   "Family Lounge \u2013 Plant #137",
@@ -11,6 +10,7 @@
  ],
  "hidden": [
   "Bedroom 1 \u2013 Armchair #84",
+  "Master Bedroom \u2013 Plant #122",
   "Living \u2013 Pouf #24",
   "Bedroom 1 \u2013 Plant #85",
   "Bedroom 2 \u2013 Pouf #102",
@@ -29,23 +29,22 @@
   "West Balcony \u2013 Pot plant #195",
   "Living \u2013 Pouf #23",
   "Deck & Terrace Garden \u2013 Plant #160",
-  "Master Bedroom \u2013 Plant #122",
+  "Master Bedroom \u2013 Jaipur rug",
   "Family Lounge \u2013 Plant #136",
   "Deck & Terrace Garden \u2013 Lantern #165",
   "Maid's Room \u2013 Bed #61",
-  "Master Bedroom \u2013 Jaipur rug",
   "Bedroom 1 \u2013 Nightstand #78",
   "Bedroom 1 \u2013 Nightstand #78 lamp",
   "Bedroom 1 \u2013 Nightstand #79",
   "Bedroom 1 \u2013 Nightstand #79 lamp",
+  "Bedroom 3 \u2013 Nightstand #142",
+  "Bedroom 3 \u2013 Nightstand #142 lamp",
   "Bedroom 2 \u2013 Nightstand #96",
   "Bedroom 2 \u2013 Nightstand #96 lamp",
   "Bedroom 2 \u2013 Nightstand #97",
   "Bedroom 2 \u2013 Nightstand #97 lamp",
   "Bedroom 3 \u2013 Nightstand #141",
   "Bedroom 3 \u2013 Nightstand #141 lamp",
-  "Bedroom 3 \u2013 Nightstand #142",
-  "Bedroom 3 \u2013 Nightstand #142 lamp",
   "Dining \u2013 Chair #33",
   "Dining \u2013 Chair #34",
   "Deck & Terrace Garden \u2013 Pot plant #183",
@@ -59,7 +58,6 @@
   "Deck & Terrace Garden \u2013 Pot plant #166",
   "Deck & Terrace Garden \u2013 Pot plant #167",
   "West Balcony \u2013 Pot plant #193",
-  "West Balcony \u2013 Pot plant #194",
   "Deck & Terrace Garden \u2013 Pot plant #168",
   "Master Balcony \u2013 Plant #216",
   "Deck & Terrace Garden \u2013 Lantern #162",
@@ -143,12 +141,25 @@
  ],
  "doorway_blockers": [
   {
-   "door": "Door Maid's Room \u2013 Utility / Drying",
+   "door": "v8_wallfix Door Maid's Room \u2013 Utility / Drying",
    "side": "a",
    "opening_m": 0.663,
    "clear_m": 0.122,
    "pieces": [
     "Utility / Drying \u2013 Decor"
+   ]
+  },
+  {
+   "door": "v8_wallfix Door Master Bath \u2013 Master Bed",
+   "side": "b",
+   "opening_m": 0.8,
+   "clear_m": 0.0,
+   "pieces": [
+    "v8_wallfix Master Walk-in \u2013 dressing mirror frame",
+    "v8_wallfix Master Walk-in \u2013 dressing mirror glass",
+    "v8_wallfix Master Walk-in \u2013 dressing mirror rail",
+    "v8_wallfix Master Walk-in \u2013 mirror sconce 1",
+    "v8_wallfix Master Walk-in \u2013 teak skirting"
    ]
   }
  ],
@@ -211,10 +222,6 @@
    "leaf/pot clearance to the x- wall face (1.231): 28.3 cm",
    "leaf/pot clearance to the y- wall face (-5.963): 2.0 cm"
   ],
-  "Master Bedroom \u2013 Plant #122": [
-   "pulled 0.5 cm out so no leaf passes a wall face (2 cm clear)",
-   "leaf/pot clearance to the y- wall face (-9.113): 2.0 cm"
-  ],
   "Family Lounge \u2013 Plant #136": [
    "pulled 13.2 cm out so no leaf passes a wall face (2 cm clear)",
    "leaf/pot clearance to the x- wall face (-3.444): 2.0 cm"
@@ -234,5 +241,7 @@
   "Bedroom 3 \u2013 Plant #147": [
    "leaf/pot clearance to the x+ wall face (9.551): 4.1 cm"
   ]
- }
+ },
+ "errors": [],
+ "chain": "report from v5 -> v8_wallfix (apartment-13c @c56cdeb) -> v8_settle; also runs on bare v5 (opening lookups fall back to the v8_wallfix names)"
 }

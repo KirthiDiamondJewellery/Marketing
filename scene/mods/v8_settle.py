@@ -85,6 +85,7 @@ def classify(o):
     if n.startswith('Floor') and col == 'Structure': return 'floor', 'floor'
     if n == 'Openings' or (o.parent is None and col == 'Structure'): return 'static', 'structure'
     if not _meshes(o): return 'ignore', 'no geometry'
+    if n.startswith('v8_') and not n.startswith('v8_settle'): return 'static', 'built by another v8 package (obstacle, never moved)'
     if o.parent is None and o.location.length < 1e-6 and o.type == 'EMPTY' or (o.type == 'MESH' and o.location.length < 1e-6):
         return 'static', 'world-assembled (origin at 0,0,0)'
     if RE_STRUCT.search(n): return 'static', 'structure/door/beam/ceiling'
@@ -440,7 +441,7 @@ class Scene:
         as wide as min(0.8 m, opening - 0.1 m). Uses the threshold/sill child (doors are modelled standing open)."""
         self.doorways = []
         for op in bpy.data.objects.get('Openings').children if bpy.data.objects.get('Openings') else []:
-            if not re.match(r'(sliding )?door', op.name, re.I): continue
+            if not re.match(r'(sliding )?door', re.sub(r'^v8_wallfix ', '', op.name), re.I): continue
             th = [c for c in op.children_recursive if c.type == 'MESH' and re.search(r'threshold|sill', c.name, re.I)]
             if not th: continue
             ws = np.array([list(th[0].matrix_world @ Vector(b)) for b in th[0].bound_box]); mn, mx = ws.min(0), ws.max(0)
@@ -531,6 +532,13 @@ def targeted(S):
     if rug and tab:   # round 4: rebuilt at true size (2.6 x 3.4 m, 0.79 m past the long sides, 0.59 m past the ends), never object-scaled
         top = tab.v[tab.v[:, 2] > tab.mx[2] - 0.03]; tmn, tmx = top.min(0), top.max(0); c = (tmn + tmx) / 2
         _rug_resize(S, 'Dining – Rug #27', (c[0] - 1.3, c[1] - 1.7), (c[0] + 1.3, c[1] + 1.7), 'rebuilt at 2.6 x 3.4 m centred on the table')
+    # 3a. v8_wallfix re-lays the master bedroom (bed head on the south window wall, nightstands + sconces either side, bench at the foot):
+    #     the plant's corner between Nightstand E and the slider curtains shrinks below a pot width, the west side is the walk-in walkway
+    #     and the north wall holds the entry door, the arch approach and the carved panel -> no calm spot left: hidden (kept in the file).
+    pl, cu, ne = I('Master Bedroom – Plant #122'), I('Master Bedroom – Curtains #123'), I('Master Bedroom – Nightstand E')
+    if pl and cu and ne and ne.mx[1] > pl.mn[1] - 0.2 and ne.mn[1] < pl.mx[1] + 0.2 and cu.mn[0] - ne.mx[0] < (pl.mx[0] - pl.mn[0]) + 0.06:
+        _hide(S, 'Master Bedroom – Plant #122', f'master re-laid by v8_wallfix: corner between Nightstand E and the curtains is {(cu.mn[0] - ne.mx[0]) * 100:.0f} cm '
+              '(plant 48 cm); west side is the walk-in walkway, north wall holds the entry door, arch approach and carved panel')
     # 3. Master bedroom plant: smaller pot (35 cm), on the window-wall side of the corner, 4 cm off the wall, 8 cm clear of the curtain stack
     pl, cu = I('Master Bedroom – Plant #122'), I('Master Bedroom – Curtains #123')
     if pl and cu:
@@ -577,8 +585,13 @@ def _turn(S, it, ang):
     it.v = it.v.copy(); it.v[:, 0] = c[0] + ca * x - sa * y; it.v[:, 1] = c[1] + sa * x + ca * y; it._tree = None; it._aabb()
 
 
+def _opening(name):
+    """v5 opening by name, or its v8_wallfix rebuild (wallfix runs first in the shipped chain)"""
+    return bpy.data.objects.get(name) or bpy.data.objects.get('v8_wallfix ' + name)
+
+
 def _threshold(name):
-    op = bpy.data.objects.get(name)
+    op = _opening(name)
     th = [c for c in op.children_recursive if c.type == 'MESH' and re.search(r'threshold|sill', c.name, re.I)] if op else []
     if not th: return None
     ws = np.array([list(th[0].matrix_world @ Vector(b)) for b in th[0].bound_box]); return ws.min(0), ws.max(0)
@@ -911,8 +924,7 @@ def round4(S):
         if dy < -0.003: _set_pos(S, r2, (0, dy, 0), 'slid toward the bed head: under the lower 2/3 of the bed, desk and chair fully off it')
     rm, bm = I('Master Bedroom – Jaipur rug'), I('Master Bedroom – King bed (antique teak)')
     if rm and bm:
-        L = bm.mx[1] - bm.mn[1]; need = bm.mn[1] + L * 0.68 - _body_bb(rm)[1][1]
-        if need > 0.003: _set_pos(S, rm, (0, need, 0), 'slid toward the bed head so it runs under the lower 2/3 of the king bed')
+        _safe('master rug', _rug_under_bed, S, rm, bm, [I(n) for n in ('Master Bedroom – Nightstand E', 'Master Bedroom – Nightstand W') if I(n)])
     _fringes_all(S)
     _small_off_rug_edges(S)
     # R4-1. deck plant #161: on the grass against the parapet, 40 cm pot, >=15 cm off Shrub #177, clear of the family slider approach
@@ -1013,6 +1025,26 @@ def _leaves_off_walls(S, it, gap=0.02):
         ext = it.mx[a] if sgn > 0 else it.mn[a]
         cl = (f - ext) if sgn > 0 else (ext - f)
         if cl < 0.30: S.rec(it, action=f'leaf/pot clearance to the {"xy"[a]}{"+" if sgn > 0 else "-"} wall face ({f:.3f}): {cl * 100:.1f} cm')
+
+
+def _rug_under_bed(S, rug, bed, stands, cover=0.68, gap=0.03):
+    """orientation-aware (v8_wallfix may re-lay the room): head = the bed end nearer the nightstands. The rug runs under >= 2/3 of the
+    bed from the foot, and stops >= 3 cm short of the nightstands so their legs stay off it."""
+    a = 0 if (bed.mx[0] - bed.mn[0]) > (bed.mx[1] - bed.mn[1]) * 1.15 else 1            # long axis (king is near square: default y)
+    bc = (bed.mn[a] + bed.mx[a]) / 2
+    sc = np.mean([(s.mn[a] + s.mx[a]) / 2 for s in stands]) if stands else bed.mx[a]
+    head = 1 if sc > bc else -1; L = bed.mx[a] - bed.mn[a]
+    rmn, rmx = _body_bb(rug)
+    if head > 0:
+        lim = min([s.mn[a] for s in stands] + [9e9]) - gap; e = rmx[a]; e = max(e, bed.mn[a] + L * cover); e = min(e, lim); d = e - rmx[a]
+    else:
+        lim = max([s.mx[a] for s in stands] + [-9e9]) + gap; e = rmn[a]; e = min(e, bed.mx[a] - L * cover); e = max(e, lim); d = e - rmn[a]
+    if abs(d) > 0.003:
+        v = [0, 0, 0]; v[a] = d; _set_pos(S, rug, v, f'slid {abs(d) * 100:.0f} cm: under >= 2/3 of the bed from the foot, nightstand legs fully off it')
+    bpy.context.view_layer.update(); rmn, rmx = _body_bb(rug)
+    cov = (min(rmx[a], bed.mx[a]) - max(rmn[a], bed.mn[a])) / L
+    S.rec(rug, action=f'bed coverage {cov * 100:.0f}% from the foot; head {"+-"[head < 0]}{"xy"[a]}; nightstand gap ' +
+          ', '.join(f'{((s.mn[a] - rmx[a]) if head > 0 else (rmn[a] - s.mx[a])) * 100:.1f} cm' for s in stands))
 
 
 def _min3d(a, b):
