@@ -909,7 +909,7 @@ def _mandir_local_teak(m_teak):
         if b is None: return m
         bc = b.inputs['Base Color']
         hs = nt.nodes.new('ShaderNodeHueSaturation'); hs.name = 'v8dw mandir warm'
-        hs.inputs['Hue'].default_value = 0.535; hs.inputs['Saturation'].default_value = 1.10; hs.inputs['Value'].default_value = 1.12
+        hs.inputs['Hue'].default_value = 0.499; hs.inputs['Saturation'].default_value = 1.01; hs.inputs['Value'].default_value = 0.97   # albedo = shared old teak #7a4e2c (W rehearsal measured r8's 0.535/1.10/1.12 at #83621b)
         if bc.links:
             src = bc.links[0].from_socket; nt.links.new(src, hs.inputs['Color'])
         else:
@@ -918,7 +918,7 @@ def _mandir_local_teak(m_teak):
         for k, f in (('Specular IOR Level', 0.6), ('Coat Weight', 0.4)):
             i = b.inputs.get(k)
             if i is not None and not i.links: i.default_value = i.default_value * f
-        REPORT['created'].append('material ' + nm + " (ONE old teak for mandir, pilasters, vitrine carcass, architrave, skirting: copy of 'Door teak', hue +0.035 (+12.6 deg out of red toward #7a4e30), sat x1.10, value x1.12, specular x0.6, coat x0.4)")
+        REPORT['created'].append('material ' + nm + " (ONE old teak for mandir, pilasters, vitrine carcass, architrave, skirting: copy of 'Door teak' at the shared old-teak albedo #7a4e2c (hue -0.001, sat x1.01, value x0.97), specular x0.6, coat x0.4)")
     except Exception as e:
         REPORT['notes'].append(f'mandir teak copy failed ({e}); using shared teak')
         return m_teak

@@ -1,6 +1,6 @@
 {
  "package": "v8_diningwall",
- "round": 8,
+ "round": "8.1",
  "option": "B (client choice): teal limewash + reeded teak pilasters, run to the family-lounge brick TV wall",
  "render_grade": {
   "lamps": "2700 K blackbody (preview)",
@@ -195,7 +195,8 @@
   "cane: this package adds NO cane / rattan / woven panels; the sideboard (Dining – Console #41) footprint and position never change (v8_cane runs after this package)",
   "r6: one 'Peacock teal limewash' #196f74 on the whole run (hue spread 164-166 deg); carved old-teak mandir rebuilt (wall-plate teak) with 154 mm clear each side; vitrine valance + glass IOR 1.5 / rough 0.03; linen shades #efe4cf; pendants +15 cm, lighter antique brass; family skirting to the brick; v8_wallfix-safe door lookup; defensive apply",
   "r7: limewash varies value only; sideboard group +0.20 m; mandir 165 mm clear of the pilaster shaft, 329 mm from the sideboard, terracotta back #a8482a; one old-teak tone 0.72 ('Door teak' veneer) on mandir / vitrine / pilasters; pendants -> translucent linen cones + opal diffusers, brass #9a7a48-#b08d57; table lamps 2700 K x0.6 with linen diffuser tops",
-  "r8: (1) sideboard lamps x0.27 of r6 power, 2700 K, 6.5 cm radius; shade transmission/subsurface 0.07; diffuser disc inside the shade 35 mm below its top. (2) ONE 'v8_diningwall old teak' (copy of 'Door teak', hue +0.035, sat x1.10, val x1.12, spec x0.6, coat x0.4; tone 0.82) on mandir, pilasters, vitrine carcass, architrave, skirting; shared 'Door teak' untouched. (3) teal albedo #196f74 -> #176680 (h195; h188 tested at h169-172), ramps verified value-only; 2700 K 60 W soft area fill high in the dining bay aimed at the west wall (camera/glossy invisible). (4) preview sun 10 deg higher, 4 deg disc: no daylight patch on the teal. (5) brick_return reframed 1.2 m eye / ~38 deg / 26 mm. (6) shikhara tiers 0.40/0.33/0.26/0.19, lintel/capital inside the 0.42 m footprint; arch_junction 15 deg squarer. (7) pendant cones on own translucent linen with weave bump; antique-brass rim and collar galleries. glass roughness 0.06."
+  "r8: (1) sideboard lamps x0.27 of r6 power, 2700 K, 6.5 cm radius; shade transmission/subsurface 0.07; diffuser disc inside the shade 35 mm below its top. (2) ONE 'v8_diningwall old teak' (copy of 'Door teak', hue +0.035, sat x1.10, val x1.12, spec x0.6, coat x0.4; tone 0.82) on mandir, pilasters, vitrine carcass, architrave, skirting; shared 'Door teak' untouched. (3) teal albedo #196f74 -> #176680 (h195; h188 tested at h169-172), ramps verified value-only; 2700 K 60 W soft area fill high in the dining bay aimed at the west wall (camera/glossy invisible). (4) preview sun 10 deg higher, 4 deg disc: no daylight patch on the teal. (5) brick_return reframed 1.2 m eye / ~38 deg / 26 mm. (6) shikhara tiers 0.40/0.33/0.26/0.19, lintel/capital inside the 0.42 m footprint; arch_junction 15 deg squarer. (7) pendant cones on own translucent linen with weave bump; antique-brass rim and collar galleries. glass roughness 0.06.",
+  "r8.1: 'v8_diningwall old teak' re-authored to the shared old-teak albedo #7a4e2c (W build-8 rehearsal measured r8 at #83621b): HueSat hue 0.535->0.499, sat 1.10->1.01, value 1.12->0.97 on the 'Door teak' copy; specular x0.6 / coat x0.4 kept (no teal mirror). Previews re-rendered from one build at 40 spp."
  ],
  "geometry": {
   "wall_run_y": [
