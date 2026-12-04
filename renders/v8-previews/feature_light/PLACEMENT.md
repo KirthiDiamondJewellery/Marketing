@@ -18,7 +18,7 @@ All numbers below were measured in the blend after running `v7_dining_ceiling` �
 ## Support
 
 There is **no beam or rafter over the hang point** today: the teak beam system has not reached the living room yet. So the lantern hangs from an **antique-brass ceiling canopy**:
-- a turned dish, Ø 120 mm × 32 mm, flat back on the soffit (z 2.909, 0.3 mm off it);
+- a turned dish, **Ø 150 mm × 39 mm**, flat back on the soffit (z 2.909, 0.3 mm off it);
 - a softly domed underside with a brass finial ring;
 - a brass cord grip below it.
 
@@ -30,11 +30,13 @@ The mod decides the support **each time it runs**. If any beam or rafter is dire
 |---|---|
 | Canopy (ceiling soffit) | 2.909 |
 | Cord: two-ply twisted cotton, brass cord grip at the top | 0.26 m visible |
+| Canopy underside | 2.870 |
 | Shade top (cane collar) | 2.590 |
 | **Shade tip (lantern bottom)** | **1.846**, over the plant / sofa end (target 1.6–1.9 over furniture) |
 | Lowest root tendril | 1.431, near the brick, 0.30 m above the plant's leaves |
 | Highest point (upper branch tip) | 2.811 |
 | Light (point, inside) | 2.324, 0.36 of the shade height down from the top |
+| Nearest beam | none: the teak beams stop at the dining header (x ≤ 1.03), 2.9 m west, so nothing touches the branch |
 
 **Walkways:** the slider walkway is the 0.9 m strip along the glazing (y −0.38 … 0.52). Its open half (x 3.0–4.44) leads to the deck. Only the branch's upper shoulder reaches over that strip, and its lowest point there is **2.07 m** (rule ≥ 2.0). Nothing hangs over the dining/living route.
 
@@ -52,7 +54,11 @@ The mod decides the support **each time it runs**. If any beam or rafter is dire
 - **Branch.** Bleached silver-grey driftwood with lengthwise checks, darker cracks and knots.
   - **Size:** about 6 cm thick. It is **1.38 m** from the upper tip to the end of the longest root (path 1.76 m along the main limb).
   - **Route:** it hooks over the top, is lashed to the collar with the same cord, runs down one side and crosses in front. Two root tendrils trail below, and one curled cane tendril springs from the fork.
-- **Light.** One soft point source, r 35 mm, **2700 K**, hidden from camera. It is about 40 W-equivalent: a 2700 K, about 470 lm frosted filament or LED globe. The paper glows and no bulb is seen.
+- **Paper falloff (review r1).** The paper is pale peach where it is thin and deep amber where it is thick. It thickens with long fibres and cloudy density, and with layered build-up at the collar and toward the tip. So the glow is brightest round the bulb and warms to amber at the rim and tip.
+- **Ribs (review r1).** The ribs are dark cane (#5e4630–#7a5a3a), standing about 3 mm proud of paper that puffs up to about 9 mm between them.
+- **Branch (review r1).** The driftwood is warmed to bleached silver-beige (#b9b1a3). It has stronger lengthwise checks and dark crack recesses, ±14 % radius irregularity and a knobbly joint at the fork.
+- **Cane curl and cord (review r1).** The cane curl is 30 % thicker. The cord is two 4.4 mm cream cotton strands with a twisted fabric relief.
+- **Light.** One soft point source, r 35 mm, **2700 K**, hidden from camera, 9 W in Blender. It equals a 2700 K, **about 700 lm** frosted globe (60 W-equivalent). It washes the brick and ceiling around the shade with a warm pool, and no bulb is seen.
 
 ## Clearances (measured mesh-to-mesh unless noted)
 
@@ -62,9 +68,9 @@ The mod decides the support **each time it runs**. If any beam or rafter is dire
 | Plant #22 leaves | 0.30 | ✔ |
 | Sofa (v8_living) | 0.75 | ✔ |
 | Curtains (east stack, cloth0) | 0.79 | ✔ |
-| Living cane/dome pendant | 0.78 | ✔ (see open points) |
+| Living dome fitting (moved, see below) | 1.02 | ✔ |
 | Track spots (lens) | 0.43 | ✔ |
-| Ceiling | 0.055 | ✔ (branch tip below the soffit) |
+| Ceiling | 0.062 | ✔ (branch tip below the soffit) |
 | Slider open half, in plan | 0.96 | ✔, and ≥ 2.07 m high where the branch reaches over the walkway |
 | Bedroom 3 door (east wall, y ≈ 3.0–4.0), in plan | 1.8 | ✔ |
 | Ceiling fans (family lounge, nearest) | 5.3 | ✔ |
@@ -86,13 +92,22 @@ The mod decides the support **each time it runs**. If any beam or rafter is dire
 - floor lamp #21 and its light (the lounge-chair corner is out of scope);
 - no sconces exist on this wall section.
 
+## Moved: the living dome pendant (review r1)
+
+| object | from | to | why |
+|---|---|---|---|
+| `Living – Ceiling pendant` (paper dome Ø 0.68 m) and its light `Living – Light` | (2.755, 1.362), dome bottom 2.013 | **(2.80, 2.00)**, over the sandook and seating group; raised 0.55 m to a near-flush fitting (dome bottom 2.563, cord shortened to 0.08 m) | it hung 0.78 m from the lantern at the same height and competed with it. The lantern is now the only statement pendant in the living zone |
+
+The move is idempotent: the original place is stored on the fitting and never stacked.
+
 ## Note for the client
 
-Your driftwood lantern now hangs in the brick corner at the end of the sofa, against plain exposed brick, so the brick is the backdrop just as in your photo. It hangs from a small antique-brass ceiling canopy on a twisted cotton cord. When the teak ceiling beams are extended into the living room, it will hang from the beam above instead. The bottom of the paper shade is at about 1.85 m, above the plant and the sofa end, so nobody walks under it, and the branch's roots trail back toward the brick. We took down the framed pictures right behind it so the lantern has the wall to itself. The botanical print and the arched mirror stay either side. Your floor lamp by the lounge chair stays where it is.
+Your driftwood lantern now hangs in the brick corner at the end of the sofa, against plain exposed brick, so the brick is the backdrop just as in your photo. It hangs from a small antique-brass ceiling canopy on a twisted cotton cord. When the teak ceiling beams are extended into the living room, it will hang from the beam above instead. The bottom of the paper shade is at about 1.85 m, above the plant and the sofa end, so nobody walks under it, and the branch's roots trail back toward the brick. We took down the framed pictures right behind it so the lantern has the wall to itself. The botanical print and the arched mirror stay either side. The big paper dome light has moved over the coffee chest and up close to the ceiling, so the lantern is the one hanging light in the living room. Your floor lamp by the lounge chair stays where it is.
 
 ## Open points
 
 1. **Beams:** the living beam system is not in the scene yet. After the beams package runs, re-run this mod; it then hangs from the beam/rafter over (3.94, 0.77) automatically. A rafter on or within 3 cm of that point keeps the lantern exactly here.
 2. **Gallery art:** three frames were removed, including the large gilt painting (frame_02). If the client wants it back, it could go on another wall, for example the north wall of the living room. That is for the decor package.
-3. **Second pendant:** the living cane/dome ceiling pendant at (2.75, 1.36) is 0.78 m away. It is clear, but it appears beside the lantern in the hero and context views. My suggestion for the lighting/beam package: re-hang it over the sandook group (about 2.8, 2.0), or replace it with beam spots.
-4. **Previews:** the renders set every interior light to 2700 K for preview only (a stand-in for v8_lighting). The mod only sets its own lantern light.
+3. **Dome fitting:** done in this package (see *Moved*). If the beams package later brings rafters over the sandook, the dome could become beam-mounted spots instead.
+4. **Previews:** the renders set every interior light, and every plain emissive bulb, lens or LED, to about 2700 K for preview only (a stand-in for v8_lighting). The mod only sets its own lantern light.
+5. **Views:** 01/02 look ESE into the corner from the dining edge (eye height 1.6 m, 28 mm, level). 03 looks ENE from the slider side (35 mm). 04 is the foyer route. Floor lamp #21 stays and sits just outside the hero frame.

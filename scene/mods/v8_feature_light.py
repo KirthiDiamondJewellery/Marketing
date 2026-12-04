@@ -34,7 +34,7 @@ SPOTS = {
     # from a beam/rafter if one is over the point at apply time, else from an antique-brass ceiling canopy. Floor lamp #21 stays.
     # The gallery art directly behind the lantern is removed so the brick is plain behind it.
     'brick':  dict(xy=(3.94, 0.77), face_deg=190.0, z_bot=1.85, snap_rafter=False, fallback='canopy', remove_floor_lamp=False,
-                   wall_x=BRICK_X, clear_art=True),
+                   wall_x=BRICK_X, clear_art=True, dome=dict(name='Living – Ceiling pendant', xy=(2.80, 2.00), raise_m=0.55)),
     # first proposal (superseded): lounge-chair corner, stub on the dining rafter 02 line, replaces floor lamp #21
     'lounge': dict(xy=(1.27, 0.80), face_deg=66.0, z_bot=1.80, snap_rafter=True, fallback='stub', remove_floor_lamp=True,
                    wall_x=None, clear_art=False),
@@ -42,11 +42,11 @@ SPOTS = {
 SPOT = 'brick'
 SHADE_H, SHADE_R = 0.74, 0.255          # paper shade height / widest radius (photo: ~0.5 x 0.75)
 N_RIBS, TWIST = 9, 1.95                 # cane ribs and their spiral twist top->bottom (rad, ~112 deg as in the photo)
-RIB_R = 0.0052                          # split-cane rib radius
+RIB_R = 0.0055                          # split-cane rib radius (ribs stand ~3 mm proud of the puffed paper)
 BR_SCALE = 1.25                         # driftwood radius scale on the photo-measured radii
 STUB_W, STUB_D, BEVEL = 0.10, 0.14, 0.012   # = v7 rafter section and bevel
 TAIL = 0.22                             # stub length beyond the hang point
-LIGHT_W, LIGHT_K = 5.0, 2700.0         # point light inside the shade (tuned so the paper glows like a ~40 W-equivalent lamp)
+LIGHT_W, LIGHT_K = 9.0, 2700.0         # point light inside the shade (tuned so the paper glows like a ~40 W-equivalent lamp)
 LOG = print
 
 # photo (references/client/driftwood-pendant-ref.jpg, 735 x 1012 px) -> lantern frame. Shade top centre at px (385, 180), shade
@@ -62,7 +62,7 @@ ROOT_A_PX = [(352, 728, 0.016), (322, 752, 0.013), (290, 774, 0.011), (262, 792,
 ROOT_B_PX = [(350, 732, 0.016), (353, 782, 0.014), (348, 832, 0.012), (332, 880, 0.010), (306, 924, 0.008), (276, 956, 0.007),
              (246, 974, 0.006)]
 CURL_PX = [(366, 742), (338, 790), (298, 818), (252, 826), (212, 806), (190, 766), (190, 718), (208, 683), (236, 664)]
-KNOTS = [(1, 0.40), (10, 0.30), (12, 0.45), (17, 0.25)]   # (index into BRANCH_PX, bulge as a fraction of the radius)
+KNOTS = [(1, 0.40), (10, 0.30), (12, 0.45), (17, 0.25), (22, 0.35)]   # last one: knobbly fork joint   # (index into BRANCH_PX, bulge as a fraction of the radius)
 
 
 # ---------------------------------------------------------------------------------------------------------------- small helpers
@@ -133,32 +133,44 @@ def mat_paper():
         wv = N('ShaderNodeTexWave'); wv.wave_type = 'BANDS'; wv.wave_profile = 'SIN'; wv.inputs['Scale'].default_value = 1.0
         wv.inputs['Distortion'].default_value = 7.0 + 2 * k; wv.inputs['Detail'].default_value = 6.0; wv.inputs['Detail Scale'].default_value = 1.5
         L(mp.outputs['Vector'], wv.inputs['Vector'])
-        r = N('ShaderNodeMapRange'); r.inputs['From Min'].default_value = 0.82; r.inputs['From Max'].default_value = 1.0
+        r = N('ShaderNodeMapRange'); r.inputs['From Min'].default_value = 0.74; r.inputs['From Max'].default_value = 1.0
         L(wv.outputs['Fac'], r.inputs['Value']); fib.append(r)
     mx1 = N('ShaderNodeMath'); mx1.operation = 'MAXIMUM'; L(fib[0].outputs[0], mx1.inputs[0]); L(fib[1].outputs[0], mx1.inputs[1])
     mx2 = N('ShaderNodeMath'); mx2.operation = 'MAXIMUM'; L(mx1.outputs[0], mx2.inputs[0]); L(fib[2].outputs[0], mx2.inputs[1])
+    # layered paper build-up at the collar and toward the tip (object z: 0 at the top pole, -SHADE_H at the tip)
+    sxyz = N('ShaderNodeSeparateXYZ'); L(tc.outputs['Object'], sxyz.inputs[0])
+    topb = N('ShaderNodeMapRange'); topb.inputs['From Min'].default_value = -0.12; topb.inputs['From Max'].default_value = 0.0
+    topb.inputs['To Min'].default_value = 0.0; topb.inputs['To Max'].default_value = 1.1; L(sxyz.outputs['Z'], topb.inputs['Value'])
+    tipb = N('ShaderNodeMapRange'); tipb.inputs['From Min'].default_value = -0.50; tipb.inputs['From Max'].default_value = -SHADE_H
+    tipb.inputs['To Min'].default_value = 0.0; tipb.inputs['To Max'].default_value = 1.2; L(sxyz.outputs['Z'], tipb.inputs['Value'])
+    pole = N('ShaderNodeMath'); pole.operation = 'ADD'; L(topb.outputs[0], pole.inputs[0]); L(tipb.outputs[0], pole.inputs[1])
     # thickness = cloud (0.55..1.25) + fibres (+0.6)
     cr = N('ShaderNodeMapRange'); cr.inputs['To Min'].default_value = 0.45; cr.inputs['To Max'].default_value = 1.4; L(cloud.outputs['Fac'], cr.inputs['Value'])
-    fm = N('ShaderNodeMath'); fm.operation = 'MULTIPLY_ADD'; fm.inputs[1].default_value = 1.0
-    L(mx2.outputs[0], fm.inputs[0]); L(cr.outputs[0], fm.inputs[2])
+    fm0 = N('ShaderNodeMath'); fm0.operation = 'MULTIPLY_ADD'; fm0.inputs[1].default_value = 1.3
+    L(mx2.outputs[0], fm0.inputs[0]); L(cr.outputs[0], fm0.inputs[2])
+    fm = N('ShaderNodeMath'); fm.operation = 'ADD'; L(fm0.outputs[0], fm.inputs[0]); L(pole.outputs[0], fm.inputs[1])
     # transmission colour falls with thickness; reflectance colour darkens slightly with thickness
-    tr = N('ShaderNodeMapRange'); tr.inputs['From Min'].default_value = 0.45; tr.inputs['From Max'].default_value = 2.4
-    tr.inputs['To Min'].default_value = 1.0; tr.inputs['To Max'].default_value = 0.35; L(fm.outputs[0], tr.inputs['Value'])
+    tr = N('ShaderNodeMapRange'); tr.inputs['From Min'].default_value = 0.45; tr.inputs['From Max'].default_value = 3.0
+    tr.inputs['To Min'].default_value = 1.0; tr.inputs['To Max'].default_value = 0.22; L(fm.outputs[0], tr.inputs['Value'])
+    # transmission: pale peach where thin -> deep amber where thick, and darker (density) with thickness
+    amb = N('ShaderNodeMix'); amb.data_type = 'RGBA'; _si(amb, 'A').default_value = _srgb('#f6d2a6'); _si(amb, 'B').default_value = _srgb('#c8742e')
+    ar = N('ShaderNodeMapRange'); ar.inputs['From Min'].default_value = 0.6; ar.inputs['From Max'].default_value = 2.6; L(fm.outputs[0], ar.inputs['Value'])
+    L(ar.outputs[0], amb.inputs[0])
     tcol = N('ShaderNodeMix'); tcol.data_type = 'RGBA'; tcol.blend_type = 'MULTIPLY'; tcol.inputs['Factor'].default_value = 1.0
-    _si(tcol, 'A').default_value = (0.98, 0.72, 0.47, 1); L(tr.outputs[0], _si(tcol, 'B'))
-    dcol = N('ShaderNodeMix'); dcol.data_type = 'RGBA'; _si(dcol, 'A').default_value = _srgb('#efe3cf'); _si(dcol, 'B').default_value = _srgb('#d9c7a8')
+    L(_so(amb), _si(tcol, 'A')); L(tr.outputs[0], _si(tcol, 'B'))
+    dcol = N('ShaderNodeMix'); dcol.data_type = 'RGBA'; _si(dcol, 'A').default_value = _srgb('#e9d9bf'); _si(dcol, 'B').default_value = _srgb('#c9ae88')
     dr = N('ShaderNodeMapRange'); dr.inputs['From Min'].default_value = 0.6; dr.inputs['From Max'].default_value = 1.85
     L(fm.outputs[0], dr.inputs['Value']); L(dr.outputs[0], dcol.inputs[0])
     trn = N('ShaderNodeBsdfTranslucent'); L(_so(tcol), trn.inputs['Color'])
     dif = N('ShaderNodeBsdfDiffuse'); dif.inputs['Roughness'].default_value = 1.0; L(_so(dcol), dif.inputs['Color'])
-    bump = N('ShaderNodeBump'); bump.inputs['Strength'].default_value = 0.25; bump.inputs['Distance'].default_value = 0.0006
+    bump = N('ShaderNodeBump'); bump.inputs['Strength'].default_value = 0.45; bump.inputs['Distance'].default_value = 0.0008
     L(fm.outputs[0], bump.inputs['Height']); L(bump.outputs['Normal'], dif.inputs['Normal'])
-    mix = N('ShaderNodeMixShader'); mix.inputs[0].default_value = 0.52
+    mix = N('ShaderNodeMixShader'); mix.inputs[0].default_value = 0.62
     L(dif.outputs[0], mix.inputs[1]); L(trn.outputs[0], mix.inputs[2]); L(mix.outputs[0], out.inputs['Surface'])
     return m
 
 
-def mat_cane(name='cane', c0='#7e5d3a', c1='#a98459'):
+def mat_cane(name='cane', c0='#5e4630', c1='#7a5a3a'):
     """split rattan cane: honey, satin skin, fine lengthwise streaks (UV u runs along the length)"""
     m = bpy.data.materials.new(PFX + name); nt, N, L, out = _nodes(m)
     p = N('ShaderNodeBsdfPrincipled'); L(p.outputs[0], out.inputs['Surface'])
@@ -183,23 +195,23 @@ def mat_driftwood():
     blot = N('ShaderNodeTexNoise'); blot.inputs['Scale'].default_value = 7.0; blot.inputs['Detail'].default_value = 4.0; L(tc.outputs['Object'], blot.inputs['Vector'])
     mc = N('ShaderNodeMapping'); mc.inputs['Scale'].default_value = (0.8, 30.0, 1.0); L(uv.outputs[0], mc.inputs['Vector'])
     crack = N('ShaderNodeTexVoronoi'); crack.feature = 'DISTANCE_TO_EDGE'; crack.inputs['Scale'].default_value = 2.2; L(mc.outputs[0], crack.inputs['Vector'])
-    ck = N('ShaderNodeMapRange'); ck.inputs['From Min'].default_value = 0.0; ck.inputs['From Max'].default_value = 0.06
+    ck = N('ShaderNodeMapRange'); ck.inputs['From Min'].default_value = 0.0; ck.inputs['From Max'].default_value = 0.085
     ck.inputs['To Min'].default_value = 1.0; ck.inputs['To Max'].default_value = 0.0; L(crack.outputs['Distance'], ck.inputs['Value'])
     cr = N('ShaderNodeValToRGB'); el = cr.color_ramp.elements
-    el[0].position = 0.3; el[0].color = _srgb('#6f6a62'); el[1].position = 0.78; el[1].color = _srgb('#bdb7ab')
-    mid = el.new(0.52); mid.color = _srgb('#979084')
+    el[0].position = 0.28; el[0].color = _srgb('#857c6f'); el[1].position = 0.8; el[1].color = _srgb('#d4ccbf')
+    mid = el.new(0.52); mid.color = _srgb('#b9b1a3')
     L(grain.outputs['Fac'], cr.inputs['Fac'])
     tint = N('ShaderNodeMix'); tint.data_type = 'RGBA'; tint.blend_type = 'MULTIPLY'
-    _si(tint, 'B').default_value = _srgb('#c9bda9'); L(cr.outputs['Color'], _si(tint, 'A'))
+    _si(tint, 'B').default_value = _srgb('#cfc3ae'); L(cr.outputs['Color'], _si(tint, 'A'))
     bm_ = N('ShaderNodeMapRange'); bm_.inputs['From Min'].default_value = 0.45; bm_.inputs['From Max'].default_value = 0.65
     bm_.inputs['To Max'].default_value = 0.55; L(blot.outputs['Fac'], bm_.inputs['Value']); L(bm_.outputs[0], tint.inputs[0])
     dark = N('ShaderNodeMix'); dark.data_type = 'RGBA'; _si(dark, 'B').default_value = _srgb('#4d463d')
     L(_so(tint), _si(dark, 'A'))
-    ckf = N('ShaderNodeMath'); ckf.operation = 'MULTIPLY'; ckf.inputs[1].default_value = 0.85; L(ck.outputs[0], ckf.inputs[0]); L(ckf.outputs[0], dark.inputs[0])
+    ckf = N('ShaderNodeMath'); ckf.operation = 'MULTIPLY'; ckf.inputs[1].default_value = 0.95; L(ck.outputs[0], ckf.inputs[0]); L(ckf.outputs[0], dark.inputs[0])
     L(_so(dark), p.inputs['Base Color'])
     p.inputs['Roughness'].default_value = 0.86
     h = N('ShaderNodeMath'); h.operation = 'MULTIPLY_ADD'; h.inputs[1].default_value = -0.6; L(ck.outputs[0], h.inputs[0]); L(grain.outputs['Fac'], h.inputs[2])
-    bump = N('ShaderNodeBump'); bump.inputs['Strength'].default_value = 0.9; bump.inputs['Distance'].default_value = 0.003
+    bump = N('ShaderNodeBump'); bump.inputs['Strength'].default_value = 1.4; bump.inputs['Distance'].default_value = 0.004
     L(h.outputs[0], bump.inputs['Height']); L(bump.outputs[0], p.inputs['Normal'])
     return m
 
@@ -208,7 +220,11 @@ def mat_cord():
     m = bpy.data.materials.new(PFX + 'twisted cotton cord'); nt, N, L, out = _nodes(m)
     p = N('ShaderNodeBsdfPrincipled'); L(p.outputs[0], out.inputs['Surface'])
     p.inputs['Base Color'].default_value = _srgb('#d6c9b0'); p.inputs['Roughness'].default_value = 0.9
-    p.inputs['Sheen Weight'].default_value = 0.4; p.inputs['Sheen Tint'].default_value = _srgb('#f1e7d4')
+    p.inputs['Sheen Weight'].default_value = 0.5; p.inputs['Sheen Tint'].default_value = _srgb('#f1e7d4')
+    uv = N('ShaderNodeUVMap'); mp = N('ShaderNodeMapping'); mp.inputs['Scale'].default_value = (60.0, 1.0, 1.0); L(uv.outputs[0], mp.inputs['Vector'])
+    wv = N('ShaderNodeTexWave'); wv.wave_type = 'BANDS'; wv.inputs['Scale'].default_value = 1.0; wv.inputs['Distortion'].default_value = 1.5
+    L(mp.outputs[0], wv.inputs['Vector'])
+    bump = N('ShaderNodeBump'); bump.inputs['Strength'].default_value = 0.6; L(wv.outputs['Fac'], bump.inputs['Height']); L(bump.outputs[0], p.inputs['Normal'])
     return m
 
 
@@ -362,7 +378,7 @@ def build_shade(sh, paper, cane, parent):
         sm = []
         for i in range(0, 161):
             t = 0.012 + (0.988 - 0.012) * (0.5 - 0.5 * math.cos(math.pi * i / 160))
-            sm.append((sh.rib_point(k, t, out=RIB_R * 0.45), RIB_R * (0.85 + 0.15 * math.sin(math.pi * t))))
+            sm.append((sh.rib_point(k, t, out=RIB_R * 0.9), RIB_R * (0.85 + 0.15 * math.sin(math.pi * t))))
         _tube(bm, sm, 8, 1.0)
     c0 = sh.axis(0.0)
     for zz, R in ((-0.006, 0.030), (-0.014, 0.036)):            # cane wraps of the top collar
@@ -401,7 +417,7 @@ def build_branch(sh, wood, cane, cord, parent, wall=None):
         n1 = noise.noise(p * 13.0 + Vector((3, 1, 2))); n2 = noise.noise(p * 41.0)
         groove = 0.05 * math.sin(7 * ang + 2.5 * noise.noise(p * 6.0))
         k = sum(f * math.exp(-((p - kp).length / 0.022) ** 2) * (0.6 + 0.4 * math.cos(ang * 2 + i)) for i, (kp, f) in enumerate(knot_pts))
-        return max(0.55, 1.0 + 0.10 * n1 + 0.05 * n2 + groove + k)
+        return max(0.55, 1.0 + 0.14 * n1 + 0.05 * n2 + 1.3 * groove + k)
     bm = bmesh.new()
     _tube(bm, sm, 14, 1.0, rnoise=drift, tipk=0.9)
     # roots: start inside the limb near the fork, trail below
@@ -421,10 +437,10 @@ def build_branch(sh, wood, cane, cord, parent, wall=None):
         _tube(bm, smr, 10, 1.0, rnoise=lambda p, a, s: max(0.6, 1.0 + 0.12 * noise.noise(p * 25.0) + 0.04 * math.sin(5 * a)), tipk=0.8)
     bo = _obj('driftwood branch', bm, wood, parent=parent)
     # curled cane tendril (thin split cane), starting inside the limb by the fork
-    pts = [(main[-2][0].lerp(main[-1][0], 0.6), 0.0046)]
+    pts = [(main[-2][0].lerp(main[-1][0], 0.6), 0.006)]
     for i, (px, py) in enumerate(CURL_PX[1:], 1):
         w = -main[-1][0].y + 0.01 - 0.10 * i / (len(CURL_PX) - 1)
-        pts.append((sh.clearance_push(place(px, py, 0.004, w), 0.009), 0.0046))
+        pts.append((sh.clearance_push(place(px, py, 0.004, w), 0.010), 0.006))
     bm = bmesh.new(); _tube(bm, _catmull(pts, 0.006), 8, 1.0, tipk=0.6)
     co = _obj('cane tendril', bm, mat_cane('cane pale', '#b89a72', '#dcc7a2'), parent=parent)
     return bo, co, main, sm
@@ -438,17 +454,17 @@ def build_cord_and_hook(sh, top_world, hook_z, brass, cordm, parent, branch_top,
     bm = bmesh.new()
     if canopy:
         # antique-brass ceiling canopy: 120 mm turned dish (flat back on the soffit, softly domed underside) + finial ring
-        prof = [(0.0, 0.0), (0.060, 0.0), (0.060, -0.006), (0.056, -0.014), (0.046, -0.024), (0.030, -0.030), (0.012, -0.032), (0.0, -0.032)]
+        prof = [(0.0, 0.0), (0.075, 0.0), (0.075, -0.007), (0.071, -0.016), (0.059, -0.028), (0.038, -0.036), (0.015, -0.039), (0.0, -0.039)]
         verts = [[bm.verts.new((x + rr * math.cos(2 * math.pi * k / 64), y + rr * math.sin(2 * math.pi * k / 64), hook_z + zz)) for k in range(64)]
                  for rr, zz in prof[1:-1]]
-        c_top = bm.verts.new((x, y, hook_z)); c_bot = bm.verts.new((x, y, hook_z - 0.032))
+        c_top = bm.verts.new((x, y, hook_z)); c_bot = bm.verts.new((x, y, hook_z - 0.039))
         for k in range(64):
             k2 = (k + 1) % 64; bm.faces.new((c_top, verts[0][k2], verts[0][k]))
             for j in range(len(verts) - 1): bm.faces.new((verts[j][k], verts[j][k2], verts[j + 1][k2], verts[j + 1][k]))
             bm.faces.new((verts[-1][k], verts[-1][k2], c_bot))
-        sm = [(Vector((x + math.cos(a) * 0.012, y + math.sin(a) * 0.012, hook_z - 0.031)), 0.0025) for a in [2 * math.pi * i / 32 for i in range(33)]]
+        sm = [(Vector((x + math.cos(a) * 0.014, y + math.sin(a) * 0.014, hook_z - 0.038)), 0.003) for a in [2 * math.pi * i / 32 for i in range(33)]]
         _tube(bm, sm, 8, 1.0, cap0=False, cap1=False)
-        zg = hook_z - 0.032 + 0.002
+        zg = hook_z - 0.039 + 0.002
     else:
         # rose (bevelled disc) on the underside
         bmesh.ops.create_cone(bm, cap_ends=True, segments=40, radius1=0.032, radius2=0.030, depth=0.008,
@@ -475,7 +491,7 @@ def build_cord_and_hook(sh, top_world, hook_z, brass, cordm, parent, branch_top,
         sm = []
         for i in range(n + 1):
             z = z_top - L * i / n; a = ph + 2 * math.pi * (z_top - z) / pitch
-            sm.append((Vector((x + math.cos(a) * 0.0015, y + math.sin(a) * 0.0015, z)), 0.0017))
+            sm.append((Vector((x + math.cos(a) * 0.0019, y + math.sin(a) * 0.0019, z)), 0.0022))
         _tube(bm, sm, 6, 1.0, tipk=0.4)
     # lashing: wraps of the same cord binding the branch to the collar (three turns round the limb next to the cord)
     if branch_top is not None:
@@ -620,6 +636,49 @@ def find_floor_lamp(xy, maxd=0.9):
     return o, light
 
 
+# ---------------------------------------------------------------------------------------------------------------- living dome pendant
+def move_dome(D):
+    """The living room's perforated paper dome pendant competed with the lantern (review r1). It moves over the sandook / seating group
+    and is raised into a semi-flush fitting (cord shortened, its point light follows), so the lantern is the living zone's only
+    statement pendant. The root remembers its original place; a re-run re-applies the same target, never stacks the move."""
+    r = bpy.data.objects.get(D['name'])
+    if r is None:
+        r = next((o for o in bpy.data.objects if o.parent is None and o.name.startswith('Living') and 'pendant' in o.name.lower()
+                  and not o.name.startswith(PFX)), None)
+    if r is None: return [dict(name=D['name'], note='not found, nothing moved')]
+    if TAG + '_orig' not in r:
+        lt = bpy.data.objects.get('Living – Light')
+        r[TAG + '_orig'] = list(r.location)
+        r[TAG + '_raised'] = 0.0
+        if lt is not None and lt.parent is None and (lt.matrix_world.translation.xy - r.matrix_world.translation.xy).length < 0.3:
+            r[TAG + '_light'] = lt.name; r[TAG + '_light_orig'] = list(lt.location)
+    ox, oy, oz = r[TAG + '_orig']; dz_done = r[TAG + '_raised']; dz = D['raise_m'] - dz_done
+    r.location = (D['xy'][0], D['xy'][1], oz)
+    cord = None
+    for c in r.children:
+        if 'cord' in c.name.lower() or 'rod' in c.name.lower() or 'canopy' in c.name.lower():
+            if 'cord' in c.name.lower() or 'rod' in c.name.lower(): cord = c
+            continue
+        c.location.z += dz
+    if cord is not None and abs(dz) > 1e-9:
+        if cord.data.users > 1: cord.data = cord.data.copy()
+        vz = [v.co.z for v in cord.data.vertices]; top, bot = max(vz), min(vz); L0 = top - bot; L1 = L0 - dz
+        for v in cord.data.vertices: v.co.z = top - (top - v.co.z) * (L1 / L0)
+        cord.data.update()
+    r[TAG + '_raised'] = D['raise_m']
+    out = [dict(name=r.name, from_xy=[round(ox, 3), round(oy, 3)], to_xy=list(D['xy']), raised_m=D['raise_m'],
+                why='review r1: the dome competed with the lantern; now over the sandook/seating group, raised to a near-flush ceiling fitting')]
+    ln = r.get(TAG + '_light')
+    if ln and bpy.data.objects.get(ln):
+        lt = bpy.data.objects[ln]; lx, ly, lz = r[TAG + '_light_orig']
+        lt.location = (lx + D['xy'][0] - ox, ly + D['xy'][1] - oy, lz + D['raise_m'])
+        out.append(dict(name=ln, to=[round(v, 3) for v in lt.location], why='the dome pendant\'s light, moved with it'))
+    bpy.context.view_layer.update()
+    mn, mx = _vbounds([c for c in r.children_recursive if c.type == 'MESH'])
+    out[0]['new_bounds'] = [[round(v, 3) for v in mn], [round(v, 3) for v in mx]]
+    return out
+
+
 # ---------------------------------------------------------------------------------------------------------------- apply
 def clear_previous():
     gone = []
@@ -669,6 +728,7 @@ def apply(log=print, spot=None):
             if p.x > S['wall_x'] - 0.3 and abs(p.y - y) < SHADE_R + 0.12:
                 rep['removed'].append(dict(name=L.name, why='sconce light on the brick behind the lantern')); bpy.data.objects.remove(L, do_unlink=True)
         bpy.context.view_layer.update(); dg = bpy.context.evaluated_depsgraph_get()
+    if S.get('dome'): rep['moved'] = move_dome(S['dome'])
     kind, under_z, a, hdr = find_support(sc, dg, (x, y), S['fallback'])
     teak = bpy.data.materials.get('Beam teak aged')
     canopy = False
@@ -677,7 +737,7 @@ def apply(log=print, spot=None):
     elif kind == 'canopy':
         canopy = True; hook_z = round(a - 0.0003, 4)
         rep['support'] = dict(kind='antique-brass ceiling canopy (no beam or rafter over the hang point at apply time)',
-                              ceiling_z=round(a, 4), canopy='dia 0.12 m x 0.032 m, domed, on the ceiling 0.3 mm off the soffit',
+                              ceiling_z=round(a, 4), canopy='dia 0.15 m x 0.039 m, turned dish, domed underside, on the ceiling 0.3 mm off the soffit',
                               note='re-run the mod after the living beam package: it then hangs from the beam/rafter over this point')
     else:
         if hdr is None or teak is None: raise RuntimeError('no beam over the hang point and no dining east header / teak material to build a stub from')

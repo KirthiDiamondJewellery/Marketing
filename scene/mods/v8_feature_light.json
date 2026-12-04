@@ -63,10 +63,46 @@
  ],
  "notes": [],
  "cleared_previous_run": [],
+ "moved": [
+  {
+   "name": "Living – Ceiling pendant",
+   "from_xy": [
+    2.755,
+    1.362
+   ],
+   "to_xy": [
+    2.8,
+    2.0
+   ],
+   "raised_m": 0.55,
+   "why": "review r1: the dome competed with the lantern; now over the sandook/seating group, raised to a near-flush ceiling fitting",
+   "new_bounds": [
+    [
+     2.461,
+     1.661,
+     2.563
+    ],
+    [
+     3.139,
+     2.339,
+     2.9
+    ]
+   ]
+  },
+  {
+   "name": "Living – Light",
+   "to": [
+    2.8,
+    2.0,
+    2.681
+   ],
+   "why": "the dome pendant's light, moved with it"
+  }
+ ],
  "support": {
   "kind": "antique-brass ceiling canopy (no beam or rafter over the hang point at apply time)",
   "ceiling_z": 2.909,
-  "canopy": "dia 0.12 m x 0.032 m, domed, on the ceiling 0.3 mm off the soffit",
+  "canopy": "dia 0.15 m x 0.039 m, turned dish, domed underside, on the ceiling 0.3 mm off the soffit",
   "note": "re-run the mod after the living beam package: it then hangs from the beam/rafter over this point"
  },
  "lantern": {
@@ -103,11 +139,11 @@
   "branch_extent_tip_to_root_m": 1.38,
   "branch_path_length_main_limb_m": 1.76,
   "branch_path_length_with_long_root_m": 2.16,
-  "cord_visible_length_m": 0.264,
+  "cord_visible_length_m": 0.257,
   "ribs": 9,
   "light": {
    "type": "point inside shade",
-   "watts_blender": 5.0,
+   "watts_blender": 9.0,
    "kelvin": 2700.0,
    "radius": 0.035,
    "z": 2.324
@@ -134,13 +170,18 @@
    ],
    [
     "v8_feature_light driftwood branch",
+    "v8_feature_light shade paper",
+    1.38
+   ],
+   [
+    "v8_feature_light driftwood branch",
     "v8_feature_light shade ribs",
     0.0
    ],
    [
     "v8_feature_light driftwood branch",
     "v8_feature_light twisted cord",
-    0.79
+    0.75
    ],
    [
     "v8_feature_light shade paper",
@@ -171,8 +212,8 @@
    },
    {
     "what": "other lamps / pendants",
-    "min_m": 0.778,
-    "nearest": "Living – Ceiling pendant dome"
+    "min_m": 1.021,
+    "nearest": "Living – Ceiling pendant rim"
    },
    {
     "what": "walls (incl. the brick face)",
@@ -196,13 +237,13 @@
    },
    {
     "what": "beams / ceiling",
-    "min_m": 0.055,
+    "min_m": 0.062,
     "nearest": "Ceilings"
    }
   ],
   "plan_clearances": {
    "to_brick_wall_x4.467_m": 0.037,
-   "shade_to_brick_m": 0.273,
+   "shade_to_brick_m": 0.27,
    "branch_or_roots_to_brick_m": 0.037,
    "to Bedroom 1 – Ceiling pendant": 9.09,
    "to Bedroom 2 – Ceiling pendant": 9.539,
@@ -214,14 +255,14 @@
    "to Foyer – Pendant lamp #10": 3.671,
    "to Kitchen – globe pendant": 6.113,
    "to Kitchen – globe pendant.001": 5.37,
-   "to Living – Ceiling pendant": 0.583,
+   "to Living – Ceiling pendant": 0.69,
    "to Master Bedroom – Ceiling fan": 8.507,
    "to Master Walk-in – cane pendant": 10.129,
    "to Powder Room – glass pendant 0": 8.91,
    "to Powder Room – glass pendant 1": 8.782
   },
   "lowest_point_over_walkways": {
-   "slider_strip": 2.074,
+   "slider_strip": 2.066,
    "dining_living_route": "nothing over it"
   },
   "lantern_bbox": [
@@ -233,7 +274,7 @@
    [
     4.43,
     1.228,
-    2.854
+    2.847
    ]
   ]
  }

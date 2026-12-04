@@ -1,6 +1,7 @@
 """Preview stills for v8_feature_light:  python3 v8_feature_light_preview.py in.blend outdir [spp] [scale%] [view ...]
 Cycles CPU, 1280x800, OIDN denoise, the blend's own colour management (Filmic, WB 6600).
-Preview-only light setup (not saved anywhere): every interior light is set to 2700 K blackbody, as v8_lighting does flat-wide.
+Preview-only light setup (not saved anywhere): every interior light is set to 2700 K blackbody and every plain emissive material
+to a ~2700 K colour, as v8_lighting does flat-wide.
   evening: sun golden x0.05 and sky x0.10 (low dusk daylight), interior lamps on, exposure +0.1
   day:     daylight exactly as in the blend; the lantern and the other lamps are on."""
 import bpy, sys, os, math
@@ -12,8 +13,8 @@ os.makedirs(out, exist_ok=True); bpy.ops.wm.open_mainfile(filepath=os.path.abspa
 EYE = 1.5
 EV_EXP = 0.1
 V = {   # name: (camera xyz, look-at xy, lens mm, shift_y, mood). Level cameras (straight verticals), framing by lens shift.
-    '01_hero':    ((1.15, -0.20, EYE), (5.85, 1.51), 24, 0.03, 'evening'),
-    '02_day':     ((1.15, -0.20, EYE), (5.85, 1.51), 24, 0.03, 'day'),
+    '01_hero':    ((0.30, 2.00, 1.60), (5.25, 1.30), 28, 0.0, 'evening'),     # ESE into the brick corner from the dining edge
+    '02_day':     ((0.30, 2.00, 1.60), (5.25, 1.30), 28, 0.0, 'day'),
     '03_detail':  ((1.75, -0.05, 1.62), (6.67, 0.82), 35, 0.22, 'evening'),
     '04_context': ((2.30, 4.85, EYE), (3.70, 1.00), 24, 0.04, 'evening'),
 }
@@ -34,6 +35,15 @@ for o in bpy.data.objects:
         flame = any(k in o.name.lower() for k in ('candle', 'diya', 'flame', 'urli'))
         o.data.use_temperature = True; o.data.temperature = 2000.0 if flame else 2700.0; o.data.color = (1, 1, 1)
 sun_e = {o.name: o.data.energy for o in sun}
+# preview stand-in for v8_lighting step 2: emissive bulbs / lenses / LED materials with a plain (unlinked) colour -> ~2700 K
+WARM = (1.0, 0.56, 0.24, 1.0)
+for m in bpy.data.materials:
+    if not m.node_tree or any(k in m.name.lower() for k in ('flame', 'candle', 'diya', 'screen', 'display', 'clock')): continue
+    for n in m.node_tree.nodes:
+        if n.type == 'EMISSION' and not n.inputs['Color'].is_linked and n.inputs['Strength'].default_value > 0:
+            n.inputs['Color'].default_value = WARM
+        elif n.type == 'BSDF_PRINCIPLED' and not n.inputs['Emission Color'].is_linked and n.inputs['Emission Strength'].default_value > 0:
+            n.inputs['Emission Color'].default_value = WARM
 bg = next((n for n in sc.world.node_tree.nodes if n.type == 'BACKGROUND'), None); bg_s = bg.inputs['Strength'].default_value if bg else 1.0
 exp0 = sc.view_settings.exposure
 cam = bpy.data.objects.new('v8fl_preview_cam', bpy.data.cameras.new('v8fl_preview_cam')); sc.collection.objects.link(cam); sc.camera = cam
