@@ -117,8 +117,28 @@ The mod deletes art only when all three hold:
 | file | camera | content |
 |---|---|---|
 | `01_hero.jpg` (dusk, WB 3500 K) / `02_day.jpg` (daylight, WB 5000 K) | (1.20, 0.20), eye height 1.6 m, 28 mm, level, looking east (az +2°), shift 0.06, from the slider side | the lantern on the left thirds line against plain brick, the noggin and rose in frame, O's gallery to the left, the sofa end below; **the dome is out of frame**: O round 5 hangs it at bottom 2.01 m beside the lantern, and every dining-side frame showed two pendants side by side (checked by projection); 01 has a dusk sky |
-| `03_detail.jpg` | (3.20, 3.15), 1.62 m, 35 mm, shift 0.20, from the sofa's north end looking SSE (az −66.5°), WB 3500 K | the shade, fibres, ribs, split tip, draped roots, cord, grip and rose against plain brick. Chosen by projection so that no lantern vertex falls on any gallery piece and the dome is out of frame |
+| `03_detail.jpg` | (1.40, 0.30), 1.62 m, 40 mm, shift 0.20, along the hero sightline (az +8.1°), WB 3500 K | the shade, fibres, ribs, branch hook, draped roots, cord and rose against plain brick. Chosen by projection so that no lantern vertex falls on any gallery piece and the dome is out of frame |
 | `04_context.jpg` | (2.30, 4.85), 1.5 m, 24 mm, foyer route, WB 3500 K | the whole room: lantern against the brick, the dome softened and dimmed over the seating |
+
+## Render samples (coordinator rule: target albedo → sampled render hex)
+
+All four previews come from **one build**: v5 → v8_wallfix @c56cdeb → v7 → v8_living O r6 @6ee4f79 → v8_cane → this mod (commit af595a1). The stale images were replaced.
+
+**How sampled:** a 3 × 3 pixel average at a face-on, camera-visible vertex (ray-checked), at 1280 × 800. Raw data: `hex_samples.json`.
+
+**Per-camera WB:** 01_hero 3500 K, 02_day 5000 K, 03_detail 3500 K, 04_context 3500 K.
+
+| object (material) | target albedo / colour | 01_hero (3500 K) | 02_day (5000 K) | 03_detail (3500 K) | 04_context (3500 K) | note |
+|---|---|---|---|---|---|---|
+| paper, hot zone at bulb height | thin transmission #f6d2a8 | #f8e9d0 | #f6de9f | #f8ead0 | #f8e7cb | glowing; bright peach-cream |
+| paper toward the tip | thick transmission #e09a55 | #cc9767 | #c78238 | #dca46c | #daa26f | ✔ falls off about 1–1.5 stops to amber |
+| cane rib | #5e4630–#7a5a3a | #5e3d22 | #683c0e | #623217 | #c7a582 | ✔ dark spirals. In 04 the sample sits where the rib is lit from inside / seen against the glow |
+| driftwood, upper limb (lit top) | #b9b1a3 (ridges #cfc8bb, recesses #8d8273) | #743e24 | #6d3414 | #763e21 (peak #af673f on the lit band) | #563023 | lit only by the lantern's own 2700 K glow from a few cm away and seen under WB 3500 K, so it reads warm tan; the albedo is the true silver-beige, not compensated (STYLE rule) |
+| driftwood, descending limb (side facing away from the lantern) | same | #7a4428 | #733b17 | #6d3f21 | — | shadow side |
+| twisted cotton cord (6.5 mm) | #e8dcc4 | #9c5d3a | #905126 | #97613e | — | only 3–4 px wide; the 3 × 3 sample mixes in the teak beam behind it |
+| teak noggin underside (`Beam teak aged`, shared) | the rafters' material | #541e10 | #421303 | #4e1b0e | #572210 | matches the rafters (same shared material, grain along the length) |
+| dome opal diffuser | #d8c6a6 (translucent, lamp at 40 %) | out of frame | out of frame | out of frame | #f7e4c3 | lit from inside; a soft warm glow, not a white disc |
+| brick beside the shade vs brick far (not mine; shows the lantern's pool) | — | #663b26 vs #462412 | #653316 vs #49230f | #6e4229 | #662e1a vs #412216 | ✔ the warm pool on the brick round the lantern is visible |
 
 ## Note for the client
 
@@ -126,7 +146,7 @@ Your driftwood lantern hangs in the brick corner at the end of the sofa. It is f
 
 ## Open points
 
-1. **O's art vs plain brick:** resolved. O round 6 keeps the gallery north of y 1.07, so the lantern hangs against plain brick, with the nearest art 0.198 m away and no on-screen overlap in any view. The cane curl is a tighter loop close to the fork, lifted about 0.1 m, so it crosses neither the kalamkari nor the kantha panel on screen. The detail camera moved to the sofa's north end, because from the south-west the lower shade projected onto the kantha panel. The mod deletes nothing on O rounds 3–6.
+1. **O's art vs plain brick:** resolved. O round 6 keeps the gallery north of y 1.07, so the lantern hangs against plain brick, with the nearest art 0.198 m away and no on-screen overlap in any view. The cane curl is a tighter loop close to the fork, lifted about 0.1 m, so it crosses neither the kalamkari nor the kantha panel on screen. The detail camera now sits on the hero's sightline (40 mm), where no lantern part projects onto any gallery piece. The mod deletes nothing on O rounds 3–6.
 2. **Plant:** it is skipped while the 2.2 m sofa occupies the corner (accepted by the coordinator; the sofa end anchors the corner). No rubber plant and no petrol pot are added.
 3. **Skirting:** the brick/floor junction behind the sofa end is not in any preview frame. Skirting belongs to the skirting package.
 4. **Previews:** the renders set every interior light, and every plain emissive bulb, lens or LED, to about 2700 K for preview only (a stand-in for v8_lighting). The global render grade is on: camera white balance 3500 K (STYLE.md @0db415c). All albedos are at their true colours, with no pre-compensation.
