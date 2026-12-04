@@ -13,17 +13,17 @@ if ceil: ceil.hide_render = False
 sc.render.engine = 'CYCLES'; c.device = 'CPU'; c.samples = int(os.environ.get('SPP', 64)); c.use_adaptive_sampling = True
 c.use_denoising = True; c.denoiser = 'OPENIMAGEDENOISE'
 c.max_bounces = 8; c.diffuse_bounces = 4; c.glossy_bounces = 4; c.sample_clamp_indirect = 10
-sc.render.resolution_x, sc.render.resolution_y, sc.render.resolution_percentage = 1280, 800, 100
+sc.render.resolution_x, sc.render.resolution_y, sc.render.resolution_percentage = 1280, 800, int(os.environ.get('PCT', 100))
 sc.render.image_settings.file_format = 'JPEG'; sc.render.image_settings.quality = 90
 sc.render.use_compositing = False
 cam = bpy.data.objects.new('v8prev cam', bpy.data.cameras.new('v8prev cam')); sc.collection.objects.link(cam); sc.camera = cam
 cam.data.sensor_width = 36; cam.data.clip_start = 0.05
-VIEWS = {   # (camera, look-at, lens mm, shift_y): level cameras (straight verticals), 1.45-1.55 m eye height, 24-28 mm
+VIEWS = {   # (camera, look-at, lens mm, shift_y): level cameras (straight verticals), 1.45-1.55 m eye height, 24 mm
     'door_view':      ((-4.20, -0.12, 1.50), (-6.6, 2.6), 24, 0.0),
-    'crib_wall':      ((-6.82, 0.95, 1.50), (-4.9, 2.95), 24, -0.03),
-    'joinery':        ((-7.30, 1.85, 1.45), (-3.8, 1.85), 24, 0.03),
-    'glider_corner':  ((-4.85, 2.55, 1.50), (-7.1, 0.25), 24, -0.11),
-    'daybed':         ((-4.95, 2.50, 1.40), (-5.75, -0.3), 24, -0.16),
+    'crib_wall':      ((-4.85, 2.40, 1.45), (-5.75, 0.0), 24, -0.16),
+    'joinery':        ((-7.35, 2.62, 1.50), (-3.8, 2.55), 24, 0.04),
+    'glider_corner':  ((-6.97, 2.62, 1.42), (-7.10, 0.20), 24, -0.205),
+    'daybed':         ((-4.55, 0.75, 1.45), (-5.90, 2.60), 24, -0.14),
     'from_bath_door': ((-7.35, 2.80, 1.50), (-4.6, 0.6), 24, 0.06),
 }
 os.makedirs(out, exist_ok=True)

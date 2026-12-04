@@ -363,7 +363,7 @@ def wood(name, img_name, scale, tint=None, rough=0.5, fallback='#b08454'):
 
 
 def oak(): return wood('oak natural', 'oak_veneer_01_diff_2k.jpg', 1.2, tint=(1.0, 0.93, 0.80), rough=0.55)
-def walnut(): return wood('walnut', 'walnut_veneer_diff_2k.jpg', 1.4, tint=(1.15, 1.05, 0.95), rough=0.5, fallback='#5a3a24')
+def walnut(): return wood('walnut satin', 'walnut_veneer_diff_2k.jpg', 1.4, tint=(1.25, 1.10, 0.95), rough=0.38, fallback='#5a3a24')
 def brass():
     """shared 'Antique brass' (STYLE.md): warm brass with darker patina in noise-driven patches, varied roughness"""
     m = bpy.data.materials.get('Antique brass')
@@ -373,7 +373,7 @@ def brass():
     tc = nt.nodes.new('ShaderNodeTexCoord'); n = nt.nodes.new('ShaderNodeTexNoise'); n.inputs['Scale'].default_value = 18; n.inputs['Detail'].default_value = 6
     nt.links.new(tc.outputs['Object'], n.inputs['Vector'])
     ramp = nt.nodes.new('ShaderNodeValToRGB'); e = ramp.color_ramp.elements
-    e[0].position = 0.38; e[0].color = (*srgb('#6e5528'), 1); e[1].position = 0.62; e[1].color = (*srgb('#b8924c'), 1)
+    e[0].position = 0.30; e[0].color = (*srgb('#8c6c36'), 1); e[1].position = 0.70; e[1].color = (*srgb('#cfa75e'), 1)
     nt.links.new(n.outputs['Fac'], ramp.inputs['Fac']); nt.links.new(ramp.outputs['Color'], p.inputs['Base Color'])
     rr = nt.nodes.new('ShaderNodeMapRange'); rr.inputs['To Min'].default_value = 0.48; rr.inputs['To Max'].default_value = 0.28
     nt.links.new(n.outputs['Fac'], rr.inputs['Value']); nt.links.new(rr.outputs['Result'], p.inputs['Roughness'])
@@ -476,18 +476,47 @@ def _intervals(wall, zlo, zhi):
     return out
 
 
+def knob(name, p, parent, out=(-1, 0, 0), d=0.028):
+    """antique-brass mushroom knob, diameter d, standing off a face at p in direction `out`"""
+    br = brass(); o = Vector(out); R = new_root(name); R.parent = parent
+    R.matrix_basis = Matrix.Translation(p) @ o.to_track_quat('Z', 'Y').to_matrix().to_4x4()
+    cyl(name + ' rose', d * 0.36, 0.003, (0, 0, 0.0015), br, R, segs=24, bevel=0.001)
+    cyl(name + ' stem', d * 0.2, 0.014, (0, 0, 0.010), br, R, r_top=d * 0.16, segs=20)
+    sphere(name + ' cap', d / 2, (0, 0, 0.017 + d * 0.16), br, R, scale=(1, 1, 0.62), segs=24)
+    return R
+
+
+def rail(name, wall, s0, s1, prof, material, parent):
+    """moulding along a wall from s0 to s1; prof = [(d off the wall, z), ...] (closed by the wall), ends capped square"""
+    bm = bmesh.new(); rings = []
+    for s in (s0, s1):
+        rings.append([bm.verts.new((*_wall_pt(wall, s, d), z)) for d, z in prof])
+    n = len(prof)
+    for j in range(n): bm.faces.new((rings[0][j], rings[0][(j + 1) % n], rings[1][(j + 1) % n], rings[1][j]))
+    bm.faces.new(rings[0]); bm.faces.new(list(reversed(rings[1])))
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    return obj_from_bm(name, bm, material, parent, smooth=False)
+
+
+OGEE = [(0.0, 0.905), (0.016, 0.905), (0.016, 0.912), (0.022, 0.912), (0.029, 0.916), (0.035, 0.922), (0.039, 0.930), (0.040, 0.939),
+        (0.038, 0.946), (0.033, 0.951), (0.028, 0.955), (0.026, 0.960), (0.026, DADO), (0.0, DADO)]
+BASE = [(0.0, 0.0), (0.024, 0.0), (0.024, 0.097), (0.021, 0.100), (0.0, 0.100)]
+CASING = 0.07                                    # teak architrave width at the passage door
+
+
 def make_walls():
     R = new_root('Wall treatment')
-    mural_img = image(os.path.join(HERE, 'v8_nursery_mural.png'), 'v8_nursery_mural.png')
-    mm = img_mat('mural', mural_img, rough=0.85, uv=True, bump=0.04)
-    sg = sage(); cap_m = sg
+    swap = os.path.join(HERE, 'v8_nursery_mural.png')          # drop-in replacement (u = wall-chain metres, z 0.90..2.90)
+    mpath = swap if os.path.exists(swap) else os.path.join(HERE, 'v8_nursery_mural.jpg')
+    mural_img = image(mpath, os.path.basename(mpath))
+    mm = img_mat('mural', mural_img, rough=0.8, uv=True, bump=0.03)
+    sg = sage()
     plaster = get_mat('Plaster Paint Bedroom 1', mat('plaster cream', '#efe7d8', rough=0.9))
-    # backing boxes on the north wall west of the old paper slab (x -7.869..-7.052) so the 27 mm step reads as a solid reveal
+    teakm = wood('teak architrave', 'teak_veneer_diff_2k.jpg', 1.3, tint=(0.95, 0.80, 0.66), rough=0.45, fallback='#8a5a30')
     for nm, (a, b, za, zb) in (('left', (X0, -7.838, 0.0, CEIL)), ('over door', (-7.838, -7.073, 2.1, CEIL)), ('jamb', (-7.073, -7.052, 0.0, CEIL))):
         box(f'North backing {nm}', (b - a, Y1 - YN, zb - za), ((a + b) / 2, (YN + Y1) / 2, (za + zb) / 2), plaster, R, bevel=0.0)
     for wall in WALLS:
         name, (ox, oy), (dx, dy), (nx, ny), L, u0, holes = wall
-        # mural plane 3 mm proud, from the dado cap to under the crown
         for k, (a, b, z0, z1) in enumerate(_intervals(wall, DADO - 0.01, 2.80)):
             bm = bmesh.new(); uvl = bm.loops.layers.uv.verify(); vs = []
             for s, z in ((a, z0), (b, z0), (b, z1), (a, z1)):
@@ -496,187 +525,214 @@ def make_walls():
             if f.normal.dot(Vector((nx, ny, 0))) < 0: f.normal_flip()
             for l in f.loops: l[uvl].uv = next(uv for v, uv in vs if v == l.vert)
             obj_from_bm(f'Mural {name}{k}', bm, mm, R, smooth=False)
-        # wainscot: 14 mm panel, cap rail, picture-frame mouldings per bay
-        for k, (a, b, z0, z1) in enumerate(_intervals(wall, 0.0, DADO)):
+        # wainscot runs stop at the casing on the passage door, at the lining on the other openings
+        cas = [(a - CASING, b + CASING, h) for a, b, h in holes] if name == 'S' else holes
+        w2 = (name, (ox, oy), (dx, dy), (nx, ny), L, u0, cas)
+        for k, (a, b, z0, z1) in enumerate(_intervals(w2, 0.0, DADO)):
             if z0 > 0.0: continue
-            ln = b - a; mid = (a + b) / 2; cx, cy = _wall_pt(wall, mid, 0.007)
+            ln = b - a; mid = (a + b) / 2
             def wbox(nm_, along, depth, zlo, zhi, s_mid, off, bev=0.002, material=sg):
                 x, y = _wall_pt(wall, s_mid, off)
                 size = (along, depth, zhi - zlo) if dy == 0 else (depth, along, zhi - zlo)
                 return box(nm_, size, (x, y, (zlo + zhi) / 2), material, R, bevel=bev)
-            wbox(f'Wainscot panel {name}{k}', ln, 0.014, 0.0, DADO - 0.04, mid, 0.007, 0.0)
-            wbox(f'Wainscot cap {name}{k}', ln, 0.032, DADO - 0.045, DADO, mid, 0.016, 0.006, cap_m)
-            wbox(f'Wainscot base rail {name}{k}', ln, 0.024, 0.0, 0.105, mid, 0.012, 0.003, cap_m)
-            wbox(f'Wainscot base bead {name}{k}', ln, 0.03, 0.105, 0.115, mid, 0.015, 0.003, cap_m)
-            wbox(f'Wainscot bead {name}{k}', ln, 0.022, DADO - 0.07, DADO - 0.045, mid, 0.011, 0.004, cap_m)
+            wbox(f'Wainscot panel {name}{k}', ln, 0.014, 0.106, 0.905, mid, 0.007, 0.0)
+            rail(f'Wainscot ogee cap {name}{k}', wall, a, b, OGEE, sg, R)
+            rail(f'Wainscot base rail {name}{k}', wall, a, b, BASE, sg, R)
             nb = max(1, round((ln - 0.1) / 0.8)); bw = (ln - 0.10 * (nb + 1)) / nb
             if bw < 0.18: continue
             for j in range(nb):
-                s0 = a + 0.10 + j * (bw + 0.10); s1 = s0 + bw; zl, zh = 0.20, DADO - 0.16; t = 0.018
-                wbox(f'Wainscot frame {name}{k}.{j} b', bw, 0.01, zl, zl + t, (s0 + s1) / 2, 0.019)
-                wbox(f'Wainscot frame {name}{k}.{j} t', bw, 0.01, zh - t, zh, (s0 + s1) / 2, 0.019)
-                wbox(f'Wainscot frame {name}{k}.{j} l', t, 0.01, zl + t, zh - t, s0 + t / 2, 0.019)
-                wbox(f'Wainscot frame {name}{k}.{j} r', t, 0.01, zl + t, zh - t, s1 - t / 2, 0.019)
+                s0 = a + 0.10 + j * (bw + 0.10); s1 = s0 + bw; zl, zh = 0.21, 0.80; t = 0.018
+                wbox(f'Wainscot frame {name}{k}.{j} b', bw, 0.01, zl, zl + t, (s0 + s1) / 2, 0.019, 0.003)
+                wbox(f'Wainscot frame {name}{k}.{j} t', bw, 0.01, zh - t, zh, (s0 + s1) / 2, 0.019, 0.003)
+                wbox(f'Wainscot frame {name}{k}.{j} l', t, 0.01, zl + t, zh - t, s0 + t / 2, 0.019, 0.003)
+                wbox(f'Wainscot frame {name}{k}.{j} r', t, 0.01, zl + t, zh - t, s1 - t / 2, 0.019, 0.003)
+        if name == 'S':        # teak architrave round the passage opening (covers the plaster edge where mural + wainscot stop)
+            for a, b, h in holes:
+                for nm2, (s0, s1, z0, z1) in (('L', (a - CASING, a, 0.0, h + CASING)), ('R', (b, b + CASING, 0.0, h + CASING)), ('head', (a, b, h, h + CASING))):
+                    x, y = _wall_pt(wall, (s0 + s1) / 2, 0.010)
+                    box(f'Passage architrave {nm2}', (s1 - s0, 0.020, z1 - z0), (x, y, (z0 + z1) / 2), teakm, R, bevel=0.003)
     make_crown(R)
     return R
 
 
 def make_crown(R):
-    """gilded-ochre cove crown swept round the room polygon (joinery front included); mitres come from offsetting each vertex"""
+    """matte painted ochre stepped cove crown (170 mm drop, three fillets) swept round the room, joinery and window wall included"""
     poly = [(X0, YN), (X0, Y0), (X1, Y0), (X1, JY), (JX, JY), (JX, YN)]
-    prof = [(0.0, 2.73), (0.016, 2.73), (0.016, 2.745), (0.028, 2.755)]
-    for i in range(1, 9):   # cove: quarter circle from (0.028, 2.755) to (0.118, 2.845)
-        a = math.pi / 2 * i / 8; prof.append((0.028 + 0.09 * (1 - math.cos(a)) , 2.755 + 0.09 * math.sin(a)))
-    prof += [(0.118, 2.86), (0.13, 2.865), (0.13, 2.885), (0.122, 2.895), (0.122, CEIL), (0.0, CEIL)]
+    prof = [(0.0, 2.73), (0.012, 2.73), (0.012, 2.742), (0.022, 2.742), (0.022, 2.752)]
+    for i in range(1, 11):
+        a = math.pi / 2 * i / 10; prof.append((0.022 + 0.080 * (1 - math.cos(a)), 2.752 + 0.080 * math.sin(a)))
+    prof += [(0.102, 2.845), (0.112, 2.845), (0.112, 2.862), (0.122, 2.862), (0.122, 2.884), (0.117, 2.890), (0.117, CEIL), (0.0, CEIL)]
     n = len(poly); norms = []
     for i in range(n):
         (ax, ay), (bx, by) = poly[i], poly[(i + 1) % n]; d = Vector((bx - ax, by - ay)).normalized(); norms.append(Vector((-d.y, d.x)))
     bm = bmesh.new(); rings = []
     for i in range(n):
-        n0, n1 = norms[i - 1], norms[i]; v = Vector(poly[i]); ring = []
-        for d, z in prof:
-            off = (n0 + n1) * d if abs(n0.dot(n1)) < 0.5 else n1 * d
-            ring.append(bm.verts.new((v.x + off.x, v.y + off.y, z)))
-        rings.append(ring)
+        n0, n1 = norms[i - 1], norms[i]; v = Vector(poly[i])
+        rings.append([bm.verts.new((v.x + ((n0 + n1) * d).x, v.y + ((n0 + n1) * d).y, z)) for d, z in prof])
     m = len(prof)
     for i in range(n):
         a_, b_ = rings[i], rings[(i + 1) % n]
         for j in range(m): bm.faces.new((a_[j], a_[(j + 1) % m], b_[(j + 1) % m], b_[j]))
     bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
-    gold = mat('crown gilded ochre', '#d8b25a', rough=0.42, metallic=0.12, noise_var=0.06)
-    obj_from_bm('Crown moulding', bm, gold, R, smooth=False)
+    ochre = bpy.data.materials.get(PFX + 'crown ochre paint') or mat('crown ochre paint', '#c9a24a', rough=0.6, noise_var=0.03)
+    obj_from_bm('Crown moulding', bm, ochre, R, smooth=False)
 
 
-# ---------------------------------------------------------------- joinery
+def pillow(name, w, h, t, material, parent, crease=0.0, sag=0.0, nu=22, nv=16, piping=None):
+    """soft pillow in the local XZ plane (w along x, h along z, thickness t along y); crease = centre dip, sag = top droop"""
+    bm = bmesh.new(); front, back = {}, {}
+    def pos(i, j, side):
+        u = -1 + 2 * i / nu; v = -1 + 2 * j / nv
+        f = max(0.0, (1 - abs(u) ** 6)) ** 0.5 * max(0.0, (1 - abs(v) ** 6)) ** 0.5
+        y = side * t / 2 * f * (1 - crease * math.exp(-(u / 0.12) ** 2) * (1 - v * v))
+        x = u * w / 2 * (1 - 0.05 * (1 - v * v)); z = v * h / 2 - sag * (1 - u * u) * max(0.0, v) ** 2
+        return (x, y, z)
+    border = lambda i, j: i in (0, nu) or j in (0, nv)
+    for i in range(nu + 1):
+        for j in range(nv + 1):
+            front[i, j] = bm.verts.new(pos(i, j, -1))
+            back[i, j] = front[i, j] if border(i, j) else bm.verts.new(pos(i, j, 1))
+    for i in range(nu):
+        for j in range(nv):
+            bm.faces.new((front[i, j], front[i + 1, j], front[i + 1, j + 1], front[i, j + 1]))
+            bm.faces.new((back[i, j + 1], back[i + 1, j + 1], back[i + 1, j], back[i, j]))
+    bmesh.ops.remove_doubles(bm, verts=bm.verts, dist=1e-6); bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    o = obj_from_bm(name, bm, material, parent)
+    if piping:
+        pts = [pos(i, 0, 0) for i in range(nu + 1)] + [pos(nu, j, 0) for j in range(1, nv + 1)] + [pos(i, nv, 0) for i in range(nu - 1, -1, -1)] + [pos(0, j, 0) for j in range(nv - 1, -1, -1)]
+        p = tube(name + ' piping', pts, 0.0045, piping, parent, m=8)
+        return o, p
+    return o, None
+
+
 def make_joinery():
-    R = new_root('Sage joinery'); sg = sage(); br = brass(); cream = mat('niche cream', '#efe6d4', rough=0.7)
-    dark = mat('joinery plinth', '#7f8c78', rough=0.6)
-    xb, xf, xd = X1, JX + 0.02, JX                      # back, carcass front, door face
+    R = new_root('Sage joinery'); sg = sage(); cream = mat('niche cream', '#efe6d4', rough=0.7)
+    dark = mat('joinery plinth', '#8a9883', rough=0.6)
+    xb, xf, xd = X1, JX + 0.02, JX
     A, B, C_ = (JY, 1.36), (1.36, 2.26), (2.26, YN)
     zt = CEIL
     def bx(nm, x0, x1, y0, y1, z0, z1, m_=sg, bev=0.002):
         return box(nm, (x1 - x0, y1 - y0, z1 - z0), ((x0 + x1) / 2, (y0 + y1) / 2, (z0 + z1) / 2), m_, R, bevel=bev)
     bx('plinth', xf + 0.04, xb, JY + 0.01, YN, FZ, 0.09, dark, 0.0)
-    for nm, (y0, y1) in (('A', A), ('C', C_)):
-        bx(f'carcass {nm}', xf, xb, y0, y1, 0.09, zt, sg, 0.0025)
+    for nm, (y0, y1) in (('A', A), ('C', C_)): bx(f'carcass {nm}', xf, xb, y0, y1, 0.09, zt, sg, 0.0025)
     bx('carcass B low', xf, xb, B[0], B[1], 0.09, 0.86, sg, 0.0025)
     bx('carcass B top', xf, xb, B[0], B[1], 2.62, zt, sg, 0.0025)
     bx('niche back', xb - 0.05, xb, B[0], B[1], 0.86, 2.62, cream, 0.0)
     bx('niche side L', xf, xb - 0.05, B[0], B[0] + 0.02, 0.86, 2.62, cream, 0.0)
     bx('niche side R', xf, xb - 0.05, B[1] - 0.02, B[1], 0.86, 2.62, cream, 0.0)
     bx('niche ceiling', xf, xb - 0.05, B[0], B[1], 2.60, 2.62, cream, 0.0)
-    bx('counter', JX - 0.02, xb, JY, YN, 0.86, 0.90, sg, 0.006)
+    bx('counter', JX - 0.02, xb, JY, YN, 0.86, 0.90, sg, 0.004)
     bx('side panel', JX - 0.01, xb, JY - 0.012, JY, 0.09, zt, sg, 0.0025)
-    # side panel picture frame (visible from the bedroom door)
     for nm, (a, b, za, zb) in (('b', (JX + 0.08, X1 - 0.08, 0.30, 0.318)), ('t', (JX + 0.08, X1 - 0.08, 2.45, 2.468)),
                                ('l', (JX + 0.08, JX + 0.098, 0.318, 2.45)), ('r', (X1 - 0.098, X1 - 0.08, 0.318, 2.45))):
         bx(f'side frame {nm}', a, b, JY - 0.022, JY - 0.012, za, zb, sg, 0.002)
-    # drawers (2 per bay) and knobs
     for nm, (y0, y1) in (('A', A), ('B', B), ('C', C_)):
         for j, (za, zb) in enumerate(((0.10, 0.465), (0.485, 0.845))):
-            bx(f'drawer {nm}{j}', xd, xf, y0 + 0.012, y1 - 0.012, za, zb, sg, 0.004)
+            bx(f'drawer {nm}{j}', xd, xf, y0 + 0.012, y1 - 0.012, za, zb, sg, 0.003)
             for kk in ((0.5,) if (y1 - y0) < 0.85 else (0.3, 0.7)):
-                cyl(f'drawer knob {nm}{j}.{kk}', 0.016, 0.03, (xd - 0.012, y0 + (y1 - y0) * kk, (za + zb) / 2), br, R, axis='X', segs=16, bevel=0.005)
+                knob(f'drawer knob {nm}{j}.{kk}', Vector((xd - 0.010, y0 + (y1 - y0) * kk, (za + zb) / 2)), R)
             for nm2, (a, b, c, d) in (('b', (y0 + 0.08, y1 - 0.08, za + 0.06, za + 0.074)), ('t', (y0 + 0.08, y1 - 0.08, zb - 0.074, zb - 0.06)),
                                       ('l', (y0 + 0.08, y0 + 0.094, za + 0.074, zb - 0.074)), ('r', (y1 - 0.094, y1 - 0.08, za + 0.074, zb - 0.074))):
                 bx(f'drawer frame {nm}{j}{nm2}', xd - 0.008, xd, a, b, c, d, sg, 0.002)
-    # tall doors A and C with panel mouldings and a knob on the niche side
     for nm, (y0, y1), ky in (('A', A, A[1] - 0.07), ('C', C_, C_[0] + 0.07)):
         za, zb = 0.92, 2.72
-        bx(f'door {nm}', xd, xf, y0 + 0.012, y1 - 0.012, za, zb, sg, 0.004)
+        bx(f'door {nm}', xd, xf, y0 + 0.012, y1 - 0.012, za, zb, sg, 0.003)
         for pz0, pz1 in ((za + 0.10, za + 0.95), (za + 1.05, zb - 0.10)):
             for nm2, (a, b, c, d) in (('b', (y0 + 0.09, y1 - 0.09, pz0, pz0 + 0.018)), ('t', (y0 + 0.09, y1 - 0.09, pz1 - 0.018, pz1)),
                                       ('l', (y0 + 0.09, y0 + 0.108, pz0 + 0.018, pz1 - 0.018)), ('r', (y1 - 0.108, y1 - 0.09, pz0 + 0.018, pz1 - 0.018))):
                 bx(f'door frame {nm}{pz0:.2f}{nm2}', xd - 0.01, xd, a, b, c, d, sg, 0.002)
-        cyl(f'door knob {nm}', 0.018, 0.032, (xd - 0.013, ky, 1.30), br, R, axis='X', segs=16, bevel=0.006)
-    # niche fascia with the arch: pillars + spandrel (prism in the y-z plane)
+        knob(f'door knob {nm}', Vector((xd - 0.010, ky, 1.30)), R, d=0.030)
     ya, yb = B[0], B[1]; r = 0.37; yc = (ya + yb) / 2; zs = 2.18
     bx('niche pillar L', xd, xf, ya, yc - r, 0.90, zs, sg, 0.002)
     bx('niche pillar R', xd, xf, yc + r, yb, 0.90, zs, sg, 0.002)
     span = [(ya, zs), (ya, zt), (yb, zt), (yb, zs)] + [(yc + r * math.cos(a), zs + r * math.sin(a)) for a in [math.pi * i / 32 for i in range(33)]]
     prism('niche arch spandrel', span, xd, xf, sg, R)
-    # arch soffit (inside of the arch, the depth of the fascia + carcass front) and a fine bead round the opening
     arc = [(xd - 0.004, yc + (r - 0.006) * math.cos(a), zs + (r - 0.006) * math.sin(a)) for a in [math.pi * i / 40 for i in range(41)]]
     tube('niche arch bead', [(xd - 0.004, yc + r - 0.006, 0.90)] + arc + [(xd - 0.004, yc - r + 0.006, 0.90)], 0.008, sg, R, m=8)
-    # shelves + LED strips + soft area lights
-    led = mat('LED strip', '#ffe2b8', rough=0.5); P = _P(led)
-    if 'Emission Color' in P.inputs: P.inputs['Emission Color'].default_value = (*WARM, 1); P.inputs['Emission Strength'].default_value = 3.0
+    # sage shelves with a 25 mm nosing; LED in a routed channel behind a 10 mm lip, opal diffuser facing down (even wash, no streak)
+    opal = mat('LED opal diffuser', '#fff1dc', rough=0.5); P = _P(opal)
+    if 'Emission Color' in P.inputs: P.inputs['Emission Color'].default_value = (*WARM, 1); P.inputs['Emission Strength'].default_value = 1.2
     for k, z in enumerate((1.30, 1.70, 2.10)):
-        bx(f'niche shelf {k}', xf - 0.005, xb - 0.05, ya + 0.02, yb - 0.02, z - 0.015, z + 0.015, cream, 0.003)
-        bx(f'niche shelf lip {k}', xf - 0.005, xf + 0.012, ya + 0.02, yb - 0.02, z - 0.040, z - 0.015, cream, 0.002)
-        bx(f'niche LED diffuser {k}', xf + 0.014, xf + 0.030, ya + 0.04, yb - 0.04, z - 0.022, z - 0.015, led, 0.0)
-    bx('niche top lip', xf - 0.005, xf + 0.012, ya + 0.02, yb - 0.02, 2.565, 2.60, cream, 0.002)
-    bx('niche LED diffuser top', xf + 0.014, xf + 0.030, ya + 0.04, yb - 0.04, 2.593, 2.60, led, 0.0)
-    for k, z in enumerate((1.28, 1.68, 2.08, 2.585)):
-        ld = bpy.data.lights.new(f'{PFX}niche light {k}', 'AREA'); ld.shape = 'RECTANGLE'; ld.size = 0.45; ld.size_y = 0.2
-        ld.energy = 3.0; ld.color = WARM
-        lo = bpy.data.objects.new(f'{PFX}niche light {k}', ld); _link(lo); lo.parent = R; lo.location = (xf + 0.12, yc, z); LOG['created'].append(lo.name)
-    # contents: basket on the counter, teddy, trailing plant, bunny + books
+        bx(f'niche shelf {k}', xf + 0.01, xb - 0.05, ya + 0.02, yb - 0.02, z - 0.015, z + 0.010, sg, 0.002)
+        bx(f'niche shelf nosing {k}', xf - 0.006, xf + 0.012, ya + 0.02, yb - 0.02, z - 0.025, z + 0.010, sg, 0.003)
+        bx(f'niche LED channel {k}', xf + 0.012, xf + 0.032, ya + 0.04, yb - 0.04, z - 0.020, z - 0.015, opal, 0.0)
+    bx('niche top nosing', xf - 0.006, xf + 0.012, ya + 0.02, yb - 0.02, 2.575, 2.60, sg, 0.003)
+    bx('niche LED channel top', xf + 0.012, xf + 0.032, ya + 0.04, yb - 0.04, 2.595, 2.60, opal, 0.0)
+    for k, z in enumerate((1.275, 1.675, 2.075, 2.59)):
+        ld = bpy.data.lights.new(f'{PFX}niche wash {k}', 'AREA'); ld.shape = 'RECTANGLE'; ld.size = 0.40; ld.size_y = 0.78
+        ld.energy = 5.0; ld.color = WARM
+        lo = bpy.data.objects.new(f'{PFX}niche wash {k}', ld); _link(lo); lo.parent = R; lo.location = ((xf + xb - 0.05) / 2, yc, z)
+        try: lo.visible_camera = False; lo.visible_glossy = False
+        except Exception: pass
+        LOG['created'].append(lo.name)
     make_basket('Niche basket', R, (-3.84, yc, 0.90), 0.40, 0.30, 0.21, '#b08b58', handles=True, fill=[('toy', '#efe6d6'), ('roll', '#d8a99a')])
-    t = new_root('Niche teddy'); t.parent = R; place(t, (-3.86, yc, 1.315), -math.pi / 2); make_bear(t, (0, 0, 0), 1.1, '#c9a27c')
+    t = new_root('Niche teddy'); t.parent = R; place(t, (-3.86, yc, 1.31), -math.pi / 2); make_bear(t, (0, 0, 0), 1.1, '#c9a27c')
     pot = mat('pot cream', '#e9e0d0', rough=0.5)
-    cyl('Niche plant pot', 0.075, 0.13, (-3.82, yc + 0.18, 1.715 + 0.065), pot, R, r_top=0.085, segs=32, bevel=0.006)
+    cyl('Niche plant pot', 0.075, 0.13, (-3.82, yc + 0.18, 1.71 + 0.065), pot, R, r_top=0.085, segs=32, bevel=0.006)
     leafm = mat('trailing leaf', '#5f7a45', rough=0.5); rnd = random.Random(4)
-    for k in range(12):    # trailing stems over the shelf edge
-        a = (k / 12 - 0.5) * 1.8; p0 = Vector((-3.82, yc + 0.18, 1.84)); ln = rnd.uniform(0.10, 0.30)
+    for k in range(12):
+        a = (k / 12 - 0.5) * 1.8; p0 = Vector((-3.82, yc + 0.18, 1.835)); ln = rnd.uniform(0.10, 0.30)
         pts = [p0 + Vector((-0.06 * math.cos(a) * i - (0.0 if i < 3 else 0.02 * (i - 2)), 0.06 * math.sin(a) * i, 0.02 * i if i < 2 else 0.04 - 0.05 * (i - 2) ** 1.25)) for i in range(int(ln / 0.06) + 3)]
-        pts = [Vector((max(p.x, xd + 0.015) if p.z < 1.715 else max(p.x, xf + 0.02), p.y, p.z)) for p in pts]
+        pts = [Vector((max(p.x, xd + 0.015) if p.z < 1.71 else max(p.x, xf + 0.02), p.y, p.z)) for p in pts]
         tube(f'Niche plant stem {k}', pts, 0.0025, leafm, R, m=5)
         for j, p in enumerate(pts[1:]):
             sphere(f'Niche plant leaf {k}.{j}', 0.026, (p.x, p.y + rnd.uniform(-0.015, 0.015), p.z), leafm, R, scale=(1, 0.35, 0.8), segs=10)
-    b2 = new_root('Niche bunny'); b2.parent = R; place(b2, (-3.86, yc - 0.15, 2.115), -math.pi / 2); make_bunny(b2, (0, 0, 0), 1.0, '#efe6d6')
-    book_cols = ['#a9b796', '#d8a99a', '#e8dfcf', '#d6b25e']
-    for k, c in enumerate(book_cols):
-        h = 0.20 + 0.015 * (k % 2)
-        box(f'Niche book {k}', (0.17, 0.022, h), (-3.83, yc + 0.12 + k * 0.026, 2.115 + h / 2), mat('book ' + c, c, rough=0.7), R, bevel=0.002)
+    b2 = new_root('Niche bunny'); b2.parent = R; place(b2, (-3.86, yc - 0.15, 2.11), -math.pi / 2); make_bunny(b2, (0, 0, 0), 1.0, '#efe6d6')
+    for k, (c, h) in enumerate((('#a9b796', 0.21), ('#d8a99a', 0.19), ('#e8dfcf', 0.23))):
+        box(f'Niche book {k}', (0.16 + 0.01 * k, 0.024, h), (-3.83, yc + 0.12 + k * 0.028, 2.11 + h / 2), mat('book ' + c, c, rough=0.7), R, bevel=0.002)
     return R
 
 
-# ---------------------------------------------------------------- furniture
 def make_crib(loc, yaw):
-    """oak crib 1.40 x 0.78: arched long-side rails (1.06 m at the centre), slatted, under-drawer; origin floor centre, front -Y"""
-    R = new_root('Crib', loc, yaw); T = oak(); br = brass(); W, D, ps = 1.40, 0.78, 0.06
+    """oak crib 1.40 x 0.78: arched long-side rails (1.06 m at the centre), slatted, under-drawer, fitted sheet, muslin over the rail"""
+    R = new_root('Crib', loc, yaw); T = oak(); W, D, ps = 1.40, 0.78, 0.06
     def arch_z(x): return 0.93 + 0.13 * math.cos(math.pi * x / (W - ps)) ** 1.5 if abs(x) < (W - ps) / 2 else 0.93
     for sx in (-1, 1):
         for sy in (-1, 1):
-            box(f'Crib post {sx:+d}{sy:+d}', (ps, ps, 0.97), (sx * (W - ps) / 2, sy * (D - ps) / 2, 0.485), T, R, bevel=0.01)
+            box(f'Crib post {sx:+d}{sy:+d}', (ps, ps, 0.97), (sx * (W - ps) / 2, sy * (D - ps) / 2, 0.485), T, R, bevel=0.008)
             sphere(f'Crib post cap {sx:+d}{sy:+d}', 0.034, (sx * (W - ps) / 2, sy * (D - ps) / 2, 0.975), T, R, scale=(1, 1, 0.55))
     xs = [-(W - ps) / 2 + (W - ps) * i / 30 for i in range(31)]
     for sy in (-1, 1):
         y = sy * (D - ps) / 2
         tube(f'Crib arched rail {sy:+d}', [(x, y, arch_z(x)) for x in xs], 0.024, T, R, m=12)
-        box(f'Crib bottom rail {sy:+d}', (W - ps, 0.045, 0.06), (0, y, 0.30), T, R, bevel=0.006)
+        box(f'Crib bottom rail {sy:+d}', (W - ps, 0.045, 0.06), (0, y, 0.30), T, R, bevel=0.004)
     for sx in (-1, 1):
-        box(f'Crib end top rail {sx:+d}', (0.045, D - ps, 0.06), (sx * (W - ps) / 2, 0, 0.90), T, R, bevel=0.008)
-        box(f'Crib end bottom rail {sx:+d}', (0.045, D - ps, 0.06), (sx * (W - ps) / 2, 0, 0.30), T, R, bevel=0.006)
+        box(f'Crib end top rail {sx:+d}', (0.045, D - ps, 0.06), (sx * (W - ps) / 2, 0, 0.90), T, R, bevel=0.005)
+        box(f'Crib end bottom rail {sx:+d}', (0.045, D - ps, 0.06), (sx * (W - ps) / 2, 0, 0.30), T, R, bevel=0.004)
     bm = bmesh.new()
     def slat(x, y, z0, z1):
         b2 = bmesh.new(); bmesh.ops.create_cube(b2, size=1.0); bmesh.ops.scale(b2, vec=(0.03, 0.022, z1 - z0), verts=b2.verts)
-        bmesh.ops.bevel(b2, geom=list(b2.edges), offset=0.006, segments=2, affect='EDGES', clamp_overlap=True)
+        bmesh.ops.bevel(b2, geom=list(b2.edges), offset=0.005, segments=2, affect='EDGES', clamp_overlap=True)
         bmesh.ops.translate(b2, vec=(x, y, (z0 + z1) / 2), verts=b2.verts); me = bpy.data.meshes.new('tmp'); b2.to_mesh(me); b2.free(); bm.from_mesh(me); bpy.data.meshes.remove(me)
-    n = 15
-    for i in range(n):
-        x = -(W - ps) / 2 + (W - ps) * (i + 0.5) / n
+    for i in range(15):
+        x = -(W - ps) / 2 + (W - ps) * (i + 0.5) / 15
         for sy in (-1, 1): slat(x, sy * (D - ps) / 2, 0.33, arch_z(x) - 0.01)
     for i in range(7):
         y = -(D - ps) / 2 + (D - ps) * (i + 0.5) / 7
         for sx in (-1, 1): slat(sx * (W - ps) / 2, y, 0.33, 0.87)
     obj_from_bm('Crib slats', bm, T, R)
-    # under-drawer
-    box('Crib drawer front', (W - ps - 0.02, 0.024, 0.19), (0, -(D - ps) / 2 - 0.004, 0.155), T, R, bevel=0.006)
-    box('Crib drawer back panel', (W - ps - 0.02, 0.02, 0.19), (0, (D - ps) / 2, 0.155), T, R, bevel=0.004)
+    box('Crib drawer front', (W - ps - 0.02, 0.024, 0.19), (0, -(D - ps) / 2 - 0.004, 0.155), T, R, bevel=0.004)
+    box('Crib drawer back panel', (W - ps - 0.02, 0.02, 0.19), (0, (D - ps) / 2, 0.155), T, R, bevel=0.003)
     box('Crib drawer box', (W - ps - 0.06, D - ps - 0.06, 0.15), (0, 0, 0.135), T, R, bevel=0.003)
-    for sx in (-0.3, 0.3): cyl(f'Crib drawer knob {sx:+.1f}', 0.016, 0.028, (sx, -(D - ps) / 2 - 0.03, 0.16), br, R, axis='Y', segs=16, bevel=0.005)
+    for sx in (-0.3, 0.3): knob(f'Crib drawer knob {sx:+.1f}', Vector((sx, -(D - ps) / 2 - 0.016, 0.16)), R, out=(0, -1, 0), d=0.026)
     box('Crib base', (W - ps - 0.02, D - ps - 0.02, 0.025), (0, 0, 0.3425), T, R, bevel=0.003)
-    sheet = mat('crib sheet', '#f4f0e8', rough=0.85, sheen=0.4, bump=(250, 0.12))
-    box('Crib mattress', (W - ps - 0.03, D - ps - 0.03, 0.13), (0, 0, 0.355 + 0.065), sheet, R, bevel=0.03, segs=3)
+    sheet = mat('crib fitted sheet', '#f5f1e9', rough=0.85, sheen=0.4, bump=(250, 0.12))
+    box('Crib mattress', (W - ps - 0.03, D - ps - 0.03, 0.13), (0, 0, 0.355 + 0.065), sheet, R, bevel=0.035, segs=4)
+    # folded muslin draped over the end top rail (inverted U section, extruded along y with a slight wave)
     muslin = mat('muslin blush', '#e7c7bd', rough=0.9, sheen=0.5, bump=(300, 0.2))
-    box('Crib folded blanket', (0.42, 0.30, 0.035), (0.34, 0.03, 0.485 + 0.0175), muslin, R, bevel=0.014, segs=3)
+    xr = (W - ps) / 2; sec = [(xr - 0.032, 0.70), (xr - 0.030, 0.86), (xr - 0.028, 0.925)] + \
+        [(xr + 0.034 * math.cos(a), 0.93 + 0.034 * math.sin(a)) for a in [math.pi - math.pi * i / 10 for i in range(11)]] + [(xr + 0.036, 0.88), (xr + 0.045, 0.74), (xr + 0.05, 0.64)]
+    bm = bmesh.new(); rows = []
+    for j in range(9):
+        y = -0.16 + 0.32 * j / 8; wob = 0.004 * math.sin(j * 1.7)
+        rows.append([bm.verts.new((x + wob * (1 if x > xr else -1), y, z)) for x, z in sec])
+    for a_, b_ in zip(rows, rows[1:]):
+        for i in range(len(sec) - 1): bm.faces.new((a_[i], a_[i + 1], b_[i + 1], b_[i]))
+    o = obj_from_bm('Crib muslin', bm, muslin, R); solidify_apply(o, 0.003, 0)
     return R
 
 
 def make_glider(loc, yaw):
-    """cream slipcovered glider armchair, 0.80 x 0.88 x 0.94; skirt to the floor, rolled arms, blush lumbar cushion; front -Y"""
     R = new_root('Glider armchair', loc, yaw); Lm = linen_cream(); W, D = 0.80, 0.88
     box('Glider skirted base', (W - 0.02, D - 0.04, 0.33), (0, 0.0, 0.015 + 0.165), Lm, R, bevel=0.03, segs=3)
     box('Glider skirt hem', (W, D - 0.02, 0.012), (0, 0.0, 0.012), Lm, R, bevel=0.004)
@@ -686,10 +742,10 @@ def make_glider(loc, yaw):
     for sx in (-1, 1):
         box(f'Glider arm {sx:+d}', (0.13, D - 0.06, 0.28), (sx * (W / 2 - 0.075), -0.01, 0.46), Lm, R, bevel=0.05, segs=4)
         cyl(f'Glider arm roll {sx:+d}', 0.068, D - 0.08, (sx * (W / 2 - 0.06), -0.02, 0.62), Lm, R, axis='Y', segs=32, bevel=0.03)
-    blush = mat('linen blush', '#e2b3ae', rough=0.85, sheen=0.5, bump=(300, 0.15))
-    box('Glider blush cushion', (0.42, 0.11, 0.27), (0, 0.15, 0.62), blush, R, bevel=0.05, segs=4, rot=Matrix.Rotation(math.radians(-12), 3, 'X'))
-    piping = mat('piping rose', '#a86f6f', rough=0.7)
-    tube('Glider cushion piping', [(-0.2, 0.093, 0.495), (0.2, 0.093, 0.495)], 0.005, piping, R, m=6)
+    blush = mat('linen blush', '#e2b3ae', rough=0.85, sheen=0.5, bump=(300, 0.15)); pip = mat('piping rose', '#9c6262', rough=0.7)
+    o, p = pillow('Glider lumbar', 0.50, 0.30, 0.13, blush, R, crease=0.35, piping=pip)
+    M = Matrix.Translation((0, 0.155, 0.635)) @ Matrix.Rotation(math.radians(-14), 4, 'X')
+    o.matrix_basis = M; p.matrix_basis = M
     return R
 
 
@@ -700,101 +756,147 @@ def make_ottoman(loc, yaw):
     return R
 
 
+def make_pitara(parent, loc, yaw):
+    """domed old-teak keepsake box ~300 x 200 x 180 with antique-brass corner straps, lid straps and hasp"""
+    old = wood('old teak', 'teak_veneer_diff_2k.jpg', 1.6, tint=(0.62, 0.48, 0.38), rough=0.55, fallback='#6b4423'); br = brass()
+    P = new_root('Antique pitara'); P.parent = parent; place(P, loc, yaw)
+    box('Pitara body', (0.30, 0.20, 0.12), (0, 0, 0.06), old, P, bevel=0.005)
+    box('Pitara lid band', (0.305, 0.205, 0.02), (0, 0, 0.13), old, P, bevel=0.004)
+    bm = bmesh.new(); prof = [(0.1025 * math.cos(a), 0.14 + 0.040 * math.sin(a)) for a in [math.pi * i / 16 for i in range(17)]]
+    rows = [[bm.verts.new((x, y, z)) for y, z in prof] for x in (-0.152, 0.152)]
+    for i in range(len(prof) - 1): bm.faces.new((rows[0][i], rows[0][i + 1], rows[1][i + 1], rows[1][i]))
+    bm.faces.new(rows[0]); bm.faces.new(list(reversed(rows[1]))); bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    obj_from_bm('Pitara dome lid', bm, old, P)
+    for sx in (-1, 1):
+        for sy in (-1, 1):
+            box(f'Pitara corner strap {sx:+d}{sy:+d}', (0.03, 0.03, 0.142), (sx * 0.142, sy * 0.092, 0.071), br, P, bevel=0.002)
+        tube(f'Pitara lid strap {sx:+d}', [(sx * 0.11, 0.104 * math.cos(a), 0.14 + 0.043 * math.sin(a)) for a in [math.pi * i / 16 for i in range(17)]], 0.004, br, P, m=6)
+    box('Pitara hasp', (0.03, 0.006, 0.06), (0, -0.104, 0.12), br, P, bevel=0.002)
+    cyl('Pitara lock', 0.012, 0.008, (0, -0.108, 0.085), br, P, axis='Y', segs=16)
+    return P
+
+
 def make_drum_table(loc):
     R = new_root('Blush drum table', loc); m = mat('blush lacquer', '#dcaea6', rough=0.35)
     cyl('Drum body', 0.19, 0.48, (0, 0, 0.24), m, R, segs=64, bevel=0.01)
     cyl('Drum top', 0.192, 0.02, (0, 0, 0.49), m, R, segs=64, bevel=0.008)
-    cer = mat('ceramic cream', '#f1ebe0', rough=0.35)
-    # the room's antique accent: an old carved teak pitara (keepsake box) with brass corners and hasp
-    old = get_mat('Wood #8a5a33', mat('old teak', '#6b4423', rough=0.55)); br = brass(); P0 = Vector((0.02, 0.02, 0.50))
-    pit = new_root('Antique pitara'); pit.parent = R; place(pit, P0, math.radians(18))
-    box('Pitara body', (0.20, 0.13, 0.075), (0, 0, 0.0375), old, pit, bevel=0.004)
-    box('Pitara lid', (0.21, 0.14, 0.03), (0, 0, 0.09), old, pit, bevel=0.006)
-    for i in range(5): box(f'Pitara carving {i}', (0.008, 0.002, 0.045), (-0.07 + i * 0.035, -0.066, 0.038), old, pit, bevel=0.001)
-    for sx in (-1, 1):
-        for sy in (-1, 1): box(f'Pitara corner {sx:+d}{sy:+d}', (0.022, 0.022, 0.104), (sx * 0.095, sy * 0.06, 0.052), br, pit, bevel=0.002)
-    box('Pitara hasp', (0.024, 0.004, 0.04), (0, -0.072, 0.075), br, pit, bevel=0.001)
+    make_pitara(R, (0.0, 0.0, 0.50), math.radians(-30))
     return R
 
 
 def make_daybed(loc, yaw):
-    """low walnut platform daybed 1.66 x 0.82, slim inset legs, cream linen mattress, long bolster, oatmeal knit cushion; front -Y"""
-    R = new_root('Daybed', loc, yaw); Wd = walnut(); Lm = linen_cream(); W, D = 1.56, 0.82
+    """walnut platform daybed after nursery-daybed-ref.jpg: 45 mm platform, 4 tapered 60 mm legs set in 120 mm, oatmeal linen
+    mattress (top ~420 mm), full-length 180 mm bolster against the wall, one chunky-knit ochre cushion; front -Y"""
+    R = new_root('Daybed', loc, yaw); Wd = walnut(); W, D = 1.85, 0.84
+    lin = bpy.data.materials.get(PFX + 'oatmeal linen weave')
+    if not lin:
+        lin = mat('oatmeal linen weave', '#d8cbb2', rough=0.92, sheen=0.4); nt = lin.node_tree; p = _P(lin); tc = nt.nodes.new('ShaderNodeTexCoord')
+        w1 = nt.nodes.new('ShaderNodeTexWave'); w1.wave_type = 'BANDS'; w1.bands_direction = 'X'; w1.inputs['Scale'].default_value = 420
+        w2 = nt.nodes.new('ShaderNodeTexWave'); w2.wave_type = 'BANDS'; w2.bands_direction = 'Y'; w2.inputs['Scale'].default_value = 420
+        for w_ in (w1, w2): w_.inputs['Distortion'].default_value = 1.5; nt.links.new(tc.outputs['Object'], w_.inputs['Vector'])
+        mx = nt.nodes.new('ShaderNodeMath'); mx.operation = 'MULTIPLY'; nt.links.new(w1.outputs['Fac'], mx.inputs[0]); nt.links.new(w2.outputs['Fac'], mx.inputs[1])
+        b = nt.nodes.new('ShaderNodeBump'); b.inputs['Strength'].default_value = 0.25; b.inputs['Distance'].default_value = 0.0008
+        nt.links.new(mx.outputs[0], b.inputs['Height']); nt.links.new(b.outputs['Normal'], p.inputs['Normal'])
     for sx in (-1, 1):
         for sy in (-1, 1):
-            box(f'Daybed leg {sx:+d}{sy:+d}', (0.04, 0.04, 0.16), (sx * (W / 2 - 0.16), sy * (D / 2 - 0.10), 0.08), Wd, R, bevel=0.004)
-    for sy in (-1, 1): box(f'Daybed side rail {sy:+d}', (W, 0.035, 0.085), (0, sy * (D / 2 - 0.0175), 0.2025), Wd, R, bevel=0.006)
-    for sx in (-1, 1): box(f'Daybed end rail {sx:+d}', (0.035, D - 0.07, 0.085), (sx * (W / 2 - 0.0175), 0, 0.2025), Wd, R, bevel=0.006)
-    box('Daybed deck', (W - 0.07, D - 0.07, 0.02), (0, 0, 0.215), Wd, R, bevel=0.002)
-    box('Daybed mattress', (W - 0.10, D - 0.08, 0.15), (0, -0.005, 0.225 + 0.075), Lm, R, bevel=0.05, segs=4)
-    cyl('Daybed bolster', 0.095, W - 0.26, (0.02, D / 2 - 0.15, 0.375 + 0.09), Lm, R, axis='X', segs=40, bevel=0.035)
-    knit = woven('oatmeal knit', '#c8b394', scale=160.0)
-    throw = mat('throw sage linen', '#9fae92', rough=0.95, sheen=0.5, bump=(380, 0.3))
-    box('Daybed folded throw', (0.36, D - 0.18, 0.045), (W / 2 - 0.29, -0.04, 0.375 + 0.0225), throw, R, bevel=0.021, segs=4,
-        rot=Matrix.Rotation(math.radians(4), 3, 'Z'))
-    box('Daybed knit cushion', (0.44, 0.15, 0.42), (-0.46, 0.13, 0.375 + 0.20), knit, R, bevel=0.07, segs=4, rot=Matrix.Rotation(math.radians(-14), 3, 'X') @ Matrix.Rotation(math.radians(8), 3, 'Z'))
+            bm = bmesh.new(); bmesh.ops.create_cone(bm, cap_ends=True, segments=4, radius1=0.032, radius2=0.042, depth=0.225)
+            bmesh.ops.rotate(bm, cent=(0, 0, 0), matrix=Matrix.Rotation(math.pi / 4, 3, 'Z'), verts=bm.verts)
+            bmesh.ops.bevel(bm, geom=[e for e in bm.edges], offset=0.002, segments=1, affect='EDGES', clamp_overlap=True)
+            bmesh.ops.translate(bm, vec=(sx * (W / 2 - 0.12), sy * (D / 2 - 0.10), 0.1125), verts=bm.verts)
+            obj_from_bm(f'Daybed leg {sx:+d}{sy:+d}', bm, Wd, R, smooth=False)
+    box('Daybed platform', (W, D, 0.045), (0, 0, 0.2475), Wd, R, bevel=0.002, segs=1)
+    box('Daybed mattress', (W - 0.06, D - 0.03, 0.15), (0, 0.015, 0.27 + 0.075), lin, R, bevel=0.045, segs=5)
+    cyl('Daybed bolster', 0.09, W - 0.10, (0, D / 2 - 0.105, 0.42 + 0.088), lin, R, axis='X', segs=48, bevel=0.035)
+    knit = bpy.data.materials.get(PFX + 'chunky knit ochre')
+    if not knit:
+        knit = mat('chunky knit ochre', '#c49a5c', rough=0.95, sheen=0.4); nt = knit.node_tree; p = _P(knit); tc = nt.nodes.new('ShaderNodeTexCoord')
+        v = nt.nodes.new('ShaderNodeTexVoronoi'); v.inputs['Scale'].default_value = 55
+        try: v.feature = 'SMOOTH_F1'
+        except Exception: pass
+        mp = nt.nodes.new('ShaderNodeMapping'); mp.inputs['Scale'].default_value = (1.0, 1.0, 0.55); nt.links.new(tc.outputs['Object'], mp.inputs['Vector']); nt.links.new(mp.outputs['Vector'], v.inputs['Vector'])
+        b = nt.nodes.new('ShaderNodeBump'); b.inputs['Strength'].default_value = 0.9; b.inputs['Distance'].default_value = 0.006
+        nt.links.new(v.outputs['Distance'], b.inputs['Height']); nt.links.new(b.outputs['Normal'], p.inputs['Normal'])
+        ramp = nt.nodes.new('ShaderNodeValToRGB'); ramp.color_ramp.elements[0].color = (*srgb('#8f6a3a'), 1); ramp.color_ramp.elements[1].color = (*srgb('#d2aa6c'), 1)
+        nt.links.new(v.outputs['Distance'], ramp.inputs['Fac']); nt.links.new(ramp.outputs['Color'], p.inputs['Base Color'])
+    o, _ = pillow('Daybed knit cushion', 0.45, 0.45, 0.16, knit, R, crease=0.15, sag=0.035)
+    o.matrix_basis = Matrix.Translation((-W / 2 + 0.40, D / 2 - 0.27, 0.42 + 0.215)) @ Matrix.Rotation(math.radians(6), 4, 'Y') @ Matrix.Rotation(math.radians(-16), 4, 'X')
     return R
 
 
 def make_sconce(wall_pt, normal, z):
-    """antique-brass wall sconce with a sage pleated shade; wall_pt = point on the mural face, normal = into the room"""
     nx, ny = normal; yaw = math.atan2(-nx, ny)
     R = new_root('Wall sconce', (wall_pt[0], wall_pt[1], z), yaw); br = brass()
-    # local +y = into the room
     cyl('Sconce backplate', 0.055, 0.012, (0, 0.006, 0), br, R, axis='Y', segs=32, bevel=0.003)
     tube('Sconce arm', [(0, 0.01, 0), (0, 0.08, 0.0), (0, 0.15, 0.04), (0, 0.17, 0.10)], 0.008, br, R, m=10)
     cyl('Sconce cup', 0.022, 0.04, (0, 0.17, 0.12), br, R, segs=24, bevel=0.004)
-    shade = mat('pleated sage shade', '#9fae92', rough=0.85, sheen=0.3)
-    pleated_shade('Sconce pleated shade', 0.115, 0.075, 0.17, 0.135, shade, R)
-    for o in [q for q in R.children if q.name.endswith('pleated shade')]: o.location = (0, 0.17, 0)
+    shade = mat('pleated sage shade', '#a3b39b', rough=0.85, sheen=0.3)
+    sh = pleated_shade('Sconce pleated shade', 0.115, 0.075, 0.17, 0.135, shade, R); sh.location = (0, 0.17, 0)
     sphere('Sconce bulb', 0.025, (0, 0.17, 0.19), get_mat('Lamp bulb', mat('bulb', '#fff0d8', rough=0.3)), R)
-    ld = bpy.data.lights.new(PFX + 'Sconce light', 'POINT'); ld.energy = 13.0; ld.shadow_soft_size = 0.04; ld.color = WARM
-    lo = bpy.data.objects.new(PFX + 'Sconce light', ld); _link(lo); lo.parent = R; lo.location = (0, 0.17, 0.20); LOG['created'].append(lo.name)
+    ld = bpy.data.lights.new(PFX + 'Sconce light', 'POINT'); ld.energy = 6.0; ld.shadow_soft_size = 0.10; ld.color = WARM
+    lo = bpy.data.objects.new(PFX + 'Sconce light', ld); _link(lo); lo.parent = R; lo.location = (0, 0.19, 0.20); LOG['created'].append(lo.name)
     return R
 
 
 def make_chandelier(loc):
-    """cream painted 5-arm chandelier with small pleated ivory shades, hanging from the ceiling at loc (x, y, ceiling z)"""
-    R = new_root('Chandelier', loc); paint = mat('chandelier cream paint', '#eee6d6', rough=0.4, metallic=0.1)
-    shade = get_mat('Lamp shade #f2eadb', mat('ivory shade', '#f2eadb', rough=0.85))
-    cyl('Chandelier canopy', 0.07, 0.03, (0, 0, -0.015), paint, R, r_top=0.05, segs=32, bevel=0.006)
-    cyl('Chandelier stem', 0.006, 0.50, (0, 0, -0.27), paint, R, segs=10)
-    ztop = -0.52; col = [(0.0, ztop), (0.03, ztop - 0.02), (0.045, ztop - 0.08), (0.02, ztop - 0.12), (0.06, ztop - 0.20), (0.06, ztop - 0.24),
-                         (0.025, ztop - 0.29), (0.03, ztop - 0.35), (0.0, ztop - 0.40)]
-    bm = bmesh.new(); rings = []
-    for r, z in col:
-        rings.append([bm.verts.new((max(r, 1e-4) * math.cos(2 * math.pi * j / 24), max(r, 1e-4) * math.sin(2 * math.pi * j / 24), z)) for j in range(24)])
-    for a_, b_ in zip(rings, rings[1:]):
-        for j in range(24): bm.faces.new((a_[j], a_[(j + 1) % 24], b_[(j + 1) % 24], b_[j]))
-    obj_from_bm('Chandelier column', bm, paint, R)
+    """cream painted 5-arm chandelier, ~650 mm wide: ceiling rose, slim chain, turned column, smooth S/C-scroll arms (12 mm tube),
+    bobeches, candle sleeves, small pleated linen shades, a glass drop under each bobeche; 2700 K"""
+    R = new_root('Chandelier', loc); paint = mat('chandelier cream paint', '#efe8da', rough=0.45)
+    shade = mat('chandelier linen shade', '#f3ebdc', rough=0.85, sheen=0.3)
+    glass = bpy.data.materials.get(PFX + 'crystal drop')
+    if not glass:
+        glass = mat('crystal drop', '#ffffff', rough=0.02); p = _P(glass)
+        if 'Transmission Weight' in p.inputs: p.inputs['Transmission Weight'].default_value = 1.0
+        p.inputs['IOR'].default_value = 1.5
+    def lathe(name, prof, mat_, segs=32):
+        bm = bmesh.new(); rings = [[bm.verts.new((max(r, 1e-4) * math.cos(2 * math.pi * j / segs), max(r, 1e-4) * math.sin(2 * math.pi * j / segs), z)) for j in range(segs)] for r, z in prof]
+        for a_, b_ in zip(rings, rings[1:]):
+            for j in range(segs): bm.faces.new((a_[j], a_[(j + 1) % segs], b_[(j + 1) % segs], b_[j]))
+        return obj_from_bm(name, bm, mat_, R)
+    lathe('Chandelier ceiling rose', [(0.0, -0.032), (0.03, -0.032), (0.06, -0.026), (0.085, -0.014), (0.095, -0.004), (0.095, 0.0)], paint)
+    zc = -0.50
+    for i in range(16):
+        zl = -0.04 - i * 0.0285
+        o = torus_arc(f'Chandelier chain {i}', 0.010, 0.0024, 0, 2 * math.pi, (0, 0, 0), paint, R, n=16, m=6, plane='XZ')
+        o.matrix_basis = Matrix.Translation((0, 0, zl)) @ Matrix.Rotation(math.pi / 2 * (i % 2), 4, 'Z') @ Matrix.Diagonal((1, 1, 1.45, 1))
+    lathe('Chandelier column', [(0.0, zc + 0.03), (0.012, zc + 0.03), (0.010, zc + 0.0), (0.02, zc - 0.02), (0.012, zc - 0.05), (0.014, zc - 0.10),
+                                (0.022, zc - 0.13), (0.040, zc - 0.17), (0.040, zc - 0.20), (0.026, zc - 0.23), (0.016, zc - 0.27), (0.024, zc - 0.31),
+                                (0.012, zc - 0.35), (0.0, zc - 0.36)], paint)
+    za = zc - 0.20
     for k in range(5):
-        a = k * 2 * math.pi / 5 + 0.3; c, s = math.cos(a), math.sin(a); rr = 0.30
-        pts = []
-        for i in range(17):
-            t = i / 16; r_ = 0.05 + rr * t; z = ztop - 0.22 - 0.09 * math.sin(math.pi * t) + 0.12 * t * t
-            pts.append((r_ * c, r_ * s, z))
-        tube(f'Chandelier arm {k}', pts, 0.011, paint, R, m=10)
-        tube(f'Chandelier arm scroll {k}', [(0.06 * c, 0.06 * s, ztop - 0.12), (0.16 * c, 0.16 * s, ztop - 0.08), (0.24 * c, 0.24 * s, ztop - 0.13), (0.27 * c, 0.27 * s, ztop - 0.19)], 0.005, paint, R, m=6)
-        ex, ey, ez = pts[-1]
-        cyl(f'Chandelier bobeche {k}', 0.035, 0.012, (ex, ey, ez + 0.006), paint, R, segs=24, bevel=0.003)
-        cyl(f'Chandelier candle {k}', 0.013, 0.07, (ex, ey, ez + 0.047), paint, R, segs=16)
-        sphere(f'Chandelier bulb {k}', 0.016, (ex, ey, ez + 0.095), get_mat('Lamp bulb', mat('bulb', '#fff0d8', rough=0.3)), R)
-        sh = pleated_shade(f'Chandelier shade {k}', 0.075, 0.045, 0.10, 0.0, shade, R, n=18, depth=0.005)
-        sh.location = (ex, ey, ez + 0.06)
-        cyl(f'Chandelier shade clip {k}', 0.004, 0.05, (ex, ey, ez + 0.13), paint, R, segs=6)
-        ld = bpy.data.lights.new(f'{PFX}Chandelier light {k}', 'POINT'); ld.energy = 18.0; ld.shadow_soft_size = 0.02; ld.color = WARM
+        a = k * 2 * math.pi / 5 + 0.3; c, s = math.cos(a), math.sin(a)
+        def P(r_, z_): return (r_ * c, r_ * s, z_)
+        arm = cbez3(P(0.03, za), P(0.13, za - 0.10), P(0.26, za - 0.06), P(0.255, za + 0.06), 40)
+        tube(f'Chandelier arm {k}', arm, 0.006, paint, R, m=12)
+        scroll = cbez3(P(0.035, za + 0.06), P(0.11, za + 0.10), P(0.17, za + 0.04), P(0.13, za + 0.005), 24)
+        tube(f'Chandelier arm scroll {k}', scroll, 0.004, paint, R, m=8)
+        ex, ey, ez = arm[-1]
+        cyl(f'Chandelier bobeche {k}', 0.034, 0.010, (ex, ey, ez + 0.005), paint, R, segs=32, bevel=0.003)
+        cyl(f'Chandelier candle {k}', 0.012, 0.075, (ex, ey, ez + 0.048), paint, R, segs=20)
+        sphere(f'Chandelier bulb {k}', 0.013, (ex, ey, ez + 0.096), get_mat('Lamp bulb', mat('bulb', '#fff0d8', rough=0.3)), R, scale=(1, 1, 1.5))
+        sh = pleated_shade(f'Chandelier shade {k}', 0.070, 0.042, 0.11, 0.0, shade, R, n=20, depth=0.005); sh.location = (ex, ey, ez + 0.068)
+        sphere(f'Chandelier drop {k}', 0.011, (ex * 0.93, ey * 0.93, ez - 0.045), glass, R, scale=(1, 1, 1.9), segs=12)
+        tube(f'Chandelier drop wire {k}', [(ex * 0.93, ey * 0.93, ez - 0.026), (ex * 0.95, ey * 0.95, ez - 0.004)], 0.0008, paint, R, m=4)
+        ld = bpy.data.lights.new(f'{PFX}Chandelier light {k}', 'POINT'); ld.energy = 14.0; ld.shadow_soft_size = 0.03; ld.color = WARM
         lo = bpy.data.objects.new(f'{PFX}Chandelier light {k}', ld); _link(lo); lo.parent = R; lo.location = (ex, ey, ez + 0.10); LOG['created'].append(lo.name)
-    sphere('Chandelier finial', 0.03, (0, 0, ztop - 0.43), paint, R, scale=(1, 1, 1.4))
     return R
 
 
-def make_rug(c, w=2.0, d=1.45):
+def cbez3(p0, p1, p2, p3, n):
+    out = []
+    for i in range(n + 1):
+        t = i / n; a, b, c, d = (1 - t) ** 3, 3 * (1 - t) ** 2 * t, 3 * (1 - t) * t * t, t ** 3
+        out.append(tuple(a * p0[k] + b * p1[k] + c * p2[k] + d * p3[k] for k in range(3)))
+    return out
+
+
+def make_rug(c, w=2.64, d=2.0):
     R = new_root('Floral rug', (c[0], c[1], FZ))
-    im = image(os.path.join(HERE, 'v8_nursery_rug.png'), 'v8_nursery_rug.png')
+    swap = os.path.join(HERE, 'v8_nursery_rug.png')
+    im = image(swap, 'v8_nursery_rug.png')
     m = img_mat('floral rug', im, rough=0.95, uv=True, sheen=0.4, bump=0.15)
-    bm = bmesh.new(); bmesh.ops.create_cube(bm, size=1.0); bmesh.ops.scale(bm, vec=(w, d, 0.010), verts=bm.verts)
+    bm = bmesh.new(); bmesh.ops.create_cube(bm, size=1.0); bmesh.ops.scale(bm, vec=(w, d, 0.008), verts=bm.verts)
     bmesh.ops.bevel(bm, geom=list(bm.edges), offset=0.003, segments=2, affect='EDGES', clamp_overlap=True)
-    bmesh.ops.translate(bm, vec=(0, 0, 0.005), verts=bm.verts); uvl = bm.loops.layers.uv.verify()
+    bmesh.ops.translate(bm, vec=(0, 0, 0.004), verts=bm.verts); uvl = bm.loops.layers.uv.verify()
     for f in bm.faces:
         for l in f.loops: l[uvl].uv = ((l.vert.co.x + w / 2) / w, (l.vert.co.y + d / 2) / d)
     obj_from_bm('Rug body', bm, m, R, smooth=False)
@@ -802,8 +904,7 @@ def make_rug(c, w=2.0, d=1.45):
     for sx in (-1, 1):
         for i in range(int(d / 0.012)):
             y = -d / 2 + 0.006 + i * 0.012; ln = 0.055 + rnd.uniform(-0.006, 0.006)
-            p0 = Vector((sx * w / 2, y, 0.004)); p1 = Vector((sx * (w / 2 + ln), y + rnd.uniform(-0.004, 0.004), 0.0015))
-            dv = (p1 - p0); side = Vector((0, 0.0022, 0))
+            p0 = Vector((sx * w / 2, y, 0.004)); p1 = Vector((sx * (w / 2 + ln), y + rnd.uniform(-0.004, 0.004), 0.0015)); side = Vector((0, 0.0022, 0))
             vs = [bm.verts.new(p0 - side), bm.verts.new(p1 - side), bm.verts.new(p1 + side), bm.verts.new(p0 + side)]
             bm.faces.new(vs if sx > 0 else list(reversed(vs)))
     obj_from_bm('Rug fringe', bm, fr, R, smooth=False)
@@ -811,15 +912,16 @@ def make_rug(c, w=2.0, d=1.45):
 
 
 def make_drapes():
-    """sage linen drapes on a second antique-brass rod 0.17 m off the west wall, stacked open beside the balcony door"""
-    R = new_root('Sage drapes'); br = brass(); rx, rz, ya, yb = X0 + 0.17, 2.66, 0.25, 2.88
-    cyl('Drape rod', 0.014, yb - ya, (rx, (ya + yb) / 2, rz), br, R, axis='Y', segs=16)
+    """sage linen drapes on a 25 mm antique-brass rod with finials just under the crown, stacked open beside the balcony door"""
+    R = new_root('Sage drapes'); br = brass(); rx, rz, ya, yb = X0 + 0.17, 2.685, 0.25, 2.88
+    cyl('Drape rod', 0.0125, yb - ya, (rx, (ya + yb) / 2, rz), br, R, axis='Y', segs=20)
     for y, s in ((ya, -1), (yb, 1)):
-        sphere(f'Drape finial {s:+d}', 0.028, (rx, y + s * 0.022, rz), br, R)
+        sphere(f'Drape finial {s:+d}', 0.03, (rx, y + s * 0.025, rz), br, R)
+        cyl(f'Drape finial collar {s:+d}', 0.016, 0.012, (rx, y + s * 0.004, rz), br, R, axis='Y', segs=16)
     for y in (ya + 0.08, yb - 0.08):
         cyl(f'Drape bracket {y:.2f}', 0.007, 0.17, (X0 + 0.085, y, rz), br, R, axis='X', segs=10)
         cyl(f'Drape rose {y:.2f}', 0.025, 0.012, (X0 + 0.009, y, rz), br, R, axis='X', segs=20)
-    lin = mat('drape sage linen', '#9fab8e', rough=0.92, sheen=0.45, bump=(260, 0.25), noise_var=0.07)
+    lin = mat('drape sage linen', '#a3b39b', rough=0.92, sheen=0.45, bump=(260, 0.25), noise_var=0.07)
     for k, (y0, y1) in enumerate(((ya + 0.03, ya + 0.46), (yb - 0.46, yb - 0.03))):
         bm = bmesh.new(); nx, nz = 40, 26; zb, zt = FZ + 0.008, rz - 0.035; rows = []
         for j in range(nz + 1):
@@ -836,6 +938,19 @@ def make_drapes():
     return R
 
 
+def make_fill_lights():
+    """soft daylight fill from the balcony door (behind the sheers) and a 2700 K bounce up onto the ceiling; invisible to camera"""
+    R = new_root('Fill lights')
+    for nm, loc, rot, size, en, col in (('window fill', (X0 + 0.30, 1.56, 1.25), (0, math.pi / 2, 0), (2.0, 2.2), 200.0, (1.0, 0.94, 0.86)),
+                                        ('ceiling bounce', (-6.0, 1.4, 2.62), (math.pi, 0, 0), (1.6, 1.6), 110.0, WARM)):
+        ld = bpy.data.lights.new(PFX + nm, 'AREA'); ld.shape = 'RECTANGLE'; ld.size, ld.size_y = size; ld.energy = en; ld.color = col
+        lo = bpy.data.objects.new(PFX + nm, ld); _link(lo); lo.parent = R; lo.location = loc; lo.rotation_euler = rot
+        try: lo.visible_camera = False; lo.visible_glossy = False
+        except Exception: pass
+        LOG['created'].append(lo.name)
+    return R
+
+
 # ---------------------------------------------------------------- main
 def apply(log=print):
     sc = bpy.context.scene
@@ -844,15 +959,17 @@ def apply(log=print):
     make_floor()
     make_walls()
     make_joinery()
-    make_crib((-5.92, 2.99 - 0.39, FZ), 0.0)                          # back long side 5 cm off the wainscot cap
-    make_glider((-7.19, 0.21, FZ), math.pi)                             # SW corner, back to the south wall, faces the room
-    make_ottoman((-7.19, 1.02, FZ), 0.0)
-    make_drum_table((-6.56, 0.0, FZ))
-    make_daybed((-5.55, 0.155, FZ), math.pi)                            # back (bolster) against the south wall
-    make_sconce((-6.56, Y0 + 0.003), (0, 1), 1.42)
-    make_chandelier((-5.85, 1.42, CEIL))
-    make_rug((-5.85, 1.42))
+    make_crib((-5.60, Y0 + 0.050 + 0.39, FZ), math.pi)                  # south wall, back clear of the ogee cap
+    gy = math.pi - math.radians(15)
+    make_glider((-7.12, 0.30, FZ), gy)                                    # SW corner, angled 15 deg toward the crib
+    make_ottoman((-6.88, 1.17, FZ + 0.008), gy)                           # in front, on the rug
+    make_drum_table((-7.45, 1.02, FZ))                                    # beside the glider (window side)
+    make_daybed((-6.00, YN - 0.050 - 0.42, FZ), 0.0)                      # alone on the north wall, back against the wainscot
+    make_sconce((-7.25, Y0 + 0.003), (0, 1), 1.48)
+    make_chandelier((-6.00, 1.15, CEIL))
+    make_rug((-5.90, 1.05), w=2.50)
     make_drapes()
+    make_fill_lights()
     bpy.context.view_layer.update()
     sc['v8_nursery_applied'] = 1
     log(f"v8_nursery: removed {len(LOG['removed'])} objects, created {len(LOG['created'])}")

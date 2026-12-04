@@ -315,4 +315,4 @@ def rug(out, w_m=2.0, d_m=1.45, px=420):
 
 if __name__ == '__main__':
     od = sys.argv[1] if len(sys.argv) > 1 else os.path.dirname(os.path.abspath(__file__))
-    mural(os.path.join(od, 'v8_nursery_mural.png')); rug(os.path.join(od, 'v8_nursery_rug.png'))
+    rug(os.path.join(od, 'v8_nursery_rug.png'), 2.50, 2.0)

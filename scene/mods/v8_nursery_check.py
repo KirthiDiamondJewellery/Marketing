@@ -23,6 +23,7 @@ def bb(objs):
     return Vector([min(p[i] for p in pts) for i in range(3)]), Vector([max(p[i] for p in pts) for i in range(3)])
 roots = [o for o in bpy.data.objects if o.name.startswith(PFX) and o.parent is None and o.type == 'EMPTY']
 R = {r.name[len(PFX):]: [q for q in fam(r) if q.type == 'MESH'] for r in roots}
+R = {k: v for k, v in R.items() if v}
 T = {k: bvh(v)[0] for k, v in R.items()}
 walls = bvh([bpy.data.objects['Walls']])[0]
 x0, y0, x1, y1 = -7.869, -0.283, -3.569, 3.067
@@ -49,7 +50,7 @@ for k, v in res.items(): print(k, json.dumps(v))
 def box_clear(name, lo, hi):
     hits = []
     for k, objs in list(R.items()) + list(others.items()):
-        if k in ('Wall treatment', 'Sage drapes', 'Chandelier', 'Herringbone floor', 'Floral rug') or k.startswith('Bedroom 1 – Curtains') or k == 'Openings': continue
+        if k in ('Wall treatment', 'Sage drapes', 'Chandelier', 'Herringbone floor', 'Floral rug', 'Fill lights') or k.startswith('Bedroom 1 – Curtains') or k == 'Openings': continue
         for o in objs:
             a, b = bb([o])
             if a.x < hi[0] and b.x > lo[0] and a.y < hi[1] and b.y > lo[1] and a.z < 1.8 and b.z > 0.02: hits.append((k, o.name)); break
