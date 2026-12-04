@@ -492,7 +492,8 @@ def build_wet_uppers(M, root):
     def fr(a, b_, z0, z1, hg, kz): K._front(B, FS, lx(b_), lx(a), z0, z1, yw, 'sage', shaker=True, hw='knob', hinge=hg, hwkey='bronze', knob_z=kz)
     FILL = 0.06                                                      # fixed sage end panels between each upper and the hood: no door
     for xa, xb in ((HX0 - FILL, HX0), (HX1, HX1 + FILL)):            # stile sits behind the canopy, so every door opens
-        B.add('sage', K._box(xa, xb, WY0, yu, WU0 - 0.028, zc, bevel=0.0015, seg=1))                                # flush with the door faces
+        B.add('sage', K._box(xa, xb, WY0, WY0 + 0.425, WU0 - 0.028, H + 0.002, bevel=0.0015, seg=1))                  # r6: 60 mm sage cheeks as deep as the bell
+        # (bell 0.42 deep): in plan the bell + band sit wholly between the cheek inner faces, so no flare can cross an upper's stile from any angle
     for a, b_ in ((WX0, HX0 - FILL), (HX1 + FILL, WX1)):
         B.add('sage_in', K._box(a, b_, WY0, yu - K.DT - 0.0015, WU0, zc))                                                   # carcass
         B.add('sage', K._box(a, b_, WY0, yu + 0.002, WU0, WU0 + 0.018, bevel=0.002, seg=1))                                # underside
@@ -512,7 +513,7 @@ def build_wet_uppers(M, root):
     prof += [(yu, zc), (yb, zc)]
     G3 = 0.003                                                       # 3 mm shadow gap to the end panels
     B.add('sage', K._prism(prof, HX0 + G3, HX1 - G3, top_r=0.004, bot_r=0.004, seg=2), _ROT_YZX)
-    B.add('bronze', K._box(HX0 + G3, HX1 - G3, yb, yf0, HB, zb0, bevel=0.003, seg=2))                                     # brass band = hood underside
+    B.add('bronze', K._box(HX0 + G3, HX1 - G3, yb, yf0, HB, zb0, bevel=0.0015, seg=2))                                    # brass band (shared Antique brass), 1.5 mm arrises, underside = upper bottoms
     B.add('bronze', K._box(HX0 + 0.045, HX1 - 0.045, yb + 0.03, yf0 - 0.045, HB - 0.0015, HB + 0.002, bevel=0.001, seg=1))     # brass filter, flush: no dark slot
     for sx in (-5.029 - 0.22, -5.029 + 0.22):
         B.add('spot', K._lathe([(0.028, 0.0), (0.028, -0.003), (0.0, -0.003)], 20), _T(sx, 5.10, HB - 0.0005))
@@ -530,8 +531,8 @@ def build_wet_uppers(M, root):
         B.add('graphite', K._lathe([(0.0, 0.0), (0.034, 0.0), (0.034, 0.002), (0.0, 0.002)], 32), _T(x, y, RFZ - 0.097))     # dark baffle
         B.add('spot', K._lathe([(0.0, 0.0), (0.014, 0.0), (0.014, 0.002), (0.0, 0.002)], 24), _T(x, y, RFZ - 0.096))
         li = VB._light(PFX + 'rafter spot %d' % i, 'SPOT', (x, y, RFZ - 0.102), 18.0, aim=(x, y, 0.0), size=0.02, spot=55); li.visible_camera = False; lights.append(li)
-    for nm, loc, aim, e, sx_, sy_ in (('fill tall-unit wall', (-4.20, 6.10, 2.75), (-4.0, 6.75, 1.2), 13.0, 0.6, 0.3),       # low 2700 K fills (hidden), 30 x 60
-                                       ('fill hood alcove', (-5.03, 5.75, 2.45), (-5.03, 4.90, 1.8), 10.0, 0.6, 0.3)):
+    for nm, loc, aim, e, sx_, sy_ in (('fill tall-unit wall', (-4.20, 6.10, 2.75), (-4.0, 6.75, 1.2), 8.0, 0.6, 0.3),       # low 2700 K fills (hidden), 30 x 60
+                                       ('fill hood alcove', (-5.03, 5.75, 2.45), (-5.03, 4.90, 1.8), 6.0, 0.6, 0.3)):
         li = VB._light(PFX + nm, 'AREA', loc, e, aim=aim, sx=sx_, sy=sy_); li.visible_camera = False; li.visible_glossy = False; lights.append(li)
     objs = B.flush(root, PFX + 'wet uppers', M); adopt(root, *lights)
     pd = bpy.data.objects.get(PENDANT)

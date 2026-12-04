@@ -103,7 +103,7 @@ def m_antique_brass():
     base = _mixc(nt, _math(nt, 'MULTIPLY', n1, 0.6), col('#a48a4c'), col('#b89d5f'))           # yellow-gold brass (lit ~#a88a55-#c2a46e), worn highs lighter
     base = _mixc(nt, _math(nt, 'SUBTRACT', 1.0, ao.outputs['AO']), base, col('#564b2c'))           # olive-brown patina in recesses (neutral, never magenta)
     L(base, p.inputs['Base Color']); p.inputs['Metallic'].default_value = 1.0
-    L(_math(nt, 'MULTIPLY_ADD', _noise(nt, vec, 90.0, 3.0), 0.15, 0.35), p.inputs['Roughness'])       # 0.35-0.50
+    L(_math(nt, 'MULTIPLY_ADD', _noise(nt, vec, 90.0, 3.0), 0.10, 0.35), p.inputs['Roughness'])       # 0.35-0.45
     L(_bump(nt, _noise(nt, vec, 400.0, 2.0), 0.05, 0.0002), p.inputs['Normal']); return m
 
 def _eggshell(m):
