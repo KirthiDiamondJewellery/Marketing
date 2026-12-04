@@ -1698,7 +1698,16 @@ def make_rug(c, w=2.64, d=2.0):
     R = new_root('Dhurrie rug', (c[0], c[1], FZ))
     swap = os.path.join(HERE, 'v8_nursery_rug.png')
     im = image(swap, 'v8_nursery_rug.png')
-    m = img_mat('dhurrie rug', im, rough=0.95, uv=True, sheen=0.4, bump=0.15)
+    m = img_mat('dhurrie rug r13', im, rough=0.95, uv=True, sheen=0.0, bump=0.15)
+    try:                                                            # r13: Base Color driven by a mask, field forced to undyed #e9e1cf
+        nt = m.node_tree; p_ = _P(m); src = p_.inputs['Base Color'].links[0].from_socket
+        bw = nt.nodes.new('ShaderNodeRGBToBW'); nt.links.new(src, bw.inputs[0])
+        mr = nt.nodes.new('ShaderNodeMapRange'); mr.inputs['From Min'].default_value = 0.55; mr.inputs['From Max'].default_value = 0.70
+        nt.links.new(bw.outputs[0], mr.inputs['Value'])
+        hs = nt.nodes.new('ShaderNodeHueSaturation'); hs.inputs['Saturation'].default_value = 0.8; nt.links.new(src, hs.inputs['Color'])
+        mx = nt.nodes.new('ShaderNodeMix'); mx.data_type = 'RGBA'; mx.inputs['B'].default_value = (*srgb('#e9e1cf'), 1)
+        nt.links.new(hs.outputs['Color'], mx.inputs['A']); nt.links.new(mr.outputs['Result'], mx.inputs['Factor']); nt.links.new(mx.outputs['Result'], p_.inputs['Base Color'])
+    except Exception as e: LOG.setdefault('errors', []).append(f'rug mask: {e!r}')
     bm = bmesh.new(); bmesh.ops.create_cube(bm, size=1.0); bmesh.ops.scale(bm, vec=(w, d, 0.008), verts=bm.verts)
     bmesh.ops.bevel(bm, geom=list(bm.edges), offset=0.003, segments=2, affect='EDGES', clamp_overlap=True)
     bmesh.ops.translate(bm, vec=(0, 0, 0.004), verts=bm.verts); uvl = bm.loops.layers.uv.verify()
@@ -1788,7 +1797,7 @@ def make_drapes():
         for v in bml.verts:
             n_ = v.normal.copy(); v.co.y = yc_ + (v.co.y - yc_) * ksh; v.co -= n_ * 0.007; v.co.x -= 0.004
         bmesh.ops.delete(bml, geom=[v for v in bml.verts if v.co.z < FZ + 0.085], context='VERTS')
-        lo_ = obj_from_bm(f'Drape {k} lining', bml, lining, R); solidify_apply(lo_, 0.0012, 0.0)
+        bml.free()                                                  # r13: no separate lining layer (it read as white strips)
         # weighted 100 mm double hem: the bottom band doubled on the room side
         bmh = bmesh.new(); bmh.from_mesh(me_); zmin = min(v.co.z for v in bmh.verts)
         bmesh.ops.delete(bmh, geom=[v for v in bmh.verts if v.co.z > zmin + 0.10], context='VERTS')
