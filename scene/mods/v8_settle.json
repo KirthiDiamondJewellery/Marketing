@@ -2,25 +2,34 @@
  "pkg": "v8_settle",
  "tested_on": "v5.blend",
  "created": [],
- "removed": [],
+ "removed": [
+  "Family Lounge \u2013 Plant #137"
+ ],
+ "hidden": [
+  "Bedroom 1 \u2013 Armchair #84"
+ ],
+ "scaled": [
+  "Dining \u2013 Rug #27 (x1.259, y1.262: 0.65 m past the table each side)",
+  "Master Bedroom \u2013 Plant #122 (pot 38 -> 35 cm)"
+ ],
  "moved": [
+  {
+   "name": "Living \u2013 Pouf #24",
+   "delta": [
+    0.36,
+    -0.32,
+    0.0042
+   ],
+   "why": "moved 12 cm clear of the lounge chair, onto the rug; seated 1.5 mm into the pile of Living \u2013 Rug #11 (was 0.6 cm deep)"
+  },
   {
    "name": "Master Bedroom \u2013 Plant #122",
    "delta": [
-    0.0591,
-    0.2194,
+    -0.0931,
+    0.2028,
     0.0
    ],
-   "why": "wall push blocked (would collide), log only; nudged clear of Master Bedroom \u2013 Decor (4.9 cm overlap, +1 cm); pushed out of wall (20.9 cm deep, +1 cm clearance)"
-  },
-  {
-   "name": "Family Lounge \u2013 Plant #137",
-   "delta": [
-    -0.0366,
-    0.0827,
-    0.0
-   ],
-   "why": "pushed out of wall (7.3 cm deep, +1 cm clearance); nudged clear of Family Lounge \u2013 TV unit #125 (2.7 cm overlap, +1 cm); wall push blocked (would collide), log only"
+   "why": "pot reduced to 35 cm (was 38 cm); placed on the window-wall side of the corner, 4 cm off the wall, 8 cm clear of the curtains"
   },
   {
    "name": "Maid's Room \u2013 Bed #61",
@@ -34,20 +43,20 @@
   {
    "name": "Bedroom 1 \u2013 Nightstand #78",
    "delta": [
-    0.0,
+    0.0064,
     -0.0152,
     -0.05
    ],
-   "why": "pushed out of wall (0.5 cm deep, +1 cm clearance); interpenetration logged; dropped onto Floor Bedroom 1 (5.0 cm gap); blocks door approach (clear 0.14 m of 0.77 m), log only"
+   "why": "set 2 cm off the bed (was 2.6 cm); pushed out of wall (0.5 cm deep, +1 cm clearance); dropped onto Floor Bedroom 1 (5.0 cm gap)"
   },
   {
    "name": "Bedroom 1 \u2013 Nightstand #78 lamp",
    "delta": [
-    0.0,
+    0.0064,
     -0.0152,
     -0.05
    ],
-   "why": "carried (pushed out of wall (0.5 cm deep, +1 cm clearance) of Bedroom 1 \u2013 Nightstand #78); interpenetration logged; carried (dropped onto Floor Bedroom 1 (5.0 cm gap) of Bedroom 1 \u2013 Nightstand #78); blocks door approach (clear 0.14 m of 0.77 m), log only"
+   "why": "carried (set 2 cm off the bed (was 2.6 cm) of Bedroom 1 \u2013 Nightstand #78); carried (pushed out of wall (0.5 cm deep, +1 cm clearance) of Bedroom 1 \u2013 Nightstand #78); carried (dropped onto Floor Bedroom 1 (5.0 cm gap) of Bedroom 1 \u2013 Nightstand #78)"
   },
   {
    "name": "Bedroom 1 \u2013 Nightstand #79",
@@ -144,27 +153,18 @@
    "delta": [
     0.0,
     0.0417,
-    0.0
+    0.0075
    ],
-   "why": "nudged clear of Dining \u2013 Table #28 (3.2 cm overlap, +1 cm)"
+   "why": "nudged clear of Dining \u2013 Table #28 (3.2 cm overlap, +1 cm); seated 1.5 mm into the pile of Dining \u2013 Rug #27 (was 0.9 cm deep)"
   },
   {
    "name": "Dining \u2013 Chair #34",
    "delta": [
     0.0,
     -0.0417,
-    0.0
+    0.0076
    ],
-   "why": "nudged clear of Dining \u2013 Table #28 (3.2 cm overlap, +1 cm)"
-  },
-  {
-   "name": "Living \u2013 Pouf #24",
-   "delta": [
-    0.0,
-    0.0356,
-    0.0
-   ],
-   "why": "nudged clear of Living \u2013 Armchair #13 (2.6 cm overlap, +1 cm)"
+   "why": "nudged clear of Dining \u2013 Table #28 (3.2 cm overlap, +1 cm); seated 1.5 mm into the pile of Dining \u2013 Rug #27 (was 0.9 cm deep)"
   },
   {
    "name": "Deck & Terrace Garden \u2013 Pot plant #183",
@@ -407,7 +407,97 @@
     -0.0152,
     0.0
    ],
-   "why": "pushed out of wall (0.5 cm deep, +1 cm clearance)"
+   "why": "pushed out of wall (0.5 cm deep, +1 cm clearance); straddles a rug edge (some feet on the rug, some off), log only"
+  },
+  {
+   "name": "Living \u2013 Round table #18",
+   "delta": [
+    0.0,
+    0.0,
+    0.0141
+   ],
+   "why": "seated 1.5 mm into the pile of Living \u2013 Rug #11 (was 1.6 cm deep)"
+  },
+  {
+   "name": "Living \u2013 Round table #15",
+   "delta": [
+    0.0,
+    0.0,
+    0.0137
+   ],
+   "why": "seated 1.5 mm into the pile of Living \u2013 Rug #11 (was 1.5 cm deep)"
+  },
+  {
+   "name": "Dining \u2013 Candle #37",
+   "delta": [
+    0.0,
+    0.0,
+    0.0125
+   ],
+   "why": "carried (seated 1.5 mm into the pile of Dining \u2013 Rug #27 (was 1.4 cm deep) of Dining \u2013 Table #28)"
+  },
+  {
+   "name": "Dining \u2013 Table #28",
+   "delta": [
+    0.0,
+    0.0,
+    0.0125
+   ],
+   "why": "seated 1.5 mm into the pile of Dining \u2013 Rug #27 (was 1.4 cm deep)"
+  },
+  {
+   "name": "Dining \u2013 Urli #35",
+   "delta": [
+    0.0,
+    0.0,
+    0.0125
+   ],
+   "why": "carried (seated 1.5 mm into the pile of Dining \u2013 Rug #27 (was 1.4 cm deep) of Dining \u2013 Table #28)"
+  },
+  {
+   "name": "Dining \u2013 Vase #36",
+   "delta": [
+    0.0,
+    0.0,
+    0.0125
+   ],
+   "why": "carried (seated 1.5 mm into the pile of Dining \u2013 Rug #27 (was 1.4 cm deep) of Dining \u2013 Table #28)"
+  },
+  {
+   "name": "Family Lounge \u2013 Table #131",
+   "delta": [
+    0.0,
+    0.0,
+    0.0107
+   ],
+   "why": "seated 1.5 mm into the pile of Family Lounge \u2013 Rug #124 (was 1.2 cm deep)"
+  },
+  {
+   "name": "Family Lounge \u2013 Urli #132",
+   "delta": [
+    0.0,
+    0.0,
+    0.0107
+   ],
+   "why": "carried (seated 1.5 mm into the pile of Family Lounge \u2013 Rug #124 (was 1.2 cm deep) of Family Lounge \u2013 Table #131)"
+  },
+  {
+   "name": "Living \u2013 Armchair #14",
+   "delta": [
+    0.0,
+    0.0,
+    0.0101
+   ],
+   "why": "seated 1.5 mm into the pile of Living \u2013 Rug #11 (was 1.2 cm deep)"
+  },
+  {
+   "name": "Dining \u2013 Chair #30",
+   "delta": [
+    0.0,
+    0.0,
+    0.0086
+   ],
+   "why": "seated 1.5 mm into the pile of Dining \u2013 Rug #27 (was 1.0 cm deep)"
   },
   {
    "name": "Deck & Terrace Garden \u2013 Armchair #156",
@@ -437,6 +527,24 @@
    "why": "dropped onto Deck & Terrace Garden \u2013 Rug #153 (0.8 cm gap)"
   },
   {
+   "name": "Dining \u2013 Chair #29",
+   "delta": [
+    0.0,
+    0.0,
+    0.0078
+   ],
+   "why": "seated 1.5 mm into the pile of Dining \u2013 Rug #27 (was 0.9 cm deep)"
+  },
+  {
+   "name": "Dining \u2013 Chair #31",
+   "delta": [
+    0.0,
+    0.0,
+    0.0078
+   ],
+   "why": "seated 1.5 mm into the pile of Dining \u2013 Rug #27 (was 0.9 cm deep)"
+  },
+  {
    "name": "Deck & Terrace Garden \u2013 Pouf #159",
    "delta": [
     0.0,
@@ -464,13 +572,67 @@
    "why": "carried (dropped onto Deck & Terrace Garden \u2013 Rug #153 (0.7 cm gap) of Deck & Terrace Garden \u2013 Round table #157)"
   },
   {
-   "name": "Lamp 14",
+   "name": "Family Lounge \u2013 Pouf #134",
    "delta": [
     0.0,
+    0.0,
+    0.0053
+   ],
+   "why": "seated 1.5 mm into the pile of Family Lounge \u2013 Rug #124 (was 0.7 cm deep)"
+  },
+  {
+   "name": "Dining \u2013 Bench #32",
+   "delta": [
+    0.0,
+    0.0,
+    0.0048
+   ],
+   "why": "seated 1.5 mm into the pile of Dining \u2013 Rug #27 (was 0.6 cm deep)"
+  },
+  {
+   "name": "Living \u2013 Pouf #23",
+   "delta": [
+    0.0,
+    0.0,
+    0.0036
+   ],
+   "why": "seated 1.5 mm into the pile of Living \u2013 Rug #11 (was 0.5 cm deep)"
+  },
+  {
+   "name": "Living \u2013 Round table #16",
+   "delta": [
+    0.0,
+    0.0,
+    0.0034
+   ],
+   "why": "seated 1.5 mm into the pile of Living \u2013 Rug #11 (was 0.5 cm deep)"
+  },
+  {
+   "name": "Living \u2013 Urli #17",
+   "delta": [
+    0.0,
+    0.0,
+    0.0034
+   ],
+   "why": "carried (seated 1.5 mm into the pile of Living \u2013 Rug #11 (was 0.5 cm deep) of Living \u2013 Round table #16)"
+  },
+  {
+   "name": "Dining \u2013 Rug #27",
+   "delta": [
+    -0.0003,
+    -0.0011,
+    0.0
+   ],
+   "why": "resized to run 0.65 m past the table on every side (x1.259, y1.262) and centred on it"
+  },
+  {
+   "name": "Lamp 14",
+   "delta": [
+    0.0064,
     -0.0152,
     -0.05
    ],
-   "why": "carried with Bedroom 1 \u2013 Nightstand #78; carried with Bedroom 1 \u2013 Nightstand #78"
+   "why": "carried with Bedroom 1 \u2013 Nightstand #78; carried with Bedroom 1 \u2013 Nightstand #78; carried with Bedroom 1 \u2013 Nightstand #78"
   },
   {
    "name": "Lamp 15",
@@ -520,41 +682,6 @@
  ],
  "open_issues_logged": [
   {
-   "name": "Master Bedroom \u2013 Plant #122",
-   "issue": "wall push blocked (would collide), log only",
-   "tried": [
-    {
-     "dir": [
-      0.0,
-      1.0,
-      0.0
-     ],
-     "depth": 0.2094,
-     "blocked_by": [
-      "Master Bedroom \u2013 Curtains #123"
-     ]
-    }
-   ]
-  },
-  {
-   "name": "Family Lounge \u2013 Plant #137",
-   "issue": "wall push blocked (would collide), log only",
-   "tried": [
-    {
-     "dir": [
-      1.0,
-      0.0,
-      0.0
-     ],
-     "depth": 0.1,
-     "blocked_by": [
-      "Family Lounge \u2013 brick TV wall",
-      "Family Lounge \u2013 TV unit #125"
-     ]
-    }
-   ]
-  },
-  {
    "name": "Maid's Room \u2013 Bed #61",
    "issue": "blocks door approach (clear 0.47 m of 0.63 m), log only",
    "other": "Door Maid's Room \u2013 Maid's Bath"
@@ -563,28 +690,6 @@
    "name": "Maid's Room \u2013 Bed #61",
    "issue": "blocks door approach (clear 0.02 m of 0.66 m), log only",
    "other": "Door Maid's Room \u2013 Utility / Drying"
-  },
-  {
-   "name": "Bedroom 1 \u2013 Nightstand #78",
-   "issue": "interpenetration logged",
-   "other": "Bedroom 1 \u2013 Armchair #84",
-   "depth": 0.2047
-  },
-  {
-   "name": "Bedroom 1 \u2013 Nightstand #78",
-   "issue": "blocks door approach (clear 0.14 m of 0.77 m), log only",
-   "other": "Door Bath 1 \u2013 Bed 1"
-  },
-  {
-   "name": "Bedroom 1 \u2013 Nightstand #78 lamp",
-   "issue": "interpenetration logged",
-   "other": "Bedroom 1 \u2013 Armchair #84",
-   "depth": 0.0805
-  },
-  {
-   "name": "Bedroom 1 \u2013 Nightstand #78 lamp",
-   "issue": "blocks door approach (clear 0.14 m of 0.77 m), log only",
-   "other": "Door Bath 1 \u2013 Bed 1"
   },
   {
    "name": "Deck & Terrace Garden \u2013 Plant #160",
@@ -617,9 +722,18 @@
    "other": "Sliding door West Balcony \u2013 Bed 2"
   },
   {
-   "name": "Bedroom 1 \u2013 Armchair #84",
-   "issue": "blocks door approach (clear 0.14 m of 0.77 m), log only",
-   "other": "Door Bath 1 \u2013 Bed 1"
+   "name": "Bedroom 1 \u2013 Bed #77",
+   "issue": "straddles a rug edge (some feet on the rug, some off), log only",
+   "rug": "Bedroom 1 \u2013 Rug #76",
+   "on": 96,
+   "of": 128
+  },
+  {
+   "name": "Bedroom 1 \u2013 Chair #82",
+   "issue": "straddles a rug edge (some feet on the rug, some off), log only",
+   "rug": "Bedroom 1 \u2013 Rug #76",
+   "on": 60,
+   "of": 152
   },
   {
    "name": "Bedroom 1 \u2013 Plant #85",
@@ -627,15 +741,50 @@
    "other": "Door Bed 1 \u2013 Passage & Linen"
   },
   {
+   "name": "Bedroom 2 \u2013 Bed #95",
+   "issue": "straddles a rug edge (some feet on the rug, some off), log only",
+   "rug": "Bedroom 2 \u2013 Rug #94",
+   "on": 32,
+   "of": 64
+  },
+  {
+   "name": "Bedroom 2 \u2013 Chair #100",
+   "issue": "straddles a rug edge (some feet on the rug, some off), log only",
+   "rug": "Bedroom 2 \u2013 Rug #94",
+   "on": 120,
+   "of": 152
+  },
+  {
    "name": "Bedroom 2 \u2013 Pouf #102",
    "issue": "blocks door approach (clear 0.30 m of 0.77 m), log only",
    "other": "Door Bath 2 \u2013 Bed 2"
+  },
+  {
+   "name": "Bedroom 2 \u2013 Table #99",
+   "issue": "straddles a rug edge (some feet on the rug, some off), log only",
+   "rug": "Bedroom 2 \u2013 Rug #94",
+   "on": 56,
+   "of": 112
+  },
+  {
+   "name": "Bedroom 3 \u2013 Bed #140",
+   "issue": "straddles a rug edge (some feet on the rug, some off), log only",
+   "rug": "Bedroom 3 \u2013 Rug #139",
+   "on": 96,
+   "of": 128
   },
   {
    "name": "Deck & Terrace Garden \u2013 Plant #161",
    "issue": "interpenetration logged",
    "other": "Deck & Terrace Garden \u2013 Shrub #177",
    "depth": null
+  },
+  {
+   "name": "Family Lounge \u2013 Armchair #133",
+   "issue": "straddles a rug edge (some feet on the rug, some off), log only",
+   "rug": "Family Lounge \u2013 Rug #124",
+   "on": 81,
+   "of": 162
   },
   {
    "name": "Kitchen \u2013 Pot plant #57",
@@ -653,6 +802,13 @@
    "issue": "interpenetration logged",
    "other": "Kitchen fitout",
    "depth": 0.1712
+  },
+  {
+   "name": "Living \u2013 Armchair #13",
+   "issue": "straddles a rug edge (some feet on the rug, some off), log only",
+   "rug": "Living \u2013 Rug #11",
+   "on": 143,
+   "of": 162
   },
   {
    "name": "Living \u2013 Plant #22",
@@ -714,6 +870,13 @@
    "depth": 0.2313
   },
   {
+   "name": "Master Bedroom \u2013 King bed (antique teak)",
+   "issue": "straddles a rug edge (some feet on the rug, some off), log only",
+   "rug": "Master Bedroom \u2013 Jaipur rug",
+   "on": 32,
+   "of": 64
+  },
+  {
    "name": "Powder Room \u2013 olive branches",
    "issue": "interpenetration logged",
    "other": "Powder Room \u2013 marble vanity",
@@ -741,17 +904,6 @@
   }
  ],
  "doorway_blockers": [
-  {
-   "door": "Door Bath 1 \u2013 Bed 1",
-   "side": "a",
-   "opening_m": 0.766,
-   "clear_m": 0.137,
-   "pieces": [
-    "Bedroom 1 \u2013 Armchair #84",
-    "Bedroom 1 \u2013 Nightstand #78",
-    "Bedroom 1 \u2013 Nightstand #78 lamp"
-   ]
-  },
   {
    "door": "Door Bath 2 \u2013 Bed 2",
    "side": "a",
@@ -831,5 +983,5 @@
    ]
   }
  ],
- "note": "Moves are computed from geometry at run time; on a blend already changed by other v7/v8 mods the list will differ. v8_settle_report.json lists every object checked with its action and distance. A second run on the output moves 0 objects."
+ "note": "Moves are computed from geometry at run time, so on a blend other v7/v8 mods have changed the list will differ. v8_settle_report.json lists every object checked with its action and distance. A second run on the output moves 0 objects."
 }

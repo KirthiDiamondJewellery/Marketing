@@ -20,6 +20,9 @@ by name and collection, then three passes run in this order:
 A piece that moves carries what rests on it (contact points that land on it) and any un-parented light inside its bounding box (bedside
 lamp bulbs). Names starting 'v7'/'v8' only ever move in the SUPPORT pass when they float. Doors, built-ins, kitchen cabinets, bathroom
 fixtures, wall-mounted items, lights, curtains and structure are never moved (some are still checked and logged).
+Review fixes (targeted(), round 1): Bedroom 1 armchair hidden + nightstand 2 cm off the bed; dining rug sized 0.65 m past the table;
+master plant re-potted (35 cm) on the window-wall side clear of the curtains; family plant #137 removed; living pouf 12 cm clear of the chair.
+Rug pile: a piece fully on a rug sits 1.5 mm into it; a piece straddling a rug edge is logged.
 Log-only checks: fixtures/built-ins inside walls, pieces overlapping an opening, and doors whose 0.6 m approach leaves < min(0.8 m, opening-0.1 m) clear passage.
 apply() is idempotent: after one run every residual is below the thresholds, so a second run moves nothing.
 """
@@ -38,6 +41,7 @@ OVL_MIN = 0.01         # furniture interpenetration that matters
 NUDGE_MAX = 0.15
 CONTACT_BAND = 0.01
 SOFT_MOVE = 0.01       # rugs only move when more than this off
+RUG_PILE = 0.0015      # furniture on a rug sinks this far into the pile
 
 W = lambda s: re.compile(r'(?<![a-z0-9])(' + s + r')(?![a-z0-9])', re.I)
 RE_WALLMOUNT = W(r'wall|wall-hung|hung|mounted|mirror|sconce|shelf|art|gallery|frame|picture|textile|relief|miniature|clock|tv|'
@@ -184,6 +188,7 @@ class Scene:
         for o in bpy.data.objects:
             if o.parent is not None: continue
             if o.name not in bpy.context.scene.objects: continue
+            if o.hide_render and o.hide_viewport: continue
             kind, why = classify(o)
             if kind == 'light': self.lights.append(o); continue
             if kind == 'ignore': continue
@@ -197,7 +202,7 @@ class Scene:
                     if len(ci.t): self.doors.append(ci)
             else: self.items.append(it)
         self.by_name = {i.name: i for i in self.items}
-        self.log = {}
+        self.log = {}; self.hidden = []; self.removed = []
 
     # --- helpers -------------------------------------------------------------------------------------------------------------------
     def rec(self, it, **kw):
@@ -228,7 +233,8 @@ class Scene:
     def support_of(self, it):
         """-> dict(gap, sink, sup) gap: smallest clearance down to a support (None = nothing within 0.5 m)."""
         pool = self.supports_for(it)
-        gaps, sinks, sups = [], [], {}
+        gaps, sinks, sups, soft = [], [], {}, []
+        softpool = [o for o in pool if o.kind == 'soft']
         for p in self.contacts(it):
             p = Vector(p)
             h = self._ray(it, p + Vector((0, 0, EPS_FLOAT)), Vector((0, 0, -1)), 0.5, pool)
@@ -237,8 +243,11 @@ class Scene:
             u = self._ray(it, p - Vector((0, 0, 0.0005)), Vector((0, 0, 1)), MAX_SINK + 0.02,
                           [o for o in pool if o.kind != 'soft'])
             if u and u[1].z > 0.3: sinks.append(u[0].z - p.z)
+            if it.kind != 'soft':   # how deep this contact point sits in a rug's pile (None = not on a rug)
+                w = self._ray(it, p - Vector((0, 0, 0.0005)), Vector((0, 0, 1)), 0.05, softpool)
+                soft.append((w[0].z - p.z, w[2].name) if w and w[1].z > 0.3 else None)
         sup = max(sups, key=sups.get) if sups else None
-        return {'gap': min(gaps) if gaps else None, 'sink': max(sinks) if sinks else 0.0, 'sup': sup}
+        return {'gap': min(gaps) if gaps else None, 'sink': max(sinks) if sinks else 0.0, 'sup': sup, 'soft': soft}
 
     def dependents(self, it, seen=None):
         """movable/soft items whose contact points land on `it` (things resting on it), recursively."""
@@ -388,6 +397,15 @@ class Scene:
                 else:
                     r['actions'].append({'action': 'sunk, not moved (log only)', 'sink': round(s['sink'], 4)})
                 continue
+            # rug pile: a piece fully on a rug sits RUG_PILE into it (contact shadow, no buried feet); a piece straddling the rug edge is logged
+            sp = s.get('soft') or []
+            on = [x for x in sp if x is not None]
+            if on and len(on) == len(sp):
+                d = min(x[0] for x in on) - RUG_PILE
+                if d > EPS_FLOAT and not it.vn:
+                    self.move(it, Vector((0, 0, d)), f'seated {RUG_PILE * 1000:.1f} mm into the pile of {on[0][1]} (was {(d + RUG_PILE) * 100:.1f} cm deep)'); continue
+            elif on and len(on) < len(sp) and max(x[0] for x in on) > EPS_FLOAT:
+                r['actions'].append({'action': 'straddles a rug edge (some feet on the rug, some off), log only', 'rug': on[0][1], 'on': len(on), 'of': len(sp)})
             g = s['gap']
             if g is not None and tol < g <= MAX_DROP:
                 self.move(it, Vector((0, 0, -g)), f'dropped onto {s["sup"]} ({g * 100:.1f} cm gap)')
@@ -442,6 +460,106 @@ class Scene:
                 self.rec(it, action='overlaps opening/door (log only)', other=o.name)
 
 
+
+# ----------------------------------------------------------------------------------------------------------------------------------
+# Review fixes (round 1). Each finds its pieces by name, skips anything missing and is written so a second run changes nothing.
+def _xy_clear(a, b, zmax=0.6):
+    """smallest plan distance between the low parts (z < zmax above each base) of two items (0 when they overlap in plan)"""
+    from scipy.spatial import cKDTree
+    pa = a.v[a.v[:, 2] < a.mn[2] + zmax][:, :2]; pb = b.v[b.v[:, 2] < b.mn[2] + zmax][:, :2]
+    if not len(pa) or not len(pb): return 9.0
+    return float(cKDTree(pb).query(pa, k=1)[0].min())
+
+
+def _scale_item(S, it, f, about=None):
+    """uniform-in-plan scale of a root (and its cached geometry) about its origin"""
+    c = np.array(it.root.location) if about is None else np.asarray(about)
+    fx, fy = (f, f) if np.isscalar(f) else f
+    it.root.scale = (it.root.scale.x * fx, it.root.scale.y * fy, it.root.scale.z)
+    it.v = it.v.copy(); it.v[:, 0] = c[0] + (it.v[:, 0] - c[0]) * fx; it.v[:, 1] = c[1] + (it.v[:, 1] - c[1]) * fy
+    it._tree = None; it._aabb()
+
+
+def _hide(S, name, why):
+    o = bpy.data.objects.get(name)
+    if not o: return
+    for x in [o] + list(o.children_recursive): x.hide_render = True; x.hide_viewport = True
+    it = S.by_name.pop(name, None)
+    if it in S.items: S.items.remove(it)
+    S.log[name] = {'name': name, 'kind': 'movable', 'class': 'free-standing', 'actions': [{'action': 'hidden (kept in file): ' + why}], 'dist': 0, 'hidden': True}
+    S.hidden.append(name)
+
+
+def _remove(S, name, why):
+    o = bpy.data.objects.get(name)
+    if not o: return
+    for x in list(o.children_recursive)[::-1] + [o]: bpy.data.objects.remove(x, do_unlink=True)
+    it = S.by_name.pop(name, None)
+    if it in S.items: S.items.remove(it)
+    S.log[name] = {'name': name, 'kind': 'movable', 'class': 'free-standing', 'actions': [{'action': 'removed: ' + why}], 'dist': 0}
+    S.removed.append(name)
+
+
+def targeted(S):
+    I = S.by_name.get
+    # 1. Bedroom 1: the cane armchair sat in the bedside slot, through Nightstand #78 and in the Bath 1 door approach. The room has no other
+    #    spot that keeps 0.9 m walkways (west strip = only route to the bath, south strip = route from the entry door, 0.28 m east gap),
+    #    so it is hidden (kept in the file for v8_cane / the nursery package). The nightstand then sits 2 cm off the bed, door passage clear.
+    if I('Bedroom 1 – Armchair #84'): _hide(S, 'Bedroom 1 – Armchair #84', 'no free spot in Bedroom 1 with 0.9 m walkways; was in the bedside slot and the Bath 1 door approach')
+    ns, bed = I('Bedroom 1 – Nightstand #78'), I('Bedroom 1 – Bed #77')
+    if ns and bed:
+        band = bed.v[(bed.v[:, 1] > ns.mn[1]) & (bed.v[:, 1] < ns.mx[1]) & (bed.v[:, 2] < ns.mx[2] + 0.1)]
+        if len(band):
+            side = 1 if band[:, 0].mean() > ns.mx[0] else -1
+            gap = (band[:, 0].min() - ns.mx[0]) if side > 0 else (ns.mn[0] - band[:, 0].max())
+            if abs(gap - 0.02) > 0.002: S.move(ns, Vector((side * (gap - 0.02), 0, 0)), f'set 2 cm off the bed (was {gap * 100:.1f} cm)')
+    # 2. Dining rug: grow it so it runs 0.65 m past the table top on every side (chairs pulled out stay on the rug, no legs on the fringe)
+    rug, tab = I('Dining – Rug #27'), I('Dining – Table #28')
+    if rug and tab:
+        top = tab.v[tab.v[:, 2] > tab.mx[2] - 0.03]; tmn, tmx = top.min(0), top.max(0)
+        body = [c for c in rug.root.children if 'body' in c.name.lower()]
+        bmn, bmx = rug.mn, rug.mx
+        if body:
+            bw = np.array([list(body[0].matrix_world @ Vector(b)) for b in body[0].bound_box]); bmn, bmx = bw.min(0), bw.max(0)
+        want = (tmx - tmn)[:2] + 2 * 0.65; have = (bmx - bmn)[:2]; f = want / have
+        if np.any(np.abs(f - 1) > 0.005):
+            _scale_item(S, rug, (float(f[0]), float(f[1])))
+            ctr = (tmn + tmx)[:2] / 2; rc = np.array(rug.root.location)[:2]; d = ctr - rc
+            rug.shift(Vector((d[0], d[1], 0)))
+            S.rec(rug, action=f'resized to run 0.65 m past the table on every side (x{f[0]:.3f}, y{f[1]:.3f}) and centred on it', dist=round(float(np.hypot(*d)), 4))
+    # 3. Master bedroom plant: smaller pot (35 cm), on the window-wall side of the corner, 4 cm off the wall, 8 cm clear of the curtain stack
+    pl, cu = I('Master Bedroom – Plant #122'), I('Master Bedroom – Curtains #123')
+    if pl and cu:
+        sol = pl.solid(); u = np.unique(sol.t); pmn, pmx = sol.v[u].min(0), sol.v[u].max(0); pw = max(pmx[0] - pmn[0], pmx[1] - pmn[1])
+        if pw > 0.355: _scale_item(S, pl, 0.35 / pw); S.rec(pl, action=f'pot reduced to 35 cm (was {pw * 100:.0f} cm)')
+        sol = pl.solid(); u = np.unique(sol.t); pmn = sol.v[u].min(0)
+        c = Vector(((pl.mn[0] + pl.mx[0]) / 2, (pl.mn[1] + pl.mx[1]) / 2, 0.3))
+        wh = [w.tree().ray_cast(c, Vector((0, -1, 0)), 3.0) for w in S.walls]; wh = [h for h in wh if h[0] is not None]
+        if wh:
+            wy = min(wh, key=lambda h: h[3])[0].y
+            dy = max(wy + 0.04 - pmn[1], wy + 0.015 - pl.mn[1])
+            dx = (cu.mn[0] - 0.08) - pl.mx[0]
+            if abs(dx) > 0.003 or abs(dy) > 0.003: S.move(pl, Vector((dx, dy, 0)), 'placed on the window-wall side of the corner, 4 cm off the wall, 8 cm clear of the curtains')
+    # 4. Family lounge plant wedged between the TV unit, the brick return and the lounge chair: removed, the corner stays calm
+    if I('Family Lounge – Plant #137'): _remove(S, 'Family Lounge – Plant #137', 'wedged between TV unit #125, the brick return and the lounge chair (review: leave the corner empty)')
+    # 5. Living pouf tight against the lounge chair: nearest spot on the rug 12 cm clear of the chair and 5 cm clear of everything else
+    pf, ch, rg = I('Living – Pouf #24'), I('Living – Armchair #13'), I('Living – Rug #11')
+    if pf and ch and rg and _xy_clear(pf, ch) < 0.115:
+        others = [o for o in S.items if o is not pf and o.kind != 'soft' and not o.flat and _aabb_hit(o, pf, 0.8) and o.mn[2] < 0.5]
+        best = None
+        cands = sorted(((dx, dy) for dx in np.arange(-0.4, 0.401, 0.02) for dy in np.arange(-0.4, 0.401, 0.02)), key=lambda t: np.hypot(*t))
+        for dx, dy in cands:
+            d = np.array([dx, dy, 0.0]); mn, mx = pf.mn + d, pf.mx + d
+            if mn[0] < rg.mn[0] + 0.15 or mn[1] < rg.mn[1] + 0.15 or mx[0] > rg.mx[0] - 0.15 or mx[1] > rg.mx[1] - 0.15: continue
+            pf.v = pf.v + d
+            ok = _xy_clear(pf, ch) >= 0.12 and all(_xy_clear(pf, o) >= 0.05 for o in others if o is not ch)
+            pf.v = pf.v - d
+            if ok: best = (np.hypot(dx, dy), d); break
+        if best is not None:
+            S.move(pf, Vector(best[1]), 'moved 12 cm clear of the lounge chair, onto the rug')
+        else:
+            S.rec(pf, action='no spot 12 cm clear of the lounge chair found on the rug, log only')
+
 def apply(log=print, report_path=None):
     global LOG; LOG = log
     t0 = time.time()
@@ -449,6 +567,7 @@ def apply(log=print, report_path=None):
     S = Scene()
     LOG(f'v8 settle: {len(S.items)} roots ({sum(i.kind == "movable" for i in S.items)} movable), {len(S.walls)} wall solids, '
         f'{len(S.floors)} floors, {len(S.doors)} openings')
+    targeted(S); LOG('v8 settle: review fixes done', round(time.time() - t0, 1))
     S.pass_walls(); LOG('v8 settle: walls done', round(time.time() - t0, 1))
     S.pass_overlap(); LOG('v8 settle: overlap done', round(time.time() - t0, 1))
     S.pass_walls(); LOG('v8 settle: walls (2nd, after nudges) done', round(time.time() - t0, 1))
@@ -460,7 +579,7 @@ def apply(log=print, report_path=None):
         if not r['actions']: r['actions'].append({'action': 'ok' if it.kind in ('movable', 'soft') else 'checked (not movable)'})
     moved = sorted([r for r in S.log.values() if r.get('dist', 0) > 0 or any('carried' in a['action'] for a in r['actions'] if r['kind'] == 'light')],
                    key=lambda r: -r.get('dist', 0))
-    rep = {'pkg': 'v8_settle', 'objects_checked': len(S.items), 'moved': [r['name'] for r in moved],
+    rep = {'pkg': 'v8_settle', 'objects_checked': len(S.items), 'moved': [r['name'] for r in moved], 'hidden': S.hidden, 'removed': S.removed,
            'objects': sorted(S.log.values(), key=lambda r: (-r.get('dist', 0), r['name'])), 'overlap_pairs': S.pairs, 'doorway_blockers': S.doorways,
            'thresholds': {'float_gap': [EPS_FLOAT, MAX_DROP], 'sink': [EPS_FLOAT, MAX_SINK], 'wall': [WALL_MIN, WALL_MAX], 'clearance': CLEAR,
                           'overlap_min': OVL_MIN, 'nudge_max': NUDGE_MAX}}
