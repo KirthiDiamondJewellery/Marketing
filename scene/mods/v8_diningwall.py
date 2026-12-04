@@ -48,7 +48,8 @@ CEIL = 2.90
 NICHE_W, NICHE_SILL, NICHE_CROWN, NICHE_BACK = 0.46, 0.90, 2.10, -3.5645   # back 4.5 mm in front of the Bedroom-1 face: 12 cm deep
 ARR = 0.018                                              # rounded arris on the niche opening
 ARCH_W, ARCH_T, ARCH_REVEAL = 0.075, 0.020, 0.005        # architrave width / thickness / reveal on the lining
-OLD_TEAK_TONE = 0.72                                     # one old-teak tone for mandir / vitrine / pilasters (W re-points 'Door teak' to the #7a4f2c veneer)
+FILL_W, FILL_X = 60.0, 0.3
+OLD_TEAK_TONE = 0.82                                     # one old-teak tone for mandir / vitrine / pilasters (W re-points 'Door teak' to the #7a4f2c veneer)
 PB_T, PB_H, PB_X = 0.024, 0.165, 0.004                   # plinth blocks: thickness (> skirting 18 mm), height, overhang each side
 SK_H, SK_T, SK_BEV = 0.100, 0.018, 0.0025                # skirting 100 x 18, top bevel
 SHELF_Z, SHELF_T, LIP_H = 1.40, 0.030, 0.015
@@ -589,7 +590,7 @@ CAB_W, CAB_D, CAB_ZB, CAB_ZS, CAB_T, CAB_BACK = 0.52, 0.165, 0.98, 1.72, 0.018, 
 def _glass():
     g = bpy.data.materials.get('v8_diningwall cabinet glass')
     if g: return g
-    g = _mat('v8_diningwall cabinet glass', '#f6f1e6', 0.03)
+    g = _mat('v8_diningwall cabinet glass', '#f6f1e6', 0.06)                 # 0.06: no hot puck reflections
     b = g.node_tree.nodes['Principled BSDF']
     try: b.inputs['Transmission Weight'].default_value = 1.0; b.inputs['IOR'].default_value = 1.5
     except Exception: pass
@@ -894,6 +895,36 @@ def _powder_bulbs():
             REPORT['modified'].append(f'{o.name}: 2700 K, {o.data.energy:.1f} W')
 
 
+def _mandir_local_teak(m_teak):
+    """mandir-local copy of the shared 'Door teak' scan (the shared material is not touched): base colour pulled toward #7a4f2c
+    (hue +7 deg out of red toward amber, saturation x0.88, value x1.10) and specular / coat cut so the cabinet doors stop
+    mirroring the teal field into grey-mauve"""
+    nm = 'v8_diningwall old teak'
+    m = bpy.data.materials.get(nm)
+    if m: return m
+    try:
+        m = m_teak.copy(); m.name = nm
+        nt = m.node_tree
+        b = next((n for n in nt.nodes if n.type == 'BSDF_PRINCIPLED'), None) if nt else None
+        if b is None: return m
+        bc = b.inputs['Base Color']
+        hs = nt.nodes.new('ShaderNodeHueSaturation'); hs.name = 'v8dw mandir warm'
+        hs.inputs['Hue'].default_value = 0.535; hs.inputs['Saturation'].default_value = 1.10; hs.inputs['Value'].default_value = 1.12
+        if bc.links:
+            src = bc.links[0].from_socket; nt.links.new(src, hs.inputs['Color'])
+        else:
+            hs.inputs['Color'].default_value = bc.default_value[:]
+        nt.links.new(hs.outputs['Color'], bc)
+        for k, f in (('Specular IOR Level', 0.6), ('Coat Weight', 0.4)):
+            i = b.inputs.get(k)
+            if i is not None and not i.links: i.default_value = i.default_value * f
+        REPORT['created'].append('material ' + nm + " (ONE old teak for mandir, pilasters, vitrine carcass, architrave, skirting: copy of 'Door teak', hue +0.035 (+12.6 deg out of red toward #7a4e30), sat x1.10, value x1.12, specular x0.6, coat x0.4)")
+    except Exception as e:
+        REPORT['notes'].append(f'mandir teak copy failed ({e}); using shared teak')
+        return m_teak
+    return m
+
+
 # ------------------------------------------------------------------------------------------------ 9. the mandir, rebuilt
 def _rebuild_mandir(m_teak, m_brass, y_lo, y_hi, yc_force=None):
     """the v5 mandir (0.63 m wide, flat stacked slabs, grey-ish plinth) could not stand between the pilaster and the sideboard with room
@@ -902,6 +933,7 @@ def _rebuild_mandir(m_teak, m_brass, y_lo, y_hi, yc_force=None):
     knobs, ledge, four turned columns, red back panel, a small cusped toran under the lintel, a four-tier chamfered shikhara, a ribbed
     amalaka and a brass kalash. The ritual pieces of the old mandir (idol, idol plinth, diya + flame, marigolds) are kept and moved onto
     the new ledge; every other old part is deleted."""
+    m_teak = _mandir_local_teak(m_teak)
     root = _root('Dining – Mandir #')
     TONE = OLD_TEAK_TONE                                                 # one shared old teak ('Door teak' veneer scan) for mandir / vitrine / pilasters
     W, D = 0.42, 0.40
@@ -958,11 +990,11 @@ def _rebuild_mandir(m_teak, m_brass, y_lo, y_hi, yc_force=None):
         old = to.data; to.data = m2; bpy.data.meshes.remove(old); cd = cut.data; bpy.data.objects.remove(cut); bpy.data.meshes.remove(cd)
     bm = bmesh.new(); bm.from_mesh(to.data); _box_uv(bm); bm.to_mesh(to.data); bm.free()
     _coll().objects.link(to); bpy.context.scene.collection.objects.unlink(to); _tone(to, OLD_TEAK_TONE); REPORT['created'].append(to.name); made.append(to)
-    tk('capital', xb - 0.004, xf + 0.010, yc - W / 2 - 0.010, yc + W / 2 + 0.010, 1.45, 1.48, off=0.003)
-    tk('lintel', xb - 0.012, xf + 0.024, yc - W / 2 - 0.024, yc + W / 2 + 0.024, 1.48, 1.53, off=0.004)
+    tk('capital', xb - 0.004, xf + 0.008, yc - W / 2 + 0.004, yc + W / 2 - 0.004, 1.45, 1.48, off=0.003)
+    tk('lintel', xb - 0.006, xf + 0.016, yc - W / 2, yc + W / 2, 1.48, 1.53, off=0.004)
     # shikhara: four chamfered tiers
     z = 1.53
-    for k, (w, h) in enumerate(((0.44, 0.050), (0.36, 0.050), (0.28, 0.048), (0.20, 0.046))):
+    for k, (w, h) in enumerate(((0.40, 0.050), (0.33, 0.050), (0.26, 0.048), (0.19, 0.046))):
         d_ = w * 0.95
         o = _bevel_box(PFX + f'mandir shikhara tier {k + 1}', xc + 0.010 - d_ / 2, xc + 0.010 + d_ / 2, yc - w / 2, yc + w / 2, z, z + h, m_teak, off=0.010)
         _tone(o, OLD_TEAK_TONE * rnd.uniform(0.94, 1.0)); made.append(o); z += h
@@ -1040,27 +1072,71 @@ def _table_lamps():
         cx = sum(v.x for v in top) / len(top); cy = sum(v.y for v in top) / len(top)
         r = max(((v.x - cx) ** 2 + (v.y - cy) ** 2) ** 0.5 for v in top) - 0.006
         bm = bmesh.new(); res = bmesh.ops.create_cone(bm, cap_ends=True, cap_tris=False, segments=40, radius1=r, radius2=r, depth=0.003)
-        bmesh.ops.translate(bm, vec=(cx, cy, hi.z - 0.006), verts=res['verts'])
+        r = r - 0.010                                                           # the diffuser sits INSIDE the shade, 35 mm below its top
+        bmesh.ops.translate(bm, vec=(cx, cy, hi.z - 0.035), verts=res['verts'])
         d = _new_obj(PFX + f'lamp diffuser {o.name.split("#")[-1]}', bm, [bpy.data.materials.get('v8_diningwall linen shade') or _mat('v8_diningwall linen shade', '#efe4cf', 0.85)])
         k.append(d.name)
         for l in bpy.data.objects:
             if l.type == 'LIGHT' and abs(l.location.x - cx) < 0.08 and abs(l.location.y - cy) < 0.08 and lo.z - 0.2 < l.location.z < hi.z:
-                l.data.energy *= 0.6
+                l.data.energy *= 0.27                                        # x0.27 of the r6 power: no mint pool on the teal
+                try: l.data.shadow_soft_size = 0.065                          # 6.5 cm radius: the pool edge softens
+                except Exception: pass
                 try: l.data.use_temperature = True; l.data.temperature = 2700; l.data.color = (1, 1, 1)
                 except Exception: pass
-                k.append(f'{l.name} x0.6 2700 K')
+                k.append(f'{l.name} x0.27 2700 K r 6.5 cm')
     m = bpy.data.materials.get('v8_diningwall linen shade')
     if m:
         b = m.node_tree.nodes['Principled BSDF']
-        try: b.inputs['Transmission Weight'].default_value = 0.15; b.inputs['Subsurface Weight'].default_value = 0.15
+        try: b.inputs['Transmission Weight'].default_value = 0.07; b.inputs['Subsurface Weight'].default_value = 0.07
         except Exception: pass
     if k: REPORT['modified'].append('sideboard lamps: ' + ', '.join(k))
+
+
+def _pendant_linen():
+    """pendant cones: own linen (the sideboard lamp shades keep their low transmission): #efe4cf, ~18 % transmission so the upper shell
+    glows softly, fine plain-weave bump (0.6 mm threads)"""
+    m = bpy.data.materials.get('v8_diningwall pendant linen')
+    if m: return m
+    m = _mat('v8_diningwall pendant linen', '#efe4cf', 0.85); nt = m.node_tree; b = nt.nodes['Principled BSDF']
+    for k_, v_ in (('Transmission Weight', 0.18), ('Subsurface Weight', 0.15)):
+        try: b.inputs[k_].default_value = v_
+        except Exception: pass
+    try:
+        tc = nt.nodes.new('ShaderNodeTexCoord'); ws = []
+        for ax in ('X', 'Z'):
+            w = nt.nodes.new('ShaderNodeTexWave'); w.wave_type = 'BANDS'; w.bands_direction = ax
+            w.inputs['Scale'].default_value = 260.0; w.inputs['Distortion'].default_value = 0.6; w.inputs['Detail'].default_value = 0.0
+            nt.links.new(tc.outputs['Object'], w.inputs['Vector']); ws.append(w)
+        mx = nt.nodes.new('ShaderNodeMath'); mx.operation = 'MULTIPLY'
+        nt.links.new(ws[0].outputs['Fac'], mx.inputs[0]); nt.links.new(ws[1].outputs['Fac'], mx.inputs[1])
+        bp = nt.nodes.new('ShaderNodeBump'); bp.inputs['Strength'].default_value = 0.35; bp.inputs['Distance'].default_value = 0.0004
+        nt.links.new(mx.outputs['Value'], bp.inputs['Height']); nt.links.new(bp.outputs['Normal'], b.inputs['Normal'])
+    except Exception as e:
+        REPORT['notes'].append(f'pendant linen weave skipped: {e}')
+    return m
+
+
+def _dining_fill():
+    """the dining stretch of the teal fell to L 0.05-0.07 in its upper half while the lounge stretch sits at L 0.14-0.20: a very low
+    2700 K soft area fill high in the dining bay, aimed at the west wall (no visible source, no hard shadow)"""
+    if bpy.data.objects.get(PFX + 'dining fill'): return
+    ld = bpy.data.lights.new(PFX + 'dining fill', 'AREA'); ld.shape = 'RECTANGLE'; ld.size = 3.2; ld.size_y = 0.9
+    ld.energy = FILL_W
+    try: ld.use_temperature = True; ld.temperature = 2700
+    except Exception: ld.color = (1.0, 0.73, 0.42)
+    try: ld.visible_glossy = False
+    except Exception: pass
+    lo = bpy.data.objects.new(PFX + 'dining fill', ld); _coll().objects.link(lo)
+    lo.location = (FILL_X, 1.85, 2.45); lo.rotation_euler = (0.0, math.radians(75), 0.0)       # local -Z -> west, 15 deg down
+    try: lo.visible_camera = False
+    except Exception: pass
+    REPORT['created'].append(f'{lo.name} (2700 K area 3.2 x 0.9 m, {FILL_W} W, x {FILL_X}, aimed west, invisible to camera)')
 
 
 def _pendant_shades():
     """pendants read as dark copper cones with a bare bulb: the cone becomes a translucent linen shade (#efe4cf) with an opal diffuser across
     its mouth; canopy and rod stay 'Antique brass'"""
-    lin = bpy.data.materials.get('v8_diningwall linen shade') or _mat('v8_diningwall linen shade', '#efe4cf', 0.85)
+    lin = _pendant_linen()
     opal = bpy.data.materials.get('v8_diningwall opal diffuser')
     if not opal:
         opal = _mat('v8_diningwall opal diffuser', '#f4ead8', 0.5)
@@ -1081,6 +1157,17 @@ def _pendant_shades():
         if bulb: zd = min(zd, _bounds([bulb])[0].z - 0.006)
         bmesh.ops.translate(bm, vec=(cx, cy, zd), verts=res['verts'])
         d = _new_obj(PFX + f'pendant diffuser {o.name.split("#")[-1].split()[0]}', bm, [opal]); k.append(o.name)
+        # antique-brass galleries: 15 mm ring at the rim, 12 mm collar at the top where the rod meets the cone
+        top = [M @ v.co for v in o.data.vertices if (M @ v.co).z > hi.z - 0.003]
+        rt = max(((v.x - cx) ** 2 + (v.y - cy) ** 2) ** 0.5 for v in top) if top else 0.02
+        for tag, rr, zz, h_ in (('rim', r + 0.004, lo.z, 0.015), ('collar', max(rt, 0.012) + 0.003, hi.z - 0.012, 0.012)):
+            bg = bmesh.new()
+            a_ = bmesh.ops.create_cone(bg, cap_ends=False, cap_tris=False, segments=48, radius1=rr + 0.003, radius2=rr + 0.003, depth=h_)
+            b_ = bmesh.ops.create_cone(bg, cap_ends=False, cap_tris=False, segments=48, radius1=rr, radius2=rr, depth=h_)
+            lo_e = [e for e in bg.edges if e.is_boundary and e.verts[0].co.z < 0]; hi_e = [e for e in bg.edges if e.is_boundary and e.verts[0].co.z > 0]
+            bmesh.ops.bridge_loops(bg, edges=lo_e); bmesh.ops.bridge_loops(bg, edges=hi_e); bmesh.ops.recalc_face_normals(bg, faces=bg.faces)
+            bmesh.ops.translate(bg, vec=(cx, cy, zz + h_ / 2), verts=bg.verts)
+            g = _new_obj(PFX + f'pendant {tag} gallery {o.name.split("#")[-1].split()[0]}', bg, [bpy.data.materials.get('Antique brass')])
     if k: REPORT['modified'].append('MATERIAL OVERRIDE (object-linked, keep): pendant cones -> translucent linen + opal diffuser discs: ' + ', '.join(k))
 
 
@@ -1216,8 +1303,8 @@ def _apply(log=print, door_ajar=True):
     # client, Dec 4: "I like colour and clash of colours" -> a confident deep peacock-teal limewash wall, the niche lined in burnt-orange
     # lime: teal / burnt orange / brass clash on purpose with the mismatched coloured chair seats (v8_cane)
     # ONE material on every teal face of the run: DESIGN teal #0f6f74 at true colour, saturation -10 % -> #196f74; cloud +-8 %
-    m_clay = _limewash('Peacock teal limewash', '#196f74', 1.0, '#1a7075', cloud=0.08, stroke=0.04)
-    m_teak = _mat('Door teak', '#6b4428', 0.55)
+    m_clay = _limewash('Peacock teal limewash', '#176680', 1.0, '#186781', cloud=0.08, stroke=0.04)   # r8: h195; under the 3500 K grade + 2700 K lamps the lit field lands h176-177 (h188 gave 169-172 = jade)
+    m_teak = _mandir_local_teak(_mat('Door teak', '#6b4428', 0.55))      # ONE old teak on this wall (the shared 'Door teak' scan stays untouched)
     m_brass = _antique_brass()
     try: prof, cuts = _top_profile(y0, yn)
     except Exception as e: prof, cuts = [(y0, yn, CEIL)], []; REPORT.setdefault('errors', []).append(f'top profile: {e}')
@@ -1258,6 +1345,7 @@ def _apply(log=print, door_ajar=True):
     step('lampshades', _lampshades)
     step('table lamps', _table_lamps)
     step('pendant shades', _pendant_shades)
+    step('dining fill', _dining_fill)
     step('powder bulbs', _powder_bulbs)
     bpy.context.view_layer.update()
     sc['v8_diningwall_applied'] = 1

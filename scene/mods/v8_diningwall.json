@@ -1,11 +1,11 @@
 {
  "package": "v8_diningwall",
- "round": 7,
+ "round": 8,
  "option": "B (client choice): teal limewash + reeded teak pilasters, run to the family-lounge brick TV wall",
  "render_grade": {
   "lamps": "2700 K blackbody (preview)",
   "world_fill": "x0.5 (preview)",
-  "sun_angle_deg": 3,
+  "sun_angle_deg": 4,
   "WB_all_views_K": 3500,
   "EV": {
    "wall_overview": 0.3,
@@ -16,14 +16,10 @@
   "preview_only_hidden": {
    "brick_return": "potted_plant_01_*.009 (family package)"
   },
-  "note": "teal-wall views kept at 3500 K: at 3800 K the teal drops to h159-164 (below 165); 3800 K variants kept locally"
+  "note": "all 13 views at 3500 K (teal-wall rule); every non-sun light 2700 K blackbody incl. the new dining fill",
+  "sun_rotation_x_deg": "68 (preview; was 78): lands on the floor instead of a hard cyan patch on the teal under the vitrine"
  },
- "teal_albedo": {
-  "material": "Peacock teal limewash",
-  "base": "#196f74 (DESIGN #0f6f74, saturation -10%)",
-  "cloud": "+-8%",
-  "strokes": "+-4%"
- },
+ "teal_albedo": "#176680 (h195; base2 #186781), value-only cloud +-8 % / arcs +-4 % / chalk value-only. #196f74 (h183, r7) and #186b78 (h188, r8 test) both rendered jade h169-172 under the 3500 K grade + 2700 K lamps; h195 lands the lit dining field at h176-177 (low-res test)",
  "run": [
   "start: kitchen-arch inside corner (-3.444, 3.948), over the powder-room door head (z 2.10..2.633) and down to the floor beside it",
   "dining west wall x -3.444: y 3.948 -> -0.283 (door y 3.199..3.943 framed by its architrave)",
@@ -67,6 +63,7 @@
  ],
  "modified_objects": [
   "v8_wallfix Z4-2 kitchen/dining stub W 70 1: deleted 1 palm-wallpaper faces (Wallpaper palm_dark)",
+  "Walls: deleted 12 palm-wallpaper faces (Wallpaper palm_dark)",
   "Passage arch wall: 119 lounge/dining-face polygons -> Peacock teal limewash (reveal + arrises stay white lime)",
   "Walls: 2 polygons of the family-lounge west wall face x -3.444 (y -5.363..-2.013) -> Peacock teal limewash (material only)",
   "teal return on the south wall: x -3.444..-3.297 at y -5.363..-5.3580000000000005 (stops against the side of Family Lounge – brick TV wall)",
@@ -74,7 +71,7 @@
   "MATERIAL OVERRIDE (object-linked, keep): dining pendant bulbs -> 2700 K blackbody 2.2, cone linings -> warm opal: Dining – Pendant lamp #38 bulb, Dining – Pendant lamp #38 cone, Dining – Pendant lamp #39 bulb, Dining – Pendant lamp #39 cone, Dining – Pendant lamp #40 bulb, Dining – Pendant lamp #40 cone",
   "MATERIAL OVERRIDE (object-linked, keep): Dining – Candle #37 candle, Dining – Table lamp #43 base, Dining – Table lamp #44 base, Dining – Vase #36 vase -> burnt-orange glaze / teal glass",
   "MATERIAL OVERRIDE (object-linked, keep): Dining – Table lamp #43 shade, Dining – Table lamp #44 shade -> warm linen #efe4cf, translucent",
-  "sideboard lamps: v8_diningwall lamp diffuser 43, Lamp 7 x0.6 2700 K, v8_diningwall lamp diffuser 44, Lamp 8 x0.6 2700 K",
+  "sideboard lamps: v8_diningwall lamp diffuser 43, Lamp 7 x0.27 2700 K r 6.5 cm, v8_diningwall lamp diffuser 44, Lamp 8 x0.27 2700 K r 6.5 cm",
   "MATERIAL OVERRIDE (object-linked, keep): pendant cones -> translucent linen + opal diffuser discs: Dining – Pendant lamp #38 cone, Dining – Pendant lamp #39 cone, Dining – Pendant lamp #40 cone",
   "Baths filament: emission -> blackbody 2700 K (feeds Emission Color), strength 25 -> 1.2",
   "Powder Room – glass pendant 0 lamp: 2700 K, 2.5 W",
@@ -99,6 +96,7 @@
   "dining pendants raised 15 cm (shade, bulb, light; rods shortened to the canopy): Lamp 4, Dining – Pendant lamp #38, Lamp 5, Dining – Pendant lamp #39, Lamp 6, Dining – Pendant lamp #40"
  ],
  "created": [
+  "material v8_diningwall old teak (ONE old teak for mandir, pilasters, vitrine carcass, architrave, skirting: copy of 'Door teak', hue +0.035 (+12.6 deg out of red toward #7a4e30), sat x1.10, value x1.12, specular x0.6, coat x0.4)",
   "v8_diningwall wall finish",
   "v8_diningwall pilaster north plinth",
   "v8_diningwall pilaster north board",
@@ -168,16 +166,25 @@
   "v8_diningwall lamp diffuser 43",
   "v8_diningwall lamp diffuser 44",
   "v8_diningwall pendant diffuser 38",
+  "v8_diningwall pendant rim gallery 38",
+  "v8_diningwall pendant collar gallery 38",
   "v8_diningwall pendant diffuser 39",
-  "v8_diningwall pendant diffuser 40"
+  "v8_diningwall pendant rim gallery 39",
+  "v8_diningwall pendant collar gallery 39",
+  "v8_diningwall pendant diffuser 40",
+  "v8_diningwall pendant rim gallery 40",
+  "v8_diningwall pendant collar gallery 40",
+  "v8_diningwall dining fill (2700 K area 3.2 x 0.9 m, 60.0 W, x 0.3, aimed west, invisible to camera)"
  ],
  "created_materials": [
   "Antique brass",
   "v8_diningwall burnt-orange glaze",
   "v8_diningwall burnt-orange lime",
   "v8_diningwall cabinet glass",
+  "v8_diningwall old teak",
   "v8_diningwall peacock-teal limewash",
   "v8_diningwall pendant bulb",
+  "v8_diningwall pendant linen",
   "v8_diningwall pendant opal",
   "v8_diningwall teak groove",
   "v8_diningwall teal glass"
@@ -187,7 +194,8 @@
   "r5 (client: option B): flat wall, nothing recessed (only the palm-wallpaper faces are removed from Walls); teal over the door head to the kitchen-arch corner; tall surface-mounted arched teak vitrine to the wall plate (glazed display bay + closed cupboard + crown); two reeded wall-plate-teak pilasters (43 mm proud, two-tier capital) framing the passage arch; teal run extended along the family-lounge west wall to the brick TV wall; option A deleted",
   "cane: this package adds NO cane / rattan / woven panels; the sideboard (Dining – Console #41) footprint and position never change (v8_cane runs after this package)",
   "r6: one 'Peacock teal limewash' #196f74 on the whole run (hue spread 164-166 deg); carved old-teak mandir rebuilt (wall-plate teak) with 154 mm clear each side; vitrine valance + glass IOR 1.5 / rough 0.03; linen shades #efe4cf; pendants +15 cm, lighter antique brass; family skirting to the brick; v8_wallfix-safe door lookup; defensive apply",
-  "r7: limewash varies value only; sideboard group +0.20 m; mandir 165 mm clear of the pilaster shaft, 329 mm from the sideboard, terracotta back #a8482a; one old-teak tone 0.72 ('Door teak' veneer) on mandir / vitrine / pilasters; pendants -> translucent linen cones + opal diffusers, brass #9a7a48-#b08d57; table lamps 2700 K x0.6 with linen diffuser tops"
+  "r7: limewash varies value only; sideboard group +0.20 m; mandir 165 mm clear of the pilaster shaft, 329 mm from the sideboard, terracotta back #a8482a; one old-teak tone 0.72 ('Door teak' veneer) on mandir / vitrine / pilasters; pendants -> translucent linen cones + opal diffusers, brass #9a7a48-#b08d57; table lamps 2700 K x0.6 with linen diffuser tops",
+  "r8: (1) sideboard lamps x0.27 of r6 power, 2700 K, 6.5 cm radius; shade transmission/subsurface 0.07; diffuser disc inside the shade 35 mm below its top. (2) ONE 'v8_diningwall old teak' (copy of 'Door teak', hue +0.035, sat x1.10, val x1.12, spec x0.6, coat x0.4; tone 0.82) on mandir, pilasters, vitrine carcass, architrave, skirting; shared 'Door teak' untouched. (3) teal albedo #196f74 -> #176680 (h195; h188 tested at h169-172), ramps verified value-only; 2700 K 60 W soft area fill high in the dining bay aimed at the west wall (camera/glossy invisible). (4) preview sun 10 deg higher, 4 deg disc: no daylight patch on the teal. (5) brick_return reframed 1.2 m eye / ~38 deg / 26 mm. (6) shikhara tiers 0.40/0.33/0.26/0.19, lintel/capital inside the 0.42 m footprint; arch_junction 15 deg squarer. (7) pendant cones on own translucent linen with weave bump; antique-brass rim and collar galleries. glass roughness 0.06."
  ],
  "geometry": {
   "wall_run_y": [
@@ -198,7 +206,7 @@
    -3.469,
    -3.444
   ],
-  "cabinet_centre_y": 2.629,
+  "cabinet_centre_y": 2.729,
   "top_profile": [
    [
     -0.283,
@@ -337,6 +345,6 @@
   "renders/v8-previews/diningwall/pier_skirting.jpg",
   "renders/v8-previews/diningwall/door_head.jpg"
  ],
- "chain_tested": "v5 -> v8_wallfix (c56cdeb) -> v6_doors -> v7_kitchen -> v7_dining_ceiling (latest) -> v8_diningwall; also v5+v7 and plain v5",
+ "chain_tested": "base8 (shipped chain, V8_NO_ASSETS=1) -> v8_diningwall (this) -> v8_cane@8affc59 (apartment-13c-helper-v); previews from that one build",
  "errors": []
 }
