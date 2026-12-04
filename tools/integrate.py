@@ -33,13 +33,13 @@ def sh(*a, check=True, binary=False):
 # ============================================================================================ 1. staging
 def stage(man, work, fetch=True):
     st = os.path.join(work, 'stage')
-    branches = sorted({m['branch'] for m in man['modules']} | {man['stage_ref'].split('/', 1)[1]})
+    branches = sorted({m['branch'] for m in man['modules']} | {man['stage_ref'].split('/', 1)[1]} | {b for m in man['modules'] for b in m.get('prefer', [])})
     fetched = {}
     if fetch:
         for b in branches:
             for k in range(4):
                 r = subprocess.run(['git', 'fetch', 'origin', b], cwd=REPO, capture_output=True)
-                if r.returncode == 0: break
+                if r.returncode == 0 or b"couldn't find remote ref" in r.stderr: break
                 time.sleep(2 ** (k + 1))
             fetched[b] = r.returncode == 0
     if os.path.isdir(st): shutil.rmtree(st)
@@ -54,6 +54,10 @@ def stage(man, work, fetch=True):
     info = []
     for m in man['modules']:
         ref, path = m['source'].split(':', 1)
+        for b in m.get('prefer', []):                      # e.g. helper-x owns v7_kitchen once it pushes it
+            if m.get('sha'): break
+            r = subprocess.run(['git', 'cat-file', '-e', f'origin/{b}:{path}'], cwd=REPO, capture_output=True)
+            if r.returncode == 0: ref = f'origin/{b}'; break
         sha = sh('git', 'rev-parse', m.get('sha') or ref).strip()          # 'sha' pins a commit (final manifest); else latest of ref
         subj = sh('git', 'log', '-1', '--format=%h %ci %s', sha).strip()
         files = [f for f in sh('git', 'ls-tree', '-r', '--name-only', sha, 'scene/mods/').split('\n') if f]

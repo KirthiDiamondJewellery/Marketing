@@ -13,6 +13,7 @@ packages' committed json logs (<workdir>/stage/committed/). Owner of an object =
   (f) 'Walls' horizontal faces with z between 1.9 and 2.39 m inside a door-lining footprint (soffit leftovers after the 2.40 head raise)
   (g) lights and emissive materials not at 2700 K (candles / oil flames 1900-2200 K listed separately)
   (h) materials with the same name (X, X.001 ...) but a different albedo (Cycles diffuse-colour bake)
+  (i) Utility door (moved by v8_walkin_pantry): leaf swing sweep obstacles, washer front clearance, 0.9 m approach both sides of the maid's door
 """
 import bpy, bmesh, os, sys, json, math, re, time, argparse, collections
 import numpy as np
@@ -28,7 +29,7 @@ ARCH = ('Walls', 'Ceilings', 'Structure')
 
 def args():
     ap = argparse.ArgumentParser(); ap.add_argument('--blend', default='~/w/out/v8.blend'); ap.add_argument('--workdir', default='~/w')
-    ap.add_argument('--only', default='abcdefgh'); ap.add_argument('--md', default=os.path.join(REPO, 'audit', 'integration_report.md'))
+    ap.add_argument('--only', default='abcdefghi'); ap.add_argument('--md', default=os.path.join(REPO, 'audit', 'integration_report.md'))
     return ap.parse_args(sys.argv[sys.argv.index('--') + 1:] if '--' in sys.argv else sys.argv[1:])
 
 
@@ -376,6 +377,101 @@ def check_h(tol=10):
     return sorted(out, key=lambda d: -d['spread_8bit'])
 
 
+
+# =============================================================================================== (i) utility door after the pantry move
+FLOORISH = ('Floor', 'Walls', 'Ceilings', 'rug', 'runner', 'dhurrie', 'mat', 'skirting', 'threshold')
+
+
+def _door_parts(pat):
+    out = []
+    for r in bpy.data.objects:
+        if r.parent is None and re.match(pat, r.name):
+            fam = family(r)
+            lin = next((o for o in fam if o.type == 'MESH' and o.name.endswith('lining')), None)
+            leaf = next((o for o in fam if o.type == 'MESH' and 'leaf' in o.name.lower()), None)
+            out.append((r, lin, leaf, fam))
+    return out
+
+
+def _intruders(geo, inside, exclude, zlo=0.03, zhi=2.0):
+    """roots with any vertex (z in zlo..zhi) for which inside(x, y) is true"""
+    hits = {}
+    for o in bpy.data.objects:
+        if o.type != 'MESH' or o.hide_render or o.name in exclude: continue
+        rn = root(o).name
+        if rn in exclude or any(w.lower() in o.name.lower() for w in FLOORISH): continue
+        g = geo.get(o)
+        if g is None: continue
+        co = g['co']; co = co[(co[:, 2] > zlo) & (co[:, 2] < zhi)]
+        if not len(co): continue
+        m = inside(co[:, 0], co[:, 1])
+        if m.any(): hits[rn] = max(hits.get(rn, 0), int(m.sum()))
+    return sorted(hits.items(), key=lambda kv: -kv[1])
+
+
+def check_i(owner, geo):
+    res = dict(doors=[], washer=[], maid_door=[])
+    for r, lin, leaf, fam in _door_parts(r'^Door .*Utility / Drying'):
+        if lin is None or leaf is None: res['doors'].append(dict(door=r.name, error='lining or leaf not found')); continue
+        gl, gf = geo.get(lin), geo.get(leaf)
+        hx, hy = leaf.matrix_world.translation.x, leaf.matrix_world.translation.y          # leaf origin = hinge axis
+        d = np.hypot(gf['co'][:, 0] - hx, gf['co'][:, 1] - hy); R = float(d.max())
+        c = gf['co'].mean(0); ang = math.degrees(math.atan2(c[1] - hy, c[0] - hx))
+        thin_x = (gl['hi'][0] - gl['lo'][0]) < (gl['hi'][1] - gl['lo'][1])               # lining in a wall running along y
+        wall_mid = (gl['lo'] + gl['hi']) / 2
+        side = (np.sign(c[0] - wall_mid[0]) if thin_x else np.sign(c[1] - wall_mid[1])) or 1.0
+        room_side = ('west (Utility)' if side < 0 else 'east (Wet Kitchen)') if thin_x else ('south' if side < 0 else 'north')
+        def inside(x, y, hx=hx, hy=hy, R=R, side=side, thin_x=thin_x, wm=wall_mid):
+            rr = np.hypot(x - hx, y - hy) < R - 0.005
+            beyond = ((x - wm[0]) * side > 0.06) if thin_x else ((y - wm[1]) * side > 0.06)
+            return rr & beyond
+        hits = _intruders(geo, inside, {r.name} | {o.name for o in fam})
+        res['doors'].append(dict(door=r.name, owner=owner_pkg(owner, r.name), lining=[[round(float(v), 3) for v in gl['lo'][:2]], [round(float(v), 3) for v in gl['hi'][:2]]],
+                                 hinge=[round(hx, 3), round(hy, 3)], leaf_radius=round(R, 3), leaf_angle_deg=round(ang, 1), swings_into=room_side,
+                                 swing_sweep_obstacles=[dict(root=n, verts=k, pkg=owner_pkg(owner, n)) for n, k in hits[:15]],
+                                 ok=not hits))
+    for o in bpy.data.objects:
+        if o.parent is None and re.search(r'wash(er|ing)', o.name, re.I) and 'basin' not in o.name.lower():
+            fam = [c for c in family(o) if c.type == 'MESH' and geo.get(c) is not None]
+            if not fam: continue
+            lo = np.min([geo.get(c)['lo'] for c in fam], 0); hi = np.max([geo.get(c)['hi'] for c in fam], 0)
+            fl = bpy.data.objects.get('Floor Utility / Drying'); 
+            # front = the side facing the room centre
+            rc = (np.array(geo.get(fl)['lo']) + np.array(geo.get(fl)['hi'])) / 2 if fl and geo.get(fl) else (lo + hi) / 2
+            cx, cy = (lo + hi) / 2
+            if abs(rc[0] - cx) / max(hi[0] - lo[0], 1e-3) > abs(rc[1] - cy) / max(hi[1] - lo[1], 1e-3):
+                ax, s_ = 0, np.sign(rc[0] - cx)
+            else: ax, s_ = 1, np.sign(rc[1] - cy)
+            face = hi[ax] if s_ > 0 else lo[ax]; other = 1 - ax
+            def inside(x, y, ax=ax, s_=s_, face=face, lo=lo, hi=hi, other=other):
+                a = x if ax == 0 else y; b = y if ax == 0 else x
+                return ((a - face) * s_ > 0.002) & ((a - face) * s_ < 0.90) & (b > lo[other]) & (b < hi[other])
+            hits = _intruders(geo, inside, {o.name} | {c.name for c in family(o)})
+            near = []
+            for n, k in hits:
+                ff = [c for c in family(bpy.data.objects[n]) if c.type == 'MESH' and geo.get(c) is not None]
+                pts = np.concatenate([geo.get(c)['co'] for c in ff]); pts = pts[inside(pts[:, 0], pts[:, 1])]
+                near.append(dict(root=n, pkg=owner_pkg(owner, n), clear_m=round(float(np.min(np.abs((pts[:, ax]) - face))), 3)))
+            res['washer'].append(dict(washer=o.name, owner=owner_pkg(owner, o.name), front=('+' if s_ > 0 else '-') + 'xy'[ax], front_face=round(float(face), 3),
+                                      obstacles_within_0_9m=sorted(near, key=lambda d: d['clear_m'])[:10],
+                                      front_clear_m=min([d['clear_m'] for d in near], default=0.9)))
+    for r, lin, leaf, fam in _door_parts(r"^Door .*Maid's Room"):
+        if lin is None: continue
+        gl = geo.get(lin); lo, hi = gl['lo'], gl['hi']
+        along = 0 if (hi[0] - lo[0]) > (hi[1] - lo[1]) else 1
+        for sgn in (-1, 1):
+            if along == 0: zone = (lo[0], hi[0], (lo[1] - 0.9, lo[1]) if sgn < 0 else (hi[1], hi[1] + 0.9))
+            else: zone = ((lo[0] - 0.9, lo[0]) if sgn < 0 else (hi[0], hi[0] + 0.9), lo[1], hi[1])
+            if along == 0:
+                x0, x1, (y0, y1) = zone
+            else:
+                (x0, x1), y0, y1 = zone
+            def inside(x, y, x0=x0, x1=x1, y0=y0, y1=y1): return (x > x0 + 0.03) & (x < x1 - 0.03) & (y > y0) & (y < y1)
+            hits = _intruders(geo, inside, {r.name} | {o.name for o in fam}, zhi=1.9)
+            res['maid_door'].append(dict(door=r.name, side=('-' if sgn < 0 else '+') + 'xy'[1 - along], zone=[round(float(v), 3) for v in (x0, y0, x1, y1)],
+                                         obstacles=[dict(root=n, verts=k, pkg=owner_pkg(owner, n)) for n, k in hits[:10]], clear_0_9m=not hits))
+    return res
+
 # =============================================================================================== report
 def md_table(rows, cols, limit=60):
     if not rows: return '_none_\n'
@@ -399,7 +495,7 @@ def main():
     ab = check_ab(B, os.path.join(idir, 'reports'), os.path.join(work, 'stage', 'committed')) if ('a' in a.only or 'b' in a.only) else (None, None, None)
     R['a'], R['b'], R['b_multi'] = ab
     run('c', lambda: check_c(owner, geo)); run('d', lambda: check_d(owner, geo)); run('e', lambda: check_e(owner, geo))
-    run('f', lambda: check_f(geo)); run('g', check_g); run('h', check_h)
+    run('f', lambda: check_f(geo)); run('g', check_g); run('h', check_h); run('i', lambda: check_i(owner, geo))
     R['timings'] = T
     json.dump(R, open(os.path.join(REPO, 'audit', 'integration_checks.json'), 'w'), indent=1, ensure_ascii=False, default=str)
     write_md(a.md, B, R)
@@ -435,6 +531,12 @@ def write_md(path, B, R):
         L.append(f'\n## (g) Lights / emissives not at 2700 K\n\n### Lights ({len(li)})\n\n' + md_table(li, ['light', 'kelvin', 'how', 'candle', 'energy'], 120))
         L.append(f'\n### Emissive materials ({len(em)}; unverified = textured colour)\n\n' + md_table(em, ['material', 'kelvin', 'how', 'candle', 'strength', 'unverified', 'used_by'], 120))
     if 'h' in R: L.append(f"\n## (h) Same-name materials with different colours ({len(R['h'])})\n\n" + md_table(R['h'], ['name', 'spread_8bit', 'variants', 'users'], 80))
+    if 'i' in R:
+        I = R['i']
+        L.append('\n## (i) Utility door after v8_walkin_pantry moved it 0.371 m south (wallfix SWING_FLIP, C utility tall cupboard)\n\n### Door swing\n\n')
+        for d in I['doors']: L.append('- ' + json.dumps(d, ensure_ascii=False) + '\n')
+        L.append('\n### Washer front clearance (0.9 m zone)\n\n' + (''.join('- ' + json.dumps(d, ensure_ascii=False) + '\n' for d in I['washer']) or '_no washer object found_\n'))
+        L.append("\n### Maid's door: 0.9 m clear approach each side\n\n" + (''.join('- ' + json.dumps(d, ensure_ascii=False) + '\n' for d in I['maid_door']) or "_no maid's door found_\n"))
     open(path, 'w').write(''.join(L)); print('wrote', path)
 
 

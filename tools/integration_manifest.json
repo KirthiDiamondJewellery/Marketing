@@ -1,5 +1,5 @@
 {
- "about": "Apply order for the whole-apartment integration build (tools/integrate.py). source = <git ref>:<path>; the ref is fetched first, its LATEST commit is used and recorded in the build log. 'branch' is what gets fetched. env = extra environment for that module only. kwargs = extra keyword args for apply(). pre = integrate.py hooks run before apply(). enabled=false keeps the entry documented but skips it.",
+ "about": "Apply order for the whole-apartment integration build (tools/integrate.py). source = <git ref>:<path>; the ref is fetched first, its LATEST commit is used and recorded in the build log. 'branch' is what gets fetched. env = extra environment for that module only. kwargs = extra keyword args for apply(). pre = integrate.py hooks run before apply(). enabled=false keeps the entry documented but skips it. prefer = branches checked first (fetched if they exist); the module file comes from the first one that has it, else from source.",
  "base_blend": "~/w/out/v5.blend",
  "base_sha256": "76cee8f9d52f3a1fd6d0a6727f2c69128c6e1bf92b16ebe51524fd1af9deda64",
  "out_blend": "~/w/out/v8.blend",
@@ -20,7 +20,10 @@
    "module": "v7_kitchen",
    "branch": "apartment-13c",
    "source": "origin/apartment-13c:scene/mods/v7_kitchen.py",
-   "note": "helper-x has not pushed scene/mods/v7_kitchen.py (no apartment-13c-helper-x branch on origin) -> apartment-13c"
+   "note": "helper-x has not pushed scene/mods/v7_kitchen.py (no apartment-13c-helper-x branch on origin) -> apartment-13c; taken from apartment-13c-helper-x when that branch has scene/mods/v7_kitchen.py (orchestrator), else apartment-13c",
+   "prefer": [
+    "apartment-13c-helper-x"
+   ]
   },
   {
    "module": "v7_dining_ceiling",
@@ -33,7 +36,11 @@
    "source": "origin/apartment-13c:scene/mods/v7_main_kitchen.py",
    "kwargs": {
     "verbose": true
-   }
+   },
+   "prefer": [
+    "apartment-13c-helper-y"
+   ],
+   "note": "taken from apartment-13c-helper-y when that branch has scene/mods/v7_main_kitchen.py (orchestrator), else apartment-13c"
   },
   {
    "module": "v7_deck",
@@ -42,9 +49,12 @@
    "assets": [
     "v7_river.py"
    ],
-   "note": "the river panorama is rendered once (v7_river.py, 6144 px / 32 spp) into the persistent asset cache ~/w/assets/river and reused",
+   "note": "the river panorama is rendered once (v7_river.py, 6144 px / 32 spp) into the persistent asset cache ~/w/assets/river and reused; taken from apartment-13c-helper-z when that branch has scene/mods/v7_deck.py (orchestrator), else apartment-13c",
    "pre": [
     "wait_for_river_pano"
+   ],
+   "prefer": [
+    "apartment-13c-helper-z"
    ]
   },
   {
@@ -115,7 +125,10 @@
    "module": "v8_walkin_pantry",
    "branch": "apartment-13c",
    "source": "origin/apartment-13c:scene/mods/v8_walkin_pantry.py",
-   "note": "NOT superseded: v8_walkin_pantry imports v7_kitchen and replaces v7_kitchen's N-wall pantry dresser ('Wet kitchen pantry' root) with the step-in pantry, so it must run after v7_kitchen"
+   "note": "NOT superseded: v8_walkin_pantry imports v7_kitchen and replaces v7_kitchen's N-wall pantry dresser ('Wet kitchen pantry' root) with the step-in pantry, so it must run after v7_kitchen; taken from apartment-13c-helper-x when that branch has scene/mods/v8_walkin_pantry.py (orchestrator), else apartment-13c",
+   "prefer": [
+    "apartment-13c-helper-x"
+   ]
   },
   {
    "module": "v8_feature_light",
