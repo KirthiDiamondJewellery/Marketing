@@ -20,6 +20,7 @@ def args():
     ap.add_argument('--out', default=os.path.join(REPO, 'renders', 'v8-integration')); ap.add_argument('--spp', type=int, default=48)
     ap.add_argument('--res', default='1280x800'); ap.add_argument('--rooms', default=''); ap.add_argument('--list', action='store_true')
     ap.add_argument('--threads', type=int, default=0); ap.add_argument('--force', action='store_true')
+    ap.add_argument('--build-log', default='~/w/out/integration/build_log.json')
     return ap.parse_args(sys.argv[sys.argv.index('--') + 1:] if '--' in sys.argv else sys.argv[1:])
 
 
@@ -58,6 +59,44 @@ def pick_camera(name, r, dg, lens):
     return best[1], best[2]
 
 
+def watchlist(build_log):
+    """materials whose colour the integration changed (global retunes), with their target albedo"""
+    W = {}
+    try: G = json.load(open(build_log)).get('global', {})
+    except Exception: return W
+    if G.get('door_teak_retune', {}).get('after'): W['Door teak'] = G['door_teak_retune'].get('target')
+    fr = G.get('finish_family_retune', {})
+    for k in ('teak', 'brass'):
+        for d in fr.get(k, []): W[d['material']] = d['after']
+    return W
+
+
+def sample_materials(sc, cam, dg, path, W, nx=96, ny=60):
+    """material under each pixel of a coarse grid (ray cast from the camera) -> median rendered sRGB of the pixels showing a watched material"""
+    from PIL import Image
+    im = Image.open(path).convert('RGB'); w, h = im.size; px = im.load()
+    frame = cam.data.view_frame(scene=sc); mw = cam.matrix_world; o = mw.translation
+    tr, br, bl, tl = [mw @ v for v in frame]
+    hits = {}
+    for j in range(ny):
+        for i in range(nx):
+            u = (i + 0.5) / nx; v = (j + 0.5) / ny
+            p = tl + (tr - tl) * u + (bl - tl) * v
+            ok, loc, nrm, fi, ob, _ = sc.ray_cast(dg, o, (p - o).normalized())
+            if not ok or ob is None or ob.type != 'MESH' or not ob.material_slots: continue
+            try: mi = ob.data.polygons[fi].material_index if fi < len(ob.data.polygons) else 0
+            except Exception: mi = 0
+            m = ob.material_slots[min(mi, len(ob.material_slots) - 1)].material
+            if m is None or m.name not in W: continue
+            hits.setdefault(m.name, []).append(px[min(w - 1, int(u * w)), min(h - 1, int(v * h))])
+    out = {}
+    for n, cols in hits.items():
+        if len(cols) < 3: continue
+        med = [sorted(c[k] for c in cols)[len(cols) // 2] for k in range(3)]
+        out[n] = dict(target_albedo=W[n], sampled_render='#%02x%02x%02x' % tuple(med), pixels=len(cols))
+    return out
+
+
 def main():
     a = args(); bpy.ops.wm.open_mainfile(filepath=os.path.expanduser(a.blend))
     sc = bpy.context.scene; R = rooms()
@@ -80,6 +119,7 @@ def main():
     cd = bpy.data.cameras.new('integration cam'); cam = bpy.data.objects.new('integration cam', cd); sc.collection.objects.link(cam); sc.camera = cam
     cd.sensor_width = 36; cd.clip_start = 0.05; cd.shift_y = -0.08
     dg = bpy.context.evaluated_depsgraph_get()
+    W = watchlist(os.path.expanduser(a.build_log))
     vp = os.path.join(a.out, 'views.json'); meta = json.load(open(vp)) if os.path.exists(vp) else {}
     for i, (name, r) in enumerate(R, 1):
         area = (r[2] - r[0]) * (r[3] - r[1]); cd.lens = 16 if min(r[2] - r[0], r[3] - r[1]) < 2.6 else 18 if area < 14 else 20
@@ -92,8 +132,15 @@ def main():
         bpy.ops.render.render(write_still=True)
         meta[fn] = dict(room=name, cam=[round(v, 3) for v in p], yaw_deg=round(math.degrees(yaw), 1), lens=cd.lens, wb=sc.view_settings.white_balance_temperature,
                         spp=a.spp, seconds=round(time.time() - t, 1))
+        try: meta[fn]['samples'] = sample_materials(sc, cam, dg, sc.render.filepath, W)
+        except Exception as e: meta[fn]['samples_error'] = repr(e)
         print(f'[render] {fn} {meta[fn]}', flush=True)
         json.dump(meta, open(os.path.join(a.out, 'views.json'), 'w'), indent=1)
+        rows = [(m, d['target_albedo'], d['sampled_render'], f, d['pixels']) for f, v in sorted(meta.items()) for m, d in v.get('samples', {}).items()]
+        with open(os.path.join(a.out, 'SAMPLES.md'), 'w') as fh:
+            fh.write('# Integration colour changes: target albedo -> sampled render (median sRGB of the pixels showing that material, 3500 K grade)\n\n'
+                     '| material | target albedo | sampled render | view | pixels |\n|---|---|---|---|---|\n')
+            for r in rows: fh.write('| %s | %s | %s | %s | %d |\n' % r)
 
 
 if __name__ == '__main__':
