@@ -1,0 +1,38 @@
+{
+ "01_bathroom_1.jpg": {
+  "room": "Bathroom 1",
+  "rect": [
+   -7.869,
+   3.167,
+   -5.439,
+   4.697
+  ],
+  "cam": [
+   -7.569,
+   3.467,
+   1.5
+  ],
+  "yaw_deg": 30.0,
+  "lens": 16.0,
+  "wb": 3500.0,
+  "exposure_ev": 0.1,
+  "grade": {
+   "wb": 3500.0,
+   "ev": 0.0,
+   "test": "neutral R-B",
+   "rb_at_lamp_wb": 7.0,
+   "lamp_wb": 3500.0,
+   "rb_at_5000": 100.0,
+   "luma_5000": 70.9
+  },
+  "spp": 48,
+  "seconds": 458.0,
+  "samples": {
+   "Door teak": {
+    "target_albedo": "#7a4f2c",
+    "sampled_render": "#6a321c",
+    "pixels": 960
+   }
+  }
+ }
+}
