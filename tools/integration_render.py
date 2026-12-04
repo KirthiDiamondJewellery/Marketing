@@ -227,6 +227,82 @@ def probe_wb3(sc, tmp, room='', spp=16, res=(320, 200), cam=None, dg=None):
     return dict(wb=wb, ev=ev, test=rule, teal_fraction=round(teal, 3), candidates={str(int(k)): v for k, v in cand.items()})
 
 
+WB_LADDER = (3000.0, 3250.0, 3500.0, 3800.0, 4200.0, 5000.0)     # coordinator 19:52: lowest step whose neutrals stay warm
+NEUTRAL_OBJS = ('Walls', 'Ceilings')                              # cream lime plaster: the neutral reference (no emitters / lamp glows)
+
+
+def hit_mask(sc, cam, dg, pred, nx=80, ny=50):
+    """(u, v) frame positions whose first ray hit satisfies pred(object, material)"""
+    frame = cam.data.view_frame(scene=sc); mw = cam.matrix_world; o = mw.translation
+    tr, br, bl, tl = [mw @ v for v in frame]; pts = []
+    for j in range(ny):
+        for i in range(nx):
+            u = (i + 0.5) / nx; v = (j + 0.5) / ny; p = tl + (tr - tl) * u + (bl - tl) * v
+            ok, loc, nrm, fi, ob, _ = sc.ray_cast(dg, o, (p - o).normalized())
+            if not ok or ob is None or ob.type != 'MESH': continue
+            m = None
+            if ob.material_slots:
+                ev = ob.evaluated_get(dg).data; mi = ev.polygons[fi].material_index if fi < len(ev.polygons) else 0
+                m = ob.material_slots[min(mi, len(ob.material_slots) - 1)].material
+            if pred(ob, m): pts.append((u, v))
+    return pts, nx * ny
+
+
+def _emissive(m):
+    if m is None or not m.use_nodes: return False
+    for n in m.node_tree.nodes:
+        if n.type == 'EMISSION': return True
+        if n.type == 'BSDF_PRINCIPLED' and (n.inputs['Emission Strength'].is_linked or n.inputs['Emission Strength'].default_value > 0) \
+                and (n.inputs['Emission Color'].is_linked or max(n.inputs['Emission Color'].default_value[:3]) > 0.001): return True
+    return False
+
+
+def _rb_at(path, pts):
+    """median R-B of the given positions, lit half, clipped / near-white glow pixels (luma > 245) excluded"""
+    from PIL import Image
+    im = Image.open(path).convert('RGB'); w, h = im.size; px = im.load()
+    cols = [px[min(w - 1, int(u * w)), min(h - 1, int(v * h))] for u, v in pts]
+    cols = [c for c in cols if 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2] <= 245]
+    if len(cols) < 12: return None, None
+    lum = sorted(0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2] for c in cols); cut = lum[len(lum) // 2]
+    lit = [c for c in cols if 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2] >= cut]
+    rb = sorted(c[0] - c[2] for c in lit); return float(rb[len(rb) // 2]), float(sum(lum) / len(lum))
+
+
+def probe_wb4(sc, tmp, room='', spp=16, res=(320, 200), cam=None, dg=None):
+    """coordinator 19:52 (STYLE 6b23080 widened): one probe graded at every WB_LADDER step; neutral = lit cream Walls / Ceilings pixels
+    (emitters and glows excluded); pick the LOWEST step with R-B >= WARM_RB, stepping up while the peacock-teal limewash leaves hue 165-185;
+    teal > 15 % of frame and the pick is 5000 K with teal broken -> 3500 K. Falls back to bright-neutral pixels (non-emissive) without plaster in view."""
+    r = sc.render; c = sc.cycles; vs = sc.view_settings
+    keep = (r.resolution_x, r.resolution_y, c.samples, vs.white_balance_temperature, vs.exposure)
+    r.resolution_x, r.resolution_y = res; c.samples = spp
+    neut, n = hit_mask(sc, cam, dg, lambda ob, m: ob.name in NEUTRAL_OBJS and not _emissive(m))
+    teal_pts, _ = hit_mask(sc, cam, dg, lambda ob, m: m is not None and any(t in m.name.lower() for t in TEAL_KEYS))
+    teal = len(teal_pts) / max(n, 1); cand = {}; src = 'plaster walls / ceilings'
+    if len(neut) < 40:
+        neut, _ = hit_mask(sc, cam, dg, lambda ob, m: not _emissive(m)); src = 'all non-emissive pixels (little plaster in view)'
+    try:
+        bpy.ops.render.render(); rr = bpy.data.images['Render Result']
+        for wb in WB_LADDER:
+            vs.white_balance_temperature = wb; pth = os.path.join(tmp, f'_probe_{int(wb)}.png'); rr.save_render(filepath=pth, scene=sc)
+            rb, luma = _rb_at(pth, neut)
+            if rb is None: rb, luma = _neutral_rb(pth)
+            cand[wb] = dict(rb=round(rb, 1), luma=round(luma, 1), teal_hue=_hue_at(pth, teal_pts) if teal > 0.01 else None)
+    finally:
+        r.resolution_x, r.resolution_y, c.samples, vs.white_balance_temperature, vs.exposure = keep
+    teal_ok = lambda wb: cand[wb]['teal_hue'] is None or TEAL_HUE[0] <= cand[wb]['teal_hue'] <= TEAL_HUE[1]
+    dimev = lambda lu: 0.5 if lu < DIM_LUMA - 25 else 0.25 if lu < DIM_LUMA else 0.0
+    warm = [wb for wb in WB_LADDER if cand[wb]['rb'] >= WARM_RB]
+    first = warm[0] if warm else WB_LADDER[-1]
+    ok = [wb for wb in WB_LADDER if wb >= first and teal_ok(wb)]
+    wb = ok[0] if ok else first
+    rule = ('lowest warm step' if warm else 'no step warm -> top step') + ('' if wb == first else ' (stepped up for teal)')
+    if wb == 5000.0 and teal > 0.15 and not teal_ok(5000.0): wb = 3500.0; rule = 'teal > 15 % of frame, 5000 K breaks it -> 3500 K'
+    ev = dimev(cand[wb]['luma']) if wb >= 4200.0 else 0.0                      # +EV only for the daylight-side steps
+    return dict(wb=wb, ev=ev, test=rule, neutral_source=src, neutral_px=len(neut), teal_fraction=round(teal, 3),
+                candidates={str(int(k)): v for k, v in cand.items()})
+
+
 def watchlist(build_log):
     """materials whose colour the integration changed (global retunes), with their target albedo"""
     W = {'v8_diningwall peacock-teal limewash': 'hue 165-185'}
@@ -301,7 +377,8 @@ def main():
         cam.location = p; cam.rotation_euler = Euler((math.pi / 2, 0, yaw - math.pi / 2))
         if os.path.exists(os.path.join(a.out, '%02d_%s.jpg' % (i, name.lower().replace(' & ', '_').replace(' / ', '_').replace("'", '').replace(' ', '_')))) and not a.force:
             print(f'[render] {name}: exists, skipped', flush=True); continue
-        if a.grade == 'auto': g = probe_wb3(sc, tempfile.gettempdir(), room=name, cam=cam, dg=dg)
+        if a.grade == 'auto': g = probe_wb4(sc, tempfile.gettempdir(), room=name, cam=cam, dg=dg)
+        elif a.grade == 'ladder3': g = probe_wb3(sc, tempfile.gettempdir(), room=name, cam=cam, dg=dg)
         elif a.grade == 'neutral': g = probe_wb2(sc, tempfile.gettempdir(), room=name, cam=cam, dg=dg)
         elif a.grade == 'energy': g = probe_wb(sc, tempfile.gettempdir(), room=name)
         else: g = dict(wb=float(a.grade), ev=0.0)
