@@ -1221,7 +1221,68 @@ def doors4():
     """v8_wallfix rebuilds the bath doors fully open against the W wall, right over the (WD-04) louvres: leave Bath 1 / Bath 2 leaves ajar"""
     for pre in ('Door Bath 1 – Bed 1', 'Door Bath 2 – Bed 2'):
         p_ = ('v8_wallfix ' + pre) if _o('v8_wallfix ' + pre + ' leaf') else pre
-        if _o(p_ + ' leaf') and VB._door_ajar(p_, 20.0): REP['changed'].append(f'{p_}: leaf set 20 deg ajar (clear of the louvre)')
+        if not _o(p_ + ' leaf'): continue
+        for deg in (20.0, 25.0, 30.0, 15.0, 35.0, 40.0):
+            if not VB._door_ajar(p_, deg): break
+            bpy.context.view_layer.update(); c = _handle_clearance(p_)
+            if c is None or c >= 0.010: break
+        REP['changed'].append(f'{p_}: leaf set {deg:.0f} deg ajar (clear of the louvre); lever clearance to nearest surface ' + ('n/a' if c is None else f'{c * 1000:.0f} mm'))
+
+def _handle_clearance(pre):
+    """smallest distance (m) from the door lever to any other mesh nearby; negative if it intersects; None if no handle"""
+    from mathutils.bvhtree import BVHTree
+    h = _o(pre + ' handle')
+    if not h or h.type != 'MESH': return None
+    dg = bpy.context.evaluated_depsgraph_get()
+    def tree(o):
+        e = o.evaluated_get(dg); m = e.to_mesh(); mw = o.matrix_world
+        v = [mw @ x.co for x in m.vertices]; f = [tuple(q.vertices) for q in m.polygons]; e.to_mesh_clear(); return BVHTree.FromPolygons(v, f), v
+    hb, hv = tree(h)
+    if not hv: return None
+    lo = [min(v[i] for v in hv) - 0.1 for i in range(3)]; hi = [max(v[i] for v in hv) + 0.1 for i in range(3)]; best = 9.0
+    for o in bpy.data.objects:
+        if o.type != 'MESH' or o.name.startswith(pre) or o.hide_render: continue
+        bb = [o.matrix_world @ Vector(c) for c in o.bound_box]
+        if any(min(c[i] for c in bb) > hi[i] or max(c[i] for c in bb) < lo[i] for i in range(3)): continue
+        tb, _ = tree(o)
+        if hb.overlap(tb): return -0.001
+        for v in hv:
+            r = tb.find_nearest(v)
+            if r[0] is not None: best = min(best, r[3])
+    return best
+
+def lighting5():
+    """integration r4: every bath LED strip / downlight lens emits a 2700 K blackbody (was #ffc58a, ~2000 K); v8_lighting owns no bath coves"""
+    n = 0
+    for m in bpy.data.materials:
+        if not m.use_nodes or not (m.name.startswith('Baths') or m.name.startswith(PFX)): continue
+        if not ('LED' in m.name or 'lens' in m.name): continue
+        nt = m.node_tree
+        for p in [q for q in nt.nodes if q.type == 'BSDF_PRINCIPLED']:
+            ec = p.inputs.get('Emission Color')
+            if ec is None or ec.links: continue
+            bb = nt.nodes.new('ShaderNodeBlackbody'); bb.inputs['Temperature'].default_value = 2700.0; nt.links.new(bb.outputs[0], ec); n += 1
+    for o in bpy.data.objects:
+        if o.type == 'LIGHT' and o.name.startswith(PFX): _warm(o.data)
+    REP['changed'].append(f'integration: {n} bath LED / lens emitters -> 2700 K blackbody; all module lamps 2700 K (master bench glow included)')
+
+def teak5():
+    """integration r4: no golden 'Baths teak' left in the baths - every bath slot uses the shared old-teak range (#7a4f2c), independent of later retunes"""
+    ot = old_teak(); otv = bpy.data.materials.get(PFX + 'old teak vertical')
+    if not otv:
+        otv = ot.copy(); otv.name = PFX + 'old teak vertical'
+        for nd in otv.node_tree.nodes:
+            if nd.type == 'MAPPING': nd.inputs['Rotation'].default_value = (math.radians(90), 0.0, 0.0)
+    n = 0
+    for o in bpy.data.objects:
+        if o.type != 'MESH': continue
+        c = o.matrix_world @ (sum((Vector(b) for b in o.bound_box), Vector()) / 8.0)
+        if not any(r[0] <= c.x <= r[2] and r[1] <= c.y <= r[3] and c.z < H for r in RECT.values()): continue
+        for i, mm in enumerate(o.data.materials):
+            if not mm: continue
+            if mm.name.startswith('Baths teak'): o.data.materials[i] = ot; n += 1
+            elif mm.name == PFX + 'teak vertical': o.data.materials[i] = otv; n += 1
+    REP['changed'].append(f'integration: {n} bath teak slots (Bath 2 / Bath 3 vanities, Bath 3 reeds) -> shared old teak #7a4f2c')
 
 def bath2_vent3():
     """r2 review: centre the Bath 2 louvre on the door leaf below it (y -1.54) - opening moved 0.35 m south along the W wall"""
@@ -1300,7 +1361,8 @@ def old_teak():
     if m: return m
     src = bpy.data.materials.get('Baths teak') or VB.m_wood('teak')
     m = src.copy(); m.name = PFX + 'old teak'; nt = m.node_tree; p = next(n for n in nt.nodes if n.type == 'BSDF_PRINCIPLED'); bc = p.inputs['Base Color']
-    hs = nt.nodes.new('ShaderNodeHueSaturation'); hs.inputs['Value'].default_value = 0.62; hs.inputs['Saturation'].default_value = 1.05
+    # calibrated in linear space from the nominal Baths teak #ad8055 to the flat's old teak #7a4f2c (hue -4 deg, sat x1.11, value x0.47)
+    hs = nt.nodes.new('ShaderNodeHueSaturation'); hs.inputs['Hue'].default_value = 0.488; hs.inputs['Value'].default_value = 0.47; hs.inputs['Saturation'].default_value = 1.11
     if bc.links: nt.links.new(bc.links[0].from_socket, hs.inputs['Color'])
     nt.links.new(hs.outputs['Color'], bc); return m
 
@@ -1399,8 +1461,17 @@ def louvres4():
         cut = 0.025 if 'Bath 2' in nm else 0.0                    # Bath 2: the WD-04 duct box (y >= -1.33) stands beside the louvre outside
         if ax == 'x': sz, loc = (0.004, d.y + 0.008 - cut, d.z + 0.008), (f - 0.0021, c.y - cut / 2, c.z)
         else: sz, loc = (d.x + 0.008, 0.004, d.z + 0.008), (c.x, f - 0.0021, c.z)
-        b_ = C.box(PFX + nm.replace(' louvres', '') + ' backing', sz, loc, bk); b_.visible_shadow = False; _adopt(b_, room)
-    REP['changed'].append('r3: louvre blades = warm translucent frosted glass #f2ece0 (R 0.45, subsurface + faint cream glow, no sky transmission)')
+        # the backing must cast shadow: with shadow off the sky passed straight through it and lit the blades blue under the 3500 K grade
+        b_ = C.box(PFX + nm.replace(' louvres', '') + ' backing', sz, loc, bk); _adopt(b_, room)
+    # the faint glow is a 2700 K blackbody like every lamp: an RGB near-white glow renders blue-grey under the 3500 K camera grade
+    for m in (lg, bk, bpy.data.materials.get(PFX + 'louvre backer cream')):
+        if not m or not m.use_nodes: continue
+        nt = m.node_tree
+        for q in [q for q in nt.nodes if q.type == 'BSDF_PRINCIPLED']:
+            ec = q.inputs.get('Emission Color')
+            if ec is not None and not ec.links:
+                bb = nt.nodes.new('ShaderNodeBlackbody'); bb.inputs['Temperature'].default_value = 2700.0; nt.links.new(bb.outputs[0], ec)
+    REP['changed'].append('r3/r4: louvre blades = warm translucent frosted glass #f2ece0 (R 0.45, subsurface), faint 2700 K glow, opaque cream backing (no sky)')
 
 def mosaic4():
     m = bpy.data.materials.get(PFX + 'smalti lotus andamento c')
@@ -1592,7 +1663,7 @@ def apply(log=print):
     sc = bpy.context.scene
     if sc.get(FLAG):
         log('v8_baths: already applied to this file, nothing to do'); return REP
-    for fn in (bathroom1, bathroom2, bathroom3, powder, master, finishing, metals, textiles, shelves, details, ledges, towels3, vanities3, bath2_vent3, powder_skirting3, screens4, opal4, master4, louvres4, mirrors4, colour4, powder4, details4, brick_disp4, doors4):
+    for fn in (bathroom1, bathroom2, bathroom3, powder, master, finishing, metals, textiles, shelves, details, ledges, towels3, vanities3, bath2_vent3, powder_skirting3, screens4, opal4, master4, louvres4, mirrors4, colour4, powder4, details4, brick_disp4, doors4, lighting5, teak5):
         try: fn()
         except Exception as e:
             import traceback; traceback.print_exc(); _skip(f'{fn.__name__}: {e!r}')
