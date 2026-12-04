@@ -8,12 +8,16 @@ Runs after v7_dining_ceiling, v8_living and v8_cane; it uses no furniture mesh (
 Idempotent: everything named 'v8_feature_light ...' (objects, meshes, lights, materials) is removed and rebuilt on every run.
 
 PLACEMENT (spot 'brick', the default; verified in the blend, see renders/v8-previews/feature_light/PLACEMENT.md)
-  * Hang point x 3.94, y 0.77 (plan px 1445, 980): over the plant / sofa-end zone, shade 0.27 m off the brick (x 4.467).
-  * Support, decided at apply time: if a beam / rafter (name contains beam / rafter / joist / purlin, or the 'Beam teak aged' material)
-    is directly over the hang point, the lantern hangs from its underside (antique-brass rose + eye); otherwise from an antique-brass
-    ceiling canopy (dia 120 mm) on the soffit. Re-run after the living beam package to pick its beam up.
-  * Shade tip at 1.85 m (over furniture); the root tendrils trail back to 4 cm off the brick; nothing below 2.0 m over the slider walkway.
+  * Hang point x 3.94, y 0.80 (plan px 1445, 977): over the corner plant / sofa-end zone, shade 0.27 m off the brick (x 4.467).
+  * Support, decided at apply time: a beam / rafter (name contains beam / rafter / joist / purlin, or the 'Beam teak aged' material)
+    directly over the hang point -> hang from its underside (antique-brass rose + eye); else two parallel rafters either side of it
+    (<= 0.75 m apart, the v7 beam ceiling's rafters 09 / 10 here) -> a teak noggin in the rafter section bridging them; else an
+    antique-brass ceiling canopy (dia 150 mm) on the soffit.
+  * Shade tip at 1.77 m (over furniture); the root tendrils trail back to 4 cm off the brick; nothing below 2.0 m over the slider walkway;
+    0.12 m of air under the nearest rafter.
   * Branch face looks to azimuth 190 deg (west, into the room). Gallery art on the brick directly behind the lantern is removed (logged).
+  * Corner plant: Plant #22 (removed by the decor package anyway) is replaced by the package's own rubber plant in a glazed petrol pot.
+  * The living dome pendant moves along its beam to y 2.15 (over the sandook) and is raised to a semi-flush fitting (review r1).
   * Floor lamp #21 by the lounge chair is KEPT (spot 'lounge', the superseded first proposal, removed it and used a teak rafter stub).
 """
 import bpy, bmesh, math, os, sys, json, random
@@ -33,9 +37,9 @@ SPOTS = {
     # Shade >= 0.25 m off the brick, over the sofa end / plant zone (not the slider walkway), roots trailing toward the brick, hung
     # from a beam/rafter if one is over the point at apply time, else from an antique-brass ceiling canopy. Floor lamp #21 stays.
     # The gallery art directly behind the lantern is removed so the brick is plain behind it.
-    'brick':  dict(xy=(3.94, 0.77), face_deg=190.0, z_bot=1.85, snap_rafter=False, fallback='canopy', remove_floor_lamp=False,
-                   wall_x=BRICK_X, clear_art=True, dome=dict(name='Living – Ceiling pendant', xy=(2.80, 2.00), raise_m=0.55),
-                   plant=dict(xy=(4.10, 0.70), top=1.18, replaces='Living – Plant #22')),
+    'brick':  dict(xy=(3.94, 0.80), face_deg=190.0, z_bot=1.77, snap_rafter=False, fallback='canopy', remove_floor_lamp=False,
+                   wall_x=BRICK_X, clear_art=True, dome=dict(name='Living – Ceiling pendant', xy=(2.80, 2.15), cord_left=0.06),
+                   plant=dict(xy=(4.10, 0.70), top=1.10, replaces='Living – Plant #22')),
     # first proposal (superseded): lounge-chair corner, stub on the dining rafter 02 line, replaces floor lamp #21
     'lounge': dict(xy=(1.27, 0.80), face_deg=66.0, z_bot=1.80, snap_rafter=True, fallback='stub', remove_floor_lamp=True,
                    wall_x=None, clear_art=False),
@@ -55,7 +59,8 @@ LOG = print
 PX0 = (385.0, 180.0)
 SU, SZ = SHADE_R / 187.5, SHADE_H / 510.0
 BRANCH_PX = [  # main limb: knobbed tip top-left -> over the shade top -> right shoulder -> down the right side -> across the front -> fork
-    (62, 42, 0.021), (92, 66, 0.024), (130, 95, 0.026), (178, 128, 0.027), (236, 155, 0.027), (300, 166, 0.026), (352, 166, 0.026),
+    # (the upswept tip is ~55 px flatter than the photo so it keeps >= 0.1 m of air under the beam-ceiling rafters)
+    (66, 97, 0.021), (96, 112, 0.024), (132, 128, 0.026), (178, 146, 0.027), (236, 155, 0.027), (300, 166, 0.026), (352, 166, 0.026),
     (410, 160, 0.025), (470, 160, 0.026), (530, 170, 0.027), (585, 182, 0.030), (614, 200, 0.031), (626, 240, 0.029),
     (622, 300, 0.028), (608, 360, 0.027), (584, 420, 0.026), (550, 478, 0.025), (505, 528, 0.024), (458, 572, 0.023),
     (418, 612, 0.022), (386, 652, 0.021), (362, 698, 0.020), (348, 738, 0.019)]
@@ -589,6 +594,8 @@ def find_support(sc, dg, xy, fallback='stub'):
     for dx, dy in ((0, 0), (0.03, 0), (-0.03, 0), (0, 0.03), (0, -0.03)):
         r = _ray(sc, dg, (xy[0] + dx, xy[1] + dy, 2.0), (0, 0, 1), 1.5, skip=lambda o: o.name.startswith(PFX) or not (_is_beam(o) or 'Ceiling' in o.name))
         if r and _is_beam(r[1]) and dx == 0 and dy == 0: return 'beam', 2.0 + r[0], r[1], None
+    nog = find_rafter_pair(xy)
+    if nog is not None: return 'noggin', None, nog, None
     if fallback == 'canopy': return 'canopy', None, ceiling_z(sc, dg, xy), None
     hdr = bpy.data.objects.get('Dining – ceiling header east')
     if hdr is None:   # any N-S teak member west of the hang point that covers its y
@@ -607,6 +614,35 @@ def find_support(sc, dg, xy, fallback='stub'):
             c = _ray(sc, dg, (px, xy[1] + dy * 0.98, 2.0), (0, 0, 1), 1.5, skip=lambda o: o.name.startswith(PFX) or 'Ceiling' not in o.name)
             if c: zs.append(2.0 + c[0])
     return 'stub', None, (min(zs) if zs else 2.9), hdr
+
+
+def find_rafter_pair(xy, max_gap=0.75):
+    """two parallel E-W teak members either side of the hang point (rafters of the beam ceiling): (south obj, north obj) or None"""
+    s_best = n_best = None
+    for o in bpy.data.objects:
+        if not _is_beam(o): continue
+        mn, mx = _wbounds([o])
+        if mn is None or not (mn.x < xy[0] - 0.1 and mx.x > xy[0] + 0.1) or (mx.x - mn.x) < 3 * (mx.y - mn.y) or mx.z < 2.6: continue
+        if mx.y <= xy[1] and (s_best is None or mx.y > _wbounds([s_best])[1].y): s_best = o
+        if mn.y >= xy[1] and (n_best is None or mn.y < _wbounds([n_best])[0].y): n_best = o
+    if s_best is None or n_best is None: return None
+    if _wbounds([n_best])[0].y - _wbounds([s_best])[1].y > max_gap: return None
+    return s_best, n_best
+
+
+def build_noggin(x, ys, yn, top, mat):
+    """teak noggin (rafter section) bridging two rafters N-S at x: end faces 0.3 mm off the rafter sides, top flush with them"""
+    L = yn - ys - 0.0006; W, D = STUB_W, STUB_D
+    bm = bmesh.new(); bmesh.ops.create_cube(bm, size=1.0); bmesh.ops.scale(bm, vec=(W, L, D), verts=bm.verts)
+    edges = [e for e in bm.edges if not all(abs(abs(v.co.y) - L / 2) < 1e-6 for v in e.verts)]
+    bmesh.ops.bevel(bm, geom=edges, offset=BEVEL, segments=3, profile=0.5, affect='EDGES', clamp_overlap=True)
+    me = bpy.data.meshes.new(PFX + 'teak noggin'); bm.to_mesh(me); bm.free(); me.materials.append(mat)
+    for p in me.polygons: p.use_smooth = True
+    try: me.set_sharp_from_angle(angle=math.radians(40))
+    except Exception: pass
+    o = bpy.data.objects.new(PFX + 'teak noggin (between rafters)', me); _coll().objects.link(o); o[TAG] = 1
+    o.location = (x, (ys + yn) / 2, top - D / 2)
+    return o
 
 
 def snap_rafter_y(y, tol=0.15):
@@ -759,41 +795,48 @@ def build_plant(P):
 
 # ---------------------------------------------------------------------------------------------------------------- living dome pendant
 def move_dome(D):
-    """The living room's perforated paper dome pendant competed with the lantern (review r1). It moves over the sandook / seating group
-    and is raised into a semi-flush fitting (cord shortened, its point light follows), so the lantern is the living zone's only
-    statement pendant. The root remembers its original place; a re-run re-applies the same target, never stacks the move."""
+    """The living room's paper dome pendant competed with the lantern (review r1). It moves over the sandook / seating group
+    (y 2.15; it stays on the beam line it hangs from when a beam is over it, else x 2.80) and is raised into a semi-flush fitting:
+    its cord is shortened to D['cord_left'] and its point light follows. The canopy stays where it is (on the beam underside or the
+    soffit). The root remembers its original place; a re-run re-applies the same target and never stacks the move."""
     r = bpy.data.objects.get(D['name'])
     if r is None:
         r = next((o for o in bpy.data.objects if o.parent is None and o.name.startswith('Living') and 'pendant' in o.name.lower()
                   and not o.name.startswith(PFX)), None)
     if r is None: return [dict(name=D['name'], note='not found, nothing moved')]
+    cord = next((c for c in r.children if 'cord' in c.name.lower() or 'rod' in c.name.lower()), None)
     if TAG + '_orig' not in r:
+        r[TAG + '_orig'] = list(r.location); r[TAG + '_raised'] = 0.0
+        if cord is not None:
+            ps = [cord.matrix_world @ v.co for v in cord.data.vertices]; r[TAG + '_cord_len'] = max(p.z for p in ps) - min(p.z for p in ps)
         lt = bpy.data.objects.get('Living – Light')
-        r[TAG + '_orig'] = list(r.location)
-        r[TAG + '_raised'] = 0.0
         if lt is not None and lt.parent is None and (lt.matrix_world.translation.xy - r.matrix_world.translation.xy).length < 0.3:
             r[TAG + '_light'] = lt.name; r[TAG + '_light_orig'] = list(lt.location)
-    ox, oy, oz = r[TAG + '_orig']; dz_done = r[TAG + '_raised']; dz = D['raise_m'] - dz_done
-    r.location = (D['xy'][0], D['xy'][1], oz)
-    cord = None
+    ox, oy, oz = r[TAG + '_orig']
+    sc = bpy.context.scene; dg = bpy.context.evaluated_depsgraph_get()
+    hit = _ray(sc, dg, (ox, oy, 2.3), (0, 0, 1), 1.0, skip=lambda o: not _is_beam(o) and not o.name.startswith('Ceilings'))
+    on_beam = bool(hit and _is_beam(hit[1]))
+    tx, ty = (ox if on_beam else D['xy'][0]), D['xy'][1]
+    raise_m = max(0.0, r.get(TAG + '_cord_len', 0.0) - D['cord_left'])
+    dz = raise_m - r[TAG + '_raised']
+    r.location = (tx, ty, oz)
     for c in r.children:
-        if 'cord' in c.name.lower() or 'rod' in c.name.lower() or 'canopy' in c.name.lower():
-            if 'cord' in c.name.lower() or 'rod' in c.name.lower(): cord = c
-            continue
+        if c is cord or 'canopy' in c.name.lower(): continue
         c.location.z += dz
     if cord is not None and abs(dz) > 1e-9:
         if cord.data.users > 1: cord.data = cord.data.copy()
         vz = [v.co.z for v in cord.data.vertices]; top, bot = max(vz), min(vz); L0 = top - bot; L1 = L0 - dz
         for v in cord.data.vertices: v.co.z = top - (top - v.co.z) * (L1 / L0)
         cord.data.update()
-    r[TAG + '_raised'] = D['raise_m']
-    out = [dict(name=r.name, from_xy=[round(ox, 3), round(oy, 3)], to_xy=list(D['xy']), raised_m=D['raise_m'],
-                why='review r1: the dome competed with the lantern; now over the sandook/seating group, raised to a near-flush ceiling fitting')]
+    r[TAG + '_raised'] = raise_m
+    out = [dict(name=r.name, from_xy=[round(ox, 3), round(oy, 3)], to_xy=[round(tx, 3), round(ty, 3)], raised_m=round(raise_m, 3),
+                hangs_from=(hit[1].name if on_beam else 'ceiling'),
+                why='review r1: the dome competed with the lantern; now over the sandook/seating group as a semi-flush fitting')]
     ln = r.get(TAG + '_light')
     if ln and bpy.data.objects.get(ln):
         lt = bpy.data.objects[ln]; lx, ly, lz = r[TAG + '_light_orig']
-        lt.location = (lx + D['xy'][0] - ox, ly + D['xy'][1] - oy, lz + D['raise_m'])
-        out.append(dict(name=ln, to=[round(v, 3) for v in lt.location], why='the dome pendant\'s light, moved with it'))
+        lt.location = (lx + tx - ox, ly + ty - oy, lz + raise_m)
+        out.append(dict(name=ln, to=[round(v, 3) for v in lt.location], why="the dome pendant's light, moved with it"))
     bpy.context.view_layer.update()
     mn, mx = _vbounds([c for c in r.children_recursive if c.type == 'MESH'])
     out[0]['new_bounds'] = [[round(v, 3) for v in mn], [round(v, 3) for v in mx]]
@@ -864,6 +907,15 @@ def apply(log=print, spot=None):
     canopy = False
     if kind == 'beam':
         hook_z = round(under_z - 0.0003, 4); rep['support'] = dict(kind='existing beam / rafter found over the hang point at apply time', name=a.name, underside_z=round(under_z, 4))
+    elif kind == 'noggin':
+        so, no = a; smn, smx = _wbounds([so]); nmn, nmx = _wbounds([no])
+        top = round(min(smx.z, nmx.z), 4); ceil = ceiling_z(sc, dg, (x, y))
+        top = min(top, round(ceil - 0.0003, 4))
+        nog = build_noggin(x, smx.y + 0.0003, nmn.y - 0.0003, top, teak)
+        hook_z = round(top - STUB_D, 4); rep['created'].append(nog.name)
+        rep['support'] = dict(kind='teak noggin (rafter section %.2f x %.2f) bridging two beam-ceiling rafters at the hang point' % (STUB_W, STUB_D),
+                              between=[so.name, no.name], noggin_y=[round(smx.y, 3), round(nmn.y, 3)], top_z=top, underside_z=hook_z,
+                              note='the hang point lies between rafters; the noggin keeps the verified placement and lands both ends on rafters')
     elif kind == 'canopy':
         canopy = True; hook_z = round(a - 0.0003, 4)
         rep['support'] = dict(kind='antique-brass ceiling canopy (no beam or rafter over the hang point at apply time)',
@@ -971,7 +1023,8 @@ def check(rep=None):
             if t and ot and t.overlap(ot): clashes.append((n, on))
     # connectivity
     sup = rep.get('support', {})
-    anchors = [n for n in OT if n == sup.get('from_header') or n == sup.get('name') or n.startswith('Ceilings') or n.startswith('Floor')]
+    anchors = [n for n in OT if n == sup.get('from_header') or n == sup.get('name') or n in sup.get('between', ()) or n.startswith('Ceilings')
+               or n.startswith('Floor')]
     nodes = list(T) + anchors; adj = {n: set() for n in nodes}; contacts = []
     allT = dict(T); allT.update({n: OT[n] for n in anchors})
     for i, a in enumerate(nodes):
@@ -990,7 +1043,7 @@ def check(rep=None):
             if m not in seen: seen.add(m); stack.append(m)
     floating = [n for n in T if n not in seen]
     # clearances from the lantern itself (not the stub / rose)
-    lant = [o for o in mine if not any(k in o.name for k in ('teak stub', 'brass rose', 'brass canopy', 'corner plant'))]
+    lant = [o for o in mine if not any(k in o.name for k in ('teak stub', 'teak noggin', 'brass rose', 'brass canopy', 'corner plant'))]
     plant = [o for o in mine if 'corner plant' in o.name]
     lt = {o.name: T[o.name] for o in lant}
     def clear_to(pred, label):
@@ -1006,7 +1059,7 @@ def check(rep=None):
         return dict(what=label, min_m=round(best[0], 3) if best[1] else '> 1.0 (nothing within 1 m)', nearest=best[1])
     clear = [clear_to(lambda o: 'Curtain' in o.name or 'curtain' in o.name, 'curtains'),
              clear_to(lambda o: 'Lounge' in o.name or 'chair' in o.name.lower() or 'Armchair' in o.name, 'chairs'),
-             clear_to(lambda o: 'lamp' in o.name.lower() or 'pendant' in o.name.lower(), 'other lamps / pendants'),
+             clear_to(lambda o: any(k in o.name.lower() for k in ('lamp', 'pendant', 'spot', 'downlight')), 'other lamps / pendants / spots'),
              clear_to(lambda o: o.name in ('Walls',) or 'Wall' in o.name, 'walls (incl. the brick face)'),
              clear_to(lambda o: 'plant' in o.name.lower() or 'leaves' in o.name.lower() or 'pot' in o.name.lower(), 'plants'),
              clear_to(lambda o: 'sofa' in o.name.lower(), 'sofa'),
