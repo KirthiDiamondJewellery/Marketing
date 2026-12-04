@@ -112,15 +112,17 @@ def m_teak(along='X'):
     st = (2.0, 38.0, 38.0) if along == 'X' else (38.0, 38.0, 2.0)
     g1 = _noise(nt, ob, 1.3, 5.0, 0.62, 1.6, stretch=st); g2 = _noise(nt, ob, 10.0, 3.0, 0.5, 0.0, stretch=st)
     mot = _noise(nt, ob, 3.0, 3.0, 0.6, 0.0)
-    c = _ramp(nt, g1, [(0.25, col('#3a2414')), (0.52, col('#5e3c22')), (0.78, col('#7d5532'))])
-    c = _mixc(nt, _math(nt, 'MULTIPLY', g2, 0.35), c, col('#2c1a0d'))
-    c = _mixc(nt, _math(nt, 'MULTIPLY', mot, 0.25), c, col('#6a4a30'))
+    c = _ramp(nt, g1, [(0.22, col('#5e3d20')), (0.50, col('#7a4f2b')), (0.80, col('#8f6036'))])
+    c = _mixc(nt, _math(nt, 'MULTIPLY', g2, 0.30), c, col('#4e321b'))
+    c = _mixc(nt, _math(nt, 'MULTIPLY', mot, 0.20), c, col('#8a5a30'))
+    oi = _N(nt, 'ObjectInfo')                   # board-to-board variation: each part a slightly different plank
+    c = _mixc(nt, 1.0, c, _ramp(nt, oi.outputs['Random'], [(0.0, (0.86, 0.86, 0.86)), (1.0, (1.10, 1.08, 1.04))]), 'MULTIPLY')
     ao = _N(nt, 'AmbientOcclusion'); ao.inputs['Distance'].default_value = 0.025; ao.only_local = True; ao.samples = 8
     grime = _math(nt, 'SUBTRACT', 1.0, ao.outputs['AO'])
-    c = _mixc(nt, _math(nt, 'MULTIPLY', grime, 0.85), c, col('#160c05'))
+    c = _mixc(nt, _math(nt, 'MULTIPLY', grime, 0.70), c, col('#2a180a'))
     L(c, p.inputs['Base Color'])
-    L(_math(nt, 'MULTIPLY_ADD', g1, 0.18, 0.40, clamp=True), p.inputs['Roughness'])
-    p.inputs['Coat Weight'].default_value = 0.18; p.inputs['Coat Roughness'].default_value = 0.30
+    L(_math(nt, 'MULTIPLY_ADD', _math(nt, 'ADD', g1, _math(nt, 'MULTIPLY', grime, 0.6)), 0.16, 0.42, clamp=True), p.inputs['Roughness'])
+    p.inputs['Coat Weight'].default_value = 0.12; p.inputs['Coat Roughness'].default_value = 0.35
     pores = _noise(nt, ob, 5.0, 1.0, 0.5, 0.0, stretch=tuple(v * 14 for v in st))
     L(_bump(nt, pores, 0.15, 0.0004, _bump(nt, g1, 0.10, 0.0006)), p.inputs['Normal']); return m
 def m_brass(): return decor._m_brass('aged')
@@ -133,7 +135,9 @@ def prism(name, poly, plane, w0, w1, m):
     bm.faces.new(a[::-1]); bm.faces.new(b)
     for i in range(n): j = (i + 1) % n; bm.faces.new((a[i], a[j], b[j], b[i]))
     bmesh.ops.recalc_face_normals(bm, faces=bm.faces[:])
-    o = obj_from_bm(name, bm, m); smooth(o, 35); return o
+    o = obj_from_bm(name, bm, m); smooth(o, 35)
+    bv = o.modifiers.new('micro bevel', 'BEVEL'); bv.width = 0.0025; bv.segments = 2; bv.limit_method = 'ANGLE'; bv.angle_limit = math.radians(40); bv.harden_normals = False
+    return o
 def bead(b, center, r, m, axis='Y', seg=10):
     """small sphere (bead / boss); axis = the direction the half facing the room looks"""
     M = _T(*center) @ (_RXm if axis == 'Y' else Matrix.Rotation(math.radians(90), 4, 'Y'))
@@ -174,7 +178,7 @@ def sofa(log):
     front_y = lo.y          # the sofa faces -Y
     specs = [('Cushion indigo block print', -0.74, 0.48, 0.48, dict(color='#2b3f63', pattern='block', accent='#efe4cf', fabric='cotton'), 0.0),
              ('Cushion ochre velvet', -0.53, 0.40, 0.40, dict(color='#a8662a', fabric='velvet'), 0.0),
-             ('Cushion mustard block print', 0.70, 0.46, 0.46, dict(color='#a07422', pattern='block', accent='#7a2e2a', fabric='cotton'), 0.0)]
+             ('Cushion mustard block print', 0.70, 0.46, 0.46, dict(color='#8c661c', pattern='block', accent='#7a2e2a', fabric='cotton'), 0.0)]
     cx = (lo.x + hi.x) / 2
     # seat surface and inner faces of the arms
     s0 = bvh.ray_cast(Vector((cx, (lo.y + hi.y) / 2 - 0.15, 1.2)), Vector((0, 0, -1))); zs = s0[0].z if s0[0] else 0.45
