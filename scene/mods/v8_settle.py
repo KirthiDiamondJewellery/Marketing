@@ -668,8 +668,12 @@ def round3(S):
                     _try_move(S, pt, Vector((0, (y0 - 0.05 - (cs.mx[1] - cs.mn[1]) - 0.08) - pt.mx[1], 0)), 'moved along the balcony to make room for the chair')
             _try_move(S, cs, Vector((0, y0 - 0.05 - cs.mx[1], 0)), 'moved to the south side of the slider (0.9 m+ clear in front of the opening)')
     # 10. Deep penetrations: decor sitting inside cabinetry / on a planted bed -> nearest free spot on a real flat surface
-    for nm, host, ztop, kw in (('Kitchen – Pot plant #57', 'Kitchen fitout', 1.2, {}),
-                               ('Kitchen – Vase #58', 'Kitchen fitout', 1.2, {}),
+    #     Kitchen pot plant #57 stood inside the base cabinets; the only free worktop spot within reach is beside the fit-out's own terracotta
+    #     herb pot (two plants touching), so it is removed instead.
+    p57, kf = I('Kitchen – Pot plant #57'), I('Kitchen fitout')
+    if p57 and kf and S._overlapping(p57, [kf], (0, 0, 0.004)):
+        _remove(S, 'Kitchen – Pot plant #57', 'stood inside the base cabinets; the free worktop spot would sit against the fit-out terracotta herb pot')
+    for nm, host, ztop, kw in (('Kitchen – Vase #58', 'Kitchen fitout', 1.2, {}),
                                ('Powder Room – olive branches', 'Powder Room – marble vanity', 1.0, {'max_r': 0.5, 'step': 0.02}),
                                ('Deck & Terrace Garden – Plant #161', 'Deck & Terrace Garden – Shrub #177', 0.6, {'clear_of': 'Deck & Terrace Garden – Shrub #177', 'max_r': 1.2, 'step': 0.05})):
         it, ho = I(nm), I(host)

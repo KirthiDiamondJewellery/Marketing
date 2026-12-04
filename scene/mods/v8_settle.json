@@ -3,7 +3,8 @@
  "tested_on": "v5.blend",
  "created": [],
  "removed": [
-  "Family Lounge – Plant #137"
+  "Family Lounge – Plant #137",
+  "Kitchen – Pot plant #57"
  ],
  "hidden": [
   "Bedroom 1 – Armchair #84",
@@ -64,15 +65,6 @@
     -0.02
    ],
    "why": "moved to the north side of the slider (0.9 m+ clear in front of the opening); dropped onto Floor West Balcony (2.0 cm gap)"
-  },
-  {
-   "name": "Kitchen – Pot plant #57",
-   "delta": [
-    -0.18,
-    0.0,
-    0.9
-   ],
-   "why": "moved out of Kitchen fitout to the nearest free flat spot"
   },
   {
    "name": "West Balcony – Chair #187",

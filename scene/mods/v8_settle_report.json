@@ -1,12 +1,11 @@
 {
  "pkg": "v8_settle",
- "objects_checked": 339,
+ "objects_checked": 338,
  "moved": [
   "Bedroom 2 \u2013 Pouf #102",
   "Maid's Bathroom \u2013 brass towel shelf",
   "West Balcony \u2013 Chair #188",
   "West Balcony \u2013 Chair #186",
-  "Kitchen \u2013 Pot plant #57",
   "West Balcony \u2013 Chair #187",
   "West Balcony \u2013 Chair #189",
   "West Balcony \u2013 Plant #192",
@@ -87,7 +86,8 @@
   "Bedroom 1 \u2013 Plant #85"
  ],
  "removed": [
-  "Family Lounge \u2013 Plant #137"
+  "Family Lounge \u2013 Plant #137",
+  "Kitchen \u2013 Pot plant #57"
  ],
  "objects": [
   {
@@ -199,29 +199,6 @@
     -0.02
    ],
    "dist": 0.936
-  },
-  {
-   "name": "Kitchen \u2013 Pot plant #57",
-   "kind": "movable",
-   "class": "free-standing",
-   "actions": [
-    {
-     "action": "moved out of Kitchen fitout to the nearest free flat spot",
-     "dx": -0.18,
-     "dy": 0.0,
-     "dz": 0.9,
-     "dist": 0.9178
-    }
-   ],
-   "support": "Kitchen fitout",
-   "gap": 0.0,
-   "sink": 0.0,
-   "moved": [
-    -0.18,
-    0.0,
-    0.9
-   ],
-   "dist": 0.9178
   },
   {
    "name": "West Balcony \u2013 Chair #187",
@@ -4075,6 +4052,17 @@
     0.0
    ],
    "dist": 0.0
+  },
+  {
+   "name": "Kitchen \u2013 Pot plant #57",
+   "kind": "movable",
+   "class": "free-standing",
+   "actions": [
+    {
+     "action": "removed: stood inside the base cabinets; the free worktop spot would sit against the fit-out terracotta herb pot"
+    }
+   ],
+   "dist": 0
   },
   {
    "name": "Kitchen \u2013 Stool #52",
