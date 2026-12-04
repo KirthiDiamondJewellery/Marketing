@@ -100,12 +100,12 @@ def m_velvet():
     L = nt.links.new; ob = decor._uvw(nt)
     crush = _noise(nt, ob, 6.0, 4.0, 0.62, 0.9, stretch=(1.0, 3.0, 1.0)); pile = _noise(nt, ob, 40.0, 3.0, 0.6, 0.5, stretch=(1.0, 6.0, 1.0)); fine = _noise(nt, ob, 220.0, 2.0)
     face = _N(nt, 'LayerWeight'); face.inputs['Blend'].default_value = 0.40
-    base = _ramp(nt, crush, [(0.25, col('#1d643f')), (0.55, col('#1f6a44')), (0.85, col('#267349'))])     # yellow-green end of emerald (~h148), 5-8 % red: dusty, not electric
-    base = _mixc(nt, _math(nt, 'MULTIPLY', pile, 0.25), base, col('#1a5033'))
-    c = _mixc(nt, _math(nt, 'MULTIPLY', face.outputs['Facing'], 0.15), base, col('#226640'))
+    base = _ramp(nt, crush, [(0.25, col('#2b6036')), (0.55, col('#2e663a')), (0.85, col('#356e40'))])     # warm emerald (~h134 albedo, R >= 0x2b): lit pile renders h150-163 under the lamp grade     # yellow-green end of emerald (~h148), 5-8 % red: dusty, not electric
+    base = _mixc(nt, _math(nt, 'MULTIPLY', pile, 0.25), base, col('#244e2e'))
+    c = _mixc(nt, _math(nt, 'MULTIPLY', face.outputs['Facing'], 0.15), base, col('#30683b'))
     L(c, p.inputs['Base Color'])
     L(_math(nt, 'MULTIPLY_ADD', pile, 0.10, 0.66, clamp=True), p.inputs['Roughness']); p.inputs['Specular IOR Level'].default_value = 0.05
-    p.inputs['Sheen Weight'].default_value = 0.3; p.inputs['Sheen Roughness'].default_value = 0.6; p.inputs['Sheen Tint'].default_value = (*col('#3d7a4a'), 1)
+    p.inputs['Sheen Weight'].default_value = 0.25; p.inputs['Sheen Roughness'].default_value = 0.5; p.inputs['Sheen Tint'].default_value = (*col('#4a8a3c'), 1)     # warm yellow-green sheen
     L(_bump(nt, fine, 0.05, 0.0004, _bump(nt, pile, 0.06, 0.0012)), p.inputs['Normal']); return m
 def m_teak(along='X', pale=False):
     """old teak #6b4423-#8a5a30 satin: per-plank grain offset (Object-Info random), grime in recesses (AO), worn lighter arrises (Bevel normal).
@@ -342,7 +342,7 @@ def sofa(log, rug_front=None):
     # hero colours against the emerald: rani pink, mustard, rust. A pair at each end, the large printed one in the corner
     specs = [('Cushion rani pink block print', dict(color='#b51f5c', pattern='block', accent='#e3a92f', fabric='cotton', piping='#8e1747'), 0.48, armL + 0.25, 14, 0.0),
              ('Cushion rust velvet L', dict(color='#9a3a1f', fabric='velvet'), 0.45, armL + 0.60, 6, 0.10),
-             ('Cushion mustard block print', dict(color='#c48f22', pattern='block', accent='#b51f5c', fabric='linen', piping='#8e3a20'), 0.48, armR - 0.29, -14, 0.0),
+             ('Cushion rani pink block print R', dict(color='#b51f5c', pattern='block', accent='#a0482a', fabric='cotton', piping='#8e1747'), 0.48, armR - 0.29, -14, 0.0),
              ('Cushion rust lumbar', dict(color='#9a3a1f', fabric='linen'), (0.50, 0.30), armR - 0.70, -4, 0.10)]
     th = throw(PFX + 'Striped throw', bvh, lo, hi, armR, zs); _created(th); [REPORT['created'].append(o.name) for o in _family(th)[1:]]
     placed = [th]
@@ -484,7 +484,7 @@ def lamp(name, H, R=None):
         b.lathe([(0, -0.010), (0.008, -0.006), (0.010, 0.0), (0.006, 0.004), (0, 0.005)], br, seg=10, M=_T(ca * rr, sa * rr, zr))
         wick_top = (ca * (rr + 0.006), sa * (rr + 0.006), zr + 0.010)
         f.tube([(ca * (rr - 0.004), sa * (rr - 0.004), zr + 0.002), wick_top], 0.0018, decor._m_plain('Decor cotton wick', '#e9e1cf', 0.9), seg=6)
-        bulbs.append(decor._flame(f, wick_top, h=0.038))
+        import random as _rnd; _fr = _rnd.Random(int(H * 1000) + i); bulbs.append(decor._flame(f, wick_top, h=0.038 * _fr.uniform(0.9, 1.1), rng=_fr))     # 1.3x, +-10 % size, random lean
     fo = f.obj(name + ' flames', angle=60)
     for i, sl in enumerate(fo.material_slots):
         if sl.material and sl.material.name == 'Decor flame': fo.material_slots[i].material = m_oil_flame()
@@ -499,7 +499,7 @@ def m_oil_flame():
     c = _ramp(nt, v, [(0.0, (0.15, 0.20, 0.9)), (0.08, (1.0, 0.43, 0.10)), (0.35, col('#ffb060')), (0.7, col('#ff7a30')), (1.0, (0.9, 0.12, 0.02))])
     lp = _N(nt, 'LightPath'); k = _math(nt, 'MAXIMUM', lp.outputs['Is Camera Ray'], _math(nt, 'MULTIPLY', lp.outputs['Is Glossy Ray'], 0.3))
     body = _ramp(nt, v, [(0.0, 0.3), (0.2, 1.0), (0.65, 0.8), (1.0, 0.25)]); e = _N(nt, 'Emission'); nt.links.new(c, e.inputs['Color'])
-    nt.links.new(_math(nt, 'MULTIPLY', _math(nt, 'MULTIPLY', k, body), 0.9), e.inputs['Strength']); nt.links.new(e.outputs[0], out.inputs['Surface'])
+    nt.links.new(_math(nt, 'MULTIPLY', _math(nt, 'MULTIPLY', k, body), 0.30), e.inputs['Strength'])     # camera-ray strength low enough that the core stays amber; nt.links.new(e.outputs[0], out.inputs['Surface'])
     try: m.cycles.emission_sampling = 'NONE'
     except Exception: pass
     return m
@@ -653,7 +653,7 @@ def tv_wall(log):
     # one tall lamp and a smaller companion, 30-40 cm in from the right end; both stay below the screen (bottom z %.2f)
     for nm, H, dx in (('lamp tall', min(0.34, lo.z - top_z - 0.02), 0.52), ('lamp small', 0.25, 0.37)):
         l = lamp(PFX + 'Kuthuvilakku ' + nm, H); l.location = (x_end - dx, BRICK_Y + 0.024 + 0.20 + (0.03 if dx < 0.45 else 0.0), top_z)
-        g = decor.add_glow(l, power=0.6, color=(1.0, 0.50, 0.14), radius=0.01)     # ~1900 K oil-flame point light; g.name = PFX + 'Kuthuvilakku ' + nm + ' glow'
+        g = decor.add_glow(l, power=1.2, color=(1.0, 0.50, 0.14), radius=0.005)     # ~1900 K oil-flame point light; g.name = PFX + 'Kuthuvilakku ' + nm + ' glow'
         _created(l); [REPORT['created'].append(o.name) for o in _family(l)[1:]]
     wall_x0 = -3.30; lx = (wall_x0 + tvx0) / 2
     sh = bracket_shelf(PFX + 'Chettinad bracket shelf', lx, 1.30); _created(sh); [REPORT['created'].append(o.name) for o in _family(sh)[1:]]
@@ -674,8 +674,7 @@ def m_stripe_throw():
     if nt is None: return m
     L = nt.links.new; uv = decor._uvw(nt, 'UV'); u = decor._sep(nt, uv, 'X'); v = decor._sep(nt, uv, 'Y')
     f = _math(nt, 'FRACT', _math(nt, 'DIVIDE', v, 0.24))
-    st = [(0.0, '#e8dcc2'), (0.05, '#a0482a'), (0.29, '#e8dcc2'), (0.34, '#c98f26'), (0.57, '#e8dcc2'), (0.62, '#b51f5c'), (0.85, '#e8dcc2'),
-          (0.89, '#1c6a55'), (0.93, '#e8dcc2')]     # wide rust / mustard / rani-pink bands on cream, one emerald line
+    st = [(0.0, '#e8dcc2'), (0.06, '#a0482a'), (0.40, '#e8dcc2'), (0.48, '#b51f5c'), (0.82, '#e8dcc2'), (0.885, '#c98f26'), (0.90, '#e8dcc2')]     # wide rust / rani-pink bands on cream, one thin mustard thread
     r = _N(nt, 'ValToRGB'); r.color_ramp.interpolation = 'CONSTANT'; el = r.color_ramp.elements
     el[0].position = st[0][0]; el[0].color = (*col(st[0][1]), 1); el[1].position = st[1][0]; el[1].color = (*col(st[1][1]), 1)
     for pos, c_ in st[2:]: e = el.new(pos); e.color = (*col(c_), 1)
