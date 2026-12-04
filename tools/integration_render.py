@@ -326,7 +326,8 @@ def probe_wb4(sc, tmp, room='', spp=16, res=(320, 200), cam=None, dg=None):
 
 def watchlist(build_log):
     """materials whose colour the integration changed (global retunes), with their target albedo"""
-    W = {'v8_diningwall peacock-teal limewash': 'hue 165-185'}
+    W = {'v8_diningwall peacock-teal limewash': 'hue 165-185',
+         'v8_skirting teak': '#7a4f2c (dining skirting)', 'v8_diningwall old teak': '#7a4e30 (pilaster plinth / mandir)'}   # tone-step check (21:04)
     try: G = json.load(open(build_log)).get('global', {})
     except Exception: return W
     if G.get('door_teak_retune', {}).get('after'): W['Door teak'] = G['door_teak_retune'].get('target')
