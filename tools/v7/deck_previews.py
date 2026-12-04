@@ -60,6 +60,14 @@ def dusk(on, _keep={}):
 
 import json
 import numpy as np
+def teak_hue(path):
+    """median hue (deg) of the mid-tone, saturated warm-brown pixels (the teak proxy: hue 0-45, sat 0.35-0.9, 20th-80th luminance)"""
+    im = bpy.data.images.load(path); im.colorspace_settings.name = 'Non-Color'
+    a = np.array(im.pixels[:], dtype=np.float32).reshape(-1, 4)[:, :3]; bpy.data.images.remove(im)
+    mx, mn = a.max(1), a.min(1); d = np.maximum(mx - mn, 1e-6); sat = d / np.maximum(mx, 1e-6)
+    h = np.where(mx == a[:, 0], ((a[:, 1] - a[:, 2]) / d) % 6, np.where(mx == a[:, 1], (a[:, 2] - a[:, 0]) / d + 2, (a[:, 0] - a[:, 1]) / d + 4)) * 60
+    lum = a @ np.array([0.2126, 0.7152, 0.0722]); sel = (h < 45) & (sat > 0.35) & (sat < 0.9) & (lum > 0.08) & (lum < 0.7)
+    return float(np.median(h[sel])) if sel.sum() > 200 else float('nan')
 def neutral_rb(path):
     """median R-B (8-bit) of the bright, low-saturation pixels of a rendered JPEG (STYLE.md 6b23080 neutral test)"""
     im = bpy.data.images.load(path); im.colorspace_settings.name = 'Non-Color'
@@ -74,8 +82,8 @@ def lamp_wb(name):
     sc.render.resolution_x, sc.render.resolution_y, c.samples = 320, 200, 12; pick = None
     for wb in (3000.0, 3250.0, 3500.0):
         vs.white_balance_temperature = wb; fp = os.path.join(outdir, '_probe.jpg'); sc.render.filepath = fp; bpy.ops.render.render(write_still=True)
-        rb = neutral_rb(fp); print('probe', name, wb, 'R-B', rb, flush=True)
-        if rb == rb and rb >= 4.0: pick = wb; break
+        rb = neutral_rb(fp); th = teak_hue(fp); print('probe', name, wb, 'R-B', rb, 'teak hue', th, flush=True)
+        if rb == rb and rb >= 4.0 and (th != th or th >= 20.0): pick = wb; break      # step up (like the teal exception) until teak reads h >= 20
     os.remove(fp); sc.render.resolution_x, sc.render.resolution_y, c.samples = rx0, ry0, sp0
     return pick or 3500.0
 for name, v in VIEWS.items():
@@ -88,5 +96,5 @@ for name, v in VIEWS.items():
     vs.use_white_balance = True
     vs.white_balance_temperature = lamp_wb(name) if is_dusk else WB_DAY
     sc.render.filepath = os.path.join(outdir, name + '.jpg'); bpy.ops.render.render(write_still=True); print('wrote', sc.render.filepath, flush=True)
-    GRADE[name] = {'wb': vs.white_balance_temperature, 'neutral_RB': neutral_rb(sc.render.filepath)}
+    GRADE[name] = {'wb': vs.white_balance_temperature, 'neutral_RB': neutral_rb(sc.render.filepath), 'teak_hue': teak_hue(sc.render.filepath)}
     json.dump(GRADE, open(os.path.join(outdir, 'grade.json'), 'w'), indent=1)
