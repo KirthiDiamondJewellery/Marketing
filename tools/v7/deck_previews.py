@@ -1,8 +1,10 @@
 """render deck preview stills: python3 v7/deck_previews.py <blend> <outdir> [spp=64] [res=1280x800] [names...]
 
-House grade (STYLE.md 6b23080): lamps 2700 K blackbody; daylight views WB 5000 K; lamp-lit (dusk) views the LOWEST of 3000 / 3250 / 3500 K whose\nneutral test keeps whites warm (median R-B of bright low-saturation pixels >= +4), picked from 320 x 200 probes; WB + R-B per view -> grade.json.
+House grade = STYLE.md RENDER GRADE on apartment-13c (5db0a49 + ee9ea2a): lamps 2700 K blackbody, true albedos; camera white balance PER VIEW
+from the ladder 3000 / 3250 / 3500 / 3800 / 4200 / 5000 K: the lowest step where lit plaster stays warm (median R-B >= +4), lit teak is not
+below h14, and teal limewash / emerald in frame stays on hue (h148-185).  Picked from 320 x 200 probes; WB + R-B + hues per view -> grade.json.
 Dusk = blue hour: the lighting sky at 5 %, no sun, +1.3 EV, and the world's 'deck dusk' switch (v7_deck.river_world) turns the
-camera-ray sky into a deep blue-hour gradient with a warm horizon and dims the river panorama to a blue-grey silhouette.
+camera-ray sky into a deep blue-hour gradient with a warm horizon, dims the river panorama and adds the village lights.
 """
 import bpy, sys, os, math
 from mathutils import Vector
@@ -10,7 +12,6 @@ blend, outdir = sys.argv[1], sys.argv[2]
 spp = int(sys.argv[3]) if len(sys.argv) > 3 else 64
 rx, ry = (int(v) for v in (sys.argv[4] if len(sys.argv) > 4 else '1280x800').split('x'))
 only = sys.argv[5:]
-WB_DAY, WB_DUSK = 5000.0, 3500.0   # STYLE.md @380a094: daylight-lit views 5000 K, lamp-lit (dusk) views 3500 K
 VIEWS = {   # name: (eye, target, lens[, shift_y])  - eye 1.45-1.6 m, 24-28 mm, level-ish
     'deck_bar_hero': ((4.55, -5.92, 1.50), (6.00, -1.87, 0.89), 26),          # the whole L, all stools + feet, foot rail, floor, slat head / soffit; clear foreground
     'deck_bar_hero_dusk': ((4.55, -5.92, 1.50), (6.00, -1.87, 0.95), 26),     # a little more sky / river bend top right
@@ -76,16 +77,29 @@ def neutral_rb(path):
     sel = (lum >= np.percentile(lum, 70)) & (sat < 0.25)
     return float(np.median(a[sel, 0] - a[sel, 2])) if sel.sum() > 50 else float('nan')
 GRADE = {}
-def lamp_wb(name):
-    """lamp-lit views: the LOWEST of 3000 / 3250 / 3500 K whose neutral test keeps whites warm (median R-B >= +4), from 320 x 200 probes"""
+LADDER = (3000.0, 3250.0, 3500.0, 3800.0, 4200.0, 5000.0)
+def hero_hue(path):
+    """teal-limewash / emerald family: median hue of saturated blue-green pixels (hue 140-200) and their share of the frame"""
+    im = bpy.data.images.load(path); im.colorspace_settings.name = 'Non-Color'
+    a = np.array(im.pixels[:], dtype=np.float32).reshape(-1, 4)[:, :3]; bpy.data.images.remove(im)
+    mx, mn = a.max(1), a.min(1); d = np.maximum(mx - mn, 1e-6); sat = d / np.maximum(mx, 1e-6)
+    h = np.where(mx == a[:, 0], ((a[:, 1] - a[:, 2]) / d) % 6, np.where(mx == a[:, 1], (a[:, 2] - a[:, 0]) / d + 2, (a[:, 0] - a[:, 1]) / d + 4)) * 60
+    sel = (h > 140) & (h < 200) & (sat > 0.25) & (mx > 0.08)
+    return (float(np.median(h[sel])) if sel.sum() > 200 else float('nan')), float(sel.mean())
+def pick_wb(name):
+    """STYLE RENDER GRADE (apartment-13c 5db0a49 + ee9ea2a): the LOWEST ladder step at which lit plaster stays warm (median R-B >= +4 over bright,
+    low-saturation pixels), lit teak is not below h14, and a teal / emerald hero colour in frame (> 2 % of it) samples h148-185;
+    320 x 200 probes at 12 spp"""
     rx0, ry0, sp0 = sc.render.resolution_x, sc.render.resolution_y, c.samples
-    sc.render.resolution_x, sc.render.resolution_y, c.samples = 320, 200, 12; pick = None
-    for wb in (3000.0, 3250.0, 3500.0):
-        vs.white_balance_temperature = wb; fp = os.path.join(outdir, '_probe.jpg'); sc.render.filepath = fp; bpy.ops.render.render(write_still=True)
-        rb = neutral_rb(fp); th = teak_hue(fp); print('probe', name, wb, 'R-B', rb, 'teak hue', th, flush=True)
-        if rb == rb and rb >= 4.0 and (th != th or th >= 20.0): pick = wb; break      # step up (like the teal exception) until teak reads h >= 20
+    sc.render.resolution_x, sc.render.resolution_y, c.samples = 320, 200, 12; pick = None; fp = os.path.join(outdir, '_probe.jpg')
+    for wb in LADDER:
+        vs.white_balance_temperature = wb; sc.render.filepath = fp; bpy.ops.render.render(write_still=True)
+        rb = neutral_rb(fp); th = teak_hue(fp); hh, hf = hero_hue(fp)
+        ok = (rb == rb and rb >= 4.0) and (th != th or th >= 14.0) and (hf < 0.02 or hh != hh or 148.0 <= hh <= 185.0)
+        print('probe', name, wb, 'R-B', rb, 'teak h', th, 'teal/emerald h', hh, 'share', round(hf, 3), 'OK' if ok else '', flush=True)
+        if ok: pick = wb; break
     os.remove(fp); sc.render.resolution_x, sc.render.resolution_y, c.samples = rx0, ry0, sp0
-    return pick or 3500.0
+    return pick or 5000.0
 for name, v in VIEWS.items():
     if only and name not in only: continue
     eye, tgt, lens = v[:3]
@@ -94,7 +108,8 @@ for name, v in VIEWS.items():
     cd.lens = lens; cd.shift_y = v[3] if len(v) > 3 else 0.0
     cam.location = eye; cam.rotation_euler = (Vector(tgt) - Vector(eye)).to_track_quat('-Z', 'Y').to_euler()
     vs.use_white_balance = True
-    vs.white_balance_temperature = lamp_wb(name) if is_dusk else WB_DAY
+    vs.white_balance_temperature = pick_wb(name)
     sc.render.filepath = os.path.join(outdir, name + '.jpg'); bpy.ops.render.render(write_still=True); print('wrote', sc.render.filepath, flush=True)
-    GRADE[name] = {'wb': vs.white_balance_temperature, 'neutral_RB': neutral_rb(sc.render.filepath), 'teak_hue': teak_hue(sc.render.filepath)}
+    hh, hf = hero_hue(sc.render.filepath)
+    GRADE[name] = {'wb': vs.white_balance_temperature, 'neutral_RB': neutral_rb(sc.render.filepath), 'teak_hue': teak_hue(sc.render.filepath), 'teal_emerald_hue': hh, 'teal_emerald_share': hf}
     json.dump(GRADE, open(os.path.join(outdir, 'grade.json'), 'w'), indent=1)

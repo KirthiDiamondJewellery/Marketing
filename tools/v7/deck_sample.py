@@ -10,7 +10,7 @@ src = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'deck_previe
 VIEWS = eval(src[src.index('VIEWS = {') + 8: src.index('\n}\n') + 2])
 import json
 _g = os.path.join(pdir, 'grade.json'); G = json.load(open(_g)) if os.path.exists(_g) else {}
-WB = {v: (f"{G[v]['wb']:.0f} K, R-B {G[v]['neutral_RB']:+.0f}, teak h {G[v].get('teak_hue', float('nan')):.0f}" if v in G else ('3500 K' if v.endswith('_dusk') else '5000 K')) for v in VIEWS}
+WB = {v: (f"{G[v]['wb']:.0f} K, R-B {G[v]['neutral_RB']:+.0f}, teak h {G[v].get('teak_hue', float('nan')):.0f}, teal/emerald h {G[v].get('teal_emerald_hue', float('nan')):.0f}" if v in G else ('3500 K' if v.endswith('_dusk') else '5000 K')) for v in VIEWS}
 bpy.ops.wm.open_mainfile(filepath=blend); sc = bpy.context.scene; dg = bpy.context.evaluated_depsgraph_get()
 W_, H_ = 1280, 800
 S = [  # view, label, object-name substring, target
