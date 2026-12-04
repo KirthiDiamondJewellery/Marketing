@@ -1,12 +1,23 @@
 {
  "package": "v8_diningwall",
- "round": 5,
+ "round": 6,
  "option": "B (client choice): teal limewash + reeded teak pilasters, run to the family-lounge brick TV wall",
- "render_grade": "camera white balance 3500 K (scene.view_settings.use_white_balance / white_balance_temperature), lamps 2700 K blackbody, true albedos",
+ "render_grade": {
+  "lamps": "2700 K blackbody (preview)",
+  "world_fill": "x0.5 (preview)",
+  "sun_angle_deg": 3,
+  "WB_per_camera": {
+   "wall_overview": 5000,
+   "door_skirting": 5000,
+   "brick_return": 5000,
+   "others": 3500
+  }
+ },
  "teal_albedo": {
-  "base": "#0e5c68",
-  "drift": "#0f5e6b",
-  "note": "true colour, no warm-light pre-compensation"
+  "material": "Peacock teal limewash",
+  "base": "#196f74 (DESIGN #0f6f74, saturation -10%)",
+  "cloud": "+-8%",
+  "strokes": "+-4%"
  },
  "run": [
   "start: kitchen-arch inside corner (-3.444, 3.948), over the powder-room door head (z 2.10..2.633) and down to the floor beside it",
@@ -16,18 +27,48 @@
   "return onto the south wall y -5.363: x -3.444 -> -3.297, ends against the brick TV wall side",
   "top everywhere: underside of the west wall plate z 2.733 (north header z 2.633 over y 3.726..3.946)"
  ],
- "removed_objects": [],
+ "removed_objects": [
+  "Dining – Mandir #46 back",
+  "Dining – Mandir #46 base",
+  "Dining – Mandir #46 bell",
+  "Dining – Mandir #46 bell.001",
+  "Dining – Mandir #46 bellcord",
+  "Dining – Mandir #46 bellcord.001",
+  "Dining – Mandir #46 capital",
+  "Dining – Mandir #46 capital.001",
+  "Dining – Mandir #46 capital.002",
+  "Dining – Mandir #46 capital.003",
+  "Dining – Mandir #46 dome",
+  "Dining – Mandir #46 doorL",
+  "Dining – Mandir #46 doorL panel",
+  "Dining – Mandir #46 doorR",
+  "Dining – Mandir #46 doorR panel",
+  "Dining – Mandir #46 foot",
+  "Dining – Mandir #46 foot.001",
+  "Dining – Mandir #46 kalash",
+  "Dining – Mandir #46 ledge",
+  "Dining – Mandir #46 lintel",
+  "Dining – Mandir #46 pillar",
+  "Dining – Mandir #46 pillar.001",
+  "Dining – Mandir #46 pillar.002",
+  "Dining – Mandir #46 pillar.003",
+  "Dining – Mandir #46 tier0",
+  "Dining – Mandir #46 tier1",
+  "Dining – Mandir #46 tier2",
+  "Dining – Mandir #46 tier3"
+ ],
  "removed_geometry": [
   "Walls: deleted 12 palm-wallpaper faces (Wallpaper palm_dark)"
  ],
  "modified_objects": [
-  "Passage arch wall: 119 lounge/dining-face polygons -> v8_diningwall peacock-teal limewash (reveal + arrises stay white lime)",
-  "Walls: 2 polygons of the family-lounge west wall face x -3.444 (y -5.363..-2.013) -> v8_diningwall peacock-teal limewash (material only)",
+  "v8_wallfix Z4-2 kitchen/dining stub W 70 1: deleted 1 palm-wallpaper faces (Wallpaper palm_dark)",
+  "Passage arch wall: 119 lounge/dining-face polygons -> Peacock teal limewash (reveal + arrises stay white lime)",
+  "Walls: 2 polygons of the family-lounge west wall face x -3.444 (y -5.363..-2.013) -> Peacock teal limewash (material only)",
   "teal return on the south wall: x -3.444..-3.297 at y -5.363..-5.3580000000000005 (stops against the side of Family Lounge – brick TV wall)",
   "MATERIAL OVERRIDE (object-linked slots, keep): dining pendant canopies / rods / cones -> Antique brass: Dining – Pendant lamp #38 canopy, Dining – Pendant lamp #38 cone, Dining – Pendant lamp #38 rod, Dining – Pendant lamp #39 canopy, Dining – Pendant lamp #39 cone, Dining – Pendant lamp #39 rod, Dining – Pendant lamp #40 canopy, Dining – Pendant lamp #40 cone, Dining – Pendant lamp #40 rod",
   "MATERIAL OVERRIDE (object-linked, keep): dining pendant bulbs -> 2700 K blackbody 2.2, cone linings -> warm opal: Dining – Pendant lamp #38 bulb, Dining – Pendant lamp #38 cone, Dining – Pendant lamp #39 bulb, Dining – Pendant lamp #39 cone, Dining – Pendant lamp #40 bulb, Dining – Pendant lamp #40 cone",
   "MATERIAL OVERRIDE (object-linked, keep): Dining – Candle #37 candle, Dining – Table lamp #43 base, Dining – Table lamp #44 base, Dining – Vase #36 vase -> burnt-orange glaze / teal glass",
-  "Dining – Mandir #46: 22 carcass parts -> Door teak (object-linked), tone 0.36-0.44 per board, box UVs, 2.5 mm bevel modifier",
+  "MATERIAL OVERRIDE (object-linked, keep): Dining – Table lamp #43 shade, Dining – Table lamp #44 shade -> warm linen #efe4cf, translucent",
   "Baths filament: emission -> blackbody 2700 K (feeds Emission Color), strength 25 -> 1.2",
   "Powder Room – glass pendant 0 lamp: 2700 K, 2.5 W",
   "Powder Room – glass pendant 1 lamp: 2700 K, 2.5 W"
@@ -40,14 +81,14 @@
   "Walls family-lounge west face + Passage arch wall lounge face: material -> 'v8_diningwall peacock-teal limewash' (no geometry change)"
  ],
  "moved": [
-  "Dining – Mandir #46: y +0.147 -> 0.065 m of clear wall beside the pilaster plinth (0.480; sideboard starts 0.505) - 15-20 cm needs the sideboard to move north",
+  "Dining – Mandir #46: ritual pieces kept and moved onto the new mandir ledge: Dining – Mandir #46 diya, Dining – Mandir #46 flame, Dining – Mandir #46 idol, Dining – Mandir #46 idol plinth, Dining – Mandir #46 marigold, Dining – Mandir #46 marigold.001, Dining – Mandir #46 marigold.002, Dining – Mandir #46 marigold.003, Dining – Mandir #46 marigold.004, Dining – Mandir #46 marigold.005, Dining – Mandir #46 marigold.006, Dining – Mandir #46 marigold.007, Dining – Mandir #46 marigold.008, Dining – Mandir #46 marigold.009, Dining – Mandir #46 marigold.010, Dining – Mandir #46 marigold.011, Dining – Mandir #46 marigold.012, Dining – Mandir #46 marigold.013, Dining – Mandir #46 marigold.014",
   "Dining – Chair #33: root y 2.606 -> 2.721 (dy +0.115; arms now 2 cm clear of the table top)",
   "Dining – Chair #34: root y 0.017 -> -0.098 (dy -0.115; arms now 2 cm clear of the table top)",
   "Dining – Bench #32: x +0.261 (pushed in under the table edge; walkway console front -> bench 0.910 m, 1.9 cm clear of the table legs)",
   "Dining – Rug #27: scaled x1.301 in plan (now 2.39 x 3.63 m, all legs on it), thickness -> 0.008 m (flat-weave)",
   "lifted onto the rug surface (z 0.0120): Dining – Bench #32, Dining – Chair #29, Dining – Chair #30, Dining – Chair #31, Dining – Chair #33, Dining – Chair #34, Dining – Table #28, Dining – Candle #37, Dining – Urli #35, Dining – Vase #36",
-  "Door Powder Room – Dining: leaf + handle rotated -55.6 deg about the hinge -> 30 deg ajar (Door Powder Room – Dining handle, Door Powder Room – Dining leaf)",
-  "dining pendants raised 8 cm (shade, bulb, light; rods shortened to the canopy): Lamp 4, Dining – Pendant lamp #38, Lamp 5, Dining – Pendant lamp #39, Lamp 6, Dining – Pendant lamp #40"
+  "Door Powder Room – Dining: leaf + handle rotated -55.6 deg about the hinge -> 30 deg ajar (v8_wallfix Door Powder Room – Dining handle, v8_wallfix Door Powder Room – Dining leaf)",
+  "dining pendants raised 15 cm (shade, bulb, light; rods shortened to the canopy): Lamp 4, Dining – Pendant lamp #38, Lamp 5, Dining – Pendant lamp #39, Lamp 6, Dining – Pendant lamp #40"
  ],
  "created": [
   "v8_diningwall wall finish",
@@ -62,16 +103,37 @@
   "v8_diningwall pilaster south capital lower",
   "v8_diningwall pilaster south capital upper",
   "v8_diningwall teal return south",
+  "v8_diningwall mandir plinth",
+  "v8_diningwall mandir cabinet",
+  "v8_diningwall mandir door 1",
+  "v8_diningwall mandir door 1 panel",
+  "v8_diningwall mandir knob 1",
+  "v8_diningwall mandir door 2",
+  "v8_diningwall mandir door 2 panel",
+  "v8_diningwall mandir knob 2",
+  "v8_diningwall mandir ledge",
+  "v8_diningwall mandir back panel frame",
+  "v8_diningwall mandir back panel",
+  "v8_diningwall mandir column 1",
+  "v8_diningwall mandir column 2",
+  "v8_diningwall mandir column 3",
+  "v8_diningwall mandir column 4",
+  "v8_diningwall mandir toran",
+  "v8_diningwall mandir capital",
+  "v8_diningwall mandir lintel",
+  "v8_diningwall mandir shikhara tier 1",
+  "v8_diningwall mandir shikhara tier 2",
+  "v8_diningwall mandir shikhara tier 3",
+  "v8_diningwall mandir shikhara tier 4",
+  "v8_diningwall mandir amalaka",
+  "v8_diningwall mandir brass kalash",
+  "v8_diningwall skirting family west wall",
+  "v8_diningwall skirting family brick return",
   "v8_diningwall door architrave south",
   "v8_diningwall door plinth block south",
   "v8_diningwall door architrave head",
   "v8_diningwall door architrave north",
-  "v8_diningwall door plinth block north",
   "v8_diningwall skirting west wall",
-  "v8_diningwall skirting kitchen arch west pier",
-  "v8_diningwall skirting kitchen arch west jamb",
-  "v8_diningwall skirting kitchen arch east jamb",
-  "v8_diningwall skirting kitchen arch east pier",
   "v8_diningwall cabinet carcass",
   "v8_diningwall cabinet crown 1",
   "v8_diningwall cabinet crown 2",
@@ -92,6 +154,7 @@
   "v8_diningwall cabinet clay diya",
   "v8_diningwall cabinet diya wick",
   "v8_diningwall cabinet brass surahi",
+  "v8_diningwall cabinet valance",
   "v8_diningwall cabinet strip crown",
   "v8_diningwall cabinet strip under shelf"
  ],
@@ -109,7 +172,8 @@
  "change_log": [
   "r1 palm wallpaper removed; r2 skirting, walkway, rug; r3 colour direction; r4 paint edges",
   "r5 (client: option B): flat wall, nothing recessed (only the palm-wallpaper faces are removed from Walls); teal over the door head to the kitchen-arch corner; tall surface-mounted arched teak vitrine to the wall plate (glazed display bay + closed cupboard + crown); two reeded wall-plate-teak pilasters (43 mm proud, two-tier capital) framing the passage arch; teal run extended along the family-lounge west wall to the brick TV wall; option A deleted",
-  "cane: this package adds NO cane / rattan / woven panels; the sideboard (Dining – Console #41) footprint and position never change (v8_cane runs after this package)"
+  "cane: this package adds NO cane / rattan / woven panels; the sideboard (Dining – Console #41) footprint and position never change (v8_cane runs after this package)",
+  "r6: one 'Peacock teal limewash' #196f74 on the whole run (hue spread 164-166 deg); carved old-teak mandir rebuilt (wall-plate teak) with 154 mm clear each side; vitrine valance + glass IOR 1.5 / rough 0.03; linen shades #efe4cf; pendants +15 cm, lighter antique brass; family skirting to the brick; v8_wallfix-safe door lookup; defensive apply"
  ],
  "geometry": {
   "wall_run_y": [
@@ -140,11 +204,18 @@
   ]
  },
  "notes": [
+  "powder-room door from v8_wallfix Door Powder Room – Dining lining: y 3.199..3.943, head 2.4",
   "finish top stops under Dining – ceiling header north (z 2.633) for y 3.726..3.946",
   "finish top stops under Dining – ceiling plate west (z 2.733) for y -0.283..3.726",
   "finish: flat slab x -3.469..-3.444, y -0.283..3.948, no recess / boolean; carried over the door head to the kitchen-arch inside corner",
   "pilaster north: shaft y -0.363..-0.233, 43 mm proud; plinth -0.373..-0.223 x 50 mm; capital to -3.386, top z 2.733 (west plate underside)",
   "pilaster south: shaft y -2.063..-1.933, 43 mm proud; plinth -2.073..-1.923 x 50 mm; capital to -3.386, top z 2.733 (west plate underside)",
+  "mandir rebuilt: y -0.069..0.351 (clear 0.154 m to the pilaster plinth, 0.154 m to the sideboard), x -3.424..-3.004, top z 1.896",
+  "north door jamb stands on Kitchen arch – teak skirting W (top z 0.100); no north plinth block",
+  "skirting kitchen arch west pier: skipped, already covered by Kitchen arch – teak skirting W",
+  "skirting kitchen arch west jamb: skipped, already covered by Kitchen arch – teak skirting W",
+  "skirting kitchen arch east jamb: skipped, already covered by Kitchen arch – teak skirting E",
+  "skirting kitchen arch east pier: skipped, already covered by Kitchen arch – teak skirting E",
   "tall vitrine: y 2.369..2.889, z 0.98..2.733 (crown scribed to the plate), x -3.444..-3.259; display opening crown 1.962, upper cupboard 2.007..2.648"
  ],
  "check_on_v5+v6_doors+v7_kitchen+v7_dining_ceiling(2e405dc)": {
@@ -241,13 +312,17 @@
   "renders/v8-previews/diningwall/teal_run_wide.jpg",
   "renders/v8-previews/diningwall/wall_overview.jpg",
   "renders/v8-previews/diningwall/arch_junction.jpg",
-  "renders/v8-previews/diningwall/cabinet_close.jpg",
-  "renders/v8-previews/diningwall/door_head_junction.jpg",
   "renders/v8-previews/diningwall/niche_door.jpg",
+  "renders/v8-previews/diningwall/cabinet_close.jpg",
+  "renders/v8-previews/diningwall/brick_return.jpg",
+  "renders/v8-previews/diningwall/skirting_run.jpg",
+  "renders/v8-previews/diningwall/door_head_junction.jpg",
   "renders/v8-previews/diningwall/mandir_corner.jpg",
   "renders/v8-previews/diningwall/table_chairs.jpg",
   "renders/v8-previews/diningwall/door_skirting.jpg",
   "renders/v8-previews/diningwall/pier_skirting.jpg",
   "renders/v8-previews/diningwall/door_head.jpg"
- ]
+ ],
+ "chain_tested": "v5 -> v8_wallfix (c56cdeb) -> v6_doors -> v7_kitchen -> v7_dining_ceiling (latest) -> v8_diningwall; also v5+v7 and plain v5",
+ "errors": []
 }
