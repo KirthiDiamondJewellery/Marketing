@@ -344,21 +344,26 @@ def _wall_limits(sc, dg, F, xr, yr, zs, skip, reach=0.06):
 
 
 def _side_fill(sc, dg, F, xr, yr, zs, skip, reach=0.35):
-    """per end (L / R): distance to a wall or column that runs alongside the WHOLE end (struct hit at every probe), else None"""
-    out = {}; cy = (yr[0] + yr[1]) / 2
+    """per end (L / R): a wall / column / pier alongside it within reach. out[side] = distance if it runs alongside most of the
+    end (>= 60 % of the probes), else None; out[side + '_part'] = (distance, frame-y where the cover starts) when it covers only
+    the back of the end (e.g. a shallow alcove return)"""
+    out = {}; cy = (yr[0] + yr[1]) / 2; dep = yr[1] - yr[0]; fs = [-0.45, -0.3, -0.15, 0.0, 0.15, 0.3, 0.45]
     for side, x, d in (('L', xr[0] + 0.012, (-1, 0, 0)), ('R', xr[1] - 0.012, (1, 0, 0))):
         ds = []
         for z in zs:
-            for f in (-0.4, 0.0, 0.4):
-                p = F @ Vector((x, cy + f * (yr[1] - yr[0]), z)); dd = (F.to_3x3() @ Vector(d)).normalized(); t = p.copy(); hit = None
+            for f in fs:
+                p = F @ Vector((x, cy + f * dep, z)); dd = (F.to_3x3() @ Vector(d)).normalized(); t = p.copy(); hit = None
                 for _ in range(8):
                     h, loc, n, i, o, m = sc.ray_cast(dg, t, dd, distance=reach + 0.012)
                     if not h: break
                     if o.name in skip or o.name.startswith(PREFIX): t = loc + dd * 1e-4; continue
-                    hit = ((loc - p).dot(dd) - 0.012, o.name); break
+                    hit = ((loc - p).dot(dd) - 0.012, o.name, f); break
                 ds.append(hit)
-        ok = all(h is not None and STRUCT.search(h[1]) for h in ds)
-        out[side] = min(h[0] for h in ds) if ok and min(h[0] for h in ds) > 0.004 else None
+        hs = [h for h in ds if h is not None and STRUCT.search(h[1])]
+        dmin = min(h[0] for h in hs) if hs else None
+        full = bool(hs) and len(hs) >= math.ceil(0.6 * len(ds)) and dmin > 0.004
+        out[side] = dmin if full else None
+        out[side + '_part'] = (dmin, cy + (min(h[2] for h in hs) - 0.075) * dep) if (hs and not full and dmin > 0.004) else None
     return out
 
 
@@ -542,6 +547,9 @@ def build_almirah(u, sc, dg, log, removed, modified):
     xl, xh, exL, exR = _inset(clo.x, chi.x, walls)
     if fill['L']: exL = False
     if fill['R']: exR = False
+    cap = {sd: (fill[sd + '_part'][0] - GAP if fill.get(sd + '_part') else 9.0) for sd in 'LR'}
+    if fill.get('L_part'): exL = True
+    if fill.get('R_part'): exR = True
     xL = xl - fill['L'] + GAP if fill['L'] else xl                    # outer extent incl. scribed fillers
     xR = xh + fill['R'] - GAP if fill['R'] else xh
     yb = chi.y if walls['B'] is None else min(chi.y, chi.y + walls['B'] - GAP)
@@ -565,7 +573,7 @@ def build_almirah(u, sc, dg, log, removed, modified):
         for k, l in enumerate(ls):
             info[(tier, k)] = leaf(B, f'{tier} leaf{k}', l['x0'], l['x1'], l['z0'], l['z1'], l['yf'], l['yb'], style, wood)
     # 3. waist bead at the loft line, loft carcass, loft leaves on the same lines as the doors below
-    B.box('waist bead', (xL - (0.012 if exL else 0), xR + (0.012 if exR else 0)), (yf - 0.012, yb), (ct + 0.0005, ct + bead_h), wood, bevel=0.011, segments=4, rot=ROT90)
+    B.box('waist bead', (xL - (min(0.012, cap['L']) if exL else 0), xR + (min(0.012, cap['R']) if exR else 0)), (yf - 0.012, yb), (ct + 0.0005, ct + bead_h), wood, bevel=0.011, segments=4, rot=ROT90)
     lz0, lz1 = ct + bead_h + 0.003, top - crown_h - 0.003
     B.box('loft carcass', (xl, xh), (clo.y, yb), (ct + bead_h + 0.0005, top - crown_h), wood, bevel=0.004)
     for k, l in enumerate(doors):
@@ -577,12 +585,18 @@ def build_almirah(u, sc, dg, log, removed, modified):
     for side, (a0, a1) in (('L', (xL, xl - 0.0005)), ('R', (xh + 0.0005, xR))):
         if fill[side] and a1 - a0 > 0.003:
             B.box(f'filler {side}', (a0, a1), (yf, yb), (0.0005, top - crown_h), wood, bevel=0.002)
+    for side in 'LR':
+        pt = fill.get(side + '_part')
+        if pt:
+            a0, a1 = (xl - pt[0] + GAP, xl - 0.0005) if side == 'L' else (xh + 0.0005, xh + pt[0] - GAP)
+            B.box(f'scribe strip {side}', (a0, a1), (max(yf, pt[1]), yb), (0.0005, ct), wood, bevel=0.002)
+            B.box(f'loft scribe strip {side}', (a0, a1), (max(yf, pt[1]), yb), (ct + bead_h + 0.0005, top - crown_h), wood, bevel=0.002)
     # 4. crown at the ceiling (Bed 2: frieze + carved dentils, bed mould, cornice; Bed 3: plain frieze + stepped cavetto), then a
     #    scribe fillet set well back from the nose so a shadow line reads at the ceiling; returns on free ends only
     z = top - crown_h
     for nm, hh, pf, ps in crown:
         zz = top if nm == 'scribe fillet' else z + hh
-        B.box(f'crown {nm}', (xL - (ps if exL else 0), xR + (ps if exR else 0)), (yf - pf, yb), (z + 0.0003, zz),
+        B.box(f'crown {nm}', (xL - (min(ps, cap['L']) if exL else 0), xR + (min(ps, cap['R']) if exR else 0)), (yf - pf, yb), (z + 0.0003, zz),
               wood, bevel=0.012 if nm == 'cornice' else 0.004 if nm.startswith('cavetto') else 0.003, segments=4 if nm == 'cornice' else 2, rot=ROT90)
         if nm == 'frieze' and style == 'fielded':
             n = int((xh - xl - 0.04) / 0.05); x0 = (xl + xh) / 2 - (n - 1) * 0.025
@@ -652,6 +666,9 @@ def build_decor(u, sc, dg, log, removed, modified):
     xl, xh, exL, exR = _inset(flo.x, fhi.x, walls)
     if fill['L']: exL = False
     if fill['R']: exR = False
+    cap = {sd: (fill[sd + '_part'][0] - GAP if fill.get(sd + '_part') else 9.0) for sd in 'LR'}
+    if fill.get('L_part'): exL = True
+    if fill.get('R_part'): exR = True
     xL = xl - fill['L'] + GAP if fill['L'] else xl
     xR = xh + fill['R'] - GAP if fill['R'] else xh
     yb = fhi.y if walls['B'] is None else min(fhi.y, fhi.y + walls['B'] - GAP)
@@ -672,10 +689,16 @@ def build_decor(u, sc, dg, log, removed, modified):
     mid = (xl + xh) / 2; rv = 0.0015                                       # 3 mm reveal on the split
     split_z = old_top
     tiers = [('body', plinth + 0.003, split_z - 0.002), ('loft', split_z + bead_h + 0.003, top - crown_h - 0.003)]
-    B.box('waist bead', (xL - (0.012 if exL else 0), xR + (0.012 if exR else 0)), (yf - 0.012, yb), (split_z, split_z + bead_h), mat, bevel=0.011, segments=4, rot=ROT90)
+    B.box('waist bead', (xL - (min(0.012, cap['L']) if exL else 0), xR + (min(0.012, cap['R']) if exR else 0)), (yf - 0.012, yb), (split_z, split_z + bead_h), mat, bevel=0.011, segments=4, rot=ROT90)
     for side, (a0, a1) in (('L', (xL, xl - 0.0005)), ('R', (xh + 0.0005, xR))):
         if fill[side] and a1 - a0 > 0.003:
             B.box(f'filler {side}', (a0, a1), (yf, yb), (0.0005, top - crown_h), mat, bevel=0.002)
+    for side in 'LR':
+        pt = fill.get(side + '_part')
+        if pt:
+            a0, a1 = (xl - pt[0] + GAP, xl - 0.0005) if side == 'L' else (xh + 0.0005, xh + pt[0] - GAP)
+            B.box(f'scribe strip {side}', (a0, a1), (max(yf, pt[1]), yb), (0.0005, split_z), mat, bevel=0.002)
+            B.box(f'loft scribe strip {side}', (a0, a1), (max(yf, pt[1]), yb), (split_z + bead_h + 0.0005, top - crown_h), mat, bevel=0.002)
     hp = []
     for tier, z0, z1 in tiers:
         for k, (x0, x1) in enumerate(((xl + 0.0015, mid - rv), (mid + rv, xh - 0.0015))):
@@ -686,7 +709,7 @@ def build_decor(u, sc, dg, log, removed, modified):
     z = top - crown_h
     for nm, hh, pf, ps_ in crown:
         zz = top if nm == 'scribe fillet' else z + hh
-        B.box(f'crown {nm}', (xL - (ps_ if exL else 0), xR + (ps_ if exR else 0)), (yf - pf, yb), (z + 0.0003, zz), mat,
+        B.box(f'crown {nm}', (xL - (min(ps_, cap['L']) if exL else 0), xR + (min(ps_, cap['R']) if exR else 0)), (yf - pf, yb), (z + 0.0003, zz), mat,
               bevel=0.004 if nm.startswith('cavetto') else 0.003, segments=2, rot=ROT90)
         z += hh
     return dict(unit=spec['unit'], kind='peacock-teal painted shaker almirah (re-made, same footprint)' if maid else "'Sage paint' shaker tall cupboard (re-made, same footprint)",

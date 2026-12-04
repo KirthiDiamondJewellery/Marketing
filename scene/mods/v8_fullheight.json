@@ -1508,7 +1508,9 @@
    },
    "fillers": {
     "L": null,
-    "R": null
+    "L_part": null,
+    "R": null,
+    "R_part": null
    },
    "filler_blocked_by_furniture": {
     "R": 0.27748450088500975
@@ -1754,7 +1756,9 @@
    },
    "fillers": {
     "L": 0.23375018882751464,
-    "R": null
+    "L_part": null,
+    "R": null,
+    "R_part": null
    },
    "filler_blocked_by_furniture": {},
    "obstructions": [],
@@ -1920,7 +1924,9 @@
    },
    "fillers": {
     "L": 0.04129227447509766,
-    "R": null
+    "L_part": null,
+    "R": null,
+    "R_part": null
    },
    "filler_blocked_by_furniture": {},
    "obstructions": [],
@@ -2005,7 +2011,9 @@
    },
    "fillers": {
     "L": 0.020413959503173828,
-    "R": null
+    "L_part": null,
+    "R": null,
+    "R_part": null
    },
    "filler_blocked_by_furniture": {},
    "obstructions": [],
