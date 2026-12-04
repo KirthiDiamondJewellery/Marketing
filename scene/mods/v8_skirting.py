@@ -491,9 +491,10 @@ def _arris_blocks(pieces, all_lines, B):
 
 
 # ------------------------------------------------------------------------------------------------ geometry
-def _profile(spec, segs=5):
+def _profile(spec, segs=None):
     """board section (distance from wall, height): square bottom, rounded top front arris of radius c"""
     H, T, c = spec['H'], spec['T'], spec['c']
+    if segs is None: segs = 1 if spec['kind'] == 'stone' else 5      # stone: 3 mm chamfer; teak: rounded arris
     pts = [(0.0, 0.0), (T, 0.0)]
     for i in range(segs + 1):
         a = (math.pi / 2) * i / segs
@@ -534,7 +535,7 @@ def _build(name, pieces, spec, material):
             ua, ub_ = sorted((u_in, u_out))
             corners = []
             for uu in (ua, ub_):
-                for dd in (0.0, spec['T'] + 0.006):
+                for dd in (0.0, spec['T'] + 0.008):
                     p2 = d * uu + n * (off + GAP_WALL + dd); corners.append((p2.x, p2.y))
             zt = z0 + spec['H'] + 0.012
             vb = [bm.verts.new((x, y, z0)) for x, y in corners]; vt = [bm.verts.new((x, y, zt)) for x, y in corners]
@@ -551,7 +552,7 @@ def _build(name, pieces, spec, material):
             if all(abs(m[0]) < 1e-4 for m in mids) or all(abs(m[1]) < 1e-4 for m in mids): continue
             if len(ed.link_faces) == 2 and ed.calc_face_angle(0) > 0.6: edges.append(ed)
         if edges:
-            bmesh.ops.bevel(bm, geom=edges, offset=0.0015, segments=3, profile=0.5, affect='EDGES', clamp_overlap=True)
+            bmesh.ops.bevel(bm, geom=edges, offset=0.002, segments=3, profile=0.5, affect='EDGES', clamp_overlap=True)
         var = rnd.random()
         uoff = rnd.random() * 2.0
         voff = (0.11 if spec['kind'] == 'stone' else rnd.random() * 0.8)
@@ -567,7 +568,8 @@ def _build(name, pieces, spec, material):
                 # length along the board x height (+ distance from the wall on the top), each board on its own patch of veneer
                 along = d.x * co.x + d.y * co.y
                 across = (co.z - z0) + max(0.0, (n.x * co.x + n.y * co.y) - off - GAP_WALL) * (1.0 if abs(f.normal.z) > 0.5 else 0.0)
-                l[uvl].uv = (along + uoff, across + voff)
+                # the veneer's grain runs along the image's V axis: timber puts the board length on V
+                l[uvl].uv = (across + voff, along + uoff) if spec['kind'] == 'timber' else (along + uoff, across + voff)
     for f in out.faces: f.smooth = True
     me = bpy.data.meshes.new(name); out.to_mesh(me); out.free()
     try: me.set_sharpness_by_angle(angle=math.radians(40))
@@ -620,7 +622,15 @@ def _timber_material():
     if m: return m
     for nm in ('Master teak', 'Door teak', 'Kitchen teak'):
         src = bpy.data.materials.get(nm)
-        if src: return _vary(src, PKG + ' teak', value=(0.84, 0.96), hue=0.012, rough=(0.36, 0.52))
+        if src:
+            m = _vary(src, PKG + ' teak', value=(0.92, 1.05), hue=0.01, rough=(0.36, 0.52))
+            # old teak #6b4428-#8a5a30: lift the scene's dark multiply tint and take ~15 % of the red saturation out
+            for nd in m.node_tree.nodes:
+                if nd.type == 'MIX' and getattr(nd, 'blend_type', '') == 'MULTIPLY':
+                    b = next((sk for sk in nd.inputs if sk.name == 'B' and sk.enabled and not sk.links and hasattr(sk.default_value, '__len__') and len(sk.default_value) == 4), None)
+                    if b is not None: b.default_value = (0.68, 0.51, 0.45, 1.0)
+                if nd.type == 'HUE_SAT': nd.inputs['Saturation'].default_value = 0.85
+            return m
     m = bpy.data.materials.new(PKG + ' teak'); m.use_nodes = True
     nt = m.node_tree; p = next(n for n in nt.nodes if n.type == 'BSDF_PRINCIPLED')
     p.inputs['Roughness'].default_value = 0.45
@@ -649,7 +659,7 @@ def _stone_material(floor_mat):
     less light than the floor, so a dark floor tile (granite / kota) is lifted to read at the floor's value."""
     if floor_mat is None: return None
     v = _image_value(floor_mat)
-    lift = 2.6 if (v is not None and v < 0.35) else 1.0
+    lift = 3.6 if (v is not None and v < 0.35) else 1.0
     return _vary(floor_mat, PKG + ' ' + floor_mat.name, value=(0.96 * lift, 1.03 * lift), hue=0.004)
 
 
@@ -855,6 +865,22 @@ def _fix_existing_across_doors(report):
         out.free()
 
 
+def _flush_thresholds(R, specs, report):
+    """a door threshold between two timber rooms stands 4 mm proud in teak and reads as a stray strip across the floor:
+    set it flush with the finished floor (still exactly the lining's width and depth)"""
+    for o in bpy.data.objects:
+        if o.type != 'MESH' or not o.name.startswith('Door ') or not o.name.endswith(' threshold'): continue
+        body = o.name[5:-10]
+        rooms = [rn for rn in R if rn in body or rn.replace('Bedroom ', 'Bed ') in body.split(' – ')]
+        if len(rooms) < 2 or any(specs.get(rn) is not TIMBER for rn in rooms): continue
+        zt = max((o.matrix_world @ v.co).z for v in o.data.vertices)
+        zf = max(R[rn]['z'] for rn in rooms)
+        dz = zt - zf
+        if dz <= 0.0005: continue
+        mw = o.matrix_world.copy(); mw.translation.z -= dz; o.matrix_world = mw
+        report['modified'].append(dict(name=o.name, change='set flush with the floor (was %.1f mm proud)' % (dz * 1000)))
+
+
 def _rematerial_thresholds(R, specs, report):
     """a stand-alone threshold slab between a timber room and a stone room takes the stone room's floor material, so the
     floor change reads as one stone (not a third, unrelated cream stone)"""
@@ -945,7 +971,7 @@ def apply(report_path=None):
             if pc['block'][e]:
                 u = pc['a'] if e == 0 else pc['b']
                 a, b = sorted((u, u - BLOCK_W if e == 0 else u + BLOCK_W))
-                env.append(dict(pc, a=a, b=b, spec=dict(pc['spec'], H=pc['spec']['H'] + 0.012, T=pc['spec']['T'] + 0.006)))
+                env.append(dict(pc, a=a, b=b, spec=dict(pc['spec'], H=pc['spec']['H'] + 0.012, T=pc['spec']['T'] + 0.008)))
     far = _push_loose(env, B, report)
     if far:
         names = set(b['name'] for b in far)
@@ -963,6 +989,7 @@ def apply(report_path=None):
         _arris_blocks(pieces, all_lines, B)
         _compute_joins(pieces)
     _rematerial_thresholds(R, specs, report)
+    _flush_thresholds(R, specs, report)
     report['runs'] = [dict(room=pc['room'], n=[round(pc['n'].x, 3), round(pc['n'].y, 3)], d=[round(pc['d'].x, 3), round(pc['d'].y, 3)],
                               off=round(pc['off'], 4), a=round(pc['a'], 4), b=round(pc['b'], 4),
                               ends=['outer' if pc['outer'][e] else ('inner' if pc['join'][e] is not None else ('stop block' if pc.get('block', [0, 0])[e] else 'square')) for e in (0, 1)])
