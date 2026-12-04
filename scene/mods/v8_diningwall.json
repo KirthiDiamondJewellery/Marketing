@@ -1,129 +1,226 @@
 {
  "package": "v8_diningwall",
- "round": 3,
- "scope": "Dining room walls (x -3.47..1.03, y -0.41..4.02): west wall feature (#28), dining-side skirting, end armchairs (#39), walkway/rug, powder-room door leaf + bulbs, dining pendants' brass, mandir finish",
- "design": "Client 'colour and clash': a solid deep PEACOCK-TEAL limewash (#105960 base, tonal clouds/brush strokes, no print) wall-to-wall on the dining west wall, with one round-headed niche (0.46 x 1.20 m, 12 cm deep) lined in BURNT-ORANGE lime; antique-brass lota on a rough teak block + unglazed clay diya (pinched spout, cotton wick, unlit) below, long-necked brass surahi above, hidden 2700 K strips. Teak architrave on plinth blocks; 100x18 teak skirting with mitred returns. Solid colour on purpose: the chosen chairs (cream jacquard backs, mustard boucle seats) carry the room's print.",
+ "round": 5,
+ "option": "B (client choice): teal limewash + reeded teak pilasters, run to the family-lounge brick TV wall",
+ "render_grade": "camera white balance 3500 K (scene.view_settings.use_white_balance / white_balance_temperature), lamps 2700 K blackbody, true albedos",
+ "teal_albedo": {
+  "base": "#0e5c68",
+  "drift": "#0f5e6b",
+  "note": "true colour, no warm-light pre-compensation"
+ },
+ "run": [
+  "start: kitchen-arch inside corner (-3.444, 3.948), over the powder-room door head (z 2.10..2.633) and down to the floor beside it",
+  "dining west wall x -3.444: y 3.948 -> -0.283 (door y 3.199..3.943 framed by its architrave)",
+  "passage-arch wall face x -3.444: y -0.283 -> -2.013; arch opening y -1.913..-0.383 (spring 1.90, crown 2.665) keeps its white-lime reveal - colour edge on the arris; reeded pilasters each side",
+  "family-lounge west wall face x -3.444: y -2.013 -> -5.363 (inside corner)",
+  "return onto the south wall y -5.363: x -3.444 -> -3.297, ends against the brick TV wall side",
+  "top everywhere: underside of the west wall plate z 2.733 (north header z 2.633 over y 3.726..3.946)"
+ ],
  "removed_objects": [],
  "removed_geometry": [
-  "Walls: deleted 12 palm-wallpaper faces (Wallpaper palm_dark)",
-  "Walls: deleted 28 dining-side plaster faces on the west wall line x -3.469 (y -0.283..3.948) and internal end caps"
+  "Walls: deleted 12 palm-wallpaper faces (Wallpaper palm_dark)"
  ],
  "modified_objects": [
-  "Passage arch wall: 21 dining-face polygons of the pier (y -0.383..-0.283) -> v8_diningwall peacock-teal limewash",
+  "Passage arch wall: 119 lounge/dining-face polygons -> v8_diningwall peacock-teal limewash (reveal + arrises stay white lime)",
+  "Walls: 2 polygons of the family-lounge west wall face x -3.444 (y -5.363..-2.013) -> v8_diningwall peacock-teal limewash (material only)",
+  "teal return on the south wall: x -3.444..-3.297 at y -5.363..-5.3580000000000005 (stops against the side of Family Lounge – brick TV wall)",
   "MATERIAL OVERRIDE (object-linked slots, keep): dining pendant canopies / rods / cones -> Antique brass: Dining – Pendant lamp #38 canopy, Dining – Pendant lamp #38 cone, Dining – Pendant lamp #38 rod, Dining – Pendant lamp #39 canopy, Dining – Pendant lamp #39 cone, Dining – Pendant lamp #39 rod, Dining – Pendant lamp #40 canopy, Dining – Pendant lamp #40 cone, Dining – Pendant lamp #40 rod",
-  "Dining – Mandir #46: 22 carcass parts -> Door teak (object-linked), tone 0.50-0.62 per board, box UVs, 2.5 mm bevel modifier",
-  "Baths filament: emission -> blackbody 2700 K, strength 25 -> 6",
+  "MATERIAL OVERRIDE (object-linked, keep): dining pendant bulbs -> 2700 K blackbody 2.2, cone linings -> warm opal: Dining – Pendant lamp #38 bulb, Dining – Pendant lamp #38 cone, Dining – Pendant lamp #39 bulb, Dining – Pendant lamp #39 cone, Dining – Pendant lamp #40 bulb, Dining – Pendant lamp #40 cone",
+  "MATERIAL OVERRIDE (object-linked, keep): Dining – Candle #37 candle, Dining – Table lamp #43 base, Dining – Table lamp #44 base, Dining – Vase #36 vase -> burnt-orange glaze / teal glass",
+  "Dining – Mandir #46: 22 carcass parts -> Door teak (object-linked), tone 0.36-0.44 per board, box UVs, 2.5 mm bevel modifier",
+  "Baths filament: emission -> blackbody 2700 K (feeds Emission Color), strength 25 -> 1.2",
   "Powder Room – glass pendant 0 lamp: 2700 K, 2.5 W",
   "Powder Room – glass pendant 1 lamp: 2700 K, 2.5 W"
  ],
  "KEEP_overrides_for_other_packages": [
-  "Dining pendants #38/#39/#40: object-linked material slots 'Lamp brass' -> 'Antique brass' (lighting package: do not revert)",
-  "Dining – Mandir #46 carcass: object-linked 'Door teak' with per-object 'tone' 0.50-0.62 + bevel modifier",
-  "Baths filament: blackbody 2700 K, strength 6; Powder Room glass pendant lamps: 2700 K, 2.5 W"
+  "Dining pendants #38/#39/#40: object-linked 'Antique brass', bulbs 2700 K blackbody, warm opal linings; raised 8 cm (lighting package: do not revert)",
+  "Dining – Mandir #46: old teak (object-linked 'Door teak', tone 0.36-0.44) + moved north",
+  "Dining – Table lamp #43/#44 bases: burnt-orange glaze; Dining – Vase #36: teal glass; Dining – Candle #37: Antique brass",
+  "Baths filament: 2700 K blackbody strength 1.2; Powder Room glass pendant lamps 2700 K 2.5 W",
+  "Walls family-lounge west face + Passage arch wall lounge face: material -> 'v8_diningwall peacock-teal limewash' (no geometry change)"
  ],
  "moved": [
+  "Dining – Mandir #46: y +0.147 -> 0.065 m of clear wall beside the pilaster plinth (0.480; sideboard starts 0.505) - 15-20 cm needs the sideboard to move north",
   "Dining – Chair #33: root y 2.606 -> 2.721 (dy +0.115; arms now 2 cm clear of the table top)",
   "Dining – Chair #34: root y 0.017 -> -0.098 (dy -0.115; arms now 2 cm clear of the table top)",
   "Dining – Bench #32: x +0.261 (pushed in under the table edge; walkway console front -> bench 0.910 m, 1.9 cm clear of the table legs)",
   "Dining – Rug #27: scaled x1.301 in plan (now 2.39 x 3.63 m, all legs on it), thickness -> 0.008 m (flat-weave)",
   "lifted onto the rug surface (z 0.0120): Dining – Bench #32, Dining – Chair #29, Dining – Chair #30, Dining – Chair #31, Dining – Chair #33, Dining – Chair #34, Dining – Table #28, Dining – Candle #37, Dining – Urli #35, Dining – Vase #36",
-  "Door Powder Room – Dining: leaf + handle rotated -55.6 deg about the hinge -> 30 deg ajar (Door Powder Room – Dining handle, Door Powder Room – Dining leaf)"
+  "Door Powder Room – Dining: leaf + handle rotated -55.6 deg about the hinge -> 30 deg ajar (Door Powder Room – Dining handle, Door Powder Room – Dining leaf)",
+  "dining pendants raised 8 cm (shade, bulb, light; rods shortened to the canopy): Lamp 4, Dining – Pendant lamp #38, Lamp 5, Dining – Pendant lamp #39, Lamp 6, Dining – Pendant lamp #40"
  ],
  "created": [
   "v8_diningwall wall finish",
+  "v8_diningwall pilaster north plinth",
+  "v8_diningwall pilaster north board",
+  "v8_diningwall pilaster north reeds",
+  "v8_diningwall pilaster north capital lower",
+  "v8_diningwall pilaster north capital upper",
+  "v8_diningwall pilaster south plinth",
+  "v8_diningwall pilaster south board",
+  "v8_diningwall pilaster south reeds",
+  "v8_diningwall pilaster south capital lower",
+  "v8_diningwall pilaster south capital upper",
+  "v8_diningwall teal return south",
   "v8_diningwall door architrave south",
   "v8_diningwall door plinth block south",
   "v8_diningwall door architrave head",
   "v8_diningwall door architrave north",
   "v8_diningwall door plinth block north",
   "v8_diningwall skirting west wall",
-  "v8_diningwall skirting passage pier return",
   "v8_diningwall skirting kitchen arch west pier",
   "v8_diningwall skirting kitchen arch west jamb",
   "v8_diningwall skirting kitchen arch east jamb",
   "v8_diningwall skirting kitchen arch east pier",
-  "v8_diningwall niche shelf",
-  "v8_diningwall niche shelf lip",
-  "v8_diningwall niche teak block",
-  "v8_diningwall niche brass lota",
-  "v8_diningwall niche clay diya",
-  "v8_diningwall niche diya wick",
-  "v8_diningwall niche brass surahi",
-  "v8_diningwall niche strip under shelf",
-  "v8_diningwall niche strip vault head"
+  "v8_diningwall cabinet carcass",
+  "v8_diningwall cabinet crown 1",
+  "v8_diningwall cabinet crown 2",
+  "v8_diningwall cabinet shelf",
+  "v8_diningwall cabinet shelf lip",
+  "v8_diningwall cabinet door frame",
+  "v8_diningwall cabinet door glass",
+  "v8_diningwall cabinet upper door",
+  "v8_diningwall cabinet upper door panel",
+  "v8_diningwall cabinet brass knob display",
+  "v8_diningwall cabinet brass knob upper",
+  "v8_diningwall cabinet brass hinge 1",
+  "v8_diningwall cabinet brass hinge 2",
+  "v8_diningwall cabinet brass hinge 3",
+  "v8_diningwall cabinet brass hinge 4",
+  "v8_diningwall cabinet teak block",
+  "v8_diningwall cabinet brass lota",
+  "v8_diningwall cabinet clay diya",
+  "v8_diningwall cabinet diya wick",
+  "v8_diningwall cabinet brass surahi",
+  "v8_diningwall cabinet strip crown",
+  "v8_diningwall cabinet strip under shelf"
  ],
  "created_materials": [
-  "v8_diningwall peacock-teal limewash",
+  "Antique brass",
+  "v8_diningwall burnt-orange glaze",
   "v8_diningwall burnt-orange lime",
-  "Antique brass"
- ],
- "reused_materials": [
-  "Door teak (+ 'tone')",
-  "Beam teak aged (niche block)",
-  "Decor terracotta diya",
-  "Decor cotton wick",
-  "Antique brass (reused if present)"
+  "v8_diningwall cabinet glass",
+  "v8_diningwall peacock-teal limewash",
+  "v8_diningwall pendant bulb",
+  "v8_diningwall pendant opal",
+  "v8_diningwall teak groove",
+  "v8_diningwall teal glass"
  ],
  "change_log": [
-  "round 1: palm wallpaper removed; clay limewash + palm-green niche; architrave; #39",
-  "round 2: skirting + plinth blocks; lota/diya/surahi; lip-hidden strips; layered limewash; bench walkway 0.91 m; rug scaled + thinned, set lifted; powder door 30 deg ajar",
-  "round 3: limewash pushed (clouds +-10 % with ochre/rose-or-blue hue drift, crossing 5-15 cm brush strokes +-4 %, 0.4 mm relief, roughness 0.85-0.95); colour direction -> solid peacock teal + burnt-orange niche (client: colour and clash; no busy print - chairs carry the pattern); Antique brass with AO brown-green crevices, pointiness rubbed rims, worn bellies; pendants -> Antique brass; mandir -> old teak; diya with spout + wick; lota on teak block; vault strip stretched; powder bulbs 2700 K dimmed",
-  "cane: this package adds NO cane / rattan / woven fronts or panels; the sideboard (Dining – Console #41) footprint and position are never changed (v8_cane runs after this package)"
+  "r1 palm wallpaper removed; r2 skirting, walkway, rug; r3 colour direction; r4 paint edges",
+  "r5 (client: option B): flat wall, nothing recessed (only the palm-wallpaper faces are removed from Walls); teal over the door head to the kitchen-arch corner; tall surface-mounted arched teak vitrine to the wall plate (glazed display bay + closed cupboard + crown); two reeded wall-plate-teak pilasters (43 mm proud, two-tier capital) framing the passage arch; teal run extended along the family-lounge west wall to the brick TV wall; option A deleted",
+  "cane: this package adds NO cane / rattan / woven panels; the sideboard (Dining – Console #41) footprint and position never change (v8_cane runs after this package)"
  ],
  "geometry": {
   "wall_run_y": [
    -0.283,
    3.948
   ],
-  "finish_face_x": -3.444,
-  "niche_y": [
-   2.399,
-   2.859
+  "finish_slab_x": [
+   -3.469,
+   -3.444
   ],
-  "niche_z": [
-   0.9,
-   2.1
-  ],
-  "niche_back_x": -3.5645,
+  "cabinet_centre_y": 2.629,
   "top_profile": [
    [
     -0.283,
+    3.726,
+    2.733
+   ],
+   [
+    3.726,
+    3.946,
+    2.633
+   ],
+   [
+    3.946,
     3.948,
-    2.727
+    2.9
    ]
   ]
  },
  "notes": [
-  "finish top stops under Dining – ceiling ledger north (z 2.727) for y 3.808..3.948",
-  "finish top stops under Dining – ceiling plate west (z 2.727) for y -0.283..3.808",
-  "skin: 185 faces, niche y 2.399..2.859, sill 0.9, crown 2.1, back x -3.5645"
+  "finish top stops under Dining – ceiling header north (z 2.633) for y 3.726..3.946",
+  "finish top stops under Dining – ceiling plate west (z 2.733) for y -0.283..3.726",
+  "finish: flat slab x -3.469..-3.444, y -0.283..3.948, no recess / boolean; carried over the door head to the kitchen-arch inside corner",
+  "pilaster north: shaft y -0.363..-0.233, 43 mm proud; plinth -0.373..-0.223 x 50 mm; capital to -3.386, top z 2.733 (west plate underside)",
+  "pilaster south: shaft y -2.063..-1.933, 43 mm proud; plinth -2.073..-1.923 x 50 mm; capital to -3.386, top z 2.733 (west plate underside)",
+  "tall vitrine: y 2.369..2.889, z 0.98..2.733 (crown scribed to the plate), x -3.444..-3.259; display opening crown 1.962, upper cupboard 2.007..2.648"
  ],
- "check_on_v5+v6_doors+v7_kitchen+v7_dining_ceiling": {
+ "check_on_v5+v6_doors+v7_kitchen+v7_dining_ceiling(2e405dc)": {
   "intersections_over_1mm": [
-   "INTERSECT ('v8_diningwall wall finish', 'Walls', 38)"
+   "INTERSECT ('v8_diningwall cabinet brass hinge 1', 'v8_diningwall cabinet carcass', 16)",
+   "INTERSECT ('v8_diningwall cabinet brass hinge 1', 'v8_diningwall cabinet door frame', 12)",
+   "INTERSECT ('v8_diningwall cabinet brass hinge 2', 'v8_diningwall cabinet carcass', 16)",
+   "INTERSECT ('v8_diningwall cabinet brass hinge 2', 'v8_diningwall cabinet door frame', 10)",
+   "INTERSECT ('v8_diningwall cabinet brass hinge 3', 'v8_diningwall cabinet carcass', 16)",
+   "INTERSECT ('v8_diningwall cabinet brass hinge 3', 'v8_diningwall cabinet upper door', 20)",
+   "INTERSECT ('v8_diningwall cabinet brass hinge 4', 'v8_diningwall cabinet carcass', 16)",
+   "INTERSECT ('v8_diningwall cabinet brass hinge 4', 'v8_diningwall cabinet upper door', 20)",
+   "INTERSECT ('v8_diningwall cabinet carcass', 'v8_diningwall cabinet brass hinge 1', 16)",
+   "INTERSECT ('v8_diningwall cabinet carcass', 'v8_diningwall cabinet brass hinge 2', 16)",
+   "INTERSECT ('v8_diningwall cabinet carcass', 'v8_diningwall cabinet brass hinge 3', 16)",
+   "INTERSECT ('v8_diningwall cabinet carcass', 'v8_diningwall cabinet brass hinge 4', 16)",
+   "INTERSECT ('v8_diningwall cabinet door frame', 'v8_diningwall cabinet brass hinge 1', 12)",
+   "INTERSECT ('v8_diningwall cabinet door frame', 'v8_diningwall cabinet brass hinge 2', 10)",
+   "INTERSECT ('v8_diningwall cabinet door frame', 'v8_diningwall cabinet door glass', 94)",
+   "INTERSECT ('v8_diningwall cabinet door glass', 'v8_diningwall cabinet door frame', 94)",
+   "INTERSECT ('v8_diningwall cabinet upper door', 'v8_diningwall cabinet brass hinge 3', 20)",
+   "INTERSECT ('v8_diningwall cabinet upper door', 'v8_diningwall cabinet brass hinge 4', 20)",
+   "INTERSECT ('v8_diningwall pilaster north board', 'v8_diningwall pilaster north reeds', 24)",
+   "INTERSECT ('v8_diningwall pilaster north reeds', 'v8_diningwall pilaster north board', 24)",
+   "INTERSECT ('v8_diningwall pilaster south board', 'v8_diningwall pilaster south reeds', 24)",
+   "INTERSECT ('v8_diningwall pilaster south reeds', 'v8_diningwall pilaster south board', 24)",
+   "INTERSECT ('v8_diningwall teal return south', 'potted_plant_01_leaves.009', 597)",
+   "INTERSECT ('v8_diningwall teal return south', 'potted_plant_01_pebbles.009', 167)",
+   "INTERSECT ('v8_diningwall teal return south', 'potted_plant_01_pot.009', 146)",
+   "INTERSECT ('v8_diningwall teal return south', 'potted_plant_01_stem.009', 18)"
   ],
   "support": [
+   "SUPPORT ('v8_diningwall cabinet brass hinge 1', None, None)",
+   "SUPPORT ('v8_diningwall cabinet brass hinge 2', None, None)",
+   "SUPPORT ('v8_diningwall cabinet brass hinge 3', 'v8_diningwall cabinet upper door', 0.0472)",
+   "SUPPORT ('v8_diningwall cabinet brass hinge 4', None, None)",
+   "SUPPORT ('v8_diningwall cabinet brass knob display', None, None)",
+   "SUPPORT ('v8_diningwall cabinet brass knob upper', None, None)",
+   "SUPPORT ('v8_diningwall cabinet brass lota', 'v8_diningwall cabinet teak block', 0.0)",
+   "SUPPORT ('v8_diningwall cabinet brass surahi', 'v8_diningwall cabinet shelf', 0.0)",
+   "SUPPORT ('v8_diningwall cabinet carcass', None, None)",
+   "SUPPORT ('v8_diningwall cabinet clay diya', 'v8_diningwall cabinet carcass', 0.0)",
+   "SUPPORT ('v8_diningwall cabinet crown 1', 'v8_diningwall cabinet carcass', 0.0)",
+   "SUPPORT ('v8_diningwall cabinet crown 2', 'v8_diningwall cabinet crown 1', -0.0)",
+   "SUPPORT ('v8_diningwall cabinet diya wick', 'v8_diningwall cabinet clay diya', -0.0012)",
+   "SUPPORT ('v8_diningwall cabinet door frame', None, None)",
+   "SUPPORT ('v8_diningwall cabinet door glass', 'v8_diningwall cabinet door frame', 0.025)",
+   "SUPPORT ('v8_diningwall cabinet shelf', 'carcass sides (spans 0.484 m side to side)', 0.0)",
+   "SUPPORT ('v8_diningwall cabinet shelf lip', 'fixed to the shelf front', 0.0)",
+   "SUPPORT ('v8_diningwall cabinet teak block', 'v8_diningwall cabinet carcass', 0.0)",
+   "SUPPORT ('v8_diningwall cabinet upper door', 'v8_diningwall cabinet door frame', 0.035)",
+   "SUPPORT ('v8_diningwall cabinet upper door panel', None, None)",
    "SUPPORT ('v8_diningwall door architrave head', None, None)",
    "SUPPORT ('v8_diningwall door architrave north', 'v8_diningwall door plinth block north', 0.0)",
    "SUPPORT ('v8_diningwall door architrave south', 'v8_diningwall door plinth block south', 0.0)",
    "SUPPORT ('v8_diningwall door plinth block north', 'floor', 0.0)",
    "SUPPORT ('v8_diningwall door plinth block south', 'floor', 0.0)",
-   "SUPPORT ('v8_diningwall niche brass lota', 'v8_diningwall niche teak block', 0.0)",
-   "SUPPORT ('v8_diningwall niche brass surahi', 'v8_diningwall niche shelf', 0.0)",
-   "SUPPORT ('v8_diningwall niche clay diya', 'v8_diningwall wall finish', 0.0)",
-   "SUPPORT ('v8_diningwall niche diya wick', 'v8_diningwall niche clay diya', -0.0005)",
-   "SUPPORT ('v8_diningwall niche shelf', 'niche side walls (spans 0.460 m wall to wall)', 0.0)",
-   "SUPPORT ('v8_diningwall niche shelf lip', 'fixed to the shelf front', 0.0)",
-   "SUPPORT ('v8_diningwall niche teak block', 'v8_diningwall wall finish', 0.0)",
+   "SUPPORT ('v8_diningwall pilaster north board', 'v8_diningwall pilaster north plinth', -0.0)",
+   "SUPPORT ('v8_diningwall pilaster north capital lower', 'v8_diningwall pilaster north board', 0.0)",
+   "SUPPORT ('v8_diningwall pilaster north capital upper', 'v8_diningwall pilaster north capital lower', 0.0)",
+   "SUPPORT ('v8_diningwall pilaster north plinth', 'floor', 0.0)",
+   "SUPPORT ('v8_diningwall pilaster north reeds', 'v8_diningwall pilaster north board', 0.0035)",
+   "SUPPORT ('v8_diningwall pilaster south board', 'v8_diningwall pilaster south plinth', -0.0)",
+   "SUPPORT ('v8_diningwall pilaster south capital lower', 'v8_diningwall pilaster south board', 0.0)",
+   "SUPPORT ('v8_diningwall pilaster south capital upper', 'v8_diningwall pilaster south capital lower', 0.0)",
+   "SUPPORT ('v8_diningwall pilaster south plinth', 'floor', 0.0)",
+   "SUPPORT ('v8_diningwall pilaster south reeds', 'v8_diningwall pilaster south board', 0.0035)",
    "SUPPORT ('v8_diningwall skirting kitchen arch east jamb', 'floor', 0.0)",
    "SUPPORT ('v8_diningwall skirting kitchen arch east pier', 'floor', 0.0)",
    "SUPPORT ('v8_diningwall skirting kitchen arch west jamb', 'floor', 0.0)",
    "SUPPORT ('v8_diningwall skirting kitchen arch west pier', 'floor', 0.0)",
-   "SUPPORT ('v8_diningwall skirting passage pier return', 'floor', 0.0)",
    "SUPPORT ('v8_diningwall skirting west wall', 'floor', 0.0)",
+   "SUPPORT ('v8_diningwall teal return south', 'floor', 0.0)",
    "SUPPORT ('v8_diningwall wall finish', 'floor', 0.0)"
   ],
-  "interpretation": "Only remaining hit: Walls faces left inside the solid finish (hidden). Architrave head bears on its jambs."
+  "interpretation": "Assembly joints only (hinges set into door/carcass, glass in its rebate, reeds in their board, wick in the diya) plus the pre-existing family-lounge corner plant (potted_plant_01_*.009) that already pierces the west and south walls and therefore also the 5 mm teal return. Wall-hung pieces (vitrine carcass, doors, knobs) report no floor support by design: concealed cleat on the finish face; the architrave head bears on its jambs."
  },
  "qa_plan": {
   "file": "renders/v8-previews/diningwall/qa/qa_plan_topdown.jpg",
@@ -131,17 +228,26 @@
   "end_armchairs_to_sideboard_m": 1.48,
   "rug_min_margin_beyond_any_leg_m": 0.19
  },
+ "open": [
+  "mandir: only 6.5 cm clear wall beside the north pilaster plinth (mandir 0.63 m wide between pilaster and sideboard); 15-20 cm needs the sideboard moved ~10 cm north (v8_cane owns its position)",
+  "family-lounge stretch renders greener than the dining stretch: same material/albedo, the lounge is lit by the golden low sun through the deck slider",
+  "potted_plant_01_*.009 / .008 pierce the family west / south walls (family package)",
+  "hard daylight patch on the teal right of the vitrine near the floor: low sun through the living, global daylight untouched"
+ ],
  "options": {
   "apply(door_ajar=False)": "leaves the powder-room leaf at its original 90 deg (walkthrough route passes through this door)"
  },
  "previews": [
+  "renders/v8-previews/diningwall/teal_run_wide.jpg",
   "renders/v8-previews/diningwall/wall_overview.jpg",
+  "renders/v8-previews/diningwall/arch_junction.jpg",
+  "renders/v8-previews/diningwall/cabinet_close.jpg",
+  "renders/v8-previews/diningwall/door_head_junction.jpg",
   "renders/v8-previews/diningwall/niche_door.jpg",
   "renders/v8-previews/diningwall/mandir_corner.jpg",
-  "renders/v8-previews/diningwall/niche_close.jpg",
   "renders/v8-previews/diningwall/table_chairs.jpg",
-  "renders/v8-previews/diningwall/door_head.jpg",
   "renders/v8-previews/diningwall/door_skirting.jpg",
-  "renders/v8-previews/diningwall/pier_skirting.jpg"
+  "renders/v8-previews/diningwall/pier_skirting.jpg",
+  "renders/v8-previews/diningwall/door_head.jpg"
  ]
 }
