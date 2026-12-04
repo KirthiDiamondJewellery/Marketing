@@ -333,13 +333,13 @@ def _glazed(B, F, x0, x1, z0, z1, yf, key='sage', rows=3, cols=2, knob_x=None, k
 
 def _bell_pendant(name, M, drop=0.80, R=0.13):
     """copper bell pendant hanging from the ceiling at the origin of the returned root; shade diameter 2R, bottom at -drop"""
-    cu = M['copper']; k = R / 0.155
+    cu = M['bronze']; k = R / 0.155                                   # r5: antique brass (copper pendants are the main kitchen's), cream-glass diffuser
     parts = [C.cyl(name + ' canopy', 0.045, 0.018, (0, 0, -0.009), cu, segments=36, bevel=0.004),
              C.cyl(name + ' rod', 0.004, drop - 0.19 * k - 0.02, (0, 0, -(drop - 0.19 * k) / 2 - 0.01), cu, segments=10)]
     prof = [(0.0, 0.0), (0.03, 0.0), (0.035, -0.02), (0.05, -0.06), (0.075, -0.12), (0.11, -0.16), (0.15, -0.185), (0.155, -0.19), (0.153, -0.193),
             (0.147, -0.188), (0.107, -0.164), (0.072, -0.125), (0.046, -0.064), (0.03, -0.024), (0.0, -0.022)]
     sh = _lathe_obj(name + ' shade', [(r * k, z * k) for r, z in prof], cu, 56); sh.location = (0, 0, -drop + 0.19 * k); parts.append(sh)
-    opal = mat('V7 warm opal diffuser', '#f3e2c6', 0.6, Emission_Color='#ffb35e', Emission_Strength=0.35)
+    opal = mat('V7 cream glass diffuser', '#f1e6d0', 0.45, Emission_Color='#ffb35e', Emission_Strength=0.45)
     rin = 0.072 * k                                                    # recessed ~70 mm up inside the shade: the copper glows, no bulb/disc
     d = C.cyl(name + ' opal diffuser', rin, 0.004, (0, 0, -drop + 0.07 * k), opal, segments=48); d.visible_shadow = False; parts.append(d)
     li = VB._light(name + ' lamp', 'SPOT', (0, 0, -drop + 0.02 * k), 26.0, aim=(0, 0, -5), size=0.08, spot=120, blend=0.9); li.visible_camera = False; parts.append(li)
