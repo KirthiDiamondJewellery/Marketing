@@ -100,12 +100,12 @@ def m_velvet():
     L = nt.links.new; ob = decor._uvw(nt)
     crush = _noise(nt, ob, 6.0, 4.0, 0.62, 0.9, stretch=(1.0, 3.0, 1.0)); pile = _noise(nt, ob, 40.0, 3.0, 0.6, 0.5, stretch=(1.0, 6.0, 1.0)); fine = _noise(nt, ob, 220.0, 2.0)
     face = _N(nt, 'LayerWeight'); face.inputs['Blend'].default_value = 0.40
-    base = _ramp(nt, crush, [(0.25, col('#14583f')), (0.55, col('#1a5e45')), (0.85, col('#20684c'))])
+    base = _ramp(nt, crush, [(0.25, col('#17583c')), (0.55, col('#1d5e41')), (0.85, col('#236848'))])
     base = _mixc(nt, _math(nt, 'MULTIPLY', pile, 0.25), base, col('#104a35'))
     c = _mixc(nt, _math(nt, 'MULTIPLY', face.outputs['Facing'], 0.15), base, col('#175f47'))
     L(c, p.inputs['Base Color'])
     L(_math(nt, 'MULTIPLY_ADD', pile, 0.10, 0.66, clamp=True), p.inputs['Roughness']); p.inputs['Specular IOR Level'].default_value = 0.05
-    p.inputs['Sheen Weight'].default_value = 0.3; p.inputs['Sheen Roughness'].default_value = 0.5; p.inputs['Sheen Tint'].default_value = (*col('#3a7a5a'), 1)
+    p.inputs['Sheen Weight'].default_value = 0.2; p.inputs['Sheen Roughness'].default_value = 0.55; p.inputs['Sheen Tint'].default_value = (*col('#3a7a5a'), 1)
     L(_bump(nt, fine, 0.05, 0.0004, _bump(nt, pile, 0.06, 0.0012)), p.inputs['Normal']); return m
 def m_teak(along='X', pale=False):
     """old teak #6b4423-#8a5a30 satin: per-plank grain offset (Object-Info random), grime in recesses (AO), worn lighter arrises (Bevel normal).
@@ -457,7 +457,7 @@ def lota(name, H=0.15):
 def bracket_shelf(name, cx, z_top, W=0.70, D=0.22):
     """Chettinad bracket shelf: moulded teak board with a low gallery, deep carved scroll brackets (40 mm, cusped edge, a curl at the foot)
     with a rosette carved on each outer face, turned drops at the front corners"""
-    tk = m_teak('X'); b = _B(); objs = []; y0 = BRICK_Y + 0.003; tb = 0.034; zb = z_top - tb
+    tk = m_teak('X'); b = _B(); objs = []; y0 = BRICK_Y - 0.0015; tb = 0.034; zb = z_top - tb     # fixed into the brick face (no air gap = no black sliver)
     objs.append(box(name + ' board', (W, D, tb), (cx, y0 + D / 2, z_top - tb / 2), tk, bevel=0.008))
     objs.append(box(name + ' nosing', (W + 0.02, 0.022, 0.014), (cx, y0 + D - 0.006, zb - 0.007), tk, bevel=0.005))
     objs.append(box(name + ' back rail', (W - 0.06, 0.020, 0.085), (cx, y0 + 0.010, zb - 0.0425), tk, bevel=0.004))
@@ -481,7 +481,9 @@ def bracket_shelf(name, cx, z_top, W=0.70, D=0.22):
         # rosette on the outer face of the bracket
         M0 = _T(x + sgn * th / 2, y0 + 0.07, zb - 0.085) @ Matrix.Rotation(math.radians(-90 * sgn), 4, 'Z') @ _T(0, 0, 0)
         rosette(b, (0, 0, 0), 0.030, tk, lobes=8, depth=0.006, M0=M0)
-    root = new_root(name); adopt(root, *objs, b.obj(name + ' turned')); return root
+    tb_ = b.obj(name + ' turned')
+    for o in objs + [tb_]: o.visible_shadow = False     # the TV-wall spot right above grazes the brick: the shelf's hard shadow read as black voids
+    root = new_root(name); adopt(root, *objs, tb_); return root
 
 def door_fragment(name, x0, x1, H=1.50, T=0.05, z0=0.10):
     """antique carved teak panel (a salvaged door leaf, cut down) standing on a low teak plinth: sun-weathered, paint traces, irregular studs.
@@ -1078,6 +1080,7 @@ def check(log=print, tol=0.01):
         t = BVHTree.FromBMesh(bm)
         hits = sorted({n for n, ot in otrees if t.overlap(ot) and n not in floor_names})
         allowed = []
+        if 'bracket shelf' in g.name: allowed = [n for n in hits if 'brick TV wall' in n]       # cleats and board are fixed into the brick
         if 'Rug' in g.name: allowed = [n for n in hits if any(k in n for k in ('Table #131', 'Ikat ottoman', 'Sofa #126_feet', 'Sofa #126_caps', 'Armchair #133_wood'))]
         hits = [h for h in hits if h not in allowed]
         if hits: probs.append(f'{g.name}: intersects {hits}')
