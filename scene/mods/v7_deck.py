@@ -107,7 +107,7 @@ LAYOUT = [  # name, bbox centre x, y, rotation (deg, None = keep)  -- the whole 
     ('Lantern #165', 6.80, -0.78, None),
     ('Tree #170 planter', 7.20, -4.74, None),            # the two big tree pots stand south of the bar's sight line east to the river bend
     ('Tree #169 planter', 8.85, -4.40, None),
-    ('Tulsi planter #171', 9.25, -2.40, None),           # east edge, out of the bar hero frame
+    ('Tulsi planter #171', 1.60, -1.25, None),           # north-west corner by the family slider: out of the bar, seat and outward views
 ]
 
 DROP = ['Lantern #163', 'Lantern #164', 'Pot plant #168', 'Pot plant #183', 'Pot plant #184', 'Pot plant #185', 'Plant #161',
