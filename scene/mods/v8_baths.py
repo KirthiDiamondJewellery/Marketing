@@ -1440,7 +1440,8 @@ def m_verde2(name, tw, th, joint, rough):
     mp = _N(nt, 'Mapping'); mp.inputs['Rotation'].default_value = (0.0, 0.0, math.radians(35)); L(vec, mp.inputs['Vector']); vec = mp.outputs[0]
     # r5: large cloudy pools (#2f5443) and calm drifts (#5a8068) around the #3f6b55-#4a7560 body - lower overall chroma, fewer veins
     cl = _noise(nt, vec, 0.45, 4.0, 0.55, 0.5)
-    c = _ramp(nt, cl, [(0.25, col('#2f5443')), (0.45, col('#3f6b55')), (0.66, col('#4a7560')), (0.86, col('#5a8068'))])
+    # r5b: a greyer TRUE verde (not a pre-compensation: a different stone, Verde Alpi honed-grey) - the #3f6b55 family rendered s~0.65 jade
+    c = _ramp(nt, cl, [(0.25, col('#34493f')), (0.45, col('#465f53')), (0.66, col('#52695d')), (0.86, col('#677d71'))])
     # thin veins: ridged noise on a slightly warped space, two scales; width small so veins are a few mm
     n1 = _noise(nt, vec, 0.9, 8.0, 0.6, 0.9); r1 = _math(nt, 'ABSOLUTE', _math(nt, 'SUBTRACT', n1, 0.5)); v1 = _math(nt, 'SMOOTHSTEP', 0.006, 0.0, r1)
     n2 = _noise(nt, VB._vadd(nt, vec, (5.0, 2.0, 7.0)), 2.6, 8.0, 0.6, 0.7); r2 = _math(nt, 'ABSOLUTE', _math(nt, 'SUBTRACT', n2, 0.5)); v2 = _math(nt, 'SMOOTHSTEP', 0.004, 0.0, r2)
