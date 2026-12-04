@@ -1338,6 +1338,11 @@ def resolve(o, room_src):
         o.location = c0 + d.normalized() * 0.05 * step
         if not clashes(o): LOG['moved'].append(f'{o.name}: nudged {5 * step} cm towards the room centre to clear {hit[:3]}'); return
     o.location = c0
+    for step in range(1, 6):                                 # then the 8 compass directions, 5-25 cm
+        for k in range(8):
+            a = 2 * math.pi * k / 8; o.location = c0 + Vector((math.cos(a), math.sin(a), 0)) * 0.05 * step
+            if not clashes(o): LOG['moved'].append(f'{o.name}: nudged {5 * step} cm at {45 * k} deg to clear {hit[:3]}'); return
+    o.location = c0
     for k in range(3):
         sc = o.scale.copy(); bz = o.matrix_world.translation.z
         o.scale = (sc.x * 0.9, sc.y * 0.9, sc.z * 0.95)
@@ -1600,7 +1605,11 @@ def swap_dining_bowl():
         settle(p, c.x + x, c.y + y, zt + 0.25, placed); placed.append(p); LOG['created'].append(p.name)
         bpy.context.view_layer.update(); top = max((p.matrix_world @ Vector(cc)).z for cc in p.bound_box)
         cB = Builder(); calyx(cB, 0.008 * s_ / 0.8, 0.03 * s_ / 0.8, rng); co = cB.emit(f'Dining pomegranate {i + 1} crown'); link(co, like)
-        co.location = (p.matrix_world.translation.x, p.matrix_world.translation.y, top - 0.006); LOG['created'].append(co.name)
+        px_, py_ = p.matrix_world.translation.x, p.matrix_world.translation.y
+        bm_ = bmesh.new(); bm_.from_object(p, bpy.context.evaluated_depsgraph_get()); bm_.transform(p.matrix_world); tr_ = BVHTree.FromBMesh(bm_); bm_.free()
+        hit_ = tr_.ray_cast(Vector((px_, py_, top + 0.05)), Vector((0, 0, -1)))
+        zc = (hit_[0].z if hit_[0] is not None else top) - 0.004                   # crown seated 4 mm into the skin, never floating
+        co.location = (px_, py_, zc); LOG['created'].append(co.name)
     hB = Builder(); half_pomegranate(hB, 0.046, rng); h = hB.emit('Dining pomegranate split'); link(h, like)
     h.rotation_euler = (0.28, -0.22, 0.6); settle(h, c.x - 0.078, c.y + 0.066, zt + 0.3, placed[:1] + placed[1:]); LOG['created'].append(h.name)   # cut face up, leaning in the bowl
 
@@ -2217,6 +2226,23 @@ def mulch_mound(tag, cols, pts, z, h=0.015):
     for c in (cols or [bpy.context.scene.collection]): c.objects.link(o)
     LOG['created'].append(o.name); return o
 
+_BLOCK_CACHE = {}
+def drift_blocked(pos, r=0.1):
+    """True when a clump at pos (footprint radius r) would sit in / against something solid placed upstream (a planter bed,
+    furniture, a wall): nearest surface of any non-floor, non-foliage mesh within r of a point 5 cm above the bed"""
+    q = Vector((pos.x, pos.y, pos.z + 0.05)); dg = bpy.context.evaluated_depsgraph_get()
+    for k in bpy.context.scene.objects:
+        if k.type != 'MESH' or k.hide_render or k.name.startswith(('Floor', PFX)) or any(v in k.name for v in VEG): continue
+        if k.parent and (any(v in k.parent.name for v in VEG) or k.parent.name.startswith(PFX)): continue
+        if k.get('v8_ph_periwinkle_plant') or any(key.startswith('v8_ph_') for key in k.keys()): continue
+        ps = [k.matrix_world @ Vector(c) for c in k.bound_box]; lo = Vector(map(min, *ps)); hi = Vector(map(max, *ps))
+        if lo.x > q.x + r or hi.x < q.x - r or lo.y > q.y + r or hi.y < q.y - r or hi.z < q.z - 0.04 or lo.z > q.z + 0.3: continue
+        t = _BLOCK_CACHE.get(k.name)
+        if t is None: t = _BLOCK_CACHE[k.name] = _bvh(k, dg)
+        hit = t.find_nearest(q, r)
+        if hit[0] is not None: return k.name
+    return None
+
 def ground_drifts():
     """fern_02 x30 -> 2 kept (deck #176, W. balcony #204). The beds are one continuous bark-mulch bed (remulch_beds) and the
     planting is a continuous staggered band against the parapets: each drift is a 40-90 cm mound of 7-9 plants in two rows (taller
@@ -2261,8 +2287,19 @@ def ground_drifts():
         if n > 1:
             zb = support_z(A.x, A.y, 0.02, 0.02, 0.0)
             mulch_mound(f'{area} mulch mound {kind}{sfx}', cols, [(p.x, p.y) for p, _ in pts], zb)
+        _BLOCK_CACHE.clear(); bpy.context.view_layer.update()
         for k, (pos, row) in enumerate(pts):
             pos.z = support_z(pos.x, pos.y, 0.03, 0.03, 0.05) + (0.0 if kind == 'stones' else -0.004)
+            hitn = drift_blocked(pos, 0.1 if kind != 'stones' else 0.2)
+            if hitn:                                           # something placed upstream (e.g. a planter bed): step out, else drop it
+                fwd = Vector((*front, 0)) - Vector((*back, 0)); fwd = fwd.normalized() if fwd.length > 1e-6 else Vector((0, 0, 0))
+                moved = False
+                for st in (0.08, 0.16, -0.08, -0.16):
+                    cand = pos + fwd * st
+                    if fwd.length and not drift_blocked(cand, 0.1):
+                        pos = cand; pos.z = support_z(pos.x, pos.y, 0.03, 0.03, 0.05) - 0.004; moved = True; break
+                if not moved:
+                    LOG['moved'].append(f'{area} drift {kind}{sfx} {k + 1}: dropped (would sit in {hitn})'); continue
             o = make_clump(kind, f'{area} drift {kind}{sfx} {k + 1}', cols, pos, rng)
             if kind != 'stones' and o is not None:
                 f_ = 1.18 if row == 0 else 0.82; o.scale = tuple(v * f_ for v in o.scale)
