@@ -1,0 +1,2 @@
+05:13:30 | WARNING: Mesh furn__living is not valid, and may be exported wrongly
+[  649.9s]   living: exported room_living.glb 2.04 MB, 81089 tris {'ceiling': 10115, 'floor': 2, 'furn': 61180, 'glass': 428, 'sheer': 8484, 'wall': 880}, export 3s, ROOM TOTAL 649s
