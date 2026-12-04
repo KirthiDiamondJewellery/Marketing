@@ -650,7 +650,7 @@ def wood_uv(name, img_name, tint, rough=0.45, fallback='#8a5a30', ao_dirt=0.0):
     return m
 
 
-def oak_uv(): return wood_uv('oak pale natural', 'oak_veneer_01_diff_2k.jpg', (0.80, 0.68, 0.47), rough=0.5, fallback='#c4a67a')
+def oak_uv(): return wood_uv('oak pale natural', 'oak_veneer_01_diff_2k.jpg', (1.8, 1.85, 2.5), rough=0.5, fallback='#c4a67a')   # lifted to read pale oak (#c9a777-#b8935f) under 2700 K
 def walnut_uv(): return wood_uv('walnut dark satin', 'walnut_veneer_diff_2k.jpg', (0.20, 0.125, 0.075), rough=0.35, fallback='#5f3e26')
 def old_teak_uv(dirt=0.0): return wood_uv('old teak' + (' worn' if dirt else ''), 'teak_veneer_diff_2k.jpg', (0.28, 0.15, 0.07), rough=0.45, fallback='#7a4d2a', ao_dirt=dirt)
 def linen_weave(name, hexcol, scale=420.0, strength=0.25):
