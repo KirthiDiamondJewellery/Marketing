@@ -19,7 +19,7 @@
    diffuse-colour bake and corrected with a multiply node in front of Base Color).
 4. Saves out_blend and <workdir>/out/integration/build_log.json (+ reports/<module>.json, the per-module apply() return values).
 """
-import os, sys, json, time, subprocess, shutil, argparse, traceback, importlib, inspect, io, math, tarfile
+import os, sys, json, time, subprocess, shutil, argparse, traceback, importlib, importlib.util, inspect, io, math, tarfile
 
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
@@ -262,6 +262,9 @@ def main():
     idir = os.path.join(work, 'out', 'integration'); rdir = os.path.join(idir, 'reports'); os.makedirs(rdir, exist_ok=True)
     ckdir = os.path.join(work, 'out', 'ckpt'); os.makedirs(ckdir, exist_ok=True)
     T0 = time.time()
+    missing = [n for n in ('numpy', 'scipy', 'PIL', 'cv2') if importlib.util.find_spec(n) is None]
+    if missing:      # v8_baths (scipy.ndimage), nursery / decor (PIL) import these lazily and would silently skip work
+        sys.exit(f'missing Python modules {missing}: python3.13 -m pip install scipy pillow opencv-python-headless')
     if a.no_stage: st = os.path.join(work, 'stage'); info = json.load(open(os.path.join(idir, 'stage_info.json')))['modules']; fetched = {}
     else:
         st, info, fetched = stage(man, work, fetch=not a.no_fetch)
