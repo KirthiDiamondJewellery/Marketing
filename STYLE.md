@@ -9,7 +9,7 @@
 - Dining wall: palm wallpaper removed; one calm full-wall feature.
 - Linen cupboard: teak, linen below, library above.
 - Nursery (Bedroom 1): per references/client/nursery-ref.jpg (garden mural over sage wainscot, ochre crown, sage arched-niche built-ins, oak crib, cream glider + soft round chunky-knit saffron/oatmeal pouf footstool (client, Dec 4: rejected the indigo block-print box ottoman, "Didn't like this"; no boxy or printed ottoman), mural is WALLPAPER on the daybed wall AND the crib wall, cap rail to crown, corner to corner, continuous horizon round the corner (client, Dec 4: "the scene is a wallpaper not a picture frame"; never a framed print), cream chandelier; NO pink/blush: baby boy palette = indigo + saffron + peacock with sage/leaf green from the mural; mural = references/nursery-mural/jungle_walk_2880x1440.png "Indian jungle walk") + low walnut daybed per nursery-daybed-ref.jpg.
-- Skirting in every room: teak/walnut 90-110 mm (stone/tile in bathrooms), stops at openings, mitred corners.
+- Skirting in every room: teak/walnut 90-110 mm, old teak #6b4428-#8a5a30 (stone/tile in bathrooms and wet kitchen: 100x12 honed stone matching the floor, at most half a step darker, 3 mm top chamfer), stops at openings, mitred corners.
 - Deck: built-in wall bar, all seating faces outward to a river view.
 - Decor: varied, never the same piece >2x in the flat.
 - No feature may end abruptly; nothing floats or penetrates walls; doors and walkways (>=0.9 m) clear.
