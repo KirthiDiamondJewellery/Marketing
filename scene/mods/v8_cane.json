@@ -253,6 +253,10 @@
    "why": "modelled cane lattice -> solid teak panel"
   },
   {
+   "name": "v8_cane Living \u2013 Ceiling pendant opal diffuser",
+   "what": "opal diffuser disc in the dome rim: no visible bulb core"
+  },
+  {
    "name": "v8_cane Bedroom 1 \u2013 Ceiling pendant drum khadi shade",
    "replaces": "Bedroom 1 \u2013 Ceiling pendant dome",
    "what": "drum khadi shade 44 x 30 cm, antique-brass rings, spider and fitter; dome hidden"
@@ -599,6 +603,13 @@
    "old": "Lamp black metal",
    "new": "Antique brass",
    "why": "pendant canopy / stem -> antique brass"
+  },
+  {
+   "object": "Dining \u2013 Console #41 mesh",
+   "root": "Dining \u2013 Console #41",
+   "old": "cg_wood_4a2c1a_walnut_veneer",
+   "new": "v8_cane old teak oiled satin",
+   "why": "dining sideboard -> shared old teak #7A4F2C satin"
   }
  ],
  "kept_cane": [

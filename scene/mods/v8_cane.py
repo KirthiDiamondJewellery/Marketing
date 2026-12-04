@@ -1515,8 +1515,29 @@ def _shade_bm(kind, R, H, ztop, cx, cy):
     spokes = [Vector((cx + rt * math.cos(t), cy + rt * math.sin(t), ztop)) for t in (0.3, 0.3 + 2.094, 0.3 + 4.189)]
     return paper, brass, spokes, Vector((cx, cy, ztop))
 
+def m_opal():
+    """opal acrylic diffuser: warm white, strongly translucent, so no bulb core shows through any shade"""
+    m, new = _new_mat(PFX + 'opal diffuser warm')
+    if not new: return m
+    nt = m.node_tree; N = nt.nodes.new; L = nt.links.new; p = _P(m); out = next(n for n in nt.nodes if n.type == 'OUTPUT_MATERIAL')
+    _set(p, Base_Color=(*lin('#F4EEE2'), 1), Roughness=0.5, Specular_IOR_Level=0.3)
+    tr = N('ShaderNodeBsdfTranslucent'); tr.inputs['Color'].default_value = (*lin('#F6EBD6'), 1)
+    mx = N('ShaderNodeMixShader'); mx.inputs['Fac'].default_value = 0.6; L(p.outputs['BSDF'], mx.inputs[1]); L(tr.outputs['BSDF'], mx.inputs[2])
+    L(mx.outputs['Shader'], out.inputs['Surface']); return m
+
+def m_bulb_capped():
+    """the lamp core behind the diffuser: warm 2700 K-ish emission capped low so nothing clips to white"""
+    m, new = _new_mat(PFX + 'bulb core 2700K capped')
+    if new: _set(_P(m), Base_Color=(*lin('#F6E3C0'), 1), Emission_Color=(1.0, 0.60, 0.28, 1), Emission_Strength=1.2, Roughness=0.5)
+    return m
+
+def _disc(cx, cy, z, r, mat_index=0):
+    bm = rod_bm((cx, cy, z + 0.0015), (cx, cy, z - 0.0015), r, r, seg=64, ease=0.001)
+    for f in bm.faces: f.material_index = mat_index
+    return bm
+
 def do_pendants(M):
-    brass = M['brass']; paper_m = m_paper(); n_new = 0
+    brass = M['brass']; paper_m = m_paper(); opal = m_opal(); core = m_bulb_capped(); n_new = 0
     for rn in PENDANT_ROOTS:
         r = bpy.data.objects.get(rn)
         if r is None: continue
@@ -1526,8 +1547,17 @@ def do_pendants(M):
             if o:
                 for sl in o.material_slots: sl.link = 'OBJECT'; sl.material = brass
                 LOG['material_swaps'].append(dict(object=o.name, root=rn, old='Lamp black metal', new=brass.name, why='pendant canopy / stem -> antique brass'))
-        if rn not in PENDANTS: continue
-        dome, rim, bulb, cord = kids.get('dome'), kids.get('rim'), kids.get('bulb'), kids.get('cord')
+        bulb = kids.get('bulb')
+        if bulb:                                                       # capped core (no white clipping)
+            for sl in bulb.material_slots: sl.link = 'OBJECT'; sl.material = core
+        if rn not in PENDANTS:                                         # living dome: opal diffuser disc across its open rim
+            rim = kids.get('rim')
+            if rim:
+                lo, hi = _wb(rim); d = mk_obj(f'{PFX}{rn} opal diffuser', _disc((lo[0] + hi[0]) / 2, (lo[1] + hi[1]) / 2, (lo[2] + hi[2]) / 2, (hi[0] - lo[0]) / 2 - 0.006), opal, angle=40)
+                d.parent = r; d.matrix_parent_inverse = r.matrix_world.inverted()
+                LOG['created'].append(dict(name=d.name, what='opal diffuser disc in the dome rim: no visible bulb core'))
+            continue
+        dome, rim, cord = kids.get('dome'), kids.get('rim'), kids.get('cord')
         if not (dome and bulb): continue
         kind, R, H = PENDANTS[rn]
         dlo, dhi = _wb(dome); blo, bhi = _wb(bulb); cx, cy = (dlo[0] + dhi[0]) / 2, (dlo[1] + dhi[1]) / 2
@@ -1543,13 +1573,28 @@ def do_pendants(M):
             o.hide_render = True
             try: o.hide_set(True)
             except Exception: pass
-        po = mk_obj(f'{PFX}{rn} {kind} khadi shade', pbm, paper_m, angle=35 if kind == 'drum' else 60)
+        if kind == 'drum': join_bm(pbm, _disc(cx, cy, ztop - H + 0.004, R - 0.002, 1))           # opal diffuser across the open bottom
+        elif kind == 'lantern': join_bm(pbm, _disc(cx, cy, ztop - H + 0.004, R * 0.80 - 0.002, 1))
+        po = mk_obj(f'{PFX}{rn} {kind} khadi shade', pbm, [paper_m, opal], angle=35 if kind == 'drum' else 60)
         bo = mk_obj(f'{PFX}{rn} {kind} brass fittings', bbm, brass, angle=40)
         for o in (po, bo):                                             # built in world space; parented to the pendant root keeping that
             o.parent = r; o.matrix_parent_inverse = r.matrix_world.inverted()
         n_new += 1
         LOG['created'].append(dict(name=po.name, replaces=dome.name, what=f'{kind} khadi shade {2 * R * 100:.0f} x {H * 100:.0f} cm, antique-brass rings, spider and fitter; dome hidden'))
     LOG['notes'].append(f'pendants: {n_new} new khadi shades, canopies + stems antique brass')
+
+def do_dining_console():
+    """coordinator r3: 'Dining – Console #41' (sideboard on the dining wall) reads grey-mauve: carcass + doors -> the shared old teak #7A4F2C, satin.
+    Only its wood slots are swapped (object-level link); brass and shadow stay.  No cane on it."""
+    r = bpy.data.objects.get('Dining – Console #41')
+    if r is None: return
+    teak = m_wood(PFX + 'old teak oiled satin', TEAK_OUT_HEX, rough=(0.36, 0.44), coat=0.15)
+    for o in fam(r):
+        if o.type != 'MESH': continue
+        for sl in o.material_slots:
+            if sl.material and re.search(r'wood|walnut|teak|veneer', sl.material.name, re.I):
+                old = sl.material.name; sl.link = 'OBJECT'; sl.material = teak
+                LOG['material_swaps'].append(dict(object=o.name, root=r.name, old=old, new=teak.name, why='dining sideboard -> shared old teak #7A4F2C satin'))
 
 HB_NAME = 'v8_wallfix Master Bedroom – teak and cane headboard panel'
 
@@ -1602,7 +1647,7 @@ def apply(log=print):
     for fn in (do_dining, do_living, do_console): step(fn, M)
     step(do_balcony); extra = step(do_swaps, M) or extra; step(do_nudges)
     if extra: step(do_solidify, extra)
-    step(do_powder_towels); step(do_lamps); step(do_pendants, M); step(do_headboard_fill)
+    step(do_powder_towels); step(do_lamps); step(do_pendants, M); step(do_headboard_fill); step(do_dining_console)
     bpy.context.view_layer.update()
     bpy.context.scene['v8_cane_applied'] = True
     log(f'v8_cane: removed {len(LOG["removed"])}, created {len(LOG["created"])}, swaps {len(LOG["material_swaps"])}, kept cane {len(LOG["kept_cane"])}')
