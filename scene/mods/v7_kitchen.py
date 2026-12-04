@@ -91,12 +91,17 @@ def m_terrazzo():
 def m_antique_brass():
     """shared 'Antique brass': #8c6a3a metal, noise-driven roughness 0.35-0.55, darker patina in crevices (AO), lighter worn highs"""
     m = bpy.data.materials.get('Antique brass')
-    if m: return m
-    m, nt, p = VB._new('Antique brass'); L = nt.links.new; vec = VB._wpos(nt)
+    if m and m.get('v8_brass_r5'): return m
+    if m:                                                            # UPDATE the shared material in place (whoever created it), never a copy
+        nt = m.node_tree; nt.nodes.clear(); o_ = nt.nodes.new('ShaderNodeOutputMaterial'); p = nt.nodes.new('ShaderNodeBsdfPrincipled')
+        nt.links.new(p.outputs[0], o_.inputs[0])
+    else:
+        m, nt, p = VB._new('Antique brass')
+    m['v8_brass_r5'] = 1; L = nt.links.new; vec = VB._wpos(nt)
     ao = _N(nt, 'AmbientOcclusion', Distance=0.015); ao.samples = 8
     n1 = _noise(nt, vec, 40.0, 4.0, 0.6)
-    base = _mixc(nt, _math(nt, 'MULTIPLY', n1, 0.6), col('#967a40'), col('#a88f52'))           # yellow brass (G/R ~0.8), worn highs lighter
-    base = _mixc(nt, _math(nt, 'SUBTRACT', 1.0, ao.outputs['AO']), base, col('#4d4528'))           # olive-brown patina in recesses
+    base = _mixc(nt, _math(nt, 'MULTIPLY', n1, 0.6), col('#a48a4c'), col('#b89d5f'))           # yellow-gold brass (lit ~#a88a55-#c2a46e), worn highs lighter
+    base = _mixc(nt, _math(nt, 'SUBTRACT', 1.0, ao.outputs['AO']), base, col('#564b2c'))           # olive-brown patina in recesses (neutral, never magenta)
     L(base, p.inputs['Base Color']); p.inputs['Metallic'].default_value = 1.0
     L(_math(nt, 'MULTIPLY_ADD', _noise(nt, vec, 90.0, 3.0), 0.15, 0.35), p.inputs['Roughness'])       # 0.35-0.50
     L(_bump(nt, _noise(nt, vec, 400.0, 2.0), 0.05, 0.0002), p.inputs['Normal']); return m
