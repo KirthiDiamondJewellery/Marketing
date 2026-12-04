@@ -131,5 +131,46 @@
     "pixels": 41
    }
   }
+ },
+ "04_bedroom_1.jpg": {
+  "room": "Bedroom 1",
+  "rect": [
+   -7.869,
+   -0.283,
+   -3.569,
+   3.067
+  ],
+  "cam": [
+   -7.569,
+   0.017,
+   1.5
+  ],
+  "yaw_deg": 37.3,
+  "lens": 20.0,
+  "wb": 3500.0,
+  "exposure_ev": 0.1,
+  "grade": {
+   "wb": 3500.0,
+   "ev": 0.0,
+   "test": "neutral R-B",
+   "rb_at_lamp_wb": 29.0,
+   "lamp_wb": 3500.0,
+   "rb_at_5000": 76.0,
+   "luma_5000": 136.8
+  },
+  "spp": 48,
+  "seconds": 320.8,
+  "samples": {
+   "v8_nursery old teak": {
+    "target_albedo": "#7a4f2c",
+    "sampled_render": "#71422c",
+    "pixels": 40
+   },
+   "Door teak": {
+    "target_albedo": "#7a4f2c",
+    "sampled_render": "#9a6247",
+    "pixels": 632
+   }
+  }
  }
 }

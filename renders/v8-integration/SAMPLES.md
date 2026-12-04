@@ -10,3 +10,5 @@
 | v8_baths old teak | #7a4f2c | #492011 | 03_bathroom_3.jpg | 3500 K +0.0 EV | 98 |
 | Baths teak | #7a4f2c | #7d4629 | 03_bathroom_3.jpg | 3500 K +0.0 EV | 119 |
 | v8_baths teak vertical | #7a4f2c | #35150c | 03_bathroom_3.jpg | 3500 K +0.0 EV | 41 |
+| v8_nursery old teak | #7a4f2c | #71422c | 04_bedroom_1.jpg | 3500 K +0.0 EV | 40 |
+| Door teak | #7a4f2c | #9a6247 | 04_bedroom_1.jpg | 3500 K +0.0 EV | 632 |
