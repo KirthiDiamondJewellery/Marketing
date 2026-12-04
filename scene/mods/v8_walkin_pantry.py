@@ -588,7 +588,7 @@ def jar(parts, M, R, u, z, r, h, fill_m, name, label=True, v=None):
                decor._m_ceramic('#b7c4a8'), M['white'], decor._m_ceramic('#7a4a3a'), decor._m_ceramic('#d9cdb4')]
         gl = glz[int(rnd.random() * len(glz))]
         prof = [(0.0, 0.0), (r * rnd.uniform(0.55, 0.8), 0.0), (r, h * b), (r * rnd.uniform(0.8, 0.95), h * sh), (r * nk, h * 0.95), (r * nk * 1.04, h)]
-        if rnd.random() < 0.7: prof += [(r * nk * 0.5, h + 0.012), (r * 0.12, h + rnd.uniform(0.02, 0.04)), (0.0, h + 0.045)]       # lid + knob
+        if rnd.random() < 0.5: prof += [(r * nk * 1.02, h + 0.01), (r * nk * 0.8, h + 0.016), (0.0, h + 0.018)]                     # r7: flat lid, no teardrop knob
         else: prof += [(r * nk * 0.9, h), (r * nk * 0.9, h * 0.94), (0.0, h * 0.94)]                                               # open crock
         o = V7._lathe_obj(nm + ' stoneware', prof, gl, 40)
     o.location = (p.x, p.y, z); parts.append(o); PLACED.append((nm, p.x, p.y, z))
