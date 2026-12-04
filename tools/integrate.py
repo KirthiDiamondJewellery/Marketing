@@ -504,7 +504,7 @@ def step_final_heads_sweep(log):
         log(f'[global] final heads_to_linings sweep {pf!r}: {rep[pf]} soffit faces removed')
     bpy.context.view_layer.update(); return rep
 
-BRASS_UNIFY = dict(base='#b8955e', metallic=1.0, rough=0.38, rough_var=0.06)
+BRASS_UNIFY = dict(base='#c0a066', metallic=1.0, rough=0.38, rough_var=0.06)   # orchestrator 23:58 (was #b8955e)
 
 
 def step_brass_unify(log):
@@ -546,7 +546,28 @@ def step_brass_unify(log):
         f"skipped {len(rep['skipped'])}: {[d['material'] for d in rep['skipped']]}")
     return rep
 
-GLOBAL = {'door_teak_retune': step_door_teak_retune, 'finish_family_retune': step_finish_family_retune, 'lights_2700': step_lights_2700, 'door_leaf_heights': step_door_leaf_heights, 'final_heads_sweep': step_final_heads_sweep, 'brass_unify': step_brass_unify}
+def step_pendant_diffuser_guard(log):
+    """orchestrator (23:58): helper P's 'v8_diningwall pendant diffuser NN' discs floated ~0.3 m under the cone pendants. Guard: each diffuser
+    more than 20 mm off is snapped (z only) to its cone's mouth + 6 mm (inside the cone). The cone is the nearest object in plan whose name
+    has 'pendant' and 'shade' / 'cone' (same NN preferred). Logged; a no-op when P's fix is in."""
+    bpy = _bpy(); from mathutils import Matrix; rep = dict(snapped=[], ok=[], no_cone=[])
+    difs = [o for o in bpy.data.objects if o.name.startswith('v8_diningwall pendant diffuser')]
+    cones = [o for o in bpy.data.objects if o.type == 'MESH' and 'pendant' in o.name.lower() and any(w in o.name.lower() for w in ('shade', 'cone'))
+             and 'diffuser' not in o.name.lower()]
+    for d in difs:
+        dlo, dhi = _world_bounds(d); dc = (dlo + dhi) / 2; tag = d.name.split()[-1]
+        cand = sorted(cones, key=lambda c: (0 if c.name.split()[-1] == tag else 1, ((_world_bounds(c)[0] + _world_bounds(c)[1]) / 2 - dc).xy.length))
+        if not cand: rep['no_cone'].append(d.name); continue
+        c = cand[0]; clo, chi = _world_bounds(c); mouth = clo.z; target = mouth + 0.006
+        dz = target - (dlo.z + dhi.z) / 2
+        if abs(dz) <= 0.020: rep['ok'].append(d.name); continue
+        d.matrix_world = Matrix.Translation((0, 0, dz)) @ d.matrix_world
+        rep['snapped'].append(dict(diffuser=d.name, cone=c.name, dz_mm=round(dz * 1000)))
+        log(f'[global] pendant diffuser guard: {d.name} moved {dz * 1000:+.0f} mm to {c.name} mouth + 6 mm')
+    log(f"[global] pendant diffuser guard: {len(rep['snapped'])} snapped, {len(rep['ok'])} already in place, {len(rep['no_cone'])} without a cone")
+    return rep
+
+GLOBAL = {'door_teak_retune': step_door_teak_retune, 'finish_family_retune': step_finish_family_retune, 'lights_2700': step_lights_2700, 'door_leaf_heights': step_door_leaf_heights, 'final_heads_sweep': step_final_heads_sweep, 'brass_unify': step_brass_unify, 'pendant_diffuser_guard': step_pendant_diffuser_guard}
 
 
 # ============================================================================================ 3. main

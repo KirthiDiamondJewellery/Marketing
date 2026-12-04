@@ -150,7 +150,11 @@ def probe_wb2(sc, tmp, room='', spp=16, res=(320, 200), cam=None, dg=None):
 
 
 BRASS_LIT = '#a88a55-#c2a46e (lit)'
-TEAL_KEYS = ('peacock-teal', 'peacock teal')       # v8_diningwall option B limewash (dining run + family west wall)
+TEAL_KEYS = ('peacock-teal', 'peacock teal')
+
+
+def is_teal(name):        # coordinator 23:58: also any material named with both 'teal' and 'lime' (P r8 rename)
+    n = name.lower(); return any(t in n for t in TEAL_KEYS) or ('teal' in n and 'lime' in n)       # v8_diningwall option B limewash (dining run + family west wall)
 TEAL_HUE = (165.0, 185.0)
 
 
@@ -166,7 +170,7 @@ def material_fraction(sc, cam, dg, keys, nx=64, ny=40):
             ev = ob.evaluated_get(dg).data
             mi = ev.polygons[fi].material_index if fi < len(ev.polygons) else 0
             m = ob.material_slots[min(mi, len(ob.material_slots) - 1)].material
-            if m is not None and any(t in m.name.lower() for t in keys): k += 1
+            if m is not None and (any(t in m.name.lower() for t in keys) or (keys is TEAL_KEYS and is_teal(m.name))): k += 1
     return k / max(n, 1)
 
 
@@ -282,7 +286,7 @@ def probe_wb4(sc, tmp, room='', spp=16, res=(320, 200), cam=None, dg=None):
     keep = (r.resolution_x, r.resolution_y, c.samples, vs.white_balance_temperature, vs.exposure)
     r.resolution_x, r.resolution_y = res; c.samples = spp
     neut, n = hit_mask(sc, cam, dg, lambda ob, m: ob.name in NEUTRAL_OBJS and not _emissive(m))
-    teal_pts, _ = hit_mask(sc, cam, dg, lambda ob, m: m is not None and any(t in m.name.lower() for t in TEAL_KEYS))
+    teal_pts, _ = hit_mask(sc, cam, dg, lambda ob, m: m is not None and is_teal(m.name))
     # STYLE 5db0a49 hero hues: lit teak >= h14 (below reads mauve), the emerald family sofa h148-165
     teak_pts, _ = hit_mask(sc, cam, dg, lambda ob, m: m is not None and 'teak' in m.name.lower() and 'walnut' not in m.name.lower())
     emer_pts, _ = hit_mask(sc, cam, dg, lambda ob, m: m is not None and 'emerald' in m.name.lower())
@@ -365,7 +369,8 @@ def sample_materials(sc, cam, dg, path, W, nx=96, ny=60):
             m = ob.material_slots[min(mi, len(ob.material_slots) - 1)].material
             if m is None: continue
             if m.name not in W:
-                if 'brass' in m.name.lower() and not _emissive(m): W[m.name] = BRASS_LIT       # coordinator 21:41: every brass in view
+                if is_teal(m.name): W[m.name] = 'hue 165-185'
+                elif 'brass' in m.name.lower() and not _emissive(m): W[m.name] = BRASS_LIT       # coordinator 21:41: every brass in view
                 else: continue
             hits.setdefault(m.name, []).append(px[min(w - 1, int(u * w)), min(h - 1, int(v * h))])
     out = {}
@@ -377,7 +382,7 @@ def sample_materials(sc, cam, dg, path, W, nx=96, ny=60):
         import colorsys
         hue = round(colorsys.rgb_to_hsv(*(v / 255 for v in med))[0] * 360, 1)
         out[n] = dict(target_albedo=W[n], sampled_render='#%02x%02x%02x' % tuple(med), hue_deg=hue, pixels=len(cols))
-        if any(t in n.lower() for t in TEAL_KEYS): out[n]['teal_hue_ok'] = TEAL_HUE[0] <= hue <= TEAL_HUE[1]
+        if is_teal(n): out[n]['teal_hue_ok'] = TEAL_HUE[0] <= hue <= TEAL_HUE[1]
         if W[n] == BRASS_LIT:                    # lit antique brass must sit between #a88a55 and #c2a46e (per channel, +-6)
             lo_, hi_ = (0xa8, 0x8a, 0x55), (0xc2, 0xa4, 0x6e)
             out[n]['brass_ok'] = all(lo_[k] - 6 <= med[k] <= hi_[k] + 6 for k in range(3))
