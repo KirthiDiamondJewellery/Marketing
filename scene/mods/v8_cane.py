@@ -443,12 +443,12 @@ def m_wood(name=None, hexcol=None, rough=(0.36, 0.44), coat=0.15):
     _set(p, Coat_Weight=coat, Coat_Roughness=0.3)
     return m
 
-def m_boucle(key, hexcol):
+def m_boucle(key, hexcol, loop_scale=285):
     m, new = _new_mat(f'{PFX}boucle {key} {hexcol.lstrip("#").lower()}')
     if not new: return m
     nt = m.node_tree; N = nt.nodes.new; L = nt.links.new; p = _P(m)
     tc = N('ShaderNodeTexCoord')
-    vor = N('ShaderNodeTexVoronoi'); vor.feature = 'F1'; vor.inputs['Scale'].default_value = 285; vor.inputs['Randomness'].default_value = 0.9
+    vor = N('ShaderNodeTexVoronoi'); vor.feature = 'F1'; vor.inputs['Scale'].default_value = loop_scale; vor.inputs['Randomness'].default_value = 0.9
     L(tc.outputs['Object'], vor.inputs['Vector'])
     vor2 = N('ShaderNodeTexVoronoi'); vor2.feature = 'SMOOTH_F1'; vor2.inputs['Scale'].default_value = 110; L(tc.outputs['Object'], vor2.inputs['Vector'])
     loops = N('ShaderNodeMath'); loops.operation = 'PINGPONG'; loops.inputs[1].default_value = 0.22; L(vor.outputs['Distance'], loops.inputs[0])
@@ -1226,7 +1226,7 @@ def do_balcony():
     for o in master.values(): bpy.data.objects.remove(o, do_unlink=True)
 
 def do_swaps(M):
-    extra = dict(wood=M['wood'], velvet_rust=m_velvet('rust', '#9C3D22'), linen_cream=m_boucle('cream v3', '#EDE4D3'),
+    extra = dict(wood=M['wood'], velvet_rust=m_velvet('rust', '#9C3D22'), linen_cream=m_boucle('cream cushion v4', '#EDE4D3', loop_scale=150),
                  linen_sage=m_linen('linen sage 9caf94 matte', '#9CAF94', sheen=0.12, rough=(0.86, 0.95)), linen_terracotta=m_linen('linen terracotta b4622d matte v3', '#B4622D', sheen=0.08, rough=(0.86, 0.92), weave_mm=1.2, spec=0.05),
                  linen_bin=m_linen('linen bin indigo 33466b v3', '#33466B', sheen=0.0, rough=(0.88, 0.93), weave_mm=2.2, spec=0.0), terracotta=m_terracotta(),
                  paper=m_paper(), brass=M['brass'], blockprint=m_blockprint())
@@ -1307,6 +1307,12 @@ def _solid_panels(o, mat, upholstered, cushion=0.0):
         sx, sy = he[0] - 0.004, he[1] - 0.004                                                # 4 mm inside the rim rails
         bev = min(0.016, t * 0.8, sx * 0.4, sy * 0.4) if cushion else (0.009 if upholstered else 0.003)
         b = rbox_bm((2 * sx, 2 * sy, 2 * t), (0, 0, 0), bevel=bev, segs=(4 if upholstered else 2), axis=1)
+        if cushion:                                                   # pillow crown: both faces swell 1.4 cm at the centre
+            bmesh.ops.subdivide_edges(b, edges=[e for e in b.edges if e.calc_length() > 0.05], cuts=6, use_grid_fill=True)
+            for v in b.verts:
+                if abs(v.co.z) > t * 0.6:
+                    k = max(0.0, 1 - (v.co.x / sx) ** 2) * max(0.0, 1 - (v.co.y / sy) ** 2)
+                    v.co.z += math.copysign(0.014 * k, v.co.z)
         R = Matrix([list(ax[0]), list(ax[1]), list(ax[2])]).transposed().to_4x4(); R.translation = Vector(c)
         bmesh.ops.transform(b, matrix=R, verts=b.verts); join_bm(bm, b)
     return bm
@@ -1424,6 +1430,8 @@ def do_solidify(extra):
         if kind == 'bin': tops[o.parent.name if o.parent else None] = (lo, hi, _mw(o))
         if kind in ('panel_soft', 'bin', 'lid'): subsurf(n, 1)
         n.matrix_world = (tops[o.parent.name if o.parent else None][2] if kind == 'lid' else _mw(o)).copy()
+        if kind.startswith('panel'):                                 # moves with its chair (a later nudge sees it)
+            mw = n.matrix_world.copy(); n.parent = host; n.matrix_parent_inverse = host.matrix_world.inverted(); n.matrix_world = mw
         o.hide_render = True
         try: o.hide_set(True)
         except Exception: pass
@@ -1646,7 +1654,7 @@ def apply(log=print):
             import traceback; LOG['notes'].append(f'STEP FAILED {fn.__name__}: {e!r}'); log(f'v8_cane: {fn.__name__} failed: {e!r}'); traceback.print_exc()
     for fn in (do_dining, do_living, do_console): step(fn, M)
     step(do_balcony); extra = step(do_swaps, M) or extra; step(do_nudges)
-    if extra: step(do_solidify, extra)
+    if extra: step(do_solidify, extra); step(do_nudges)        # again: the padded cushion is thicker than the lattice it replaces
     step(do_powder_towels); step(do_lamps); step(do_pendants, M); step(do_headboard_fill); step(do_dining_console)
     bpy.context.view_layer.update()
     bpy.context.scene['v8_cane_applied'] = True

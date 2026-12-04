@@ -290,6 +290,16 @@
    ],
    "why": "was intersecting Bedroom 1 \u2013 Nightstand"
   },
+  {
+   "name": "Bedroom 1 \u2013 Armchair #84",
+   "by_m": 0.02,
+   "dir": [
+    0,
+    -1,
+    0
+   ],
+   "why": "was intersecting Bedroom 1 \u2013 Nightstand"
+  },
   "Powder Room \u2013 marble vanity rolled towel: scaled to 0.82 about the pot centre and lifted 7 mm onto its curved floor (was clipping)",
   "Powder Room \u2013 marble vanity rolled towel.001: scaled to 0.90 about the pot centre and lifted 0 mm onto its curved floor (was clipping)",
   "Powder Room \u2013 marble vanity rolled towel.002: scaled to 0.82 about the pot centre and lifted 7 mm onto its curved floor (was clipping)",
@@ -454,7 +464,7 @@
    "object": "Bedroom 1 \u2013 Armchair #84_cane",
    "root": "Bedroom 1 \u2013 Armchair #84",
    "old": "seat_cane",
-   "new": "v8_cane boucle cream v3 ede4d3",
+   "new": "v8_cane boucle cream cushion v4 ede4d3",
    "why": "cane panel -> cream boucle-linen panel (nursery: soft cream glider family)"
   },
   {
