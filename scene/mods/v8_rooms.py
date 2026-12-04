@@ -1866,6 +1866,88 @@ def r7_fixes():
             if hi.y > flo.y - 1.6 and lo.y < fhi.y + 0.5: delete(o, 'review r6 M3: loose floor clump beside the frangipani removed (pot it or remove it)')
 
 
+# ---------------------------------------------------------------- round 8 (review r7, freeze)
+def r8_fixes():
+    # 1. parapet: coping tops, return walls and faces above 1.4 m too (no z filter) + a low 2700 K warm fill over the balcony
+    w = get('Walls'); wm = bpy.data.materials.get(P + 'balcony plaster warm')
+    sh = [o for o in bpy.data.objects if o.name.startswith('West Balcony – Shrub') or o.name.startswith('West Balcony – Plant') or o.name == P + 'West Balcony frangipani']
+    if w and wm and not w.get('v8_r8_parapet'):
+        bb_ = [fb(o) for o in sh] or [(Vector((-9.6, -4.6, 0)), Vector((-8.0, 7.5, 1)))]
+        x0, x1 = min(b[0].x for b in bb_) - 0.6, max(b[1].x for b in bb_) + 0.6; y0, y1 = min(b[0].y for b in bb_) - 0.6, max(b[1].y for b in bb_) + 0.6
+        si = next(i for i, s in enumerate(w.material_slots) if s.material is wm)
+        ext = {i for i, s in enumerate(w.material_slots) if s.material and s.material.name in ('Plaster ext', 'Plaster neutral')}
+        mw = w.matrix_world; vs = w.data.vertices; k = 0
+        for p in w.data.polygons:
+            if p.material_index in ext:
+                pts = [mw @ vs[i].co for i in p.vertices]
+                if max(q.x for q in pts) >= x0 and min(q.x for q in pts) <= x1 and max(q.y for q in pts) >= y0 and min(q.y for q in pts) <= y1 and min(q.z for q in pts) < 3.2:
+                    p.material_index = si; k += 1
+        w['v8_r8_parapet'] = 1
+        R['modified'].append({'name': 'Walls', 'change': f'+{k} West Balcony coping / return / upper faces -> warm plaster (no z filter)', 'why': 'review r7 #1'})
+        fr = get(P + 'West Balcony frangipani')
+        if fr and not get(P + 'West Balcony warm fill'):
+            flo, fhi = fb(fr); c = (flo + fhi) / 2
+            ld = bpy.data.lights.new(P + 'West Balcony warm fill', 'AREA'); ld.shape = 'RECTANGLE'; ld.size = 1.0; ld.size_y = 3.0; ld.energy = 45
+            if hasattr(ld, 'use_temperature'): ld.color = (1, 1, 1); ld.use_temperature = True; ld.temperature = 2700
+            else: ld.color = (1.0, 0.655, 0.34)
+            try: ld.cycles.is_caustics_light = False
+            except Exception: pass
+            lo_ = link(bpy.data.objects.new(P + 'West Balcony warm fill', ld)); lo_.location = (c.x, c.y - 1.0, 2.55)
+            lo_.visible_camera = False; lo_.visible_glossy = False
+            created(lo_, 'review r7 #1: low 2700 K bounce fill over the balcony (invisible to camera) so the shaded parapet face is not sky-blue')
+    # 2. frangipani: delete every unpotted foliage clump on the balcony floor near it
+    fr = get(P + 'West Balcony frangipani')
+    if fr:
+        flo, fhi = fb(fr)
+        for o in [q for q in bpy.data.objects if q.parent is None and (q.name.startswith('West Balcony – Shrub') or q.name.startswith('West Balcony – Plant'))]:
+            lo, hi = fb(o)
+            if hi.y > flo.y - 3.2: delete(o, 'review r7 #2: unpotted foliage clump near the frangipani removed')
+    # 3. Bed 3 kantha: dashes that resolve at 1280 px (8 mm on / 6 mm off, 30 mm rows, +-1 mm wobble), softer thread lift; hem also on seam to the reverse
+    km = bpy.data.materials.get(P + 'rani khadi kantha')
+    if km and not km.get('v8_r8'):
+        nt, N, L = _nt(km)
+        for n_ in nt.nodes:
+            if n_.type == 'TEX_WAVE' and n_.bands_direction == 'X': n_.inputs['Scale'].default_value = 1.0 / 0.014; n_.inputs['Distortion'].default_value = 0.6
+            if n_.type == 'MATH' and n_.operation == 'GREATER_THAN' and abs(n_.inputs[1].default_value - 0.45) < 1e-6: n_.inputs[1].default_value = 0.43
+            if n_.type == 'MIX' and n_.data_type == 'RGBA' and not n_.inputs['B'].links and abs(n_.inputs['B'].default_value[0] - _lin('#e8b4c8')[0]) < 1e-4:
+                n_.inputs['B'].default_value = (*_lin('#c9759a'), 1)
+        km['v8_r8'] = 1
+    dv3 = get('Bedroom 3 – Bed #140 duvet')
+    if dv3 and not dv3.get('v8_r8'):
+        import heapq
+        me = dv3.data; bm = bmesh.new(); bm.from_mesh(me); bm.verts.ensure_lookup_table(); D = [1e9] * len(bm.verts); h = []
+        for v in bm.verts:
+            if any(e.is_boundary for e in v.link_edges) or len({f.material_index for f in v.link_faces}) > 1:
+                D[v.index] = 0.0; heapq.heappush(h, (0.0, v.index))
+        while h:
+            d, i = heapq.heappop(h)
+            if d > D[i] or d > 0.2: continue
+            v = bm.verts[i]
+            for e in v.link_edges:
+                j = e.other_vert(v).index; nd = d + e.calc_length()
+                if nd < D[j]: D[j] = nd; heapq.heappush(h, (nd, j))
+        bm.free(); a = me.attributes.get('hem_d') or me.attributes.new('hem_d', 'FLOAT', 'POINT'); a.data.foreach_set('value', [min(x, 1.0) for x in D])
+        dv3['v8_r8'] = 1
+        R['modified'].append({'name': dv3.name, 'change': f'hem distance re-seeded from open edges AND the cover/reverse seam ({sum(1 for x in D if x == 0)} seed verts): band on foot + side drops', 'why': 'review r7 #3'})
+    # 4. shams: 7 mm flange, 2 mm stitch groove
+    for side in ('L', 'R'):
+        o = get(P + f'Bedroom 2 sham {side}')
+        if o and not o.get('v8_r8'):
+            for v in o.data.vertices:
+                if abs(v.co.z) < 0.0035: v.co.z = 0.0035 if v.co.z >= 0 else -0.0035
+            o['v8_r8'] = 1
+    # 5. Bed 3 shades: opaque ivory liner on the inside (backfacing) -> no magenta glow
+    sm = bpy.data.materials.get(P + 'shade rani linen')
+    if sm and not sm.get('v8_liner'):
+        nt, N, L = _nt(sm); out = next(n for n in nt.nodes if n.type == 'OUTPUT_MATERIAL'); src = out.inputs['Surface'].links[0].from_socket
+        geo = N('ShaderNodeNewGeometry'); lin = N('ShaderNodeBsdfDiffuse'); lin.inputs['Color'].default_value = (*_lin('#f2e9d8'), 1)
+        mx = N('ShaderNodeMixShader'); L(geo.outputs['Backfacing'], mx.inputs[0]); L(src, mx.inputs[1]); L(lin.outputs[0], mx.inputs[2]); L(mx.outputs[0], out.inputs['Surface'])
+        for n_ in nt.nodes:
+            if n_.type == 'MIX_SHADER' and n_ is not mx and abs(n_.inputs[0].default_value - 0.3) < 1e-6: n_.inputs[0].default_value = 0.12
+        sm['v8_liner'] = 1
+        R['modified'].append({'name': sm.name, 'change': 'opaque ivory #f2e9d8 liner on the inside (backfacing), outer rani translucency 0.12', 'why': 'review r7 #5'})
+
+
 # ---------------------------------------------------------------- West Balcony tree  (#13)
 def _bark_mat():
     m = bpy.data.materials.get(P + 'frangipani bark')
@@ -1928,7 +2010,7 @@ def make_frangipani(name, seed=7, height=1.55, pot_r=0.25, pot_h=0.40):
         prev = None                                        # byte colour layer: sRGB values
         for i in range(n + 1):
             t = i / n; w = W * (math.sin(math.pi * min(1, t * 1.08)) ** 0.7) * (1 - 0.25 * t) + 0.002
-            c = base + d * (L * t) + Vector((0, 0, -0.45 * L * t * t)); fold = up * (0.18 * w)
+            c = base + d * (L * t) + Vector((0, 0, -0.8 * L * t * t)); fold = up * (0.18 * w)
             row = [leaves.verts.new(c - side * w + fold), leaves.verts.new(c), leaves.verts.new(c + side * w + fold)]
             if prev:
                 for a_, b_ in ((0, 1), (1, 2)):
@@ -1959,7 +2041,7 @@ def make_frangipani(name, seed=7, height=1.55, pot_r=0.25, pot_h=0.40):
                 nodes.append((q, dq, r * 0.82)); fork(q, a, 1, r * 0.75)
             else: tips.append((q, dq))
     fork(top, rng.uniform(0, 6.28), 0, 0.034); nodes.append((top, d, 0.036))
-    while len(tips) < 5:                                                       # always 5-8 rosettes
+    while len(tips) < 6:                                                       # always 6-8 rosettes
         q, dq = tips.pop(0); a = math.atan2(dq.y, dq.x)
         for s_ in (-1, 1):
             dd = Vector((math.cos(a + s_ * 0.6) * 0.6, math.sin(a + s_ * 0.6) * 0.6, 1)).normalized(); tips.append(branch(q, dd, height * 0.09, 0.02, 0.016, n=3, bend=0.2))
@@ -1971,7 +2053,7 @@ def make_frangipani(name, seed=7, height=1.55, pot_r=0.25, pot_h=0.40):
         nl = rng.randint(12, 17); sc_ = rng.uniform(0.85, 1.15)                # rosettes of long 25-35 cm leaves
         for m in range(nl):
             az = 2 * math.pi * m / nl + rng.uniform(-0.2, 0.2)
-            leaf(p + dd * 0.01, az, math.radians(rng.uniform(15, 65)), sc_ * rng.uniform(0.25, 0.35), sc_ * rng.uniform(0.032, 0.042))
+            leaf(p + dd * 0.01, az, math.radians(rng.uniform(15, 65)), sc_ * rng.uniform(0.28, 0.35), sc_ * rng.uniform(0.032, 0.042))
         if k in fl_tips:
             for f in range(rng.randint(4, 6)):
                 a = rng.uniform(0, 2 * math.pi); off = Vector((math.cos(a), math.sin(a), 0)) * rng.uniform(0.02, 0.05)
@@ -2105,7 +2187,7 @@ def apply(log=print):
     sc = bpy.context.scene
     if sc.get('v8_rooms_applied'): log('v8_rooms: already applied'); return R
     upd()
-    for step in (soffit_leftovers, bedroom2, bedroom3, master, maid, maid_almirah, maid_finish, balcony_tree, curtains, colour_story, bedroom2_r2, bedroom3_r2, maid_r2, curtain_rings_tidy, bedroom2_r3, bedroom3_r3, maid_r3, balustrade_r3, curtain_rods_r3, no_cane_r4, r4_fixes, r5_fixes, r6_fixes, r7_fixes):
+    for step in (soffit_leftovers, bedroom2, bedroom3, master, maid, maid_almirah, maid_finish, balcony_tree, curtains, colour_story, bedroom2_r2, bedroom3_r2, maid_r2, curtain_rings_tidy, bedroom2_r3, bedroom3_r3, maid_r3, balustrade_r3, curtain_rods_r3, no_cane_r4, r4_fixes, r5_fixes, r6_fixes, r7_fixes, r8_fixes):
         try: step()
         except Exception as e:
             import traceback; traceback.print_exc(); R['skipped'].append(f'{step.__name__}: ERROR {e!r}')

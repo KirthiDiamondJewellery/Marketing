@@ -308,6 +308,30 @@
     "fern_02_b.027"
    ],
    "why": "review r6 M3: loose floor clump beside the frangipani removed (pot it or remove it)"
+  },
+  {
+   "name": "West Balcony – Plant #190",
+   "parts": [
+    "potted_plant_01_leaves.013",
+    "potted_plant_01_pebbles.013",
+    "potted_plant_01_pot.013",
+    "potted_plant_01_stem.013"
+   ],
+   "why": "review r7 #2: unpotted foliage clump near the frangipani removed"
+  },
+  {
+   "name": "West Balcony – Shrub #197",
+   "parts": [
+    "fern_02_b.013"
+   ],
+   "why": "review r7 #2: unpotted foliage clump near the frangipani removed"
+  },
+  {
+   "name": "West Balcony – Shrub #207",
+   "parts": [
+    "fern_02_b.023"
+   ],
+   "why": "review r7 #2: unpotted foliage clump near the frangipani removed"
   }
  ],
  "moved": [
@@ -566,7 +590,7 @@
    "name": "West Balcony – Shrub #209",
    "delta": [
     0.04,
-    -0.491,
+    -0.486,
     0.0
    ],
    "why": "#13 fern clump clear of the new frangipani pot (and 4 cm off the parapet it clipped)"
@@ -1058,6 +1082,10 @@
   {
    "name": "v8_rooms Bedroom 2 tuck stool",
    "why": "review r5 walkway: backless old-teak stool with terracotta cushion, fully tucked under the wall desk"
+  },
+  {
+   "name": "v8_rooms West Balcony warm fill",
+   "why": "review r7 #1: low 2700 K bounce fill over the balcony (invisible to camera) so the shaded parapet face is not sky-blue"
   }
  ],
  "modified": [
@@ -1510,6 +1538,21 @@
    "name": "Walls",
    "change": "+113 more West Balcony parapet / return faces -> warm plaster (any vertex inside the balcony volume, below 1.4 m)",
    "why": "review r6 M4"
+  },
+  {
+   "name": "Walls",
+   "change": "+447 West Balcony coping / return / upper faces -> warm plaster (no z filter)",
+   "why": "review r7 #1"
+  },
+  {
+   "name": "Bedroom 3 – Bed #140 duvet",
+   "change": "hem distance re-seeded from open edges AND the cover/reverse seam (566 seed verts): band on foot + side drops",
+   "why": "review r7 #3"
+  },
+  {
+   "name": "v8_rooms shade rani linen",
+   "change": "opaque ivory #f2e9d8 liner on the inside (backfacing), outer rani translucency 0.12",
+   "why": "review r7 #5"
   }
  ],
  "skipped": [],
