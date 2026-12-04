@@ -502,25 +502,39 @@ def _offset_poly(pts, d):
 def build_beds():
     coll = _coll(ROOM); teak = m_teak(); parts = []
     mulch = mat('V7 deck bed mulch', '#3a2e24', 0.95)
-    bm = bmesh.new(); vs = [bm.verts.new((x, y, FLOOR_Z + 0.001)) for x, y in _offset_poly(BED, 0.004)]; f = bm.faces.new(vs)   # 4 mm clear of the parapet / wall
-    if f.normal.z < 0: f.normal_flip()
-    ex = bmesh.ops.extrude_face_region(bm, geom=[f]); top = [g for g in ex['geom'] if isinstance(g, bmesh.types.BMFace)][0]
-    bmesh.ops.translate(bm, vec=(0, 0, BED_H), verts=top.verts)
-    ins = bmesh.ops.inset_region(bm, faces=[top], thickness=0.045, depth=0.0)
-    bmesh.ops.translate(bm, vec=(0, 0, -0.03), verts=top.verts)
-    me = bpy.data.meshes.new(PFX + 'Planter bed'); bm.to_mesh(me); bm.free(); me.materials.append(teak); me.materials.append(mulch)
-    for p in me.polygons: p.material_index = 1 if (p.normal.z > 0.9 and p.center.z < FLOOR_Z + BED_H - 0.01) else 0
-    bed = bpy.data.objects.new(PFX + 'Planter bed', me); coll.objects.link(bed); parts.append(bed)
-    bev = bed.modifiers.new('bevel', 'BEVEL'); bev.width = 0.004; bev.segments = 2; bev.limit_method = 'ANGLE'
+    # WD-04 (v8_wallfix): a 740 mm structural column stands on the terrace edge -> the bed is built in two runs either side of it
+    cols = []
+    for o in bpy.data.objects:
+        if o.type == 'MESH' and 'structural column' in o.name:
+            lo, hi = C.bounds([o])
+            if lo.y < -5.40 and hi.y > -5.96 and hi.x > 1.25 and lo.x < 8.7: cols.append((lo.x, hi.x))
+    polys = [BED]
+    if cols:
+        c0, c1 = min(c[0] for c in cols), max(c[1] for c in cols)
+        polys = [[(1.25, -5.96), (c0, -5.96), (c0, -5.40), (1.25, -5.40)], [(c1, -5.96)] + BED[1:-1] + [(c1, -5.40)]]
+    for bi, poly in enumerate(polys):
+        bm = bmesh.new(); vs = [bm.verts.new((x, y, FLOOR_Z + 0.001)) for x, y in _offset_poly(poly, 0.004)]; f = bm.faces.new(vs)   # 4 mm clear of parapet / walls / column
+        if f.normal.z < 0: f.normal_flip()
+        ex = bmesh.ops.extrude_face_region(bm, geom=[f]); top = [g for g in ex['geom'] if isinstance(g, bmesh.types.BMFace)][0]
+        bmesh.ops.translate(bm, vec=(0, 0, BED_H), verts=top.verts)
+        ins = bmesh.ops.inset_region(bm, faces=[top], thickness=0.045, depth=0.0)
+        bmesh.ops.translate(bm, vec=(0, 0, -0.03), verts=top.verts)
+        nm = PFX + 'Planter bed' + ('' if bi == 0 else f' {bi + 1}')
+        me = bpy.data.meshes.new(nm); bm.to_mesh(me); bm.free(); me.materials.append(teak); me.materials.append(mulch)
+        for p in me.polygons: p.material_index = 1 if (p.normal.z > 0.9 and p.center.z < FLOOR_Z + BED_H - 0.01) else 0
+        bed = bpy.data.objects.new(nm, me); coll.objects.link(bed); parts.append(bed)
+        bev = bed.modifiers.new('bevel', 'BEVEL'); bev.width = 0.004; bev.segments = 2; bev.limit_method = 'ANGLE'
+    gaps = [(c[0] - 0.28, c[1] + 0.28) for c in cols]
     # planting: irregular drifts of 4 species (ferns re-used from the old lawn, fountain grass, mondo grass, sansevieria), all < 0.6 m
     zs = FLOOR_Z + BED_H - 0.03; rng = random.Random(11)
     ferns = [bpy.data.objects.get(PFX + f'Shrub #{n}') for n in range(172, 183)]; ferns = [q for q in ferns if q]
     grass_m = mat('V7 deck fountain grass', '#8f8a52', 0.6); mondo_m = mat('V7 deck mondo grass', '#24331c', 0.5); sans_m = mat('V7 deck sansevieria', '#3f5a2c', 0.45)
     gb = decor._B(); lb = decor._B()
     path = [(x, -5.68) for x in [1.45 + 0.0 * i for i in range(1)]]
-    x = 1.45; spots = []
+    x = 1.56; spots = []
     while x < 8.55:
-        spots.append((x, -5.66 + rng.uniform(-0.04, 0.04))); x += rng.uniform(0.30, 0.48)
+        if not any(g0 < x < g1 for g0, g1 in gaps): spots.append((x, -5.66 + rng.uniform(-0.04, 0.04)))
+        x += rng.uniform(0.30, 0.48)
     for c in ((8.85, -5.62), (9.08, -5.42), (9.22, -5.20)): spots.append(c)
     kinds = []; order = ['fern', 'grass', 'mondo', 'sans', 'grass', 'fern', 'mondo']; oi = 0
     while len(kinds) < len(spots):
@@ -655,7 +669,7 @@ def build_balustrade():
     LOG('v7 deck: glass balustrade', len(parts), 'parts along', len(RAIL) - 1, 'runs')
     return root
 
-MB_RAIL = [(1.262, -6.945), (2.435, -6.945), (2.435, -9.245), (1.262, -9.245)]      # Master Balcony frameless glass, seen from the deck
+MB_RAIL = [(1.262, -6.945), (2.435, -6.945), (2.435, -9.245), (1.87, -9.245)]      # stops at the WD-04 RCC block (x <= 1.84)      # Master Balcony frameless glass, seen from the deck
 def master_balcony_rail():
     """the Master Balcony's frameless glass (seen beside the deck) gets the deck's teak handrail on 40 mm black steel posts, so it reads
     as a finished balustrade return instead of a glass cubicle"""
@@ -742,9 +756,10 @@ def river_world(log=print):
     # so the plate seen through a balustrade or window pane is the same plate seen above it (no seam at the handrail)
     fac_in = next((l.to_socket for l in lp.outputs['Is Camera Ray'].links), None)
     if fac_in is not None:
-        bounced = M('GREATER_THAN', M('ADD', lp.outputs['Diffuse Depth'], lp.outputs['Glossy Depth']), 0.5)
-        thru = M('MULTIPLY', lp.outputs['Is Transmission Ray'], M('SUBTRACT', 1.0, bounced))
-        L(M('MAXIMUM', lp.outputs['Is Camera Ray'], thru), fac_in)
+        # view = not a diffuse / glossy / shadow ray (camera rays, and rays that only passed transparent or refractive panes)
+        bounced = M('MAXIMUM', M('MAXIMUM', lp.outputs['Is Diffuse Ray'], lp.outputs['Is Glossy Ray']), lp.outputs['Is Shadow Ray'])
+        bounced = M('MAXIMUM', bounced, M('GREATER_THAN', M('ADD', lp.outputs['Diffuse Depth'], lp.outputs['Glossy Depth']), 0.5))
+        L(M('SUBTRACT', 1.0, bounced), fac_in)
     # drop the old horizon haze chain (beige band below the horizon; nothing else reads it)
     for nm in ('Mix', 'Map Range', 'Separate XYZ', 'Texture Coordinate.001'):
         n = nt.nodes.get(nm)
