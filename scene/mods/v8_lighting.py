@@ -118,16 +118,20 @@ def fix_lights(log=print, report=None):
         k = FLAME_K if FLAME_RE.search(o.name) else WARM_K
         room = room_of(o.matrix_world.translation)
         g = gain_for(room, o.name)
+        pre = bool(getattr(ld, 'use_temperature', False)) and 1800 <= float(getattr(ld, 'temperature', 0)) <= 3000
+        if pre:        # another package (e.g. v8_linen) already set a warm blackbody: keep its colour and energy, log it
+            k = float(ld.temperature); g = 1.0
+            log(f'v8_lighting: {o.name}: already {k:.0f} K blackbody (set upstream) -> colour and energy kept')
         old = dict(energy=float(ld.energy), color=[round(float(c), 4) for c in ld.color],
                    use_temperature=bool(getattr(ld, 'use_temperature', False)), temperature=float(getattr(ld, 'temperature', 6500.0)))
         ld['v8_lighting_orig'] = json.dumps(old)
         try:
-            ld.use_temperature = True; ld.temperature = k; ld.color = (1.0, 1.0, 1.0)
+            if not pre: ld.use_temperature = True; ld.temperature = k; ld.color = (1.0, 1.0, 1.0)
         except AttributeError:                                         # very old Blender: no light temperature -> RGB of blackbody
             ld.color = (1.0, 0.418, 0.104) if k == WARM_K else (1.0, 0.26, 0.012)
         ld.energy = old['energy'] * g
         ld[TAG] = k
-        rows.append(dict(name=o.name, type=ld.type, room=room, kelvin=k, gain=round(g, 3), energy_old=old['energy'],
+        rows.append(dict(name=o.name, type=ld.type, room=room, kelvin=k, gain=round(g, 3), kept_upstream=pre, energy_old=old['energy'],
                          energy_new=round(float(ld.energy), 3), color_old=old['color'], was_temperature=old['use_temperature']))
     log(f'v8_lighting: {len(rows)} lights set to warm white')
     if report is not None: report['lights'] = rows
@@ -335,6 +339,8 @@ def fix_fittings(log=print, report=None):
     for disc in [o for o in bpy.data.objects if o.name.endswith(' – Light fixture') and o.parent is None]:
         room = disc.name[:-len(' – Light fixture')]
         if room in BEAM_ROOMS or room == 'Foyer': continue
+        if room == 'Passage & Linen' and any(o.name.startswith('v8_linen') for o in bpy.data.objects):
+            log('v8_lighting: Passage & Linen ceiling fitting is owned by v8_linen -> left alone'); continue
         name = f'{PREFIX}{room} – semi-flush fitting'
         if bpy.data.objects.get(name): continue
         bpy.context.view_layer.update()
