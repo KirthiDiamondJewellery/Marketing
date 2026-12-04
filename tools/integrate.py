@@ -376,7 +376,9 @@ def step_finish_family_retune(log):
     kinds = (('_diff_', 'Diffuse'), ('_rough_', 'Rough'), ('_nor_gl_', 'nor_gl'), ('_disp_', 'Displacement'), ('_ao_', 'AO'), ('_arm_', 'arm'))
     for m in teak:
         for nd in m.node_tree.nodes:
-            if nd.type != 'TEX_IMAGE' or nd.image is None or 'oak_veneer' not in (nd.image.name + nd.image.filepath).lower(): continue
+            if nd.type != 'TEX_IMAGE' or nd.image is None: continue
+            src_scan = (nd.image.name + nd.image.filepath).lower()
+            if 'oak_veneer' not in src_scan and 'walnut_veneer' not in src_scan: continue      # teak-named on oak / walnut scans (coordinator 19:18)
             key = next((k for tag, k in kinds if tag in nd.image.name.lower()), None)
             if key is None or key not in tm: continue
             cs = nd.image.colorspace_settings.name; old = nd.image.name
@@ -384,7 +386,7 @@ def step_finish_family_retune(log):
             try: nd.image.pack()
             except Exception: pass
             rep['repointed'].append(dict(material=m.name, old=old, new=nd.image.name)); swapped.add(m.name)
-    for m in swapped: log(f'[global] teak re-point {m}: oak_veneer scan -> teak_veneer scan')
+    for m in swapped: log(f'[global] teak re-point {m}: oak / walnut veneer scan -> teak_veneer scan')
     alb = bake_albedo(teak + brass)
     for m in teak:
         b = alb.get(m.name)
@@ -451,6 +453,7 @@ def main():
     ap.add_argument('--no-fetch', action='store_true'); ap.add_argument('--no-stage', action='store_true')
     ap.add_argument('--from', dest='frm', type=int, default=1); ap.add_argument('--to', type=int, default=0)
     ap.add_argument('--checkpoint-every', type=int, default=0)
+    ap.add_argument('--global-only', action='store_true', help='re-run only the global steps on out_blend (idempotent) and save it')
     a = ap.parse_args(sys.argv[sys.argv.index('--') + 1:] if '--' in sys.argv else sys.argv[1:])
     man = json.load(open(a.manifest)); work = os.path.expanduser(a.workdir)
     global WORKDIR; WORKDIR = work
@@ -458,6 +461,15 @@ def main():
     idir = os.path.join(work, 'out', 'integration'); rdir = os.path.join(idir, 'reports'); os.makedirs(rdir, exist_ok=True)
     ckdir = os.path.join(work, 'out', 'ckpt'); os.makedirs(ckdir, exist_ok=True)
     T0 = time.time()
+    if a.global_only:
+        bpy = _bpy(); global WORKDIR; WORKDIR = work
+        bpy.ops.wm.open_mainfile(filepath=out_blend); logp = os.path.join(idir, 'build_log.json'); B = json.load(open(logp))
+        for g in man.get('global_steps', []):
+            t = time.time()
+            try: B['global'][g] = dict(GLOBAL[g](lambda *x: print(*x, flush=True)), seconds=round(time.time() - t, 1), rerun='--global-only')
+            except Exception as e: B['global'][g] = dict(error=repr(e), traceback=traceback.format_exc()); traceback.print_exc()
+        bpy.ops.wm.save_as_mainfile(filepath=out_blend, compress=True); json.dump(B, open(logp, 'w'), indent=1, ensure_ascii=False)
+        print(f'[integrate] global-only done in {time.time() - T0:.0f}s -> {out_blend}', flush=True); return
     missing = [n for n in ('numpy', 'scipy', 'PIL', 'cv2') if importlib.util.find_spec(n) is None]
     if missing:      # v8_baths (scipy.ndimage), nursery / decor (PIL) import these lazily and would silently skip work
         sys.exit(f'missing Python modules {missing}: python3.13 -m pip install scipy pillow opencv-python-headless')
