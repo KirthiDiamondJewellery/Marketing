@@ -34,8 +34,9 @@ STONE_ROOM_WORDS = ('bath', 'powder', 'wet kitchen')
 OUTDOOR_WORDS = ('deck', 'balcony', 'terrace', 'garden')
 TILED_WORDS = ('marble', 'stone wall', 'tile', 'zellige', 'brick', 'cladding', 'panorama', 'terrazzo', 'mosaic')
 NON_BLOCKERS = ('rug', 'carpet', 'dhurrie', 'durrie', 'mat ')
-JOINERY_WORDS = ('kitchen fitout', 'wardrobe', 'vanity', 'linen', 'cupboard', 'almirah', 'bar ', 'bar unit', 'tv unit', 'kitchen –',
-                 'counter', 'cabinet', 'plinth', 'shower', 'bathtub', 'bath tub')
+JOINERY_WORDS = ('kitchen fitout', 'wardrobe', 'vanity', 'linen', 'cupboard', 'almirah', 'bar unit', 'wall bar', 'tv unit', 'built-in',
+                 'counter', 'cabinet', 'plinth', 'shower', 'bathtub', 'bath tub', 'pantry', 'tall unit', 'base unit', 'joinery', 'niche')
+CLEAR_JOINERY = 0.0005  # boards butt into joinery side panels
 JOINERY_REACH = 0.07   # built-in joinery standing up to 7 cm off the wall still stops the skirting (no hidden boards behind it)
 HERE = os.path.dirname(os.path.abspath(__file__))
 
@@ -239,7 +240,8 @@ def _blockers(dg, skip_names):
         lo = Vector((min(v.x for v in bb), min(v.y for v in bb), min(v.z for v in bb)))
         hi = Vector((max(v.x for v in bb), max(v.y for v in bb), max(v.z for v in bb)))
         if lo.z > 0.2: continue
-        B.append(dict(name=nm, lo=lo, hi=hi, ob=ob, M=M, verts=None, polys=None, joinery=any(w in low for w in JOINERY_WORDS)))
+        own = low.split(' – ', 1)[1] if ' – ' in low else low          # judge by the object's own name, not its room prefix
+        B.append(dict(name=nm, lo=lo, hi=hi, ob=ob, M=M, verts=None, polys=None, joinery=any(w in own for w in JOINERY_WORDS)))
     return B
 
 
@@ -295,7 +297,8 @@ def _cut_by_blockers(run, B, spec, hits):
                 u = d.x * q.x + d.y * q.y
                 umin = u if umin is None else min(umin, u); umax = u if umax is None else max(umax, u)
         if umin is None or umax < run['u0'] - 0.01 or umin > run['u1'] + 0.01: continue
-        before = run['segs']; run['segs'] = _subtract(run['segs'], umin - CLEAR, umax + CLEAR)
+        cl = CLEAR_JOINERY if b['joinery'] else CLEAR
+        before = run['segs']; run['segs'] = _subtract(run['segs'], umin - cl, umax + cl)
         if run['segs'] != before: hits.setdefault(run['room'], set()).add(b['name'])
 
 
@@ -357,9 +360,14 @@ def _profile(spec):
 
 
 def _build(name, pieces, spec, material):
-    bm = bmesh.new(); uvl = bm.loops.layers.uv.new('UVMap')
+    """one mesh per room: every piece is a closed extrusion of the profile between its two (mitred or square) end cuts,
+    with 2 mm micro bevels on every visible edge, a world-length UV and a per-board random 'v8_var' (face attribute)."""
+    import random
+    rnd = random.Random(hash(name) & 0xffff)
     prof = _profile(spec); k = len(prof)
+    out = bmesh.new()
     for pc in pieces:
+        bm = bmesh.new()
         n, d, off, z0 = pc['n'], pc['d'], pc['off'], pc['z0']
         rings = []
         for e in (0, 1):
@@ -371,37 +379,93 @@ def _build(name, pieces, spec, material):
                 ring.append(bm.verts.new((p2.x, p2.y, z0 + zz)))
             rings.append(ring)
         A, Bv = rings
-        faces = []
         for i in range(k):
             j = (i + 1) % k
-            faces.append(bm.faces.new((A[i], A[j], Bv[j], Bv[i])))
-        faces.append(bm.faces.new(A[::-1])); faces.append(bm.faces.new(Bv))
-        for f in faces:
-            for l in f.loops:
-                co = Vector((l.vert.co.x, l.vert.co.y)); l[uvl].uv = (d.dot(co), l.vert.co.z - z0 + n.dot(co) - off)
-    bmesh.ops.recalc_face_normals(bm, faces=bm.faces[:])
-    me = bpy.data.meshes.new(name); bm.to_mesh(me); bm.free()
+            bm.faces.new((A[i], A[j], Bv[j], Bv[i]))
+        bm.faces.new(A[::-1]); bm.faces.new(Bv)
+        bmesh.ops.recalc_face_normals(bm, faces=bm.faces[:])
+        # micro bevel: every edge not lying in the wall-side plane or on the floor
+        edges = []
+        for ed in bm.edges:
+            mids = [(n.dot(Vector((v.co.x, v.co.y))) - off - GAP_WALL, v.co.z - z0) for v in ed.verts]
+            if all(abs(m[0]) < 1e-4 for m in mids) or all(abs(m[1]) < 1e-4 for m in mids): continue
+            if len(ed.link_faces) == 2 and ed.calc_face_angle(0) > 0.35: edges.append(ed)
+        if edges:
+            bmesh.ops.bevel(bm, geom=edges, offset=0.002, segments=2, profile=0.5, affect='EDGES', clamp_overlap=True)
+        var = rnd.random()
+        me_t = bpy.data.meshes.new('tmp'); bm.to_mesh(me_t); bm.free()
+        nf0 = len(out.faces); out.from_mesh(me_t); bpy.data.meshes.remove(me_t)
+        lay = out.faces.layers.float.get('v8_var') or out.faces.layers.float.new('v8_var')
+        out.faces.ensure_lookup_table()
+        for f in out.faces[nf0:]: f[lay] = var
+    uvl = out.loops.layers.uv.get('UVMap') or out.loops.layers.uv.new('UVMap')
+    for f in out.faces:
+        nx, ny = f.normal.x, f.normal.y
+        for l in f.loops:
+            co = l.vert.co
+            # length along the board (dominant horizontal axis) x height
+            l[uvl].uv = ((co.x if abs(ny) >= abs(nx) else co.y), co.z)
+    for f in out.faces: f.smooth = False
+    me = bpy.data.meshes.new(name); out.to_mesh(me); out.free()
     if material: me.materials.append(material)
     o = bpy.data.objects.new(name, me); bpy.context.scene.collection.objects.link(o)
     o['v8_pkg'] = 'skirting'
     return o
 
 
+def _vary(src, name, value=(0.88, 1.06), hue=0.012, rough=None):
+    """copy of a material whose base colour is varied per board by the face attribute 'v8_var' (value and slight hue),
+    optionally re-tuned in roughness (satin)"""
+    m = bpy.data.materials.get(name)
+    if m: return m
+    m = src.copy(); m.name = name
+    nt = m.node_tree; p = next((x for x in nt.nodes if x.type == 'BSDF_PRINCIPLED'), None)
+    if p is None: return m
+    bc = p.inputs['Base Color']
+    at = nt.nodes.new('ShaderNodeAttribute'); at.attribute_type = 'GEOMETRY'; at.attribute_name = 'v8_var'
+    hs = nt.nodes.new('ShaderNodeHueSaturation')
+    mv = nt.nodes.new('ShaderNodeMapRange'); mv.inputs['To Min'].default_value = value[0]; mv.inputs['To Max'].default_value = value[1]
+    mh = nt.nodes.new('ShaderNodeMapRange'); mh.inputs['To Min'].default_value = 0.5 - hue; mh.inputs['To Max'].default_value = 0.5 + hue
+    nt.links.new(at.outputs['Fac'], mv.inputs['Value']); nt.links.new(at.outputs['Fac'], mh.inputs['Value'])
+    nt.links.new(mv.outputs['Result'], hs.inputs['Value']); nt.links.new(mh.outputs['Result'], hs.inputs['Hue'])
+    if bc.links:
+        nt.links.new(bc.links[0].from_socket, hs.inputs['Color'])
+    else:
+        hs.inputs['Color'].default_value = bc.default_value
+    nt.links.new(hs.outputs['Color'], bc)
+    if rough is not None:
+        r = p.inputs['Roughness']
+        if r.links:
+            mr = nt.nodes.new('ShaderNodeMapRange'); mr.inputs['To Min'].default_value = rough[0]; mr.inputs['To Max'].default_value = rough[1]
+            nt.links.new(r.links[0].from_socket, mr.inputs['Value']); nt.links.new(mr.outputs['Result'], r)
+        else:
+            r.default_value = sum(rough) / 2
+    return m
+
+
 def _timber_material():
-    for nm in ('Master teak', 'Door teak', 'Kitchen teak', 'Kitchen walnut'):
-        m = bpy.data.materials.get(nm)
-        if m: return m
+    """old teak (#8a5a30-#6b4423), satin, board-to-board variation; built from the scene's teak veneer so it matches the
+    master-suite skirting and the door joinery"""
     m = bpy.data.materials.get(PKG + ' teak')
     if m: return m
+    for nm in ('Master teak', 'Door teak', 'Kitchen teak'):
+        src = bpy.data.materials.get(nm)
+        if src: return _vary(src, PKG + ' teak', value=(0.84, 1.0), hue=0.01, rough=(0.38, 0.55))
     m = bpy.data.materials.new(PKG + ' teak'); m.use_nodes = True
     nt = m.node_tree; p = next(n for n in nt.nodes if n.type == 'BSDF_PRINCIPLED')
     p.inputs['Roughness'].default_value = 0.45
     tc = nt.nodes.new('ShaderNodeTexCoord'); mp = nt.nodes.new('ShaderNodeMapping'); mp.inputs['Scale'].default_value = (1.0, 1.0, 40.0)
     w = nt.nodes.new('ShaderNodeTexWave'); w.inputs['Scale'].default_value = 3.0; w.inputs['Distortion'].default_value = 6.0
-    cr = nt.nodes.new('ShaderNodeValToRGB'); cr.color_ramp.elements[0].color = (0.16, 0.075, 0.03, 1); cr.color_ramp.elements[1].color = (0.30, 0.15, 0.065, 1)
+    cr = nt.nodes.new('ShaderNodeValToRGB'); cr.color_ramp.elements[0].color = (0.11, 0.055, 0.022, 1); cr.color_ramp.elements[1].color = (0.25, 0.10, 0.03, 1)
     nt.links.new(tc.outputs['Object'], mp.inputs['Vector']); nt.links.new(mp.outputs['Vector'], w.inputs['Vector'])
     nt.links.new(w.outputs['Fac'], cr.inputs['Fac']); nt.links.new(cr.outputs['Color'], p.inputs['Base Color'])
     return m
+
+
+def _stone_material(floor_mat):
+    """the room's own floor material with a gentle per-piece variation (honed stone skirting)"""
+    if floor_mat is None: return None
+    return _vary(floor_mat, PKG + ' ' + floor_mat.name, value=(0.94, 1.03), hue=0.004)
 
 
 # ------------------------------------------------------------------------------------------------ audit #10: existing skirting across doorways
@@ -546,7 +610,7 @@ def apply(report_path=None):
         if spec['kind'] == 'timber':
             m = tim; nm = f'{PKG} {rn} – teak skirting'
         else:
-            m = R[rn]['mat'] or bpy.data.materials.get('Baths sand plaster') or tim; nm = f'{PKG} {rn} – stone skirting'
+            m = _stone_material(R[rn]['mat']) or bpy.data.materials.get('Baths sand plaster') or tim; nm = f'{PKG} {rn} – stone skirting'
         o = _build(nm, ps, spec, m)
         report['created'].append(o.name)
         report['length_m'][rn] = round(sum(pc['b'] - pc['a'] for pc in ps), 2)
