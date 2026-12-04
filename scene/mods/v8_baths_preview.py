@@ -13,7 +13,7 @@ VIEWS = {   # name: (camera xyz, look-at xy, lens mm, vertical shift) - eye heig
     'powder_door':       ((-4.95, 4.40, 1.4), (-3.57, 3.55), 24, -0.40),
     'powder_pier':       ((-4.21, 3.26, 1.5), (-4.21, 4.69), 24, -0.03),
     'powder_shelf':      ((-3.92, 4.45, 1.5), (-4.85, 3.17), 24, -0.06),
-    'master_vanity':     ((-5.75, -6.20, 1.5), (-7.87, -6.20), 24, -0.06),
+    'master_vanity':     ((-5.75, -6.20, 1.5), (-7.87, -6.20), 24, -0.10),
     'master_shower':     ((-6.30, -5.55, 1.5), (-6.30, -7.81), 24, -0.03),
     'master_mosaic':     ((-6.44, -7.35, 1.5), (-6.44, -5.46), 24, 0.17),
     'master_wide':       ((-7.20, -6.50, 1.5), (-5.40, -5.46), 24, 0.04),
@@ -46,6 +46,10 @@ def main(a):
             try: o.data.use_temperature = True; o.data.temperature = 2700.0; o.data.color = (1.0, 1.0, 1.0)
             except Exception: o.data.color = (1.0, 0.62, 0.32)
     sc.render.image_settings.file_format = 'JPEG'; sc.render.image_settings.quality = 90
+    # external: the wallfix walk-in dressing set (arched mirror + sconces outside the master bath door) is removed by the A2b walk-in
+    # package in the final build - hidden in this preview chain only
+    for o in bpy.data.objects:
+        if 'Master Walk-in – dressing' in o.name or 'Master Walk-in – mirror sconce' in o.name: o.hide_render = True
     cd = bpy.data.cameras.new('v8 preview cam'); cam = bpy.data.objects.new('v8 preview cam', cd); sc.collection.objects.link(cam); sc.camera = cam
     cd.sensor_width = 36; cd.clip_start = 0.05
     os.makedirs(outd, exist_ok=True)

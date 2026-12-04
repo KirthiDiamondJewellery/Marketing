@@ -571,10 +571,11 @@ def m_print(name, base, ink, kind='bagru', ink2=None, scale=0.05):
     return m
 
 PAL = {   # per-room clash: two hero colours, each used at least twice in the room (STYLE.md COLOUR)
-    'Bathroom 1': ('#d81b72', '#4f9a3a'),        # rani pink + leaf green
-    'Bathroom 2': ('#14608f', '#f09a1a'),        # peacock blue + saffron
-    'Bathroom 3': ('#d6a31c', '#0f6f74'),        # mustard + teal
-    'Powder Room': ('#2f3f8f', '#d6a31c'),       # indigo + mustard
+    # r5: warm accents re-chosen as TRUE colours that survive the 2700 K lamps (turmeric #e2b01e, marigold #f5a623, bluer rani #e0218a)
+    'Bathroom 1': ('#e0218a', '#4f9a3a'),        # rani pink + leaf green
+    'Bathroom 2': ('#14608f', '#f5a623'),        # peacock blue + saffron
+    'Bathroom 3': ('#e2b01e', '#0f6f74'),        # mustard + teal
+    'Powder Room': ('#2f3f8f', '#e2b01e'),       # indigo + mustard
     'Master Bathroom': ('#b5472a', '#c2185b'),   # rust + fuchsia
 }
 
@@ -970,7 +971,7 @@ def shelves():
         if jc: add(s, 'Bathroom 1', _strands(PFX + 'Bathroom 1 – rhipsalis', (jc[0].x, jc[0].y, jc[2].z - 0.005), 46, 0.40, C.mat(PFX + 'rhipsalis', '#6b9440', 0.55, Sheen_Weight=0.2), seed=7,
                                             spread=0.15, bias=s.matrix_world.to_euler().z - math.pi / 2))
         so = _o(f'{s.name} soap')
-        if so: so.data.materials[0] = m_glass_col(PFX + 'rani pink glass', '#d81b72', 0.05)
+        if so: so.data.materials[0] = m_glass_col(PFX + 'rani pink glass', '#e0218a', 0.05)
     s = None
     if s:
         jc = pos(s, 'jar'); _clear_items(s, ('pothos', 'water', 'jar', 'jar collar'))
@@ -1254,6 +1255,55 @@ def _handle_clearance(pre):
             if r[0] is not None: best = min(best, r[3])
     return best
 
+def m_arch_glass():
+    """r5: thin architectural low-iron glass - no refraction (no ghost louvre / rain head, no green slab): Transparent mixed with a
+    Fresnel glossy (IOR 1.5, R 0.02) and a faint #e8efe8 tint"""
+    name = PFX + 'low-iron glass thin'
+    m = bpy.data.materials.get(name)
+    if m: return m
+    m = bpy.data.materials.new(name); m.use_nodes = True; nt = m.node_tree; nt.nodes.clear(); L = nt.links.new
+    out = nt.nodes.new('ShaderNodeOutputMaterial'); mix = nt.nodes.new('ShaderNodeMixShader'); fr = nt.nodes.new('ShaderNodeFresnel'); fr.inputs['IOR'].default_value = 1.5
+    tr = nt.nodes.new('ShaderNodeBsdfTransparent'); tr.inputs['Color'].default_value = (*C.col('#e8efe8'), 1)
+    gl = nt.nodes.new('ShaderNodeBsdfGlossy'); gl.inputs['Roughness'].default_value = 0.02
+    k = nt.nodes.new('ShaderNodeMath'); k.operation = 'MULTIPLY'; k.inputs[1].default_value = 0.35   # low-reflection coat: no mirror slab at grazing view
+    L(fr.outputs[0], k.inputs[0]); L(k.outputs[0], mix.inputs[0]); L(tr.outputs[0], mix.inputs[1]); L(gl.outputs[0], mix.inputs[2]); L(mix.outputs[0], out.inputs['Surface'])
+    try: m.blend_method = 'BLEND'
+    except Exception: pass
+    return m
+
+def glass5():
+    """r5 HIGH: shower screens render as warped near-black green slabs (refraction through a thick transmissive box) -> thin low-iron glass"""
+    g = m_arch_glass(); n = 0
+    for o in bpy.data.objects:
+        if o.type != 'MESH' or not any(k in o.name for k in ('Master Bathroom', 'Bathroom 1', 'Bathroom 2', 'Bathroom 3')): continue
+        if not any(k in o.name.lower() for k in ('screen glass', 'return glass', 'shower glass', 'screen panel')): continue
+        for i, mm in enumerate(o.data.materials):
+            if mm and ('glass' in mm.name.lower() or 'pane' in mm.name.lower()) and 'mirror' not in mm.name.lower(): o.data.materials[i] = g; n += 1
+    REP['changed'].append(f'r5: {n} shower-screen glass slots -> thin low-iron architectural glass (no refraction ghosts)')
+
+def master5():
+    """r5 mediums: no verde on the light housings (cove ledges / lips -> antique brass), master vanity carcass in old teak,
+    mosaic wash 40 % dimmer (pads read verde, not mint)"""
+    ab = antique_brass(); ot = old_teak(); n = 0
+    for o in bpy.data.objects:
+        if o.type == 'MESH' and o.name.startswith(PFX + 'Master Bathroom – cove l'):
+            for i, mm in enumerate(o.data.materials):
+                if mm and 'verde' in mm.name: o.data.materials[i] = ab; n += 1
+    car = _o('Master Bathroom – walnut vanity carcass')
+    if car:
+        for i, mm in enumerate(car.data.materials):
+            if mm and ('walnut' in mm.name.lower() or 'wood' in mm.name.lower()): car.data.materials[i] = ot
+    k = 0
+    for o in bpy.data.objects:
+        if o.type == 'MESH' and 'Master Bathroom' in o.name and ('mosaic LED' in o.name or 'smalti LED' in o.name) and o.data.materials and o.data.materials[0]:
+            dim = o.data.materials[0].copy(); dim.name = PFX + 'mosaic LED dim'
+            for q in dim.node_tree.nodes:
+                if q.type == 'BSDF_PRINCIPLED': q.inputs['Emission Strength'].default_value *= 0.6
+            o.data.materials[0] = dim; k += 1
+    for o in bpy.data.objects:
+        if o.type == 'LIGHT' and 'Master Bathroom' in o.name and ('mosaic' in o.name or 'smalti' in o.name): o.data.energy *= 0.6; k += 1
+    REP['changed'].append(f'r5: master light housings ({n} slots) antique brass, vanity carcass old teak, mosaic wash x0.6 ({k} emitters)')
+
 def lighting5():
     """integration r4: every bath LED strip / downlight lens emits a 2700 K blackbody (was #ffc58a, ~2000 K); v8_lighting owns no bath coves"""
     n = 0
@@ -1388,14 +1438,15 @@ def m_verde2(name, tw, th, joint, rough):
     else:
         vec = VB._wpos(nt); jm = edge = None
     mp = _N(nt, 'Mapping'); mp.inputs['Rotation'].default_value = (0.0, 0.0, math.radians(35)); L(vec, mp.inputs['Vector']); vec = mp.outputs[0]
-    cl = _noise(nt, vec, 1.3, 6.0, 0.62, 0.6)
-    c = _ramp(nt, cl, [(0.3, col('#36604b')), (0.5, col('#3f6b55')), (0.72, col('#4a7560')), (0.9, col('#55806a'))])
+    # r5: large cloudy pools (#2f5443) and calm drifts (#5a8068) around the #3f6b55-#4a7560 body - lower overall chroma, fewer veins
+    cl = _noise(nt, vec, 0.45, 4.0, 0.55, 0.5)
+    c = _ramp(nt, cl, [(0.25, col('#2f5443')), (0.45, col('#3f6b55')), (0.66, col('#4a7560')), (0.86, col('#5a8068'))])
     # thin veins: ridged noise on a slightly warped space, two scales; width small so veins are a few mm
     n1 = _noise(nt, vec, 0.9, 8.0, 0.6, 0.9); r1 = _math(nt, 'ABSOLUTE', _math(nt, 'SUBTRACT', n1, 0.5)); v1 = _math(nt, 'SMOOTHSTEP', 0.006, 0.0, r1)
     n2 = _noise(nt, VB._vadd(nt, vec, (5.0, 2.0, 7.0)), 2.6, 8.0, 0.6, 0.7); r2 = _math(nt, 'ABSOLUTE', _math(nt, 'SUBTRACT', n2, 0.5)); v2 = _math(nt, 'SMOOTHSTEP', 0.004, 0.0, r2)
     gate = _math(nt, 'SMOOTHSTEP', 0.35, 0.65, _noise(nt, VB._vadd(nt, vec, (9.0, 1.0, 4.0)), 0.8, 2.0))   # veins fade in and out along their length
     c = _mixc(nt, _math(nt, 'MULTIPLY', v1, _math(nt, 'MULTIPLY_ADD', gate, 0.6, 0.35)), c, col('#e6dcc4'))
-    c = _mixc(nt, _math(nt, 'MULTIPLY', v2, 0.45), c, col('#b8c4a8'))
+    c = _mixc(nt, _math(nt, 'MULTIPLY', v2, 0.18), c, col('#b8c4a8'))
     if jm is not None: c = _mixc(nt, jm, c, col('#d8d0bc'))
     L(c, p.inputs['Base Color'])
     rr = _math(nt, 'MULTIPLY_ADD', _noise(nt, vec, 4.0, 3.0), 0.15, rough - 0.07)
@@ -1425,7 +1476,7 @@ def master4():
     REP['changed'].append('r3: master shower = one straight fixed panel from the S wall (x -6.95) on a wall stabiliser bar; long screen + angled corner removed (walk-in)')
     # verde v7 (no stretch, no mirror, one joint per wall)
     wall_m = m_verde2(PFX + 'verde marble v7', 1.43, 3.0, 0.0015, 0.2); floor_m = m_verde2(PFX + 'verde marble honed v7', 0.6, 0.6, 0.0018, 0.34)
-    slab_m = m_verde2(PFX + 'verde slab v7', 0.0, 0.0, 0.0, 0.22)
+    slab_m = m_verde2(PFX + 'verde slab v7', 0.0, 0.0, 0.0, 0.35)      # r5: honed
     w = _o('Walls'); n = 0
     olds = [mm for mm in bpy.data.materials if mm.name.startswith(PFX + 'verde') and not mm.name.endswith('v7')]
     sw = {}
@@ -1532,7 +1583,7 @@ def mirrors4():
     VB._put(rt, rect, 'W', 2.58, z=1.22, off=t); _adopt(rt, room)
     dish = VB._rev(PFX + f'{room} – terracotta soap dish', [(0.0, 0.0), (0.05, 0.0), (0.062, 0.014), (0.064, 0.02), (0.056, 0.02), (0.045, 0.009), (0.0, 0.009)],
                    bpy.data.materials.get('Kitchen v7 terracotta') or C.add_bump(C.mat(PFX + 'terracotta', '#b9663f', 0.88), 260.0, 0.35, 0.0012), 40)
-    soap = C.box(PFX + f'{room} – soap bar', (0.07, 0.045, 0.022), (0, 0, 0.02), C.mat(PFX + 'soap mustard', '#d6a31c', 0.55, Subsurface_Weight=0.2), bevel=0.009, segments=4)
+    soap = C.box(PFX + f'{room} – soap bar', (0.07, 0.045, 0.022), (0, 0, 0.02), C.mat(PFX + 'soap mustard', '#e2b01e', 0.55, Subsurface_Weight=0.2), bevel=0.009, segments=4)
     r = _root(PFX + f'{room} – soap dish', [dish, soap]); r.location = (4.80, 1.74, 0.84); _adopt(r, room)
     REP['changed'].append('r3: Bath 3 vanity language: brick wall, arched old-teak mirror, brass cylinder sconces, travertine vessel, mustard ring towel, terracotta dish')
 
@@ -1680,7 +1731,7 @@ def apply(log=print):
     sc = bpy.context.scene
     if sc.get(FLAG):
         log('v8_baths: already applied to this file, nothing to do'); return REP
-    for fn in (bathroom1, bathroom2, bathroom3, powder, master, finishing, metals, textiles, shelves, details, ledges, towels3, vanities3, bath2_vent3, powder_skirting3, screens4, opal4, master4, louvres4, mirrors4, colour4, powder4, details4, brick_disp4, doors4, lighting5, teak5):
+    for fn in (bathroom1, bathroom2, bathroom3, powder, master, finishing, metals, textiles, shelves, details, ledges, towels3, vanities3, bath2_vent3, powder_skirting3, screens4, opal4, master4, louvres4, mirrors4, colour4, powder4, details4, brick_disp4, doors4, lighting5, teak5, glass5, master5):
         try: fn()
         except Exception as e:
             import traceback; traceback.print_exc(); _skip(f'{fn.__name__}: {e!r}')
