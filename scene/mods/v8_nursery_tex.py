@@ -285,12 +285,12 @@ def rug(out, w_m=2.5, d_m=2.0, px=420):
     im = Image.new('RGB', (W, H), (236, 229, 212)); d = ImageDraw.Draw(im, 'RGBA'); s = px * SS
     sage, sage2, ochre, ink = (163, 179, 155), (128, 146, 120), (201, 162, 74), (120, 112, 96)
     for side in (0, 1):                      # stripe bands near both ends (warp runs along x)
-        for (x0, wdt, col) in ((0.04, 0.12, (52, 70, 122)), (0.18, 0.03, ochre), (0.225, 0.012, sage2), (0.255, 0.03, ochre), (0.30, 0.05, (52, 70, 122))):
+        for (x0, wdt, col) in ((0.04, 0.12, (11, 38, 128)), (0.18, 0.03, (211, 154, 53)), (0.225, 0.018, (32, 110, 120)), (0.262, 0.03, (211, 154, 53)), (0.31, 0.05, (11, 38, 128))):
             a0 = x0 * s if side == 0 else W - (x0 + wdt) * s
             d.rectangle([a0, 0, a0 + wdt * s, H], fill=col + (255,))
     for side in (0, 1):                      # indigo + ochre border along the long edges too
         b0 = 0.04 * s if side == 0 else H - 0.10 * s
-        d.rectangle([0, b0, W, b0 + 0.06 * s], fill=(52, 70, 122, 255)); d.rectangle([0, b0 + (0.075 if side == 0 else -0.025) * s, W, b0 + (0.09 if side == 0 else -0.01) * s], fill=ochre + (255,))
+        d.rectangle([0, b0, W, b0 + 0.06 * s], fill=(11, 38, 128, 255)); d.rectangle([0, b0 + (0.075 if side == 0 else -0.025) * s, W, b0 + (0.09 if side == 0 else -0.01) * s], fill=(211, 154, 53, 255))
     for k in range(int((w_m - 0.8) / 0.16)):                 # buti grid
         for j in range(1, int((d_m - 0.2) / 0.16) - 1):
             x = (0.40 + k * 0.16 + (0.08 if j % 2 else 0)) * s; y = (0.12 + j * 0.16) * s
@@ -306,23 +306,53 @@ def rug(out, w_m=2.5, d_m=2.0, px=420):
     im.save(out, optimize=True); print('rug', out, im.size)
 
 
-def blockprint(out, n=512):
-    """indigo hand-block print tile (one repeat = 0.12 m): ochre buti with small sage-white dots on indigo"""
-    rnd = random.Random(2); im = Image.new('RGB', (n * SS, n * SS), (47, 64, 104)); d = ImageDraw.Draw(im, 'RGBA'); s = n * SS
-    for (cx, cy) in ((0.25, 0.25), (0.75, 0.75)):
-        x, y = cx * s, cy * s; r = 0.09 * s
+def blockprint(out, n=1024):
+    """indigo Bagru/dabu hand-block print tile (one repeat = 0.09 m): dense ochre 6-petal flowers with cream centres, cream leaf
+    sprigs and dot clusters; layers printed with slight misregistration, ink bleed and uneven take-up; fine cotton weave"""
+    rnd = random.Random(2); S2 = n * SS; INDG = (11, 38, 128); OCH = (201, 150, 52); CRM = (234, 222, 194)
+    base = Image.new('RGB', (S2, S2), INDG)
+    def layer(draw_fn, col, off):
+        L = Image.new('L', (S2, S2), 0); d = ImageDraw.Draw(L); draw_fn(d, off)
+        L = L.filter(ImageFilter.GaussianBlur(2.2 * SS))                                    # ink bleed
+        a = np.asarray(L).astype(np.float32) / 255; rng = np.random.default_rng(len(col) + off[0] + 7)
+        nz = np.asarray(Image.fromarray((rng.random((S2 // 6, S2 // 6)) * 255).astype(np.uint8)).resize((S2, S2), Image.BICUBIC)).astype(np.float32) / 255
+        take = np.clip((a - 0.5 + 0.32 * (nz - 0.5)) / 0.12, 0, 1)                                   # rough hand-printed edge
+        take *= np.clip(0.80 + 0.3 * rng.random(a.shape), 0, 1) * (rng.random(a.shape) > 0.015)      # uneven take-up, pinholes
+        return take, col
+    def wrap(d, f, x, y, *args):                       # draw a motif and its wrapped copies so the tile repeats seamlessly
+        for dx in (-S2, 0, S2):
+            for dy in (-S2, 0, S2): f(d, x + dx, y + dy, *args)
+    def flower(d, x, y, r):
         for p in range(6):
-            a = p * math.pi / 3 + rnd.uniform(-0.05, 0.05)
-            d.ellipse([x + r * math.cos(a) - r * 0.5, y + r * math.sin(a) - r * 0.5, x + r * math.cos(a) + r * 0.5, y + r * math.sin(a) + r * 0.5], fill=(201, 162, 74, 235))
-        d.ellipse([x - r * 0.45, y - r * 0.45, x + r * 0.45, y + r * 0.45], fill=(47, 64, 104, 255)); d.ellipse([x - r * 0.2, y - r * 0.2, x + r * 0.2, y + r * 0.2], fill=(201, 162, 74, 255))
-    for (cx, cy) in ((0.75, 0.25), (0.25, 0.75)):
+            a = p * math.pi / 3; d.ellipse([x + r * math.cos(a) - r * 0.55, y + r * math.sin(a) - r * 0.55, x + r * math.cos(a) + r * 0.55, y + r * math.sin(a) + r * 0.55], fill=255)
+    def centre(d, x, y, r): d.ellipse([x - r * 0.42, y - r * 0.42, x + r * 0.42, y + r * 0.42], fill=255)
+    def sprig(d, x, y, r, a0):
+        pts = [(x + 2.4 * r * t * math.cos(a0) + 0.4 * r * math.sin(t * 3) * math.sin(a0), y + 2.4 * r * t * math.sin(a0) - 0.4 * r * math.sin(t * 3) * math.cos(a0)) for t in [i / 10 for i in range(11)]]
+        d.line(pts, fill=255, width=max(2, int(r * 0.16)))
+        for j, k in ((3, 1), (5, -1), (7, 1), (9, -1)):
+            px, py = pts[j]; a = a0 + k * 0.9; lx, ly = px + 0.55 * r * math.cos(a), py + 0.55 * r * math.sin(a)
+            d.polygon([(px, py), (lx + 0.22 * r * math.cos(a + 1.57), ly + 0.22 * r * math.sin(a + 1.57)), (px + 1.0 * r * math.cos(a), py + 1.0 * r * math.sin(a)), (lx - 0.22 * r * math.cos(a + 1.57), ly - 0.22 * r * math.sin(a + 1.57))], fill=255)
+    def dots(d, x, y, r):
         for p in range(4):
-            a = p * math.pi / 2 + math.pi / 4; x, y = cx * s + 0.04 * s * math.cos(a), cy * s + 0.04 * s * math.sin(a)
-            d.ellipse([x - 0.012 * s, y - 0.012 * s, x + 0.012 * s, y + 0.012 * s], fill=(226, 222, 204, 220))
-    a = np.asarray(im).astype(np.float32); rng = np.random.default_rng(4); a *= (1 + 0.06 * rng.normal(0, 1, a.shape[:2]))[..., None]
-    Image.fromarray(np.clip(a, 0, 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(1.2)).resize((n, n), Image.LANCZOS).save(out, optimize=True); print('blockprint', out)
+            a = p * math.pi / 2 + math.pi / 4; d.ellipse([x + r * math.cos(a) - r * 0.28, y + r * math.sin(a) - r * 0.28, x + r * math.cos(a) + r * 0.28, y + r * math.sin(a) + r * 0.28], fill=255)
+    fl = [(0.25, 0.25, 0.085), (0.75, 0.75, 0.085), (0.75, 0.25, 0.06), (0.25, 0.75, 0.06), (0.0, 0.0, 0.045), (0.5, 0.5, 0.045)]
+    ochre = layer(lambda d, o: [wrap(d, flower, (fx * S2) + o[0], (fy * S2) + o[1], r * S2) for fx, fy, r in fl], OCH, (rnd.randint(4, 9) * SS, rnd.randint(-6, 6) * SS))
+    def veins(d, x, y, r):
+        for p in range(6):
+            a = p * math.pi / 3; d.line([(x + r * 0.45 * math.cos(a), y + r * 0.45 * math.sin(a)), (x + r * 1.25 * math.cos(a), y + r * 1.25 * math.sin(a))], fill=255, width=max(2, int(r * 0.09)))
+        d.ellipse([x - r * 1.62, y - r * 1.62, x + r * 1.62, y + r * 1.62], outline=255, width=max(2, int(r * 0.07)))
+    outline = layer(lambda d, o: [wrap(d, veins, (fx * S2) + o[0], (fy * S2) + o[1], r * S2) for fx, fy, r in fl], (8, 26, 92), (0, 0))
+    cream = layer(lambda d, o: ([wrap(d, centre, (fx * S2) + o[0], (fy * S2) + o[1], r * S2) for fx, fy, r in fl] +
+                                [wrap(d, sprig, (sx * S2) + o[0], (sy * S2) + o[1], 0.04 * S2, a) for sx, sy, a in ((0.5, 0.15, 0.8), (0.0, 0.62, 3.9), (0.5, 0.88, 2.4), (0.0, 0.38, -0.8), (0.62, 0.0, 1.9), (0.38, 0.5, -2.2))] +
+                                [wrap(d, dots, (sx * S2) + o[0], (sy * S2) + o[1], 0.022 * S2) for sx, sy in ((0.5, 0.32), (0.12, 0.5), (0.88, 0.5), (0.5, 0.68), (0.12, 0.12), (0.88, 0.88))]), CRM, (0, 0))
+    a = np.asarray(base).astype(np.float32)
+    for take, col in (ochre, outline, cream): a = a * (1 - take[..., None]) + np.array(col, np.float32) * take[..., None]
+    rng = np.random.default_rng(4); yy, xx = np.mgrid[0:S2, 0:S2]
+    weave = 1 + 0.05 * np.sin(xx * 2 * np.pi / (3.2 * SS)) * np.sin(yy * 2 * np.pi / (3.2 * SS)) + 0.05 * rng.normal(0, 1, (S2, S2))
+    a *= weave[..., None]
+    Image.fromarray(np.clip(a, 0, 255).astype(np.uint8)).resize((n, n), Image.LANCZOS).save(out, optimize=True); print('blockprint', out)
 
 
 if __name__ == '__main__':
     od = sys.argv[1] if len(sys.argv) > 1 else os.path.dirname(os.path.abspath(__file__))
-    rug(os.path.join(od, 'v8_nursery_rug.png'), 2.95, 2.0); blockprint(os.path.join(od, 'v8_nursery_blockprint.png'))
+    rug(os.path.join(od, 'v8_nursery_rug.png'), 2.95, 2.30); blockprint(os.path.join(od, 'v8_nursery_blockprint.png'))
