@@ -21,7 +21,7 @@ cam.data.sensor_width = 36; cam.data.clip_start = 0.05
 VIEWS = {   # (camera, look-at, lens mm, shift_y): level cameras (straight verticals), 1.45-1.55 m eye height, 24 mm
     'door_view':      ((-4.35, 0.78, 1.50), (-6.2, 3.3), 24, -0.04),
     'crib_wall':      ((-5.00, 2.45, 1.50), (-6.3, 0.2), 24, -0.22),
-    'joinery':        ((-7.35, 2.62, 1.50), (-3.8, 2.55), 24, 0.04),
+    'joinery':        ((-7.35, 2.62, 1.50), (-3.8, 2.55), 24, 0.12),
     'glider_corner':  ((-7.10, 2.82, 1.45), (-6.62, 0.20), 24, -0.30),
     'daybed':         ((-4.55, 0.75, 1.45), (-5.90, 2.60), 24, -0.14),
     'from_bath_door': ((-7.35, 2.80, 1.50), (-4.6, 0.6), 24, 0.06),

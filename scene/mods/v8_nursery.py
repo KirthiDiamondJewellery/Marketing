@@ -767,7 +767,7 @@ def make_joinery():
         try: lo.visible_camera = False; lo.visible_glossy = False
         except Exception: pass
         LOG['created'].append(lo.name)
-    make_stacker(R, (-3.86, yc + 0.10, 0.90), 1.0)
+    make_stacker(R, (-3.86, yc + 0.08, 0.90), 1.7)
     t = new_root('Niche teddy'); t.parent = R; place(t, (-3.86, yc, 1.31), -math.pi / 2); make_bear(t, (0, 0, 0), 1.1, '#c9a27c')
     pot = mat('pot cream', '#e9e0d0', rough=0.5)
     cyl('Niche plant pot', 0.075, 0.13, (-3.82, yc + 0.18, 1.71 + 0.065), pot, R, r_top=0.085, segs=32, bevel=0.006)
