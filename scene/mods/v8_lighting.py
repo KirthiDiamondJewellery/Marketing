@@ -82,7 +82,7 @@ LIGHT_GAIN = {'Foyer – Light': 0.55,
               # fan light-kit lights moved inside the opal lose output to the fan housing: x1.5 restores the room level
               # the master fan light-kit lamp is moved inside the fan housing by this module and loses ~18 % to it: x1.6
               # (applied even when another package already set its colour, because the move is ours; logged)
-              'Master Bedroom – Light': 1.6}
+              'Master Bedroom – Light': 1.6, 'Family Lounge – Light': 1.6}
 
 
 # lamp layer (every non-ceiling light in the room, found by position, not by build-order name): Bedroom 2 +30 %
@@ -693,7 +693,17 @@ def fix_fans(log=print, report=None):
         motor = bpy.data.objects.get(opal.name.replace(' opal', ' motor'))
         if motor is not None and motor.material_slots and motor.material_slots[0].material \
                 and motor.material_slots[0].material.name not in ('Fan matte black', PREFIX + 'antique brass'):
-            log(f'v8_lighting: {opal.name}: fan re-finished upstream (e.g. v7_dining_ceiling) -> left alone'); continue
+            # fan kit re-finished upstream (v7_dining_ceiling family fan: brass, teak, amber glass) -> keep it, but the lamp
+            # hung just under the amber glass and blew it out white: put the lamp inside the glass, linked so the glass glows
+            # only by its own amber emission (energy x1.6 in LIGHT_GAIN for the housing loss)
+            lo, hi = _wbounds([opal]); c = (lo + hi) / 2
+            room = opal.name.split(' – ')[0]; li = bpy.data.objects.get(f'{room} – Light')
+            if li is not None and li.type == 'LIGHT' and (li.matrix_world.translation - c).length < 0.6 and not li.get(TAG + '_in_kit'):
+                old = tuple(round(v, 3) for v in li.matrix_world.translation); li.parent = None; li.location = c
+                li.data.shadow_soft_size = min(float(li.data.shadow_soft_size), 0.04); opal.visible_shadow = False
+                _light_exclude(li, [opal], PREFIX + room + ' fan glass not lit by own lamp'); li[TAG + '_in_kit'] = 1
+                out.append(dict(name=li.name, old=old, new=tuple(round(v, 3) for v in c), why='inside the upstream amber fan glass'))
+            log(f'v8_lighting: {opal.name}: fan re-finished upstream (e.g. v7_dining_ceiling) -> kit kept, lamp moved inside the glass'); continue
         lo, hi = _wbounds([opal]); c = (lo + hi) / 2; r = max(hi.x - lo.x, hi.y - lo.y) / 2
         prof = [(r + 0.0008, hi.z - c.z), (r + 0.007, hi.z - c.z), (r + 0.009, -0.004), (r + 0.006, -0.012), (r + 0.0008, -0.011)]   # bezel just outside the glass
         ring = _lathe(name, prof, antique_brass(), segs=64); ring.location = c
