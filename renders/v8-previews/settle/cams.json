@@ -13,7 +13,11 @@
    0.3499999940395355
   ],
   "lens": 24,
-  "vis": 4
+  "vis": 4,
+  "lum_lamp": 0.0839,
+  "lum_day": 0.0578,
+  "wb": 3500,
+  "ev": 0.0
  },
  {
   "target": "Master Bedroom \u2013 Plant #122",
@@ -29,7 +33,11 @@
    0.3499999940395355
   ],
   "lens": 24,
-  "vis": 3
+  "vis": 3,
+  "lum_lamp": 0.1011,
+  "lum_day": 0.0649,
+  "wb": 3500,
+  "ev": 0.0
  },
  {
   "target": "Family Lounge \u2013 Plant #137",
@@ -45,7 +53,11 @@
    0.5
   ],
   "lens": 24,
-  "vis": 3
+  "vis": 3,
+  "lum_lamp": 0.075,
+  "lum_day": 0.0086,
+  "wb": 3500,
+  "ev": 0.0
  },
  {
   "target": "Maid's Room \u2013 Bed #61",
@@ -62,7 +74,11 @@
   ],
   "lens": 24,
   "vis": 5,
-  "note": "hand-placed: room too small for auto pick"
+  "note": "hand-placed: room too small for auto pick",
+  "lum_lamp": 0.2844,
+  "lum_day": 0.0109,
+  "wb": 3500,
+  "ev": 0.0
  },
  {
   "target": "Bedroom 1 \u2013 Nightstand #78",
@@ -78,7 +94,11 @@
    0.23
   ],
   "lens": 26,
-  "vis": 3
+  "vis": 3,
+  "lum_lamp": 0.1778,
+  "lum_day": 0.0122,
+  "wb": 3500,
+  "ev": 0.0
  },
  {
   "target": "Dining \u2013 Chair #33",
@@ -94,7 +114,11 @@
    0.3499999940395355
   ],
   "lens": 24,
-  "vis": 4
+  "vis": 4,
+  "lum_lamp": 0.1037,
+  "lum_day": 0.0317,
+  "wb": 3500,
+  "ev": 0.0
  },
  {
   "target": "Dining \u2013 Chair #33",
@@ -110,7 +134,11 @@
    0.35
   ],
   "lens": 24,
-  "vis": 4
+  "vis": 4,
+  "lum_lamp": 0.1,
+  "lum_day": 0.0195,
+  "wb": 3500,
+  "ev": 0.0
  },
  {
   "target": "Living \u2013 Pouf #24",
@@ -126,7 +154,11 @@
    0.3
   ],
   "lens": 24,
-  "vis": 5
+  "vis": 5,
+  "lum_lamp": 0.1672,
+  "lum_day": 0.0355,
+  "wb": 3500,
+  "ev": 0.0
  },
  {
   "target": "Living \u2013 Pouf #24",
@@ -142,7 +174,11 @@
    0.3
   ],
   "lens": 24,
-  "vis": 5
+  "vis": 5,
+  "lum_lamp": 0.1473,
+  "lum_day": 0.0349,
+  "wb": 3500,
+  "ev": 0.0
  },
  {
   "cam": "Maid_doors_0",
@@ -156,7 +192,11 @@
    7.75,
    0.6
   ],
-  "lens": 24
+  "lens": 24,
+  "lum_lamp": 0.1737,
+  "lum_day": 0.0071,
+  "wb": 3500,
+  "ev": 0.0
  },
  {
   "cam": "Maid_doors_1",
@@ -170,7 +210,11 @@
    8.2,
    0.5
   ],
-  "lens": 24
+  "lens": 24,
+  "lum_lamp": 0.2594,
+  "lum_day": 0.01,
+  "wb": 3500,
+  "ev": 0.0
  },
  {
   "cam": "Pouf_102_0",
@@ -184,7 +228,11 @@
    -3.0,
    0.3
   ],
-  "lens": 24
+  "lens": 24,
+  "lum_lamp": 0.1962,
+  "lum_day": 0.0055,
+  "wb": 3500,
+  "ev": 0.0
  },
  {
   "cam": "Balcony_Bed1_0",
@@ -198,7 +246,11 @@
    1.8,
    0.4
   ],
-  "lens": 24
+  "lens": 24,
+  "lum_lamp": 0.0913,
+  "lum_day": 0.0253,
+  "wb": 3500,
+  "ev": 0.0
  },
  {
   "cam": "Plant_85_0",
@@ -212,7 +264,11 @@
    -0.1,
    0.5
   ],
-  "lens": 24
+  "lens": 24,
+  "lum_lamp": 0.203,
+  "lum_day": 0.0093,
+  "wb": 3500,
+  "ev": 0.0
  },
  {
   "cam": "Pot_57_0",
@@ -226,7 +282,11 @@
    5.0,
    1.0
   ],
-  "lens": 24
+  "lens": 24,
+  "lum_lamp": 0.1778,
+  "lum_day": 0.0263,
+  "wb": 3500,
+  "ev": 0.0
  },
  {
   "cam": "Plant_161_0",
@@ -240,7 +300,11 @@
    -4.4,
    0.5
   ],
-  "lens": 24
+  "lens": 24,
+  "lum_lamp": 0.0366,
+  "lum_day": 0.0534,
+  "wb": 5000,
+  "ev": 0.25
  },
  {
   "cam": "Vase_58_0",
@@ -254,7 +318,11 @@
    7.35,
    1.1
   ],
-  "lens": 24
+  "lens": 24,
+  "lum_lamp": 0.1416,
+  "lum_day": 0.0495,
+  "wb": 3500,
+  "ev": 0.0
  },
  {
   "cam": "Olive_0",
@@ -268,6 +336,158 @@
    4.47,
    1.0
   ],
-  "lens": 24
+  "lens": 24,
+  "lum_lamp": 0.112,
+  "lum_day": 0.0112,
+  "wb": 3500,
+  "ev": 0.0
+ },
+ {
+  "cam": "Top_living",
+  "loc": [
+   2.45,
+   1.36,
+   1.95
+  ],
+  "ortho": 3.9,
+  "rot": 90,
+  "lum_lamp": 0.1916,
+  "lum_day": 0.0302,
+  "wb": 3500,
+  "ev": 0.0
+ },
+ {
+  "cam": "Top_maid",
+  "loc": [
+   -6.45,
+   8.25,
+   2.3
+  ],
+  "ortho": 3.4,
+  "rot": 0,
+  "lum_lamp": 0.1844,
+  "lum_day": 0.0077,
+  "wb": 3500,
+  "ev": 0.0
+ },
+ {
+  "cam": "Top_bed2",
+  "loc": [
+   -5.75,
+   -3.55,
+   2.0
+  ],
+  "ortho": 4.6,
+  "rot": 90,
+  "lum_lamp": 0.2178,
+  "lum_day": 0.028,
+  "wb": 3500,
+  "ev": 0.0
+ },
+ {
+  "cam": "King_0",
+  "loc": [
+   -0.9,
+   -5.62,
+   1.75
+  ],
+  "look": [
+   -0.9,
+   -8.0,
+   0.2
+  ],
+  "lens": 18,
+  "lum_lamp": 0.0785,
+  "lum_day": 0.0252,
+  "wb": 3500,
+  "ev": 0.0
+ },
+ {
+  "cam": "Plant_22_0",
+  "loc": [
+   2.3,
+   1.9,
+   1.5
+  ],
+  "look": [
+   4.2,
+   -0.3,
+   0.6
+  ],
+  "lens": 24,
+  "lum_lamp": 0.1433,
+  "lum_day": 0.0818,
+  "wb": 3500,
+  "ev": 0.0
+ },
+ {
+  "cam": "Plant_160_0",
+  "loc": [
+   3.4,
+   -2.6,
+   1.5
+  ],
+  "look": [
+   1.6,
+   -1.0,
+   0.5
+  ],
+  "lens": 24,
+  "lum_lamp": 0.0655,
+  "lum_day": 0.0653,
+  "wb": 5000,
+  "ev": 0.25,
+  "wb_note": "lamp/day tie; main surface (the plant) is outdoors in daylight"
+ },
+ {
+  "cam": "Top_bed3",
+  "loc": [
+   7.6,
+   1.3,
+   2.0
+  ],
+  "ortho": 4.2,
+  "rot": 0,
+  "lum_lamp": 0.2247,
+  "lum_day": 0.0414,
+  "wb": 3500,
+  "ev": 0.0
+ },
+ {
+  "target": "Family Lounge \u2013 Plant #136",
+  "cam": "Plant_136_0",
+  "loc": [
+   -1.0,
+   -3.7,
+   1.5
+  ],
+  "look": [
+   -3.2,
+   -2.3,
+   0.7
+  ],
+  "lens": 24,
+  "vis": 4,
+  "lum_lamp": 0.1811,
+  "lum_day": 0.017,
+  "wb": 3500,
+  "ev": 0.0
+ },
+ {
+  "target": "Master Bedroom \u2013 Jaipur rug",
+  "cam": "Top_master",
+  "loc": [
+   -0.85,
+   -7.28,
+   2.3
+  ],
+  "ortho": 5.6,
+  "rot": 90,
+  "clip": 0.05,
+  "vis": 4,
+  "lum_lamp": 0.0771,
+  "lum_day": 0.0315,
+  "wb": 3500,
+  "ev": 0.0
  }
 ]
