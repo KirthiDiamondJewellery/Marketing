@@ -373,16 +373,16 @@ def master():
         parts.append(C.box(PFX + f'{room} – cove ledge {side}', size, tuple(c), slab, bevel=0.004))
         pa = VB._wp(rect, side, a0 + 0.03, zc1 + 0.003, d - 0.025); pb = VB._wp(rect, side, a1 - 0.03, zc1 + 0.003, d - 0.025)
         parts.append(VB.make_led_strip(PFX + f'{room} – cove LED {side}', tuple(pa), tuple(pb), w=0.012, strength=40.0))
-        up = _light(PFX + f'{room} – cove uplight {side}', 'AREA', tuple((pa + pb) / 2 + Vector((0, 0, 0.012))), 18.0 * L_,
-                    aim=tuple((pa + pb) / 2 + Vector((0, 0, 1)) + n_ * 0.35), size=0.03, sx=L_ - 0.08, sy=0.03, spread=120)
+        up = _light(PFX + f'{room} – cove uplight {side}', 'AREA', tuple((pa + pb) / 2 + Vector((0, 0, 0.012))), 10.0 * L_,
+                    aim=tuple((pa + pb) / 2 + Vector((0, 0, 1)) + n_ * 0.35), size=0.03, sx=L_ - 0.08, sy=0.03, spread=160)
         if side in 'WE': up.data.size, up.data.size_y = 0.03, L_ - 0.08
         parts.append(up)
     # shower wall wash from under the S cove (aimed at the foot of the S wall), plus a visible LED line under the ledge
     sa, sb = -6.93, x1 - 0.03
-    pa = VB._wp(rect, 'S', sa, zc0 - 0.003, 0.03); pb = VB._wp(rect, 'S', sb, zc0 - 0.003, 0.03)
+    pa = VB._wp(rect, 'S', sa, zc0 - 0.003, 0.022); pb = VB._wp(rect, 'S', sb, zc0 - 0.003, 0.022)
     led = VB.make_led_strip(PFX + f'{room} – shower wash LED', tuple(pa), tuple(pb), w=0.012, strength=25.0); parts.append(led)
-    lc = VB._wp(rect, 'S', (x0 + d + x1 - d) / 2, zc0 - 0.02, d - 0.006)
-    parts.append(C.box(PFX + f'{room} – cove lip S', (x1 - x0 - 2 * d - 0.004, 0.012, 0.04), tuple(lc), slab, bevel=0.002))   # hides the tape, shows the glow
+    lc = VB._wp(rect, 'S', (x0 + d + x1 - d) / 2, zc0 - 0.035, d - 0.006)
+    parts.append(C.box(PFX + f'{room} – cove lip S', (x1 - x0 - 2 * d - 0.004, 0.012, 0.07), tuple(lc), slab, bevel=0.002))   # hides the tape, shows the glow
     ww = _light(PFX + f'{room} – shower wall wash', 'AREA', tuple((pa + pb) / 2 - Vector((0, 0, 0.01))), 32.0 * (sb - sa),
                 aim=tuple(VB._wp(rect, 'S', (sa + sb) / 2, 0.0, 0.30)), size=0.03, sx=sb - sa - 0.06, sy=0.03, spread=60)
     parts.append(ww)
