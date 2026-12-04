@@ -238,5 +238,97 @@
     "pixels": 180
    }
   }
+ },
+ "04_bedroom_1.jpg": {
+  "room": "Bedroom 1",
+  "rect": [
+   -7.869,
+   -0.283,
+   -3.569,
+   3.067
+  ],
+  "cam": [
+   -7.569,
+   0.017,
+   1.5
+  ],
+  "yaw_deg": 37.3,
+  "lens": 20.0,
+  "wb": 3500.0,
+  "exposure_ev": 0.1,
+  "grade": {
+   "wb": 3500.0,
+   "ev": 0.0,
+   "test": "lowest warm step (stepped up for hero hues: teal / teak / emerald / sage)",
+   "neutral_source": "plaster walls / ceilings",
+   "neutral_px": 45,
+   "teal_fraction": 0.0,
+   "candidates": {
+    "3000": {
+     "rb": 16.0,
+     "luma": 174.7,
+     "teal_hue": null,
+     "teak_hue": 5.7,
+     "emerald_hue": null,
+     "sage_hue": null
+    },
+    "3250": {
+     "rb": 27.0,
+     "luma": 173.9,
+     "teal_hue": null,
+     "teak_hue": 13.3,
+     "emerald_hue": null,
+     "sage_hue": null
+    },
+    "3500": {
+     "rb": 37.0,
+     "luma": 173.1,
+     "teal_hue": null,
+     "teak_hue": 15.2,
+     "emerald_hue": null,
+     "sage_hue": null
+    },
+    "3800": {
+     "rb": 48.0,
+     "luma": 172.6,
+     "teal_hue": null,
+     "teak_hue": 18.3,
+     "emerald_hue": null,
+     "sage_hue": null
+    },
+    "4200": {
+     "rb": 61.0,
+     "luma": 171.7,
+     "teal_hue": null,
+     "teak_hue": 21.0,
+     "emerald_hue": null,
+     "sage_hue": null
+    },
+    "5000": {
+     "rb": 79.0,
+     "luma": 170.3,
+     "teal_hue": null,
+     "teak_hue": 23.3,
+     "emerald_hue": null,
+     "sage_hue": null
+    }
+   }
+  },
+  "spp": 48,
+  "seconds": 324.4,
+  "samples": {
+   "v8_nursery old teak": {
+    "target_albedo": "#7a4f2c",
+    "sampled_render": "#7a4831",
+    "hue_deg": 18.9,
+    "pixels": 40
+   },
+   "Door teak": {
+    "target_albedo": "#7a4f2c",
+    "sampled_render": "#8d5e4d",
+    "hue_deg": 15.9,
+    "pixels": 632
+   }
+  }
  }
 }

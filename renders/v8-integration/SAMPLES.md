@@ -7,3 +7,5 @@ Sampled = median of the LIT half of the pixels showing that material (ray-cast g
 | Door teak | #7a4f2c | #522d20 | 15.6 | 01_bathroom_1.jpg | 3250 K +0.00 EV (lowest warm step (stepped up for hero hues: teal / teak / emerald)) | 960 |
 | Door teak | #7a4f2c | #734533 | 16.9 | 02_bathroom_2.jpg | 3000 K +0.00 EV (lowest warm step) | 960 |
 | Door teak | #7a4f2c | #4f2a1e | 14.7 | 03_bathroom_3.jpg | 3000 K +0.00 EV (lowest warm step) | 180 |
+| v8_nursery old teak | #7a4f2c | #7a4831 | 18.9 | 04_bedroom_1.jpg | 3500 K +0.00 EV (lowest warm step (stepped up for hero hues: teal / teak / emerald / sage)) | 40 |
+| Door teak | #7a4f2c | #8d5e4d | 15.9 | 04_bedroom_1.jpg | 3500 K +0.00 EV (lowest warm step (stepped up for hero hues: teal / teak / emerald / sage)) | 632 |
