@@ -157,7 +157,12 @@
   {
    "module": "v8_decor",
    "branch": "apartment-13c-helper-s",
-   "source": "origin/apartment-13c-helper-s:scene/mods/v8_decor.py"
+   "source": "origin/apartment-13c-helper-s:scene/mods/v8_decor.py",
+   "assets": [
+    "tex/",
+    "ph_cache/"
+   ],
+   "note": "generated print textures live in scene/mods/tex/ on helper-s (staged with the module); Poly Haven models need the ph.py User-Agent"
   },
   {
    "module": "v8_settle",

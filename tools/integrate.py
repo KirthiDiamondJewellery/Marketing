@@ -67,7 +67,8 @@ def stage(man, work, fetch=True):
         files = [f for f in sh('git', 'ls-tree', '-r', '--name-only', sha, 'scene/mods/').split('\n') if f]
         stem = m['module']
         mine = [f for f in files if f == path or os.path.relpath(f, 'scene/mods').startswith((stem + '.', stem + '_'))]
-        mine += ['scene/mods/' + a for a in m.get('assets', []) if 'scene/mods/' + a in files]
+        for a_ in m.get('assets', []):                     # 'x.py' = one sibling file, 'tex/' = a whole folder under scene/mods
+            mine += [f for f in files if (f.startswith('scene/mods/' + a_) if a_.endswith('/') else f == 'scene/mods/' + a_)]
         if path not in files: info.append(dict(module=stem, sha=sha, commit=subj, error=f'{path} not found at {ref}')); continue
         for f in sorted(set(mine)):
             data = sh('git', 'show', f'{sha}:{f}', binary=True)
