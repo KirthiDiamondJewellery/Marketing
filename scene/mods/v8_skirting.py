@@ -52,6 +52,8 @@ FLOOR_LEVEL = ('threshold', 'sill')    # flush with the floor: a board may sit o
 MAX_PUSH = 0.06        # loose furniture is pushed off the wall by up to 6 cm so the board runs on behind it
 SKIP_ROOMS = ('Bedroom 1',)            # the nursery keeps its own sage wainscot base (orchestrator, round 1)
 SKIP_ROOM_WORDS = ('nursery',)
+# rooms whose wall base is fully concealed by joinery/decor (no camera can see a skirting there) - coordinator r4
+CONCEALED_ROOMS = {'Utility / Drying': "fully concealed by 'Utility / Drying – Decor' (floor-to-2.2 m plaster lining, cabinets, washer); run dropped (coordinator r4)"}
 EXISTING_WORDS = ('skirting', 'wainscot')
 CLEAR_JOINERY = 0.0005  # boards butt into joinery side panels
 JOINERY_REACH = 0.07   # built-in joinery standing up to 7 cm off the wall still stops the skirting (no hidden boards behind it)
@@ -1006,6 +1008,8 @@ def _apply(report):
         if r['outdoor']: report['skipped_rooms'][rn] = 'outdoor'
         elif rn in SKIP_ROOMS or any(w in rn.lower() for w in SKIP_ROOM_WORDS):
             report['skipped_rooms'][rn] = 'own base detail (nursery sage wainscot) - left to its package'
+        elif rn in CONCEALED_ROOMS:
+            report['skipped_rooms'][rn] = CONCEALED_ROOMS[rn]; report.setdefault('dropped', []).append({'room': rn, 'why': CONCEALED_ROOMS[rn]})
     _safe(report, 'entrance door architrave', _entrance_doors, R, report)
     bpy.context.view_layer.update(); dg = bpy.context.evaluated_depsgraph_get()
 
