@@ -11,3 +11,12 @@ Sampled = median of the LIT half of the pixels showing that material (ray-cast g
 | Antique brass | #a88a55-#c2a46e (lit) | #a19477 FLAG off-range | 41.4 | 02_deck_terrace_garden.jpg | 3800 K +0.00 EV (lowest warm step) | 42 |
 | Brass door hardware | #a88a55-#c2a46e (lit) | #593621 FLAG dark bronze | 22.5 | 02_deck_terrace_garden.jpg | 3800 K +0.00 EV (lowest warm step) | 22 |
 | Decor brass aged | #ad8649 | #6b5a52 | 19.2 | 02_deck_terrace_garden.jpg | 3800 K +0.00 EV (lowest warm step) | 5 |
+| Antique brass | #a88a55-#c2a46e (lit) | #653e29 FLAG dark bronze | 21.0 | 03_dining.jpg | 3500 K +0.00 EV (lowest warm step (stepped up for hero hues: teal / teak / emerald / sage)) | 48 |
+| Decor brass aged | #ad8649 | #a06a3c | 27.6 | 03_dining.jpg | 3500 K +0.00 EV (lowest warm step (stepped up for hero hues: teal / teak / emerald / sage)) | 7 |
+| Beam spot brass patina | #a88a55-#c2a46e (lit) | #6c391e FLAG copper / red | 20.8 | 03_dining.jpg | 3500 K +0.00 EV (lowest warm step (stepped up for hero hues: teal / teak / emerald / sage)) | 4 |
+| soft_brass | #a88a55-#c2a46e (lit) | #52291b FLAG copper / red | 15.3 | 03_dining.jpg | 3500 K +0.00 EV (lowest warm step (stepped up for hero hues: teal / teak / emerald / sage)) | 7 |
+| Door teak | #7a4f2c | #4f281b | 15.0 | 03_dining.jpg | 3500 K +0.00 EV (lowest warm step (stepped up for hero hues: teal / teak / emerald / sage)) | 62 |
+| v8_family weathered teak Z | #7a4f2c | #341b13 | 14.5 | 03_dining.jpg | 3500 K +0.00 EV (lowest warm step (stepped up for hero hues: teal / teak / emerald / sage)) | 12 |
+| V7 deck old teak | #7a4f2c | #a5674c | 18.2 | 03_dining.jpg | 3500 K +0.00 EV (lowest warm step (stepped up for hero hues: teal / teak / emerald / sage)) | 32 |
+| v8_skirting teak | #7a4f2c (dining skirting) | #1f0d08 | 13.0 | 03_dining.jpg | 3500 K +0.00 EV (lowest warm step (stepped up for hero hues: teal / teak / emerald / sage)) | 3 |
+| v8_cane old teak oiled satin | #7a4f2c | #9a6248 | 19.0 | 03_dining.jpg | 3500 K +0.00 EV (lowest warm step (stepped up for hero hues: teal / teak / emerald / sage)) | 118 |
