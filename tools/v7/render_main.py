@@ -41,8 +41,11 @@ if _bg.inputs['Color'].links and not _w.get('dusk'):
     _src = _bg.inputs['Color'].links[0].from_socket; _mx = _nt.nodes.new('ShaderNodeMix'); _mx.data_type = 'RGBA'; _mx.blend_type = 'MULTIPLY'
     _mx.inputs[0].default_value = 1.0; _nt.links.new(_src, _mx.inputs[6]); _mx.inputs[7].default_value = (0.95, 0.62, 0.48, 1.0)   # dusk: warm, low
     _nt.links.new(_mx.outputs[2], _bg.inputs['Color']); _w['dusk'] = 1
-_bg.inputs['Strength'].default_value = 0.22
-print('evening: sun off, sky x0.22 warm dusk tint', flush=True)
+DUSK = float(os.environ.get('DUSK_STRENGTH', '0.22')); _bg.inputs['Strength'].default_value = DUSK
+if os.environ.get('DUSK_TINT'):
+    _mxn = next((n for n in _nt.nodes if n.type == 'MIX' and n.blend_type == 'MULTIPLY' and n.outputs[2].links and n.outputs[2].links[0].to_node == _bg), None)
+    if _mxn: _mxn.inputs[7].default_value = (*[float(v) for v in os.environ['DUSK_TINT'].split(',')], 1.0)
+print('evening: sun off, dusk sky x%.2f' % DUSK, os.environ.get('DUSK_TINT', 'warm tint'), flush=True)
 VIEWS = {
     '01_entrance': ((-1.10, 2.00, 1.50), (-0.80, 7.0, 1.30), 24),
     '02_window_back': ((-2.55, 6.95, 1.50), (-0.95, 4.1, 1.25), 24),
@@ -53,7 +56,7 @@ VIEWS = {
 cd = bpy.data.cameras.new('prev'); cam = bpy.data.objects.new('prev cam', cd); sc.collection.objects.link(cam); sc.camera = cam; cd.clip_start = 0.05
 FAM = {'sage': ('Sage paint',), 'terrazzo': ('Terrazzo worktop',), 'brass': ('Antique brass',), 'copper': ('Kitchen v7 copper',),
        'teak skirting': ('V7 old teak',), 'runner': ('Kitchen v7 runner rug',), 'range enamel': ('Kitchen v7 range cream enamel',),
-       'mustard velvet': ('Kitchen v7 mustard velvet',), 'wall plaster': ('Plaster Paint Kitchen',), 'beam teak': ('Beam teak aged', 'Beam teak end grain')}
+       'mustard velvet': ('Kitchen v7 mustard velvet',), 'wall plaster': ('Plaster Paint Kitchen',), 'beam teak': ('Beam teak aged', 'Beam teak end grain'), 'teal limewash': ('Preview teal limewash',)}
 def _fam_pixels(stride=6):
     bpy.context.view_layer.update(); dg = bpy.context.evaluated_depsgraph_get(); mw = cam.matrix_world
     fr = [mw @ v for v in cd.view_frame(scene=sc)]; tr, br, bl, tl = fr; o = mw.translation
@@ -98,17 +101,28 @@ for k, (loc, tgt, lens) in VIEWS.items():
         lit = [sorted(c[i] for c in sg)[len(sg) // 2] for i in range(3)] if sg else [0, 0, 0]
         hh, ss, vv = colorsys.rgb_to_hsv(*[c / 255 for c in lit])
         steps[int(st)] = dict(wall_RminusB=rb[len(rb) // 2] if rb else None, sage_lit='#%02x%02x%02x' % tuple(int(c) for c in lit), sage_hue=round(hh * 360), sage_sat=round(ss, 2), median_lum=nl[2])
+        tlp = sorted((_rgb(w_, h_, px_, x, y) for x, y in fp['teal limewash']), key=sum)
+        if len(tlp) >= 20:
+            tl_ = tlp[int(len(tlp) * 0.75):]; tc_ = [sorted(c[i] for c in tl_)[len(tl_) // 2] for i in range(3)]
+            steps[int(st)]['teal_hue'] = round(colorsys.rgb_to_hsv(*[c / 255 for c in tc_])[0] * 360)
         for tf in ('teak skirting', 'beam teak'):                    # STYLE @5db0a49: lit teak must stay >= h14 (below that it reads mauve)
             tp = sorted((_rgb(w_, h_, px_, x, y) for x, y in fp[tf]), key=sum)
             if len(tp) >= 20:
                 tl = tp[int(len(tp) * 0.75):]; tc = [sorted(c[i] for c in tl)[len(tl) // 2] for i in range(3)]
                 steps[int(st)][tf.replace(' ', '_') + '_hue'] = round(colorsys.rgb_to_hsv(*[c / 255 for c in tc])[0] * 360)
-    teak_ok = lambda st: all(14 <= v <= 60 for kk, v in steps[int(st)].items() if kk.endswith('teak_hue') or kk.endswith('skirting_hue'))
-    warm = [st for st in ladder if steps[int(st)]['wall_RminusB'] is not None and steps[int(st)]['wall_RminusB'] >= 4 and teak_ok(st)]
-    sage_ok = [st for st in warm if 85 <= steps[int(st)]['sage_hue'] <= 110]
-    dist = lambda st: max(0, 85 - steps[int(st)]['sage_hue'], steps[int(st)]['sage_hue'] - 110)
-    # lowest warm-wall step whose lit sage reads sage (hue 85-110); else the warm step whose sage hue is CLOSEST to that band
-    wb = sage_ok[0] if sage_ok else (min(warm, key=lambda st: (dist(st), st)) if warm else 5000.0)
+    # STYLE 5db0a49 + ee9ea2a: lowest ladder step passing ALL of: lit plaster R-B >= +4; lit teak >= h12 (sage kitchen); every hero colour
+    # in frame on-hue (sage h85-110, teal limewash h165-185).  If none passes, the step with the smallest total hue miss (ties: lower).
+    def miss(st):
+        d = steps[int(st)]; m = 0
+        if d['wall_RminusB'] is None or d['wall_RminusB'] < 4: m += 100 + (4 - (d['wall_RminusB'] or 0))
+        for kk, v in d.items():
+            if kk.endswith('teak_hue') or kk.endswith('skirting_hue'): v = v if v < 180 else v - 360; m += max(0, 12 - v)
+        m += max(0, 85 - d['sage_hue'], d['sage_hue'] - 110) if fp['sage'] else 0
+        if 'teal_hue' in d: m += max(0, 165 - d['teal_hue'], d['teal_hue'] - 185)
+        return m
+    passing = [st for st in ladder if miss(st) == 0]
+    wb = passing[0] if passing else min(ladder, key=lambda st: (miss(st), st))
+    if os.environ.get('FIXED_WB'): wb = float(os.environ['FIXED_WB'])       # STYLE 20a7bfd: sage kitchens are graded at 3000 K in every view
     ev = EV0; ml = steps[int(wb)]['median_lum']
     if ml < 95: ev = EV0 + (0.5 if ml < 75 else 0.25)
     vs.white_balance_temperature = wb; vs.exposure = ev; final = os.path.join(outd, f'{k}.jpg'); rr.save_render(filepath=final)
