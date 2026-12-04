@@ -36,5 +36,6 @@ def _open_graded(*a, **k):
     vs.use_white_balance = True; vs.white_balance_temperature = {WB}
     return r
 """, 1)
+sys.path.insert(0, os.path.join(REPO, 'scene'))          # bake3d imports detglass (scene/detglass.py); its own S is the repo root here
 sys.argv = [BAKE] + sys.argv[1:]
 exec(compile(src, BAKE, 'exec'), {'__name__': '__main__', '__file__': BAKE})
