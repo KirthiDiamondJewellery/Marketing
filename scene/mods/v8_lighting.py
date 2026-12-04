@@ -179,6 +179,21 @@ def _family(o):
     return out
 
 
+def fix_kitchen(log=print, report=None):
+    """the flat white disc between the kitchen beams and its point light are removed; the kitchen is lit by the
+    beam-mounted antique-brass spots of the main-kitchen rebuild (STYLE: beam-mounted lights over the kitchen)"""
+    out = []
+    for n in ('Kitchen – Light fixture', 'Kitchen – Light'):
+        o = bpy.data.objects.get(n)
+        if o is None: continue
+        data = o.data; out.append(n); bpy.data.objects.remove(o, do_unlink=True)
+        if data is not None and data.users == 0:
+            (bpy.data.meshes if isinstance(data, bpy.types.Mesh) else bpy.data.lights).remove(data)
+    if out: log('v8_lighting: removed', out)
+    if report is not None: report['kitchen_removed'] = out
+    return out
+
+
 def fix_foyer(log=print, report=None):
     rep = dict(removed=[], moved=[], created=[])
     disc = bpy.data.objects.get('Foyer – Light fixture')
@@ -513,6 +528,7 @@ def fix_grade(log=print, report=None):
 
 def apply(log=print):
     report = {}
+    fix_kitchen(log, report)
     fix_foyer(log, report)
     fix_fittings(log, report)
     fix_sconce(log, report)
