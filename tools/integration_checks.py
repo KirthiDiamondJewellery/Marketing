@@ -439,7 +439,7 @@ def check_i(owner, geo):
             fl = bpy.data.objects.get('Floor Utility / Drying'); 
             # front = the side facing the room centre
             rc = (np.array(geo.get(fl)['lo']) + np.array(geo.get(fl)['hi'])) / 2 if fl and geo.get(fl) else (lo + hi) / 2
-            cx, cy = (lo + hi) / 2
+            cx, cy = ((lo + hi) / 2)[:2]
             if abs(rc[0] - cx) / max(hi[0] - lo[0], 1e-3) > abs(rc[1] - cy) / max(hi[1] - lo[1], 1e-3):
                 ax, s_ = 0, np.sign(rc[0] - cx)
             else: ax, s_ = 1, np.sign(rc[1] - cy)
@@ -490,7 +490,11 @@ def main():
     R = {}; T = {}
     def run(k, f):
         if k not in a.only: return
-        t = time.time(); R[k] = f(); T[k] = round(time.time() - t, 1); print(f'check {k}: {T[k]}s', flush=True)
+        t = time.time()
+        try: R[k] = f()
+        except Exception:
+            import traceback; tb = traceback.format_exc(); print(tb, flush=True); R[k + '_error'] = tb.strip().split('\n')[-3:]
+        T[k] = round(time.time() - t, 1); print(f'check {k}: {T[k]}s', flush=True)
         json.dump(R, open(a.json, 'w'), indent=1, ensure_ascii=False, default=str)
     run('a', lambda: None)
     ab = check_ab(B, os.path.join(idir, 'reports'), os.path.join(work, 'stage', 'committed')) if ('a' in a.only or 'b' in a.only) else (None, None, None)
@@ -498,14 +502,17 @@ def main():
     run('c', lambda: check_c(owner, geo)); run('d', lambda: check_d(owner, geo)); run('e', lambda: check_e(owner, geo))
     run('f', lambda: check_f(geo)); run('g', check_g); run('h', check_h); run('i', lambda: check_i(owner, geo))
     R['timings'] = T
+    for k in [k for k in R if k.endswith('_error')]: print('CHECK ERROR', k, R[k], flush=True)
     json.dump(R, open(a.json, 'w'), indent=1, ensure_ascii=False, default=str)
     write_md(a.md, B, R)
 
 
 def write_md(path, B, R):
+    errs = {k: v for k, v in R.items() if k.endswith('_error')}
     L = ['# Integration report: v5 + every v7/v8 package -> v8.blend\n',
          f"Built {B.get('finished', '?')} by tools/integrate.py from tools/integration_manifest.json. Module time {B.get('module_seconds')} s, "
          f"total build {B.get('total_seconds')} s. Checks: tools/integration_checks.py (raw data: audit/integration_checks.json).\n",
+         ''.join(f'\n> **check {k[0]} failed:** `{" / ".join(v)}`\n' for k, v in errs.items()),
          '## Build\n', md_table([dict(i=r['index'], module=r['module'], commit=(r.get('sha') or '')[:9], status=r.get('status'), s=r.get('seconds'),
                                       created=r.get('created'), removed=r.get('removed'), moved=r.get('moved')) for r in B['modules']],
                                 ['i', 'module', 'commit', 'status', 's', 'created', 'removed', 'moved']),
