@@ -89,7 +89,7 @@ def teak():
     # low-frequency warp so the grain wanders like sawn timber, never ruler-straight
     wn = N('ShaderNodeTexNoise'); wn.inputs['Scale'].default_value = 3.5; wn.inputs['Detail'].default_value = 2.0; L(vmul(p, (1.0, 1.0, 0.15)), wn.inputs['Vector'])
     wsub = N('ShaderNodeVectorMath'); wsub.operation = 'SUBTRACT'; L(wn.outputs['Color'], wsub.inputs[0]); wsub.inputs[1].default_value = (0.5, 0.5, 0.5)
-    p2n = N('ShaderNodeVectorMath'); p2n.operation = 'ADD'; L(p, p2n.inputs[0]); L(vmul(wsub.outputs[0], (0.045, 0.045, 0.0)), p2n.inputs[1]); p2 = p2n.outputs[0]
+    p2n = N('ShaderNodeVectorMath'); p2n.operation = 'ADD'; L(p, p2n.inputs[0]); L(vmul(wsub.outputs[0], (0.06, 0.06, 0.0)), p2n.inputs[1]); p2 = p2n.outputs[0]
     # grain: fine irregular streaks 2-6 mm apart (noise stretched along the grain, warped), low contrast; one faint figure wave
     sk2 = N('ShaderNodeTexNoise'); sk2.inputs['Scale'].default_value = 210.0; sk2.inputs['Detail'].default_value = 3.0
     sk2.inputs['Roughness'].default_value = 0.55; L(vmul(p2, (1.0, 1.0, 0.012)), sk2.inputs['Vector'])
@@ -103,13 +103,13 @@ def teak():
     fn = N('ShaderNodeTexNoise'); fn.inputs['Scale'].default_value = 520.0; fn.inputs['Detail'].default_value = 1.0; L(vmul(p, (1.0, 1.0, 0.01)), fn.inputs['Vector'])
     bn = N('ShaderNodeTexNoise'); bn.inputs['Scale'].default_value = 1.6; bn.inputs['Detail'].default_value = 1.0; L(p, bn.inputs['Vector'])
     wr = N('ShaderNodeValToRGB'); r = wr.color_ramp; r.interpolation = 'EASE'
-    r.elements[0].position = 0.0; r.elements[0].color = (*_lin('#5e3a1e'), 1)
-    r.elements[1].position = 0.45; r.elements[1].color = (*_lin('#72482a'), 1)
-    e = r.elements.new(0.8); e.color = (*_lin('#86592f'), 1)
+    r.elements[0].position = 0.0; r.elements[0].color = (*_lin('#614024'), 1)
+    r.elements[1].position = 0.45; r.elements[1].color = (*_lin('#744b2e'), 1)
+    e = r.elements.new(0.8); e.color = (*_lin('#885d36'), 1)
     fine = _math(N, L, 'MULTIPLY', _math(N, L, 'SUBTRACT', fn.outputs['Fac'], 0.5), 0.10)
     tone = _math(N, L, 'ADD', _math(N, L, 'MULTIPLY', sk.outputs['Fac'], 0.55), 0.30)                         # ~0.47-0.85
     tone = _math(N, L, 'ADD', tone, _math(N, L, 'MULTIPLY', _math(N, L, 'SUBTRACT', bn.outputs['Fac'], 0.5), 0.25))
-    tot = _math(N, L, 'SUBTRACT', _math(N, L, 'ADD', tone, fine), _math(N, L, 'MULTIPLY', gl, 0.28))
+    tot = _math(N, L, 'SUBTRACT', _math(N, L, 'ADD', tone, fine), _math(N, L, 'MULTIPLY', gl, 0.2))
     L(tot, wr.inputs['Fac'])
     hs = N('ShaderNodeHueSaturation'); L(wr.outputs['Color'], hs.inputs['Color'])
     r2 = _math(N, L, 'FRACT', _math(N, L, 'MULTIPLY', rnd, 17.31))
@@ -127,6 +127,19 @@ def teak():
     bp = N('ShaderNodeBump'); bp.inputs['Strength'].default_value = 0.08; bp.inputs['Distance'].default_value = 0.0004
     L(_math(N, L, 'SUBTRACT', fine, _math(N, L, 'MULTIPLY', gl, 0.3)), bp.inputs['Height']); L(bp.outputs[0], bs.inputs['Normal'])
     return m
+
+
+def darker(m, k=0.72):
+    """copy of material m with its base colour multiplied by k (scribe fillets: a readable shadow line at the ceiling)"""
+    n = m.name + ' (fillet)'; d = bpy.data.materials.get(n)
+    if d: return d
+    d = m.copy(); d.name = n; nt = d.node_tree
+    bs = next(x for x in nt.nodes if x.type == 'BSDF_PRINCIPLED'); lk = bs.inputs['Base Color'].links
+    mx = nt.nodes.new('ShaderNodeMix'); mx.data_type = 'RGBA'; mx.blend_type = 'MULTIPLY'; mx.inputs['Factor'].default_value = 1.0
+    mx.inputs['B'].default_value = (k, k, k, 1)
+    if lk: nt.links.new(lk[0].from_socket, mx.inputs['A'])
+    else: mx.inputs['A'].default_value = bs.inputs['Base Color'].default_value
+    nt.links.new(mx.outputs['Result'], bs.inputs['Base Color']); return d
 
 
 def brass():
@@ -147,7 +160,7 @@ def brass():
     return m
 
 
-def paint(hexc, name):
+def paint(hexc, name, rough=(0.35, 0.5)):
     """satin painted joinery, faint brush streaks along the board, slightly darker in recesses, per-board +-2 % value"""
     m = bpy.data.materials.get(name)
     if m: return m
@@ -163,7 +176,7 @@ def paint(hexc, name):
     hs = N('ShaderNodeHueSaturation'); L(mx.outputs['Result'], hs.inputs['Color'])
     L(_math(N, L, 'ADD', _math(N, L, 'MULTIPLY', _math(N, L, 'SUBTRACT', rnd, 0.5), 0.04), 1.0), hs.inputs['Value'])
     L(hs.outputs['Color'], bs.inputs['Base Color'])
-    L(_math(N, L, 'ADD', _math(N, L, 'MULTIPLY', nz.outputs['Fac'], 0.15), 0.35), bs.inputs['Roughness'])
+    L(_math(N, L, 'ADD', _math(N, L, 'MULTIPLY', nz.outputs['Fac'], rough[1] - rough[0]), rough[0]), bs.inputs['Roughness'])
     bp = N('ShaderNodeBump'); bp.inputs['Strength'].default_value = 0.03; bp.inputs['Distance'].default_value = 0.0003
     L(nz.outputs['Fac'], bp.inputs['Height']); L(bp.outputs[0], bs.inputs['Normal'])
     return m
@@ -385,6 +398,24 @@ def _fill_free(sc, dg, F, xa, xb, yr, ztop, skip):
     return True
 
 
+def _vol_hits(F, xr, yr, zr, skip):
+    """names of non-structural objects intersecting the frame box xr x yr x zr (door-swing test)"""
+    cs = [F @ Vector((x, y, z)) for x in xr for y in yr for z in zr]
+    faces = [(0, 1, 3, 2), (4, 6, 7, 5), (0, 4, 5, 1), (2, 3, 7, 6), (0, 2, 6, 4), (1, 5, 7, 3)]
+    bt = BVHTree.FromPolygons(cs, faces); dg = bpy.context.evaluated_depsgraph_get(); out = []
+    lo = Vector([min(v[i] for v in cs) for i in range(3)]); hi = Vector([max(v[i] for v in cs) for i in range(3)])
+    for o in bpy.data.objects:
+        if o.type != 'MESH' or o.name in skip or o.name.startswith(PREFIX) or STRUCT.search(o.name) or not o.visible_get(): continue
+        olo, ohi = _wbbox([o])
+        if any(olo[i] > hi[i] or ohi[i] < lo[i] for i in range(3)): continue
+        b2 = _bvh_world(o, dg)
+        if (b2 is not None and bt.overlap(b2)) or all(lo[i] <= olo[i] and ohi[i] <= hi[i] for i in range(3)):
+            r = o
+            while r.parent: r = r.parent
+            if r.name not in out: out.append(r.name)
+    return out
+
+
 def _inset(lo, hi, walls):
     """footprint kept 1 mm off adjacent walls; returns xl, xh, exposedL, exposedR"""
     xl = lo if walls['L'] is None or walls['L'] >= GAP else lo - walls['L'] + GAP
@@ -558,29 +589,41 @@ def build_almirah(u, sc, dg, log, removed, modified):
     drawers = [dict(l) for l in sorted([l for l in spec['leaves'] if l['row'] == 'drawer'], key=lambda l: l['x0'])]
     yf = min(l['yf'] for l in doors)
     pil = None
-    if style == 'chamfer' and len(doors) == 4:                            # Bed 3: 2 + 2 leaves either side of a fixed centre pilaster
-        mid = (doors[1]['x1'] + doors[2]['x0']) / 2; pil = (mid - 0.038, mid + 0.038)
+    if style == 'chamfer' and len(doors) == 4:                            # Bed 3: 2 + 2 leaves either side of a fixed 100 mm centre pilaster
+        mid = (doors[1]['x1'] + doors[2]['x0']) / 2; pil = (mid - 0.05, mid + 0.05)
         for ls in (doors, drawers):
-            if len(ls) == 4: ls[1]['x1'] = pil[0] - 0.0015; ls[2]['x0'] = pil[1] + 0.0015
-    crown = ([('frieze', 0.045, 0.000, 0.012), ('bed mould', 0.012, 0.012, 0.024), ('cornice', 0.035, 0.030, 0.042), ('scribe fillet', 0.018, 0.008, 0.018)]
-             if style == 'fielded' else
-             [('frieze', 0.030, 0.000, 0.010), ('cavetto 1', 0.012, 0.007, 0.017), ('cavetto 2', 0.012, 0.015, 0.025),
-              ('cavetto 3', 0.012, 0.026, 0.036), ('scribe fillet', 0.018, 0.006, 0.016)])
-    crown_h = sum(c[1] for c in crown); bead_h = 0.035
+            if len(ls) == 4:
+                ls[1]['x1'] = pil[0] - 0.0015; ls[2]['x0'] = pil[1] + 0.0015
+                ls[0]['x1'] -= 0.012; ls[1]['x0'] -= 0.012; ls[3]['x0'] += 0.012; ls[2]['x1'] += 0.012     # re-balance the pairs
+                ls[0]['x1'] = ls[1]['x0'] - 0.003; ls[3]['x0'] = ls[2]['x1'] + 0.003
+    crown = ([('frieze', 0.045, 0.000, 0.012), ('bed mould', 0.012, 0.012, 0.024), ('cornice', 0.035, 0.030, 0.042)] if style == 'fielded' else
+             [('frieze', 0.030, 0.000, 0.010), ('cavetto 1', 0.012, 0.007, 0.017), ('cavetto 2', 0.012, 0.015, 0.025), ('cavetto 3', 0.012, 0.026, 0.036)])
+    FIL = 0.004                                                             # visible scribe-fillet reveal under the ceiling
+    crown_h = sum(c[1] for c in crown) + FIL; bead_h = 0.035
+    sideL = exL and not fill['L']; sideR = exR and not fill['R']           # exposed ends get panelled (applied 10 mm frames)
+    SP = 0.010
     info = {}
     # 2. rebuilt fronts, lower two tiers, on the original leaf lines
     for tier, ls in (('lower', drawers), ('door', doors)):
         for k, l in enumerate(ls):
             info[(tier, k)] = leaf(B, f'{tier} leaf{k}', l['x0'], l['x1'], l['z0'], l['z1'], l['yf'], l['yb'], style, wood)
     # 3. waist bead at the loft line, loft carcass, loft leaves on the same lines as the doors below
-    B.box('waist bead', (xL - (min(0.012, cap['L']) if exL else 0), xR + (min(0.012, cap['R']) if exR else 0)), (yf - 0.012, yb), (ct + 0.0005, ct + bead_h), wood, bevel=0.011, segments=4, rot=ROT90)
+    bpL = min(0.012 + (SP if sideL else 0), cap['L']); bpR = min(0.012 + (SP if sideR else 0), cap['R'])
+    B.box('waist bead', (xL - (bpL if exL else 0), xR + (bpR if exR else 0)), (yf - 0.012, yb), (ct + 0.0005, ct + bead_h), wood, bevel=0.011, segments=4, rot=ROT90)
     lz0, lz1 = ct + bead_h + 0.003, top - crown_h - 0.003
     B.box('loft carcass', (xl, xh), (clo.y, yb), (ct + bead_h + 0.0005, top - crown_h), wood, bevel=0.004)
     for k, l in enumerate(doors):
         info[('loft', k)] = leaf(B, f'loft leaf{k}', l['x0'], l['x1'], lz0, lz1, l['yf'], l['yb'], style, wood)
-    if pil:
-        for tier, z0, z1 in (('lower', drawers[0]['z0'], drawers[0]['z1']) if drawers else (None, 0, 0), ('door', doors[0]['z0'], doors[0]['z1']), ('loft', lz0, lz1)):
-            if tier: B.box(f'{tier} pilaster', pil, (yf - 0.006, doors[0]['yb']), (z0, z1), wood, bevel=0.006, segments=1)
+    if pil:                                                                 # fluted pilaster: plinth block, shaft, capital (body + loft)
+        z0b = drawers[0]['z0'] if drawers else doors[0]['z0']; ylb = doors[0]['yb']
+        for tier, za, zb in (('body', z0b, doors[0]['z1']), ('loft', lz0, lz1)):
+            blk = 0.10 if tier == 'body' else 0.0
+            B.box(f'{tier} pilaster shaft', pil, (yf - 0.003, ylb), (za, zb), wood, bevel=0.003, segments=1)
+            for i in range(4):                                              # 4 reeds = 3 flutes between them
+                fx = pil[0] + 0.014 + i * 0.024
+                B.box(f'{tier} pilaster reed{i}', (fx - 0.005, fx + 0.005), (yf - 0.009, yf - 0.0025), (za + blk + 0.04, zb - 0.05), wood, bevel=0.0025, segments=2)
+            if blk: B.box(f'{tier} pilaster plinth block', (pil[0] - 0.006, pil[1] + 0.006), (yf - 0.014, ylb), (za, za + blk), wood, bevel=0.004, segments=1)
+            B.box(f'{tier} pilaster capital', (pil[0] - 0.008, pil[1] + 0.008), (yf - 0.016, ylb), (zb - 0.035, zb), wood, bevel=0.005, segments=2, rot=ROT90)
     # scribed fillers to a wall / column alongside an end (no dust slot), flush with the leaf faces
     for side, (a0, a1) in (('L', (xL, xl - 0.0005)), ('R', (xh + 0.0005, xR))):
         if fill[side] and a1 - a0 > 0.003:
@@ -588,21 +631,41 @@ def build_almirah(u, sc, dg, log, removed, modified):
     for side in 'LR':
         pt = fill.get(side + '_part')
         if pt:
-            a0, a1 = (xl - pt[0] + GAP, xl - 0.0005) if side == 'L' else (xh + 0.0005, xh + pt[0] - GAP)
-            B.box(f'scribe strip {side}', (a0, a1), (max(yf, pt[1]), yb), (0.0005, ct), wood, bevel=0.002)
-            B.box(f'loft scribe strip {side}', (a0, a1), (max(yf, pt[1]), yb), (ct + bead_h + 0.0005, top - crown_h), wood, bevel=0.002)
-    # 4. crown at the ceiling (Bed 2: frieze + carved dentils, bed mould, cornice; Bed 3: plain frieze + stepped cavetto), then a
-    #    scribe fillet set well back from the nose so a shadow line reads at the ceiling; returns on free ends only
-    z = top - crown_h
+            a0, a1 = (xl - pt[0] + GAP, xl - 0.0005 - (SP if (side == 'L' and sideL) else 0)) if side == 'L' else (xh + 0.0005 + (SP if sideR else 0), xh + pt[0] - GAP)
+            if a1 - a0 > 0.003:
+                B.box(f'scribe strip {side}', (a0, a1), (max(yf, pt[1]), yb), (0.0005, ct), wood, bevel=0.002)
+                B.box(f'loft scribe strip {side}', (a0, a1), (max(yf, pt[1]), yb), (ct + bead_h + 0.0005, top - crown_h), wood, bevel=0.002)
+    # exposed ends: applied frame-and-panel, split at the waist bead (same panel profile as the front)
+    for side, on in (('L', sideL), ('R', sideR)):
+        if not on: continue
+        sx = -1 if side == 'L' else 1; xf = xl if side == 'L' else xh         # carcass side face
+        X = lambda a, b: (xf + sx * a, xf + sx * b) if sx > 0 else (xf + sx * b, xf + sx * a)
+        ya, yb2 = yf + 0.004, yb - 0.004
+        for tier, za, zb in (('body', 0.142, ct - 0.0005), ('loft', ct + bead_h + 0.001, top - crown_h - 0.001)):
+            w_ = 0.06; tr_ = 0.07 if tier == 'body' else 0.055
+            B.box(f'end {side} {tier} stile F', X(0.0005, SP), (ya, ya + w_), (za, zb), wood, bevel=0.0025, segments=2)
+            B.box(f'end {side} {tier} stile B', X(0.0005, SP), (yb2 - w_, yb2), (za, zb), wood, bevel=0.0025, segments=2)
+            B.box(f'end {side} {tier} rail T', X(0.0005, SP), (ya + w_ - 0.001, yb2 - w_ + 0.001), (zb - tr_, zb), wood, bevel=0.0025, segments=2)
+            B.box(f'end {side} {tier} rail B', X(0.0005, SP), (ya + w_ - 0.001, yb2 - w_ + 0.001), (za, za + tr_ + 0.015), wood, bevel=0.0025, segments=2)
+            B.box(f'end {side} {tier} panel', X(0.0005, 0.004), (ya + w_ - 0.006, yb2 - w_ + 0.006), (za + tr_ + 0.009, zb - tr_ + 0.006), wood, bevel=0.0015)
+            if style == 'fielded':
+                B.box(f'end {side} {tier} field', X(0.003, 0.009), (ya + w_ + 0.022, yb2 - w_ - 0.022), (za + tr_ + 0.037, zb - tr_ - 0.022), wood, bevel=0.0055, segments=1)
+    # 4. crown at the ceiling (Bed 2: frieze + carved dentils, bed mould, cornice; Bed 3: plain frieze + stepped cavetto), returns on free
+    #    ends only, then a darker scribe fillet set 9 mm back from the nose: a 4 mm shadow reveal reads along the ceiling
+    z = top - crown_h; ps_last = pf_last = 0
     for nm, hh, pf, ps in crown:
-        zz = top if nm == 'scribe fillet' else z + hh
-        B.box(f'crown {nm}', (xL - (min(ps, cap['L']) if exL else 0), xR + (min(ps, cap['R']) if exR else 0)), (yf - pf, yb), (z + 0.0003, zz),
+        ps2 = ps + (SP if nm != 'frieze' else 0)
+        B.box(f'crown {nm}', (xL - (min(ps2 if sideL else ps, cap['L']) if exL else 0), xR + (min(ps2 if sideR else ps, cap['R']) if exR else 0)), (yf - pf, yb), (z + 0.0003, z + hh),
               wood, bevel=0.012 if nm == 'cornice' else 0.004 if nm.startswith('cavetto') else 0.003, segments=4 if nm == 'cornice' else 2, rot=ROT90)
         if nm == 'frieze' and style == 'fielded':
             n = int((xh - xl - 0.04) / 0.05); x0 = (xl + xh) / 2 - (n - 1) * 0.025
             for i in range(n):
                 B.box(f'crown dentil{i}', (x0 + i * 0.05 - 0.011, x0 + i * 0.05 + 0.011), (yf - 0.011, yf - 0.0003), (z + 0.010, z + 0.033), wood, bevel=0.002)
-        z += hh
+        z += hh; ps_last, pf_last = (ps2 if (sideL or sideR) else ps), pf
+    fl = max(0.0, ps_last - 0.009)
+    B.box('crown scribe fillet', (xL - (min(fl, cap['L']) if exL else 0), xR + (min(fl, cap['R']) if exR else 0)), (yf - (pf_last - 0.009), yb), (z - 0.010, top),
+          darker(wood), bevel=0.0015, segments=1, rot=ROT90)
+    swing = _vol_hits(F, (xl, xh), (yf - 0.45, yf - 0.03), (0.15, 2.0), skip)
     # 5. hardware: antique brass, one pull per leaf on its meeting stile, same heights in every tier; Bed 3 butterfly hinges on
     #    the hinge-side stile face (inside the leaf, never past the carcass): 2 per tall leaf, 1 per loft leaf
     hp = []; n = len(doors)
@@ -636,7 +699,7 @@ def build_almirah(u, sc, dg, log, removed, modified):
     return dict(unit=base, kind=('two-stage antique almirah: raised-and-fielded, dentil frieze, bracket feet, drop rings, escutcheons' if style == 'fielded'
                                  else 'two-stage antique almirah: 2+2 leaves either side of a centre pilaster, flat panels, 6 mm chamfered frames, cavetto crown, butterfly hinges, ring pulls'),
                 rooms=_rooms_of(r), old_top=round(spec['old_top'], 4), ceiling=round(zc, 4), ceiling_by=cn, beam=(zmax - zc) > 0.005,
-                new_top=round(top, 4), leaves=len(info), hardware_heights=hp, walls=walls, fillers=fill, filler_blocked_by_furniture=blocked, obstructions=obs,
+                new_top=round(top, 4), leaves=len(info), hardware_heights=hp, walls=walls, fillers=fill, filler_blocked_by_furniture=blocked, door_swing_blocked_by=swing, obstructions=obs,
                 created=[o.name for o in B.objs]), None
 
 
@@ -677,19 +740,24 @@ def build_decor(u, sc, dg, log, removed, modified):
     root.matrix_world = F
     B = Builder(spec['unit'], root, F, coll_host=o)
     maid = spec['style'] == 'maid'
-    mat = paint('#0f6f74', 'v8 peacock teal paint') if maid else (bpy.data.materials.get('Sage paint') or paint('#9caf94', 'Sage paint'))
+    mat = paint('#0c6a7a', 'v8 peacock teal paint', rough=(0.4, 0.5)) if maid else (bpy.data.materials.get('Sage paint') or paint('#9caf94', 'Sage paint'))
     br = brass()
     yf = flo.y; t = 0.022; cy0 = yf + t                                   # leaves in the old front plane, carcass behind them
     plinth = 0.10
     crown = [('frieze', 0.020, 0.000, 0.008), ('cavetto 1', 0.012, 0.007, 0.015), ('cavetto 2', 0.012, 0.015, 0.023),
-             ('cavetto 3', 0.012, 0.026, 0.034), ('scribe fillet', 0.017, 0.006, 0.014)]
-    crown_h = sum(c_[1] for c_ in crown); bead_h = 0.035 if maid else 0.028
+             ('cavetto 3', 0.012, 0.026, 0.034)]
+    FIL = 0.004
+    crown_h = sum(c_[1] for c_ in crown) + FIL; bead_h = 0.035 if maid else 0.034
     B.box('plinth', (xl + 0.03, xh - 0.03), (yf + 0.03, yb - 0.002), (0.0005, plinth), mat, bevel=0.002, rot=ROT90)
     B.box('carcass', (xl, xh), (cy0, yb), (plinth, top - crown_h), mat, bevel=0.003)
     mid = (xl + xh) / 2; rv = 0.0015                                       # 3 mm reveal on the split
     split_z = old_top
     tiers = [('body', plinth + 0.003, split_z - 0.002), ('loft', split_z + bead_h + 0.003, top - crown_h - 0.003)]
-    B.box('waist bead', (xL - (min(0.012, cap['L']) if exL else 0), xR + (min(0.012, cap['R']) if exR else 0)), (yf - 0.012, yb), (split_z, split_z + bead_h), mat, bevel=0.011, segments=4, rot=ROT90)
+    if maid:
+        B.box('waist bead', (xL - (min(0.012, cap['L']) if exL else 0), xR + (min(0.012, cap['R']) if exR else 0)), (yf - 0.012, yb), (split_z, split_z + bead_h), mat, bevel=0.011, segments=4, rot=ROT90)
+    else:                                                                   # flat 28 mm bead over a 6 mm quirk (set back), not a roll
+        B.box('waist quirk', (xL - (min(0.004, cap['L']) if exL else 0), xR + (min(0.004, cap['R']) if exR else 0)), (yf - 0.004, yb), (split_z, split_z + 0.006), darker(mat, 0.8), bevel=0.001, rot=ROT90)
+        B.box('waist bead', (xL - (min(0.011, cap['L']) if exL else 0), xR + (min(0.011, cap['R']) if exR else 0)), (yf - 0.011, yb), (split_z + 0.006, split_z + bead_h), mat, bevel=0.002, segments=2, rot=ROT90)
     for side, (a0, a1) in (('L', (xL, xl - 0.0005)), ('R', (xh + 0.0005, xR))):
         if fill[side] and a1 - a0 > 0.003:
             B.box(f'filler {side}', (a0, a1), (yf, yb), (0.0005, top - crown_h), mat, bevel=0.002)
@@ -708,13 +776,16 @@ def build_decor(u, sc, dg, log, removed, modified):
             B.knob(f'{tier} knob{k}', x, yf, zz, br); hp.append((tier, k, round(zz, 3)))
     z = top - crown_h
     for nm, hh, pf, ps_ in crown:
-        zz = top if nm == 'scribe fillet' else z + hh
-        B.box(f'crown {nm}', (xL - (min(ps_, cap['L']) if exL else 0), xR + (min(ps_, cap['R']) if exR else 0)), (yf - pf, yb), (z + 0.0003, zz), mat,
+        B.box(f'crown {nm}', (xL - (min(ps_, cap['L']) if exL else 0), xR + (min(ps_, cap['R']) if exR else 0)), (yf - pf, yb), (z + 0.0003, z + hh), mat,
               bevel=0.004 if nm.startswith('cavetto') else 0.003, segments=2, rot=ROT90)
-        z += hh
+        z += hh; pl, sl = pf, ps_
+    fl = max(0.0, sl - 0.009)
+    B.box('crown scribe fillet', (xL - (min(fl, cap['L']) if exL else 0), xR + (min(fl, cap['R']) if exR else 0)), (yf - (pl - 0.009), yb), (z - 0.010, top),
+          darker(mat), bevel=0.0015, segments=1, rot=ROT90)
+    swing = _vol_hits(F, (xl, xh), (yf - min(0.45, (xh - xl) / 2), yf - 0.03), (plinth + 0.02, 2.0), set())   # the Decor mesh's other parts are real furniture
     return dict(unit=spec['unit'], kind='peacock-teal painted shaker almirah (re-made, same footprint)' if maid else "'Sage paint' shaker tall cupboard (re-made, same footprint)",
                 source=spec['source'], rooms=_rooms_of(o), old_top=round(old_top, 4), ceiling=round(zc, 4), ceiling_by=cn,
-                beam=(zmax - zc) > 0.005, new_top=round(top, 4), leaves=4, hardware_heights=hp, walls=walls, fillers=fill, filler_blocked_by_furniture=blocked, obstructions=obs,
+                beam=(zmax - zc) > 0.005, new_top=round(top, 4), leaves=4, hardware_heights=hp, walls=walls, fillers=fill, filler_blocked_by_furniture=blocked, door_swing_blocked_by=swing, obstructions=obs,
                 created=[root.name] + [x.name for x in B.objs]), None
 
 
