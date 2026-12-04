@@ -1,0 +1,282 @@
+{
+ "1_column": {
+  "title": "1 Column: lime render, antique-brass cable trellis (rails, stand-offs, 2 mm cables), climbing jasmine from a teak trough",
+  "crops": [
+   [
+    "deck_column",
+    [
+     490,
+     0,
+     790,
+     800
+    ],
+    "whole column + head: lime render, rails"
+   ],
+   [
+    "deck_column",
+    [
+     490,
+     60,
+     790,
+     360
+    ],
+    "top rail, stand-offs, 3 mm brass cables"
+   ],
+   [
+    "deck_column",
+    [
+     500,
+     130,
+     680,
+     700
+    ],
+    "diagonal jasmine, white flowers"
+   ]
+  ]
+ },
+ "2_river": {
+  "title": "2 River: wet mud + reeds/kans at the shore, dense groves (no lone trees), leaning palms, ghat + shikhara, glitter",
+  "crops": [
+   [
+    "river_from_railing",
+    [
+     0,
+     380,
+     560,
+     660
+    ],
+    "near shore: mud strip, reeds/kans, leaning palms"
+   ],
+   [
+    "river_from_railing",
+    [
+     440,
+     320,
+     1280,
+     420
+    ],
+    "far bank: ghat, shikhara, village, broken line"
+   ],
+   [
+    "deck_column",
+    [
+     760,
+     380,
+     1280,
+     620
+    ],
+    "the same bank, ghat + palms from the deck"
+   ]
+  ]
+ },
+ "3_planter": {
+  "title": "3 Planter: drifts of plumed fountain grass, alocasia, ground cover, trailers, bird-of-paradise; teak box + coping",
+  "crops": [
+   [
+    "deck_outward",
+    [
+     0,
+     280,
+     430,
+     800
+    ],
+    "alocasia, grass, ground cover, trailers"
+   ],
+   [
+    "deck_column",
+    [
+     330,
+     240,
+     560,
+     720
+    ],
+    "strelitzia accent at the column, plumed grass"
+   ],
+   [
+    "deck_column",
+    [
+     700,
+     540,
+     1280,
+     800
+    ],
+    "ground cover, plumes, trailers, teak box"
+   ]
+  ]
+ },
+ "4_bar_function": {
+  "title": "4 Bar: 2 stools 1.29 m clear of the backbar doors (see qa_bar_plan.png), foot rail on brackets, 280 mm knee overhang",
+  "crops": [
+   [
+    "deck_bar_hero",
+    [
+     300,
+     330,
+     960,
+     790
+    ],
+    "doors -> stools clear zone, foot rail"
+   ],
+   [
+    "deck_bar_hero",
+    [
+     520,
+     330,
+     960,
+     460
+    ],
+    "return worktop knee overhang"
+   ],
+   [
+    "deck_bar",
+    [
+     480,
+     560,
+     1280,
+     800
+    ],
+    "cooler (lit), fluted doors, backbar top"
+   ]
+  ]
+ },
+ "5_teak": {
+  "title": "5 Teak: one 'V7 deck old teak' on slats, doors, return flutes, shelves, jhoola, armchairs, planter, handrail",
+  "crops": [
+   [
+    "deck_bar_hero",
+    [
+     300,
+     0,
+     620,
+     560
+    ],
+    "slat wall + shelves"
+   ],
+   [
+    "deck_bar_hero",
+    [
+     590,
+     380,
+     940,
+     740
+    ],
+    "return flutes"
+   ],
+   [
+    "deck_outward",
+    [
+     530,
+     350,
+     1180,
+     760
+    ],
+    "jhoola + armchair frames"
+   ]
+  ]
+ },
+ "6_terrazzo": {
+  "title": "6 Terrazzo worktop r4/r5 spec: #e4dccb, dense 2-15 mm chips, honed, specular 0.2",
+  "crops": [
+   [
+    "deck_bar",
+    [
+     480,
+     560,
+     1280,
+     800
+    ],
+    "backbar + return top (lit)"
+   ],
+   [
+    "deck_bar_hero",
+    [
+     520,
+     330,
+     960,
+     450
+    ],
+    "return top in sky shade"
+   ],
+   [
+    "deck_bar_seat",
+    [
+     0,
+     690,
+     1280,
+     800
+    ],
+    "counter <= 10 % of the seated view"
+   ]
+  ]
+ },
+ "7_dusk": {
+  "title": "7 Dusk: 2700 K lip LEDs pooling on the deck, opal-falloff sconces, LED shelves, village + ghat lights on the river",
+  "crops": [
+   [
+    "deck_bar_hero_dusk",
+    [
+     300,
+     380,
+     960,
+     790
+    ],
+    "lip LED pools on deck + fluting"
+   ],
+   [
+    "deck_bar_dusk",
+    [
+     120,
+     200,
+     620,
+     660
+    ],
+    "sconce scallops, opal globes, shelf LEDs"
+   ],
+   [
+    "deck_bar_dusk",
+    [
+     1000,
+     360,
+     1280,
+     540
+    ],
+    "village + ghat lights, reflections"
+   ]
+  ]
+ },
+ "8_framing": {
+  "title": "8 Framing: hero, bar and outward frames with clear edges (full frames, downscaled)",
+  "crops": [
+   [
+    "deck_bar_hero",
+    [
+     0,
+     0,
+     1280,
+     800
+    ],
+    "deck_bar_hero"
+   ],
+   [
+    "deck_bar",
+    [
+     0,
+     0,
+     1280,
+     800
+    ],
+    "deck_bar"
+   ],
+   [
+    "deck_outward",
+    [
+     0,
+     0,
+     1280,
+     800
+    ],
+    "deck_outward"
+   ]
+  ]
+ }
+}
