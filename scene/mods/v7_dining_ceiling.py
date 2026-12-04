@@ -224,6 +224,7 @@ def _warm(ld):
 
 TEAK_LO = '#6f4729'                                                 # grain dark / light ends (sRGB) inside the old-teak clamp #6b4428..#8a5a30;
 TEAK_HI = '#85572e'                                                 # their mean is the #7a4f2c midtone, +-5 % per member stays inside the clamp
+TEAK_K_LO, TEAK_K_HI = '#6f4a24', '#855a28'                         # kitchen members (teak_kitchen=1): same clamp, hue ~31, less red/blue
 
 
 def _lin(h):
@@ -251,13 +252,13 @@ def _tune_teak(m):
     CLAMPED: grain fac lerps #6f4729..#85572e (mean #7a4f2c), then +-5 % value and +-3 deg hue per object; an object property
     'teak_value' (default 1) scales value (fan blades 0.92). Roughness 0.45..0.65 with noise breakup; a fine bump from the grain."""
     nt = m.node_tree; N = nt.nodes; L = nt.links
-    if N.get('v8 teak r3b'): return
+    if N.get('v8 teak r3c'): return
     N.clear()
     def node(t, x=0, y=0, **kw):
         n = N.new(t); n.location = (x, y)
         for k, v in kw.items(): setattr(n, k, v)
         return n
-    tag = node('ShaderNodeValue', -1600, 500); tag.name = 'v8 teak r3b'; tag.label = 'v8 teak r3b (one old-teak material)'
+    tag = node('ShaderNodeValue', -1600, 500); tag.name = 'v8 teak r3c'; tag.label = 'v8 teak r3c (one old-teak material)'
     out = node('ShaderNodeOutputMaterial', 1000, 0); bsdf = node('ShaderNodeBsdfPrincipled', 700, 0)
     L.new(bsdf.outputs[0], out.inputs['Surface'])
     tc = node('ShaderNodeTexCoord', -1600, 0); oi = node('ShaderNodeObjectInfo', -1600, -300)
@@ -303,7 +304,14 @@ def _tune_teak(m):
     tone = math('MULTIPLY_ADD', tone, 1.0, 0.42)
     mix = node('ShaderNodeMix', 300, 200, data_type='RGBA', clamp_factor=True); mix.inputs[6].default_value = _lin(TEAK_LO); mix.inputs[7].default_value = _lin(TEAK_HI)
     L.new(tone, mix.inputs[0])
-    hsv = node('ShaderNodeHueSaturation', 500, 200); L.new(mix.outputs[2], hsv.inputs['Color'])
+    # kitchens (STYLE 20a7bfd: sage kitchens graded at 3000 K, ceiling teak must hold h12 lit): members flagged 'teak_kitchen' use
+    # endpoints inside the same clamp but less red / less blue (#6f4a24..#855a28, hue ~31) -> one material, per-object switch
+    kmix = node('ShaderNodeMix', 300, 0, data_type='RGBA', clamp_factor=True); kmix.inputs[6].default_value = _lin(TEAK_K_LO); kmix.inputs[7].default_value = _lin(TEAK_K_HI)
+    L.new(tone, kmix.inputs[0])
+    kat = node('ShaderNodeAttribute', 300, -150, attribute_type='OBJECT', attribute_name='teak_kitchen')
+    ksel = node('ShaderNodeMix', 400, 100, data_type='RGBA', clamp_factor=True); L.new(kat.outputs['Fac'], ksel.inputs[0])
+    L.new(mix.outputs[2], ksel.inputs[6]); L.new(kmix.outputs[2], ksel.inputs[7])
+    hsv = node('ShaderNodeHueSaturation', 500, 200); L.new(ksel.outputs[2], hsv.inputs['Color'])
     attr = node('ShaderNodeAttribute', 300, 450, attribute_type='OBJECT', attribute_name='teak_value')
     tv = math('MAXIMUM', attr.outputs['Fac'], 0.0); tv = math('ADD', tv, math('MULTIPLY', math('LESS_THAN', attr.outputs['Fac'], 0.01), 1.0))   # unset -> 1
     L.new(math('MULTIPLY_ADD', r4, 0.0167, 0.4917), hsv.inputs['Hue'])                     # +-3 deg
@@ -560,7 +568,9 @@ def _apply():
     coll = {r: _coll(r) for r in ROOMS}
     specs = []; objs = []
     def add(room, *a):
-        o, s = _beam(*a, mat=mat, coll=coll[room]); objs.append(o); specs.append(s); return s
+        o, s = _beam(*a, mat=mat, coll=coll[room]); objs.append(o); specs.append(s)
+        if room in ('Kitchen', 'Wet Kitchen'): o['teak_kitchen'] = 1.0
+        return s
     add('Dining', 'Dining – ceiling header north', (x_w - EMB, yn_c), (x_e + EMB, yn_c), HDR_W, HDR_D, TOP)
     add('Dining', 'Dining – ceiling plate west', (x_w + PLT_W / 2, y_s), (x_w + PLT_W / 2, yn_in), PLT_W, PLT_D, TOP)
     add('Dining', 'Dining – ceiling girder east', (gx_c, y_s - EMB), (gx_c, yn_in), HDR_W, HDR_D, TOP)
