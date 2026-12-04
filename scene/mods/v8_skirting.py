@@ -659,7 +659,7 @@ def _stone_material(floor_mat):
     less light than the floor, so a dark floor tile (granite / kota) is lifted to read at the floor's value."""
     if floor_mat is None: return None
     v = _image_value(floor_mat)
-    lift = 3.6 if (v is not None and v < 0.35) else 1.0
+    lift = 4.8 if (v is not None and v < 0.35) else 1.0
     return _vary(floor_mat, PKG + ' ' + floor_mat.name, value=(0.96 * lift, 1.03 * lift), hue=0.004)
 
 
