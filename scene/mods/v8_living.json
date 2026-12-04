@@ -16,7 +16,7 @@
   },
   {
    "name": "Living – Plant #22",
-   "why": "duplicate potted_plant_01; its brick corner now belongs to the client's driftwood lantern (v8_feature_light) and the sofa grows to 2.2 m, so no plant replaces it here"
+   "why": "duplicate potted_plant_01; its brick corner belongs to the client's driftwood lantern (v8_feature_light) and the sofa grows to 2.2 m"
   },
   {
    "name": "Living – Floor lamp #21",
@@ -204,10 +204,11 @@
   "sofa plinth 2.127 x 0.908 x 0.070 m, 45 mm inside the outer upholstery faces, ebonised teak #3a2414; arm lower edge radius 40 mm",
   "living slider panes: object-level glass copy with IOR 1.06 / specular 0.12 (2 slots) to soften reflections of the lights",
   "glossy visibility off for point lamps ['Foyer – Light', 'Lamp 1', 'Living – Light'] (their spheres showed as moons in the living slider glass)",
-  "COLOUR (client: colour and clash of colours): hero colours rust #a4462a, peacock teal #0f6f74, mustard #d6a31c on the warm base (cream sofa, brick, teak, brass). Rust: kantha cushion, velvet drum pouf, kalamkari ground, rug border, lumbar ink. Teal: dabu cushion, throw, round velvet pouf, rug band. Mustard: lumbar, throw stripes, rug pin-stripe, block-print panel, kalamkari flowers. Walls, ceiling and floor are left calm; the miniature brings rani pink and leaf green.",
-  "PRINTS: the sofa and both poufs are solid (velvet). The living room's one patterned hero is the ikat lumbar on v8_cane's barrel lounge chairs (coordinator decision). Accents: 55 cm rust kantha with 1.5 mm raised running stitch, thread sheen and quilting pucker; 50 cm teal dabu with mud-resist crackle and a misregistered rust impression, about 30 mm motif; 35x55 mustard bagru lumbar with small sprigs; teal handloom throw; kalamkari tree of life on the wall.",
-  "COORDINATION v8_feature_light (applied after this package): the floor lamp is removed; the only lamp left in the chair corner is the small table lamp #20. This package adds no pendant, sconce or art and nothing taller than 1.5 m in the living corners (the bird of paradise is 1.27 m); the ceiling above the corners is untouched.",
-  "COORDINATION v8_cane (applied after this package): this package adds no other cane, rattan or woven pieces. The lounge chair 'v8_living Lounge chair (teak + cane)' keeps its round-2 position and footprint (centre 1.95, 1.15; rot 137 deg) so v8_cane can swap it; it is not re-styled here."
+  "COLOUR (client: colour and clash of colours): hero colours rust #a4462a, peacock teal #0f6f74, mustard #d6a31c on the warm base (cream sofa, brick, teak, brass). Rust: kantha cushion, velvet drum pouf, kalamkari madder, rug border, lumbar ink. Teal: dabu cushion, throw, round velvet pouf, rug band. Mustard: lumbar, throw stripes, rug pin-stripe, block-print panel, kalamkari ochre.",
+  "PRINTS: the sofa and both poufs are solid velvet. The living room's one patterned hero is the ikat lumbar on v8_cane's barrel lounge chairs (coordinator decision). Accents: 55 cm rust kantha (geometric quilting ridges + raised running stitch), 50 cm teal dabu buti with resist crackle, 35x55 mustard bagru sprig lumbar, teal handloom throw; kalamkari tree of life on the wall.",
+  "COORDINATION v8_feature_light (applied after this package): floor lamp removed, the chair corner keeps only table lamp #20; no plant, art or sconce south of y 1.18 on the brick; nothing above 1.5 m in the lantern corner.",
+  "COORDINATION v8_cane (applied after this package): no other cane/rattan/woven pieces are added; the placeholder lounge chair keeps centre (1.95, 1.15), rot 137 deg, for the swap. Teal pouf #24 is placed clear of the barrel chairs.",
+  "PREVIEWS: chain v5 + v7_dining_ceiling + v8_living + v8_cane, camera white balance 3500 K (STYLE.md grade), albedos at true colour."
  ],
  "gallery_bboxes": {
   "v8_living Art kalamkari tree of life": {
@@ -266,5 +267,6 @@
     2.005
    ]
   }
- }
+ },
+ "errors": []
 }

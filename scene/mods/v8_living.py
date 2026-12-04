@@ -1056,60 +1056,98 @@ LAYOUT = dict(
 def _clear_previous():
     for o in [o for o in bpy.data.objects if o.name.startswith(PFX) and o.parent is None]: _delete_tree(o)
 
+def _safe(step, fn):
+    """run one step; a failure is logged and the rest of the package (and the chain) carries on"""
+    try:
+        r = fn(); bpy.context.view_layer.update(); return r
+    except Exception as e:
+        import traceback
+        LOG.setdefault('errors', []).append(dict(step=step, error=repr(e), trace=traceback.format_exc()[-1500:]))
+        print(f'[v8_living] step {step!r} failed, skipped: {e!r}', flush=True)
+        return None
+
+def _swap(step, old, build, why):
+    """build the replacement first; only when that succeeded is the old piece removed (never leaves the room without it)"""
+    def run():
+        new = build()
+        if new is None: raise RuntimeError('builder returned nothing')
+        _created(new)
+        if old is not None: _remove(old, why)
+        return new
+    r = _safe(step, run)
+    if r is None:                                                               # half-built pieces of a failed build are cleaned up
+        for o in [o for o in bpy.data.objects if o.parent is None and o.name.startswith(PFX) and o.name not in LOG['created']]:
+            try: _delete_tree(o)
+            except Exception: pass
+    return r
+
 def apply(layout=None):
-    lay = dict(LAYOUT, **(layout or {})); LOG.update(removed=[], moved=[], created=[], notes=[], gallery_bboxes={})
-    _clear_previous()
+    lay = dict(LAYOUT, **(layout or {})); LOG.update(removed=[], moved=[], created=[], notes=[], gallery_bboxes={}, errors=[])
+    _safe('clear previous run', _clear_previous)
+    # --- 1. sofa
     old = _find('Living – Sofa #12', 'sofa')
     if old is not None:
-        mn, mx = _hbounds(old); LOG['notes'].append(f'old sofa {old.name} bounds {[round(v, 2) for v in mn]}..{[round(v, 2) for v in mx]}'); _remove(old, 'replaced by cream boucle sofa (client)')
-    x, y, r, w, d = lay['sofa']; s = build_sofa((x, y), r, w, d); _created(s)
+        mn, mx = _hbounds(old)
+        if mn is not None: LOG['notes'].append(f'old sofa {old.name} bounds {[round(v, 2) for v in mn]}..{[round(v, 2) for v in mx]}')
+    x, y, r, w, d = lay['sofa']
+    _swap('sofa', old, lambda: build_sofa((x, y), r, w, d), 'replaced by cream boucle sofa (client)')
+    # --- 2. sandook replaces the marble round table; urli onto it
     t16 = _find('Living – Round table #16', None)
     if t16 is None:
         cands = [o for o in _roots() if 'round table' in o.name.lower() and _in_room(o) and any(sl.material and 'marble' in sl.material.name.lower() for c in _family(o) for sl in getattr(c, 'material_slots', []))]
         t16 = cands[0] if cands else None
-    _remove(t16, 'replaced by antique carved teak sandook (audit #22)')
-    x, y, r = lay['trunk']; tr = build_trunk((x, y), r); _created(tr)
-    urli = _find('Living – Urli #17', None)
-    if urli is not None: _move_xy(urli, x, y, 'onto the sandook top (its table was replaced)', z=0.42 + 0.0005)
+    tx, ty, tr_ = lay['trunk']
+    if _swap('sandook', t16, lambda: build_trunk((tx, ty), tr_), 'replaced by antique carved teak sandook (audit #22)') is not None:
+        def urli():
+            u = _find('Living – Urli #17', None)
+            if u is not None: _move_xy(u, tx, ty, 'onto the sandook top (its table was replaced)', z=0.42 + 0.0005)
+        _safe('urli', urli)
+    # --- 3. lounge chair (v8_cane swaps it later)
     a14 = _find('Living – Armchair #14', 'armchair', mats=['leather'])
-    _remove(a14, 'replaced by teak + cane lounge chair (audit #24, no leather)')
-    x, y, r = lay['lounge']; lc = build_lounge((x, y), r); _created(lc)
-    bpy.context.view_layer.update()
-    # plant: the shared potted_plant_01 is replaced by a different species in a different pot
-    pl = _find('Living – Plant #22', None)
-    _remove(pl, 'duplicate potted_plant_01; its brick corner now belongs to the client\'s driftwood lantern (v8_feature_light) and the sofa grows to 2.2 m, so no plant replaces it here')
-    t19 = _find('Living – Round table #19', None); l20 = _find('Living – Table lamp #20', None)
-    if t19 is not None:
+    lx, ly, lr = lay['lounge']
+    _swap('lounge chair', a14, lambda: build_lounge((lx, ly), lr), 'replaced by teak + cane lounge chair (audit #24, no leather)')
+    # --- 4. small moves / removals
+    _safe('plant #22', lambda: _remove(_find('Living – Plant #22', None), 'duplicate potted_plant_01; its brick corner belongs to the client\'s driftwood lantern (v8_feature_light) and the sofa grows to 2.2 m'))
+    def side_table():
+        t19 = _find('Living – Round table #19', None); l20 = _find('Living – Table lamp #20', None)
+        if t19 is None: return
         mn, mx = _hbounds(t19); c19 = ((mn.x + mx.x) / 2, (mn.y + mx.y) / 2)
         L2 = _near_light((c19[0], c19[1], 0.93), 0.4) if l20 is not None else None
         _move_xy(t19, *lay['side19'], 'cleared from the open slider half; now between the two chairs')
         if l20 is not None:
             mn2, mx2 = _hbounds(t19); _move_xy(l20, *lay['side19'], 'with its side table', z=mx2.z + 0.0005, lights=[L2])
-    l21 = _find('Living – Floor lamp #21', None)
-    if l21 is not None:
+    _safe('side table + lamp', side_table)
+    def floor_lamp():
+        l21 = _find('Living – Floor lamp #21', None)
+        if l21 is None: return
         mn, mx = _hbounds(l21); L3 = _near_light(((mn.x + mx.x) / 2, (mn.y + mx.y) / 2, 1.43), 0.4)
         _remove(l21, 'second cream-drum lamp crowding the chair corner (round-2 review); the table lamp is the corner light. Audit #29 (door jamb) resolved by removal')
         if L3 is not None: LOG['removed'].append(dict(name=L3.name, why='point light of the removed floor lamp')); bpy.data.objects.remove(L3, do_unlink=True)
+    _safe('floor lamp', floor_lamp)
     for nm, why in (('Living – Round table #15', 'small brass table no longer needed; the teal pouf takes its place by the lounge chair'),
                     ('Living – Round table #18', 'redundant low brass table next to the new coffee chest; it stood in the walkway along the slider')):
-        _remove(_find(nm, None), why)
-    rug = _find('Living – Rug #11', None)
-    if rug is not None:
-        _move_xy(rug, *lay['rug11'], 're-centred under the new seating group; basket-weave jute surface')
+        _safe(nm, lambda nm=nm, why=why: _remove(_find(nm, None), why))
+    def rug():
+        rg = _find('Living – Rug #11', None)
+        if rg is None: return
+        _move_xy(rg, *lay['rug11'], 're-centred under the new seating group; basket-weave jute surface')
         jm = _mat_jute()
-        for c in _family(rug):
+        for c in _family(rg):
             if c.type == 'MESH':
                 for i, ms in enumerate(c.material_slots):
                     if ms.material and 'fringe' not in ms.material.name.lower(): c.material_slots[i].material = jm
-    a13 = _find('Living – Armchair #13', None)
-    if a13 is not None: _move_xy(a13, lay['arm13'][0], lay['arm13'][1], 'moved north and turned toward the chest: >= 25 cm from the lounge chair', rot=lay['arm13'][2])
+    _safe('rug', rug)
+    def arm13():
+        a13 = _find('Living – Armchair #13', None)
+        if a13 is not None: _move_xy(a13, lay['arm13'][0], lay['arm13'][1], 'moved north and turned toward the chest: >= 25 cm from the lounge chair', rot=lay['arm13'][2])
+    _safe('armchair #13', arm13)
     for nm, kind, col_, key, why in (('Living – Pouf #23', 'drum', '#8a3b22', 'pouf23', 'pumpkin mesh x3 in one sightline (review r3): solid madder-rust velvet drum pouf 50 x 40 with self piping'),
                                      ('Living – Pouf #24', 'bun', '#0e5f6a', 'pouf24', 'pumpkin mesh x3 in one sightline (review r3): low round peacock-teal velvet pouf 45 x 34, piped top seam, soft crown, covered button')):
-        _remove(_find(nm, None), why)
-        po_ = build_pouf(PFX + ('Pouf drum madder velvet' if kind == 'drum' else 'Pouf round teal velvet'), kind, lay[key], col_); _created(po_)
-    # the living dome pendant (re-hung on the living beam by v7_dining_ceiling): canopy, rod and cord in antique brass instead of black
-    pd = _find('Living – Ceiling pendant', None); nb = 0
-    if pd is not None:
+        _swap('pouf ' + kind, _find(nm, None), lambda kind=kind, col_=col_, key=key: build_pouf(PFX + ('Pouf drum madder velvet' if kind == 'drum' else 'Pouf round teal velvet'), kind, lay[key], col_), why)
+    # --- 5. pendant over the sandook, in antique brass
+    def pendant():
+        pd = _find('Living – Ceiling pendant', None); nb = 0
+        if pd is None: return
         br = _mat_brass()
         for c in _family(pd):
             for ms in getattr(c, 'material_slots', []):
@@ -1119,44 +1157,45 @@ def apply(layout=None):
         if Lp is not None and Lp.parent is None: Lp.location.y += dy
         bpy.context.view_layer.update(); mn2, mx2 = _hbounds(pd)
         LOG['moved'].append(dict(name=pd.name, why=f'canopy / rod / cord in antique brass ({nb} slots, object-level); slid {dy:+.2f} m along the living beam to hang centred over the sandook (y {lay["trunk"][1]:.2f}), bottom {mn2.z:.2f} m', lights=[Lp.name] if Lp else []))
-    # living slider glass: weaker reflection so the pendant and lamp do not float in the sky as bright discs
-    gm = None; ng = 0
-    for o in bpy.data.objects:
-        if o.type == 'MESH' and o.name.startswith('Sliding door Living – Deck') and 'panel' in o.name:
-            for ms in o.material_slots:
-                if ms.material and 'glass' in ms.material.name.lower() and 'gasket' not in ms.material.name.lower():
-                    if gm is None:
-                        gm = ms.material.copy(); gm.name = PFX + 'slider glass low-reflect'
-                        pg = next((n for n in gm.node_tree.nodes if n.type == 'BSDF_PRINCIPLED'), None)
-                        if pg is not None:
-                            if 'IOR' in pg.inputs: pg.inputs['IOR'].default_value = 1.06
-                            if 'Specular IOR Level' in pg.inputs: pg.inputs['Specular IOR Level'].default_value = 0.12
-                    ms.link = 'OBJECT'; ms.material = gm; ng += 1
-    if ng: LOG['notes'].append(f'living slider panes: object-level glass copy with IOR 1.06 / specular 0.12 ({ng} slots) to soften reflections of the lights')
-    # point-lamp spheres read as white 'moons' in the slider glass and mirror: hide these emitters from glossy rays (diffuse light unchanged)
-    hid = []
-    for nm in ('Foyer – Light', 'Lamp 1', 'Living – Light'):
-        o = bpy.data.objects.get(nm)
-        if o is not None and o.type == 'LIGHT':
-            try: o.visible_glossy = False; hid.append(nm)
-            except Exception: pass
-    if hid: LOG['notes'].append(f'glossy visibility off for point lamps {hid} (their spheres showed as moons in the living slider glass)')
-    fp = _find('Foyer – Plant #9', None)
-    if fp is not None:
+    _safe('pendant', pendant)
+    # --- 6. slider glass + glossy-hidden point lamps (no 'moons' in the glass)
+    def glass():
+        gm = None; ng = 0
+        for o in bpy.data.objects:
+            if o.type == 'MESH' and o.name.startswith('Sliding door Living – Deck') and 'panel' in o.name:
+                for ms in o.material_slots:
+                    if ms.material and 'glass' in ms.material.name.lower() and 'gasket' not in ms.material.name.lower():
+                        if gm is None:
+                            gm = ms.material.copy(); gm.name = PFX + 'slider glass low-reflect'
+                            pg = next((n for n in gm.node_tree.nodes if n.type == 'BSDF_PRINCIPLED'), None)
+                            if pg is not None:
+                                if 'IOR' in pg.inputs: pg.inputs['IOR'].default_value = 1.06
+                                if 'Specular IOR Level' in pg.inputs: pg.inputs['Specular IOR Level'].default_value = 0.12
+                        ms.link = 'OBJECT'; ms.material = gm; ng += 1
+        if ng: LOG['notes'].append(f'living slider panes: object-level glass copy with IOR 1.06 / specular 0.12 ({ng} slots) to soften reflections of the lights')
+        hid = []
+        for nm in ('Foyer – Light', 'Lamp 1', 'Living – Light'):
+            o = bpy.data.objects.get(nm)
+            if o is not None and o.type == 'LIGHT':
+                try: o.visible_glossy = False; hid.append(nm)
+                except Exception: pass
+        if hid: LOG['notes'].append(f'glossy visibility off for point lamps {hid} (their spheres showed as moons in the living slider glass)')
+    _safe('slider glass / glossy lamps', glass)
+    def foyer_plant():
+        fp = _find('Foyer – Plant #9', None)
+        if fp is None: return
         fx, fy, fs = lay['foyer_plant']; fp.scale = fp.scale * fs; bpy.context.view_layer.update()
         _move_xy(fp, fx, fy, f'out of the living corridor and the entrance-door swing (hinge y 5.27, radius 0.94); scaled x{fs}')
-    fix_gallery(sofa_cy=lay['sofa'][1])
+    _safe('foyer plant', foyer_plant)
+    _safe('gallery', lambda: fix_gallery(sofa_cy=lay['sofa'][1]))
     LOG['notes'] += [
         'COLOUR (client: colour and clash of colours): hero colours rust #a4462a, peacock teal #0f6f74, mustard #d6a31c on the warm base (cream sofa, brick, teak, brass). '
-        'Rust: kantha cushion, velvet drum pouf, kalamkari ground, rug border, lumbar ink. Teal: dabu cushion, throw, round velvet pouf, rug band. Mustard: lumbar, throw stripes, rug pin-stripe, block-print panel, kalamkari flowers. '
-        'Walls, ceiling and floor are left calm; the miniature brings rani pink and leaf green.',
-        'PRINTS: the sofa and both poufs are solid (velvet). The living room\'s one patterned hero is the ikat lumbar on v8_cane\'s barrel lounge chairs (coordinator decision). '
-        'Accents: 55 cm rust kantha with 1.5 mm raised running stitch, thread sheen and quilting pucker; 50 cm teal dabu with mud-resist crackle and a misregistered rust impression, about 30 mm motif; '
-        '35x55 mustard bagru lumbar with small sprigs; teal handloom throw; kalamkari tree of life on the wall.',
-        'COORDINATION v8_feature_light (applied after this package): the floor lamp is removed; the only lamp left in the chair corner is the small table lamp #20. '
-        'This package adds no pendant, sconce or art and nothing taller than 1.5 m in the living corners (the bird of paradise is 1.27 m); the ceiling above the corners is untouched.',
-        'COORDINATION v8_cane (applied after this package): this package adds no other cane, rattan or woven pieces. The lounge chair \'v8_living Lounge chair (teak + cane)\' '
-        'keeps its round-2 position and footprint (centre 1.95, 1.15; rot 137 deg) so v8_cane can swap it; it is not re-styled here.',
+        'Rust: kantha cushion, velvet drum pouf, kalamkari madder, rug border, lumbar ink. Teal: dabu cushion, throw, round velvet pouf, rug band. Mustard: lumbar, throw stripes, rug pin-stripe, block-print panel, kalamkari ochre.',
+        'PRINTS: the sofa and both poufs are solid velvet. The living room\'s one patterned hero is the ikat lumbar on v8_cane\'s barrel lounge chairs (coordinator decision). '
+        'Accents: 55 cm rust kantha (geometric quilting ridges + raised running stitch), 50 cm teal dabu buti with resist crackle, 35x55 mustard bagru sprig lumbar, teal handloom throw; kalamkari tree of life on the wall.',
+        'COORDINATION v8_feature_light (applied after this package): floor lamp removed, the chair corner keeps only table lamp #20; no plant, art or sconce south of y 1.18 on the brick; nothing above 1.5 m in the lantern corner.',
+        'COORDINATION v8_cane (applied after this package): no other cane/rattan/woven pieces are added; the placeholder lounge chair keeps centre (1.95, 1.15), rot 137 deg, for the swap. Teal pouf #24 is placed clear of the barrel chairs.',
+        'PREVIEWS: chain v5 + v7_dining_ceiling + v8_living + v8_cane, camera white balance 3500 K (STYLE.md grade), albedos at true colour.',
     ]
     bpy.context.view_layer.update()
     return LOG
@@ -1170,7 +1209,7 @@ if __name__ == '__main__':
     argv = sys.argv[sys.argv.index('--') + 1:] if '--' in sys.argv else sys.argv[1:]
     if len(argv) < 2: print('usage: python3 v8_living.py in.blend out.blend'); sys.exit(2)
     bpy.ops.wm.open_mainfile(filepath=os.path.abspath(argv[0]))
-    apply(); print(json.dumps(LOG, indent=1, ensure_ascii=False))
+    _safe('apply', apply); print(json.dumps(LOG, indent=1, ensure_ascii=False))
     write_log()
     bpy.ops.file.pack_all() if False else None
     bpy.ops.wm.save_as_mainfile(filepath=os.path.abspath(argv[1]), compress=True)
