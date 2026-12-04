@@ -82,7 +82,7 @@ def main(src, out):
     #  north (hero) wall u 0..3.577: x 2833..0 (bamboo, mango, parakeets, elephants, langur on the banyan) up to the bath-door opening,
     #    over the door head (palm crowns) and on round the NW corner onto the window pier: u 3.577..4.186 = x 2880..2398 (artwork wrap
     #    seam x 0|2880 on the 31 mm pier) -> horizon continuous round the corner;
-    #  west piers: north pier = art (above); south pier u 6.204..7.04 = landscape span;
+    #  west piers: north pier = art (above); south pier u 6.15..7.04 = bamboo / mango art (corner = real stop);
     #  south (crib) wall, s = u - 7.04, art at FULL opacity from the window inside corner to the joinery (no fades, no column
     #    edges): s 0..0.64 = x 505..0 deer + palms (block edge on the window corner, a real stop), then on the artwork's own wrap
     #    seam (x 0|2880) into the bamboo / palm / mango grove, continued by reflection about the bamboo (x 2880) and the mango crown
@@ -94,7 +94,8 @@ def main(src, out):
     def src_of(u):
         if u < 3.577: return 520 + (2.92 - u) * SRC_PPM, 1.0
         if u < 4.19: return 2880 - (u - 3.577) * SRC_PPM, 1.0
-        if u < 7.04: return None, 0.0
+        if u < 6.15: return None, 0.0                               # window opening
+        if u < 7.04: return 2880 - (7.04 - u) * SRC_PPM, 1.0        # south window pier: full ink (bamboo / mango), seam on the room corner
         sw = u - 7.04                                                # crib wall + east strip: art at FULL opacity everywhere
         if sw < 0.6375: return 505 - sw * SRC_PPM, 1.0             # deer + palms; the block's right edge is the window inside corner
         t = (sw - 0.6375) * SRC_PPM; m = t % 1580.0                  # artwork wrap seam x 0|2880, then the mango + bamboo grove

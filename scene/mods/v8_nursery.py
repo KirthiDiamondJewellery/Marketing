@@ -1034,7 +1034,7 @@ def make_crib(loc, yaw):
         nt.links.new(mxm.outputs[0], mx.inputs['Factor']); nt.links.new(mx.outputs['Result'], p_.inputs['Base Color'])
         if 'Sheen Weight' in p_.inputs: p_.inputs['Sheen Weight'].default_value = 0.0
     msh = cushion('Crib mattress fitted sheet', W - ps - 0.03, D - ps - 0.03, 0.13, sheet, R, M=Matrix.Translation((0, 0, 0.355)), r_plan=0.035,
-                  r_edge=0.03, crown=-0.012, bulge=0.004, piping=sheet, pipe_r=0.003, pipe_where=('bottom',))       # elastic edge tuck
+                  r_edge=0.03, crown=-0.004, bulge=0.004, piping=sheet, pipe_r=0.003, pipe_where=('bottom',))       # elastic edge tuck, 4 mm sag
     hx, hy, ztop = (W - ps - 0.03) / 2, (D - ps - 0.03) / 2, 0.355 + 0.10
     for v in msh.data.vertices:                                     # tension wrinkles fanning from each corner of the fitted sheet
         if v.co.z < ztop: continue
@@ -1042,15 +1042,33 @@ def make_crib(loc, yaw):
             dx_, dy_ = v.co.x - cx_, v.co.y - cy_; d_ = math.hypot(dx_, dy_)
             if d_ < 0.12: v.co.z += 0.0028 * math.sin(math.atan2(dy_, dx_) * 9) * (1 - d_ / 0.12) * min(1, d_ / 0.02)
     msh.data.update()
-    # folded indigo block-print quilt at the foot
-    q = cushion('Crib folded quilt', 0.30, 0.36, 0.05, blockprint_mat(0.18), R, M=Matrix.Translation(((W - ps) / 2 - 0.24, 0.02, 0.355 + 0.13 - 0.012)),
-                r_plan=0.03, r_edge=0.02, crown=0.004, bulge=0.004, piping=linen_weave('indigo linen slub', INDIGO, 260, 0.55), pipe_r=0.003)
+    pts = [(x_, y_, 0.355 + 0.075) for x_, y_ in rrect2(W - ps - 0.03 + 0.007, D - ps - 0.03 + 0.007, 0.038, 6)]
+    tube('Crib sheet pocket seam', pts + [pts[0]], 0.0014, sheet, R, m=6)
+    # folded indigo block-print quilt at the foot: 3 layers folded in thirds (350 x 250 x 40), rounded folds, kantha running stitch
+    qm = blockprint_mat(0.18); thread = mat('kantha thread cream', '#efe4cc', rough=0.9)
+    qx, qy, qz = (W - ps) / 2 - 0.24, 0.02, 0.355 + 0.13 - 0.008
+    for k in range(3):
+        cushion(f'Crib quilt layer {k}', 0.35, 0.25, 0.0125, qm, R, M=Matrix.Translation((qx + 0.004 * (k % 2), qy, qz + k * 0.0128)),
+                r_plan=0.012, r_edge=0.005, crown=-0.003 if k == 2 else 0.0, bulge=0.001, n_top=6, n_side=3, n_edge=3)
+        if k < 2:                                                    # rounded fold joining this layer to the next, alternate ends
+            ex = qx + (0.175 if k == 0 else -0.175)
+            cyl(f'Crib quilt fold {k}', 0.0068, 0.25, (ex, qy, qz + k * 0.0128 + 0.0128), qm, R, axis='Y', segs=16)
+    bmq = bmesh.new()
+    for row in range(9):                                             # kantha running stitch rows on the top layer
+        yy = qy - 0.11 + row * 0.0275
+        for c in range(22):
+            xx = qx - 0.16 + c * 0.0148 + (0.006 if row % 2 else 0.0)
+            if abs(xx - qx) > 0.165: continue
+            bmesh.ops.create_cube(bmq, size=1.0, matrix=Matrix.Translation((xx, yy, qz + 2 * 0.0128 + 0.0128 - 0.0026)) @ Matrix.Diagonal((0.0065, 0.0012, 0.0012, 1)))
+    obj_from_bm('Crib quilt kantha stitch', bmq, thread, R, smooth=False)
     # peacock muslin hung over the near (room-side) rail: cloth sim over the arched rail and slats
     try:
         cols = [o for o in R.children if o.name.endswith('Crib arched rail -1') or ('Crib slat' in o.name and o.name.endswith('-1')) or o is msh]
-        mus = mat('peacock muslin', PEACOCK, rough=0.9, bump=(600, 0.15))
-        mo, _ = cloth_drape('Crib peacock muslin', R, -0.34, 0.06, -0.66, -0.14, 1.13, cols, mus, res=0.012, frames=70, stiff=0.25)
-        subsurf_apply(mo, 1); solidify_apply(mo, 0.0025, 0.0)
+        mus = mat('peacock muslin gauze', PEACOCK, rough=0.85, bump=(90, 0.45)); mp_ = _P(mus)
+        if 'Sheen Weight' in mp_.inputs: mp_.inputs['Sheen Weight'].default_value = 0.2
+        if 'Transmission Weight' in mp_.inputs: mp_.inputs['Transmission Weight'].default_value = 0.3
+        mo, _ = cloth_drape('Crib peacock muslin', R, -0.34, 0.06, -0.58, -0.16, 1.13, cols, mus, res=0.010, frames=80, stiff=0.12)
+        subsurf_apply(mo, 1); solidify_apply(mo, 0.0006, 0.0)
     except Exception as e: LOG.setdefault('errors', []).append(f'crib muslin: {e!r}')
     return R
 
@@ -1128,7 +1146,7 @@ def knit_displace(o, depth, sw, rh, uv_name=None):
     me.update()
 
 
-def knit_mat(name, hexcol, dark=0.55):
+def knit_mat(name, hexcol, dark=0.55, bump=0.35):
     """chunky knit yarn: base colour with groove darkening (pointiness) and a fine fibre bump"""
     full = PFX + name; m = bpy.data.materials.get(full)
     if m: return m
@@ -1145,7 +1163,7 @@ def knit_mat(name, hexcol, dark=0.55):
     nt.links.new(cv.outputs['Color'], mx.inputs['B']); nt.links.new(mx.outputs['Result'], p.inputs['Base Color'])
     n = nt.nodes.new('ShaderNodeTexNoise'); n.inputs['Scale'].default_value = 900; n.inputs['Detail'].default_value = 3
     nt.links.new(tc.outputs['Object'], n.inputs['Vector'])
-    b = nt.nodes.new('ShaderNodeBump'); b.inputs['Strength'].default_value = 0.35; b.inputs['Distance'].default_value = 0.0008
+    b = nt.nodes.new('ShaderNodeBump'); b.inputs['Strength'].default_value = bump; b.inputs['Distance'].default_value = 0.0008
     nt.links.new(n.outputs['Fac'], b.inputs['Height']); nt.links.new(b.outputs['Normal'], p.inputs['Normal'])
     return m
 
@@ -1219,7 +1237,11 @@ def make_bolster(name, Lb, Rb, loc, material, parent, pipe_mat):
     for sx in (-1, 1):
         x = sx * Lb / 2; pts = [(M @ Vector(p))[:] for p in ring(x, Rb + 0.001, 0.0, sagz(x))]
         tube(f'{name} piping {sx:+d}', pts + [pts[0]], 0.0045, pipe_mat, parent, m=8)
-        sphere(f'{name} button {sx:+d}', 0.016, (M @ Vector((sx * (Lb / 2 + 0.018), 0, sagz(x))))[:], material, parent, scale=(0.5, 1, 1), segs=16)
+        ce = M @ Vector((sx * (Lb / 2 + 0.018), 0, sagz(x)))                # cord binding + tassel at the gathered end (no knob)
+        torus_arc(f'{name} cord {sx:+d}', 0.011, 0.0035, 0, 2 * math.pi, (0, 0, 0), material, parent, n=16, m=6).matrix_basis = Matrix.Translation(ce) @ Matrix.Rotation(math.pi / 2, 4, 'Y')
+        tube(f'{name} tassel cord {sx:+d}', [ce, ce + Vector((sx * 0.012, 0, -0.03))], 0.0018, material, parent, m=6)
+        cyl(f'{name} tassel {sx:+d}', 0.004, 0.045, (ce + Vector((sx * 0.014, 0, -0.055)))[:], material, parent, r_top=0.009, segs=12)
+        if False: sphere(f'{name} button {sx:+d}', 0.016, (M @ Vector((sx * (Lb / 2 + 0.018), 0, sagz(x))))[:], material, parent, scale=(0.5, 1, 1), segs=16)
     return o
 
 
@@ -1262,7 +1284,7 @@ def make_glider(loc, yaw):
         arms.append(loft(f'Glider arm {sx:+d}', rings, B, R))
         pts = prof(rn * 0.18, yf + 0.006); tube(f'Glider arm front piping {sx:+d}', pts + [pts[0]], 0.0042, B, R, m=8)
     # tight back, raked 15 deg, between the arms
-    Mb = Matrix.Translation((0, D / 2 - 0.14, zb + 0.13)) @ Matrix.Rotation(math.radians(-14), 4, 'X')
+    Mb = Matrix.Translation((0, D / 2 - 0.13, zb + 0.13)) @ Matrix.Rotation(math.radians(-20), 4, 'X')
     cushion('Glider tight back', W - 2 * aw + 0.03, 0.17, 0.66, B, R, M=Mb, r_plan=0.05, r_edge=0.07, bulge=0.012, crown=0.0,
             piping=B, pipe_where=('top',))
     # separate seat cushion: crushed 18 mm, self welts top and bottom
@@ -1272,11 +1294,11 @@ def make_glider(loc, yaw):
     # saffron lumbar: ears, sag, crease, no contrast outline
     cot = linen_weave('indigo linen lumbar', INDIGO, 300, 0.5); cp_ = _P(cot); cp_.inputs['Roughness'].default_value = 0.7
     if 'Specular IOR Level' in cp_.inputs: cp_.inputs['Specular IOR Level'].default_value = 0.25
-    o, pw = pillow('Glider lumbar', 0.42, 0.28, 0.13, cot, R, crease=0.35, sag=0.014, ears=True, piping=cot)
+    o, pw = pillow('Glider lumbar', 0.42, 0.28, 0.13, cot, R, crease=0.35, sag=0.014, ears=True, piping=linen_weave('saffron linen', SAFFRON, 380, 0.2))
     o.matrix_basis = Matrix.Translation((0.0, 0.12, zb + 0.17 + 0.11 + 0.15)) @ Matrix.Rotation(math.radians(-20), 4, 'X') @ Matrix.Rotation(math.radians(4), 4, 'Y')
     if pw: pw.matrix_basis = o.matrix_basis
     # peacock chunky-knit throw: cloth-sim drape over the +x arm onto the seat, knit loops displaced, fringe on the hanging edge
-    kn = knit_mat('peacock chunky knit', PEACOCK); fr = mat('peacock fringe', PEACOCK, rough=0.95)
+    kn = knit_mat('peacock chunky knit r11', PEACOCK, bump=0.1); fr = mat('peacock fringe', PEACOCK, rough=0.95)
     ax = W / 2 - aw / 2
     th, edge = cloth_drape('Glider peacock throw', R, ax - 0.24, ax + 0.36, -0.36, 0.0, 0.665, arms + [seat], kn, res=0.012, frames=90)
     edge0 = [Vector(v) for v in th.get('edge0', [])]
@@ -1323,9 +1345,9 @@ def make_pouf(loc, yaw=0.0, D=0.50, H=0.38):
     barrel; four braided 2-strand cable columns; the top is knitted in concentric rounds into a soft gathered centre ~40 mm across
     with an 18 mm dome sag; +-5 % size / tone variation per stitch, sheen 0.35, roughness 0.8, fibre-fuzz bump; no print, no legs"""
     R = new_root('Knit pouf', loc, yaw); Rr = D / 2; rnd = random.Random(31)
-    m = bpy.data.materials.get(PFX + 'pouf wool r10')
+    m = bpy.data.materials.get(PFX + 'pouf wool r11')
     if not m:
-        m = mat('pouf wool r10', '#d9a03a', rough=0.8); nt = m.node_tree; p_ = _P(m)
+        m = mat('pouf wool r11', '#d6952f', rough=0.8); nt = m.node_tree; p_ = _P(m)
         if 'Sheen Weight' in p_.inputs: p_.inputs['Sheen Weight'].default_value = 0.35; p_.inputs['Sheen Roughness'].default_value = 0.5
         at = nt.nodes.new('ShaderNodeAttribute'); at.attribute_name = 'tone'
         mx = nt.nodes.new('ShaderNodeMix'); mx.data_type = 'RGBA'; mx.blend_type = 'MULTIPLY'; nt.links.new(at.outputs['Alpha'], mx.inputs['Factor'])   # no 'tone' -> unchanged
@@ -1334,7 +1356,7 @@ def make_pouf(loc, yaw=0.0, D=0.50, H=0.38):
         nt.links.new(tc.outputs['Object'], nz.inputs['Vector']); b = nt.nodes.new('ShaderNodeBump'); b.inputs['Strength'].default_value = 0.3; b.inputs['Distance'].default_value = 0.0006
         nt.links.new(nz.outputs['Fac'], b.inputs['Height']); nt.links.new(b.outputs['Normal'], p_.inputs['Normal'])
     core_m = mat('pouf wool core', '#b9852c', rough=0.85)
-    plain = mat('pouf wool plain', '#d9a03a', rough=0.8, bump=(1500, 0.3)); pp_ = _P(plain)
+    plain = mat('pouf wool plain r11', '#d6952f', rough=0.8, bump=(1500, 0.3)); pp_ = _P(plain)
     if 'Sheen Weight' in pp_.inputs: pp_.inputs['Sheen Weight'].default_value = 0.35
     # profile of the core (r, z) by angle a in [-pi/2, pi/2]; soft waist bulge; dome sag at the centre
     def prof(a):
@@ -1361,11 +1383,12 @@ def make_pouf(loc, yaw=0.0, D=0.50, H=0.38):
         for iu in range(nu_): tf.append((iv * nu_ + iu, iv * nu_ + (iu + 1) % nu_, (iv + 1) * nu_ + (iu + 1) % nu_, (iv + 1) * nu_ + iu))
     bm = bmesh.new(); tone = bm.loops.layers.float_color.new('tone')
     def lobe(c, ax, sd, nrm, la, lb, lc, t):
+        tcol = (t * rnd.uniform(0.98, 1.03), t, t * rnd.uniform(0.95, 1.02), 1.0)          # +-5 % value, small hue drift
         vs = [bm.verts.new(c + ax * (u * la) + sd * (v * lb) + nrm * (w * lc)) for (v, w, u) in tmpl]
         for f in tf:
             try:
                 ff = bm.faces.new([vs[q] for q in f])
-                for l in ff.loops: l[tone] = (t, t * 0.99, t * 0.97, 1.0)
+                for l in ff.loops: l[tone] = tcol
             except ValueError: pass
     def stitch(P, Tup, Tside, N, sc=1.0):
         t = rnd.uniform(0.95, 1.05); k = sc * rnd.uniform(0.95, 1.05)
@@ -1449,9 +1472,9 @@ def make_pitara(parent, loc, yaw):
         k_ = nt.nodes.new('ShaderNodeMath'); k_.operation = 'MULTIPLY'; k_.inputs[1].default_value = wear_k; nt.links.new(mul.outputs[0], k_.inputs[0])
         nt.links.new(k_.outputs[0], mx.inputs['Factor']); nt.links.new(mx.outputs['Result'], p.inputs['Base Color'])
         return m
-    body = painted('pitara saffron lac r9', '#c98a2e', wear_k=0.15); lid = painted('pitara indigo lid r10', '#232d62', wear='#b8862e', wear_k=0.0);   # coarse box: pointiness wear would tint the whole face
-    lp_ = _P(lid); lp_.inputs['Roughness'].default_value = 0.65
-    if 'Specular IOR Level' in lp_.inputs: lp_.inputs['Specular IOR Level'].default_value = 0.15
+    body = painted('pitara saffron lac r9', '#c98a2e', wear_k=0.15); lid = painted('pitara indigo lid r11', '#1c2450', wear='#b8862e', wear_k=0.0);   # coarse box: pointiness wear would tint the whole face
+    lp_ = _P(lid); lp_.inputs['Roughness'].default_value = 0.75
+    if 'Specular IOR Level' in lp_.inputs: lp_.inputs['Specular IOR Level'].default_value = 0.08
     if 'Coat Weight' in lp_.inputs: lp_.inputs['Coat Weight'].default_value = 0.0
     crm = mat('pitara cream paint', '#e8dcc0', rough=0.5)
     L, Wt, Hb, Hl = 0.24, 0.16, 0.104, 0.026
@@ -1483,9 +1506,9 @@ def make_bead_lamp(parent, loc):
         parts.append(sphere(f'Lamp bead {k}', r, (0, 0, z + r * 0.92), m_, P, scale=(1, 1, 0.92), segs=28)); z += 2 * r * 0.92
     cyl('Lamp neck', 0.008, 0.05, (0, 0, z + 0.025), br, P, segs=16); z += 0.05
     for i, o in enumerate(parts): grain_uv(o, 1.8, seed=140 + i)
-    sh = bpy.data.materials.get(PFX + 'lamp shade solid saffron')
+    sh = bpy.data.materials.get(PFX + 'lamp shade cream linen')
     if not sh:
-        sh = mat('lamp shade solid saffron', SAFFRON, rough=0.85, subsurf=0.2); sp = _P(sh)
+        sh = linen_weave('lamp shade cream linen', '#efe3c8', 380, 0.25); sp = _P(sh); sp.inputs['Subsurface Weight'].default_value = 0.2 if 'Subsurface Weight' in sp.inputs else 0
         if 'Transmission Weight' in sp.inputs: sp.inputs['Transmission Weight'].default_value = 0.0
     zs = z - 0.04
     bm = bmesh.new(); segs = 48; rings = []
@@ -1504,9 +1527,9 @@ def make_drum_table(loc):
     """450 mm peacock painted-wood drum table: lacquer with fine vertical brush texture, antique-brass foot ring; a flat-lidded painted
     pitara set off-centre with the bead table lamp beside it"""
     R = new_root('Peacock drum table', loc)
-    m = bpy.data.materials.get(PFX + 'peacock brushed lacquer')
+    m = bpy.data.materials.get(PFX + 'peacock brushed lacquer r11')
     if not m:
-        m = mat('peacock brushed lacquer', '#1f5f6b', rough=0.5, noise_var=0.05); nt = m.node_tree; p = _P(m); tc = next(n for n in nt.nodes if n.type == 'TEX_COORD')
+        m = mat('peacock brushed lacquer r11', '#1f6f73', rough=0.5, noise_var=0.05); nt = m.node_tree; p = _P(m); tc = next(n for n in nt.nodes if n.type == 'TEX_COORD')
         w = nt.nodes.new('ShaderNodeTexWave'); w.wave_type = 'BANDS'; w.bands_direction = 'Z'; w.inputs['Scale'].default_value = 140; w.inputs['Distortion'].default_value = 8
         mp = nt.nodes.new('ShaderNodeMapping'); mp.inputs['Scale'].default_value = (1, 1, 0.08); nt.links.new(tc.outputs['Object'], mp.inputs['Vector']); nt.links.new(mp.outputs['Vector'], w.inputs['Vector'])
         b = nt.nodes.new('ShaderNodeBump'); b.inputs['Strength'].default_value = 0.08; b.inputs['Distance'].default_value = 0.0006
@@ -1540,8 +1563,13 @@ def make_daybed(loc, yaw):
     ind = linen_weave('indigo linen mattress r10', '#24336a', 260, 0.55); _ip = _P(ind)
     if 'Sheen Weight' in _ip.inputs: _ip.inputs['Sheen Weight'].default_value = 0.0
     pipe = mat('piping indigo dark', '#081a5c', rough=0.7)
-    cushion('Daybed mattress', W - 0.06, D - 0.03, 0.15, ind, R, M=Matrix.Translation((0, 0.015, 0.27)), r_plan=0.012, r_edge=0.03,
+    mt = cushion('Daybed mattress', W - 0.06, D - 0.03, 0.15, ind, R, M=Matrix.Translation((0, 0.015, 0.27)), r_plan=0.012, r_edge=0.03,
             crown=-0.012, bulge=0.006, piping=pipe, pipe_r=0.0032, n_top=16)
+    for v in mt.data.vertices:                                       # 10-15 mm compression under the two cushions
+        if v.co.z > 0.27 + 0.12:
+            for cx_, cy_ in ((-W / 2 + 0.38, D / 2 - 0.26), (W / 2 - 0.36, D / 2 - 0.25)):
+                v.co.z -= 0.013 * math.exp(-((v.co.x - cx_) ** 2 + (v.co.y - cy_) ** 2) / 0.16 ** 2)
+    mt.data.update()
     sbol = linen_weave('saffron linen bolster', SAFFRON, 300, 0.45)
     make_bolster('Daybed bolster', W - 0.20, 0.088, (0, D / 2 - 0.105, 0.42 - 0.012 + 0.088), sbol, R, sbol)
     knit = knit_mat('saffron chunky knit', SAFFRON, 0.5)
@@ -1711,7 +1739,7 @@ def make_drapes():
     bmesh.ops.translate(bmf, vec=(rx, 1.5, FZ + 0.001), verts=bmf.verts); floor = obj_from_bm('Drape floor collider (temp)', bmf, None, None, smooth=False)
     rnd = random.Random(7)
     for k, (y0, y1) in enumerate(((0.07, 0.50), (2.585, 2.95))):        # stack widths on the piers, both clear of the jambs (0.555 / 2.573)
-        top = rz - 0.03; L = top - FZ + 0.022                              # hem breaks ~20 mm on the floor
+        top = rz - 0.03; L = top - FZ + 0.016                              # weighted hem: clean ~20 mm break on the floor
         nfold = 5; lam = (y1 - y0) / nfold; res_y = 0.012; nv = int(round(L / 0.025))
         # ripple fold at ~2.2x: per-fold depth irregular, swelling toward the hem
         amps = [rnd.uniform(0.85, 1.2) for _ in range(nfold * 2 + 2)]
@@ -1723,6 +1751,8 @@ def make_drapes():
                 fi = min(int(t * nfold * 2), len(amps) - 1)
                 A = 0.052 * amps[fi] * (1 + 0.35 * zf) * (1 + 0.08 * math.sin(3.1 * zf + fi))
                 x = rx + A * math.sin(ph + 0.25 * math.sin(zf * 2.3 + fi)) + 0.004 * math.sin(zf * 9 + iu * 0.3)
+                lead = t if k == 0 else 1 - t                                 # leading edge toward the opening, 30-50 mm off-plane
+                x += 0.042 * max(0.0, (lead - 0.88) / 0.12) ** 1.5 * min(1.0, zf * 4)
                 v = bm.verts.new((x, y + 0.006 * math.sin(zf * 5 + fi) * zf, max(z, FZ + 0.004))); grid[jv, iu] = v
                 if jv == 0: pins.append(v.index if False else (jv, iu))
         for jv in range(nv):
@@ -1733,7 +1763,7 @@ def make_drapes():
         cm = floor.modifiers.new('v8n_collision', 'COLLISION'); floor.collision.thickness_outer = 0.003; floor.collision.cloth_friction = 15
         cl = o.modifiers.new('v8n_cloth', 'CLOTH'); st = cl.settings
         st.quality = 6; st.mass = 0.35; st.air_damping = 3.0; st.vertex_group_mass = 'pin'
-        st.tension_stiffness = 25; st.compression_stiffness = 25; st.shear_stiffness = 10; st.bending_stiffness = 0.6
+        st.tension_stiffness = 25; st.compression_stiffness = 25; st.shear_stiffness = 10; st.bending_stiffness = 1.8
         cl.collision_settings.distance_min = 0.004; cl.collision_settings.use_self_collision = False
         sc = bpy.context.scene; fs, fe, fc = sc.frame_start, sc.frame_end, sc.frame_current
         sc.frame_start, sc.frame_end = 1, max(fe, 50); cl.point_cache.frame_start = 1; cl.point_cache.frame_end = 50
@@ -1744,15 +1774,22 @@ def make_drapes():
         for p_ in me.polygons: p_.use_smooth = True
         floor.modifiers.remove(floor.modifiers['v8n_collision']); sc.frame_start, sc.frame_end = fs, fe; sc.frame_set(fc)
         me_ = o.data
-        if sum(pl.normal.x * pl.area for pl in me_.polygons) < 0:        # face normals toward the room (+x) so the lining shell is behind
+        if sum(pl.normal.x * pl.area for pl in me_.polygons) < 0:        # face normals toward the room (+x)
             bmn = bmesh.new(); bmn.from_mesh(me_); bmesh.ops.reverse_faces(bmn, faces=bmn.faces); bmn.to_mesh(me_); bmn.free()
-        me_.materials.append(lining)
-        sm = o.modifiers.new('s', 'SOLIDIFY'); sm.thickness = 0.004; sm.offset = 0.0; sm.material_offset = 1; sm.material_offset_rim = 1
-        dg_ = bpy.context.evaluated_depsgraph_get(); me2 = bpy.data.meshes.new_from_object(o.evaluated_get(dg_), depsgraph=dg_)
-        o.modifiers.clear(); o.data = me2; me2.name = me_.name
-        if me_.users == 0: bpy.data.meshes.remove(me_)
-        for i_ in range(nfold * 2 + 1):                                    # ripple-fold carriers at the heading
-            y = y0 + (y1 - y0) * i_ / (nfold * 2)
+        # lining: a separate layer stitched inside, 35 mm narrower than the face, 4 mm behind it, stopping above the hem
+        bml = bmesh.new(); bml.from_mesh(me_); yc_ = (y0 + y1) / 2; ksh = ((y1 - y0) - 0.035) / (y1 - y0)
+        for v in bml.verts:
+            n_ = v.normal.copy(); v.co.y = yc_ + (v.co.y - yc_) * ksh; v.co -= n_ * 0.004
+        bmesh.ops.delete(bml, geom=[v for v in bml.verts if v.co.z < FZ + 0.085], context='VERTS')
+        lo_ = obj_from_bm(f'Drape {k} lining', bml, lining, R); solidify_apply(lo_, 0.0012, 0.0)
+        # weighted 100 mm double hem: the bottom band doubled on the room side
+        bmh = bmesh.new(); bmh.from_mesh(me_); zmin = min(v.co.z for v in bmh.verts)
+        bmesh.ops.delete(bmh, geom=[v for v in bmh.verts if v.co.z > zmin + 0.10], context='VERTS')
+        for v in bmh.verts: v.co += v.normal * 0.0028
+        ho_ = obj_from_bm(f'Drape {k} hem', bmh, lin, R); solidify_apply(ho_, 0.0015, 0.0)
+        solidify_apply(o, 0.0015, 0.0)
+        for i_ in range(nfold * 2 + 1):                                    # ripple-fold carriers at the heading, spacing jittered +-15 %
+            step = (y1 - y0) / (nfold * 2); y = y0 + step * i_ + (rnd.uniform(-0.15, 0.15) * step if 0 < i_ < nfold * 2 else 0.0)
             torus_arc(f'Drape carrier {k}.{i_}', 0.018, 0.0028, 0, 2 * math.pi, (rx, y, rz), br, R, n=18, m=6)
     bpy.data.objects.remove(floor, do_unlink=True)
     if 'v8_nursery Drape floor collider (temp)' in LOG['created']: LOG['created'].remove('v8_nursery Drape floor collider (temp)')
@@ -2014,9 +2051,26 @@ REVIEW_R10 = {
 }
 
 
+REVIEW_R11 = {
+    'crib styling': 'Muslin: cloth sim at 0.6 mm (solidify), sheen 0.2, transmission 0.3, crinkled gauze bump, soft fold over the near '
+                    'top rail, ~180 mm uneven drop. Quilt: 3 layers folded in thirds (350 x 250 x ~40) with rounded folds at alternate '
+                    'ends, kantha running-stitch rows in cream thread, slight slump. Sheet: ticking stripe, corner tension wrinkles at '
+                    'all 4 corners, 4 mm centre sag, pocket seam.',
+    'drape form': 'Lining is a separate layer stitched inside: 35 mm narrower than the face, 4 mm behind it, ending above the hem, so it '
+                  'never shows past the leading edge. Carriers jittered +-15 %; 100 mm double hem; stiffer linen (bending 1.8) for a '
+                  'clean ~20 mm floor break; leading edge 40 mm off-plane.',
+    'lows': 'rug border indigo #2f3c7a, undyed cotton field #e9e1cf; bolster cord binding + tassel at the gathered ends (no knob); '
+            'mattress 13 mm compression under the cushions; glider back rake 20 deg on the mesh, lumbar linen with a saffron welt, '
+            'throw knit bump softened; pitara lid #1c2450, roughness 0.75, specular 0.08; pouf albedo #d6952f with +-5 % value and '
+            'small hue drift per stitch; drum lacquer #1f6f73; lamp shade cream linen; crib_wall shift -0.068 (pitara and lamp foot in, '
+            'pouf out); mural: south window pier now full bamboo/mango ink to the corner; the Bathroom 1 roll holder hidden in '
+            'skirting_jamb (bathroom package).',
+}
+
+
 def write_json(path):
     roots = [n for n in LOG['created'] if bpy.data.objects.get(n) and bpy.data.objects[n].parent is None]
-    json.dump({**LOG, 'created_roots': roots, 'review_round1': REVIEW_NOTES, 'review_round2': REVIEW_R2, 'review_round5': REVIEW_R5, 'review_round7': REVIEW_R7, 'review_round8': REVIEW_R8, 'review_round9': REVIEW_R9, 'review_round10': REVIEW_R10}, open(path, 'w'), indent=1, ensure_ascii=False)
+    json.dump({**LOG, 'created_roots': roots, 'review_round1': REVIEW_NOTES, 'review_round2': REVIEW_R2, 'review_round5': REVIEW_R5, 'review_round7': REVIEW_R7, 'review_round8': REVIEW_R8, 'review_round9': REVIEW_R9, 'review_round10': REVIEW_R10, 'review_round11': REVIEW_R11}, open(path, 'w'), indent=1, ensure_ascii=False)
 
 
 if __name__ == '__main__':

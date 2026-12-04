@@ -282,10 +282,10 @@ def mural(out):
 def rug(out, w_m=2.5, d_m=2.0, px=420):
     """flat-weave dhurrie: plain cream wool field (tonal, no motifs), indigo / saffron / peacock striped bands at the ends and borders"""
     rnd = random.Random(5); W, H = int(w_m * px * SS), int(d_m * px * SS)
-    im = Image.new('RGB', (W, H), (236, 229, 212)); d = ImageDraw.Draw(im, 'RGBA'); s = px * SS
+    im = Image.new('RGB', (W, H), (233, 225, 207)); d = ImageDraw.Draw(im, 'RGBA'); s = px * SS
     sage, sage2, ochre, ink = (163, 179, 155), (128, 146, 120), (201, 162, 74), (120, 112, 96)
     for side in (0, 1):                      # stripe bands near both ends (warp runs along x)
-        for (x0, wdt, col) in ((0.04, 0.12, (11, 38, 128)), (0.18, 0.03, (211, 154, 53)), (0.225, 0.018, (32, 110, 120)), (0.262, 0.03, (211, 154, 53)), (0.31, 0.05, (11, 38, 128))):
+        for (x0, wdt, col) in ((0.04, 0.12, (47, 60, 122)), (0.18, 0.03, (211, 154, 53)), (0.225, 0.018, (32, 110, 120)), (0.262, 0.03, (211, 154, 53)), (0.31, 0.05, (47, 60, 122))):
             a0 = x0 * s if side == 0 else W - (x0 + wdt) * s
             d.rectangle([a0, 0, a0 + wdt * s, H], fill=col + (255,))
     for side in (0, 1):                      # indigo + ochre border along the long edges too
@@ -304,7 +304,7 @@ def blockprint(out, n=1024):
     saffron rosette with a rust centre, rust buta with saffron dots, small cream 4-petal flower) joined by cream vine sprigs and dot
     trios; every stamp has its own misregistration offset and slight rotation per colour layer, ink bleed, blotchy take-up and a
     cotton weave"""
-    rnd = random.Random(12); S2 = n * SS; INDG = (11, 38, 128); SAF = (205, 148, 48); RUST = (166, 72, 40); CRM = (236, 224, 196)
+    rnd = random.Random(12); S2 = n * SS; INDG = (47, 60, 122); SAF = (205, 148, 48); RUST = (166, 72, 40); CRM = (236, 224, 196)
     stamps = {'saf': [], 'rust': [], 'crm': []}
     def P(cx, cy, r, a, x, y):                       # motif-local (x, y) in units of r, rotated by a, at (cx, cy) px
         ca, sa = math.cos(a), math.sin(a); return (cx + r * (x * ca - y * sa), cy + r * (x * sa + y * ca))
