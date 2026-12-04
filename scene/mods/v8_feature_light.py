@@ -955,7 +955,7 @@ def clear_previous():
     return gone
 
 
-def apply(log=print, spot=None):
+def _apply(log=print, spot=None):
     global LOG; LOG = log
     S = SPOTS[spot or SPOT]; rep = dict(package='feature_light', spot=spot or SPOT, removed=[], created=[], notes=[])
     rep['cleared_previous_run'] = clear_previous()
@@ -967,7 +967,7 @@ def apply(log=print, spot=None):
         sn = snap_rafter_y(y)
         if sn: y = sn[0]; rep['notes'].append('hang line snapped to %s (y %.3f)' % (sn[1], y))
     # ---- remove the corner's floor lamp (the lantern is the single light moment)
-    fl, fll = find_floor_lamp((x, y)) if S['remove_floor_lamp'] else (None, None)
+    fl, fll = (_guard(rep, 'find floor lamp', find_floor_lamp, (x, y)) or (None, None)) if S['remove_floor_lamp'] else (None, None)
     if fl is not None:
         mn, mx = _wbounds(_fam(fl))
         rep['removed'].append(dict(name=fl.name, bounds=[[round(v, 3) for v in mn], [round(v, 3) for v in mx]], why='the lantern replaces it as the corner light'))
@@ -997,10 +997,10 @@ def apply(log=print, spot=None):
                 rep['removed'].append(dict(name=L.name, why='sconce light on the brick behind the lantern')); bpy.data.objects.remove(L, do_unlink=True)
         bpy.context.view_layer.update(); dg = bpy.context.evaluated_depsgraph_get()
     if S.get('dome'):
-        rep['moved'] = move_dome(S['dome'])
-        do, dinfo = build_dome_diffuser(S['dome']['name'])
-        if do is not None: rep['created'].append(do.name); rep['dome_diffuser'] = dinfo
-    if S.get('dim'): rep['dimmed'] = dim_lights(S['dim'])
+        rep['moved'] = _guard(rep, 'dome move', move_dome, S['dome'])
+        res = _guard(rep, 'dome diffuser', build_dome_diffuser, S['dome']['name'])
+        if res and res[0] is not None: rep['created'].append(res[0].name); rep['dome_diffuser'] = res[1]
+    if S.get('dim'): rep['dimmed'] = _guard(rep, 'dim lights', dim_lights, S['dim'])
     if S.get('plant'):                     # the decor package removes Plant #22; if it is still here, it goes (it stands on our spot)
         P = S['plant']; old = bpy.data.objects.get(P['replaces'])
         if old is not None and old.parent is None:
@@ -1018,7 +1018,8 @@ def apply(log=print, spot=None):
         if hit:
             rep['plant'] = dict(skipped=True, why='footprint (%.2f, %.2f) r %.2f is taken by %s; the sofa end anchors the corner' % (px, py, R, hit))
         else:
-            pobjs, pinfo = build_plant(P); rep['plant'] = pinfo; rep['created'] += [o.name for o in pobjs]
+            res = _guard(rep, 'corner plant', build_plant, P)
+            if res: rep['plant'] = res[1]; rep['created'] += [o.name for o in res[0]]
         bpy.context.view_layer.update(); dg = bpy.context.evaluated_depsgraph_get()
     kind, under_z, a, hdr = find_support(sc, dg, (x, y), S['fallback'])
     teak = bpy.data.materials.get('Beam teak aged')
@@ -1099,6 +1100,27 @@ def apply(log=print, spot=None):
                           light=dict(type='point inside shade', watts_blender=LIGHT_W, kelvin=LIGHT_K, radius=0.035, z=round((M @ sh.axis(0.36)).z, 3)))
     LOG('v8 feature light: support', rep['support']); LOG('v8 feature light: lantern', rep['lantern'])
     return rep
+
+
+def _guard(rep, step, fn, *a, **k):
+    """run an optional step; on any error log it in the report and carry on (the module runs in one chain with every package)"""
+    try:
+        return fn(*a, **k)
+    except Exception as e:
+        import traceback
+        rep.setdefault('errors', []).append(dict(step=step, error=repr(e), trace=traceback.format_exc()[-800:]))
+        LOG('v8 feature light: step %s failed (%r); continuing' % (step, e))
+        return None
+
+
+def apply(log=print, spot=None):
+    """defensive entry point: never raises into the shared chain. Returns the report; on a fatal error the report carries 'fatal'."""
+    try:
+        return _apply(log=log, spot=spot)
+    except Exception as e:
+        import traceback
+        log('v8 feature light: FAILED, scene left with whatever was built so far: %r' % (e,))
+        return dict(package='feature_light', fatal=repr(e), trace=traceback.format_exc()[-1500:])
 
 
 # ---------------------------------------------------------------------------------------------------------------- verification
