@@ -110,7 +110,8 @@ def watchlist(build_log):
     if G.get('door_teak_retune', {}).get('after'): W['Door teak'] = G['door_teak_retune'].get('target')
     fr = G.get('finish_family_retune', {})
     for k in ('teak', 'brass'):
-        for d in fr.get(k, []): W[d['material']] = d['after']
+        for d in fr.get(k, []):
+            if 'walnut' not in d['material'].lower(): W[d['material']] = d['after']     # walnut reverted (deliberate walnut, orchestrator)
     return W
 
 
