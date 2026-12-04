@@ -229,7 +229,7 @@ def probe_wb3(sc, tmp, room='', spp=16, res=(320, 200), cam=None, dg=None):
 
 
 TEAK_MIN_HUE = 14.0; EMERALD_HUE = (148.0, 165.0)     # STYLE 5db0a49
-SAGE_HUE = (85.0, 110.0)                               # STYLE ee9ea2a (sage kitchens)
+SAGE_HUE = (55.0, 85.0)                                # STYLE 20a7bfd (sage kitchens, lit hue accepted at 3000 K)
 WB_LADDER = (3000.0, 3250.0, 3500.0, 3800.0, 4200.0, 5000.0)     # coordinator 19:52: lowest step whose neutrals stay warm
 NEUTRAL_OBJS = ('Walls', 'Ceilings')                              # cream lime plaster: the neutral reference (no emitters / lamp glows)
 
@@ -317,6 +317,9 @@ def probe_wb4(sc, tmp, room='', spp=16, res=(320, 200), cam=None, dg=None):
     if wb == 5000.0 and teal > 0.15 and cand[5000.0]['teal_hue'] is not None and not (TEAL_HUE[0] <= cand[5000.0]['teal_hue'] <= TEAL_HUE[1]):
         wb = 3500.0; rule = 'teal > 15 % of frame, 5000 K breaks it -> 3500 K'
     ev = dimev(cand[wb]['luma']) if wb >= 4200.0 else 0.0                      # +EV only for the daylight-side steps
+    if sage_room:                    # STYLE 20a7bfd: every sage-kitchen view (main / wet kitchen, pantry) is graded at 3000 K
+        wb, ev = 3000.0, 0.0; sh = cand[3000.0]['sage_hue']
+        rule = 'sage kitchen fixed 3000 K' + ('' if sh is None else f' (lit sage h{sh}: ' + ('ok' if SAGE_HUE[0] <= sh <= SAGE_HUE[1] else 'OUT of 55-85') + ')')
     return dict(wb=wb, ev=ev, test=rule, neutral_source=src, neutral_px=len(neut), teal_fraction=round(teal, 3),
                 candidates={str(int(k)): v for k, v in cand.items()})
 
