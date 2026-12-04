@@ -45,6 +45,7 @@ SH_Z = (1.48, 1.98); SH_T = 0.055; SH_D = 0.26              # shelf undersides, 
 REMOVE = ['Wet Kitchen – Counter #59', 'Wet Kitchen – Counter #60', 'Wet Kitchen – Decor', 'Wet Kitchen – Light', 'Wet Kitchen – Light fixture',
           'Dining – beam plate.001']
 WARM = (1.0, 0.76, 0.54)
+UD_Y0, UD_Y1 = 5.844, 6.678                                  # utility door lining (west wall)
 LOG = print
 
 def _T(x=0, y=0, z=0): return Matrix.Translation((x, y, z))
@@ -138,7 +139,7 @@ def _drawers3(B, F, x0, x1, yf, top=0.14):
     zt = K.F1 - top; hm = (zt - GAP - K.F0 - GAP) / 2
     _front(B, F, x0, x1, zt, K.F1, yf, 'h'); _front(B, F, x0, x1, K.F0 + hm + GAP, zt - GAP, yf, 'h'); _front(B, F, x0, x1, K.F0, K.F0 + hm, yf, 'h')
 
-def _prism_wall(name, outer, t0, t1, axis, opening_idx, mats_fn, bevel=0.03, seg=4):
+def _prism_wall(name, outer, t0, t1, axis, opening_idx, mats_fn, bevel=0.012, seg=3):
     """extrude a (u, z) polygon between t0 and t1 along the wall's thickness axis ('y': u = x, t = y | 'x': u = y, t = x) and round the
     arrises of the opening outline (polygon edges whose start index is in opening_idx) on both faces. mats_fn(normal) -> material index"""
     def W(u, z, t): return (u, t, z) if axis == 'y' else (t, u, z)
@@ -168,8 +169,17 @@ def _arch_outline(u0, u1, a, b, spring, rise, z0=-0.01, zt=H, n=56):
 
 # ================================================================================================ arches
 def m_lime():
-    """soft warm-white trowelled lime plaster for both arches (shared name)"""
-    return bpy.data.materials.get('Lime plaster') or VB.m_plaster('Lime plaster', '#efe8dc')
+    """shared 'Lime plaster': warm white #efe9df, low-frequency trowel mottling (+-4 % value, faint ochre cloud), honed roughness 0.82-0.93,
+    a soft trowel bump (0.03) + fine sand grain; never grey/blue"""
+    m = bpy.data.materials.get('Lime plaster')
+    if m: return m
+    m, nt, p = VB._new('Lime plaster'); L = nt.links.new; vec = VB._wpos(nt); base = col('#efe9df')
+    cl = _noise(nt, vec, 1.6, 4.0, 0.62, 0.4)                                  # broad trowel clouds
+    c = _ramp(nt, cl, [(0.3, tuple(v * 0.955 for v in base)), (0.5, base), (0.72, tuple(min(1, v * 1.025) for v in base))])
+    c = _mixc(nt, _math(nt, 'MULTIPLY', _noise(nt, vec, 0.7, 2.0), 0.18), c, col('#e9dcc8'))     # faint warm ochre wash
+    L(c, p.inputs['Base Color'])
+    L(_math(nt, 'MULTIPLY_ADD', cl, 0.11, 0.82, clamp=True), p.inputs['Roughness'])
+    L(_bump(nt, _noise(nt, vec, 6.0, 4.0, 0.6), 0.03, 0.002, _bump(nt, _noise(nt, vec, 420.0, 2.0), 0.05, 0.0002)), p.inputs['Normal']); return m
 def build_kitchen_arch():
     st = _coll('Structure'); md = mk = m_lime()
     A, Bx, SPR, RISE = -2.84, 0.50, 1.85, 0.70
@@ -295,14 +305,17 @@ def _bell_pendant(name, M, drop=0.80, R=0.13):
 def m_old_teak():
     return K.wood_material('V7 old teak', 'wood_oak_dark', ['oak_veneer_03', 'oak_veneer_01'], '#7a5232', tile=0.9, rough_mul=0.95, rough_add=0.15)
 
-def _brass_cylinder(nm, x, y, energy=18.0, spot=60):
-    """antique-brass surface ceiling cylinder, recessed warm lens, 2700 K spot (no white disc)"""
+RAF_Y, RAF_SOFFIT = 5.274, 2.773       # wet-kitchen rafter 01 from v7_dining_ceiling (kitchen rafter lines, soffit 2.773): the cylinders hang on it
+def _brass_cylinder(nm, x, y, energy=18.0, spot=60, ztop=None):
+    """shared antique-brass surface cylinder (wet kitchen on the rafter soffit, passage on the ceiling): recessed black baffle, warm
+    lens set 40 mm up inside the body so no LED point reads, 2700 K blackbody spot (no white disc)"""
+    zt = H if ztop is None else ztop
     ab = m_antique_brass(); blk = mat('V7 black enamel', '#151413', 0.38, Coat_Weight=0.3, Coat_Roughness=0.2)
     led = mat('V7 LED diffuser 2700K', '#fff1dc', 0.4, Emission_Color='#ffb46b', Emission_Strength=6.0)
-    cp = [C.cyl(nm + ' body', 0.042, 0.10, (x, y, H - 0.05), ab, segments=40, bevel=0.002),
-          C.cyl(nm + ' baffle', 0.034, 0.002, (x, y, H - 0.085), blk, segments=32),
-          C.cyl(nm + ' lens', 0.016, 0.002, (x, y, H - 0.083), led, segments=24)]
-    li = VB._light(nm + ' spot', 'SPOT', (x, y, H - 0.09), energy, aim=(x, y, 0.0), size=0.02, spot=spot)
+    cp = [C.cyl(nm + ' body', 0.042, 0.10, (x, y, zt - 0.05), ab, segments=40, bevel=0.002),
+          C.cyl(nm + ' baffle', 0.035, 0.002, (x, y, zt - 0.060), blk, segments=32),
+          C.cyl(nm + ' lens', 0.016, 0.002, (x, y, zt - 0.058), led, segments=24)]
+    li = VB._light(nm + ' spot', 'SPOT', (x, y, zt - 0.101), energy, aim=(x, y, 0.0), size=0.02, spot=spot)
     li.data.use_temperature = True; li.data.temperature = 2700; li.data.color = (1, 1, 1); cp.append(li)
     return VB._root(nm, cp)
 
@@ -383,8 +396,8 @@ def build_wet_kitchen():
             fr(c, d, zt2, zc - GAP, 'knob', hg, F=FS, yf=yw, knob_z=0.06)
         _led_strip(B, a + 0.03, b_ - 0.03, WY0 + WU_D - 0.06, WU0)
     # ---------------- 100 mm terracotta-tile skirting on the exposed wet-kitchen walls
-    for x0_, x1_, y0_, y1_ in ((WX1 - 0.008, WX1, YF, 5.792), (WX1 - 0.008, WX1, 6.71, PYF), (WX0, WX0 + 0.008, YF, 5.844), (WX0, WX0 + 0.008, 6.678, PYF)):
-        B.add('skirt', K._box(x0_, x1_, y0_, y1_, 0.0, 0.10, bevel=0.002, seg=1))
+    for x0_, x1_, y0_, y1_ in ((WX1 - 0.012, WX1, YF, 5.792), (WX1 - 0.012, WX1, 6.71, PYF), (WX0, WX0 + 0.012, YF, UD_Y0 - 0.07), (WX0, WX0 + 0.012, UD_Y1 + 0.07, PYF)):
+        B.add('skirt', K._box(x0_, x1_, y0_, y1_, 0.0, 0.10, bevel=0.003, seg=1))
 
     # ================= BUILT-IN PANTRY (north wall): sage to the ceiling, solid doors, open oak counter niche, divided-lite glazed uppers
     FN = K._frame(WX0, WY1, 0); LW = WX1 - WX0; bw = LW / 4; ypf = -PDEP; zg = 1.42; ztop = H - 0.055          # glazed base 0.51 m above the ledge
@@ -495,8 +508,8 @@ def build_wet_kitchen():
     lathe('crock 31', b3 + bw / 2, zl[1], [(0.0, 0.0), (0.06, 0.0), (0.075, 0.05), (0.075, 0.17), (0.055, 0.21), (0.0, 0.21)], terra)
     # lights: copper bell pendant on the aisle centreline (bottom 2.10 m), two brass-trim downlights over the worktop, hood lights, soft pantry glow
     pend = _bell_pendant('Wet Kitchen – copper bell pendant', M, drop=0.80, R=0.13); pend.location = ((WX0 + WX1) / 2, (YT + PYF) / 2 - 0.05, H); parts.append(pend)
-    for i, (x, y) in enumerate(((-5.95, 5.60), (-4.12, 5.60))):
-        parts.append(_brass_cylinder(f'Wet Kitchen – brass ceiling cylinder {i}', x, y))
+    for i, (x, y) in enumerate(((-5.95, RAF_Y), (-4.12, RAF_Y))):
+        parts.append(_brass_cylinder(f'Wet Kitchen – brass ceiling cylinder {i}', x, y, ztop=RAF_SOFFIT))
     for k, sx in enumerate((HOOD_CX - 0.22, HOOD_CX + 0.22)):
         parts.append(VB._light(f'Wet Kitchen – hood light {k}', 'SPOT', (sx, 5.10, HB - 0.015), 7.0, aim=(sx, 5.10, 0.0), size=0.02, spot=80))
     for b in range(4):
@@ -551,6 +564,11 @@ def tidy_neighbours():
             if m0 and m0.name in ('Door teak', 'Brass door hardware'):
                 sl.link = 'OBJECT'; sl.material = teak if m0.name == 'Door teak' else ab
     LOG('v7: utility door leaf + lining -> V7 old teak, hardware -> Antique brass (object-level slots)')
+    # 80 x 20 mm old-teak casing on the wet-kitchen face (lining y 5.844..6.678, head 2.10), mitred look via a 3 mm bevel; skirting stops on it
+    cx = WX0 + 0.010; cs = [C.box('Utility door – teak casing jamb S', (0.020, 0.080, 2.17), (cx, UD_Y0 - 0.030, 1.085), teak, bevel=0.003),
+                            C.box('Utility door – teak casing jamb N', (0.020, 0.080, 2.17), (cx, UD_Y1 + 0.030, 1.085), teak, bevel=0.003),
+                            C.box('Utility door – teak casing head', (0.020, UD_Y1 - UD_Y0 + 0.14, 0.080), (cx, (UD_Y0 + UD_Y1) / 2, 2.13), teak, bevel=0.003)]
+    _link(VB._root('Utility door – teak casing', cs), _coll('Wet Kitchen'))
     sk = [C.box('Kitchen arch – teak skirting W', (0.68, 0.012, 0.10), (-3.18, 3.942, 0.05), teak, bevel=0.002),   # dining face, stops at the reveals
           C.box('Kitchen arch – teak skirting E', (0.536, 0.012, 0.10), (0.768, 3.942, 0.05), teak, bevel=0.002)]
     r = VB._root('Kitchen arch – teak skirting', sk); _link(r, _coll('Structure'))
