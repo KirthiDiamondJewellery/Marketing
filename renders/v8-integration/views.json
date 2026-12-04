@@ -11,5 +11,18 @@
   "wb": 3500.0,
   "spp": 48,
   "seconds": 769.4
+ },
+ "02_bathroom_2.jpg": {
+  "room": "Bathroom 2",
+  "cam": [
+   -5.739,
+   -1.613,
+   1.5
+  ],
+  "yaw_deg": 150.0,
+  "lens": 16.0,
+  "wb": 3500.0,
+  "spp": 48,
+  "seconds": 431.0
  }
 }
