@@ -118,16 +118,27 @@
    "branch": "apartment-13c",
    "source": "origin/apartment-13c:scene/mods/v8_master_walkin_a2.py",
    "pre": [
+    "fetch_textures",
     "delete_fullheight_in_master_walkin"
-   ]
+   ],
+   "textures": [
+    "teak_veneer"
+   ],
+   "note": "needs the teak_veneer scan in <S>/assets/tex (not in the repo): fetched from Poly Haven (CC0) into the asset cache by the fetch_textures hook"
   },
   {
    "module": "v8_walkin_pantry",
    "branch": "apartment-13c",
    "source": "origin/apartment-13c:scene/mods/v8_walkin_pantry.py",
-   "note": "NOT superseded: v8_walkin_pantry imports v7_kitchen and replaces v7_kitchen's N-wall pantry dresser ('Wet kitchen pantry' root) with the step-in pantry, so it must run after v7_kitchen; taken from apartment-13c-helper-x when that branch has scene/mods/v8_walkin_pantry.py (orchestrator), else apartment-13c",
+   "note": "NOT superseded: v8_walkin_pantry imports v7_kitchen and replaces v7_kitchen's N-wall pantry dresser ('Wet kitchen pantry' root) with the step-in pantry, so it must run after v7_kitchen; taken from apartment-13c-helper-x when that branch has scene/mods/v8_walkin_pantry.py (orchestrator), else apartment-13c; needs the oak_veneer_01 scan (fetched, Poly Haven CC0)",
    "prefer": [
     "apartment-13c-helper-x"
+   ],
+   "pre": [
+    "fetch_textures"
+   ],
+   "textures": [
+    "oak_veneer_01"
    ]
   },
   {

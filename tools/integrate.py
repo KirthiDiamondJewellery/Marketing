@@ -157,6 +157,40 @@ def hook_write_log(mod, ctx, log):
         return dict(write_log=fn())
 
 
+UA = 'blender-asset-fetch/1.0'           # same agent as scene/tools/ph.py; Poly Haven answers urllib's default agent with 403
+
+
+def install_ua_opener():
+    import urllib.request
+    op = urllib.request.build_opener(); op.addheaders = [('User-Agent', UA)]; urllib.request.install_opener(op)
+
+
+def fetch_ph_texture(tid, tex_root, res='2k'):
+    """Poly Haven (CC0) texture -> <assets>/tex/<tid>/*.jpg + maps.json {Diffuse, Rough, nor_gl, Displacement, AO, arm: path}, the
+    layout common.pbr / kitchen._maps / v8_master_walkin_a2.mat_teak read. Cached: nothing is downloaded twice."""
+    import urllib.request
+    d = os.path.join(tex_root, tid); mj = os.path.join(d, 'maps.json')
+    if os.path.exists(mj): return json.load(open(mj))
+    os.makedirs(d, exist_ok=True)
+    f = json.loads(urllib.request.urlopen(f'https://api.polyhaven.com/files/{tid}', timeout=60).read()); got = {}
+    for k in ('Diffuse', 'Rough', 'nor_gl', 'Displacement', 'AO', 'arm'):
+        if k not in f or not isinstance(f[k], dict): continue
+        r = f[k].get(res) or f[k].get('1k'); fmt = (r or {}).get('jpg') or (r or {}).get('png')
+        if not fmt: continue
+        dst = os.path.join(d, os.path.basename(fmt['url']))
+        if not os.path.exists(dst): urllib.request.urlretrieve(fmt['url'], dst + '.part'); os.replace(dst + '.part', dst)
+        got[k] = dst
+    json.dump(got, open(mj, 'w'), indent=1); return got
+
+
+def hook_fetch_textures(mod_name, ctx, log):
+    got = {}
+    for tid in ctx['entry'].get('textures', []):
+        got[tid] = sorted(fetch_ph_texture(tid, os.path.join(ctx['work'], 'assets', 'tex')))
+        log(f'[pre] texture {tid}: {got[tid]} (Poly Haven CC0, asset cache)')
+    return dict(textures=got)
+
+
 def _river_running():
     for p in os.listdir('/proc'):
         if not p.isdigit() or int(p) == os.getpid(): continue
@@ -174,7 +208,8 @@ def hook_wait_for_river_pano(mod_name, ctx, log):
     return dict(waited_for_river_s=round(time.time() - t))
 
 
-PRE = {'delete_fullheight_in_master_walkin': hook_delete_fullheight_in_master_walkin, 'wait_for_river_pano': hook_wait_for_river_pano}
+PRE = {'delete_fullheight_in_master_walkin': hook_delete_fullheight_in_master_walkin, 'wait_for_river_pano': hook_wait_for_river_pano,
+       'fetch_textures': hook_fetch_textures}
 POST = {'write_log': hook_write_log}
 
 
@@ -272,6 +307,7 @@ def main():
     t_stage = time.time() - T0
     print(f'[integrate] staged {len(info)} modules in {t_stage:.1f}s -> {st}', flush=True)
 
+    install_ua_opener()
     bpy = _bpy()
     mods_dir = os.path.join(st, 'scene', 'mods'); tools_dir = os.path.join(st, 'scene', 'tools')
     for p in (tools_dir, mods_dir):
@@ -306,7 +342,7 @@ def main():
         print(f'\n[integrate] ===== {i:02d} {name}  ({m["source"]} @ {(rec["sha"] or "?")[:9]})', flush=True)
         t = time.time(); status = 'ok'; ret = None; hooks = {}
         try:
-            for h in m.get('pre', []): hooks.update(PRE[h](name, dict(reports=rdir), log) or {})
+            for h in m.get('pre', []): hooks.update(PRE[h](name, dict(reports=rdir, work=work, entry=m), log) or {})
             _purge_staged(st)
             mod = importlib.import_module(name)
             fn = mod.apply; sig = inspect.signature(fn).parameters
