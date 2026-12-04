@@ -20,6 +20,8 @@
   "Dining – Urli #45 floats",
   "Dining – Urli #45 bowl",
   "Dining – Urli #45",
+  "Dining – Candle #37 candle",
+  "Dining – Candle #37",
   "potted_plant_01_stem.010",
   "potted_plant_01_pot.010",
   "potted_plant_01_pebbles.010",
@@ -67,30 +69,72 @@
   "potted_plant_04_ground.008",
   "potted_plant_04_dirt.008",
   "West Balcony – Pot plant #193",
-  "fern_02_b.014",
-  "West Balcony – Shrub #198",
-  "fern_02_b.017",
-  "West Balcony – Shrub #201",
-  "fern_02_b.020",
-  "West Balcony – Shrub #204",
+  "Family Lounge – Table lamp #128 stem",
+  "Family Lounge – Table lamp #128 shade",
+  "Family Lounge – Table lamp #128 bulb",
+  "Family Lounge – Table lamp #128 base",
+  "Family Lounge – Table lamp #128",
+  "Living – Table lamp #20 stem",
+  "Living – Table lamp #20 shade",
+  "Living – Table lamp #20 bulb",
+  "Living – Table lamp #20 base",
+  "Living – Table lamp #20",
+  "fern_02_b.006",
+  "Deck & Terrace Garden – Shrub #177",
+  "fern_02_b.001",
+  "Deck & Terrace Garden – Shrub #172",
+  "fern_02_b.010",
+  "Deck & Terrace Garden – Shrub #181",
+  "fern_02_b.002",
+  "Deck & Terrace Garden – Shrub #173",
+  "fern_02_b.011",
+  "Deck & Terrace Garden – Shrub #182",
+  "fern_02_b.004",
+  "Deck & Terrace Garden – Shrub #175",
+  "fern_02_b.003",
+  "Deck & Terrace Garden – Shrub #174",
+  "fern_02_b.009",
+  "Deck & Terrace Garden – Shrub #180",
+  "fern_02_b.008",
+  "Deck & Terrace Garden – Shrub #179",
+  "fern_02_b.007",
+  "Deck & Terrace Garden – Shrub #178",
   "fern_02_b.023",
   "West Balcony – Shrub #207",
-  "fern_02_b.026",
-  "West Balcony – Shrub #210",
-  "fern_02_b.029",
-  "West Balcony – Shrub #213",
-  "fern_02_b.013",
-  "West Balcony – Shrub #197",
-  "fern_02_b.016",
-  "West Balcony – Shrub #200",
-  "fern_02_b.019",
-  "West Balcony – Shrub #203",
-  "fern_02_b.022",
-  "West Balcony – Shrub #206",
+  "fern_02_b.024",
+  "West Balcony – Shrub #208",
   "fern_02_b.025",
   "West Balcony – Shrub #209",
+  "fern_02_b.026",
+  "West Balcony – Shrub #210",
+  "fern_02_b.027",
+  "West Balcony – Shrub #211",
+  "fern_02_b.012",
+  "West Balcony – Shrub #196",
+  "fern_02_b.013",
+  "West Balcony – Shrub #197",
+  "fern_02_b.014",
+  "West Balcony – Shrub #198",
+  "fern_02_b.015",
+  "West Balcony – Shrub #199",
+  "fern_02_b.016",
+  "West Balcony – Shrub #200",
+  "fern_02_b.017",
+  "West Balcony – Shrub #201",
+  "fern_02_b.018",
+  "West Balcony – Shrub #202",
+  "fern_02_b.019",
+  "West Balcony – Shrub #203",
+  "fern_02_b.021",
+  "West Balcony – Shrub #205",
+  "fern_02_b.022",
+  "West Balcony – Shrub #206",
   "fern_02_b.028",
   "West Balcony – Shrub #212",
+  "fern_02_b.029",
+  "West Balcony – Shrub #213",
+  "fern_02_b.030",
+  "West Balcony – Shrub #214",
   "potted_plant_01_stem.008",
   "potted_plant_01_pot.008",
   "potted_plant_01_pebbles.008",
@@ -167,27 +211,36 @@
  ],
  "moved": [
   "Foyer dracaena: footprint adjusted by (0.02, -0.16, -0.03, -0.16) vs Foyer – Plant #9 to clear the wall/curtain it clipped",
-  "Bedroom 3 rubber plant: footprint adjusted by (-0.1, -0.04, -0.12, 0.04) vs Bedroom 3 – Plant #147 to clear the wall/curtain it clipped",
+  "Bedroom 3 rubber plant: footprint adjusted by (-0.16, -0.04, -0.2, 0.04) vs Bedroom 3 – Plant #147 to clear the wall/curtain it clipped",
+  "v8_decor Bedroom 3 rubber plant: nudged 5 cm towards the room centre to clear ['Bedroom 3 – Curtains #148_cloth0']",
   "Master snake plant: footprint adjusted by (0.0, 0.24, 0.0, 0.06) vs Master Bedroom – Plant #122 to clear the wall/curtain it clipped",
-  "West Balcony – Shrub #196: yaw 256 deg, scale 0.96 about its base centre",
-  "West Balcony – Shrub #199: yaw 286 deg, scale 0.97 about its base centre",
-  "West Balcony – Shrub #202: yaw 152 deg, scale 0.91 about its base centre",
-  "West Balcony – Shrub #205: yaw 288 deg, scale 0.96 about its base centre",
-  "West Balcony – Shrub #208: yaw 256 deg, scale 0.98 about its base centre",
-  "West Balcony – Shrub #211: yaw 100 deg, scale 0.90 about its base centre",
-  "West Balcony – Shrub #214: yaw 50 deg, scale 0.89 about its base centre",
-  "Deck kilim floor cushion: 10 cm +X vs Deck & Terrace Garden – Pouf #159 so it sits fully on the rug"
+  "West Balcony bird of paradise: regrouped to (-9.27, 4.35) vs West Balcony – Plant #190 (pot cluster on the soil, tiled path kept clear)",
+  "West Balcony areca palm: regrouped to (-9.15, -5.75) vs West Balcony – Plant #192 (pot cluster on the soil, tiled path kept clear)",
+  "West Balcony echeveria bowl: regrouped to (-9.27, -5.20) vs West Balcony – Pot plant #194 (pot cluster on the soil, tiled path kept clear)",
+  "West Balcony aloe bowl: regrouped to (-9.27, -4.80) vs West Balcony – Pot plant #195 (pot cluster on the soil, tiled path kept clear)",
+  "West Balcony ZZ plant: regrouped to (-9.27, 3.85) vs West Balcony – Plant #191 (pot cluster on the soil, tiled path kept clear)",
+  "West Balcony jade plant: regrouped to (-9.27, 3.42) vs West Balcony – Pot plant #193 (pot cluster on the soil, tiled path kept clear)",
+  "Lamp 27: into the bulb of v8_decor Family Lounge rust stoneware lamp",
+  "Lamp 2: into the bulb of v8_decor Living teak lamp with block-print shade",
+  "v8_decor Deck jade plant: nudged 20 cm towards the room centre to clear ['v8_decor Deck syngonium (scanned) dirt']",
+  "Deck echeveria bowl: regrouped to (6.30, -3.93) vs Deck & Terrace Garden – Pot plant #185 (pot cluster on the soil, tiled path kept clear)",
+  "Deck saffron floor cushion: 10 cm +X vs Deck & Terrace Garden – Pouf #159 so it sits fully on the rug"
  ],
  "created": [
   "v8_decor Foyer matka with dried grass",
-  "v8_decor Foyer carved teak arched mirror",
+  "v8_decor Foyer carved teak jharokha mirror",
   "v8_decor Foyer dracaena",
   "v8_decor Dining mango-wood bowl with pomegranates",
+  "v8_decor Dining pomegranate 1",
+  "v8_decor Dining pomegranate 2",
+  "v8_decor Dining pomegranate 3",
+  "v8_decor Dining pomegranate 4",
   "v8_decor Dining celadon vase with tuberose",
   "v8_decor Dining brass candle stands",
   "v8_decor Bedroom 3 rubber plant",
   "v8_decor Master snake plant",
   "v8_decor Master Balcony bougainvillea",
+  "v8_decor Master Balcony bougainvillea pot",
   "v8_decor Walk-in teak lidded box",
   "v8_decor West Balcony bird of paradise",
   "v8_decor West Balcony areca palm",
@@ -195,42 +248,75 @@
   "v8_decor West Balcony aloe bowl",
   "v8_decor West Balcony ZZ plant",
   "v8_decor West Balcony jade plant",
-  "v8_decor West Balcony grass clump #198",
-  "v8_decor West Balcony grass clump #201",
-  "v8_decor West Balcony grass clump #204",
-  "v8_decor West Balcony grass clump #207",
-  "v8_decor West Balcony grass clump #210",
-  "v8_decor West Balcony grass clump #213",
-  "v8_decor West Balcony lantana #197",
-  "v8_decor West Balcony lantana #200",
-  "v8_decor West Balcony lantana #203",
-  "v8_decor West Balcony lantana #206",
-  "v8_decor West Balcony lantana #209",
-  "v8_decor West Balcony lantana #212",
+  "v8_decor Family Lounge rust stoneware lamp",
+  "v8_decor Living teak lamp with block-print shade",
+  "v8_decor Deck drift anthurium 1",
+  "v8_decor Deck drift anthurium 2",
+  "v8_decor Deck drift anthurium 3",
+  "v8_decor Deck drift calathea 1",
+  "v8_decor Deck drift calathea 2",
+  "v8_decor Deck drift calathea 3",
+  "v8_decor Deck drift sorrel 1",
+  "v8_decor Deck drift sorrel 2",
+  "v8_decor Deck drift sorrel 3",
+  "v8_decor Deck drift stones 1",
+  "v8_decor W. Balcony drift periwinkle 1",
+  "v8_decor W. Balcony drift periwinkle 2",
+  "v8_decor W. Balcony drift periwinkle 3",
+  "v8_decor W. Balcony drift lantana orange 1",
+  "v8_decor W. Balcony drift lantana orange 2",
+  "v8_decor W. Balcony drift lantana orange 3",
+  "v8_decor W. Balcony drift mondo 1",
+  "v8_decor W. Balcony drift mondo 2",
+  "v8_decor W. Balcony drift mondo 3",
+  "v8_decor W. Balcony drift rain lily 1",
+  "v8_decor W. Balcony drift rain lily 2",
+  "v8_decor W. Balcony drift rain lily 3",
+  "v8_decor W. Balcony drift iceplant 1",
+  "v8_decor W. Balcony drift iceplant 2",
+  "v8_decor W. Balcony drift iceplant 3",
+  "v8_decor W. Balcony drift lantana pink 1",
+  "v8_decor W. Balcony drift lantana pink 2",
+  "v8_decor W. Balcony drift lantana pink 3",
   "v8_decor Family Lounge monstera",
   "v8_decor Family Lounge olive tree",
   "v8_decor Deck areca palm",
   "v8_decor Family Lounge glazed bowl",
   "v8_decor Living books and brass bowl",
+  "v8_decor Family Lounge brass lota pot",
   "v8_decor Deck barrel cactus",
   "v8_decor Deck kalanchoe",
-  "v8_decor Deck peperomia",
+  "v8_decor Deck syngonium (scanned)",
   "v8_decor Deck jade plant",
   "v8_decor Deck echeveria bowl",
   "v8_decor Family Lounge teak bajot stool",
-  "v8_decor Deck kilim floor cushion"
+  "v8_decor Deck saffron floor cushion"
  ],
  "modified": [
-  "Bedroom 2 – Bed #95 bolster: material -> v8_decor textile dabu indigo",
-  "Bedroom 3 – Bed #140 cushion 1: material -> v8_decor textile ikat rust",
+  "Dining – Candle #37: removed (lone unlit taper)",
+  "Bedroom 2 – Bed #95 bolster: material -> v8_decor print dabu indigo",
+  "Bedroom 3 – Bed #140 cushion 1: material -> v8_decor print ikat teal mustard",
   "Bedroom 3 – Bed #140 cushion 2: material -> v8_decor textile kantha ochre",
-  "Living – Plant #22: removed (cramped corner behind side table #19 / lamp / curtain)"
+  "Deck & Terrace Garden: ferns [172, 181] -> 3 x anthurium drift at (6.79, -1.62)",
+  "Deck & Terrace Garden: ferns [173, 182, 175] -> 3 x calathea drift at (9.12, -2.57)",
+  "Deck & Terrace Garden: ferns [174, 180, 179] -> 3 x sorrel drift at (5.94, -5.06)",
+  "Deck & Terrace Garden: ferns [178] -> 1 x stones drift at (2.67, -5.56)",
+  "Deck & Terrace Garden: fern #176 kept (fern_02 now 2 flat-wide)",
+  "West Balcony: ferns [207, 208, 209] -> 3 x periwinkle drift at (-8.97, 7.57)",
+  "West Balcony: ferns [210, 211, 196] -> 3 x lantana orange drift at (-8.94, 5.22)",
+  "West Balcony: ferns [197, 198, 199] -> 3 x mondo drift at (-9.27, 2.41)",
+  "West Balcony: ferns [200, 201, 202] -> 3 x rain lily drift at (-9.27, -0.45)",
+  "West Balcony: ferns [203, 205, 206] -> 3 x iceplant drift at (-9.27, -4.01)",
+  "West Balcony: ferns [212, 213, 214] -> 3 x lantana pink drift at (-8.99, -6.83)",
+  "West Balcony: fern #204 kept (fern_02 now 2 flat-wide)",
+  "Living – Plant #22: removed (cramped corner behind side table #19 / lamp / curtain)",
+  "Family Lounge glazed bowl: 34 cm, peacock glaze breaking to rust at the rim; paired with a brass lota pot"
  ],
  "skipped": [],
  "duplication": {
   "Shrub [('fern_02',)]": {
    "before": 30,
-   "after": 18
+   "after": 2
   },
   "Plant [('potted_plant_01_leaves', 'potted_plant_01_pot')]": {
    "before": 13,
@@ -244,47 +330,31 @@
    "before": 6,
    "after": 2
   },
-  "Pouf [('soft_boucle_cb9a3f', 'soft_cotton_8e6c2c')]": {
-   "before": 3,
-   "after": 1
-  },
   "Vase [('Decor flower stem', 'Decor leaf marigold', 'Decor marigold orange', 'Decor marigold yell]": {
    "before": 3,
    "after": 1
   },
-  "cushion/bolster [0.5; ('Bed #140 accent|rough_linen_diff_2k.jpg,rough_linen_roug',)]": {
-   "before": 2,
-   "after": 0
-  },
-  "Mirror [('Decor brass aged', 'Decor mirror glass')]": {
-   "before": 2,
+  "Pouf [('soft_boucle_cb9a3f', 'soft_cotton_8e6c2c')]": {
+   "before": 3,
    "after": 1
   },
   "round timber mirror [('Baths teak', 'Decor mirror glass')]": {
    "before": 2,
    "after": 2
   },
+  "Mirror [('Decor brass aged', 'Decor mirror glass')]": {
+   "before": 2,
+   "after": 1
+  },
   "cushion/bolster [0.5; ('Bed #77 accent|rough_linen_diff_2k.jpg,rough_linen_roug',)]": {
    "before": 2,
    "after": 2
   },
-  "dressing mirror frame [('Master teak dark',)]": {
-   "before": 1,
-   "after": 1
-  },
-  "cushion/bolster [1.0; ('King bed (antique teak) accent|velour_velvet_diff_2k.jpg,velour_velvet_',)]": {
-   "before": 1,
-   "after": 1
-  },
-  "cushion/bolster [0.6; ('Leather tan|',)]": {
-   "before": 1,
-   "after": 1
+  "cushion/bolster [0.5; ('Bed #140 accent|rough_linen_diff_2k.jpg,rough_linen_roug',)]": {
+   "before": 2,
+   "after": 0
   },
   "cushion/bolster [0.6; ('seat_canvas_c17a58|rough_linen_diff_2k.jpg,rough_linen_roug',)]": {
-   "before": 1,
-   "after": 1
-  },
-  "cushion/bolster [0.4; ('Swing cushion #c4562f|',)]": {
    "before": 1,
    "after": 1
   },
@@ -292,7 +362,7 @@
    "before": 1,
    "after": 1
   },
-  "gallery ornate_mirror_01 [('ornate_mirror_01',)]": {
+  "mirror sconce 2 [('Lamp brass', 'Lamp bulb', 'Lamp shade #f2eadb')]": {
    "before": 1,
    "after": 1
   },
@@ -300,43 +370,11 @@
    "before": 1,
    "after": 1
   },
-  "basket 2 [('wicker_basket_01',)]": {
-   "before": 1,
-   "after": 0
-  },
-  "Pouf [('soft_boucle_c17a58', 'soft_cotton_87553e')]": {
+  "cushion/bolster [0.4; ('Swing cushion #1f5d63|',)]": {
    "before": 1,
    "after": 1
   },
-  "mirror sconce 2 [('Lamp brass', 'Lamp bulb', 'Lamp shade #f2eadb')]": {
-   "before": 1,
-   "after": 1
-  },
-  "Vase [('Decor eucalyptus stem', 'Decor leaf eucalyptus')]": {
-   "before": 1,
-   "after": 1
-  },
-  "mirror sconce 1 [('Lamp brass', 'Lamp bulb', 'Lamp shade #f2eadb')]": {
-   "before": 1,
-   "after": 1
-  },
-  "Pouf [('soft_boucle_8f9c7c', 'soft_cotton_646d57')]": {
-   "before": 1,
-   "after": 1
-  },
-  "cushion/bolster [0.6; ('seat_linen_24406b|rough_linen_diff_2k.jpg,rough_linen_roug',)]": {
-   "before": 1,
-   "after": 1
-  },
-  "cushion/bolster [1.0; ('Bed #95 accent|velour_velvet_diff_2k.jpg,velour_velvet_',)]": {
-   "before": 1,
-   "after": 0
-  },
-  "bronze mirror [('Baths aged bronze', 'Decor mirror glass')]": {
-   "before": 1,
-   "after": 1
-  },
-  "dressing mirror rail [('Master teak dark',)]": {
+  "dressing mirror frame [('Master teak dark',)]": {
    "before": 1,
    "after": 1
   },
@@ -344,19 +382,7 @@
    "before": 1,
    "after": 1
   },
-  "cushion/bolster [0.6; ('seat_canvas_8f9c7c|rough_linen_diff_2k.jpg,rough_linen_roug',)]": {
-   "before": 1,
-   "after": 1
-  },
-  "basket 1 [('wicker_basket_02',)]": {
-   "before": 1,
-   "after": 1
-  },
-  "cushion/bolster [0.4; ('Swing cushion #1f5d63|',)]": {
-   "before": 1,
-   "after": 1
-  },
-  "Candle [('Decor brass aged', 'Decor flame', 'Decor wax', 'Decor wax lit', 'Decor wick')]": {
+  "cushion/bolster [0.4; ('Swing cushion #d9a441|',)]": {
    "before": 1,
    "after": 1
   },
@@ -364,7 +390,59 @@
    "before": 1,
    "after": 1
   },
-  "cushion/bolster [0.4; ('Swing cushion #d9a441|',)]": {
+  "Pouf [('soft_boucle_c17a58', 'soft_cotton_87553e')]": {
+   "before": 1,
+   "after": 1
+  },
+  "cushion/bolster [0.6; ('seat_canvas_8f9c7c|rough_linen_diff_2k.jpg,rough_linen_roug',)]": {
+   "before": 1,
+   "after": 1
+  },
+  "cushion/bolster [0.4; ('Swing cushion #c4562f|',)]": {
+   "before": 1,
+   "after": 1
+  },
+  "cushion/bolster [1.0; ('King bed (antique teak) accent|velour_velvet_diff_2k.jpg,velour_velvet_',)]": {
+   "before": 1,
+   "after": 1
+  },
+  "mirror sconce 1 [('Lamp brass', 'Lamp bulb', 'Lamp shade #f2eadb')]": {
+   "before": 1,
+   "after": 1
+  },
+  "bronze mirror [('Baths aged bronze', 'Decor mirror glass')]": {
+   "before": 1,
+   "after": 1
+  },
+  "cushion/bolster [1.0; ('Bed #95 accent|velour_velvet_diff_2k.jpg,velour_velvet_',)]": {
+   "before": 1,
+   "after": 0
+  },
+  "cushion/bolster [0.6; ('seat_linen_24406b|rough_linen_diff_2k.jpg,rough_linen_roug',)]": {
+   "before": 1,
+   "after": 1
+  },
+  "basket 2 [('wicker_basket_01',)]": {
+   "before": 1,
+   "after": 0
+  },
+  "cushion/bolster [0.6; ('seat_linen_cb9a3f|rough_linen_diff_2k.jpg,rough_linen_roug',)]": {
+   "before": 1,
+   "after": 1
+  },
+  "Vase [('Decor eucalyptus stem', 'Decor leaf eucalyptus')]": {
+   "before": 1,
+   "after": 1
+  },
+  "dressing mirror rail [('Master teak dark',)]": {
+   "before": 1,
+   "after": 1
+  },
+  "cushion/bolster [0.6; ('Leather tan|',)]": {
+   "before": 1,
+   "after": 1
+  },
+  "gallery ornate_mirror_01 [('ornate_mirror_01',)]": {
    "before": 1,
    "after": 1
   },
@@ -372,75 +450,35 @@
    "before": 1,
    "after": 1
   },
+  "basket 1 [('wicker_basket_02',)]": {
+   "before": 1,
+   "after": 1
+  },
+  "Candle [('Decor brass aged', 'Decor flame', 'Decor wax', 'Decor wax lit', 'Decor wick')]": {
+   "before": 1,
+   "after": 0
+  },
+  "Pouf [('soft_boucle_8f9c7c', 'soft_cotton_646d57')]": {
+   "before": 1,
+   "after": 1
+  },
   "arched mirror [('Baths matte black metal', 'Decor mirror glass')]": {
    "before": 1,
-   "after": 1
-  },
-  "cushion/bolster [0.6; ('seat_linen_cb9a3f|rough_linen_diff_2k.jpg,rough_linen_roug',)]": {
-   "before": 1,
-   "after": 1
-  },
-  "v8_decor Deck peperomia": {
-   "before": 0,
-   "after": 1
-  },
-  "v8_decor West Balcony grass clump #207": {
-   "before": 0,
-   "after": 1
-  },
-  "v8_decor West Balcony ZZ plant": {
-   "before": 0,
-   "after": 1
-  },
-  "v8_decor Foyer carved teak arched mirror": {
-   "before": 0,
-   "after": 1
-  },
-  "v8_decor Deck barrel cactus": {
-   "before": 0,
-   "after": 1
-  },
-  "cushion/bolster [1.0; ('v8_decor textile dabu indigo|',)]": {
-   "before": 0,
-   "after": 1
-  },
-  "v8_decor Dining brass candle stands": {
-   "before": 0,
    "after": 1
   },
   "v8_decor Dining mango-wood bowl with pomegranates": {
    "before": 0,
    "after": 1
   },
-  "v8_decor West Balcony echeveria bowl": {
+  "v8_decor Dining pomegranate 4": {
    "before": 0,
    "after": 1
   },
-  "v8_decor West Balcony grass clump #204": {
+  "v8_decor W. Balcony drift lantana orange 2": {
    "before": 0,
    "after": 1
   },
-  "v8_decor West Balcony areca palm": {
-   "before": 0,
-   "after": 1
-  },
-  "v8_decor West Balcony lantana #203": {
-   "before": 0,
-   "after": 1
-  },
-  "v8_decor Deck areca palm": {
-   "before": 0,
-   "after": 1
-  },
-  "v8_decor Family Lounge olive tree": {
-   "before": 0,
-   "after": 1
-  },
-  "cushion/bolster [0.5; ('v8_decor textile kilim|',)]": {
-   "before": 0,
-   "after": 1
-  },
-  "v8_decor West Balcony grass clump #213": {
+  "v8_decor W. Balcony drift periwinkle 3": {
    "before": 0,
    "after": 1
   },
@@ -448,47 +486,7 @@
    "before": 0,
    "after": 1
   },
-  "v8_decor West Balcony bird of paradise": {
-   "before": 0,
-   "after": 1
-  },
-  "v8_decor Foyer matka with dried grass": {
-   "before": 0,
-   "after": 1
-  },
-  "v8_decor West Balcony jade plant": {
-   "before": 0,
-   "after": 1
-  },
-  "v8_decor Family Lounge glazed bowl": {
-   "before": 0,
-   "after": 1
-  },
-  "v8_decor Deck jade plant": {
-   "before": 0,
-   "after": 1
-  },
-  "v8_decor Dining celadon vase with tuberose": {
-   "before": 0,
-   "after": 1
-  },
-  "v8_decor West Balcony lantana #212": {
-   "before": 0,
-   "after": 1
-  },
-  "v8_decor Living books and brass bowl": {
-   "before": 0,
-   "after": 1
-  },
-  "cushion/bolster [0.5; ('v8_decor textile kantha ochre|',)]": {
-   "before": 0,
-   "after": 1
-  },
-  "v8_decor Master Balcony bougainvillea": {
-   "before": 0,
-   "after": 1
-  },
-  "v8_decor West Balcony grass clump #198": {
+  "v8_decor Deck drift stones 1": {
    "before": 0,
    "after": 1
   },
@@ -496,23 +494,11 @@
    "before": 0,
    "after": 1
   },
-  "v8_decor West Balcony lantana #200": {
+  "v8_decor West Balcony jade plant": {
    "before": 0,
    "after": 1
   },
-  "v8_decor West Balcony aloe bowl": {
-   "before": 0,
-   "after": 1
-  },
-  "v8_decor Foyer dracaena": {
-   "before": 0,
-   "after": 1
-  },
-  "v8_decor West Balcony grass clump #201": {
-   "before": 0,
-   "after": 1
-  },
-  "v8_decor West Balcony lantana #206": {
+  "cushion/bolster [0.5; ('v8_decor print ikat teal mustard|ikat_teal_mustard.png',)]": {
    "before": 0,
    "after": 1
   },
@@ -524,23 +510,47 @@
    "before": 0,
    "after": 1
   },
-  "v8_decor Deck echeveria bowl": {
+  "v8_decor Family Lounge glazed bowl": {
    "before": 0,
    "after": 1
   },
-  "v8_decor Bedroom 3 rubber plant": {
+  "v8_decor Dining pomegranate 2": {
    "before": 0,
    "after": 1
   },
-  "v8_decor West Balcony grass clump #210": {
+  "v8_decor W. Balcony drift mondo 2": {
    "before": 0,
    "after": 1
   },
-  "v8_decor West Balcony lantana #209": {
+  "v8_decor W. Balcony drift iceplant 1": {
    "before": 0,
    "after": 1
   },
-  "cushion/bolster [0.5; ('v8_decor textile ikat rust|',)]": {
+  "v8_decor W. Balcony drift lantana pink 3": {
+   "before": 0,
+   "after": 1
+  },
+  "v8_decor Living books and brass bowl": {
+   "before": 0,
+   "after": 1
+  },
+  "v8_decor West Balcony echeveria bowl": {
+   "before": 0,
+   "after": 1
+  },
+  "v8_decor W. Balcony drift periwinkle 2": {
+   "before": 0,
+   "after": 1
+  },
+  "v8_decor W. Balcony drift lantana orange 3": {
+   "before": 0,
+   "after": 1
+  },
+  "v8_decor Deck drift sorrel 3": {
+   "before": 0,
+   "after": 1
+  },
+  "v8_decor Deck syngonium (scanned)": {
    "before": 0,
    "after": 1
   },
@@ -548,78 +558,256 @@
    "before": 0,
    "after": 1
   },
-  "v8_decor West Balcony lantana #197": {
+  "v8_decor W. Balcony drift iceplant 3": {
+   "before": 0,
+   "after": 1
+  },
+  "v8_decor W. Balcony drift lantana pink 2": {
+   "before": 0,
+   "after": 1
+  },
+  "v8_decor W. Balcony drift rain lily 3": {
+   "before": 0,
+   "after": 1
+  },
+  "v8_decor West Balcony aloe bowl": {
+   "before": 0,
+   "after": 1
+  },
+  "cushion/bolster [0.5; ('v8_decor textile kantha ochre|',)]": {
+   "before": 0,
+   "after": 1
+  },
+  "v8_decor Bedroom 3 rubber plant": {
+   "before": 0,
+   "after": 1
+  },
+  "v8_decor West Balcony bird of paradise": {
+   "before": 0,
+   "after": 1
+  },
+  "v8_decor Deck drift anthurium 1": {
+   "before": 0,
+   "after": 1
+  },
+  "v8_decor Deck drift anthurium 2": {
+   "before": 0,
+   "after": 1
+  },
+  "v8_decor Foyer dracaena": {
+   "before": 0,
+   "after": 1
+  },
+  "v8_decor Family Lounge olive tree": {
+   "before": 0,
+   "after": 1
+  },
+  "v8_decor W. Balcony drift rain lily 1": {
+   "before": 0,
+   "after": 1
+  },
+  "v8_decor Family Lounge brass lota pot": {
+   "before": 0,
+   "after": 1
+  },
+  "v8_decor Deck drift sorrel 1": {
+   "before": 0,
+   "after": 1
+  },
+  "v8_decor W. Balcony drift lantana pink 1": {
+   "before": 0,
+   "after": 1
+  },
+  "v8_decor Foyer carved teak jharokha mirror": {
+   "before": 0,
+   "after": 1
+  },
+  "v8_decor W. Balcony drift mondo 3": {
+   "before": 0,
+   "after": 1
+  },
+  "v8_decor Deck areca palm": {
+   "before": 0,
+   "after": 1
+  },
+  "v8_decor Deck drift anthurium 3": {
+   "before": 0,
+   "after": 1
+  },
+  "v8_decor Master Balcony bougainvillea": {
+   "before": 0,
+   "after": 1
+  },
+  "v8_decor Dining pomegranate 1": {
+   "before": 0,
+   "after": 1
+  },
+  "v8_decor Deck drift calathea 1": {
+   "before": 0,
+   "after": 1
+  },
+  "v8_decor Foyer matka with dried grass": {
+   "before": 0,
+   "after": 1
+  },
+  "v8_decor Dining celadon vase with tuberose": {
+   "before": 0,
+   "after": 1
+  },
+  "v8_decor W. Balcony drift mondo 1": {
+   "before": 0,
+   "after": 1
+  },
+  "v8_decor Deck barrel cactus": {
+   "before": 0,
+   "after": 1
+  },
+  "v8_decor Dining pomegranate 3": {
+   "before": 0,
+   "after": 1
+  },
+  "cushion/bolster [0.5; ('v8_decor indigo piping|', 'v8_decor saffron cotton|')]": {
+   "before": 0,
+   "after": 1
+  },
+  "v8_decor Deck jade plant": {
+   "before": 0,
+   "after": 1
+  },
+  "v8_decor W. Balcony drift periwinkle 1": {
+   "before": 0,
+   "after": 1
+  },
+  "v8_decor Family Lounge rust stoneware lamp": {
+   "before": 0,
+   "after": 1
+  },
+  "v8_decor Deck drift calathea 3": {
+   "before": 0,
+   "after": 1
+  },
+  "v8_decor Deck echeveria bowl": {
+   "before": 0,
+   "after": 1
+  },
+  "v8_decor W. Balcony drift lantana orange 1": {
+   "before": 0,
+   "after": 1
+  },
+  "v8_decor West Balcony areca palm": {
+   "before": 0,
+   "after": 1
+  },
+  "v8_decor Deck drift sorrel 2": {
+   "before": 0,
+   "after": 1
+  },
+  "v8_decor W. Balcony drift iceplant 2": {
+   "before": 0,
+   "after": 1
+  },
+  "v8_decor Living teak lamp with block-print shade": {
+   "before": 0,
+   "after": 1
+  },
+  "cushion/bolster [1.0; ('v8_decor print dabu indigo|dabu_indigo.png',)]": {
+   "before": 0,
+   "after": 1
+  },
+  "v8_decor W. Balcony drift rain lily 2": {
+   "before": 0,
+   "after": 1
+  },
+  "v8_decor Dining brass candle stands": {
+   "before": 0,
+   "after": 1
+  },
+  "v8_decor West Balcony ZZ plant": {
+   "before": 0,
+   "after": 1
+  },
+  "v8_decor Deck drift calathea 2": {
    "before": 0,
    "after": 1
   }
  },
  "decor_count": {
   "before": 101,
-  "after": 100
+  "after": 106
  },
  "duplication_summary": {
-  "note": "identity = shared mesh datablocks / generator kind + materials; counts are flat-wide, before -> after this package",
+  "note": "flat-wide counts, before -> after this package (round 2)",
+  "ground fern fern_02": [
+   30,
+   2,
+   "Deck #176, W. Balcony #204; rest -> odd drifts of 9 different plantings, each species in one drift only"
+  ],
+  "white gourd table lamp (ceramic f1eadb)": [
+   3,
+   2,
+   "dining sideboard pair #43/#44 kept; Family #128 -> rust stoneware + pleated mustard"
+  ],
+  "terracotta gourd table lamp (c17a58)": [
+   2,
+   1,
+   "Living #20 -> turned teak + block-print shade; Bedroom 1 #83 (nursery package) remains"
+  ],
   "terracotta urn plant (potted_plant_01)": [
    13,
    2,
-   "kept: Deck #160, Bedroom 1 #85 (nursery package scope)"
+   "Deck #160, Bedroom 1 #85"
   ],
   "haworthia pot (potted_plant_04)": [
    10,
    2,
-   "kept: Deck #166, Kitchen #57"
+   "Deck #166, Kitchen #57"
   ],
   "brass urli with diyas": [
    6,
    2,
-   "kept: Foyer #5 (audit), Deck #158"
+   "Foyer #5, Deck #158"
   ],
-  "marigold vase (shared vase mesh)": [
+  "marigold vase": [
    3,
    1,
-   "kept: Family #129"
+   "Family #129"
   ],
-  "boucle pumpkin pouf cb9a3f": [
+  "boucle pumpkin pouf": [
    3,
    1,
-   "Living keeps its mustard + teal pair (two colours)"
+   "deck + family pumpkins gone; living pair is the living package"
   ],
   "round brass mirror": [
    3,
    2,
-   "Dining #42 (dining-walls package) + Powder Room (bathrooms)"
+   "Dining #42, Powder Room"
   ],
-  "linen bed cushion (rough_linen accent)": [
+  "linen bed cushion": [
    4,
    2,
-   "Bedroom 1 only; Bedroom 3 now ikat + kantha"
+   "Bedroom 1 only"
   ],
   "velvet bolster": [
    2,
    1,
-   "Bedroom 2 now indigo dabu block print"
+   ""
   ],
-  "wicker basket 01 (walk-in)": [
+  "walk-in wicker basket": [
    2,
    1,
-   "basket 2 -> solid teak lidded box"
+   ""
   ],
-  "ground fern fern_02": [
-   30,
-   18,
-   "11 on the deck (deck package), 7 on the West Balcony with individual yaw/scale"
+  "dining taper candle": [
+   1,
+   0,
+   "removed (lone unlit taper)"
   ],
-  "decor pieces in total": [
-   101,
-   100,
-   "Living Plant #22 removed (cramped corner)"
-  ],
-  "each new piece": "unique, except areca x2 (W. Balcony, Deck), jade x2, echeveria x2 - all in different pots/glazes"
+  "new pieces": "each unique except areca (W. Balcony, Deck), jade (W. Balcony, Deck), echeveria (W. Balcony, Deck): 2 each, different glazes"
  },
  "open_issues": [
-  "Deck & Terrace Garden – Shrub #177 (deck package) is a fern planted in the footprint of the old urn #161; the new areca pot sits in it (pre-existing overlap).",
-  "11 identical deck ferns remain (deck package scope).",
-  "Exposed LED tape in the walk-in shelves, stainless glass-balustrade rail on the master balcony, the blob tree on the West Balcony (#13), and the cane chairs are outside the decor package.",
-  "STYLE.md on apartment-13c has no PRINTS section yet; the coordinator messages were followed (one patterned hero per room, prints share room colours)."
+  "Ground-cover clumps are planted into the soil (leaf tips rest on it); the check script counts those soil contacts. Pomegranate 4 rests on the others (reads as a float to the ray check).",
+  "Family #128 / Living #20 lamp swaps skip themselves if V / O replace those lamps first (logged in skipped).",
+  "Dining palm wallpaper, white globe and black track lights in the mirror reflection, tan leather family sofa: other packages.",
+  "Family Pouf #134 fallback (teak bajot) only runs if the family package has not replaced #134; no preview of it."
  ]
 }
