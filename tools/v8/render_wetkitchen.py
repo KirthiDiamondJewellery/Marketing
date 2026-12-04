@@ -3,10 +3,10 @@ import bpy, sys, os
 from mathutils import Vector
 S = os.environ.get('V8_WORK', os.path.expanduser('~/w'))   # work dir holding out/v8.blend
 CAMS = {   # (eye, target at the same height -> straight verticals, lens mm, lens shift_y)
-    'wet_kitchen_a': ((-3.12, 6.26, 1.48), (-6.29, 6.12, 1.48), 24, 0.0),   # r3: a touch right + lower, cuts the dark return   # just behind the east opening: floor, skirting and rafters in frame
+    'wet_kitchen_a': ((-3.12, 6.26, 1.50), (-6.29, 6.12, 1.50), 24, 0.03),   # r3: a touch right + lower, cuts the dark return   # just behind the east opening: floor, skirting and rafters in frame
     'wet_kitchen_b': ((-5.03, 6.28, 1.5), (-5.03, 4.80, 1.5), 24, -0.05),
-    'pantry':        ((-3.95, 5.55, 1.5), (-5.75, 7.10, 1.5), 24, -0.02),    # the walk-in pantry partition + arch and the NE tall unit
-    'walkin_pantry': ((-5.479, 5.50, 1.5), (-5.479, 7.30, 1.5), 24, 0.09),   # r3: shift up ~5 deg: ceiling scribe + brass globe   # from the sink run, through the pantry arch
+    'pantry':        ((-3.95, 5.55, 1.5), (-5.75, 7.10, 1.5), 24, 0.05),    # the walk-in pantry partition + arch and the NE tall unit
+    'walkin_pantry': ((-5.479, 5.50, 1.5), (-5.479, 7.30, 1.5), 24, 0.12),   # r3: shift up ~5 deg: ceiling scribe + brass globe   # from the sink run, through the pantry arch
     'kitchen_arch_from_dining': ((0.15, 0.35, 1.5), (-1.17, 4.0, 1.5), 24, 0.10),
     'passage_arch_from_lounge': ((0.20, -1.90, 1.45), (-3.6, -2.45, 1.45), 24, 0.02),   # r5: back + south: lamp table + pot whole, mandir out   # r4: mandir + sideboard out of frame   # r4: tighter on the arch, mandir + sideboard out
 }

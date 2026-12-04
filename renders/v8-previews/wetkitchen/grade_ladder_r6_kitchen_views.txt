@@ -1,0 +1,28 @@
+GRADE wet_kitchen_a                3000 K  plaster #bfb3a3 R-B  +28   feature #8a8474  teak h 13.6  sage h43.6 <- PICK (coordinator r5 / STYLE 20a7bfd: graded at 3000 K)
+GRADE wet_kitchen_a                3250 K  plaster #c2b299 R-B  +41   feature #8e846b  teak h 18.2  sage h42.9 
+GRADE wet_kitchen_a                3500 K  plaster #c4b191 R-B  +51   feature #918263  teak h 19.7  sage h40.4 
+GRADE wet_kitchen_a                3800 K  plaster #c7b087 R-B  +64   feature #95815c  teak h 22.4  sage h38.9 
+GRADE wet_kitchen_a                4200 K  plaster #c9af7e R-B  +75   feature #998155  teak h 22.6  sage h38.8 
+GRADE wet_kitchen_a                5000 K  plaster #cdae6e R-B  +95   feature #9d7e47  teak h 24.5  sage h38.4 
+RENDERED /root/w/prev6/01_wet_kitchen.jpg WB 3000.0
+GRADE wet_kitchen_b                3000 K  plaster #ad9c8c R-B  +33   feature #a3ab94  teak h -  sage h80.9 <- PICK (coordinator r5 / STYLE 20a7bfd: graded at 3000 K)
+GRADE wet_kitchen_b                3250 K  plaster #b09c83 R-B  +45   feature #a9aa8b  teak h -  sage h61.9 
+GRADE wet_kitchen_b                3500 K  plaster #b39a7b R-B  +56   feature #aca883  teak h -  sage h54.1 
+GRADE wet_kitchen_b                3800 K  plaster #b69973 R-B  +67   feature #b0a87a  teak h -  sage h51.1 
+GRADE wet_kitchen_b                4200 K  plaster #b99869 R-B  +80   feature #b3a671  teak h -  sage h48.2 
+GRADE wet_kitchen_b                5000 K  plaster #be975a R-B +100   feature #b9a461  teak h -  sage h45.7 
+RENDERED /root/w/prev6/02_wet_kitchen_b.jpg WB 3000.0
+GRADE pantry                       3000 K  plaster #b7ab9b R-B  +28   feature #92987c  teak h 15.3  sage h72.9 <- PICK (coordinator r5 / STYLE 20a7bfd: graded at 3000 K)
+GRADE pantry                       3250 K  plaster #bbab92 R-B  +41   feature #969672  teak h 18.4  sage h60.0 
+GRADE pantry                       3500 K  plaster #bea98a R-B  +52   feature #9a956b  teak h 21.7  sage h53.6 
+GRADE pantry                       3800 K  plaster #c1aa81 R-B  +64   feature #a09462  teak h 23.9  sage h48.4 
+GRADE pantry                       4200 K  plaster #c3a878 R-B  +75   feature #a29358  teak h 25.8  sage h47.8 
+GRADE pantry                       5000 K  plaster #c8a667 R-B  +97   feature #a8914b  teak h 27.3  sage h45.2 
+RENDERED /root/w/prev6/03_pantry.jpg WB 3000.0
+GRADE walkin_pantry                3000 K  plaster #d3a072 R-B  +97   feature #a1a38b  teak h -  sage h65.0 <- PICK (coordinator r5 / STYLE 20a7bfd: graded at 3000 K)
+GRADE walkin_pantry                3250 K  plaster #d59e67 R-B +110   feature #a6a181  teak h -  sage h51.9 
+GRADE walkin_pantry                3500 K  plaster #d79d5e R-B +121   feature #aaa178  teak h -  sage h49.2 
+GRADE walkin_pantry                3800 K  plaster #d79c53 R-B +132   feature #ad9f6e  teak h -  sage h46.7 
+GRADE walkin_pantry                4200 K  plaster #d99a47 R-B +146   feature #b19f65  teak h -  sage h45.8 
+GRADE walkin_pantry                5000 K  plaster #db9833 R-B +168   feature #b59d55  teak h -  sage h45.0 
+RENDERED /root/w/prev6/06_walkin_pantry.jpg WB 3000.0
