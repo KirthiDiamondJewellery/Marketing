@@ -1,12 +1,21 @@
-"""v8_linen -- Passage & Linen built-in linen cupboard + library (audit #30).
+"""v8_linen -- Passage & Linen: built-in linen cupboard + library, passage lighting (audit #30, review round 2).
 
-Replaces the pale pine 'Passage & Linen – Wardrobe #87' with a built-in, wall-to-wall, floor-to-ceiling unit in old teak
+Replaces the pale pine 'Passage & Linen – Wardrobe #87' with a built-in, wall-to-wall, floor-to-ceiling unit in one
+'old teak' finish (golden to mid brown, fine straight grain, board-to-board variation, satin oil, darker in recesses)
 against the west wall of the passage (x -5.34..-3.47, y -1.91..-0.38):
-  * 0 .. ~0.97 m : linen cupboard, three inset shaker doors with antique brass knobs; the middle door stands ajar showing
-                   neat stacks of folded white and indigo linen.
-  * 0.97 m .. ceiling : open library on (adjustable) shelves, books of varied size in muted cloth colours, a few lying flat,
-                   antique brass bookends / lota / trinket box, a warm 2700 K LED strip under every shelf.
-  * a slim antique-brass library rail with a teak hook ladder (walkway kept >= 0.9 m, bedroom doors untouched).
+  * 0 .. ~0.97 m : linen cupboard, three inset shaker doors, antique brass knobs and hinges, recessed teak plinth.
+                   The middle door stands ~38 deg ajar; the inside is lit by two warm 2700 K pucks and holds folded white and
+                   indigo linens (rounded folds, slight sag), one ribbon-tied stack and a small woven jute basket of rolled cloths.
+  * 0.97 m .. ceiling : open library, 3 bays x 5 rows. Books 18-32 cm tall with rounded cloth/leather spines, varied depth and
+                   set-back, a few faded, varied or no bands; 1-2 flat stacks per bay, gaps. Curated objects: one pair of heavy
+                   antique-brass bookends per bay, one brass bowl, one framed miniature leaning on books, one terracotta vase,
+                   one trailing plant, one lidded brass box. LED strips recessed in a channel behind a 15 mm lip with an opal
+                   diffuser, even intensity, 2700 K.
+  * a teak cornice meeting the ceiling, a slim antique-brass library rail and a teak hook ladder with brass hooks and feet,
+    parked at the north end of the rail (lean limited so the walkway stays >= 0.9 m).
+  * passage fittings: the white dome ceiling light becomes a small antique-brass semi-flush with ribbed glass; the bulbous
+    white-shade sconce becomes a slim antique-brass library arm (moved clear of the 0.15 m reserved for the arch).
+  * the passage door architraves (linings) are retoned to the same old teak (object-level material slot; the leaves are untouched).
 
 Usage:  apply() on the open blend (idempotent: removes previous 'v8_linen ' objects first)
         python3 v8_linen.py in.blend out.blend      (also writes v8_linen.json next to this file)
@@ -17,13 +26,19 @@ from mathutils.bvhtree import BVHTree
 
 PKG = 'linen'
 PFX = 'v8_linen '
-# passage rectangle + defaults (used if ray casts fail)
-PX0, PY0, PX1, PY1 = -5.339, -1.913, -3.469, -0.383
+PX0, PY0, PX1, PY1 = -5.339, -1.913, -3.469, -0.383      # passage rect (plan)
 CEIL = 2.900
-GAP = 0.002                      # clearance to walls / ceiling
+GAP = 0.002                                              # clearance to side / back walls
 OLD = ['Passage & Linen – Wardrobe #87']
+OLD_CEIL = 'Passage & Linen – Light fixture'
+OLD_SCONCE = 'Passage & Linen – Wall sconce #89'
+CEIL_LIGHT = 'Passage & Linen – Light'
+SCONCE_LIGHT = 'Lamp 17'
+LININGS = ['Door Bed 1 – Passage & Linen lining', 'Door Passage & Linen – Bed 2 lining']
+OPENING_KEEP = 0.15                                      # keep the first 0.15 m from the opening (x = PX1) free
+WALKWAY = 0.90
 
-# ---------------------------------------------------------------- helpers
+# ================================================================ materials
 def _srgb(h):
     h = h.lstrip('#'); v = [int(h[i:i + 2], 16) / 255 for i in (0, 2, 4)]
     return tuple(x / 12.92 if x <= 0.04045 else ((x + 0.055) / 1.055) ** 2.4 for x in v)
@@ -34,8 +49,7 @@ def _coll():
         c = bpy.data.collections.new('v8_linen'); bpy.context.scene.collection.children.link(c)
     return c
 
-def _principled(m):
-    return next(n for n in m.node_tree.nodes if n.type == 'BSDF_PRINCIPLED')
+def _P(m): return next(n for n in m.node_tree.nodes if n.type == 'BSDF_PRINCIPLED')
 
 def _new_mat(name):
     m = bpy.data.materials.get(name)
@@ -45,50 +59,65 @@ def _new_mat(name):
     except Exception: pass
     return m, True
 
-def _img(prefix):
-    for im in bpy.data.images:
-        if im.name.startswith(prefix): return im
+def _inp(node, *names):
+    for n in names:
+        if n in node.inputs: return node.inputs[n]
     return None
 
-def mat_wood(name=PFX + 'old teak', base='teak_veneer', tint='#a37a5c', value=0.55, scale=1.6):
+def mat_teak(obj_coords=False):
+    """one procedural 'old teak': fine straight grain along U (UV in metres) or along Z (object coords), board variation, AO darkening"""
+    name = PFX + ('old teak (object)' if obj_coords else 'old teak')
     m, new = _new_mat(name)
     if not new: return m
-    nt = m.node_tree; p = _principled(m); L = nt.links.new
-    diff, rough, nor = _img(base + '_diff'), _img(base + '_rough'), _img(base + '_nor')
-    tc = nt.nodes.new('ShaderNodeTexCoord'); mp = nt.nodes.new('ShaderNodeMapping'); mp.inputs['Scale'].default_value = (scale, scale, scale)
-    L(tc.outputs['UV'], mp.inputs['Vector'])
-    if diff:
-        t = nt.nodes.new('ShaderNodeTexImage'); t.image = diff; L(mp.outputs[0], t.inputs[0])
-        hs = nt.nodes.new('ShaderNodeHueSaturation'); hs.inputs['Value'].default_value = value; hs.inputs['Saturation'].default_value = 0.85
-        L(t.outputs[0], hs.inputs['Color'])
-        mx = nt.nodes.new('ShaderNodeMix'); mx.data_type = 'RGBA'; mx.blend_type = 'MULTIPLY'; mx.inputs[0].default_value = 1.0
-        mx.inputs[7].default_value = (*_srgb(tint), 1); L(hs.outputs[0], mx.inputs[6]); L(mx.outputs[2], p.inputs['Base Color'])
-    else:  # procedural fallback
-        w = nt.nodes.new('ShaderNodeTexWave'); w.inputs['Scale'].default_value = 3; w.inputs['Distortion'].default_value = 6
-        L(mp.outputs[0], w.inputs[0]); r = nt.nodes.new('ShaderNodeValToRGB')
-        r.color_ramp.elements[0].color = (*_srgb('#3e2616'), 1); r.color_ramp.elements[1].color = (*_srgb('#6e4528'), 1)
-        L(w.outputs['Fac'], r.inputs[0]); L(r.outputs[0], p.inputs['Base Color'])
-    if rough:
-        t = nt.nodes.new('ShaderNodeTexImage'); t.image = rough; t.image.colorspace_settings.name = 'Non-Color'; L(mp.outputs[0], t.inputs[0])
-        ma = nt.nodes.new('ShaderNodeMath'); ma.operation = 'MULTIPLY_ADD'; ma.inputs[1].default_value = 0.5; ma.inputs[2].default_value = 0.22
-        L(t.outputs[0], ma.inputs[0]); L(ma.outputs[0], p.inputs['Roughness'])
+    nt = m.node_tree; p = _P(m); L = nt.links.new; N = nt.nodes.new
+    tc = N('ShaderNodeTexCoord')
+    if obj_coords:   # grain along z: u = z, v = x + y
+        sp = N('ShaderNodeSeparateXYZ'); L(tc.outputs['Object'], sp.inputs[0])
+        ad = N('ShaderNodeMath'); ad.operation = 'ADD'; L(sp.outputs[0], ad.inputs[0]); L(sp.outputs[1], ad.inputs[1])
+        cb = N('ShaderNodeCombineXYZ'); L(sp.outputs[2], cb.inputs[0]); L(ad.outputs[0], cb.inputs[1]); vec = cb.outputs[0]
     else:
-        p.inputs['Roughness'].default_value = 0.5
-    if nor:
-        t = nt.nodes.new('ShaderNodeTexImage'); t.image = nor; t.image.colorspace_settings.name = 'Non-Color'; L(mp.outputs[0], t.inputs[0])
-        nm = nt.nodes.new('ShaderNodeNormalMap'); nm.inputs['Strength'].default_value = 0.5; L(t.outputs[0], nm.inputs['Color']); L(nm.outputs[0], p.inputs['Normal'])
+        vec = tc.outputs['UV']
+    def scaled(sx, sy):
+        vm = N('ShaderNodeVectorMath'); vm.operation = 'MULTIPLY'; vm.inputs[1].default_value = (sx, sy, 1.0); L(vec, vm.inputs[0]); return vm.outputs[0]
+    # fine straight grain
+    n1 = N('ShaderNodeTexNoise'); n1.inputs['Scale'].default_value = 1.0; n1.inputs['Detail'].default_value = 8.0; n1.inputs['Roughness'].default_value = 0.6
+    L(scaled(1.5, 70.0), n1.inputs['Vector'])
+    # wider growth bands, gently wavy
+    w1 = N('ShaderNodeTexWave'); w1.wave_type = 'BANDS'; w1.bands_direction = 'Y'; w1.inputs['Scale'].default_value = 1.0
+    w1.inputs['Distortion'].default_value = 1.5; w1.inputs['Detail'].default_value = 3.0; L(scaled(0.25, 2.2), w1.inputs['Vector'])
+    # board-to-board tone (UV offsets differ per board)
+    n3 = N('ShaderNodeTexNoise'); n3.inputs['Scale'].default_value = 0.6; n3.inputs['Detail'].default_value = 0.5; L(scaled(0.25, 0.25), n3.inputs['Vector'])
+    r1 = N('ShaderNodeValToRGB'); r1.color_ramp.elements[0].position = 0.35; r1.color_ramp.elements[1].position = 0.65
+    r1.color_ramp.elements[0].color = (*_srgb('#6b4423'), 1); r1.color_ramp.elements[1].color = (*_srgb('#8a5a30'), 1); L(n1.outputs['Fac'], r1.inputs[0])
+    mb = N('ShaderNodeMix'); mb.data_type = 'RGBA'; mb.blend_type = 'MULTIPLY'
+    mf = N('ShaderNodeMath'); mf.operation = 'MULTIPLY'; mf.inputs[1].default_value = 0.22; L(w1.outputs['Fac'], mf.inputs[0]); L(mf.outputs[0], mb.inputs[0])
+    L(r1.outputs[0], mb.inputs[6]); mb.inputs[7].default_value = (*_srgb('#5a3a1e'), 1)
+    hs = N('ShaderNodeHueSaturation'); L(mb.outputs[2], hs.inputs['Color'])
+    mr = N('ShaderNodeMapRange'); mr.inputs['To Min'].default_value = 0.84; mr.inputs['To Max'].default_value = 1.12
+    mr.inputs['From Min'].default_value = 0.3; mr.inputs['From Max'].default_value = 0.7; L(n3.outputs['Fac'], mr.inputs['Value']); L(mr.outputs[0], hs.inputs['Value'])
+    ao = N('ShaderNodeAmbientOcclusion'); ao.inputs['Distance'].default_value = 0.08; ao.samples = 8
+    ar = N('ShaderNodeMapRange'); ar.inputs['To Min'].default_value = 0.68; ar.inputs['To Max'].default_value = 1.0; L(ao.outputs['AO'], ar.inputs['Value'])
+    ma = N('ShaderNodeMix'); ma.data_type = 'RGBA'; ma.blend_type = 'MULTIPLY'; ma.inputs[0].default_value = 1.0
+    cm = N('ShaderNodeCombineColor'); L(ar.outputs[0], cm.inputs[0]); L(ar.outputs[0], cm.inputs[1]); L(ar.outputs[0], cm.inputs[2])
+    L(hs.outputs[0], ma.inputs[6]); L(cm.outputs[0], ma.inputs[7]); L(ma.outputs[2], p.inputs['Base Color'])
+    rr = N('ShaderNodeMapRange'); rr.inputs['To Min'].default_value = 0.42; rr.inputs['To Max'].default_value = 0.50; L(n1.outputs['Fac'], rr.inputs['Value']); L(rr.outputs[0], p.inputs['Roughness'])
+    bp = N('ShaderNodeBump'); bp.inputs['Strength'].default_value = 0.05; bp.inputs['Distance'].default_value = 0.0005; L(n1.outputs['Fac'], bp.inputs['Height']); L(bp.outputs[0], p.inputs['Normal'])
+    cw = _inp(p, 'Coat Weight', 'Clearcoat')
+    if cw: cw.default_value = 0.12
+    cr = _inp(p, 'Coat Roughness', 'Clearcoat Roughness')
+    if cr: cr.default_value = 0.35
     return m
 
-def mat_plain(name, hexc, rough=0.6, metallic=0.0, bump=0.0, bump_scale=300.0, emission=0.0):
+def mat_plain(name, hexc, rough=0.6, metallic=0.0, bump=0.0, bump_scale=300.0, emission=0.0, detail=3.0):
     m, new = _new_mat(PFX + name)
     if not new: return m
-    p = _principled(m); c = _srgb(hexc)
+    p = _P(m); c = _srgb(hexc)
     p.inputs['Base Color'].default_value = (*c, 1); p.inputs['Roughness'].default_value = rough; p.inputs['Metallic'].default_value = metallic
     if emission > 0:
         p.inputs['Emission Color'].default_value = (*c, 1); p.inputs['Emission Strength'].default_value = emission
     if bump > 0:
         nt = m.node_tree; tc = nt.nodes.new('ShaderNodeTexCoord'); n = nt.nodes.new('ShaderNodeTexNoise')
-        n.inputs['Scale'].default_value = bump_scale; n.inputs['Detail'].default_value = 3
+        n.inputs['Scale'].default_value = bump_scale; n.inputs['Detail'].default_value = detail
         b = nt.nodes.new('ShaderNodeBump'); b.inputs['Strength'].default_value = bump; b.inputs['Distance'].default_value = 0.002
         nt.links.new(tc.outputs['Object'], n.inputs['Vector']); nt.links.new(n.outputs[0], b.inputs['Height']); nt.links.new(b.outputs['Normal'], p.inputs['Normal'])
     return m
@@ -97,63 +126,142 @@ def mat_brass():
     m = bpy.data.materials.get('Decor brass aged')      # the house's antique brass
     return m if m else mat_plain('antique brass', '#a8823c', 0.35, 1.0, bump=0.15, bump_scale=80)
 
-def mat_cloth(hexc):
-    return mat_plain('book cloth ' + hexc.lstrip('#'), hexc, 0.78, bump=0.12, bump_scale=600)
+def mat_weave(name, hexc, scale=140.0, rough=0.85):
+    """basket / jute weave: crossed bands for colour and bump"""
+    m, new = _new_mat(PFX + name)
+    if not new: return m
+    nt = m.node_tree; p = _P(m); L = nt.links.new; N = nt.nodes.new
+    tc = N('ShaderNodeTexCoord'); wa = N('ShaderNodeTexWave'); wb = N('ShaderNodeTexWave')
+    for w, d, sc_ in ((wa, 'DIAGONAL', scale * 0.6), (wb, 'Z', scale)):   # vertical stakes (x+y) and horizontal rows (z)
+        w.wave_type = 'BANDS'; w.bands_direction = d; w.inputs['Scale'].default_value = sc_; w.inputs['Distortion'].default_value = 0.6
+        w.inputs['Detail'].default_value = 1.0; L(tc.outputs['Object'], w.inputs['Vector'])
+    mx = N('ShaderNodeMath'); mx.operation = 'MAXIMUM'; L(wa.outputs['Fac'], mx.inputs[0]); L(wb.outputs['Fac'], mx.inputs[1])
+    r = N('ShaderNodeValToRGB'); r.color_ramp.elements[0].color = (*[c * 0.35 for c in _srgb(hexc)], 1); r.color_ramp.elements[0].position = 0.3; r.color_ramp.elements[1].color = (*_srgb(hexc), 1)
+    L(mx.outputs[0], r.inputs[0]); L(r.outputs[0], p.inputs['Base Color']); p.inputs['Roughness'].default_value = rough
+    b = N('ShaderNodeBump'); b.inputs['Strength'].default_value = 0.5; b.inputs['Distance'].default_value = 0.002; L(mx.outputs[0], b.inputs['Height']); L(b.outputs[0], p.inputs['Normal'])
+    return m
 
-# ---------------------------------------------------------------- geometry accumulators
+def mat_miniature():
+    """a small warm 'miniature painting': soft noise patches in ochre / vermilion / sage / ivory"""
+    m, new = _new_mat(PFX + 'miniature painting')
+    if not new: return m
+    nt = m.node_tree; p = _P(m); L = nt.links.new; N = nt.nodes.new
+    tc = N('ShaderNodeTexCoord'); n = N('ShaderNodeTexNoise'); n.inputs['Scale'].default_value = 28.0; n.inputs['Detail'].default_value = 4.0; n.inputs['Distortion'].default_value = 1.2
+    L(tc.outputs['Object'], n.inputs['Vector']); r = N('ShaderNodeValToRGB'); cr = r.color_ramp
+    cols = ['#2f4a3a', '#b0402a', '#d8a54a', '#e9dcc0', '#5f7a52']
+    cr.elements[0].color = (*_srgb(cols[0]), 1); cr.elements[1].color = (*_srgb(cols[-1]), 1); cr.elements[1].position = 1.0
+    for i, c in enumerate(cols[1:-1]): e = cr.elements.new(0.3 + 0.16 * i); e.color = (*_srgb(c), 1)
+    cr.interpolation = 'CONSTANT'; L(n.outputs['Fac'], r.inputs[0]); L(r.outputs[0], p.inputs['Base Color']); p.inputs['Roughness'].default_value = 0.7
+    return m
+
+def mat_glass_ribbed():
+    """ribbed glass that lets light through (transparent shadows) with a soft warm translucent body"""
+    m, new = _new_mat(PFX + 'ribbed glass')
+    if not new: return m
+    nt = m.node_tree; L = nt.links.new; N = nt.nodes.new
+    out = next(n for n in nt.nodes if n.type == 'OUTPUT_MATERIAL'); p = _P(m)
+    p.inputs['Base Color'].default_value = (*_srgb('#f3e6cc'), 1); p.inputs['Roughness'].default_value = 0.12
+    tw = _inp(p, 'Transmission Weight', 'Transmission'); tw.default_value = 1.0
+    tr = N('ShaderNodeBsdfTransparent'); tr.inputs[0].default_value = (*_srgb('#fff4e0'), 1)
+    tl = N('ShaderNodeBsdfTranslucent'); tl.inputs[0].default_value = (*_srgb('#f6e3c2'), 1)
+    m1 = N('ShaderNodeMixShader'); m1.inputs[0].default_value = 0.35; L(tr.outputs[0], m1.inputs[1]); L(tl.outputs[0], m1.inputs[2])
+    m2 = N('ShaderNodeMixShader'); m2.inputs[0].default_value = 0.25; L(m1.outputs[0], m2.inputs[1]); L(p.outputs[0], m2.inputs[2])
+    L(m2.outputs[0], out.inputs['Surface'])
+    return m
+
+# ================================================================ geometry accumulator
 class Acc:
-    """accumulates boxes/prisms per material into one bmesh, with metre-scaled UVs along a grain axis"""
+    """accumulates parts per material into one bmesh, with metre-scaled UVs along a grain axis"""
     def __init__(self):
-        self.bm = bmesh.new(); self.uv = self.bm.loops.layers.uv.new('UVMap'); self.mats = []; self.matidx = {}
+        self.bm = bmesh.new(); self.uv = self.bm.loops.layers.uv.new('UVMap'); self.mats = []; self.matidx = {}; self.seed = 0
     def _mi(self, m):
         if m.name not in self.matidx: self.matidx[m.name] = len(self.mats); self.mats.append(m)
         return self.matidx[m.name]
-    def _finish(self, verts, faces, m, grain, M, seed):
-        mi = self._mi(m); rnd = random.Random(seed); off = (rnd.random() * 3, rnd.random() * 3)
+    def _finish(self, verts, faces, m, grain, M, seed=None):
+        self.seed += 1
+        mi = self._mi(m); rnd = random.Random(self.seed * 7919 if seed is None else seed); off = (rnd.random() * 3, rnd.random() * 3)
         nv = [self.bm.verts.new(M @ Vector(v)) for v in verts]
+        g = 'xyz'.index(grain)
         for f in faces:
             try: bf = self.bm.faces.new([nv[i] for i in f])
             except ValueError: continue
-            bf.material_index = mi; bf.smooth = False
-            # UV: in local (pre-M) coords, grain along `grain` axis
-            ln = (Vector(verts[f[1]]) - Vector(verts[f[0]])).cross(Vector(verts[f[2]]) - Vector(verts[f[0]]))
+            bf.material_index = mi
+            ln = Vector((0, 0, 0)); pts = [Vector(verts[i]) for i in f]
+            for k in range(len(pts)): ln += pts[k].cross(pts[(k + 1) % len(pts)])
             ax = max(range(3), key=lambda i: abs(ln[i])); tang = [i for i in range(3) if i != ax]
-            g = 'xyz'.index(grain)
             if g in tang: ua, va = g, [t for t in tang if t != g][0]
             else: ua, va = tang
             for lp, i in zip(bf.loops, f):
                 lp[self.uv].uv = (verts[i][ua] + off[0], verts[i][va] + off[1])
-    def box(self, m, x0, x1, y0, y1, z0, z1, grain='z', M=Matrix(), bevel=0.0, seed=0):
+    def box(self, m, x0, x1, y0, y1, z0, z1, grain='z', M=Matrix(), bevel=0.0025, seg=2):
         vs = [(x, y, z) for x in (x0, x1) for y in (y0, y1) for z in (z0, z1)]
         fs = [(0, 1, 3, 2), (4, 6, 7, 5), (0, 4, 5, 1), (2, 3, 7, 6), (0, 2, 6, 4), (1, 5, 7, 3)]
-        if bevel <= 0:
-            self._finish(vs, fs, m, grain, M, seed); return
-        # beveled box: build in a temp bmesh, bevel, then copy with UVs
+        bev = min(bevel, 0.45 * min(x1 - x0, y1 - y0, z1 - z0)) if bevel > 0 else 0
+        if bev < 0.0003:
+            self._finish(vs, fs, m, grain, M); return
         tb = bmesh.new(); tv = [tb.verts.new(v) for v in vs]
         for f in fs: tb.faces.new([tv[i] for i in f])
-        bmesh.ops.bevel(tb, geom=list(tb.edges), offset=min(bevel, 0.45 * min(x1 - x0, y1 - y0, z1 - z0)), segments=2, profile=0.5, affect='EDGES', clamp_overlap=True)
+        bmesh.ops.bevel(tb, geom=list(tb.edges), offset=bev, segments=seg, profile=0.5, affect='EDGES', clamp_overlap=True)
+        self._bm_in(tb, m, grain, M)
+    def _bm_in(self, tb, m, grain, M):
         tb.verts.index_update(); vv = [tuple(v.co) for v in tb.verts]; ff = [tuple(v.index for v in f.verts) for f in tb.faces]; tb.free()
-        self._finish(vv, ff, m, grain, M, seed)
-    def mesh(self, m, verts, faces, grain='z', M=Matrix(), seed=0):
-        self._finish(verts, faces, m, grain, M, seed)
-    def cyl(self, m, r, z0, z1, M=Matrix(), seg=24, r_top=None, grain='z'):
+        self._finish(vv, ff, m, grain, M)
+    def prism(self, m, pts, z0, z1, grain='z', M=Matrix(), bevel=0.0):
+        """extrude the polygon pts [(x,y)...] from z0 to z1"""
+        a = sum(pts[i][0] * pts[(i + 1) % len(pts)][1] - pts[(i + 1) % len(pts)][0] * pts[i][1] for i in range(len(pts)))
+        if a < 0: pts = list(reversed(pts))
+        n = len(pts); vs = [(x, y, z0) for x, y in pts] + [(x, y, z1) for x, y in pts]
+        fs = [tuple(range(n - 1, -1, -1)), tuple(range(n, 2 * n))] + [(i, (i + 1) % n, n + (i + 1) % n, n + i) for i in range(n)]
+        if bevel > 0:
+            tb = bmesh.new(); tv = [tb.verts.new(v) for v in vs]
+            for f in fs: tb.faces.new([tv[i] for i in f])
+            cap = [e for e in tb.edges if abs(e.verts[0].co.z - e.verts[1].co.z) < 1e-9]
+            bmesh.ops.bevel(tb, geom=cap, offset=bevel, segments=2, profile=0.5, affect='EDGES', clamp_overlap=True)
+            self._bm_in(tb, m, grain, M); return
+        self._finish(vs, fs, m, grain, M)
+    def mesh(self, m, verts, faces, grain='z', M=Matrix()):
+        self._finish(verts, faces, m, grain, M)
+    def cyl(self, m, r, z0, z1, M=Matrix(), seg=24, r_top=None, grain='z', bevel=0.0):
         rt = r if r_top is None else r_top
         vs = [(r * math.cos(2 * math.pi * i / seg), r * math.sin(2 * math.pi * i / seg), z0) for i in range(seg)] + \
              [(rt * math.cos(2 * math.pi * i / seg), rt * math.sin(2 * math.pi * i / seg), z1) for i in range(seg)]
-        fs = [(i, (i + 1) % seg, seg + (i + 1) % seg, seg + i) for i in range(seg)] + [tuple(range(seg - 1, -1, -1)), tuple(range(seg, 2 * seg))]
-        self._finish(vs, fs, m, grain, M, 0)
-    def lathe(self, m, prof, M=Matrix(), seg=32):
-        """prof: list of (r, z) bottom->top; closed with caps"""
+        fs = [tuple(range(seg - 1, -1, -1)), tuple(range(seg, 2 * seg))] + [(i, (i + 1) % seg, seg + (i + 1) % seg, seg + i) for i in range(seg)]
+        if bevel > 0:
+            tb = bmesh.new(); tv = [tb.verts.new(v) for v in vs]
+            for f in fs: tb.faces.new([tv[i] for i in f])
+            cap = [e for e in tb.edges if abs(e.verts[0].co.z - e.verts[1].co.z) < 1e-9]
+            bmesh.ops.bevel(tb, geom=cap, offset=min(bevel, 0.45 * min(r, abs(z1 - z0))), segments=3, profile=0.5, affect='EDGES', clamp_overlap=True)
+            self._bm_in(tb, m, grain, M); return
+        self._finish(vs, fs, m, grain, M)
+    def lathe(self, m, prof, M=Matrix(), seg=32, ribs=0, rib_amp=0.0, caps=True):
+        """prof: (r, z) list; optional vertical ribs (radius modulation)"""
         n = len(prof); vs = []
         for i in range(seg):
-            a = 2 * math.pi * i / seg
-            vs += [(r * math.cos(a), r * math.sin(a), z) for r, z in prof]
+            a = 2 * math.pi * i / seg; k = 1.0 + (rib_amp * abs(math.cos(ribs * a / 2)) if ribs else 0.0)
+            vs += [(r * k * math.cos(a), r * k * math.sin(a), z) for r, z in prof]
         fs = []
         for i in range(seg):
             j = (i + 1) % seg
-            for k in range(n - 1): fs.append((i * n + k, j * n + k, j * n + k + 1, i * n + k + 1))
-        fs.append(tuple(i * n for i in range(seg - 1, -1, -1))); fs.append(tuple(i * n + n - 1 for i in range(seg)))
-        self._finish(vs, fs, m, 'z', M, 0)
+            for q in range(n - 1): fs.append((i * n + q, j * n + q, j * n + q + 1, i * n + q + 1))
+        if caps:
+            if prof[0][0] > 1e-6: fs.append(tuple(i * n for i in range(seg - 1, -1, -1)))
+            if prof[-1][0] > 1e-6: fs.append(tuple(i * n + n - 1 for i in range(seg)))
+        self._finish(vs, fs, m, 'z', M)
+    def rounded(self, m, w, d, t, rad, M=Matrix(), sag=0.0, cuts=6, grain='y'):
+        """soft rounded block (folded cloth): x in [-d/2,d/2], y in [-w/2,w/2], z in [0,t]; the top sags by `sag` in the middle"""
+        tb = bmesh.new(); bmesh.ops.create_cube(tb, size=1.0)
+        bmesh.ops.subdivide_edges(tb, edges=list(tb.edges), cuts=cuts, use_grid_fill=True)
+        half = Vector((d / 2, w / 2, t / 2)); rad = min(rad, 0.49 * t, 0.49 * w, 0.49 * d)
+        for v in tb.verts:
+            q = Vector((v.co.x * d, v.co.y * w, v.co.z * t))
+            inner = Vector(tuple(max(-half[i] + rad, min(half[i] - rad, q[i])) for i in range(3)))
+            dv = q - inner
+            if dv.length > 1e-9: q = inner + dv.normalized() * rad
+            q.z += t / 2
+            if sag and q.z > t * 0.5:
+                q.z -= sag * (1 - (2 * q.y / w) ** 2) * (1 - (2 * q.x / d) ** 2) * ((q.z - t * 0.5) / (t * 0.5))
+            v.co = q
+        self._bm_in(tb, m, grain, M)
     def build(self, name, smooth_angle=None, parent=None):
         me = bpy.data.meshes.new(name); self.bm.normal_update(); self.bm.to_mesh(me); self.bm.free()
         for m in self.mats: me.materials.append(m)
@@ -168,8 +276,28 @@ class Acc:
 def _T(x, y, z): return Matrix.Translation((x, y, z))
 def _Rz(a): return Matrix.Rotation(a, 4, 'Z')
 def _Rx(a): return Matrix.Rotation(a, 4, 'X')
+def _Ry(a): return Matrix.Rotation(a, 4, 'Y')
 
-# ---------------------------------------------------------------- scene probing
+def _light(name, kind, loc, energy, size=0.02, size_y=None, rot=(0, 0, 0), parent=None):
+    ld = bpy.data.lights.new(name, kind); ld.energy = energy; ld.color = (1, 1, 1)
+    if hasattr(ld, 'use_temperature'): ld.use_temperature = True; ld.temperature = 2700
+    else: ld.color = (1.0, 0.63, 0.32)
+    if kind == 'AREA':
+        ld.shape = 'RECTANGLE'; ld.size = size; ld.size_y = size_y if size_y else size
+    else:
+        ld.shadow_soft_size = size
+    o = bpy.data.objects.new(name, ld); _coll().objects.link(o); o.location = loc; o.rotation_euler = rot
+    if parent: o.parent = parent
+    try: o.visible_camera = False; o.visible_glossy = False      # only the glow shows, never the emitter
+    except Exception: pass
+    return o
+
+def _warm(light_obj, size=None):
+    d = light_obj.data
+    if hasattr(d, 'use_temperature'): d.use_temperature = True; d.temperature = 2700; d.color = (1, 1, 1)
+    if size is not None and hasattr(d, 'shadow_soft_size'): d.shadow_soft_size = size
+
+# ================================================================ scene probing
 def _ray(origin, direction, dist=3.0, ignore=()):
     dg = bpy.context.evaluated_depsgraph_get(); o = Vector(origin); d = Vector(direction).normalized()
     for _ in range(8):
@@ -181,36 +309,37 @@ def _ray(origin, direction, dist=3.0, ignore=()):
     return None
 
 def _probe():
-    """wall planes of the passage (west/north/south) and ceiling underside, sanity-clamped to plan values"""
-    c = Vector(((PX0 + PX1) / 2, (PY0 + PY1) / 2, 1.5))
-    def pick(v, default):
-        return v if v is not None and abs(v - default) < 0.06 else default
+    """wall planes of the passage (west/north/south) and the ceiling underside, sanity-clamped to plan values"""
+    cy = (PY0 + PY1) / 2
+    def pick(v, default): return v if v is not None and abs(v - default) < 0.06 else default
     hits = {}
     for key, d, axis, default in (('W', (-1, 0, 0), 0, PX0), ('N', (0, 1, 0), 1, PY1), ('S', (0, -1, 0), 1, PY0)):
         vals = []
         for z in (0.5, 1.5, 2.5):
-            h = _ray((c.x if key == 'W' else -5.0, c.y, z), d)
+            h = _ray(((PX0 + PX1) / 2 if key == 'W' else -5.0, cy, z), d)
             if h is not None: vals.append(h[axis])
         v = (max(vals) if d[axis] < 0 else min(vals)) if vals else None
         hits[key] = pick(v, default)
-    h = _ray((c.x - 0.5, c.y, 1.5), (0, 0, 1)); hits['C'] = pick(h.z if h else None, CEIL)
+    cz = []
+    for x, y in ((-5.1, cy - 0.4), (-5.1, cy + 0.4), (-4.9, cy)):
+        h = _ray((x, y, 1.5), (0, 0, 1))
+        if h is not None: cz.append(h.z)
+    hits['C'] = pick(min(cz) if cz else None, CEIL)
     return hits
 
 def _delete_tree(o, removed):
     for ch in list(o.children): _delete_tree(ch, removed)
     removed.append(o.name); bpy.data.objects.remove(o, do_unlink=True)
 
-# ---------------------------------------------------------------- the unit
-PLACED = []
+# ================================================================ build
+PLACED = []          # (kind, x, y, z_bottom) of every free-standing item, for the floating check
 
 def apply(seed=30):
     PLACED.clear()
-    rep = {'package': PKG, 'removed': [], 'moved': [], 'created': [], 'warnings': []}
-    # 0. idempotent: remove previous run
+    rep = {'package': PKG, 'removed': [], 'moved': [], 'modified': [], 'created': [], 'warnings': []}
     for o in [o for o in bpy.data.objects if o.name.startswith(PFX)]:
         if o.name in bpy.data.objects: bpy.data.objects.remove(o, do_unlink=True)
-    # 1. remove the old pine wardrobe (by name, else by bounds + name hint)
-    for n in OLD:
+    for n in OLD + [OLD_CEIL, OLD_SCONCE]:
         o = bpy.data.objects.get(n)
         if o: _delete_tree(o, rep['removed'])
     for o in list(bpy.data.objects):
@@ -220,277 +349,454 @@ def apply(seed=30):
             _delete_tree(o, rep['removed'])
     bpy.context.view_layer.update()
     W = _probe(); rep['walls'] = {k: round(v, 4) for k, v in W.items()}
-    XB = W['W'] + GAP; Y0 = W['S'] + GAP; Y1 = W['N'] - GAP; ZT = W['C'] - GAP
+    XB = W['W'] + GAP; Y0 = W['S'] + GAP; Y1 = W['N'] - GAP; ZT = W['C'] - 0.0005     # cornice meets the ceiling
     rnd = random.Random(seed)
 
-    # dimensions
+    # ---- dimensions
     BACK = 0.016; ES = 0.040; UPR = 0.025
-    DL = 0.560                     # lower depth (door faces)
-    DU = 0.340                     # library depth
+    DL = 0.560; DU = 0.340
     XL = XB + DL; XU = XB + DU
-    PL = 0.100                     # plinth height
+    PL = 0.100; PLR = 0.030                       # plinth height / recess
     BOT = (PL, PL + 0.02); TOP = (0.900, 0.930); LEDGE = (0.930, 0.966)
     FASCIA = ZT - 0.10
     inner0, inner1 = Y0 + ES, Y1 - ES
     bw = (inner1 - inner0 - 2 * UPR) / 3
     bays = [(inner0 + i * (bw + UPR), inner0 + i * (bw + UPR) + bw) for i in range(3)]   # south -> north
     uprights = [(b[1], b[1] + UPR) for b in bays[:2]]
-    shelf_t = 0.028
+    SH_T = 0.028; LIP = 0.015
     shelf_bot = [1.330, 1.700, 2.070, 2.440]
-    rows = [(LEDGE[1], shelf_bot[0])] + [(shelf_bot[i] + shelf_t, shelf_bot[i + 1]) for i in range(3)] + [(shelf_bot[3] + shelf_t, FASCIA)]
-    rep['dims'] = {'x_back': round(XB, 3), 'x_front_lower': round(XL, 3), 'x_front_library': round(XU, 3), 'y': [round(Y0, 3), round(Y1, 3)], 'top': round(ZT, 3)}
+    rows = [(LEDGE[1], shelf_bot[0])] + [(shelf_bot[i] + SH_T, shelf_bot[i + 1]) for i in range(3)] + [(shelf_bot[3] + SH_T, FASCIA)]
+    rep['dims'] = {'x_back': round(XB, 3), 'x_front_lower': round(XL, 3), 'x_front_library': round(XU, 3),
+                   'y': [round(Y0, 3), round(Y1, 3)], 'top': round(ZT, 4), 'ceiling': round(W['C'], 4)}
 
-    teak = mat_wood(); teak_dk = mat_wood(PFX + 'old teak dark', value=0.40, tint='#97704f')
-    brass = mat_brass(); shadow = mat_plain('shadow', '#0b0907', 0.9)
-    led = mat_plain('LED strip 2700K', '#ffb46b', 0.4, emission=6.0)
+    teak = mat_teak(); brass = mat_brass()
+    shadow = mat_plain('shadow', '#0b0907', 0.9)
+    opal = mat_plain('LED opal diffuser', '#ffd9a8', 0.4, emission=1.4)
     root = bpy.data.objects.new(PFX + 'Linen library (root)', None); _coll().objects.link(root); root.empty_display_size = 0.2
 
-    # --- carcass (one object)
-    A = Acc(); s = 0
-    def bx(*a, **k):
-        nonlocal s; s += 1; A.box(*a, seed=s, **k)
-    bx(teak_dk, XB, XB + BACK, Y0, Y1, 0.001, ZT, grain='z')                      # back panel
-    bx(shadow, XB + BACK, XL - 0.06, Y0 + 0.01, Y1 - 0.01, 0.001, PL, grain='y')   # recessed toe kick
-    for ya, yb in ((Y0, Y0 + ES), (Y1 - ES, Y1)):                                   # end stiles (scribed to walls)
-        bx(teak, XB + BACK, XL, ya, yb, 0.001, LEDGE[0], grain='z', bevel=0.003)
-        bx(teak, XB + BACK, XU, ya, yb, LEDGE[1], FASCIA, grain='z', bevel=0.003)
-    bx(teak, XB + BACK, XL, inner0, inner1, BOT[0], BOT[1], grain='y', bevel=0.002)  # bottom
-    bx(teak, XB + BACK, XL, inner0, inner1, TOP[0], TOP[1], grain='y', bevel=0.002)  # top
-    bx(teak, XB + BACK, XL + 0.016, Y0 + 0.002, Y1 - 0.002, LEDGE[0], LEDGE[1], grain='y', bevel=0.004)  # ledge / counter
+    # ---- carcass
+    A = Acc(); bx = A.box
+    bx(teak, XB, XB + BACK, Y0, Y1, 0.001, ZT - 0.0005, grain='z', bevel=0)                     # back panel
+    bx(shadow, XB + BACK, XL - PLR - 0.018, Y0 + 0.002, Y1 - 0.002, 0.001, PL, grain='y', bevel=0)  # void behind plinth
+    bx(teak, XL - PLR - 0.018, XL - PLR, Y0 + 0.001, Y1 - 0.001, 0.001, PL, grain='y')           # recessed teak plinth board
+    for ya, yb in ((Y0, Y0 + ES), (Y1 - ES, Y1)):
+        bx(teak, XB + BACK, XL, ya, yb, PL, LEDGE[0], grain='z')                                  # lower end stiles
+        bx(teak, XB + BACK, XU, ya, yb, LEDGE[1], FASCIA, grain='z')                              # library end stiles
+    bx(teak, XB + BACK, XL, inner0, inner1, BOT[0], BOT[1], grain='y')
+    bx(teak, XB + BACK, XL, inner0, inner1, TOP[0], TOP[1], grain='y')
+    bx(teak, XB + BACK, XL + 0.016, Y0 + 0.002, Y1 - 0.002, LEDGE[0], LEDGE[1], grain='y', bevel=0.009, seg=4)   # ledge, softened nose
     for ya, yb in uprights:
-        bx(teak, XB + BACK, XL, ya, yb, BOT[1], TOP[0], grain='z', bevel=0.002)      # lower dividers
-        bx(teak, XB + BACK, XU, ya, yb, LEDGE[1], FASCIA, grain='z', bevel=0.002)    # library uprights
+        bx(teak, XB + BACK, XL, ya, yb, BOT[1], TOP[0], grain='z')
+        bx(teak, XB + BACK, XU, ya, yb, LEDGE[1], FASCIA, grain='z')
     for b0, b1 in bays:
-        bx(teak, XB + BACK, XL - 0.03, b0, b1, 0.500, 0.520, grain='y', bevel=0.002)  # linen shelf
-        for zb in shelf_bot:                                                           # library shelves + front lip
-            bx(teak, XB + BACK, XU - 0.006, b0 + 0.001, b1 - 0.001, zb, zb + shelf_t, grain='y', bevel=0.002)
-            bx(teak, XU - 0.030, XU - 0.006, b0 + 0.001, b1 - 0.001, zb - 0.016, zb, grain='y', bevel=0.002)
-    bx(teak, XB + BACK, XU, Y0 + 0.001, Y1 - 0.001, FASCIA, ZT, grain='y', bevel=0.003)         # fascia / crown box
-    bx(teak, XU, XU + 0.018, Y0 + 0.001, Y1 - 0.001, ZT - 0.045, ZT, grain='y', bevel=0.006)    # cornice
-    for b0, b1 in bays:                                                                   # brass shelf-pin strips (adjustable)
-        for yy in (b0, b1 - 0.002):
-            bx(brass, XU - 0.05, XU - 0.042, yy, yy + 0.002, LEDGE[1] + 0.02, FASCIA - 0.02, grain='z')
+        bx(teak, XB + BACK, XL - 0.03, b0, b1, 0.500, 0.520, grain='y')                          # linen shelf
+        for zb in shelf_bot:
+            bx(teak, XB + BACK, XU - 0.006, b0 + 0.0015, b1 - 0.0015, zb, zb + SH_T, grain='y')   # adjustable shelf
+        for yy in (b0, b1 - 0.002):                                                               # brass shelf-pin strips
+            bx(brass, XU - 0.05, XU - 0.042, yy, yy + 0.002, LEDGE[1] + 0.02, FASCIA - 0.02, grain='z', bevel=0)
+    bx(teak, XB + BACK, XU, Y0 + 0.001, Y1 - 0.001, FASCIA, ZT - 0.0005, grain='y')              # fascia box
+    # LED channel: 15 mm lip at the front, strip 2-3 cm behind it between two fins, opal diffuser
+    D = Acc(); led_lights = []
+    for li, zb in enumerate(shelf_bot + [FASCIA]):
+        for bi, (b0, b1) in enumerate(bays):
+            y0l, y1l = b0 + 0.0015, b1 - 0.0015
+            A.box(teak, XU - 0.026, XU - 0.006, y0l, y1l, zb - LIP, zb + 0.0002, grain='y', bevel=0.002)   # lip (fused to shelf)
+            A.box(teak, XU - 0.066, XU - 0.062, y0l, y1l, zb - 0.013, zb + 0.0002, grain='y', bevel=0.001)  # rear fin
+            A.box(teak, XU - 0.046, XU - 0.042, y0l, y1l, zb - 0.013, zb + 0.0002, grain='y', bevel=0.001)  # front fin
+            D.box(opal, XU - 0.062, XU - 0.046, b0 + 0.010, b1 - 0.010, zb - 0.004, zb - 0.001, grain='y', bevel=0)
+            led_lights.append(_light(PFX + 'shelf LED %d-%d' % (li, bi), 'AREA', (XU - 0.054, (b0 + b1) / 2, zb - 0.0045), 1.1,
+                                     size=b1 - b0 - 0.03, size_y=0.014, rot=(0, 0, math.pi / 2), parent=root))
+    D.build(PFX + 'LED diffusers', parent=root)
+    # cornice meeting the ceiling (profile in x/z, extruded along y)
+    prof = [(XU - 0.001, -(ZT - 0.075)), (XU + 0.008, -(ZT - 0.075)), (XU + 0.013, -(ZT - 0.062)), (XU + 0.024, -(ZT - 0.040)),
+            (XU + 0.032, -(ZT - 0.018)), (XU + 0.034, -(ZT - 0.006)), (XU + 0.034, -ZT), (XU - 0.001, -ZT)]
+    A.prism(teak, prof, Y0 + 0.001, Y1 - 0.001, grain='z', M=_Rx(-math.pi / 2))
     carc = A.build(PFX + 'carcass', smooth_angle=35, parent=root)
 
-    # --- doors (inset shaker), middle one ajar
-    doors = []
-    knob_side = ['N', 'S', 'S']     # A(south): hinge S, knob N ; B: hinge N ; C: hinge N
+    # ---- doors (inset shaker); middle door ajar
+    knob_side = ['N', 'S', 'S']
+    door_open = math.radians(38)
     for i, (b0, b1) in enumerate(bays):
         y0d, y1d = b0 + 0.003, b1 - 0.003; z0d, z1d = BOT[1] + 0.003, TOP[0] - 0.003; T = 0.022
-        D = Acc(); w = y1d - y0d; h = z1d - z0d; fr = 0.065
-        # local door coords: x 0..T (front at T), y 0..w, z 0..h
-        D.box(teak, 0, T, 0, fr, 0, h, grain='z', bevel=0.002, seed=i * 10 + 1)
-        D.box(teak, 0, T, w - fr, w, 0, h, grain='z', bevel=0.002, seed=i * 10 + 2)
-        D.box(teak, 0, T, fr, w - fr, 0, fr + 0.01, grain='y', bevel=0.002, seed=i * 10 + 3)
-        D.box(teak, 0, T, fr, w - fr, h - fr, h, grain='y', bevel=0.002, seed=i * 10 + 4)
-        D.box(teak, 0.004, T - 0.008, fr - 0.002, w - fr + 0.002, fr + 0.008, h - fr + 0.002, grain='z', bevel=0.004, seed=i * 10 + 5)   # recessed panel
+        Dd = Acc(); w = y1d - y0d; h = z1d - z0d; fr = 0.065
+        Dd.box(teak, 0, T, 0, fr, 0, h, grain='z', bevel=0.003)
+        Dd.box(teak, 0, T, w - fr, w, 0, h, grain='z', bevel=0.003)
+        Dd.box(teak, 0, T, fr - 0.001, w - fr + 0.001, 0, fr + 0.01, grain='y', bevel=0.003)
+        Dd.box(teak, 0, T, fr - 0.001, w - fr + 0.001, h - fr, h, grain='y', bevel=0.003)
+        Dd.box(teak, 0.004, T - 0.008, fr - 0.002, w - fr + 0.002, fr + 0.008, h - fr + 0.002, grain='z', bevel=0.005)
         kz = h - 0.12; ky = (w - 0.045) if knob_side[i] == 'N' else 0.045
-        D.cyl(brass, 0.007, 0, 0.020, M=_T(T, ky, kz) @ Matrix.Rotation(math.pi / 2, 4, 'Y'), seg=16)
-        D.lathe(brass, [(0.0, 0.018), (0.012, 0.019), (0.017, 0.026), (0.016, 0.033), (0.010, 0.037), (0.0, 0.0375)],
-                M=_T(T, ky, kz) @ Matrix.Rotation(math.pi / 2, 4, 'Y'), seg=24)
+        Dd.cyl(brass, 0.007, 0, 0.020, M=_T(T, ky, kz) @ _Ry(math.pi / 2), seg=16)
+        Dd.lathe(brass, [(0.0, 0.018), (0.012, 0.019), (0.017, 0.026), (0.016, 0.033), (0.010, 0.037), (0.0, 0.0375)],
+                 M=_T(T, ky, kz) @ _Ry(math.pi / 2), seg=24)
         hinge_y = y0d if knob_side[i] == 'N' else y1d
         Mw = _T(XL - T, y0d, z0d)
-        if i == 1:   # ajar: pivot on the front hinge-side corner (north edge)
-            ang = math.radians(32)
-            piv = Vector((XL, y1d, 0))
-            Mw = _T(piv.x, piv.y, 0) @ _Rz(ang) @ _T(-piv.x, -piv.y, 0) @ Mw
-        o = D.build(PFX + 'door %s' % 'SMN'[i], smooth_angle=35, parent=root); o.matrix_world = Mw
-        doors.append(o)
-        # brass butt hinges on the hinge edge (visible knuckle)
+        if i == 1:
+            piv = Vector((XL, y1d, 0)); Mw = _T(piv.x, piv.y, 0) @ _Rz(door_open) @ _T(-piv.x, -piv.y, 0) @ Mw
+        o = Dd.build(PFX + 'door %s' % 'SMN'[i], smooth_angle=35, parent=root); o.matrix_world = Mw
         H = Acc()
         for hz in (0.08, h - 0.14):
             H.cyl(brass, 0.0055, hz, hz + 0.06, M=_T(XL, hinge_y, z0d), seg=12)
         H.build(PFX + 'hinges %s' % 'SMN'[i], smooth_angle=60, parent=root)
 
-    # --- folded linens behind the ajar door
-    white = mat_plain('linen white', '#ece6da', 0.85, bump=0.25, bump_scale=900)
-    ivory = mat_plain('linen ivory', '#ddd2bd', 0.85, bump=0.25, bump_scale=900)
-    indigo = mat_plain('linen indigo', '#2b3a5e', 0.8, bump=0.25, bump_scale=900)
-    indigo2 = mat_plain('linen indigo light', '#4f6489', 0.8, bump=0.25, bump_scale=900)
-    Ln = Acc(); b0, b1 = bays[1]
-    for zbase in (BOT[1], 0.520):
-        stacks = [(b0 + 0.012, b0 + 0.012 + 0.205, [white, white, ivory, white, white]),
-                  (b1 - 0.012 - 0.205, b1 - 0.012, [indigo, indigo2, indigo, white, indigo])]
-        if zbase < 0.3: stacks = [(stacks[0][0], stacks[0][1], stacks[1][2]), (stacks[1][0], stacks[1][1], stacks[0][2])]   # indigo on the open side below
-        for sy0, sy1, ms in stacks:
-            z = zbase + 0.0005
-            for k, m in enumerate(ms):
-                t = rnd.uniform(0.042, 0.055); dy = rnd.uniform(-0.004, 0.004); dx = rnd.uniform(-0.006, 0.006)
-                rz = math.radians(rnd.uniform(-1.2, 1.2)); cx, cy = XB + 0.32 + dx, (sy0 + sy1) / 2 + dy
-                M = _T(cx, cy, z) @ _Rz(rz)
-                Ln.box(m, -0.17, 0.17, -(sy1 - sy0) / 2 + 0.004, (sy1 - sy0) / 2 - 0.004, 0, t, grain='y', M=M, bevel=0.014, seed=k)
-                PLACED.append(('linen', cx, cy, z))
-                z += t + 0.0006
-    Ln.build(PFX + 'folded linens', smooth_angle=60, parent=root)
+    # ---- inside the ajar bay: pucks, linens, ribbon stack, basket
+    b0, b1 = bays[1]; cyb = (b0 + b1) / 2
+    Pk = Acc(); pucks = []
+    for zt_ in (TOP[0], 0.500):
+        Pk.cyl(brass, 0.026, zt_ - 0.008, zt_ - 0.0002, M=_T(XB + 0.30, cyb, 0), seg=24, bevel=0.002)
+        Pk.cyl(opal, 0.020, zt_ - 0.0095, zt_ - 0.0079, M=_T(XB + 0.30, cyb, 0), seg=24)
+        pucks.append(_light(PFX + 'cupboard puck %s' % ('top' if zt_ > 0.6 else 'shelf'), 'POINT', (XB + 0.30, cyb, zt_ - 0.014), 0.5, size=0.02, parent=root))
+    Pk.build(PFX + 'cupboard pucks', smooth_angle=50, parent=root)
+    white = mat_plain('linen white', '#ece6da', 0.88, bump=0.3, bump_scale=1100)
+    ivory = mat_plain('linen ivory', '#ddd2bd', 0.88, bump=0.3, bump_scale=1100)
+    indigo = mat_plain('linen indigo', '#46609a', 0.82, bump=0.3, bump_scale=1100)
+    indigo2 = mat_plain('linen indigo light', '#7d93bf', 0.82, bump=0.3, bump_scale=1100)
+    ribbon = mat_plain('ribbon ochre', '#b07a2a', 0.55, bump=0.1, bump_scale=2000)
+    jute = mat_weave('jute basket', '#9a7444', scale=55)
+    Ln = Acc()
+    def stack(sy0, sy1, zbase, mats, xc=XB + 0.31, tie=False):
+        z = zbase + 0.0005; w = sy1 - sy0 - 0.008; tops = []
+        for k, m in enumerate(mats):
+            t = rnd.uniform(0.032, 0.062); dy = rnd.uniform(-0.004, 0.004); dx = rnd.uniform(-0.007, 0.007)
+            wk = w * rnd.uniform(0.95, 1.0); dk = rnd.uniform(0.32, 0.35); rz = math.radians(rnd.uniform(-1.5, 1.5))
+            cx, cy = xc + dx, (sy0 + sy1) / 2 + dy
+            sag = 0.0 if (tie and k == len(mats) - 1) else rnd.uniform(0.002, 0.004)
+            Ln.rounded(m, wk, dk, t, rad=0.34 * t, M=_T(cx, cy, z) @ _Rz(rz), sag=sag)
+            PLACED.append(('linen', cx, cy, z)); z += t + 0.0006; tops.append(z)
+        if tie:   # ribbon over the top and down the front / back, plus a crossing band and a small bow
+            cx, cy = xc, (sy0 + sy1) / 2; zt_ = z - 0.0006; d2 = 0.17; w2 = w / 2
+            for zz0, zz1, xx0, xx1 in ((zt_, zt_ + 0.0025, -d2 - 0.003, d2 + 0.003), (zbase + 0.004, zt_ + 0.0025, d2 + 0.0005, d2 + 0.003),
+                                       (zbase + 0.004, zt_ + 0.0025, -d2 - 0.003, -d2 - 0.0005)):
+                Ln.box(ribbon, cx + xx0, cx + xx1, cy - 0.009, cy + 0.009, zz0, zz1, grain='x', bevel=0.0006)
+            for zz0, zz1, yy0, yy1 in ((zt_, zt_ + 0.0025, -w2 - 0.003, w2 + 0.003), (zbase + 0.004, zt_ + 0.0025, w2 + 0.0005, w2 + 0.003),
+                                       (zbase + 0.004, zt_ + 0.0025, -w2 - 0.003, -w2 - 0.0005)):
+                Ln.box(ribbon, cx - 0.009, cx + 0.009, cy + yy0, cy + yy1, zz0, zz1, grain='y', bevel=0.0006)
+            for s_ in (-1, 1):
+                Ln.rounded(ribbon, 0.012, 0.045, 0.010, rad=0.0045, M=_T(cx + s_ * 0.02, cy, zt_ + 0.0026) @ _Rz(s_ * math.radians(35)), cuts=3, grain='x')
+            Ln.rounded(ribbon, 0.016, 0.016, 0.012, rad=0.005, M=_T(cx, cy, zt_ + 0.0026), cuts=3, grain='x')
+        return z
+    sw = 0.205
+    # lower level: woven basket (south, open side) + indigo stack (north)
+    bx0, bx1 = b0 + 0.012, b0 + 0.012 + 0.200; bcx = XB + 0.30; bd = 0.27; bh = 0.15; z0b = BOT[1] + 0.0005; wt = 0.010
+    Ln.box(jute, bcx - bd / 2, bcx + bd / 2, bx0, bx1, z0b, z0b + wt, grain='x', bevel=0.004)
+    Ln.box(jute, bcx - bd / 2, bcx + bd / 2, bx0, bx0 + wt, z0b + wt, z0b + bh, grain='x', bevel=0.004)
+    Ln.box(jute, bcx - bd / 2, bcx + bd / 2, bx1 - wt, bx1, z0b + wt, z0b + bh, grain='x', bevel=0.004)
+    Ln.box(jute, bcx - bd / 2, bcx - bd / 2 + wt, bx0 + wt, bx1 - wt, z0b + wt, z0b + bh, grain='y', bevel=0.004)
+    Ln.box(jute, bcx + bd / 2 - wt, bcx + bd / 2, bx0 + wt, bx1 - wt, z0b + wt, z0b + bh, grain='y', bevel=0.004)
+    for e_ in (-1, 1):   # rope handles on the short sides
+        Ln.cyl(jute, 0.006, -0.03, 0.03, M=_T(bcx + e_ * (bd / 2 + 0.006), (bx0 + bx1) / 2, z0b + bh - 0.025) @ _Rx(-math.pi / 2), seg=10)
+    PLACED.append(('basket', bcx, (bx0 + bx1) / 2, z0b))
+    rr = (bx1 - bx0 - 2 * wt) / 6 - 0.001
+    for k in range(3):
+        yc = bx0 + wt + rr + 0.0005 + k * (2 * rr + 0.001)
+        Ln.cyl([white, ivory, indigo2][k], rr, -0.11, 0.11, M=_T(bcx, yc, z0b + wt + rr + 0.0005) @ _Ry(math.pi / 2), seg=20, bevel=0.008, grain='x')
+        PLACED.append(('rolled cloth', bcx, yc, z0b + wt + 0.0005))
+    stack(b1 - 0.012 - sw, b1 - 0.012, BOT[1], [indigo, indigo2, indigo, indigo, white, indigo])
+    # upper level: ribbon-tied white stack (south) + indigo/ivory stack (north)
+    stack(b0 + 0.012, b0 + 0.012 + sw, 0.520, [white, white, ivory, white, white], tie=True)
+    stack(b1 - 0.012 - sw, b1 - 0.012, 0.520, [indigo, white, indigo2, indigo, ivory])
+    Ln.build(PFX + 'folded linens', smooth_angle=50, parent=root)
 
-    # --- books + brass objects
-    palette = ['#6e2f33', '#7a5a2a', '#4f5a44', '#2f4f55', '#2d3550', '#a48a62', '#5b3b2e', '#3b3633', '#8a4b32', '#6a6a48', '#c9b99a', '#53412f']
-    cloths = [mat_cloth(c) for c in palette]
-    pages = mat_plain('book pages', '#e2d6bd', 0.9, bump=0.3, bump_scale=1500)
+    # ---- books
+    cloth_cols = ['#7a3236', '#a07636', '#6d7a5c', '#3d6168', '#33405e', '#b89c70', '#6b4632', '#4a4440', '#9c5a3a', '#7f7d55', '#d3c4a3', '#c7a56a', '#8f8a7a', '#5e6e7a']
+    cloths = [mat_plain('book cloth ' + c.lstrip('#'), c, 0.8, bump=0.18, bump_scale=1400, detail=2) for c in cloth_cols]
+    leathers = [mat_plain('book leather ' + c.lstrip('#'), c, 0.48, bump=0.28, bump_scale=160, detail=6) for c in ('#5a2a1e', '#7b4a2a', '#3a2418', '#2f3b2a')]
+    def fade(c):
+        r_, g_, b_ = [int(c[i:i + 2], 16) for i in (1, 3, 5)]; m_ = (r_ + g_ + b_) / 3
+        return '#%02x%02x%02x' % tuple(int(min(255, (v * 0.55 + m_ * 0.45) * 1.25 + 14)) for v in (r_, g_, b_))
+    faded = [mat_plain('book faded ' + fade(c).lstrip('#'), fade(c), 0.85, bump=0.18, bump_scale=1400, detail=2) for c in ('#6e2f33', '#2f4f55', '#4f5a44', '#2d3550')]
+    pages = mat_plain('book pages', '#e2d6bd', 0.9, bump=0.35, bump_scale=2200)
+    label = mat_plain('book label cream', '#e3d8bd', 0.7)
     gilt = brass
-    Bk = Acc(); Br = Acc()
-
-    def book(y, z, t, h, d, m, lean=0.0, flat=False, xfront=None):
-        """y: left (south) face of the book; spine faces +X at xfront. returns nothing. lean: radians (top tilts to -y), pivot bottom-left"""
-        # local: u (y) 0..t, v (z) 0..h, w (x) -d..0 (spine at 0)
-        if flat:   # lying flat: u along y = h (length), v (z) = t, depth d
-            M = _T(xfront, y, z)
-            Bk.box(m, -d, 0, 0, h, 0, 0.003, grain='y', M=M); Bk.box(m, -d, 0, 0, h, t - 0.003, t, grain='y', M=M)
-            Bk.box(m, -0.004, 0, 0, h, 0.003, t - 0.003, grain='y', M=M)
-            Bk.box(pages, -d + 0.003, -0.004, 0.003, h - 0.003, 0.003, t - 0.003, grain='y', M=M)
-            if rnd.random() < 0.6: Bk.box(gilt, -0.0005, 0.0003, h * 0.3, h * 0.6, t * 0.35, t * 0.65, grain='y', M=M)
-            PLACED.append(('book flat', xfront - d / 2, y + h / 2, z))
-            return
-        M = _T(xfront, y, z) @ _Rx(lean)
-        PLACED.append(('book', xfront - d / 2, y + (0.002 if lean else t / 2), z))
-        Bk.box(m, -d, 0, 0, 0.003, 0, h, grain='z', M=M); Bk.box(m, -d, 0, t - 0.003, t, 0, h, grain='z', M=M)
-        Bk.box(m, -0.004, 0, 0.003, t - 0.003, 0, h, grain='z', M=M)
-        Bk.box(pages, -d + 0.002, -0.004, 0.003, t - 0.003, 0.004, h - 0.004, grain='z', M=M)
+    def pick_cover():
         r = rnd.random()
-        if r < 0.45:   # label bands
-            for zz in (0.12, 0.80) if r < 0.25 else (0.75,):
-                Bk.box(gilt if r < 0.2 else cloths[10], -0.0003, 0.0004, 0.004, t - 0.004, h * zz, h * zz + 0.012, grain='y', M=M)
+        if r < 0.16: return rnd.choice(leathers)
+        if r < 0.28: return rnd.choice(faded)
+        return rnd.choice(cloths)
+    Bk = Acc()
 
-    def bookend(y, z, xf, facing):
-        # solid cast-brass block bookend with a stepped top; occupies y .. y+0.022
-        M = _T(xf - 0.115, y, z + 0.0005)
-        Br.box(brass, 0, 0.10, 0, 0.022, 0, 0.115, grain='z', M=M, bevel=0.003)
-        Br.box(brass, 0.01, 0.09, 0.003, 0.019, 0.115, 0.135, grain='z', M=M, bevel=0.003)
-        Br.lathe(brass, [(0.0, 0.135), (0.008, 0.135), (0.011, 0.142), (0.0, 0.152)], M=M @ _T(0.05, 0.011, 0), seg=16)
-        PLACED.append(('bookend', xf - 0.065, y + 0.011, z + 0.0005))
-        return 0.024
+    def book(y, z, t, h, d, m, xfront, lean=0.0, flat=False):
+        """spine faces +X at xfront; y = south face (or the south end for a flat book whose length is h along y)"""
+        sb = min(0.0045, t * 0.16); c = min(0.0028, t * 0.12); n = 7
+        outer = [(-d, 0.0), (-sb, 0.0)] + [(-sb + sb * math.sin(math.pi * k / n), t / 2 - (t / 2) * math.cos(math.pi * k / n)) for k in range(1, n)] + [(-sb, t), (-d, t)]
+        # inner arc runs from y = t-c back to y = c
+        inner = [(-d, t - c), (-sb, t - c)] + [(-sb + (sb - c * 0.7) * math.sin(math.pi * k / n), t / 2 - (t / 2 - c) * math.cos(math.pi * k / n)) for k in range(n - 1, 0, -1)] + [(-sb, c), (-d, c)]
+        poly = outer + inner
+        if flat: M = _T(xfront, y + h, z) @ _Rx(math.pi / 2)
+        else: M = _T(xfront, y, z) @ _Rx(lean)
+        Bk.prism(m, poly, 0.0, h, grain='z', M=M)
+        Bk.box(pages, -d + 0.003, -sb - 0.0004, c + 0.0002, t - c - 0.0002, 0.0035, h - 0.0035, grain='z', M=M, bevel=0)
+        r = rnd.random()
+        if r < 0.22:      # two gilt bands, random heights
+            for zz in (rnd.uniform(0.06, 0.12), rnd.uniform(0.80, 0.9)):
+                Bk.box(gilt, -sb * 0.25, 0.0004, t * 0.22, t * 0.78, h * zz, h * zz + rnd.choice([0.003, 0.005, 0.008]), grain='y', M=M, bevel=0)
+        elif r < 0.40:    # one band somewhere near the top
+            zz = rnd.uniform(0.72, 0.9); Bk.box(gilt, -sb * 0.25, 0.0004, t * 0.22, t * 0.78, h * zz, h * zz + 0.006, grain='y', M=M, bevel=0)
+        elif r < 0.55 and t > 0.022:   # cream paper label
+            zz = rnd.uniform(0.6, 0.78); Bk.box(label, -sb * 0.25, 0.0004, t * 0.26, t * 0.74, h * zz, h * zz + rnd.uniform(0.025, 0.04), grain='y', M=M, bevel=0)
+        if flat: PLACED.append(('book flat', xfront - d / 2, y + h / 2, z))
+        else: PLACED.append(('book', xfront - d / 2, y + (0.002 if lean else t / 2), z))
 
-    def lota(y, z, x, sc=1.0):
-        prof = [(0.0, 0.0), (0.030, 0.0), (0.040, 0.010), (0.058, 0.040), (0.060, 0.060), (0.050, 0.085), (0.026, 0.105), (0.022, 0.118),
-                (0.030, 0.126), (0.031, 0.130), (0.024, 0.131), (0.0, 0.128)]
-        Br.lathe(brass, [(r * sc, zz * sc) for r, zz in prof], M=_T(x, y, z + 0.0005), seg=40)
-        PLACED.append(('lota', x, y, z + 0.0005))
+    Dc = Acc()   # shelf decor
+    terracotta = mat_plain('terracotta', '#b0603a', 0.85, bump=0.25, bump_scale=300)
+    leaf_a = mat_plain('pothos leaf', '#3d6a2c', 0.45, bump=0.08, bump_scale=200)
+    leaf_b = mat_plain('pothos leaf light', '#5d8a3a', 0.45, bump=0.08, bump_scale=200)
+    stem_m = mat_plain('pothos stem', '#4f6b2a', 0.6)
+    soil = mat_plain('potting soil', '#2b2018', 0.95, bump=0.4, bump_scale=400)
+    frame_m = mat_teak(); mini_m = mat_miniature(); mat_cream = mat_plain('mount cream', '#eadfc6', 0.8)
+    counts = {'lidded box': 0}
 
-    def trinket(y, z, x):
-        Br.box(brass, -0.045, 0.045, -0.035, 0.035, 0, 0.038, grain='x', M=_T(x, y, z + 0.0005), bevel=0.004)
-        Br.box(brass, -0.048, 0.048, -0.038, 0.038, 0.038, 0.048, grain='x', M=_T(x, y, z + 0.0005), bevel=0.004)
-        Br.lathe(brass, [(0.0, 0.048), (0.008, 0.048), (0.006, 0.056), (0.009, 0.062), (0.0, 0.066)], M=_T(x, y, z + 0.0005), seg=16)
-        PLACED.append(('trinket box', x, y, z + 0.0005))
+    def bookend(y, z, xf, side, style=0):
+        """heavy cast-brass bookend, three different designs (one pair of each in the flat); side=+1: books to the north of it.
+        occupies 0.058 in y. returns y after it"""
+        x0 = xf - 0.115; slab = 0.014; base = 0.058
+        ys0 = (y + base - slab) if side > 0 else y; yb0 = y
+        if style == 0:     # stepped block with a turned finial
+            Dc.box(brass, x0, x0 + 0.10, yb0, yb0 + base, z + 0.0005, z + 0.0125, grain='x', bevel=0.003)
+            Dc.box(brass, x0 + 0.004, x0 + 0.096, ys0, ys0 + slab, z + 0.0125, z + 0.150, grain='z', bevel=0.003)
+            Dc.box(brass, x0 + 0.012, x0 + 0.088, ys0 - 0.002, ys0 + slab + 0.002, z + 0.150, z + 0.160, grain='z', bevel=0.003)
+            Dc.lathe(brass, [(0.0, 0.0), (0.012, 0.0), (0.016, 0.008), (0.012, 0.018), (0.005, 0.022), (0.009, 0.027), (0.0, 0.034)],
+                     M=_T(x0 + 0.05, ys0 + slab / 2, z + 0.160), seg=20)
+        elif style == 1:   # half-moon disc on a low plinth
+            Dc.box(brass, x0 + 0.005, x0 + 0.095, yb0, yb0 + base, z + 0.0005, z + 0.010, grain='x', bevel=0.003)
+            R = 0.062; cx, cz = x0 + 0.05, z + 0.010
+            pts = [(cx + R * math.cos(math.pi * k / 24), -(cz + R * 1.6 * math.sin(math.pi * k / 24))) for k in range(25)]
+            Dc.prism(brass, pts, ys0, ys0 + slab, grain='z', M=_Rx(-math.pi / 2), bevel=0.0025)
+        else:              # turned column on a square plinth
+            Dc.box(brass, x0 + 0.02, x0 + 0.08, yb0, yb0 + base, z + 0.0005, z + 0.016, grain='x', bevel=0.003)
+            Dc.lathe(brass, [(0.0, 0.0), (0.024, 0.0), (0.024, 0.010), (0.016, 0.018), (0.014, 0.060), (0.019, 0.085), (0.013, 0.120),
+                             (0.018, 0.135), (0.018, 0.142), (0.008, 0.150), (0.012, 0.158), (0.0, 0.166)],
+                     M=_T(x0 + 0.05, yb0 + base / 2, z + 0.016), seg=32)
+        PLACED.append(('bookend', x0 + 0.05, yb0 + base / 2, z + 0.0005))
+        return y + base + 0.012
 
-    def books_row(b0, b1, z0, clear, kind, front):
-        y = b0 + 0.006; end = b1 - 0.006; zb = z0 + 0.0005
-        hmax = min(0.31, clear - 0.03)
-        def upright_group(limit):
+    def bowl(y, z, x):
+        prof = [(0.0, 0.0), (0.035, 0.0), (0.040, 0.004), (0.060, 0.020), (0.074, 0.040), (0.080, 0.052), (0.079, 0.056),
+                (0.074, 0.054), (0.068, 0.040), (0.054, 0.022), (0.030, 0.009), (0.0, 0.008)]
+        Dc.lathe(brass, prof, M=_T(x, y, z + 0.0005), seg=48, caps=False); PLACED.append(('brass bowl', x + 0.05, y, z + 0.0005))
+        return 0.08
+
+    def lidded_box(y, z, x):
+        if counts['lidded box'] >= 1: return
+        counts['lidded box'] += 1
+        Dc.box(brass, x - 0.045, x + 0.045, y - 0.035, y + 0.035, z + 0.0005, z + 0.038, grain='x', bevel=0.004)
+        Dc.box(brass, x - 0.048, x + 0.048, y - 0.038, y + 0.038, z + 0.0385, z + 0.048, grain='x', bevel=0.004)
+        Dc.lathe(brass, [(0.0, 0.048), (0.008, 0.048), (0.006, 0.056), (0.009, 0.062), (0.0, 0.066)], M=_T(x, y, z + 0.0005), seg=16)
+        PLACED.append(('lidded brass box', x, y, z + 0.0005))
+
+    def terra(y, z, x):
+        prof = [(0.0, 0.0), (0.032, 0.0), (0.040, 0.008), (0.056, 0.050), (0.058, 0.080), (0.046, 0.125), (0.026, 0.160), (0.022, 0.178),
+                (0.030, 0.190), (0.032, 0.196), (0.026, 0.197), (0.018, 0.185), (0.0, 0.180)]
+        Dc.lathe(terracotta, prof, M=_T(x, y, z + 0.0005), seg=40); PLACED.append(('terracotta vase', x, y, z + 0.0005))
+
+    def plant(y, z, x, shelf_front, hang_to, ylo, yhi):
+        """terracotta pot with a trailing pothos draping over the shelf front"""
+        prof = [(0.0, 0.0), (0.040, 0.0), (0.044, 0.006), (0.055, 0.090), (0.060, 0.095), (0.060, 0.105), (0.052, 0.105), (0.050, 0.098), (0.0, 0.098)]
+        Dc.lathe(terracotta, prof, M=_T(x, y, z + 0.0005), seg=36); PLACED.append(('plant pot', x, y, z + 0.0005))
+        Dc.cyl(soil, 0.049, 0.0, 0.004, M=_T(x, y, z + 0.093), seg=24)
+        prnd = random.Random(7)
+        def leaf(p, nrm_y, s, m):
+            # heart-ish leaf in the plane facing +x, tilted
+            vs = [(0, 0, 0), (0.0, 0.55 * s, 0.35 * s), (0.0, 0.42 * s, 0.85 * s), (0.0, 0.0, 1.15 * s), (0.0, -0.42 * s, 0.85 * s), (0.0, -0.55 * s, 0.35 * s)]
+            vs = vs + [(0.002, 0, 0.55 * s)]
+            fs = [(0, 1, 6), (1, 2, 6), (2, 3, 6), (3, 4, 6), (4, 5, 6), (5, 0, 6)]
+            M = _T(*p) @ _Rz(nrm_y) @ _Ry(prnd.uniform(-0.5, 0.5)) @ _Rx(prnd.uniform(-2.6, 2.6))
+            Dc.mesh(m, vs, fs, grain='z', M=M)
+        sx = shelf_front + 0.035
+        for k in range(6):
+            ang = -0.9 + k * 0.36; L_ = prnd.uniform(0.18, hang_to)
+            p0 = Vector((x + 0.03 * math.cos(ang), y + 0.045 * math.sin(ang), z + 0.10))
+            p1 = Vector((sx, max(ylo, min(yhi, y + 0.09 * math.sin(ang) + prnd.uniform(-0.02, 0.02))), z + 0.03))
+            p2 = Vector((sx + prnd.uniform(0.0, 0.01), max(ylo, min(yhi, p1.y + prnd.uniform(-0.04, 0.04))), z - L_))
+            pts = [p0.lerp(p1, s_ / 4) + Vector((0, 0, 0.02 * math.sin(math.pi * s_ / 4))) for s_ in range(5)] + [p1.lerp(p2, s_ / 7) for s_ in range(1, 8)]
+            for a_, b_ in zip(pts[:-1], pts[1:]):
+                v = b_ - a_; l = v.length; q = v.to_track_quat('Z', 'Y').to_matrix().to_4x4()
+                Dc.cyl(stem_m, 0.0015, 0, l, M=_T(*a_) @ q, seg=5)
+            for j, pt in enumerate(pts[2:]):
+                if j % 1 == 0:
+                    leaf(pt + Vector((0.004, 0, 0)), prnd.uniform(-0.5, 0.5), prnd.uniform(0.022, 0.034), leaf_a if prnd.random() < 0.6 else leaf_b)
+        for k in range(5):   # a few upright leaves at the pot
+            a = k * 1.25; leaf((x + 0.025 * math.cos(a), y + 0.025 * math.sin(a), z + 0.10), a, 0.035, leaf_a)
+
+    def miniature(y, z, x_spines, w=0.125, h=0.165, T=0.014, theta=math.radians(12)):
+        xp = x_spines + 0.003 + h * math.sin(theta)
+        M = _T(xp, y, z + 0.0005) @ _Ry(-theta) @ _T(T, 0, 0)       # local: back face at x=-T, front at 0
+        fw = 0.018
+        Dc.box(frame_m, -T, 0, 0, fw, 0, h, grain='z', M=M, bevel=0.002)
+        Dc.box(frame_m, -T, 0, w - fw, w, 0, h, grain='z', M=M, bevel=0.002)
+        Dc.box(frame_m, -T, 0, fw - 0.001, w - fw + 0.001, 0, fw, grain='y', M=M, bevel=0.002)
+        Dc.box(frame_m, -T, 0, fw - 0.001, w - fw + 0.001, h - fw, h, grain='y', M=M, bevel=0.002)
+        Dc.box(gilt, -0.004, -0.002, fw - 0.002, w - fw + 0.002, fw - 0.002, h - fw + 0.002, grain='y', M=M, bevel=0)
+        Dc.box(mat_cream, -0.006, -0.0035, fw, w - fw, fw, h - fw, grain='y', M=M, bevel=0)
+        Dc.box(mini_m, -0.0036, -0.003, fw + 0.012, w - fw - 0.012, fw + 0.014, h - fw - 0.014, grain='y', M=M, bevel=0)
+        PLACED.append(('miniature', xp + 0.003, y + w / 2, z + 0.0005))
+        return w
+
+    # ---- rows
+    def row(b0, b1, z0, clear, spec, front, bi=0):
+        y = b0 + 0.006; end = b1 - 0.006; zb = z0 + 0.0005; span = end - y
+        hmax = min(0.32, clear - 0.02); state = {'last': None}
+        def group(frac, push=0.0, reserve=0.0):
             nonlocal y
-            last = None
-            grp_h = rnd.uniform(0.6, 1.0) * hmax
+            lim = min(end - reserve, y + min(0.95, frac * 1.15) * span); base = rnd.uniform(0.21, 0.29)
             while True:
-                t = rnd.choice([0.018, 0.022, 0.026, 0.030, 0.035, 0.040, 0.048])
-                h = max(0.16, min(hmax, grp_h * rnd.uniform(0.82, 1.08)))
-                d = min(DU - BACK - 0.03, rnd.uniform(0.13, 0.22) + (h - 0.16) * 0.3)
-                if y + t > limit: break
-                xf = front - rnd.uniform(0.0, 0.012)
-                book(y, zb, t, h, d, rnd.choice(cloths), xfront=xf); last = (y, t, h, d); y += t + rnd.uniform(0.0, 0.0015)
-            return last
-        def lean_one(last):
+                t = rnd.choice([0.016, 0.020, 0.024, 0.028, 0.032, 0.038, 0.044, 0.052])
+                h = max(0.18, min(hmax, rnd.gauss(base, 0.035)))
+                if y + t > lim: break
+                pb = push + (rnd.uniform(0.008, 0.02) if rnd.random() < 0.3 else rnd.uniform(0.0, 0.004))
+                d = min(DU - BACK - 0.035 - pb, 0.115 + (h - 0.18) * 0.55 + rnd.uniform(-0.015, 0.035))
+                book(y, zb, t, h, d, pick_cover(), front - pb); state['last'] = (y, t, h); y += t + rnd.uniform(0.0003, 0.0015)
+        def lean():
             nonlocal y
-            if not last: return
-            yn, tn, hn, _ = last; t = rnd.choice([0.022, 0.03, 0.036]); h = min(hmax, hn * rnd.uniform(0.85, 1.0))
-            d = min(DU - BACK - 0.03, rnd.uniform(0.14, 0.2)); phi = math.radians(rnd.uniform(9, 16))
+            if not state['last']: return
+            yn, tn, hn = state['last']; t = rnd.choice([0.02, 0.026, 0.034]); h = max(0.18, min(hmax, hn * rnd.uniform(0.85, 1.05)))
+            d = min(DU - BACK - 0.04, 0.12 + (h - 0.18) * 0.5); phi = math.radians(rnd.uniform(9, 16))
             zc = min(hn, h * math.cos(phi)) - 0.01; s_ = zc / math.cos(phi); yp = yn + tn + s_ * math.sin(phi) + 0.001
             if yp + t * math.cos(phi) > end: return
-            book(yp, zb, t, h, d, rnd.choice(cloths), lean=phi, xfront=front - 0.01)   # +X-rotation about the bottom-left edge tilts the top to -y
-            y = yp + t * math.cos(phi) + 0.002
-        def flat_stack(width_max):
+            book(yp, zb, t, h, d, pick_cover(), front - 0.006, lean=phi); y = yp + t * math.cos(phi) + 0.002
+        def flat(top_obj=None):
             nonlocal y
-            n = rnd.randint(2, 4); L = min(width_max, rnd.uniform(0.20, 0.26)); zz = zb; ys = y + 0.01
-            if ys + L > end: return None
+            n = rnd.randint(2, 4); L = rnd.uniform(0.19, 0.25); zz = zb; ys = y + 0.012
+            if ys + L > end: return
             for k in range(n):
-                t = rnd.choice([0.022, 0.028, 0.035, 0.045]); Lk = L - k * rnd.uniform(0.0, 0.02); d = rnd.uniform(0.15, 0.21)
-                book(ys + (L - Lk) / 2, zz, t, Lk, d, rnd.choice(cloths), flat=True, xfront=front - 0.012 - rnd.uniform(0, 0.01))
-                zz += t + 0.0004
-            y = ys + L + 0.01
-            return (ys + L / 2, zz)
-        span = end - y
-        if kind == 'full':
-            y += bookend(y, zb, front, +1)
-            upright_group(end - 0.03)
-            bookend(y + 0.001, zb, front, -1)
-        elif kind == 'lean':
-            last = upright_group(b0 + span * rnd.uniform(0.55, 0.7))
-            lean_one(last)
-            if end - y > 0.14: lota(min(end - 0.07, y + 0.075), zb, front - 0.12, rnd.uniform(0.85, 1.0))
-        elif kind == 'stack':
-            upright_group(b0 + span * rnd.uniform(0.45, 0.55))
-            top = flat_stack(end - y - 0.02)
-            if top and clear - (top[1] - z0) > 0.09 and rnd.random() < 0.7: trinket(top[0], top[1], front - 0.10)
-        elif kind == 'object':
-            top = flat_stack(span * 0.6)
-            if top and clear - (top[1] - z0) > 0.15: lota(top[0], top[1], front - 0.11, 0.9)
-            upright_group(end)
-        else:  # 'half'
-            upright_group(b0 + span * 0.62)
-
-    layout = [  # rows bottom->top, bays S, M, N
-        ['stack', 'object', 'lean'],
-        ['full', 'lean', 'stack'],
-        ['lean', 'stack', 'full'],
-        ['stack', 'full', 'half'],
-        ['half', 'object', 'lean'],
+                t = rnd.choice([0.018, 0.024, 0.030, 0.036, 0.044]); Lk = L - k * rnd.uniform(0.0, 0.018); d = rnd.uniform(0.15, 0.21) - k * 0.01
+                if (zz - z0) + t > clear - 0.08: break
+                book(ys + (L - Lk) / 2 + rnd.uniform(-0.004, 0.004), zz, t, Lk, d, pick_cover(), front - 0.010 - rnd.uniform(0, 0.012), flat=True); zz += t + 0.0004
+            if top_obj == 'box': lidded_box(ys + L / 2, zz - 0.0004, front - 0.10)
+            y = ys + L + 0.012
+        RES = {'BE>': 0.075, 'L': 0.045, 'S': 0.27, 'S+box': 0.27, 'gap': 0.06, 'terra': 0.14, 'bowl': 0.18, 'plant': 0.15}
+        for ti, tok in enumerate(spec):
+            reserve = sum(RES.get(t_, 0.0) for t_ in spec[ti + 1:])
+            if tok.startswith('B.'): group(float(tok[1:]), reserve=reserve)
+            elif tok == 'L': lean()
+            elif tok == 'S': flat()
+            elif tok == 'S+box': flat('box')
+            elif tok == 'gap': y += rnd.uniform(0.05, 0.09)
+            elif tok == 'BE<': y = bookend(y, zb, front, +1, style=bi)
+            elif tok == 'BE>': bookend(min(y + 0.011, end - 0.058), zb, front, -1, style=bi); y += 0.07
+            elif tok == 'bowl': y += 0.012; bowl(y + 0.08, zb, front - 0.13); y += 0.172
+            elif tok == 'terra': y += 0.012; terra(y + 0.06, zb, front - 0.12); y += 0.13
+            elif tok == 'plant': y += 0.012; plant(y + 0.062, zb, front - 0.10, XU, 0.33, b0 + 0.04, b1 - 0.04); y += 0.14
+            elif tok == 'mini':
+                ys = y + 0.01; y = ys
+                group(0.48, push=0.075); yend = y
+                miniature(ys + (yend - ys - 0.125) / 2, zb, front - 0.075)
+    layout = [   # rows bottom -> top; bays S, M, N
+        [['S', 'gap', 'B.55'],          ['bowl', 'B.42', 'L'],          ['BE<', 'B.72', 'BE>']],
+        [['BE<', 'B.68', 'BE>'],        ['B.3', 'mini', 'S'],           ['S+box', 'B.5', 'L']],
+        [['B.58', 'L', 'gap'],          ['BE<', 'B.7', 'BE>'],          ['terra', 'B.52']],
+        [['S', 'B.6'],                  ['B.5', 'L', 'gap'],            ['B.66', 'gap']],
+        [['plant', 'B.45', 'L'],        ['B.52', 'S'],                  ['gap', 'B.62']],
     ]
     for ri, (z0, z1) in enumerate(rows):
         for bi, (b0, b1) in enumerate(bays):
-            books_row(b0, b1, z0, z1 - z0 - (0.016 if ri < 4 else 0.0), layout[ri][bi], XU - 0.018)
-    Bk.build(PFX + 'books', smooth_angle=40, parent=root)
-    Br.build(PFX + 'brass objects', smooth_angle=50, parent=root)
+            row(b0, b1, z0, z1 - z0 - LIP, layout[ri][bi], XU - 0.016, bi)
+    Bk.build(PFX + 'books', smooth_angle=50, parent=root)
+    Dc.build(PFX + 'shelf decor', smooth_angle=50, parent=root)
 
-    # --- LED strips (2700 K) under each shelf and under the fascia, one area light per bay
-    Ld = Acc(); lights = []
-    under = shelf_bot + [FASCIA]
-    for zb in under:
-        for bi, (b0, b1) in enumerate(bays):
-            Ld.box(led, XU - 0.046, XU - 0.034, b0 + 0.012, b1 - 0.012, zb - 0.004, zb, grain='y')
-            ld = bpy.data.lights.new(PFX + 'shelf LED', 'AREA'); ld.shape = 'RECTANGLE'; ld.size = b1 - b0 - 0.03; ld.size_y = 0.02
-            ld.energy = 1.2; ld.color = (1.0, 1.0, 1.0)
-            if hasattr(ld, 'use_temperature'): ld.use_temperature = True; ld.temperature = 2700
-            else: ld.color = (1.0, 0.63, 0.32)
-            try: ld.use_shadow = True
-            except Exception: pass
-            lo = bpy.data.objects.new(PFX + 'shelf LED %d-%d' % (under.index(zb), bi), ld); _coll().objects.link(lo)
-            lo.location = (XU - 0.040, (b0 + b1) / 2, zb - 0.006); lo.rotation_euler = (0, 0, math.pi / 2); lo.parent = root
-            lights.append(lo)
-    Ld.build(PFX + 'LED strips', parent=root)
-
-    # --- library rail + hook ladder
+    # ---- library rail + hook ladder (parked at the north end of the rail)
     Rl = Acc(); RZ = ZT - 0.19; RX = XU + 0.070; RR = 0.0125; ry0, ry1 = Y0 + 0.07, Y1 - 0.07
-    Rl.cyl(brass, RR, ry0, ry1, M=_T(RX, 0, RZ) @ Matrix.Rotation(-math.pi / 2, 4, 'X') @ Matrix.Diagonal((1, 1, 1, 1)), seg=24)
-    for yy in (ry0, ry1):
-        Rl.lathe(brass, [(0.0, -0.002), (0.012, 0.0), (0.018, 0.012), (0.012, 0.026), (0.0, 0.03)],
-                 M=_T(RX, yy, RZ) @ Matrix.Rotation(-math.pi / 2 if yy > ry0 else math.pi / 2, 4, 'X'), seg=20)
+    Rl.cyl(brass, RR, ry0, ry1, M=_T(RX, 0, RZ) @ _Rx(-math.pi / 2), seg=24)
+    for yy, sgn in ((ry0, 1), (ry1, -1)):
+        Rl.lathe(brass, [(0.0, -0.002), (0.013, 0.0), (0.018, 0.012), (0.012, 0.026), (0.0, 0.030)], M=_T(RX, yy, RZ) @ _Rx(sgn * math.pi / 2), seg=20)
     for yy in [Y0 + ES / 2] + [(u0 + u1) / 2 for u0, u1 in uprights] + [Y1 - ES / 2]:
-        Rl.cyl(brass, 0.006, XU, RX, M=_T(0, yy, RZ) @ Matrix.Rotation(math.pi / 2, 4, 'Y') @ _T(0, 0, 0), seg=12)   # bracket arm (x from XU to RX)
-        Rl.cyl(brass, 0.016, XU, XU + 0.008, M=_T(0, yy, RZ) @ Matrix.Rotation(math.pi / 2, 4, 'Y'), seg=20)         # rosette
-    rail = Rl.build(PFX + 'library rail', smooth_angle=50, parent=root)
-    # fix rail bracket orientation: cyl along local z mapped by Ry(90) -> x; z0/z1 given as x positions already
-    # hook ladder parked in front of the north bay
-    Lad = Acc(); ztop = RZ + RR + 0.030; xb_top = RX + RR + 0.001; xb_foot = XB + 0.708; SD = 0.045; SW = 0.032
-    lw = 0.40; lyc = (bays[2][0] + bays[2][1]) / 2 - 0.02
+        Rl.cyl(brass, 0.006, -RX, -(XU + 0.004), M=_T(0, yy, RZ) @ _Ry(-math.pi / 2), seg=12)
+        Rl.cyl(brass, 0.016, -(XU + 0.0085), -(XU + 0.0005), M=_T(0, yy, RZ) @ _Ry(-math.pi / 2), seg=20, bevel=0.002)
+    Rl.build(PFX + 'library rail', smooth_angle=50, parent=root)
+    Lad = Acc(); SD = 0.045; SW = 0.034; FOOT = 0.012
+    ztop = RZ + RR + 0.030; xb_top = RX + RR + 0.002
+    foot_front_max = PX1 - WALKWAY - 0.01
+    for o in bpy.data.objects:     # keep the ladder feet off any passage rug (both feet must stand on the same surface)
+        if o.type == 'MESH' and 'rug' in o.name.lower() and not o.name.startswith(PFX):
+            bb = [o.matrix_world @ Vector(c) for c in o.bound_box]
+            if min(v.x for v in bb) > XL and min(v.x for v in bb) < PX1 and max(v.y for v in bb) > Y0 and min(v.y for v in bb) < Y1:
+                foot_front_max = min(foot_front_max, min(v.x for v in bb) - 0.008); rep['warnings'].append('ladder lean limited by %r' % o.name)
+    run_max = foot_front_max - SD - xb_top
+    lean = min(math.radians(15), math.atan2(run_max, ztop)); run = ztop * math.tan(lean); xb_foot = xb_top + run
+    rep['ladder_lean_deg'] = round(math.degrees(lean), 1)
+    lw = 0.40; lyc = ry1 - 0.020 - lw / 2
     def xb_at(z): return xb_top + (xb_foot - xb_top) * (1 - z / ztop)
     for yc in (lyc - lw / 2, lyc + lw / 2):
-        y0s, y1s = yc - SW / 2, yc + SW / 2; zb_, zt_ = 0.003, ztop
+        y0s, y1s = yc - SW / 2, yc + SW / 2; zb_, zt_ = FOOT + 0.0003, ztop
         vs = [(xb_at(zb_), y0s, zb_), (xb_at(zb_) + SD, y0s, zb_), (xb_at(zt_) + SD, y0s, zt_), (xb_at(zt_), y0s, zt_),
               (xb_at(zb_), y1s, zb_), (xb_at(zb_) + SD, y1s, zb_), (xb_at(zt_) + SD, y1s, zt_), (xb_at(zt_), y1s, zt_)]
         fs = [(0, 3, 2, 1), (4, 5, 6, 7), (0, 1, 5, 4), (3, 7, 6, 2), (0, 4, 7, 3), (1, 2, 6, 5)]
-        Lad.mesh(teak, vs, fs, grain='z')
-        PLACED.append(('ladder foot', xb_at(0.0) + SD / 2, yc, 0.001))
-        Lad.box(shadow, xb_at(0.02) - 0.001, xb_at(0.02) + SD + 0.001, y0s - 0.001, y1s + 0.001, 0.001, 0.003, grain='y')   # rubber foot
-        # brass hook over the rail: top bar + drop behind rail
-        Lad.box(brass, RX - RR - 0.012, xb_at(ztop - 0.02) + 0.01, yc - 0.006, yc + 0.006, RZ + RR + 0.0008, RZ + RR + 0.012, grain='x', bevel=0.002)
-        Lad.box(brass, RX - RR - 0.012, RX - RR - 0.004, yc - 0.006, yc + 0.006, RZ - 0.02, RZ + RR + 0.012, grain='z', bevel=0.002)
-    z = 0.28
+        tb = bmesh.new(); tv = [tb.verts.new(v) for v in vs]
+        for f in fs: tb.faces.new([tv[i] for i in f])
+        bmesh.ops.bevel(tb, geom=list(tb.edges), offset=0.003, segments=2, profile=0.5, affect='EDGES', clamp_overlap=True)
+        Lad._bm_in(tb, teak, 'z', Matrix())
+        xf0 = xb_at(FOOT) - 0.002
+        Lad.box(brass, xf0, xf0 + SD + 0.004, y0s - 0.002, y1s + 0.002, 0.0005, FOOT + 0.002, grain='x', bevel=0.002)   # brass shoe
+        PLACED.append(('ladder foot', xf0 + SD / 2, yc, 0.0005))
+        # brass hook: plate on the stile, bar over the rail, drop behind it
+        hx1 = xb_at(ztop - 0.03) + SD * 0.6
+        Lad.box(brass, xb_at(ztop - 0.06) - 0.001, xb_at(ztop - 0.06) + 0.003, yc - 0.009, yc + 0.009, ztop - 0.085, ztop - 0.01, grain='z', bevel=0.0015)
+        Lad.box(brass, RX - RR - 0.014, hx1, yc - 0.008, yc + 0.008, RZ + RR + 0.0008, RZ + RR + 0.012, grain='x', bevel=0.002)
+        Lad.box(brass, RX - RR - 0.014, RX - RR - 0.005, yc - 0.008, yc + 0.008, RZ - 0.025, RZ + RR + 0.012, grain='z', bevel=0.002)
+    z = 0.30
     while z < ztop - 0.15:
         xc = xb_at(z) + SD / 2
-        Lad.cyl(teak, 0.016, lyc - lw / 2 + SW / 2 - 0.004, lyc + lw / 2 - SW / 2 + 0.004, M=_T(xc, 0, z) @ Matrix.Rotation(-math.pi / 2, 4, 'X') @ Matrix.Scale(1, 4), seg=16, grain='z')
+        Lad.cyl(teak, 0.016, lyc - lw / 2 + SW / 2 - 0.004, lyc + lw / 2 - SW / 2 + 0.004, M=_T(xc, 0, z) @ _Rx(-math.pi / 2), seg=16, grain='z')
         z += 0.27
-    ladder = Lad.build(PFX + 'library ladder', smooth_angle=40, parent=root)
-    rep['walkway_m'] = round(PX1 - (xb_foot + SD + 0.001), 3)
+    Lad.build(PFX + 'library ladder', smooth_angle=40, parent=root)
+    rep['walkway_m'] = round(PX1 - (xb_foot + SD + 0.002), 3)
+    rep['ladder_y'] = [round(lyc - lw / 2 - SW / 2, 3), round(lyc + lw / 2 + SW / 2, 3)]
 
-    # --- skirting from other packages inside our footprint
+    # ---- passage ceiling light: small antique-brass semi-flush with ribbed glass
+    cl = bpy.data.objects.get(CEIL_LIGHT)
+    cx_, cy_ = (cl.matrix_world.translation.x, cl.matrix_world.translation.y) if cl else (-4.269, -1.143)
+    zc = W['C']; glass = mat_glass_ribbed(); bulb = mat_plain('warm bulb', '#ffcf8a', 0.3, emission=8.0)
+    Cf = Acc(); M0 = _T(cx_, cy_, 0)
+    Cf.cyl(brass, 0.075, zc - 0.014, zc - 0.0005, M=M0, seg=40, bevel=0.004)                       # canopy
+    Cf.cyl(brass, 0.009, zc - 0.070, zc - 0.014, M=M0, seg=16)                                     # stem
+    Cf.lathe(brass, [(0.0, -0.080), (0.060, -0.080), (0.068, -0.074), (0.068, -0.068), (0.045, -0.064), (0.012, -0.066), (0.0, -0.066)],
+             M=_T(cx_, cy_, zc), seg=40)                                                           # gallery
+    shade = [(0.062, -0.082), (0.10, -0.10), (0.128, -0.14), (0.132, -0.17), (0.118, -0.20), (0.085, -0.225), (0.040, -0.238), (0.0, -0.240)]
+    Cf.lathe(glass, shade + [(0.0, -0.236), (0.038, -0.234), (0.082, -0.221), (0.114, -0.197), (0.127, -0.17), (0.123, -0.14), (0.096, -0.103), (0.060, -0.086)],
+             M=_T(cx_, cy_, zc), seg=64, ribs=24, rib_amp=0.03, caps=False)
+    Cf.lathe(brass, [(0.0, -0.236), (0.012, -0.240), (0.010, -0.252), (0.004, -0.262), (0.0, -0.266)], M=_T(cx_, cy_, zc), seg=16)   # finial
+    Cf.lathe(bulb, [(0.0, -0.10), (0.012, -0.105), (0.026, -0.135), (0.024, -0.16), (0.0, -0.172)], M=_T(cx_, cy_, zc), seg=20)
+    Cf.cyl(brass, 0.012, zc - 0.100, zc - 0.080, M=M0, seg=16)
+    Cf.build(PFX + 'passage semi-flush', smooth_angle=50, parent=root)
+    if cl:
+        old = tuple(round(v, 3) for v in cl.location); cl.location = (cx_, cy_, zc - 0.145); _warm(cl, 0.03)
+        rep['moved'].append({'name': cl.name, 'from': old, 'to': tuple(round(v, 3) for v in cl.location), 'note': 'into the new semi-flush, 2700 K'})
+
+    # ---- slim antique-brass library arm on the north wall (clear of the reserved 0.15 m at the opening and of the Bed 1 lining)
+    sx_ = min(-3.70, PX1 - OPENING_KEEP - 0.05); wy = W['N']; sz = 1.86
+    Sc = Acc(); shade_in = mat_plain('sconce shade inner', '#f1e4c8', 0.5)
+    Sc.cyl(brass, 0.032, 0.0, 0.010, M=_T(sx_, wy - 0.0005, sz) @ _Rx(math.pi / 2), seg=32, bevel=0.003)          # back plate (z -> -y)
+    Sc.cyl(brass, 0.010, 0.010, 0.030, M=_T(sx_, wy - 0.0005, sz) @ _Rx(math.pi / 2), seg=16, bevel=0.002)        # knuckle
+    arm_end = Vector((sx_, wy - 0.24, sz + 0.06))
+    a0 = Vector((sx_, wy - 0.030, sz)); v = arm_end - a0
+    Sc.cyl(brass, 0.0055, 0, v.length, M=_T(*a0) @ v.to_track_quat('Z', 'Y').to_matrix().to_4x4(), seg=12)
+    Sc.lathe(brass, [(0.0, -0.01), (0.009, -0.008), (0.010, 0.008), (0.0, 0.010)], M=_T(*arm_end) @ _Rx(math.pi / 2), seg=16)
+    # small shade hanging from the arm tip, tilted toward the passage
+    Ms = _T(arm_end.x, arm_end.y, arm_end.z - 0.012) @ _Rx(math.radians(-18))
+    Sc.cyl(brass, 0.004, -0.03, 0.0, M=Ms, seg=8)
+    Sc.lathe(brass, [(0.012, -0.030), (0.020, -0.034), (0.050, -0.090), (0.054, -0.094)], M=Ms, seg=40, caps=False)
+    Sc.lathe(shade_in, [(0.052, -0.093), (0.048, -0.089), (0.018, -0.0345), (0.011, -0.031)], M=Ms, seg=40, caps=False)
+    Sc.lathe(brass, [(0.0, -0.028), (0.012, -0.030), (0.0, -0.0305)], M=Ms, seg=24)
+    Sc.lathe(bulb, [(0.0, -0.040), (0.010, -0.044), (0.016, -0.058), (0.012, -0.070), (0.0, -0.074)], M=Ms, seg=16)
+    Sc.build(PFX + 'library arm sconce', smooth_angle=50, parent=root)
+    bulbp = Ms @ Vector((0, 0, -0.062))
+    sl = bpy.data.objects.get(SCONCE_LIGHT)
+    if sl and sl.type == 'LIGHT':
+        old = tuple(round(v, 3) for v in sl.location); sl.parent = None; sl.location = bulbp; _warm(sl, 0.012)
+        rep['moved'].append({'name': sl.name, 'from': old, 'to': tuple(round(v, 3) for v in sl.location), 'note': 'into the new library arm, 2700 K'})
+    else:
+        _light(PFX + 'library arm light', 'POINT', tuple(bulbp), 10.0, size=0.012, parent=root)
+
+    # ---- passage door architraves -> same old teak (object-level slot, leaves untouched)
+    teak_obj = mat_teak(obj_coords=True)
+    for n in LININGS:
+        o = bpy.data.objects.get(n)
+        if not o or not o.material_slots: continue
+        for sl_ in o.material_slots:
+            if sl_.material and 'teak' in sl_.material.name.lower() and sl_.link == 'DATA':
+                prev = sl_.material.name; sl_.link = 'OBJECT'; sl_.material = teak_obj
+                rep['modified'].append({'name': o.name, 'change': 'material slot %r -> %r (object link)' % (prev, teak_obj.name)})
+
+    # ---- skirting from other packages inside our footprint
     for o in list(bpy.data.objects):
         if o.type != 'MESH' or o.name.startswith(PFX) or 'skirt' not in o.name.lower(): continue
         bb = [o.matrix_world @ Vector(c) for c in o.bound_box]
@@ -504,14 +810,14 @@ def apply(seed=30):
     rep['created'] = sorted(o.name for o in bpy.data.objects if o.name.startswith(PFX))
     return rep
 
-# ---------------------------------------------------------------- checks
+# ================================================================ checks
 def _bvh(o):
     dg = bpy.context.evaluated_depsgraph_get(); oe = o.evaluated_get(dg); me = oe.to_mesh()
     bm = bmesh.new(); bm.from_mesh(me); bm.transform(o.matrix_world); t = BVHTree.FromBMesh(bm); oe.to_mesh_clear()
     return t, bm
 
 def check(rep=None, tol=0.01):
-    """intersections of our objects with walls / other objects, and floating islands (bottom must be within tol of a support)"""
+    """intersections of our objects with walls / other objects and between our parts; floating items (support within tol below)"""
     out = {'intersections': [], 'floating': []}
     mine = [o for o in bpy.data.objects if o.name.startswith(PFX) and o.type == 'MESH']
     zone = (PX0 - 0.3, PY0 - 0.3, PX1 + 0.3, PY1 + 0.3)
@@ -522,33 +828,31 @@ def check(rep=None, tol=0.01):
         if max(v.x for v in bb) < zone[0] or min(v.x for v in bb) > zone[2] or max(v.y for v in bb) < zone[1] or min(v.y for v in bb) > zone[3]: continue
         others.append(o)
     trees = {o.name: _bvh(o) for o in mine + others}
-    def pairs(a, b):
-        ta, tb = trees[a.name][0], trees[b.name][0]; return len(ta.overlap(tb))
+    def n_ov(a, b): return len(trees[a.name][0].overlap(trees[b.name][0]))
     for a in mine:
         for b in others:
-            n = pairs(a, b)
+            n = n_ov(a, b)
             if n: out['intersections'].append((a.name, b.name, n))
-    # internal: books/linens/brass/ladder vs carcass & doors
-    grp = {n: bpy.data.objects.get(PFX + n) for n in ('carcass', 'books', 'brass objects', 'folded linens', 'library ladder', 'library rail', 'door S', 'door M', 'door N')}
-    for a, b in (('books', 'carcass'), ('brass objects', 'carcass'), ('folded linens', 'carcass'), ('library ladder', 'carcass'),
-                 ('library ladder', 'library rail'), ('books', 'brass objects'), ('door M', 'carcass'), ('door M', 'folded linens'),
-                 ('door S', 'carcass'), ('door N', 'carcass'), ('library rail', 'books')):
-        if grp[a] and grp[b]:
-            n = pairs(grp[a], grp[b])
-            if n: out['intersections'].append((grp[a].name, grp[b].name, n))
-    # floating: every free-standing item (book, linen, brass object, ladder foot) must have a support within tol below it
+    for i, a in enumerate(mine):
+        for b in mine[i + 1:]:
+            pair = a.name + '|' + b.name
+            if 'hinges' in pair: continue      # hinge knuckles straddle door and carcass by design
+            if PFX + 'carcass' in (a.name, b.name) and ('LED diffusers' in pair or 'cupboard pucks' in pair): continue   # set into the carcass
+            n = n_ov(a, b)
+            if n: out['intersections'].append((a.name, b.name, n))
     dg = bpy.context.evaluated_depsgraph_get()
     for kind, x, y, z in PLACED:
         hit = bpy.context.scene.ray_cast(dg, Vector((x, y, z - 0.0002)), Vector((0, 0, -1)), distance=tol)
         if not hit[0]: out['floating'].append((kind, round(x, 3), round(y, 3), round(z, 4)))
-        else: out.setdefault('supports', {}).setdefault(hit[4].name, 0); out['supports'][hit[4].name] += 1
+        else:
+            out.setdefault('supports', {}).setdefault(hit[4].name, 0); out['supports'][hit[4].name] += 1
+    out['placed_items'] = len(PLACED)
     for t, bm in trees.values(): bm.free()
     return out
 
-# ---------------------------------------------------------------- CLI
+# ================================================================ CLI
 def main(argv):
-    if '--' in argv: argv = argv[argv.index('--') + 1:]
-    else: argv = argv[1:]
+    argv = argv[argv.index('--') + 1:] if '--' in argv else argv[1:]
     if len(argv) < 2:
         print('usage: python3 v8_linen.py in.blend out.blend'); return 2
     src, dst = argv[0], argv[1]
