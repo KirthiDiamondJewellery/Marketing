@@ -1130,7 +1130,7 @@ def round5(S):
             _group_move(S, plan, f'bed + nightstand #141 slid {dy * 100:.0f} cm along the head wall (bed clears the wallfix M11 pier by 2 cm); '
                                  'nightstand #142 stands in front of the pier face, 2 cm off it and off the bed')
         ch = I('Bedroom 3 – Chair #145'); tb = I('Bedroom 3 – Table #144')
-        if ch and tb:                                                   # desk chair tucked toward the desk: more room beside the bed
+        if ch and tb and ch.mn[1] - I('Bedroom 3 – Bed #140').mx[1] < 0.40:   # desk chair tucked toward the desk: more room beside the bed
             _search_move(S, ch, [(0, k * 0.02, 0) for k in range(14, 0, -1)], 'tucked toward the desk (aisle beside the moved bed)')
         rg = I('Bedroom 3 – Rug #139')
         if rg:
@@ -1171,7 +1171,10 @@ def round5(S):
         def inside(it):
             f = it.v[it.v[:, 2] < it.mn[2] + 0.03][:, :2]
             return len(f) and np.all(f.min(0) >= rmn[:2] + 0.10) and np.all(f.max(0) <= rmx[:2] - 0.10)
-        if not inside(ac):
+        def inside_tol(it):
+            f = it.v[it.v[:, 2] < it.mn[2] + 0.03][:, :2]
+            return len(f) and np.all(f.min(0) >= rmn[:2] + 0.095) and np.all(f.max(0) <= rmx[:2] - 0.095)
+        if not inside_tol(ac):
             fmn = ac.v[ac.v[:, 2] < ac.mn[2] + 0.03][:, :2].min(0)
             dx0 = (rmn[0] + 0.10) - fmn[0]
             c = sorted(((dx0 + i * 0.02, j * 0.03, 0) for i in range(0, 20) for j in range(-8, 9)), key=lambda t: abs(t[0] - dx0) + abs(t[1]))
@@ -1221,8 +1224,9 @@ def round5(S):
 def round5_post(S):
     """after the support pass: deck urn #161 sunk 4 mm into the grass (contact, no pasted-on look)"""
     p = S.by_name.get('Deck & Terrace Garden – Plant #161')
-    if p and not p.root.get('v8_settle_sunk'):
-        S.move(p, Vector((0, 0, -0.004)), 'sunk 4 mm into the grass bed (contact)'); p.root['v8_settle_sunk'] = 1
+    if p:
+        dz = (_floor_z(S, p) - 0.004) - p.mn[2]
+        if abs(dz) > 0.0005: S.move(p, Vector((0, 0, dz)), 'sunk 4 mm into the grass bed (contact)')
 
 
 def _rug_under_bed(S, rug, bed, stands, cover=0.68, gap=0.03):
