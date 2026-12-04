@@ -69,7 +69,7 @@ for r in roots:
     if room and not why:
         x0, y0, x1, y1 = P.RECT[room]; dmin = min(abs(lo.x - x0), abs(hi.x - x1), abs(lo.y - y0), abs(hi.y - y1))
         if dmin < 0.01: why = 'wall %.4f' % dmin
-    if not why and r.name.startswith('Vent '): why = 'wall opening'
+    if not why and (r.name.startswith('Vent ') or r.name.endswith(' backer')): why = 'set in the wall opening'
     if not why:      # wall-mounted on a cladding / other piece: a bbox face flush (1 cm) with another object's bbox face
         for o2, (olo, ohi) in ob.items():
             if o2 in ms: continue

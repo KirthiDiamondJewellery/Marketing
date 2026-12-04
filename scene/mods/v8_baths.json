@@ -1,7 +1,8 @@
 {
  "package": "baths",
- "round": 3,
+ "round": 4,
  "module": "scene/mods/v8_baths.py",
+ "chain": "v5 -> v8_wallfix (apartment-13c @c56cdeb) -> v8_baths",
  "audit_items": [
   "#5",
   "#8",
@@ -17,7 +18,8 @@
  ],
  "reviews": [
   "reviews/v8/baths_r1.md",
-  "reviews/v8/baths_r2.md"
+  "reviews/v8/baths_r2.md",
+  "reviews/v8/baths_r3.md"
  ],
  "render_grade": "3500 K camera white balance, lamps 2700 K blackbody (preview emulates the v8_lighting pass)",
  "removed": [
@@ -66,6 +68,7 @@
   "Bathroom 1 – rain shower mixer knob",
   "Bathroom 1 – rain shower mixer lever",
   "Bathroom 1 – rain shower mixer plate",
+  "Bathroom 1 – shower screen top rail",
   "Bathroom 2 – brass towel shelf",
   "Bathroom 2 – brass towel shelf bar",
   "Bathroom 2 – brass towel shelf bracket",
@@ -107,6 +110,7 @@
   "Bathroom 2 – round timber mirror",
   "Bathroom 2 – round timber mirror frame",
   "Bathroom 2 – round timber mirror glass",
+  "Bathroom 2 – shower screen top rail",
   "Bathroom 3 – brass towel shelf",
   "Bathroom 3 – brass towel shelf bar",
   "Bathroom 3 – brass towel shelf bracket",
@@ -145,9 +149,24 @@
   "Bathroom 3 – brass towel shelf tray.007",
   "Bathroom 3 – brass towel shelf water",
   "Bathroom 3 – brick accent",
+  "Bathroom 3 – oval vessel",
+  "Bathroom 3 – oval vessel bowl",
+  "Bathroom 3 – oval vessel drain",
   "Bathroom 3 – round timber mirror",
   "Bathroom 3 – round timber mirror frame",
   "Bathroom 3 – round timber mirror glass",
+  "Bathroom 3 – sconce 0",
+  "Bathroom 3 – sconce 0 arm",
+  "Bathroom 3 – sconce 0 cup",
+  "Bathroom 3 – sconce 0 globe",
+  "Bathroom 3 – sconce 0 lamp",
+  "Bathroom 3 – sconce 0 plate",
+  "Bathroom 3 – sconce 1",
+  "Bathroom 3 – sconce 1 arm",
+  "Bathroom 3 – sconce 1 cup",
+  "Bathroom 3 – sconce 1 globe",
+  "Bathroom 3 – sconce 1 lamp",
+  "Bathroom 3 – sconce 1 plate",
   "Bathroom 3 – shower screen",
   "Bathroom 3 – shower screen channel",
   "Bathroom 3 – shower screen foot",
@@ -164,6 +183,12 @@
   "Master Bathroom – mosaic pilaster 0",
   "Master Bathroom – mosaic wash 0",
   "Master Bathroom – mosaic wash 1",
+  "Master Bathroom – shower return top rail",
+  "Master Bathroom – shower screen",
+  "Master Bathroom – shower screen channel",
+  "Master Bathroom – shower screen foot",
+  "Master Bathroom – shower screen glass",
+  "Master Bathroom – shower screen top rail",
   "Powder Room – brass towel shelf lattice box",
   "Powder Room – brass towel shelf lattice box bottom",
   "Powder Room – brass towel shelf lattice box knob",
@@ -175,8 +200,12 @@
   "Powder Room – brass towel shelf lattice box side.003",
   "Powder Room – brass towel shelf pothos",
   "Powder Room – brass towel shelf water",
+  "Powder Room – olive branches",
+  "Powder Room – olive branches stems",
+  "Powder Room – olive branches vase",
   "Powder Room – skirting E",
-  "Powder Room – skirting E root"
+  "Powder Room – skirting E root",
+  "Powder Room – skirting N 0"
  ],
  "moved": [
   {
@@ -278,20 +307,6 @@
    "note": "#8 symmetric beside the larger mirror"
   },
   {
-   "name": "Vent West Balcony – Bath 2",
-   "from": [
-    -7.969,
-    -1.1875,
-    1.85
-   ],
-   "to": [
-    -7.969,
-    -1.1875,
-    2.15
-   ],
-   "note": "#34 vent raised with its opening"
-  },
-  {
    "name": "Bathroom 3 – rain shower",
    "from": [
     5.36,
@@ -304,20 +319,6 @@
     0.0
    ],
    "note": "#5 off the louvred vent, centred in the screened bay"
-  },
-  {
-   "name": "Vent Bath 3 – Deck & Terrace Garden",
-   "from": [
-    5.3866,
-    -0.5925,
-    1.85
-   ],
-   "to": [
-    5.755,
-    -0.5925,
-    1.85
-   ],
-   "note": "r1: louvre clear of the screen rail"
   },
   {
    "name": "Powder Room – brass towel shelf",
@@ -418,53 +419,55 @@
    "note": "r2: symmetric 100 mm outside the 700 mm mirror"
   },
   {
-   "name": "Bathroom 3 – sconce 0",
+   "name": "Bathroom 3 – floating vanity",
    "from": [
     4.591,
-    1.65,
-    1.56
+    2.05,
+    0.0
    ],
    "to": [
-    4.591,
-    1.55,
-    1.63
+    4.611,
+    2.05,
+    0.0
    ],
-   "note": "r2: symmetric 100 mm outside the 700 mm mirror"
+   "note": "r3: onto the new brick vanity wall"
   },
   {
-   "name": "Bathroom 3 – sconce 1",
+   "name": "Bathroom 3 – brass mixer",
    "from": [
-    4.591,
-    2.45,
-    1.56
+    4.641,
+    2.05,
+    0.84
    ],
    "to": [
-    4.591,
-    2.55,
-    1.63
+    4.661,
+    2.05,
+    0.84
    ],
-   "note": "r2: symmetric 100 mm outside the 700 mm mirror"
+   "note": "r3: onto the new brick vanity wall"
   },
   {
-   "name": "Vent West Balcony – Bath 2",
+   "name": "v8_baths Bathroom 2 – saffron bottle",
    "from": [
-    -7.969,
-    -1.1875,
-    2.15
+    -7.17,
+    -0.56,
+    0.84
    ],
    "to": [
-    -7.969,
-    -1.5395,
-    2.15
+    -6.52,
+    -0.52,
+    0.84
    ],
-   "note": "r2: centred over the open door leaf"
+   "note": "r3: saffron at the vanity, right of the basin"
   }
  ],
  "created": [
+  "v8_baths Bathroom 1 – bath mat",
   "v8_baths Bathroom 1 – green bottle",
   "v8_baths Bathroom 1 – green bottle cap",
   "v8_baths Bathroom 1 – green bottle nozzle",
   "v8_baths Bathroom 1 – jar soil",
+  "v8_baths Bathroom 1 – pink tumbler",
   "v8_baths Bathroom 1 – rain shower",
   "v8_baths Bathroom 1 – rain shower arm",
   "v8_baths Bathroom 1 – rain shower arm rose",
@@ -475,11 +478,16 @@
   "v8_baths Bathroom 1 – rain shower mixer plate",
   "v8_baths Bathroom 1 – rhipsalis",
   "v8_baths Bathroom 1 – shower screen edge cap",
+  "v8_baths Bathroom 1 – shower stabiliser",
   "v8_baths Bathroom 1 – shower zellige",
   "v8_baths Bathroom 1 – shower zellige E 0",
   "v8_baths Bathroom 1 – shower zellige N 0",
   "v8_baths Bathroom 1 – shower zellige S 0",
   "v8_baths Bathroom 1 – smoked jar",
+  "v8_baths Bathroom 1 – stabiliser bar",
+  "v8_baths Bathroom 1 – stabiliser clamp plate 0",
+  "v8_baths Bathroom 1 – stabiliser clamp plate 1",
+  "v8_baths Bathroom 1 – stabiliser wall rose",
   "v8_baths Bathroom 1 – teak ledge board",
   "v8_baths Bathroom 1 – teak ledge bracket arm",
   "v8_baths Bathroom 1 – teak ledge bracket arm.001",
@@ -504,6 +512,8 @@
   "v8_baths Bathroom 2 – door casing E",
   "v8_baths Bathroom 2 – door casing W",
   "v8_baths Bathroom 2 – door casing head",
+  "v8_baths Bathroom 2 – folded hand towel",
+  "v8_baths Bathroom 2 – folded hand towel root",
   "v8_baths Bathroom 2 – peacock bottle",
   "v8_baths Bathroom 2 – peacock bottle cap",
   "v8_baths Bathroom 2 – peacock bottle nozzle",
@@ -515,6 +525,11 @@
   "v8_baths Bathroom 2 – saffron bottle glass cap",
   "v8_baths Bathroom 2 – saffron bottle glass nozzle",
   "v8_baths Bathroom 2 – shower screen edge cap",
+  "v8_baths Bathroom 2 – shower stabiliser",
+  "v8_baths Bathroom 2 – stabiliser bar",
+  "v8_baths Bathroom 2 – stabiliser clamp plate 0",
+  "v8_baths Bathroom 2 – stabiliser clamp plate 1",
+  "v8_baths Bathroom 2 – stabiliser wall rose",
   "v8_baths Bathroom 2 – teak ledge board",
   "v8_baths Bathroom 2 – teak ledge bracket arm",
   "v8_baths Bathroom 2 – teak ledge bracket arm.001",
@@ -529,22 +544,47 @@
   "v8_baths Bathroom 2 – towel ring rose",
   "v8_baths Bathroom 2 – towel ring towel",
   "v8_baths Bathroom 2 – wall washer lip",
+  "v8_baths Bathroom 3 – arched mirror",
+  "v8_baths Bathroom 3 – arched mirror frame",
+  "v8_baths Bathroom 3 – arched mirror glass",
   "v8_baths Bathroom 3 – brick accent",
+  "v8_baths Bathroom 3 – cylinder sconce 0",
+  "v8_baths Bathroom 3 – cylinder sconce 0 arm",
+  "v8_baths Bathroom 3 – cylinder sconce 0 glow",
+  "v8_baths Bathroom 3 – cylinder sconce 0 lamp",
+  "v8_baths Bathroom 3 – cylinder sconce 0 plate",
+  "v8_baths Bathroom 3 – cylinder sconce 0 shade",
+  "v8_baths Bathroom 3 – cylinder sconce 0 top glow",
+  "v8_baths Bathroom 3 – cylinder sconce 0 uplight",
+  "v8_baths Bathroom 3 – cylinder sconce 1",
+  "v8_baths Bathroom 3 – cylinder sconce 1 arm",
+  "v8_baths Bathroom 3 – cylinder sconce 1 glow",
+  "v8_baths Bathroom 3 – cylinder sconce 1 lamp",
+  "v8_baths Bathroom 3 – cylinder sconce 1 plate",
+  "v8_baths Bathroom 3 – cylinder sconce 1 shade",
+  "v8_baths Bathroom 3 – cylinder sconce 1 top glow",
+  "v8_baths Bathroom 3 – cylinder sconce 1 uplight",
   "v8_baths Bathroom 3 – fern",
   "v8_baths Bathroom 3 – fern pot",
   "v8_baths Bathroom 3 – fern soil",
   "v8_baths Bathroom 3 – rolled towel 0",
   "v8_baths Bathroom 3 – rolled towel 1",
   "v8_baths Bathroom 3 – rolled towel 2",
-  "v8_baths Bathroom 3 – round timber mirror",
-  "v8_baths Bathroom 3 – round timber mirror frame",
-  "v8_baths Bathroom 3 – round timber mirror glass",
   "v8_baths Bathroom 3 – shower screen",
   "v8_baths Bathroom 3 – shower screen channel",
   "v8_baths Bathroom 3 – shower screen edge cap",
   "v8_baths Bathroom 3 – shower screen foot",
   "v8_baths Bathroom 3 – shower screen glass",
-  "v8_baths Bathroom 3 – shower screen top rail",
+  "v8_baths Bathroom 3 – shower stabiliser",
+  "v8_baths Bathroom 3 – soap bar",
+  "v8_baths Bathroom 3 – soap dish",
+  "v8_baths Bathroom 3 – stabiliser bar",
+  "v8_baths Bathroom 3 – stabiliser clamp plate 0",
+  "v8_baths Bathroom 3 – stabiliser clamp plate 1",
+  "v8_baths Bathroom 3 – stabiliser wall rose",
+  "v8_baths Bathroom 3 – stone vessel",
+  "v8_baths Bathroom 3 – stone vessel bowl",
+  "v8_baths Bathroom 3 – stone vessel drain",
   "v8_baths Bathroom 3 – teak ledge board",
   "v8_baths Bathroom 3 – teak ledge bracket arm",
   "v8_baths Bathroom 3 – teak ledge bracket arm.001",
@@ -553,6 +593,13 @@
   "v8_baths Bathroom 3 – teak ledge bracket plate",
   "v8_baths Bathroom 3 – teak ledge bracket plate.001",
   "v8_baths Bathroom 3 – teak ledge root",
+  "v8_baths Bathroom 3 – terracotta soap dish",
+  "v8_baths Bathroom 3 – towel ring",
+  "v8_baths Bathroom 3 – towel ring arm",
+  "v8_baths Bathroom 3 – towel ring ring",
+  "v8_baths Bathroom 3 – towel ring rose",
+  "v8_baths Bathroom 3 – towel ring towel",
+  "v8_baths Bathroom 3 – vanity brick wall",
   "v8_baths Bathroom 3 – wall washer lip",
   "v8_baths Master Bathroom – bath mat",
   "v8_baths Master Bathroom – bench LED",
@@ -571,7 +618,8 @@
   "v8_baths Master Bathroom – folded towel 0",
   "v8_baths Master Bathroom – folded towel 1",
   "v8_baths Master Bathroom – folded towels",
-  "v8_baths Master Bathroom – shower screen edge cap",
+  "v8_baths Master Bathroom – screen edge cap",
+  "v8_baths Master Bathroom – shower panel fixings",
   "v8_baths Master Bathroom – shower wall wash",
   "v8_baths Master Bathroom – shower wash LED",
   "v8_baths Master Bathroom – smalti LED",
@@ -582,8 +630,19 @@
   "v8_baths Master Bathroom – smalti trim E 0",
   "v8_baths Master Bathroom – smalti trim W 0",
   "v8_baths Master Bathroom – smalti wash",
-  "v8_baths Powder Room – skirting E",
+  "v8_baths Master Bathroom – stabiliser bar",
+  "v8_baths Master Bathroom – stabiliser clamp plate 0",
+  "v8_baths Master Bathroom – stabiliser clamp plate 1",
+  "v8_baths Master Bathroom – stabiliser wall rose",
+  "v8_baths Powder Room – bud vase",
+  "v8_baths Powder Room – bud vase stems",
+  "v8_baths Powder Room – bud vase vase",
+  "v8_baths Powder Room – door casing",
+  "v8_baths Powder Room – door casing S",
+  "v8_baths Powder Room – door casing head",
   "v8_baths Powder Room – skirting E root",
+  "v8_baths Powder Room – skirting N",
+  "v8_baths Powder Room – skirting pier 0",
   "v8_baths Powder Room – soap bar",
   "v8_baths Powder Room – soap dish",
   "v8_baths Powder Room – soap dish root"
@@ -592,9 +651,7 @@
   "Bathroom 1 rain shower: square black set -> round 250 mm antique-brass set on the zellige face",
   "Bathroom 1 – downlight 1 spot: 24 -> 40 W (shower bay exposure)",
   "#15 Bathroom 1 wet bay clad in zellige (N, S, E), 12 mm",
-  "Walls: vent y -1.463..-0.913 raised 0.3 m (24 verts): sill 1.85->2.15, head 2.3->2.5999999999999996",
   "Bathroom 2 brick: kept Bathroom 2 – brick accent wall (LED / wall washer), slips replaced by v8_baths Bathroom 2 – brick accent",
-  "Walls: vent x 5.1316..5.6416 moved to 5.5000..6.0100 (72 verts) - clear of the shower screen line",
   "Bathroom 3 brick: kept Bathroom 3 – brick accent wall (LED / wall washer), slips replaced by v8_baths Bathroom 3 – brick accent",
   "#35 Bathroom 3 vanity reeds -> v8_baths teak vertical (36 slots)",
   "#11 Walls: 2 powder north-wall face(s) bisected at x -3.569 and given Baths palm panorama",
@@ -618,8 +675,25 @@
   "r2: hoop shelf kept in powder + master only; Bath 1-3 -> 120 mm teak ledge on brass brackets, styled per room",
   "r2: towels = ring towels (Bath 1, Bath 2), rolled towels on the Bath 3 ledge, soft folded stack (master only), hanging shelf towels (powder, master)",
   "r2: Bath 2 / Bath 3 700 mm mirrors on the basin-tap axis, sconces symmetric",
-  "Walls: Bath 2 vent y -1.463..-0.913 -> -1.815..-1.265 (72 verts), centred over the door leaf",
-  "powder skirting raised to 100 mm (3 runs)"
+  "powder skirting raised to 100 mm (3 runs)",
+  "orchestrator: 5 glass top rails removed, wall-fixed antique-brass stabiliser bars added",
+  "orchestrator: opal sconce globes -> warm opal #f3e6d0 (amber glow)",
+  "r3: master shower = one straight fixed panel from the S wall (x -6.95) on a wall stabiliser bar; long screen + angled corner removed (walk-in)",
+  "r3: verde v7 - plain slabs 1.43 x 3.0 m (one joint per wall), no mirroring, thin cream veins at 35 deg (9 slots)",
+  "r3: louvre blades = warm translucent frosted glass #f2ece0 (R 0.45, subsurface + faint cream glow, no sky transmission)",
+  "r3: mirror frames + ledges in old teak (2 frame slots)",
+  "r3: Bath 3 vanity language: brick wall, arched old-teak mirror, brass cylinder sconces, travertine vessel, mustard ring towel, terracotta dish",
+  "r3: hero colours twice per bath (Bath 1 pink mat + green tumbler, Bath 2 peacock towel + saffron bottle at the vanity, Bath 3 mustard towel + soap)",
+  "powder: WD-04 pier north of the door - skirting runs along the pier and stops at it; pier reveal is the N jamb",
+  "r3: powder bud vase with 3 eucalyptus stems on the counter, old-teak casing on both jambs + head, skirting stops at the casing",
+  "r3: zellige coat off (per-tile gloss + tilt read), warm opal #fff1dc softer, wall-washer lips 1.6x taller, lens strength 2",
+  "r3: brick mortar recessed 4 mm with true displacement (render subdivision), rounded arrises",
+  "v8_wallfix Door Bath 1 – Bed 1: leaf set 20 deg ajar (clear of the louvre)",
+  "v8_wallfix Door Bath 2 – Bed 2: leaf set 20 deg ajar (clear of the louvre)"
  ],
- "skipped": []
+ "skipped": [
+  "vent raise (Vent West Balcony – Bath 2): v8_wallfix owns the openings",
+  "vent move (Vent Bath 3 – Deck & Terrace Garden): v8_wallfix owns the openings",
+  "Bath 2 vent centring: v8_wallfix owns the openings"
+ ]
 }
