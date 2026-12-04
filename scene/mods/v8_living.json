@@ -108,6 +108,13 @@
    "why": "with its side table"
   },
   {
+   "name": "Living – Table lamp #20",
+   "why": "blush ceramic base -> antique-brass gourd, white drum -> khadi shade with warm translucency (2 slots, object-level); lamp 2700 K, 30 W",
+   "lights": [
+    "Lamp 2"
+   ]
+  },
+  {
    "name": "Living – Rug #11",
    "from_": [
     2.567,
@@ -115,7 +122,7 @@
     0.004
    ],
    "to": [
-    2.84,
+    2.59,
     1.87,
     0.004
    ],
@@ -139,7 +146,7 @@
   },
   {
    "name": "Living – Ceiling pendant",
-   "why": "canopy / rod / cord in antique brass (2 slots, object-level); slid +0.49 m along the living beam to hang centred over the sandook (y 1.85), bottom 2.01 m",
+   "why": "canopy / rod / cord in antique brass (0 slots, object-level); slid +0.49 m along the living beam to hang centred over the sandook (y 1.85), bottom 2.01 m",
    "lights": [
     "Living – Light"
    ]
@@ -192,8 +199,10 @@
   "v8_living Art kalamkari tree of life_backing",
   "v8_living Art kalamkari tree of life_frame",
   "v8_living Art kalamkari tree of life_textile",
-  "v8_living Art block-print kantha panel",
-  "v8_living Art block-print kantha panel frame",
+  "v8_living Art kantha panel",
+  "v8_living Art kantha panel_backing",
+  "v8_living Art kantha panel_frame",
+  "v8_living Art kantha panel_textile",
   "v8_living Arched antique mirror",
   "v8_living Arched antique mirror_frame",
   "v8_living Arched antique mirror_glass"
@@ -202,8 +211,9 @@
   "old sofa Living – Sofa #12 bounds [3.53, 0.4, 0.0]..[4.46, 2.73, 0.88]",
   "sofa: 590 arm pieces slimmed x0.74; overall length 2.204 m",
   "sofa plinth 2.127 x 0.908 x 0.070 m, 45 mm inside the outer upholstery faces, ebonised teak #3a2414; arm lower edge radius 40 mm",
-  "living slider panes: object-level glass copy with IOR 1.06 / specular 0.12 (2 slots) to soften reflections of the lights",
-  "glossy visibility off for point lamps ['Foyer – Light', 'Lamp 1', 'Living – Light'] (their spheres showed as moons in the living slider glass)",
+  "living slider panes: object-level thin-glass copy (IOR 1.2 mixed 0.85 with transparent, 2 slots): reflections of the lights fall to a faint ghost",
+  "glossy visibility off for ['Foyer – Light', 'Lamp 1', 'Living – Light', 'Foyer – Pendant lamp #10 bulb', 'Living – Ceiling pendant dome'] (they showed as moons in the living slider glass / mirror)",
+  "kitchen opal globe (reflected in the living mirror) warmed to 2700 K emission and dimmed 40 % via an object-level copy (2 slots)",
   "COLOUR (client: colour and clash of colours): hero colours rust #a4462a, peacock teal #0f6f74, mustard #d6a31c on the warm base (cream sofa, brick, teak, brass). Rust: kantha cushion, velvet drum pouf, kalamkari madder, rug border, lumbar ink. Teal: dabu cushion, throw, round velvet pouf, rug band. Mustard: lumbar, throw stripes, rug pin-stripe, block-print panel, kalamkari ochre.",
   "PRINTS: the sofa and both poufs are solid velvet. The living room's one patterned hero is the ikat lumbar on v8_cane's barrel lounge chairs (coordinator decision). Accents: 55 cm rust kantha (geometric quilting ridges + raised running stitch), 50 cm teal dabu buti with resist crackle, 35x55 mustard bagru sprig lumbar, teal handloom throw; kalamkari tree of life on the wall.",
   "COORDINATION v8_feature_light (applied after this package): floor lamp removed, the chair corner keeps only table lamp #20; no plant, art or sconce south of y 1.18 on the brick; nothing above 1.5 m in the lantern corner.",
@@ -217,22 +227,22 @@
     4.461
    ],
    "y": [
-    1.18,
-    1.54
+    1.07,
+    1.43
    ],
    "z": [
     1.12,
     1.62
    ]
   },
-  "v8_living Art block-print kantha panel": {
+  "v8_living Art kantha panel": {
    "x": [
-    4.431,
-    4.46
+    4.429,
+    4.461
    ],
    "y": [
-    1.18,
-    1.54
+    1.07,
+    1.43
    ],
    "z": [
     1.685,
@@ -245,8 +255,8 @@
     4.46
    ],
    "y": [
-    1.605,
-    2.363
+    1.495,
+    2.253
    ],
    "z": [
     1.12,
@@ -259,8 +269,8 @@
     4.459
    ],
    "y": [
-    2.428,
-    2.888
+    2.318,
+    2.778
    ],
    "z": [
     1.12,

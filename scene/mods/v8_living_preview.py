@@ -6,13 +6,13 @@ a = sys.argv[1:]; blend, out = a[0], a[1]; spp = int(a[2]) if len(a) > 2 else 64
 os.makedirs(out, exist_ok=True); bpy.ops.wm.open_mainfile(filepath=os.path.abspath(blend)); sc = bpy.context.scene
 V = {   # name: (camera xy, look-at xy, lens mm, shift_y). Eye height 1.5 m, level camera (straight verticals), framing by lens shift.
     'top':          ((2.76, 1.76), (2.76, 1.7601), 'ORTHO', 0.0),
-    'from_foyer':   ((2.30, 5.25), (3.25, 1.20), 24, -0.12),
-    'from_dining':  ((-1.00, 3.35), (4.00, 1.70), 24, -0.14),
+    'from_foyer':   ((2.25, 5.44), (3.25, 1.20), 24, -0.12),
+    'from_dining':  ((-1.00, 3.35), (3.84, 1.27), 24, -0.14, 1.55),
     'sofa':         ((1.45, 1.55), (4.30, 1.85), 26, -0.10),
     'antique_chest':((1.55, 3.80), (3.00, 1.70), 28, -0.30),
-    'lounge_chair': ((3.38, 3.30), (1.50, 1.05), 20, -0.10),
+    'lounge_chair': ((3.64, 3.61), (1.48, 1.52), 26, -0.10),
     'slider_plant': ((2.15, 3.75), (3.80, -0.40), 24, 0.02),
-    'door_lamp':    ((1.45, 1.35), (4.45, 3.45), 24, -0.24),
+    'door_lamp':    ((1.20, 1.18), (4.45, 3.45), 24, -0.24),
 }
 EYE = 1.5
 c = sc.cycles; sc.render.engine = 'CYCLES'; c.device = 'CPU'; c.samples = spp; c.use_adaptive_sampling = True; c.adaptive_threshold = 0.02
@@ -30,9 +30,10 @@ if ceil: ceil.hide_render = False
 cam = bpy.data.objects.new('v8_preview_cam', bpy.data.cameras.new('v8_preview_cam')); sc.collection.objects.link(cam); sc.camera = cam
 cam.data.sensor_width = 36; cam.data.clip_start = 0.05
 hide_top = [o for o in bpy.data.objects if o.name.startswith(('Living – Ceiling pendant', 'Living – track', 'Ceilings'))]
-for name, (xy, txy, lens, shift) in V.items():
+for name, spec in V.items():
+    xy, txy, lens, shift = spec[:4]; eye = spec[4] if len(spec) > 4 else EYE
     if name == 'top': loc, tgt = (xy[0], xy[1], 2.62), (txy[0], txy[1], 0.0)
-    else: loc, tgt = (xy[0], xy[1], EYE), (txy[0], txy[1], EYE)
+    else: loc, tgt = (xy[0], xy[1], eye), (txy[0], txy[1], eye)
     if want and name not in want: continue
     for o in hide_top:
         for ch in [o] + list(o.children_recursive): ch.hide_render = (name == 'top') or (ch.name == 'Ceilings' and False)

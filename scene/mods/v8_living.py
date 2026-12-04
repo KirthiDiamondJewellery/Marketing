@@ -158,8 +158,8 @@ def _motif_image(name, variant, N_=256):
             mask = np.maximum(mask, (np.hypot(wr(xx, cx), wr(yy, cy)) < 0.04).astype(np.float32))
     elif variant == 'kantha':      # hand running stitch: 8 wavy rows, dashes of uneven length and spacing
         for r in range(8):
-            yc = (r + 0.5) / 8 + 0.010 * np.sin(2 * np.pi * (xx * 2 + r * 0.3)) + 0.004 * np.sin(2 * np.pi * (xx * 7 + r))
-            ph = rng.uniform(0, 1); jit = 0.5 + 0.18 * np.sin(2 * np.pi * (xx * 5 + ph)) + 0.08 * np.sin(2 * np.pi * (xx * 13 + 2 * ph))
+            yc = (r + 0.5) / 8 + rng.uniform(-0.01, 0.01) + 0.010 * np.sin(2 * np.pi * (xx * 2 + r * 0.3)) + 0.004 * np.sin(2 * np.pi * (xx * 7 + r))
+            ph = rng.uniform(0, 1); jit = 0.5 + 0.22 * np.sin(2 * np.pi * (xx * 5 + ph)) + 0.10 * np.sin(2 * np.pi * (xx * 13 + 2 * ph))
             on = ((xx * 30 + ph + 0.15 * np.sin(2 * np.pi * xx * 3 + r)) % 1.0) < jit
             mask = np.maximum(mask, ((np.abs(yy - yc) < 0.008) & on).astype(np.float32))
     elif variant == 'sprig':       # bagru buti: small sprig (stem + two leaves + bud) in a half-drop, dots between
@@ -206,12 +206,15 @@ def _mat_print(name, ground_hex, ink_hex, variant, repeat=0.085, kind='cotton', 
     if crackle > 0:                                                             # dabu mud-resist crackle: fine pale veins through the dyed ground
         vo = N('ShaderNodeTexVoronoi'); vo.feature = 'DISTANCE_TO_EDGE'; vo.inputs['Scale'].default_value = 1.0 / 0.018; L(tc.outputs['UV'], vo.inputs['Vector'])
         dn2 = N('ShaderNodeTexNoise'); dn2.inputs['Scale'].default_value = 40.0; L(tc.outputs['UV'], dn2.inputs['Vector'])
-        vin = N('ShaderNodeMapRange'); vin.inputs['From Min'].default_value = 0.0; vin.inputs['From Max'].default_value = 0.035; vin.inputs['To Min'].default_value = crackle; vin.inputs['To Max'].default_value = 0.0; L(vo.outputs['Distance'], vin.inputs['Value'])
+        vin = N('ShaderNodeMapRange'); vin.inputs['From Min'].default_value = 0.0; vin.inputs['From Max'].default_value = 0.05; vin.inputs['To Min'].default_value = crackle; vin.inputs['To Max'].default_value = 0.0; L(vo.outputs['Distance'], vin.inputs['Value'])
         cm = N('ShaderNodeMath'); cm.operation = 'MULTIPLY'; L(vin.outputs[0], cm.inputs[0]); L(dn2.outputs['Fac'], cm.inputs[1])
         cx_ = N('ShaderNodeMix'); cx_.data_type = 'RGBA'; L(cm.outputs[0], cx_.inputs[0]); L(out, cx_.inputs[6]); cx_.inputs[7].default_value = tuple(min(1.0, 1.9 * v + 0.05) for v in _srgb2lin(ground_hex)) + (1,); out = cx_.outputs[2]
     w = N('ShaderNodeTexNoise'); w.inputs['Scale'].default_value = 900.0; w.inputs['Detail'].default_value = 1.0; L(tc.outputs['UV'], w.inputs['Vector'])
+    dd = N('ShaderNodeTexNoise'); dd.inputs['Scale'].default_value = 1.0 / (repeat * 1.5); dd.inputs['Detail'].default_value = 3.0; L(tc.outputs['UV'], dd.inputs['Vector'])
     mr = N('ShaderNodeMapRange'); mr.inputs['To Min'].default_value = 0.9; mr.inputs['To Max'].default_value = 1.05; L(w.outputs['Fac'], mr.inputs['Value'])
-    vm = N('ShaderNodeVectorMath'); vm.operation = 'SCALE'; L(out, vm.inputs[0]); L(mr.outputs[0], vm.inputs['Scale']); L(vm.outputs['Vector'], p.inputs['Base Color'])
+    md = N('ShaderNodeMapRange'); md.inputs['To Min'].default_value = 0.92; md.inputs['To Max'].default_value = 1.08; L(dd.outputs['Fac'], md.inputs['Value'])
+    mm_ = N('ShaderNodeMath'); mm_.operation = 'MULTIPLY'; L(mr.outputs[0], mm_.inputs[0]); L(md.outputs[0], mm_.inputs[1])
+    vm = N('ShaderNodeVectorMath'); vm.operation = 'SCALE'; L(out, vm.inputs[0]); L(mm_.outputs[0], vm.inputs['Scale']); L(vm.outputs['Vector'], p.inputs['Base Color'])
     h = w.outputs['Fac']; dist = 0.001
     p.inputs['Roughness'].default_value = 0.9
     if stitch_bump > 0:                                                         # raised thread (1.5 mm) with sheen, quilting pucker between the rows
@@ -230,7 +233,7 @@ def _mat_teak_antique():
     """old teak #6b4423-#7a4d2a: scan grain luminance re-coloured to the target, per-board tone, AO grime in carving and joints, waxed satin 0.45-0.6"""
     m = bpy.data.materials.get(PFX + 'teak antique')
     if m: return m
-    m = _mat_copy(['Wood trunk', 'Baths teak', 'Wood #8a5a33'], PFX + 'teak antique', fallback=('#74492a', 0.5, 0.0))
+    m = _mat_copy(['Wood trunk', 'Baths teak', 'Wood #8a5a33'], PFX + 'teak antique', fallback=('#7a4a2a', 0.5, 0.0))
     nt = m.node_tree; p = _principled(m); N = nt.nodes.new; L = nt.links.new
     tc = N('ShaderNodeTexCoord')
     src = p.inputs['Base Color'].links[0].from_socket if p.inputs['Base Color'].links else None
@@ -238,16 +241,21 @@ def _mat_teak_antique():
     if src is not None:
         bw = N('ShaderNodeRGBToBW'); L(src, bw.inputs['Color']); L(bw.outputs[0], g.inputs['Value'])
     else: g.inputs['Value'].default_value = 0.4
-    at = N('ShaderNodeAttribute'); at.attribute_name = 'v8_board'; ab = N('ShaderNodeMapRange'); ab.inputs['To Min'].default_value = 0.95; ab.inputs['To Max'].default_value = 1.05; L(at.outputs['Fac'], ab.inputs['Value'])
+    at = N('ShaderNodeAttribute'); at.attribute_name = 'v8_board'; ab = N('ShaderNodeMapRange'); ab.inputs['To Min'].default_value = 0.96; ab.inputs['To Max'].default_value = 1.04; L(at.outputs['Fac'], ab.inputs['Value'])
     ao = N('ShaderNodeAmbientOcclusion'); ao.inputs['Distance'].default_value = 0.03; ao.samples = 8
     ag = N('ShaderNodeMapRange'); ag.inputs['To Min'].default_value = 0.6; ag.inputs['To Max'].default_value = 1.0; L(ao.outputs['AO'], ag.inputs['Value'])
     gm_ = N('ShaderNodeNewGeometry'); ew = N('ShaderNodeMapRange'); ew.inputs['From Min'].default_value = 0.5; ew.inputs['From Max'].default_value = 0.6; ew.inputs['To Min'].default_value = 1.0; ew.inputs['To Max'].default_value = 1.25; L(gm_.outputs['Pointiness'], ew.inputs['Value'])
     nz = N('ShaderNodeTexNoise'); nz.inputs['Scale'].default_value = 6.0; nz.inputs['Detail'].default_value = 3.0; L(tc.outputs['Object'], nz.inputs['Vector'])
     pt = N('ShaderNodeMapRange'); pt.inputs['To Min'].default_value = 0.88; pt.inputs['To Max'].default_value = 1.06; L(nz.outputs['Fac'], pt.inputs['Value'])
     f = g.outputs[0]
-    for s in (ab.outputs[0], ag.outputs[0], pt.outputs[0], ew.outputs[0]):
+    gmap = N('ShaderNodeMapping'); gmap.inputs['Scale'].default_value = (2.0, 160.0, 160.0); L(tc.outputs['Object'], gmap.inputs['Vector'])
+    gn = N('ShaderNodeTexNoise'); gn.inputs['Scale'].default_value = 1.0; gn.inputs['Detail'].default_value = 8.0; gn.inputs['Roughness'].default_value = 0.65; L(gmap.outputs['Vector'], gn.inputs['Vector'])
+    gp = N('ShaderNodeMapRange'); gp.inputs['From Min'].default_value = 0.42; gp.inputs['From Max'].default_value = 0.62; gp.inputs['To Min'].default_value = 0.78; gp.inputs['To Max'].default_value = 1.04; L(gn.outputs['Fac'], gp.inputs['Value'])
+    nrm = N('ShaderNodeNewGeometry'); sz_ = N('ShaderNodeSeparateXYZ'); L(nrm.outputs['Normal'], sz_.inputs['Vector'])
+    up_ = N('ShaderNodeMapRange'); up_.inputs['From Min'].default_value = 0.8; up_.inputs['From Max'].default_value = 1.0; up_.inputs['To Min'].default_value = 1.0; up_.inputs['To Max'].default_value = 0.8; L(sz_.outputs['Z'], up_.inputs['Value'])
+    for s in (ab.outputs[0], ag.outputs[0], pt.outputs[0], ew.outputs[0], gp.outputs[0], up_.outputs[0]):
         mm = N('ShaderNodeMath'); mm.operation = 'MULTIPLY'; L(f, mm.inputs[0]); L(s, mm.inputs[1]); f = mm.outputs[0]
-    vm = N('ShaderNodeVectorMath'); vm.operation = 'SCALE'; vm.inputs[0].default_value = _srgb2lin('#74492a'); L(f, vm.inputs['Scale']); L(vm.outputs['Vector'], p.inputs['Base Color'])
+    vm = N('ShaderNodeVectorMath'); vm.operation = 'SCALE'; vm.inputs[0].default_value = _srgb2lin('#7a4a2a'); L(f, vm.inputs['Scale']); L(vm.outputs['Vector'], p.inputs['Base Color'])
     rn = N('ShaderNodeTexNoise'); rn.inputs['Scale'].default_value = 11.0; rn.inputs['Detail'].default_value = 4.0; L(tc.outputs['Object'], rn.inputs['Vector'])
     rr = N('ShaderNodeMapRange'); rr.inputs['To Min'].default_value = 0.52; rr.inputs['To Max'].default_value = 0.64; L(rn.outputs['Fac'], rr.inputs['Value']); L(rr.outputs[0], p.inputs['Roughness'])
     try: p.inputs['Coat Weight'].default_value = 0.0; p.inputs['Specular IOR Level'].default_value = 0.28
@@ -492,8 +500,8 @@ def build_sofa(center, rotz, width=2.35, depth=1.0, arm_k=0.74):
     # cushions: 60 rust kantha + 50 peacock-teal block print at the +X end, 35x55 mustard lumbar at the -X end; feather-plump, sinking into seat and back
     backs = [c for c in root.children if c.type == 'MESH' and not c.name.endswith('_plinth')]
     bvh = _bvh_local(backs); z_seat = deck + seat_t + dz
-    kantha = _mat_print(PFX + 'kantha rust hand-stitched', '#a4462a', '#efe4d0', 'kantha', repeat=0.20, stitch_bump=1.0)
-    teal = _mat_print(PFX + 'dabu resist peacock teal buti', '#0e6b72', '#e0ab2a', 'buti', repeat=0.08, ink2_hex='#a4462a', crackle=0.55)
+    kantha = _mat_print(PFX + 'kantha rust hand-stitched a8441f', '#a8441f', '#efe4d0', 'kantha', repeat=0.20, stitch_bump=1.0)
+    teal = _mat_print(PFX + 'dabu resist peacock teal buti v2', '#0e6b72', '#e0ab2a', 'buti', repeat=0.08, ink2_hex='#a4462a', crackle=0.9)
     must = _mat_print(PFX + 'bagru sprig mustard', '#d6a31c', '#8f3a20', 'sprig', repeat=0.07, ink2_hex='#3d2a1c')
     specs = [((0.55, 0.55, 0.18), IW / 2 - 0.31, 26, -12, 0.0, 0.016, kantha),
              ((0.50, 0.50, 0.18), IW / 2 - 0.62, 23, -4, 0.0035, 0.012, teal),
@@ -735,7 +743,7 @@ def _tinted_copy(src, new, mul_hex=None, img=None, mapping=None):
         L(mxn.outputs[2], p.inputs['Base Color'])
     return m
 
-def fix_gallery(sofa_cy=1.85, base_z=1.12, gap=0.065, south_edge=1.18, north_limit=3.01):
+def fix_gallery(sofa_cy=1.85, base_z=1.12, gap=0.065, south_edge=1.07, north_limit=2.80):
     """re-hang the brick gallery as one tight group, south edge at y >= 1.30 so the brick behind the driftwood lantern (v8_feature_light,
     shade y 0.54-1.06) stays plain, north edge short of the Bed 3 door lining (3.057).  Bottom line 1.12 m = 17-19 cm clear above the cushion tops.
     south -> north: column [kalamkari tree of life (teak) under a block-print/kantha panel (teak)] | Pichwai in the single gilt frame | arched antique mirror"""
@@ -751,8 +759,8 @@ def fix_gallery(sofa_cy=1.85, base_z=1.12, gap=0.065, south_edge=1.18, north_lim
     h2 = max(0.25, (top - base_z) - h1 - gap)
     a1 = build_panel(PFX + 'Art kalamkari tree of life', _kalamkari_image(PFX + 'kalamkari tree of life'), colw, h1)
     a1.location = (BX - 0.006, cy, base_z + h1 / 2)
-    a2 = decor.make_art(PFX + 'Art block-print kantha panel', width=colw, height=h2, style='textile', frame='teak', seed=2, glass=False)
-    a2.rotation_euler = (0, 0, -math.pi / 2); a2.location = (BX - 0.006, cy, base_z + h1 + gap + h2 / 2)
+    a2 = build_panel(PFX + 'Art kantha panel', _kantha_panel_image(PFX + 'kantha panel stitched'), colw, h2, mat_name=PFX + 'kantha panel cotton')
+    a2.location = (BX - 0.006, cy, base_z + h1 + gap + h2 / 2)
     for a in (a1, a2): _created(a)
     py1 = south_edge + colw
     # --- centre: Pichwai in the gilt frame, scaled 0.85, 50 mm deep, 7 mm off the brick
@@ -883,26 +891,42 @@ def build_pouf(name, kind, center, color):
     vel = _mat_velvet(PFX + 'velvet ' + color.lstrip('#'), color); parts = []
     root = _root(name)
     if kind == 'drum':
-        R, H, e = 0.25, 0.40, 0.03
-        prof = [(0.0, 0.004), (R - e, 0.004)] + [(R - e + e * math.sin(math.pi / 2 * i / 6), e - e * math.cos(math.pi / 2 * i / 6) + 0.004) for i in range(1, 7)]
-        prof += [(R + 0.006 * math.sin(math.pi * t), 0.004 + e + (H - 2 * e - 0.004) * t) for t in (0.25, 0.5, 0.75)]
-        prof += [(R - e + e * math.cos(math.pi / 2 * i / 6), H - e + e * math.sin(math.pi / 2 * i / 6)) for i in range(0, 7)] + [(R * 0.5, H + 0.004), (0.0, H + 0.006)]
+        R, H, e = 0.25, 0.40, 0.018
+        prof = [(0.0, 0.0), (R - e - 0.01, 0.0)] + [(R - e + e * math.sin(math.pi / 2 * i / 6), e - e * math.cos(math.pi / 2 * i / 6)) for i in range(1, 7)]
+        prof += [(R + 0.005 * math.sin(math.pi * t), e + (H - 2 * e) * t) for t in (0.2, 0.4, 0.6, 0.8)]
+        prof += [(R - e + e * math.cos(math.pi / 2 * i / 6), H - e + e * math.sin(math.pi / 2 * i / 6)) for i in range(0, 7)]
+        prof += [(R * 0.75, H + 0.008), (R * 0.4, H + 0.016), (0.0, H + 0.018)]                         # top crowns ~2 cm
         body = _lathe_obj(name + '_body', prof, vel)
         pip = []
-        for z in (0.004 + e * 0.35, H - e * 0.35):
-            _add_torus(pip, R - e * 0.25, 0.0055, (0, 0, z), segs=64, rsegs=8)
+        for z in (e, H - e):                                                                            # self-piped welts on the two seams
+            _add_torus(pip, R + 0.002, 0.0035, (0, 0, z), segs=72, rsegs=8)
         pp = _mesh_obj(name + '_piping', _merge(pip), vel, 60); _parent(root, body, pp)
     else:
         R, H, e = 0.225, 0.34, 0.035
         prof = [(0.0, 0.0), (R - 0.03, 0.0), (R - 0.01, 0.008), (R - 0.002, 0.035), (R + 0.004, H * 0.45), (R, H - e)]
         prof += [(R - e + e * math.cos(math.pi / 2 * i / 6), H - e + e * math.sin(math.pi / 2 * i / 6)) for i in range(1, 7)]
-        prof += [(R * 0.7, H + 0.010), (R * 0.4, H + 0.016), (R * 0.15, H + 0.012), (0.03, H + 0.002), (0.0, H - 0.008)]       # soft crown, button dimple
+        prof += [(R * 0.7, H + 0.012), (R * 0.4, H + 0.019), (R * 0.15, H + 0.017), (0.025, H + 0.010), (0.0, H + 0.006)]       # soft 2 cm crown, shallow tuft
         body = _lathe_obj(name + '_body', prof, vel)
-        pip = []; _add_torus(pip, R - e * 0.3, 0.0055, (0, 0, H - e * 0.3), segs=64, rsegs=8)
-        _add_uvsphere(pip, 0.016, (0, 0, H - 0.004), scale=(1, 1, 0.5), segs=16, rings=8)
+        pip = []; _add_torus(pip, R + 0.002, 0.0035, (0, 0, H - e), segs=72, rsegs=8)
+        _add_uvsphere(pip, 0.018, (0, 0, H + 0.006), scale=(1, 1, 0.28), segs=20, rings=8)                  # fabric-covered tuft, 5 mm proud
         pp = _mesh_obj(name + '_seam', _merge(pip), vel, 60); _parent(root, body, pp)
     root.location = (center[0], center[1], 0.0)
     return root
+
+def _mat_khadi():
+    """khadi / slub-linen lamp shade: warm cream #efe4cf, fibre mottle, strong translucency so it glows warm when lit"""
+    m = bpy.data.materials.get(PFX + 'khadi shade')
+    if m: return m
+    m = bpy.data.materials.new(PFX + 'khadi shade'); m.use_nodes = True; nt = m.node_tree; N = nt.nodes.new; L = nt.links.new; p = _principled(m)
+    tc = N('ShaderNodeTexCoord'); mp = N('ShaderNodeMapping'); mp.inputs['Scale'].default_value = (1.0, 1.0, 14.0); L(tc.outputs['Object'], mp.inputs['Vector'])
+    nz = N('ShaderNodeTexNoise'); nz.inputs['Scale'].default_value = 60.0; nz.inputs['Detail'].default_value = 6.0; L(mp.outputs['Vector'], nz.inputs['Vector'])
+    mr = N('ShaderNodeMapRange'); mr.inputs['To Min'].default_value = 0.88; mr.inputs['To Max'].default_value = 1.05; L(nz.outputs['Fac'], mr.inputs['Value'])
+    vm = N('ShaderNodeVectorMath'); vm.operation = 'SCALE'; vm.inputs[0].default_value = _srgb2lin('#efe4cf'); L(mr.outputs[0], vm.inputs['Scale']); L(vm.outputs['Vector'], p.inputs['Base Color'])
+    p.inputs['Roughness'].default_value = 0.9; p.inputs['Specular IOR Level'].default_value = 0.2
+    tr = N('ShaderNodeBsdfTranslucent'); tr.inputs['Color'].default_value = (*_srgb2lin('#f6dcae'), 1); ms = N('ShaderNodeMixShader'); ms.inputs[0].default_value = 0.45
+    out = next(n for n in nt.nodes if n.type == 'OUTPUT_MATERIAL'); L(p.outputs[0], ms.inputs[1]); L(tr.outputs[0], ms.inputs[2]); L(ms.outputs[0], out.inputs['Surface'])
+    return m
+
 
 def _mat_velvet(name, hexcol):
     """cotton velvet: sheen 0.7, roughness 0.55, no coat, crushed-pile normal (anisotropic-looking noise) and slight tonal shading"""
@@ -912,12 +936,12 @@ def _mat_velvet(name, hexcol):
     tc = N('ShaderNodeTexCoord'); mp = N('ShaderNodeMapping'); mp.inputs['Scale'].default_value = (1.0, 1.0, 6.0); L(tc.outputs['Object'], mp.inputs['Vector'])
     nz = N('ShaderNodeTexNoise'); nz.inputs['Scale'].default_value = 9.0; nz.inputs['Detail'].default_value = 3.0; L(mp.outputs['Vector'], nz.inputs['Vector'])
     fz = N('ShaderNodeTexNoise'); fz.inputs['Scale'].default_value = 700.0; fz.inputs['Detail'].default_value = 1.0; L(tc.outputs['Object'], fz.inputs['Vector'])
-    mr = N('ShaderNodeMapRange'); mr.inputs['To Min'].default_value = 0.85; mr.inputs['To Max'].default_value = 1.08; L(nz.outputs['Fac'], mr.inputs['Value'])
+    mr = N('ShaderNodeMapRange'); mr.inputs['To Min'].default_value = 0.95; mr.inputs['To Max'].default_value = 1.05; L(nz.outputs['Fac'], mr.inputs['Value'])
     vm = N('ShaderNodeVectorMath'); vm.operation = 'SCALE'; vm.inputs[0].default_value = _srgb2lin(hexcol); L(mr.outputs[0], vm.inputs['Scale']); L(vm.outputs['Vector'], p.inputs['Base Color'])
     h = N('ShaderNodeMath'); h.operation = 'MULTIPLY_ADD'; h.inputs[1].default_value = 0.3; L(fz.outputs['Fac'], h.inputs[0]); L(nz.outputs['Fac'], h.inputs[2])
-    b = N('ShaderNodeBump'); b.inputs['Strength'].default_value = 0.35; b.inputs['Distance'].default_value = 0.001; L(h.outputs[0], b.inputs['Height']); L(b.outputs['Normal'], p.inputs['Normal'])
-    p.inputs['Roughness'].default_value = 0.55; p.inputs['Specular IOR Level'].default_value = 0.2
-    p.inputs['Sheen Weight'].default_value = 0.7; p.inputs['Sheen Roughness'].default_value = 0.35; p.inputs['Sheen Tint'].default_value = (*[min(1.0, 0.5 + 0.8 * v) for v in _srgb2lin(hexcol)], 1)
+    b = N('ShaderNodeBump'); b.inputs['Strength'].default_value = 0.3; b.inputs['Distance'].default_value = 0.0015; L(h.outputs[0], b.inputs['Height']); L(b.outputs['Normal'], p.inputs['Normal'])
+    p.inputs['Roughness'].default_value = 0.66; p.inputs['Specular IOR Level'].default_value = 0.15
+    p.inputs['Sheen Weight'].default_value = 0.8; p.inputs['Sheen Roughness'].default_value = 0.4; p.inputs['Sheen Tint'].default_value = (*[0.5 + 0.5 * v for v in _srgb2lin(hexcol)], 1)
     try: p.inputs['Coat Weight'].default_value = 0.0
     except Exception: pass
     return m
@@ -997,11 +1021,57 @@ def _kalamkari_image(name, W=600, H=820):
     lin = np.where(a <= 0.04045, a / 12.92, ((a + 0.055) / 1.055) ** 2.4)
     im = bpy.data.images.new(name, W, H, alpha=False); px = np.ones((H, W, 4), np.float32); px[..., :3] = lin[::-1]
     im.pixels.foreach_set(px.ravel()); im.pack(); return im
-def build_panel(name, img, w, h, frame_w=0.018, depth=0.032, gap=0.012):
+def _kantha_panel_image(name, W=480, H=420):
+    """real kantha: cream cotton ground densely quilted with running-stitch rows, a lotus medallion and corner buds in rust and peacock thread"""
+    im = bpy.data.images.get(name)
+    if im: return im
+    from PIL import Image, ImageDraw, ImageFilter
+    rng = np.random.default_rng(41); S = 2; w, h = W * S, H * S
+    img = Image.new('RGB', (w, h), (234, 224, 200)); d = ImageDraw.Draw(img)
+    rust = (168, 68, 31); pea = (14, 107, 114); och = (196, 140, 40); bg = (205, 190, 160)
+    def stitch_path(pts, col, dash=7, gapl=5, wd=2):
+        acc = 0.0; on = True; seg = []
+        for (x0, y0), (x1, y1) in zip(pts[:-1], pts[1:]):
+            L_ = math.hypot(x1 - x0, y1 - y0); n = max(1, int(L_))
+            for i in range(n):
+                x, y = x0 + (x1 - x0) * i / n, y0 + (y1 - y0) * i / n; acc += L_ / n
+                lim = (dash if on else gapl) * S * rng.uniform(0.7, 1.3)
+                if on: seg.append((x, y))
+                if acc >= lim:
+                    if on and len(seg) > 1: d.line(seg, fill=col, width=wd * S)
+                    seg = []; acc = 0.0; on = not on
+    for y in range(10 * S, h, 9 * S):
+        pts = [(x, y + 2 * S * math.sin(x / (40.0 * S) + y)) for x in range(0, w, 6 * S)]; stitch_path(pts, bg, 5, 4, 1)
+    cx, cy = w / 2, h / 2
+    for r_, col in ((150, rust), (128, pea), (106, rust)):
+        pts = [(cx + r_ * S * math.cos(t), cy + r_ * S * math.sin(t) * 0.8) for t in np.linspace(0, 2 * math.pi, 220)]; stitch_path(pts, col, 6, 4, 2)
+    for k in range(12):
+        a0 = k * math.pi / 6; pts = []
+        for t in np.linspace(-1, 1, 40):
+            rr = (40 + 60 * (1 - t * t)) * S; aa = a0 + 0.22 * t
+            pts.append((cx + rr * math.cos(aa), cy + rr * math.sin(aa) * 0.8))
+        stitch_path(pts, rust if k % 2 else pea, 5, 3, 2)
+    for r_ in range(8, 40, 7):
+        pts = [(cx + r_ * S * math.cos(t), cy + r_ * S * math.sin(t)) for t in np.linspace(0, 2 * math.pi, 90)]; stitch_path(pts, och, 4, 3, 2)
+    for qx, qy in ((0.16, 0.18), (0.84, 0.18), (0.16, 0.82), (0.84, 0.82)):
+        bx, by = qx * w, qy * h
+        for r_, col in ((30, pea), (20, rust), (10, och)):
+            pts = [(bx + r_ * S * math.cos(t), by + r_ * S * math.sin(t)) for t in np.linspace(0, 2 * math.pi, 60)]; stitch_path(pts, col, 4, 3, 2)
+    for inset, col in ((14, rust), (22, pea)):
+        pts = [(inset * S, inset * S), (w - inset * S, inset * S), (w - inset * S, h - inset * S), (inset * S, h - inset * S), (inset * S, inset * S)]; stitch_path(pts, col, 7, 4, 2)
+    img = img.filter(ImageFilter.GaussianBlur(0.6 * S)).resize((W, H), Image.LANCZOS)
+    a = np.asarray(img).astype(np.float32) / 255.0; yy, xx = np.mgrid[0:H, 0:W]
+    a *= (0.95 + 0.03 * np.sin(yy * 2.1) ** 2)[..., None].astype(np.float32)
+    lin = np.where(a <= 0.04045, a / 12.92, ((a + 0.055) / 1.055) ** 2.4)
+    im = bpy.data.images.new(name, W, H, alpha=False); px = np.ones((H, W, 4), np.float32); px[..., :3] = lin[::-1]
+    im.pixels.foreach_set(px.ravel()); im.pack(); return im
+
+
+def build_panel(name, img, w, h, frame_w=0.018, depth=0.032, gap=0.012, mat_name=None):
     """textile panel in a slim teak FLOAT frame: the cloth sits on a dark backing board with a 12 mm shadow gap to the frame; facing -X, wall at +X"""
-    m = bpy.data.materials.get(PFX + 'kalamkari cotton')
+    mat_name = mat_name or (PFX + 'kalamkari cotton'); m = bpy.data.materials.get(mat_name)
     if m is None:
-        m = bpy.data.materials.new(PFX + 'kalamkari cotton'); m.use_nodes = True; nt = m.node_tree; N = nt.nodes.new; L = nt.links.new; p = _principled(m)
+        m = bpy.data.materials.new(mat_name); m.use_nodes = True; nt = m.node_tree; N = nt.nodes.new; L = nt.links.new; p = _principled(m)
         t = N('ShaderNodeTexImage'); t.image = img; L(t.outputs['Color'], p.inputs['Base Color']); p.inputs['Roughness'].default_value = 0.9
         bw = N('ShaderNodeRGBToBW'); L(t.outputs['Color'], bw.inputs['Color'])
         w_ = N('ShaderNodeTexNoise'); w_.inputs['Scale'].default_value = 1200.0; tc = N('ShaderNodeTexCoord'); L(tc.outputs['Object'], w_.inputs['Vector'])
@@ -1046,9 +1116,9 @@ LAYOUT = dict(
     plant=(4.13, 0.70),                              # bird of paradise beside the sofa's south end
     plant_box=(3.80, 0.47, 4.43, 0.94),              # its foliage stays inside this plan box: off the slider approach (y>=0.46), 9 cm off the sofa arm, off the brick
     side19=(1.31, 1.60),                             # teak side table + clay table lamp between the two chairs: the corner's one light
-    pouf23=(2.80, 2.64),                             # madder-rust velvet drum pouf at the chest's north end
+    pouf23=(2.80, 2.735),                             # madder-rust velvet drum pouf at the chest's north end
     pouf24=(2.86, 0.98),                             # teal pouf beside the planter's chair, clear of the chest
-    rug11=(2.84, 1.87),
+    rug11=(2.59, 1.87),
     arm13=(1.904, 2.52, math.radians(-19)),          # cane armchair: north, turned toward the chest
     foyer_plant=(3.05, 4.17, 0.55),                  # Foyer plant: beside the green wall, south of the entrance door's swing, out of the living corridor
 )
@@ -1117,6 +1187,22 @@ def apply(layout=None):
         if l20 is not None:
             mn2, mx2 = _hbounds(t19); _move_xy(l20, *lay['side19'], 'with its side table', z=mx2.z + 0.0005, lights=[L2])
     _safe('side table + lamp', side_table)
+    def lamp_restyle():
+        l20 = _find('Living – Table lamp #20', None)
+        if l20 is None: return
+        br = _mat_brass(); kh = _mat_khadi(); n = 0
+        for c in _family(l20):
+            for ms in getattr(c, 'material_slots', []):
+                nm_ = ms.material.name.lower() if ms.material else ''
+                if 'ceramic' in nm_: ms.link = 'OBJECT'; ms.material = br; n += 1
+                elif 'shade' in nm_: ms.link = 'OBJECT'; ms.material = kh; n += 1
+        mn, mx = _hbounds(l20); L2 = _near_light(((mn.x + mx.x) / 2, (mn.y + mx.y) / 2, 0.93), 0.5)
+        if L2 is not None:
+            L2.data.color = (1.0, 0.66, 0.36); L2.data.energy = 30.0
+            try: L2.data.use_temperature = True; L2.data.temperature = 2700
+            except Exception: pass
+        LOG['moved'].append(dict(name=l20.name, why=f'blush ceramic base -> antique-brass gourd, white drum -> khadi shade with warm translucency ({n} slots, object-level); lamp 2700 K, 30 W', lights=[L2.name] if L2 else []))
+    _safe('table lamp restyle', lamp_restyle)
     def floor_lamp():
         l21 = _find('Living – Floor lamp #21', None)
         if l21 is None: return
@@ -1141,7 +1227,7 @@ def apply(layout=None):
         a13 = _find('Living – Armchair #13', None)
         if a13 is not None: _move_xy(a13, lay['arm13'][0], lay['arm13'][1], 'moved north and turned toward the chest: >= 25 cm from the lounge chair', rot=lay['arm13'][2])
     _safe('armchair #13', arm13)
-    for nm, kind, col_, key, why in (('Living – Pouf #23', 'drum', '#8a3b22', 'pouf23', 'pumpkin mesh x3 in one sightline (review r3): solid madder-rust velvet drum pouf 50 x 40 with self piping'),
+    for nm, kind, col_, key, why in (('Living – Pouf #23', 'drum', '#8a2e1a', 'pouf23', 'pumpkin mesh x3 in one sightline (review r3): solid madder-rust velvet drum pouf 50 x 40 with self piping'),
                                      ('Living – Pouf #24', 'bun', '#0e5f6a', 'pouf24', 'pumpkin mesh x3 in one sightline (review r3): low round peacock-teal velvet pouf 45 x 34, piped top seam, soft crown, covered button')):
         _swap('pouf ' + kind, _find(nm, None), lambda kind=kind, col_=col_, key=key: build_pouf(PFX + ('Pouf drum madder velvet' if kind == 'drum' else 'Pouf round teal velvet'), kind, lay[key], col_), why)
     # --- 5. pendant over the sandook, in antique brass
@@ -1162,24 +1248,45 @@ def apply(layout=None):
     def glass():
         gm = None; ng = 0
         for o in bpy.data.objects:
-            if o.type == 'MESH' and o.name.startswith('Sliding door Living – Deck') and 'panel' in o.name:
+            if o.type == 'MESH' and 'Sliding door Living – Deck' in o.name and 'panel' in o.name:        # v5 name or the v8_wallfix rebuild
                 for ms in o.material_slots:
                     if ms.material and 'glass' in ms.material.name.lower() and 'gasket' not in ms.material.name.lower():
                         if gm is None:
                             gm = ms.material.copy(); gm.name = PFX + 'slider glass low-reflect'
                             pg = next((n for n in gm.node_tree.nodes if n.type == 'BSDF_PRINCIPLED'), None)
                             if pg is not None:
-                                if 'IOR' in pg.inputs: pg.inputs['IOR'].default_value = 1.06
-                                if 'Specular IOR Level' in pg.inputs: pg.inputs['Specular IOR Level'].default_value = 0.12
+                                if 'IOR' in pg.inputs: pg.inputs['IOR'].default_value = 1.2
+                                if 'Specular IOR Level' in pg.inputs: pg.inputs['Specular IOR Level'].default_value = 0.5
+                            out_ = next((n for n in gm.node_tree.nodes if n.type == 'OUTPUT_MATERIAL' and n.inputs['Surface'].links), None)
+                            if out_ is not None:                                # thin glass: 85 % pass-through, so reflections cap at ~0.08
+                                src_ = out_.inputs['Surface'].links[0].from_socket; tp = gm.node_tree.nodes.new('ShaderNodeBsdfTransparent'); mx_ = gm.node_tree.nodes.new('ShaderNodeMixShader')
+                                mx_.inputs[0].default_value = 0.85; gm.node_tree.links.new(src_, mx_.inputs[1]); gm.node_tree.links.new(tp.outputs[0], mx_.inputs[2]); gm.node_tree.links.new(mx_.outputs[0], out_.inputs['Surface'])
                         ms.link = 'OBJECT'; ms.material = gm; ng += 1
-        if ng: LOG['notes'].append(f'living slider panes: object-level glass copy with IOR 1.06 / specular 0.12 ({ng} slots) to soften reflections of the lights')
+        if ng: LOG['notes'].append(f'living slider panes: object-level thin-glass copy (IOR 1.2 mixed 0.85 with transparent, {ng} slots): reflections of the lights fall to a faint ghost')
         hid = []
         for nm in ('Foyer – Light', 'Lamp 1', 'Living – Light'):
             o = bpy.data.objects.get(nm)
             if o is not None and o.type == 'LIGHT':
                 try: o.visible_glossy = False; hid.append(nm)
                 except Exception: pass
-        if hid: LOG['notes'].append(f'glossy visibility off for point lamps {hid} (their spheres showed as moons in the living slider glass)')
+        for o in bpy.data.objects:                                              # glowing shades / bulbs that ghosted in the glass and the mirror
+            if o.type == 'MESH' and ((o.name.startswith('Living – Ceiling pendant') and ('dome' in o.name or 'shade' in o.name)) or o.name.startswith('Foyer – Pendant lamp #10 bulb')):
+                try: o.visible_glossy = False; hid.append(o.name)
+                except Exception: pass
+        if hid: LOG['notes'].append(f'glossy visibility off for {hid} (they showed as moons in the living slider glass / mirror)')
+        warm = None; nw = 0
+        for o in bpy.data.objects:
+            if o.type == 'MESH' and o.name.startswith('Kitchen – globe pendant') and 'globe' in o.name:
+                for ms in o.material_slots:
+                    if ms.material and 'opal' in ms.material.name.lower():
+                        if warm is None:
+                            warm = ms.material.copy(); warm.name = PFX + 'opal globe warm 2700K'
+                            for n in warm.node_tree.nodes:
+                                if n.type == 'EMISSION': n.inputs['Color'].default_value = (1.0, 0.70, 0.42, 1); n.inputs['Strength'].default_value *= 0.6
+                                if n.type == 'BSDF_PRINCIPLED' and 'Emission Color' in n.inputs:
+                                    n.inputs['Emission Color'].default_value = (1.0, 0.70, 0.42, 1); n.inputs['Emission Strength'].default_value *= 0.6
+                        ms.link = 'OBJECT'; ms.material = warm; nw += 1
+        if nw: LOG['notes'].append(f'kitchen opal globe (reflected in the living mirror) warmed to 2700 K emission and dimmed 40 % via an object-level copy ({nw} slots)')
     _safe('slider glass / glossy lamps', glass)
     def foyer_plant():
         fp = _find('Foyer – Plant #9', None)

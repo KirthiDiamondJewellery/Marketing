@@ -25,7 +25,9 @@ for o in roots:
     lo, hi = hb(o)
     if lo is None: continue
     if hi[0] > 0.6 and lo[0] < 5.0 and hi[1] > -1.0 and lo[1] < 4.5: others.append((o, lo, hi))
-walls = bvh_of(fam(bpy.data.objects['Walls']))[0]; opens = bvh_of(fam(bpy.data.objects['Openings']))[0]
+walls = bvh_of(fam(bpy.data.objects['Walls']))[0]
+_op = (fam(bpy.data.objects['Openings']) if bpy.data.objects.get('Openings') else []) + [x for o in bpy.data.objects if o.parent is None and o.name.startswith('v8_wallfix ') for x in fam(o)]
+opens = bvh_of(_op)[0]                                                          # v5 openings + the v8_wallfix rebuilds
 B = {}
 for n in mine: B[n] = bvh_of(fam(bpy.data.objects[n]))
 ok = True
