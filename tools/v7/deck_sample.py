@@ -10,7 +10,7 @@ src = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'deck_previe
 VIEWS = eval(src[src.index('VIEWS = {') + 8: src.index('\n}\n') + 2])
 import json
 _g = os.path.join(pdir, 'grade.json'); G = json.load(open(_g)) if os.path.exists(_g) else {}
-WB = {v: (f"{G[v]['wb']:.0f} K, R-B {G[v]['neutral_RB']:+.0f}" if v in G else ('3500 K' if v.endswith('_dusk') else '5000 K')) for v in VIEWS}
+WB = {v: (f"{G[v]['wb']:.0f} K, R-B {G[v]['neutral_RB']:+.0f}, teak h {G[v].get('teak_hue', float('nan')):.0f}" if v in G else ('3500 K' if v.endswith('_dusk') else '5000 K')) for v in VIEWS}
 bpy.ops.wm.open_mainfile(filepath=blend); sc = bpy.context.scene; dg = bpy.context.evaluated_depsgraph_get()
 W_, H_ = 1280, 800
 S = [  # view, label, object-name substring, target
@@ -31,7 +31,11 @@ S = [  # view, label, object-name substring, target
     ('deck_outward', 'armchair seats', 'Armchair&cotton teal', 'teal cotton #1d6b68'),
     ('deck_outward', 'planting', 'Planter bed grasses', 'greens #24331c-#8f8a52'),
     ('deck_outward', 'armchair frames', 'Armchair&V7 deck old teak', 'V7 deck old teak #6b4428-#8a5a30'),
-    ('deck_outward', 'column jasmine leaves', 'Column jasmine leaves', '#24401f'),
+    ('deck_column', 'column lime render', 'structural column', 'V7 deck lime plaster #ece3d3'),
+    ('deck_column', 'column jasmine leaves', 'Column jasmine leaves', '#24401f'),
+    ('deck_column', 'brass cable trellis', 'Column trellis', 'Antique brass'),
+    ('deck_column', 'planter bed / coping teak', 'Planter&V7 deck old teak', 'V7 deck old teak #6b4428-#8a5a30'),
+    ('deck_outward', 'jhoola frame', 'Jhoola swing&V7 deck old teak', 'V7 deck old teak #6b4428-#8a5a30'),
     ('deck_bar_seat', 'return worktop', 'Bar counter top', 'Terrazzo worktop #e4dccb'),
     ('deck_bar_hero_dusk', 'deck boards under the return lip LED', 'Floor Deck', 'deck timber, 2700 K pool'),
 ]
