@@ -43,7 +43,7 @@ c.max_bounces=8; c.diffuse_bounces=4; c.glossy_bounces=4; c.transmission_bounces
 sc.render.resolution_x, sc.render.resolution_y, sc.render.resolution_percentage = 1280, 800, 100
 sc.render.use_persistent_data=True; sc.render.image_settings.file_format='JPEG'; sc.render.image_settings.quality=90
 cam=sc.camera
-DAYLIGHT={'bed2_desk_walkway','bed2_wide','family_curtain_end','west_balcony_frangipani','living_curtain_end','master_balustrade'}
+DAYLIGHT={'bed3_from_entry','bed2_desk_walkway','bed2_wide','family_curtain_end','west_balcony_frangipani','living_curtain_end','master_balustrade'}
 for n,(eye,tgt,lens,shift) in SHOTS.items():
     if want and n not in want: continue
     p=os.path.join(out,n+'.jpg')

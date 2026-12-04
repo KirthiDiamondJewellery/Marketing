@@ -1247,7 +1247,7 @@ def r4_fixes():
                 'review r3: paisley on ONE plane flush with the pier face, corner to corner (one object, no seam), ends on the same line as the teak panel')
     # Bed 3: richer rani cotton, lamps lit
     if get('Bedroom 3 – Bed #140'):
-        _set_mix_b('Bedroom 3 – Bed #140 cover', '#b8306e', 1.85)
+        _set_mix_b('Bedroom 3 – Bed #140 cover', '#9e2258', 1.15)
         m = bpy.data.materials.get('Bedroom 3 – Bed #140 cover'); pr = next((n for n in m.node_tree.nodes if n.type == 'BSDF_PRINCIPLED'), None) if m else None
         if pr: pr.inputs['Sheen Weight'].default_value = 0.35
     for n in ('Bedroom 3 – Nightstand #141 lamp', 'Bedroom 3 – Nightstand #142 lamp'):
