@@ -202,5 +202,79 @@
     "pixels": 180
    }
   }
+ },
+ "04_bedroom_1.jpg": {
+  "room": "Bedroom 1",
+  "rect": [
+   -7.869,
+   -0.283,
+   -3.569,
+   3.067
+  ],
+  "cam": [
+   -7.569,
+   0.017,
+   1.5
+  ],
+  "yaw_deg": 37.3,
+  "lens": 20.0,
+  "wb": 3000.0,
+  "exposure_ev": 0.1,
+  "grade": {
+   "wb": 3000.0,
+   "ev": 0.0,
+   "test": "lowest warm step",
+   "neutral_source": "plaster walls / ceilings",
+   "neutral_px": 1575,
+   "teal_fraction": 0.0,
+   "candidates": {
+    "3000": {
+     "rb": 8.0,
+     "luma": 143.0,
+     "teal_hue": null
+    },
+    "3250": {
+     "rb": 20.0,
+     "luma": 142.3,
+     "teal_hue": null
+    },
+    "3500": {
+     "rb": 31.0,
+     "luma": 141.8,
+     "teal_hue": null
+    },
+    "3800": {
+     "rb": 42.0,
+     "luma": 141.2,
+     "teal_hue": null
+    },
+    "4200": {
+     "rb": 56.0,
+     "luma": 140.6,
+     "teal_hue": null
+    },
+    "5000": {
+     "rb": 75.0,
+     "luma": 139.5,
+     "teal_hue": null
+    }
+   }
+  },
+  "spp": 48,
+  "seconds": 359.6,
+  "samples": {
+   "v8_nursery old teak": {
+    "target_albedo": "#7a4f2c",
+    "sampled_render": "#744b3c",
+    "hue_deg": 16.1,
+    "pixels": 40
+   },
+   "Door teak": {
+    "target_albedo": "#7a4f2c",
+    "sampled_render": "#88615c",
+    "hue_deg": 6.8,
+    "pixels": 632
+   }
+  }
  }
 }
