@@ -25,6 +25,10 @@ What it does (design: renders/v8-previews/cane/SPEC.md, fit check: DINING_CHAIR_
      antique-brass bead; its satin brass becomes 'Antique brass'.
   4. Every other cane / rattan / wicker / seagrass item gets an object-level material swap, except the two places where cane stays:
      Master Bedroom (cane-front nightstands + chik blinds) and the West Balcony chairs (outdoor).
+  5. Where the cane/wicker is MODELLED (lattice strands in armchairs #84 / #133 and balcony chair #215, the woven walk-in baskets), the
+     original mesh is hidden (kept in the file, tagged 'v8_cane_solid') and a solid replacement is built: a PCA-fitted upholstered or teak
+     panel per lattice panel, seated in the same frame rebate; sewn indigo linen bins with a closed lid.  Bedroom 1 armchair #84 is nudged
+     30 cm south because in the base scene its arm ran into nightstand #78.
 """
 import bpy, bmesh, math, os, sys, json
 import numpy as np
@@ -130,12 +134,17 @@ def ring_sweep(bm, rings, cap=True, uv=None, closed_path=False):
         for k in range(m):
             k1 = (k + 1) % m
             f = bm.faces.new((a[k], a[k1], b[k1], b[k])); faces.append((f, i, k))
+    caps = []
     if cap and not closed_path:
         for ring in (V[0], V[-1]):
-            try: bm.faces.new(ring)
+            try: caps.append(bm.faces.new(ring))
             except ValueError: pass
     if uv:
         lay = bm.loops.layers.uv.verify(); n = len(rings)
+        for f in caps:                                              # planar UV on the end caps, metres (avoids one-texel smear)
+            c = f.calc_center_median(); nrm = f.normal.normalized()
+            e1 = (f.verts[0].co - c); e1 -= nrm * e1.dot(nrm); e1.normalize(); e2 = nrm.cross(e1)
+            for l in f.loops: d = l.vert.co - c; l[lay].uv = (0.5 + d.dot(e1), 0.5 + d.dot(e2))
         for f, i, k in faces:
             i1 = i + 1
             uvs = [(U[i % n], P[k]), (U[i % n], P[k + 1]), (U[i1 % n] if i1 < n else U[-1], P[k + 1]), (U[i1 % n] if i1 < n else U[-1], P[k])]
@@ -264,22 +273,38 @@ def _img(name, rgb, size_m, save=True):
 
 def _hex01(h): h = h.lstrip('#'); return np.array([int(h[i:i + 2], 16) / 255 for i in (0, 2, 4)], np.float32)
 
+def _band_noise(N, kmin, beta, seed, aniso):
+    """power-law noise with the lowest bands removed -> many medium motifs rather than one large cloud; tileable"""
+    rng = np.random.default_rng(seed)
+    kx = np.fft.fftfreq(N)[None, :] * N / aniso[0]; ky = np.fft.fftfreq(N)[:, None] * N / aniso[1]
+    k = np.sqrt(kx ** 2 + ky ** 2); k[0, 0] = 1
+    spec = (rng.normal(size=(N, N)) + 1j * rng.normal(size=(N, N))) / k ** (beta / 2)
+    spec *= 1 - np.exp(-(k / kmin) ** 4)
+    f = np.real(np.fft.ifft2(spec)); f -= f.min(); f /= f.max(); return f
+
 def jacquard_image(N=1024, size_m=0.32):
-    """cream chenille with abstract black + ochre-gold brush-stroke patches (the client chair's back fabric), seamless, 3.5 mm ribs"""
-    blob = _fft_noise(N, 3.0, 11); blob2 = _fft_noise(N, 2.4, 12)
-    streak = _fft_noise(N, 2.2, 23, aniso=(5.0, 0.6)); fine = _fft_noise(N, 1.4, 37)
+    """cream chenille with ochre-gold motifs drawn in a broken black brush contour (the client chair's back fabric).
+    Motifs 3-9 cm, flowing along the pad, ~16 % gold / ~10 % black, 3.5 mm vertical ribs. Seamless 32 cm repeat."""
+    px_mm = size_m * 1000 / N
+    blob = _band_noise(N, 2.6, 4.0, 11, (0.7, 1.4)); iso = _band_noise(N, 3.0, 4.0, 53, (0.7, 1.6))
+    hair = _fft_noise(N, 1.8, 41, aniso=(6.0, 0.5)); fine = _fft_noise(N, 1.6, 37)
+    e = blob + 0.02 * (hair - 0.5); t = np.quantile(e, 0.835)
+    gy, gx = np.gradient(np.pad(e, 1, mode='wrap')); gm = np.hypot(gx, gy)[1:-1, 1:-1] + 1e-9
+    d_mm = (e - t) / gm * px_mm                                   # signed distance to the motif edge in mm
+    gold = d_mm > 0
+    edge = (np.abs(d_mm) < 0.8 + 1.0 * hair) & (hair > 0.40)     # 2-4 mm broken black contour
+    gy2, gx2 = np.gradient(np.pad(iso, 1, mode='wrap')); g2 = np.hypot(gx2, gy2)[1:-1, 1:-1] + 1e-9
+    s4 = (iso * 4) % 1.0; dist2 = np.minimum(s4, 1 - s4) / 4 / g2 * px_mm
+    stroke = gold & (d_mm > 4) & (dist2 < 0.7 + 0.8 * hair) & (hair > 0.5)   # a few inner veins
+    black = edge | stroke
+    fleck = (~gold) & (~black) & (fine > 0.90) & (d_mm > -8)
     ribs = 0.5 + 0.5 * np.sin(2 * np.pi * np.arange(N)[None, :] / (N * 0.0035 / size_m) + 6 * fine)
-    e = 0.6 * blob + 0.4 * blob2 + 0.22 * (streak - 0.5) + 0.12 * (fine - 0.5)
-    q = np.quantile(e, [0.55, 0.70, 0.80])
-    black = ((e > q[2]) & (streak > 0.42)) | ((e > q[1]) & (streak > 0.62))
-    gold = (~black) & (e > q[0]) & (streak + 0.3 * fine > 0.5)
-    fleck = (~black) & (~gold) & (e > q[0] - 0.03) & (fine > 0.78)
-    cream = _hex01('#ECE5D3'); cream2 = _hex01('#D9CFB8'); ink = _hex01('#1E1912'); og = _hex01('#B8882C'); og2 = _hex01('#D9B158')
-    rgb = cream * (1 - 0.14 * (1 - ribs[..., None])) + (cream2 - cream) * (0.6 * (streak[..., None] - 0.5))
+    cream = _hex01('#EEE7D6'); cream2 = _hex01('#DCD2BC'); ink = _hex01('#17130E'); og = _hex01('#B98A2E'); og2 = _hex01('#DDB862')
+    rgb = cream * (1 - 0.13 * (1 - ribs[..., None])) + (cream2 - cream) * (0.5 * (hair[..., None] - 0.5))
     g = og + (og2 - og) * fine[..., None]
-    rgb = np.where(gold[..., None], g * (0.85 + 0.15 * ribs[..., None]), rgb)
+    rgb = np.where(gold[..., None], g * (0.86 + 0.14 * ribs[..., None]), rgb)
     rgb = np.where(black[..., None], ink * (0.8 + 0.4 * ribs[..., None]), rgb)
-    rgb = np.where(fleck[..., None], ink * 1.3, rgb)
+    rgb = np.where(fleck[..., None], ink * 1.4, rgb)
     return _img(PFX + 'jacquard cream-black-ochre 32cm', rgb.astype(np.float32), size_m)
 
 def ikat_image(N=512, size_m=0.18):
@@ -413,6 +438,29 @@ def m_simple(key, hexcol, rough=0.6, **kw):
         nt = m.node_tree; tc = nt.nodes.new('ShaderNodeTexCoord'); n = nt.nodes.new('ShaderNodeTexNoise'); n.inputs['Scale'].default_value = 600
         b = nt.nodes.new('ShaderNodeBump'); b.inputs['Strength'].default_value = 0.15; b.inputs['Distance'].default_value = 0.0006
         nt.links.new(tc.outputs['Object'], n.inputs['Vector']); nt.links.new(n.outputs['Fac'], b.inputs['Height']); nt.links.new(b.outputs['Normal'], p.inputs['Normal'])
+    return m
+
+def m_linen(key, hexcol, scale=3.694):
+    """woven linen using the scene's packed rough_linen maps (UV in metres), tinted; falls back to m_simple"""
+    dif = bpy.data.images.get('rough_linen_diff_2k.jpg'); nor = bpy.data.images.get('rough_linen_nor_gl_2k.jpg'); rgh = bpy.data.images.get('rough_linen_rough_2k.jpg')
+    if not dif: return m_simple(key, hexcol, 0.9, Sheen_Weight=0.25)
+    m, new = _new_mat(f'{PFX}{key}')
+    if not new: return m
+    nt = m.node_tree; N = nt.nodes.new; L = nt.links.new; p = _P(m)
+    _set(p, Roughness=0.9, Sheen_Weight=0.25, Sheen_Roughness=0.6, Sheen_Tint=(*[min(1, c * 2.2) for c in lin(hexcol)], 1), Specular_IOR_Level=0.22)
+    tc = N('ShaderNodeTexCoord'); mp = N('ShaderNodeMapping'); mp.inputs['Scale'].default_value = (scale, scale, 1); L(tc.outputs['UV'], mp.inputs['Vector'])
+    t = N('ShaderNodeTexImage'); t.image = dif; L(mp.outputs['Vector'], t.inputs['Vector'])
+    bw = N('ShaderNodeRGBToBW'); L(t.outputs['Color'], bw.inputs['Color'])
+    mr = N('ShaderNodeMapRange'); mr.inputs['To Min'].default_value = 0.72; mr.inputs['To Max'].default_value = 1.25; L(bw.outputs['Val'], mr.inputs['Value'])
+    vm = N('ShaderNodeVectorMath'); vm.operation = 'SCALE'; vm.inputs[0].default_value = lin(hexcol)[:3]; L(mr.outputs['Result'], vm.inputs['Scale'])
+    L(vm.outputs['Vector'], p.inputs['Base Color'])
+    if nor:
+        tn = N('ShaderNodeTexImage'); tn.image = nor; tn.image.colorspace_settings.name = 'Non-Color'; L(mp.outputs['Vector'], tn.inputs['Vector'])
+        nm = N('ShaderNodeNormalMap'); nm.inputs['Strength'].default_value = 1.4; L(tn.outputs['Color'], nm.inputs['Color']); L(nm.outputs['Normal'], p.inputs['Normal'])
+    if rgh:
+        tr = N('ShaderNodeTexImage'); tr.image = rgh; tr.image.colorspace_settings.name = 'Non-Color'; L(mp.outputs['Vector'], tr.inputs['Vector'])
+        rr = N('ShaderNodeMapRange'); rr.inputs['To Min'].default_value = 0.82; rr.inputs['To Max'].default_value = 0.97
+        L(tr.outputs['Color'], rr.inputs['Value']); L(rr.outputs['Result'], p.inputs['Roughness'])
     return m
 
 def m_paper():
@@ -856,7 +904,7 @@ SWAP = [  # (object name prefix, room note, new material key, why)
     ('Bedroom 1 – Bed', 'bed1', 'linen_sage', 'cane-webbing headboard panel -> upholstered sage linen'),
     ('Bedroom 3 – Bed', 'bed3', 'linen_terracotta', 'cane-webbing headboard panel -> upholstered terracotta linen'),
     ('Master Balcony – Chair', 'master balcony', 'wood', 'cane seat/back -> solid oiled teak slats look'),
-    ('Master Walk-in – basket', 'walk-in', 'linen_bin', 'wicker baskets -> stitched oatmeal linen bins'),
+    ('Master Walk-in – basket', 'walk-in', 'linen_bin', 'wicker baskets -> sewn indigo linen bins'),
     ('Powder Room – marble vanity', 'powder', 'terracotta', 'seagrass basket -> unglazed terracotta pot'),
     ('', 'any pendant / unit', 'paper', 'cane lamp weave -> khadi paper shade, cane rim -> antique brass'),
 ]
@@ -864,7 +912,7 @@ SWAP = [  # (object name prefix, room note, new material key, why)
 def do_swaps(M):
     extra = dict(wood=M['wood'], velvet_rust=m_velvet('rust', '#9C3D22'), linen_cream=m_boucle('cream', '#E9E1D3'),
                  linen_sage=m_simple('linen sage 9caf94', '#9CAF94', 0.85, Sheen_Weight=0.3), linen_terracotta=m_simple('linen terracotta b4622d', '#B4622D', 0.85, Sheen_Weight=0.3),
-                 linen_bin=m_simple('linen bin oatmeal d8ccb4', '#D8CCB4', 0.9, Sheen_Weight=0.25), terracotta=m_simple('unglazed terracotta b5603a', '#B5603A', 0.92),
+                 linen_bin=m_linen('linen bin indigo 33466b', '#33466B'), terracotta=m_simple('unglazed terracotta b5603a', '#B5603A', 0.92),
                  paper=m_paper(), brass=M['brass'])
     for o in bpy.data.objects:
         if o.type != 'MESH' or o.name.startswith(PFX): continue
@@ -887,12 +935,148 @@ def do_swaps(M):
                 else: key, why = 'linen_bin', 'woven -> linen'
             s.link = 'OBJECT'; s.material = extra[key]
             LOG['material_swaps'].append(dict(object=o.name, root=r.name, old=mn, new=extra[key].name, why=why))
+    return extra
+
+# ------------------------------------------------------------------------------------------------ geometry behind the swaps
+# Some cane is MODELLED (lattice strands, woven basket walls), so a material swap alone still reads as cane.  Those meshes are hidden
+# and a solid replacement is built in their place: an upholstered / solid panel per lattice panel, a sewn linen bin per basket.
+SOLID_KEY = 'v8_cane_solid'
+
+def _islands(me):
+    bm = bmesh.new(); bm.from_mesh(me); bm.verts.ensure_lookup_table(); seen = set(); out = []
+    for v in bm.verts:
+        if v.index in seen: continue
+        st = [v]; comp = []; seen.add(v.index)
+        while st:
+            x = st.pop(); comp.append(x.index)
+            for e in x.link_edges:
+                y = e.other_vert(x)
+                if y.index not in seen: seen.add(y.index); st.append(y)
+        out.append(comp)
+    co = np.array([v.co[:] for v in bm.verts]); bm.free(); return out, co
+
+def _panel_frames(co, isl, min_diag=0.22):
+    """the lattice's panels = islands with a large bbox (their rims), deduped; returns [(centre, axes(3x3 rows), half-extents)]"""
+    boxes = []
+    for c in isl:
+        p = co[c]; lo, hi = p.min(0), p.max(0)
+        if np.linalg.norm(hi - lo) >= min_diag: boxes.append((lo, hi))
+    boxes.sort(key=lambda b: -np.prod(np.maximum(b[1] - b[0], 1e-3)))
+    keep = []
+    for lo, hi in boxes:
+        if any(np.all(lo >= l - 0.01) and np.all(hi <= h + 0.01) for l, h in keep): continue
+        keep.append((lo, hi))
+    frames = []
+    for lo, hi in keep:
+        m = np.all((co >= lo - 0.005) & (co <= hi + 0.005), axis=1); p = co[m]; c = p.mean(0)
+        _, _, vt = np.linalg.svd(p - c, full_matrices=False)          # rows: principal axes, last = panel normal
+        q = (p - c) @ vt.T; a, b = q.min(0), q.max(0); c = c + vt.T @ ((a + b) / 2)
+        frames.append((c, vt, (b - a) / 2))
+    return frames
+
+def _solid_panels(o, mat, upholstered):
+    me = o.data; isl, co = _islands(me); bm = bmesh.new()
+    for c, ax, he in _panel_frames(co, isl):
+        t = min(max(he[2], 0.006), 0.016) if upholstered else min(max(he[2], 0.005), 0.010)   # half thickness
+        sx, sy = he[0] - 0.004, he[1] - 0.004                                                # 4 mm inside the rim rails
+        b = rbox_bm((2 * sx, 2 * sy, 2 * t), (0, 0, 0), bevel=(0.009 if upholstered else 0.003), segs=(4 if upholstered else 2), axis=1)
+        R = Matrix([list(ax[0]), list(ax[1]), list(ax[2])]).transposed().to_4x4(); R.translation = Vector(c)
+        bmesh.ops.transform(b, matrix=R, verts=b.verts); join_bm(bm, b)
+    return bm
+
+def _bin_bm(lo, hi, n_plan, lidded=False):
+    """sewn linen storage bin filling the old basket's bbox: soft superellipse plan, 6 mm wall, rolled 14 mm rim, slight taper"""
+    cx, cy = (lo[0] + hi[0]) / 2, (lo[1] + hi[1]) / 2; ax, ay = (hi[0] - lo[0]) / 2, (hi[1] - lo[1]) / 2; z0, z1 = lo[2], hi[2]
+    def ring(sx, sy, z): return [Vector((x, y, z)) for x, y in outline_superellipse(sx, sy, n_plan, cx, cy, seg=64)]
+    w, rr = 0.006, 0.007; tap = 0.94
+    rings = [ring(ax * tap - 0.010, ay * tap - 0.010, z0), ring(ax * tap - 0.002, ay * tap - 0.002, z0 + 0.003), ring(ax * tap, ay * tap, z0 + 0.010)]
+    for k in range(1, 4): f = k / 4; rings.append(ring(ax * (tap + (1 - tap) * f), ay * (tap + (1 - tap) * f), z0 + 0.010 + (z1 - 2 * rr - z0 - 0.010) * f))
+    for k in range(7):                                   # rolled rim, outside -> over -> inside
+        ph = -math.pi / 2 + math.pi * k / 6; r_ = rr * math.cos(ph)
+        rings.append(ring(ax - rr + r_, ay - rr + r_, z1 - rr + rr * math.sin(ph)))
+    rings.append(ring(ax * tap - w - rr, ay * tap - w - rr, z1 - 3 * rr))
+    rings.append(ring(ax * tap - w - 0.004, ay * tap - w - 0.004, z0 + w + 0.004)); rings.append(ring(ax * tap - w - 0.02, ay * tap - w - 0.02, z0 + w))
+    bm = bmesh.new(); ring_sweep(bm, rings, cap=True, uv='len'); return bm
+
+def _lid_bm(lo, hi, n_plan):
+    cx, cy = (lo[0] + hi[0]) / 2, (lo[1] + hi[1]) / 2; ax, ay = (hi[0] - lo[0]) / 2, (hi[1] - lo[1]) / 2
+    return slab_bm(outline_superellipse(ax, ay, n_plan, cx, cy, seg=64), lo[2], lo[2] + 0.022, 0.009, crown=0.006)
+
+def _mw(o):
+    """world matrix from the parent chain (hidden objects can carry a stale matrix_world after a reload)"""
+    return (_mw(o.parent) @ o.matrix_parent_inverse @ o.matrix_basis) if o.parent else o.matrix_basis.copy()
+
+def do_solidify(extra):
+    """runs after do_swaps; also on a re-run (originals carry the SOLID_KEY tag and stay hidden)"""
+    tops = {}
+    for o in sorted(bpy.data.objects, key=lambda q: 'lid' in q.name):
+        if o.type != 'MESH' or o.name.startswith(PFX): continue
+        kind = o.get(SOLID_KEY)
+        if kind is None:
+            sw = next((d for d in LOG['material_swaps'] if d['object'] == o.name), None)
+            if not sw: continue
+            if sw['old'] == 'seat_cane':
+                if len(_islands(o.data)[0]) < 20: continue        # a plain panel, the swap is enough
+                kind = 'panel_wood' if sw['new'] == M_WOOD_NAME() else 'panel_soft'
+            elif sw['old'] in ('wicker_basket_01', 'wicker_basket_02'):
+                kind = 'lid' if 'lid' in o.name else 'bin'
+            else: continue
+            o[SOLID_KEY] = kind; o[SOLID_KEY + '_mat'] = sw['new']
+        mat = bpy.data.materials.get(o.get(SOLID_KEY + '_mat', '')) or extra['linen_bin']
+        lo = np.array([min(v.co[i] for v in o.data.vertices) for i in range(3)]); hi = np.array([max(v.co[i] for v in o.data.vertices) for i in range(3)])
+        if kind.startswith('panel'): bm = _solid_panels(o, mat, kind == 'panel_soft'); why = 'modelled cane lattice -> solid ' + ('upholstered' if kind == 'panel_soft' else 'teak') + ' panel'
+        elif kind == 'bin': bm = _bin_bm(lo, hi, 2.0 if 'basket_02' in o.name else 3.2); why = 'modelled wicker basket -> sewn linen bin'
+        else:
+            base = tops.get(o.parent.name if o.parent else None)
+            if base is None: continue                          # a lid without its bin: leave it hidden-free (material swap only)
+            blo, bhi, bmw = base
+            bm = _lid_bm((blo[0] - 0.004, blo[1] - 0.004, bhi[2]), (bhi[0] + 0.004, bhi[1] + 0.004, bhi[2]), 2.0)
+            why = 'modelled wicker lid (propped at an angle) -> padded linen lid closed on its bin'
+        n = mk_obj(PFX + o.name + ' solid', bm, mat, angle=50)
+        host = o
+        while host.parent: host = host.parent
+        n['v8_cane_host'] = host.name; n['v8_cane_kind'] = kind
+        if kind == 'bin': tops[o.parent.name if o.parent else None] = (lo, hi, _mw(o))
+        if kind in ('panel_soft', 'bin', 'lid'): subsurf(n, 1)
+        n.matrix_world = (tops[o.parent.name if o.parent else None][2] if kind == 'lid' else _mw(o)).copy()
+        o.hide_render = True
+        try: o.hide_set(True)
+        except Exception: pass
+        LOG['created'].append(dict(name=n.name, why=why)); LOG['notes'].append(f'hidden (kept in file): {o.name} -> {n.name}')
+
+def M_WOOD_NAME(): return PFX + 'walnut-teak oiled'
+
+NUDGE = [('Bedroom 1 – Armchair #84', 'Bedroom 1 – Nightstand', (0, -1, 0))]   # pre-existing clash: the armchair arm ran into the nightstand
+
+def _clashes(objs, others, deps):
+    bv = [_bvh_world(q, deps) for q in objs]
+    for o in others:
+        bo = _bvh_world(o, deps)
+        if bo and any(b and b.overlap(bo) for b in bv): return o.name
+    return None
+
+def do_nudges():
+    deps = bpy.context.evaluated_depsgraph_get()
+    for rn, obst, d in NUDGE:
+        r = next((q for q in roots() if q.name.startswith(rn)), None)
+        if r is None: continue
+        objs = [q for q in fam(r) if q.type == 'MESH' and not q.hide_render]; lo, hi = bounds(objs)
+        near = [o for o in bpy.data.objects if o.type == 'MESH' and not o.hide_render and o not in objs and not o.name.startswith(('Floor', 'Walls'))
+                and 'rug' not in o.name.lower() and bounds([o])[0] is not None
+                and bounds([o])[0].x < hi.x + 0.6 and bounds([o])[1].x > lo.x - 0.6 and bounds([o])[0].y < hi.y + 0.6 and bounds([o])[1].y > lo.y - 0.6]
+        start = r.location.copy(); step = 0.0
+        while _clashes(objs, near, deps) and step < 0.6:
+            step += 0.02; r.location = start + Vector(d) * step; bpy.context.view_layer.update(); deps = bpy.context.evaluated_depsgraph_get()
+        if step:
+            hit = _clashes(objs, near, deps)
+            if hit: r.location = start; LOG['notes'].append(f'nudge {r.name}: still clashes with {hit}, left in place')
+            else: LOG['moved'].append(dict(name=r.name, by_m=round(step, 2), dir=d, why=f'was intersecting {obst}'))
 
 def apply(log=print):
     for k in LOG: LOG[k] = {} if k == 'fit' else []
     _clear_previous(); _PILLOW_EXTRA.clear()
     M = _mats()
-    do_dining(M); do_living(M); do_console(M); do_swaps(M)
+    do_dining(M); do_living(M); do_console(M); extra = do_swaps(M); do_nudges(); do_solidify(extra)
     bpy.context.view_layer.update()
     bpy.context.scene['v8_cane_applied'] = True
     log(f'v8_cane: removed {len(LOG["removed"])}, created {len(LOG["created"])}, swaps {len(LOG["material_swaps"])}, kept cane {len(LOG["kept_cane"])}')
@@ -934,6 +1118,9 @@ def check(log=print, tol=0.003):
                 if bo is None or bq is None: continue
                 if 'Walls' == o.name and 'Console reeded' in q.name: continue
                 hits = bq.overlap(bo)
+                host = r.get('v8_cane_host')
+                if hits and host and host in bpy.data.objects and o in fam(bpy.data.objects[host]):
+                    continue                                   # a solid panel / bin seated in its own host's frame rebate, as the cane was
                 if hits:
                     # the console re-face sits in the console's own rebate: ignore its own carcass
                     if 'Console' in q.name and 'Console' in o.name: continue
@@ -951,7 +1138,7 @@ def check(log=print, tol=0.003):
     # floating: lowest vertices of each root must rest on something within tol
     for r in mine:
         objs = [q for q in fam(r) if q.type == 'MESH']
-        if 'Console' in r.name: continue
+        if 'Console' in r.name or str(r.get('v8_cane_kind', '')).startswith(('panel', 'lid')): continue   # carried by their host frame / bin
         lo, hi = bounds(objs); excl = {q.name for q in objs}
         low = []
         for q in objs:

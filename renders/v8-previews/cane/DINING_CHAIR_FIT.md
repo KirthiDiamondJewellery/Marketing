@@ -8,7 +8,7 @@ Measured in the chained blend (v5 → v7_dining_ceiling → v8_living → v8_din
 | Overall W x D x H | ~52 x 52 x 78 cm | 47 x 52.5 x 78 cm. The 47 cm is the leg splay; the seat and back are 46 cm. |
 | Seat height | 46 cm | 46.7 cm at the crown of the bouclé (seat round 46 cm Ø, 6.4 cm cushion with self piping) |
 | Back pad | ~45 x 22 cm, horizontal oval, rolled ends, wraps round | 46 x 22 cm stadium-shaped pad on a 24 cm plan radius (wraps 115°); the ends swell into 17 cm rolls |
-| Back fabric | cream jacquard/chenille, abstract black + ochre-gold | seamless 32 cm repeat (cream #ECE5D3, ink #1E1912, ochre-gold #B8882C–#D9B158) with 3.5 mm chenille ribs, UV-mapped at real scale |
+| Back fabric | cream jacquard/chenille, abstract black + ochre-gold | seamless 32 cm repeat: ochre-gold motifs, 3–9 cm across, drawn in a broken 2–4 mm black contour on cream (about 16 % gold and 10 % black, the rest cream), with 3.5 mm chenille ribs and UV-mapped at real scale; colours cream #EEE7D6, ink #17130E, ochre-gold #B98A2E–#DDB862 |
 | Frame | walnut / teak tone, round tapered splayed legs, slim apron | oiled walnut-teak; legs Ø33 → 23 mm, splayed 6–7°; rear posts rake back into the pad; 40 x 20 mm apron; antique-brass foot ferrules |
 
 ## Measurements

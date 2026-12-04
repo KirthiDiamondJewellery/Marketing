@@ -18,16 +18,16 @@ Client, Dec 4: *"Make the chair more interesting the image shows all cane and th
 | 6 | v8_living Lounge chair (teak + cane) (replaced Armchair #14) | Living | `seat_cane`, from the v8_living package | 01_living_chairs | **Replace**: petrol velvet barrel chair |
 | 7 | Living – Ceiling pendant | Living | `Lamp cane weave`, `Lamp cane rim` | 05_wide (top left) | **Replace**: khadi-paper shade + antique-brass rim |
 | 8 | Family Lounge – TV unit #125 | Family | `Lamp cane weave` door fronts, v5 | – | Already replaced by v8_family (carved teak console). Swapped to paper only if v8_family has not run |
-| 9 | Family Lounge – Armchair #133 | Family | `seat_cane` | 06_family | **Replace panel**: rust velvet |
+| 9 | Family Lounge – Armchair #133 | Family | `seat_cane` | 06_family | **Replace panel**: rust velvet. The cane is modelled as a lattice, so the lattice is hidden and a solid upholstered panel is built in its place |
 | 10 | Bedroom 1 – Bed #77 | Bedroom 1 (nursery) | `bed cane webbing`, `cane_webbing_rgba/height.png` | 06_bedroom1 | **Replace panel**: upholstered sage linen |
-| 11 | Bedroom 1 – Armchair #84 | Bedroom 1 | `seat_cane` | – | **Replace panel**: cream bouclé |
+| 11 | Bedroom 1 – Armchair #84 | Bedroom 1 | `seat_cane` (modelled lattice) | 06_bedroom1 | **Replace panel**: solid cream bouclé panel. The chair also moves 30 cm south, because in the base scene its arm ran into Nightstand #78 |
 | 12 | Bedroom 1 / 2 / 3 – Ceiling pendant | Bedrooms | `Lamp cane weave`, `Lamp cane rim` | 06_bedroom1 / 3 | **Replace**: khadi paper + antique brass |
 | 13 | Bedroom 3 – Bed #140 | Bedroom 3 | `bed cane webbing` | 06_bedroom3 | **Replace panel**: upholstered terracotta linen |
 | 14 | Master Bedroom – Nightstand E, W | Master | `cg_cane_d9b77e` door fronts | – | **KEEP** (cane place 1) |
 | 15 | Master Bedroom – chik blinds | Master | `Master chik cane` (split-cane chik) | – | **KEEP** (cane place 1) |
 | 16 | Master Walk-in – cane pendant | Walk-in | `Lamp cane weave`, `Lamp cane rim` | 06_master_walkin | **Replace**: khadi paper + antique brass |
-| 17 | Master Walk-in – basket 1, 2, 3 | Walk-in | `wicker_basket_01/02` (+ diff, nor, rough images) | 06_master_walkin | **Replace**: stitched oatmeal linen bins |
-| 18 | Master Balcony – Chair #215 | Master balcony | `seat_cane` | 06_master_balcony | **Replace panel**: solid oiled teak |
+| 17 | Master Walk-in – basket 1, 2, 3 | Walk-in | `wicker_basket_01/02` (+ diff, nor, rough images) | 06_master_walkin | **Replace**: the weave is modelled (22k polys), so the baskets are hidden and replaced by sewn indigo linen bins #33466B, with the lid closed on its bin |
+| 18 | Master Balcony – Chair #215 | Master balcony | `seat_cane` | 06_master_balcony | **Replace panel**: solid oiled teak panel (modelled lattice hidden) |
 | 19 | West Balcony – Chair #186, #187, #188, #189 | West balcony | `seat_cane` | – | **KEEP** (cane place 2, outdoors) |
 | 20 | Powder Room – marble vanity (basket) | Powder | `Decor seagrass` | 06_powder | **Replace**: unglazed terracotta pot |
 

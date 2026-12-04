@@ -6,7 +6,7 @@ Built by `scene/mods/v8_cane.py`. Audit: `CANE_AUDIT.md`. Fit check: `DINING_CHA
 ## Print map: one hero print per sightline
 | Zone | Patterned hero | Print family | Scale | Shares colour with |
 |---|---|---|---|---|
-| Dining | back pads of the 8 client chairs | abstract brush-stroke chenille jacquard (cream / black / ochre-gold) | 32 cm repeat, patches 6–15 cm, 3.5 mm ribs | ochre ↔ mustard seats, black ↔ steel window frames |
+| Dining | back pads of the 8 client chairs | abstract chenille jacquard: ochre-gold motifs outlined in a broken black brush line on cream (cream / black / ochre-gold) | 32 cm repeat, motifs 3–9 cm, 3.5 mm ribs | ochre ↔ mustard seats, black ↔ steel window frames |
 | Living | 2 ikat lumbar cushions only (the lounge chairs are **solid** velvet) | warp ikat lozenge | 9 cm repeat, feathered 4-row edges | rust + mustard ↔ sofa's rust block-print cushions and mustard throw; petrol pin line ↔ chairs |
 | Living sofa (v8_living, unchanged) | block-print buti / jaal cushions | hand-block | 6–8.5 cm | rust, indigo |
 
@@ -42,10 +42,10 @@ See `DINING_CHAIR_FIT.md`. In short:
 | Living, Bedroom 1/2/3 and Walk-in ceiling pendants (cane weave) | replace | hand-made **khadi paper** shade (#F3EAD8 with fibre flecks, translucent, so the 2700 K bulb glows through) + **Antique brass** rim. This is the same family as helper U's paper lantern. |
 | Family Lounge – Armchair #133 (cane panel) | replace | **rust velvet #9C3D22** upholstered panel (family accents are indigo + rust; it clashes with the emerald sofa) |
 | Bedroom 1 – Bed #77 headboard (cane webbing) | replace | upholstered **sage linen #9CAF94** (nursery palette) |
-| Bedroom 1 – Armchair #84 (cane) | replace | **cream bouclé #E9E1D3** panel (nursery glider family) |
+| Bedroom 1 – Armchair #84 (cane) | replace | **cream bouclé #E9E1D3** panel (nursery glider family). The chair moves 30 cm south to clear Nightstand #78, which its arm ran into in the base scene |
 | Bedroom 3 – Bed #140 headboard (cane webbing) | replace | upholstered **terracotta linen #B4622D**, which clashes with the room's teal wallpaper |
-| Master Balcony – Chair #215 (cane) | replace | solid **oiled teak** panel |
-| Master Walk-in – wicker baskets ×3 | replace | stitched **oatmeal linen bins #D8CCB4** |
+| Master Balcony – Chair #215 (cane) | replace | solid **oiled teak** panel (the modelled lattice is hidden, not just recoloured) |
+| Master Walk-in – wicker baskets ×3 | replace | sewn **indigo linen bins #33466B** with a rolled rim, lid closed on its bin. Indigo clashes with the teak shelving; oatmeal washed out to white under the walk-in sconce |
 | Powder Room – seagrass basket | replace | **unglazed terracotta pot #B5603A** |
 | Family Lounge – TV unit #125 (cane doors) | already gone | replaced by v8_family's carved teak console |
 | Jute rug (living) and jute mats (baths 2, 3) | keep | a textile, not cane; the DESIGN.md jute thread |
@@ -56,7 +56,7 @@ See `DINING_CHAIR_FIT.md`. In short:
 | Dining seat, ends | rust bouclé **#9E3B1E** |
 | Dining seat, sides 1 + 3 | peacock teal bouclé **#0B6670** |
 | Dining seat, sides 2 | mustard bouclé **#C9961C** |
-| Dining back jacquard | cream **#ECE5D3**, ink **#1E1912**, ochre-gold **#B8882C → #D9B158** |
+| Dining back jacquard | cream **#EEE7D6**, ink **#17130E**, ochre-gold **#B98A2E → #DDB862** |
 | Chair frames, feet | oiled walnut-teak (walnut veneer texture, warmed and darkened to ~#6B4423) |
 | Lounge velvet | deep petrol **#0B3550**, welts rust **#A3401F** |
 | Lumbar ikat | rust **#A3401F**, mustard **#C9961C**, ivory **#EFE6D2**, petrol pin **#0D4E66** |

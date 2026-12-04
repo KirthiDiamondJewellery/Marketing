@@ -52,7 +52,7 @@
    "at": [
     -1.924,
     0.572,
-    0.012
+    0.0112
    ],
    "rz_deg": 90,
    "seat": "teal #0B6670"
@@ -62,7 +62,7 @@
    "at": [
     -0.51,
     0.572,
-    0.012
+    0.0108
    ],
    "rz_deg": -90,
    "seat": "teal #0B6670"
@@ -72,7 +72,7 @@
    "at": [
     -1.924,
     1.312,
-    0.012
+    0.0107
    ],
    "rz_deg": 90,
    "seat": "mustard #C9961C"
@@ -82,7 +82,7 @@
    "at": [
     -0.51,
     1.312,
-    0.012
+    0.0113
    ],
    "rz_deg": -90,
    "seat": "mustard #C9961C"
@@ -92,7 +92,7 @@
    "at": [
     -1.924,
     2.052,
-    0.012
+    0.0115
    ],
    "rz_deg": 90,
    "seat": "teal #0B6670"
@@ -102,7 +102,7 @@
    "at": [
     -0.51,
     2.052,
-    0.012
+    0.0112
    ],
    "rz_deg": -90,
    "seat": "teal #0B6670"
@@ -112,7 +112,7 @@
    "at": [
     -1.217,
     2.622,
-    0.012
+    0.0112
    ],
    "rz_deg": 0,
    "seat": "rust #9E3B1E"
@@ -122,7 +122,7 @@
    "at": [
     -1.217,
     0.002,
-    0.012
+    0.011
    ],
    "rz_deg": 180,
    "seat": "rust #9E3B1E"
@@ -169,10 +169,48 @@
    "name": "v8_cane Console reeded teak doors (Family Lounge \u2013 Console #127)",
    "panels": 4,
    "what": "reeded old-teak door fronts (12 mm reeds) + antique-brass bead, satin brass -> Antique brass"
+  },
+  {
+   "name": "v8_cane Bedroom 1 \u2013 Armchair #84_cane solid",
+   "why": "modelled cane lattice -> solid upholstered panel"
+  },
+  {
+   "name": "v8_cane Family Lounge \u2013 Armchair #133_cane solid",
+   "why": "modelled cane lattice -> solid upholstered panel"
+  },
+  {
+   "name": "v8_cane Master Balcony \u2013 Chair #215_cane solid",
+   "why": "modelled cane lattice -> solid teak panel"
+  },
+  {
+   "name": "v8_cane wicker_basket_01.003 solid",
+   "why": "modelled wicker basket -> sewn linen bin"
+  },
+  {
+   "name": "v8_cane wicker_basket_01.004 solid",
+   "why": "modelled wicker basket -> sewn linen bin"
+  },
+  {
+   "name": "v8_cane wicker_basket_02_base.001 solid",
+   "why": "modelled wicker basket -> sewn linen bin"
+  },
+  {
+   "name": "v8_cane wicker_basket_02_lid.001 solid",
+   "why": "modelled wicker lid (propped at an angle) -> padded linen lid closed on its bin"
   }
  ],
  "moved": [
-  "Dining \u2013 Rug #27: body 2.39 x 3.63 -> 2.50 x 3.70 m, centred on the table"
+  "Dining \u2013 Rug #27: body 2.39 x 3.63 -> 2.50 x 3.70 m, centred on the table",
+  {
+   "name": "Bedroom 1 \u2013 Armchair #84",
+   "by_m": 0.3,
+   "dir": [
+    0,
+    -1,
+    0
+   ],
+   "why": "was intersecting Bedroom 1 \u2013 Nightstand"
+  }
  ],
  "material_swaps": [
   {
@@ -246,13 +284,6 @@
    "why": "cane back/seat panel -> rust velvet upholstered panel (family: indigo + rust accents)"
   },
   {
-   "object": "Family Lounge \u2013 Console #127 mesh",
-   "root": "Family Lounge \u2013 Console #127",
-   "old": "cg_cane_d9b77e",
-   "new": "v8_cane linen bin oatmeal d8ccb4",
-   "why": "woven -> linen"
-  },
-  {
    "object": "Living \u2013 Ceiling pendant dome",
    "root": "Living \u2013 Ceiling pendant",
    "old": "Lamp cane weave",
@@ -298,29 +329,29 @@
    "object": "wicker_basket_01.003",
    "root": "Master Walk-in \u2013 basket 2",
    "old": "wicker_basket_01",
-   "new": "v8_cane linen bin oatmeal d8ccb4",
-   "why": "wicker baskets -> stitched oatmeal linen bins"
+   "new": "v8_cane linen bin indigo 33466b",
+   "why": "wicker baskets -> sewn indigo linen bins"
   },
   {
    "object": "wicker_basket_01.004",
    "root": "Master Walk-in \u2013 basket 3",
    "old": "wicker_basket_01",
-   "new": "v8_cane linen bin oatmeal d8ccb4",
-   "why": "wicker baskets -> stitched oatmeal linen bins"
+   "new": "v8_cane linen bin indigo 33466b",
+   "why": "wicker baskets -> sewn indigo linen bins"
   },
   {
    "object": "wicker_basket_02_base.001",
    "root": "Master Walk-in \u2013 basket 1",
    "old": "wicker_basket_02",
-   "new": "v8_cane linen bin oatmeal d8ccb4",
-   "why": "wicker baskets -> stitched oatmeal linen bins"
+   "new": "v8_cane linen bin indigo 33466b",
+   "why": "wicker baskets -> sewn indigo linen bins"
   },
   {
    "object": "wicker_basket_02_lid.001",
    "root": "Master Walk-in \u2013 basket 1",
    "old": "wicker_basket_02",
-   "new": "v8_cane linen bin oatmeal d8ccb4",
-   "why": "wicker baskets -> stitched oatmeal linen bins"
+   "new": "v8_cane linen bin indigo 33466b",
+   "why": "wicker baskets -> sewn indigo linen bins"
   }
  ],
  "kept_cane": [
@@ -355,7 +386,15 @@
    "v8_cane Dining chair S (end)"
   ]
  },
- "notes": [],
+ "notes": [
+  "hidden (kept in file): Bedroom 1 \u2013 Armchair #84_cane -> v8_cane Bedroom 1 \u2013 Armchair #84_cane solid",
+  "hidden (kept in file): Family Lounge \u2013 Armchair #133_cane -> v8_cane Family Lounge \u2013 Armchair #133_cane solid",
+  "hidden (kept in file): Master Balcony \u2013 Chair #215_cane -> v8_cane Master Balcony \u2013 Chair #215_cane solid",
+  "hidden (kept in file): wicker_basket_01.003 -> v8_cane wicker_basket_01.003 solid",
+  "hidden (kept in file): wicker_basket_01.004 -> v8_cane wicker_basket_01.004 solid",
+  "hidden (kept in file): wicker_basket_02_base.001 -> v8_cane wicker_basket_02_base.001 solid",
+  "hidden (kept in file): wicker_basket_02_lid.001 -> v8_cane wicker_basket_02_lid.001 solid"
+ ],
  "check": {
   "intersections": [],
   "floating": [],
