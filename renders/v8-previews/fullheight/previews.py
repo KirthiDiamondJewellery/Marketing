@@ -11,15 +11,12 @@ sc.render.resolution_x, sc.render.resolution_y, sc.render.resolution_percentage 
 sc.render.image_settings.file_format = 'JPEG'; sc.render.image_settings.quality = 90
 # (name, camera xyz, aim xy (level), lens, frame-centre z at the aim point)
 SHOTS = [
- ('bed2_wardrobe',            (-7.40, -3.98, 1.50), (-4.34, -3.98), 24, 1.62),
- ('bed2_wardrobe_junction',   (-5.05, -2.35, 1.60), (-4.34, -4.40), 28, 2.30),
- ('bed3_wardrobe',            ( 6.00,  3.30, 1.50), ( 8.93,  2.70), 24, 1.62),
- ('bed3_wardrobe_junction',   ( 7.25,  3.85, 1.60), ( 8.93,  2.40), 28, 2.30),
- ('walkin_aisle_from_south',  (-4.09, -8.75, 1.50), (-4.09, -6.30), 24, 2.05),
- ('walkin_shelves_loft',      (-3.86, -5.70, 1.55), (-4.80, -6.60), 24, 2.20),
- ('walkin_rails_loft',        (-4.35, -8.45, 1.55), (-3.45, -6.60), 24, 2.20),
- ('maid_almirah',             (-7.70,  7.62, 1.50), (-5.65,  8.69), 24, 1.95),
- ('utility_tall_unit',        (-7.00,  6.65, 1.50), (-6.90,  5.18), 24, 2.25),
+ ('bed2_wardrobe',             (-7.40, -3.98, 1.50), (-4.34, -3.98), 24, 1.62),
+ ('bed2_cornice_corner',       (-6.20, -5.25, 1.55), (-4.34, -5.09), 32, 2.70),
+ ('bed3_wardrobe',             ( 6.00,  3.30, 1.50), ( 8.93,  2.70), 24, 1.62),
+ ('bed3_cornice_corner',       ( 7.00,  2.60, 1.55), ( 8.93,  3.82), 32, 2.70),
+ ('maid_almirah',              (-7.70,  7.62, 1.50), (-5.65,  8.69), 24, 1.95),
+ ('utility_tall_cupboard',     (-7.00,  6.62, 1.50), (-6.90,  5.18), 24, 2.36),
 ]
 for name, cam, aim, lens, zc in SHOTS:
     if only and not any(k in name for k in only): continue
