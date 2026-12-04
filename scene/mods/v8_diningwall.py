@@ -48,6 +48,7 @@ CEIL = 2.90
 NICHE_W, NICHE_SILL, NICHE_CROWN, NICHE_BACK = 0.46, 0.90, 2.10, -3.5645   # back 4.5 mm in front of the Bedroom-1 face: 12 cm deep
 ARR = 0.018                                              # rounded arris on the niche opening
 ARCH_W, ARCH_T, ARCH_REVEAL = 0.075, 0.020, 0.005        # architrave width / thickness / reveal on the lining
+OLD_TEAK_TONE = 0.72                                     # one old-teak tone for mandir / vitrine / pilasters (W re-points 'Door teak' to the #7a4f2c veneer)
 PB_T, PB_H, PB_X = 0.024, 0.165, 0.004                   # plinth blocks: thickness (> skirting 18 mm), height, overhang each side
 SK_H, SK_T, SK_BEV = 0.100, 0.018, 0.0025                # skirting 100 x 18, top bevel
 SHELF_Z, SHELF_T, LIP_H = 1.40, 0.030, 0.015
@@ -231,7 +232,7 @@ def _limewash(name, base, scale=1.0, base2=None, relief=1.0, cloud=0.16, stroke=
     # chalky bloom: lighter + desaturated where `chalk` is high
     hs = N.new('ShaderNodeHueSaturation'); L.new(vm.outputs['Vector'], hs.inputs['Color'])
     cf = rng(chalk, 0.0, 1.0, 0.55, 0.72)
-    L.new(rng(cf, 1.0, 0.80, 0.0, 1.0), hs.inputs['Saturation']); L.new(rng(cf, 1.0, 1.22, 0.0, 1.0), hs.inputs['Value'])
+    L.new(rng(cf, 1.0, 1.12, 0.0, 1.0), hs.inputs['Value'])                  # chalky bloom lifts VALUE only (no hue / saturation drift)
     L.new(hs.outputs['Color'], bs.inputs['Base Color'])
     L.new(rng(strokes, 0.97, 0.90, 0.2, 0.8) if relief <= 1.0 else rng(strokes, 0.78, 0.55, 0.2, 0.8), bs.inputs['Roughness'])   # tadelakt: burnished
     h = op('ADD', op('MULTIPLY', strokes, 0.6), op('ADD', op('MULTIPLY', clouds, 0.4), op('MULTIPLY', grain, 0.5)))
@@ -280,7 +281,7 @@ def _antique_brass():
     L.new(geo.outputs['Position'], n_big.inputs['Vector'])                 # 20-40 cm patches in world space
     n_sm = N.new('ShaderNodeTexNoise'); n_sm.inputs['Scale'].default_value = 9.0; n_sm.inputs['Detail'].default_value = 8.0
     n_sm.inputs['Roughness'].default_value = 0.65; L.new(tc.outputs['Object'], n_sm.inputs['Vector'])
-    base = mixc(rng(n_sm.outputs['Fac'], 0.0, 1.0, 0.35, 0.65), _lin('#8a6a32'), _lin('#9a7638'))
+    base = mixc(rng(n_sm.outputs['Fac'], 0.0, 1.0, 0.35, 0.65), _lin('#9a7a48'), _lin('#b08d57'))
     sep = N.new('ShaderNodeSeparateXYZ'); L.new(tc.outputs['Generated'], sep.inputs['Vector'])
     topdark = rng(sep.outputs['Z'], 1.0, 0.88, 0.15, 1.0)                    # ~12 % darker towards the top
     vm = N.new('ShaderNodeVectorMath'); vm.operation = 'SCALE'; L.new(base, vm.inputs[0]); L.new(topdark, vm.inputs['Scale'])
@@ -380,13 +381,13 @@ def _pilaster(yc, top, m_teak, tag, move_mandir=False):
     the passage-arch wall begins - 130 mm shaft, 43 mm proud (25 mm board + five 24 mm reeds, dark grooves between them), on a 150 x 165 x
     50 mm plinth that the skirting butts, with a two-tier capital (15 mm beyond the shaft) dying into the underside of the west wall plate.
     The teal ends behind its north edge; the arch side stays cream. The mandir is moved north as far as the sideboard allows."""
-    m_pl = bpy.data.materials.get('Beam teak aged') or m_teak
+    m_pl = m_teak                                                     # shared old teak (was the wall-plate material)
     m_gr = bpy.data.materials.get('v8_diningwall teak groove') or _mat('v8_diningwall teak groove', '#2a1a0e', 0.7)
     Wp = 0.130; made = []; P = PFX + f'pilaster {tag} '
     zb, zc = PB_H, top - 0.065
-    made.append(_bevel_box(P + 'plinth', XF, XF + 0.050, yc - 0.075, yc + 0.075, 0.0, PB_H, m_pl, off=0.004))
+    made.append(_bevel_box(P + 'plinth', XF, XF + 0.050, yc - 0.075, yc + 0.075, 0.0, PB_H, m_pl, off=0.004)); _tone(made[-1], OLD_TEAK_TONE)
     bd = _bevel_box(P + 'board', XF, XF + 0.025, yc - Wp / 2, yc + Wp / 2, zb, zc, m_pl, off=0.003)
-    bd.data.materials.append(m_gr)
+    _tone(bd, OLD_TEAK_TONE); bd.data.materials.append(m_gr)
     for pl in bd.data.polygons:
         if pl.normal.x > 0.99 and pl.center.x > XF + 0.024: pl.material_index = 1          # groove face behind the reeds: dark
     made.append(bd)
@@ -396,11 +397,11 @@ def _pilaster(yc, top, m_teak, tag, move_mandir=False):
         res = bmesh.ops.create_cone(bm, cap_ends=True, cap_tris=False, segments=24, radius1=r, radius2=r, depth=zc - zb - 0.012)
         bmesh.ops.translate(bm, vec=(XF + 0.025 + 0.018 - r, yc - Wp / 2 + r * (2 * k + 1), (zb + zc) / 2), verts=res['verts'])
     _box_uv(bm)
-    reeds = _new_obj(P + 'reeds', bm, [m_pl])
+    reeds = _new_obj(P + 'reeds', bm, [m_pl]); _tone(reeds, OLD_TEAK_TONE * 0.96)
     for pl in reeds.data.polygons: pl.use_smooth = abs(pl.normal.z) < 0.5
     made.append(reeds)
-    made.append(_bevel_box(P + 'capital lower', XF, XF + 0.050, yc - 0.075, yc + 0.075, zc, zc + 0.028, m_pl, off=0.003))
-    made.append(_bevel_box(P + 'capital upper', XF, XF + 0.058, yc - 0.083, yc + 0.083, zc + 0.028, top, m_pl, off=0.003))
+    made.append(_bevel_box(P + 'capital lower', XF, XF + 0.050, yc - 0.075, yc + 0.075, zc, zc + 0.028, m_pl, off=0.003)); _tone(made[-1], OLD_TEAK_TONE)
+    made.append(_bevel_box(P + 'capital upper', XF, XF + 0.058, yc - 0.083, yc + 0.083, zc + 0.028, top, m_pl, off=0.003)); _tone(made[-1], OLD_TEAK_TONE)
     m = _root('Dining – Mandir #'); c = _root('Dining – Console #')
     if m and move_mandir:
         ml, mh = _bounds([q for q in _family(m) if q.type == 'MESH'])
@@ -606,7 +607,7 @@ def _wall_cabinet(yc, m_teak, m_brass, ztop):
     x0, x1 = XF, XF + D
     ri = W / 2 - T; zc = CAB_ZS + ri                                   # display opening crown
     m_or = _limewash('v8_diningwall burnt-orange lime', '#b85a2c', 1.3, '#c26a34')
-    tone = 0.55
+    tone = OLD_TEAK_TONE
     # carcass: box, the arched display cavity cut out of its front (own object: no cut into the wall)
     bm = _box_bm(x0, x1, yc - W / 2, yc + W / 2, CAB_ZB, ztop - 0.075)
     me = bpy.data.meshes.new(PFX + 'cabinet carcass'); bm.to_mesh(me); bm.free()
@@ -894,7 +895,7 @@ def _powder_bulbs():
 
 
 # ------------------------------------------------------------------------------------------------ 9. the mandir, rebuilt
-def _rebuild_mandir(m_teak, m_brass, y_lo, y_hi):
+def _rebuild_mandir(m_teak, m_brass, y_lo, y_hi, yc_force=None):
     """the v5 mandir (0.63 m wide, flat stacked slabs, grey-ish plinth) could not stand between the pilaster and the sideboard with room
     either side, and read blocky. It is rebuilt here as a carved OLD-TEAK pooja mandir, 0.42 m wide x 0.40 deep x 1.90 high, centred in
     the open teal field between the north pilaster plinth (y_lo) and the sideboard (y_hi): teak plinth, panelled lower cabinet with brass
@@ -902,15 +903,15 @@ def _rebuild_mandir(m_teak, m_brass, y_lo, y_hi):
     amalaka and a brass kalash. The ritual pieces of the old mandir (idol, idol plinth, diya + flame, marigolds) are kept and moved onto
     the new ledge; every other old part is deleted."""
     root = _root('Dining – Mandir #')
-    m_teak = bpy.data.materials.get('Beam teak aged') or m_teak         # the wall-plate / pilaster teak: reads true old teak in teal-bounced shade
+    TONE = OLD_TEAK_TONE                                                 # one shared old teak ('Door teak' veneer scan) for mandir / vitrine / pilasters
     W, D = 0.42, 0.40
-    yc = (y_lo + y_hi) / 2; xb = XF + SK_T + 0.002; xf = xb + D; xc = (xb + xf) / 2
+    yc = yc_force if yc_force is not None else (y_lo + y_hi) / 2; xb = XF + SK_T + 0.002; xf = xb + D; xc = (xb + xf) / 2
     tone_lo = 0.38
     import random
     rnd = random.Random(46)
     made = []
     def tk(nm, x0, x1, y0, y1, z0, z1, off=0.0025, tone=None):
-        o = _bevel_box(PFX + 'mandir ' + nm, x0, x1, y0, y1, z0, z1, m_teak, off=off); _tone(o, tone or rnd.uniform(0.36, 0.44)); made.append(o); return o
+        o = _bevel_box(PFX + 'mandir ' + nm, x0, x1, y0, y1, z0, z1, m_teak, off=off); _tone(o, (tone or 1.0) * rnd.uniform(0.94, 1.0) * OLD_TEAK_TONE); made.append(o); return o
     # keep the ritual pieces, delete the old carcass
     kept, gone = [], []
     if root:
@@ -930,7 +931,7 @@ def _rebuild_mandir(m_teak, m_brass, y_lo, y_hi):
         REPORT['removed'] += gone
         REPORT['moved'].append(f'{root.name}: ritual pieces kept and moved onto the new mandir ledge: ' + ', '.join(q.name for q in kept))
     # carcass
-    tk('plinth', xb, xf + 0.012, yc - W / 2 - 0.012, yc + W / 2 + 0.012, 0.0, 0.07, off=0.004, tone=0.36)
+    tk('plinth', xb, xf + 0.012, yc - W / 2 - 0.012, yc + W / 2 + 0.012, 0.0, 0.07, off=0.004, tone=0.92)
     tk('cabinet', xb, xf, yc - W / 2, yc + W / 2, 0.07, 0.84, off=0.003)
     for k, (ya, yb) in enumerate(((yc - W / 2 + 0.020, yc - 0.004), (yc + 0.004, yc + W / 2 - 0.020))):
         tk(f'door {k + 1}', xf, xf + 0.012, ya, yb, 0.10, 0.80, off=0.002)
@@ -939,12 +940,12 @@ def _rebuild_mandir(m_teak, m_brass, y_lo, y_hi):
         kb.rotation_euler = (0, math.radians(90), 0); kb.location = (xf + 0.012, (yb - 0.030) if k == 0 else (ya + 0.030), 0.50); made.append(kb)
     tk('ledge', xb - 0.006, xf + 0.022, yc - W / 2 - 0.020, yc + W / 2 + 0.020, 0.84, 0.87, off=0.003)
     tk('back panel frame', xb + 0.006, xb + 0.026, yc - W / 2 + 0.010, yc + W / 2 - 0.010, 0.87, 1.45, off=0.002)
-    back = _bevel_box(PFX + 'mandir back panel', xb + 0.026, xb + 0.032, yc - W / 2 + 0.040, yc + W / 2 - 0.040, 0.90, 1.42, bpy.data.materials.get('Mandir back') or _mat('v8_diningwall mandir red', '#8e2a22', 0.7), off=0.0015)
+    back = _bevel_box(PFX + 'mandir back panel', xb + 0.026, xb + 0.032, yc - W / 2 + 0.040, yc + W / 2 - 0.040, 0.90, 1.42, _mat('v8_diningwall mandir terracotta', '#a8482a', 0.75), off=0.0015)
     made.append(back)
     prof = [(0, 0), (0.024, 0), (0.024, 0.030), (0.019, 0.036), (0.016, 0.060), (0.021, 0.075), (0.016, 0.090), (0.014, 0.200), (0.016, 0.300),
             (0.013, 0.420), (0.017, 0.470), (0.021, 0.500), (0.016, 0.530), (0.022, 0.556), (0.024, 0.580), (0, 0.580)]
     for k, (x_, y_) in enumerate(((xb + 0.054, yc - W / 2 + 0.035), (xb + 0.054, yc + W / 2 - 0.035), (xf - 0.030, yc - W / 2 + 0.035), (xf - 0.030, yc + W / 2 - 0.035))):
-        col = _lathe(PFX + f'mandir column {k + 1}', prof, m_teak, seg=32); col.location = (x_, y_, 0.87); _box_uv_obj(col); _tone(col, rnd.uniform(0.36, 0.44)); made.append(col)
+        col = _lathe(PFX + f'mandir column {k + 1}', prof, m_teak, seg=32); col.location = (x_, y_, 0.87); _box_uv_obj(col); _tone(col, OLD_TEAK_TONE * rnd.uniform(0.94, 1.0)); made.append(col)
     # toran: a teak plate under the lintel with three cusped arches cut out of its lower edge
     t0, t1 = 1.37, 1.45
     tor = _box_bm(xf - 0.032, xf - 0.018, yc - W / 2 + 0.061, yc + W / 2 - 0.061, t0, t1)
@@ -956,7 +957,7 @@ def _rebuild_mandir(m_teak, m_brass, y_lo, y_hi):
         dg = bpy.context.evaluated_depsgraph_get(); m2 = bpy.data.meshes.new_from_object(to.evaluated_get(dg)); to.modifiers.clear()
         old = to.data; to.data = m2; bpy.data.meshes.remove(old); cd = cut.data; bpy.data.objects.remove(cut); bpy.data.meshes.remove(cd)
     bm = bmesh.new(); bm.from_mesh(to.data); _box_uv(bm); bm.to_mesh(to.data); bm.free()
-    _coll().objects.link(to); bpy.context.scene.collection.objects.unlink(to); _tone(to, 0.40); REPORT['created'].append(to.name); made.append(to)
+    _coll().objects.link(to); bpy.context.scene.collection.objects.unlink(to); _tone(to, OLD_TEAK_TONE); REPORT['created'].append(to.name); made.append(to)
     tk('capital', xb - 0.004, xf + 0.010, yc - W / 2 - 0.010, yc + W / 2 + 0.010, 1.45, 1.48, off=0.003)
     tk('lintel', xb - 0.012, xf + 0.024, yc - W / 2 - 0.024, yc + W / 2 + 0.024, 1.48, 1.53, off=0.004)
     # shikhara: four chamfered tiers
@@ -964,14 +965,14 @@ def _rebuild_mandir(m_teak, m_brass, y_lo, y_hi):
     for k, (w, h) in enumerate(((0.44, 0.050), (0.36, 0.050), (0.28, 0.048), (0.20, 0.046))):
         d_ = w * 0.95
         o = _bevel_box(PFX + f'mandir shikhara tier {k + 1}', xc + 0.010 - d_ / 2, xc + 0.010 + d_ / 2, yc - w / 2, yc + w / 2, z, z + h, m_teak, off=0.010)
-        _tone(o, rnd.uniform(0.36, 0.44)); made.append(o); z += h
+        _tone(o, OLD_TEAK_TONE * rnd.uniform(0.94, 1.0)); made.append(o); z += h
     am = _lathe(PFX + 'mandir amalaka', [(0, 0), (0.040, 0), (0.068, 0.012), (0.074, 0.026), (0.068, 0.040), (0.040, 0.050), (0.020, 0.054), (0, 0.054)], m_teak, seg=64)
     for v in am.data.vertices:
         r = (v.co.x ** 2 + v.co.y ** 2) ** 0.5
         if r > 0.045:
             th = math.atan2(v.co.y, v.co.x); f = 1.0 - 0.07 * (0.5 + 0.5 * math.cos(24 * th))
             v.co.x *= f; v.co.y *= f
-    am.location = (xc + 0.010, yc, z); _box_uv_obj(am); _tone(am, 0.40); made.append(am)
+    am.location = (xc + 0.010, yc, z); _box_uv_obj(am); _tone(am, OLD_TEAK_TONE); made.append(am)
     ka = _lathe(PFX + 'mandir brass kalash', [(0, 0), (0.016, 0), (0.026, 0.020), (0.030, 0.038), (0.024, 0.056), (0.012, 0.066), (0.016, 0.074),
                                               (0.006, 0.080), (0.004, 0.110), (0, 0.118)], m_brass, seg=40)
     ka.location = (xc + 0.010, yc, z + 0.054); made.append(ka)
@@ -999,6 +1000,88 @@ def _family_skirting(m_teak):
         if any(all(_bounds([o])[1][i] > lo_[i] and _bounds([o])[0][i] < hi_[i] for i in range(3)) for o in others):
             REPORT['notes'].append(f'skirting {nm}: skipped, already covered'); continue
         _skirt_run(PFX + 'skirting ' + nm, a, b, n, ea, eb, m_teak)
+
+
+def _shift_sideboard(dy):
+    """coordinator r6: >= 300 mm between the mandir and the sideboard and 150-200 mm between the mandir roof and the pilaster cannot both fit
+    in the 0.73 m bay, so the sideboard group slides north along the wall by dy (the walkway in front of it is unchanged): the console,
+    its two lamps (+ their point lights), the urli on it and the round mirror centred above it. Idempotent with the scene flag."""
+    sc = bpy.context.scene
+    if sc.get('v8_diningwall_sideboard_dy'): return
+    con = _root('Dining – Console #')
+    if not con: return
+    cl, ch = _bounds([q for q in _family(con) if q.type == 'MESH'])
+    group = [con]
+    for o in bpy.data.objects:
+        if o.parent is not None or o is con: continue
+        if o.name.startswith(('Dining – Table lamp #', 'Dining – Urli #', 'Dining – Mirror #')):
+            ms = [q for q in _family(o) if q.type == 'MESH']
+            if not ms: continue
+            lo, hi = _bounds(ms)
+            if lo.x < ch.x + 0.05 and cl.y - 0.1 < (lo.y + hi.y) / 2 < ch.y + 0.1: group.append(o)
+    lights = [o for o in bpy.data.objects if o.type == 'LIGHT' and o.parent is None and cl.x - 0.05 < o.location.x < ch.x + 0.05
+              and cl.y < o.location.y < ch.y and ch.z < o.location.z < 1.6]
+    for o in group + lights: o.location.y += dy
+    bpy.context.view_layer.update()
+    sc['v8_diningwall_sideboard_dy'] = dy
+    REPORT['moved'].append(f'sideboard group +{dy:.2f} m in y (console y {cl.y:.3f}->{cl.y + dy:.3f}): ' + ', '.join(o.name for o in group + lights))
+
+
+def _table_lamps():
+    """mint halos on the teal over the sideboard lamps: their point lights 2700 K blackbody at 60 % power, the shade made less translucent
+    and closed on top with a linen diffuser disc"""
+    k = []
+    for o in bpy.data.objects:
+        if not (o.parent is None and o.name.startswith('Dining – Table lamp #')): continue
+        sh = next((q for q in _family(o) if q.type == 'MESH' and q.name.endswith('shade')), None)
+        if not sh: continue
+        lo, hi = _bounds([sh]); M = sh.matrix_world
+        top = [M @ v.co for v in sh.data.vertices if (M @ v.co).z > hi.z - 0.003]
+        cx = sum(v.x for v in top) / len(top); cy = sum(v.y for v in top) / len(top)
+        r = max(((v.x - cx) ** 2 + (v.y - cy) ** 2) ** 0.5 for v in top) - 0.006
+        bm = bmesh.new(); res = bmesh.ops.create_cone(bm, cap_ends=True, cap_tris=False, segments=40, radius1=r, radius2=r, depth=0.003)
+        bmesh.ops.translate(bm, vec=(cx, cy, hi.z - 0.006), verts=res['verts'])
+        d = _new_obj(PFX + f'lamp diffuser {o.name.split("#")[-1]}', bm, [bpy.data.materials.get('v8_diningwall linen shade') or _mat('v8_diningwall linen shade', '#efe4cf', 0.85)])
+        k.append(d.name)
+        for l in bpy.data.objects:
+            if l.type == 'LIGHT' and abs(l.location.x - cx) < 0.08 and abs(l.location.y - cy) < 0.08 and lo.z - 0.2 < l.location.z < hi.z:
+                l.data.energy *= 0.6
+                try: l.data.use_temperature = True; l.data.temperature = 2700; l.data.color = (1, 1, 1)
+                except Exception: pass
+                k.append(f'{l.name} x0.6 2700 K')
+    m = bpy.data.materials.get('v8_diningwall linen shade')
+    if m:
+        b = m.node_tree.nodes['Principled BSDF']
+        try: b.inputs['Transmission Weight'].default_value = 0.15; b.inputs['Subsurface Weight'].default_value = 0.15
+        except Exception: pass
+    if k: REPORT['modified'].append('sideboard lamps: ' + ', '.join(k))
+
+
+def _pendant_shades():
+    """pendants read as dark copper cones with a bare bulb: the cone becomes a translucent linen shade (#efe4cf) with an opal diffuser across
+    its mouth; canopy and rod stay 'Antique brass'"""
+    lin = bpy.data.materials.get('v8_diningwall linen shade') or _mat('v8_diningwall linen shade', '#efe4cf', 0.85)
+    opal = bpy.data.materials.get('v8_diningwall opal diffuser')
+    if not opal:
+        opal = _mat('v8_diningwall opal diffuser', '#f4ead8', 0.5)
+        b = opal.node_tree.nodes['Principled BSDF']
+        try: b.inputs['Transmission Weight'].default_value = 0.55; b.inputs['Roughness'].default_value = 0.6
+        except Exception: pass
+    k = []
+    for o in bpy.data.objects:
+        if o.type != 'MESH' or not o.name.startswith('Dining – Pendant lamp #') or not o.name.endswith('cone'): continue
+        for sl in o.material_slots: sl.link = 'OBJECT'; sl.material = lin
+        lo, hi = _bounds([o]); M = o.matrix_world
+        bot = [M @ v.co for v in o.data.vertices if (M @ v.co).z < lo.z + 0.003]
+        cx = sum(v.x for v in bot) / len(bot); cy = sum(v.y for v in bot) / len(bot)
+        r = max(((v.x - cx) ** 2 + (v.y - cy) ** 2) ** 0.5 for v in bot) - 0.004
+        bm = bmesh.new(); res = bmesh.ops.create_cone(bm, cap_ends=True, cap_tris=False, segments=48, radius1=r, radius2=r, depth=0.003)
+        bulb = next((q for q in bpy.data.objects if q.type == 'MESH' and q.name == o.name.replace(' cone', ' bulb')), None)
+        zd = lo.z + 0.006
+        if bulb: zd = min(zd, _bounds([bulb])[0].z - 0.006)
+        bmesh.ops.translate(bm, vec=(cx, cy, zd), verts=res['verts'])
+        d = _new_obj(PFX + f'pendant diffuser {o.name.split("#")[-1].split()[0]}', bm, [opal]); k.append(o.name)
+    if k: REPORT['modified'].append('MATERIAL OVERRIDE (object-linked, keep): pendant cones -> translucent linen + opal diffuser discs: ' + ', '.join(k))
 
 
 def _lampshades():
@@ -1120,6 +1203,8 @@ def _apply(log=print, door_ajar=True):
     pa = bpy.data.objects.get('Passage arch wall'); ka = bpy.data.objects.get('Kitchen arch wall')
     y0 = _bounds([pa])[1].y if pa else -0.283                     # v7: the passage-arch pier's north end; v5: the old post (kept: v5's sconce is on it)
     yn = _bounds([ka])[0].y if ka else DY1 - 0.003               # v7: the kitchen-arch wall's dining face; v5: room edge (4.017)
+    try: _shift_sideboard(0.20)
+    except Exception as e: REPORT.setdefault('errors', []).append(f'sideboard shift: {e}')
     console = next((o for o in bpy.data.objects if o.name.startswith('Dining – Console #') and o.parent is None), None)
     c_hi = _bounds([q for q in _family(console) if q.type == 'MESH'])[1].y if console else 2.12
     for o in bpy.data.objects:                                     # the console's lamps may overhang its end
@@ -1157,7 +1242,8 @@ def _apply(log=print, door_ajar=True):
         step('teal run', _extend_run, m_clay, top)
         con = _root('Dining – Console #')
         y_hi = _bounds([q for q in _family(con) if q.type == 'MESH'])[0].y if con else 0.505
-        step('mandir rebuild', _rebuild_mandir, m_teak, m_brass, yN + 0.075, y_hi)
+        y_shaft = yN + 0.065                                         # north pilaster shaft edge
+        step('mandir rebuild', _rebuild_mandir, m_teak, m_brass, y_shaft, y_hi, yc_force=y_shaft + 0.165 + 0.234)
         step('family skirting', _family_skirting, m_teak)
     arch = step('architrave', _architrave, yn, m_teak)
     if arch: step('skirting', _skirting, y0, arch[1], arch[2], m_teak)
@@ -1170,6 +1256,8 @@ def _apply(log=print, door_ajar=True):
     step('raise pendants', _raise_pendants)
     step('accents', _accents)
     step('lampshades', _lampshades)
+    step('table lamps', _table_lamps)
+    step('pendant shades', _pendant_shades)
     step('powder bulbs', _powder_bulbs)
     bpy.context.view_layer.update()
     sc['v8_diningwall_applied'] = 1
