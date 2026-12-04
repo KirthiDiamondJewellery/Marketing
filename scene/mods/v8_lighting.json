@@ -1,0 +1,1885 @@
+{
+ "package": "lighting",
+ "module": "scene/mods/v8_lighting.py",
+ "prefix": "v8_lighting ",
+ "summary": "All artificial lights + emissives -> blackbody 2700 K (flames 2000 K); sun/sky untouched; per-room energy rebalance; foyer disc removed and its light moved under the pendant; 5 service-room flat discs replaced by antique-brass semi-flush fittings.",
+ "removed": [
+  "Foyer – Light fixture",
+  "Maid's Bathroom – Light fixture",
+  "Maid's Room – Light fixture",
+  "Passage & Linen – Light fixture",
+  "Utility / Drying – Light fixture",
+  "Wet Kitchen – Light fixture"
+ ],
+ "moved": [
+  {
+   "name": "Foyer – Light",
+   "old": [
+    2.223,
+    4.779,
+    2.6
+   ],
+   "new": [
+    2.223,
+    4.779,
+    1.919
+   ],
+   "why": "under Pendant lamp #10"
+  },
+  {
+   "name": "Maid's Bathroom – Light",
+   "old": [
+    -4.389,
+    8.292,
+    2.6
+   ],
+   "new": [
+    -4.389,
+    8.292,
+    2.377
+   ],
+   "why": "under the new semi-flush fitting"
+  },
+  {
+   "name": "Maid's Room – Light",
+   "old": [
+    -6.491,
+    8.292,
+    2.6
+   ],
+   "new": [
+    -6.491,
+    8.292,
+    2.377
+   ],
+   "why": "under the new semi-flush fitting"
+  },
+  {
+   "name": "Passage & Linen – Light",
+   "old": [
+    -4.269,
+    -1.143,
+    2.6
+   ],
+   "new": [
+    -4.269,
+    -1.143,
+    2.38
+   ],
+   "why": "under the new semi-flush fitting"
+  },
+  {
+   "name": "Utility / Drying – Light",
+   "old": [
+    -7.124,
+    6.063,
+    2.6
+   ],
+   "new": [
+    -7.124,
+    6.063,
+    2.38
+   ],
+   "why": "under the new semi-flush fitting"
+  },
+  {
+   "name": "Wet Kitchen – Light",
+   "old": [
+    -5.039,
+    6.063,
+    2.6
+   ],
+   "new": [
+    -5.039,
+    6.063,
+    2.38
+   ],
+   "why": "under the new semi-flush fitting"
+  }
+ ],
+ "created": {
+  "objects": [
+   "v8_lighting Maid's Bathroom – semi-flush fitting",
+   "v8_lighting Maid's Bathroom – semi-flush diffuser",
+   "v8_lighting Maid's Room – semi-flush fitting",
+   "v8_lighting Maid's Room – semi-flush diffuser",
+   "v8_lighting Passage & Linen – semi-flush fitting",
+   "v8_lighting Passage & Linen – semi-flush diffuser",
+   "v8_lighting Utility / Drying – semi-flush fitting",
+   "v8_lighting Utility / Drying – semi-flush diffuser",
+   "v8_lighting Wet Kitchen – semi-flush fitting",
+   "v8_lighting Wet Kitchen – semi-flush diffuser"
+  ],
+  "materials": [
+   "v8_lighting opal glass"
+  ]
+ },
+ "recoloured_materials_slots": [
+  "Bathroom 2 – downlight 0 trim",
+  "Bathroom 2 – downlight 1 trim",
+  "Bathroom 3 – downlight 0 trim",
+  "Bathroom 3 – downlight 1 trim"
+ ],
+ "room_energy_gain": {
+  "Bathroom 1": 0.95,
+  "Bathroom 2": 0.95,
+  "Bathroom 3": 0.95,
+  "Bedroom 1": 0.95,
+  "Bedroom 2": 0.95,
+  "(none)": 0.948,
+  "Dining": 0.91,
+  "Family Lounge": 0.93,
+  "Foyer": 2.0,
+  "Kitchen": 0.91,
+  "Passage & Linen": 1.0,
+  "Living": 0.93,
+  "Bedroom 3": 0.95,
+  "Maid's Bathroom": 0.95,
+  "Maid's Room": 0.95,
+  "Master Bathroom": 0.95,
+  "Master Bedroom": 1.0,
+  "Powder Room": 1.0,
+  "Utility / Drying": 0.91,
+  "Wet Kitchen": 0.91
+ },
+ "lights_converted": 80,
+ "lights_by_kelvin": {
+  "2700": 80
+ },
+ "emissive_materials_converted": [
+  {
+   "material": "Baths downlight lens",
+   "users": 11,
+   "nodes": [
+    {
+     "node": "Principled BSDF",
+     "kelvin": 2700.0,
+     "color_old": [
+      1.0,
+      0.5583,
+      0.2542
+     ],
+     "scale": 0.6502,
+     "strength": 6.0
+    }
+   ]
+  },
+  {
+   "material": "Baths filament",
+   "users": 2,
+   "nodes": [
+    {
+     "node": "Principled BSDF",
+     "kelvin": 2700.0,
+     "color_old": [
+      1.0,
+      0.4508,
+      0.107
+     ],
+     "scale": 0.5599,
+     "strength": 25.0
+    }
+   ]
+  },
+  {
+   "material": "Baths LED strip",
+   "users": 10,
+   "nodes": [
+    {
+     "node": "Principled BSDF",
+     "kelvin": 2700.0,
+     "color_old": [
+      1.0,
+      0.5583,
+      0.2542
+     ],
+     "scale": 0.6502,
+     "strength": 18.0
+    }
+   ]
+  },
+  {
+   "material": "Baths opal globe",
+   "users": 5,
+   "nodes": [
+    {
+     "node": "Principled BSDF",
+     "kelvin": 2700.0,
+     "color_old": [
+      1.0,
+      0.6939,
+      0.3916
+     ],
+     "scale": 0.7604,
+     "strength": null
+    }
+   ]
+  },
+  {
+   "material": "Decor wax lit",
+   "users": 5,
+   "nodes": [
+    {
+     "node": "Principled BSDF",
+     "kelvin": 2000.0,
+     "color_old": [
+      1.0,
+      0.5,
+      0.16
+     ],
+     "scale": 0.6094,
+     "strength": null
+    }
+   ]
+  },
+  {
+   "material": "Diya flame",
+   "users": 1,
+   "nodes": [
+    {
+     "node": "Principled BSDF",
+     "kelvin": 2000.0,
+     "color_old": [
+      1.0,
+      0.3515,
+      0.0513
+     ],
+     "scale": 0.49,
+     "strength": 25.0
+    }
+   ]
+  },
+  {
+   "material": "Fan opal",
+   "users": 2,
+   "nodes": [
+    {
+     "node": "Principled BSDF",
+     "kelvin": 2700.0,
+     "color_old": [
+      1.0,
+      0.7605,
+      0.4793
+     ],
+     "scale": 0.8161,
+     "strength": 2.5
+    }
+   ]
+  },
+  {
+   "material": "Kitchen hood light",
+   "users": 1,
+   "nodes": [
+    {
+     "node": "Principled BSDF",
+     "kelvin": 2700.0,
+     "color_old": [
+      1.0,
+      0.8,
+      0.56
+     ],
+     "scale": 0.8512,
+     "strength": 24.0
+    }
+   ]
+  },
+  {
+   "material": "Kitchen LED strip",
+   "users": 1,
+   "nodes": [
+    {
+     "node": "Principled BSDF",
+     "kelvin": 2700.0,
+     "color_old": [
+      1.0,
+      0.71,
+      0.4
+     ],
+     "scale": 0.7729,
+     "strength": 30.0
+    }
+   ]
+  },
+  {
+   "material": "Lamp bulb",
+   "users": 31,
+   "nodes": [
+    {
+     "node": "Principled BSDF",
+     "kelvin": 2700.0,
+     "color_old": [
+      1.0,
+      0.6939,
+      0.3916
+     ],
+     "scale": 0.7604,
+     "strength": 6.0
+    }
+   ]
+  },
+  {
+   "material": "Master LED strip",
+   "users": 2,
+   "nodes": [
+    {
+     "node": "Principled BSDF",
+     "kelvin": 2700.0,
+     "color_old": [
+      1.0,
+      0.5647,
+      0.2542
+     ],
+     "scale": 0.6549,
+     "strength": 4.0
+    }
+   ]
+  },
+  {
+   "material": "Master opal",
+   "users": 1,
+   "nodes": [
+    {
+     "node": "Principled BSDF",
+     "kelvin": 2700.0,
+     "color_old": [
+      1.0,
+      0.6724,
+      0.3515
+     ],
+     "scale": 0.7416,
+     "strength": 1.5
+    }
+   ]
+  },
+  {
+   "material": "Material_63",
+   "users": 0,
+   "nodes": [
+    {
+     "node": "Principled BSDF",
+     "kelvin": 2700.0,
+     "color_old": [
+      1.0,
+      0.6939,
+      0.3813
+     ],
+     "scale": 0.7596,
+     "strength": 2.2
+    }
+   ]
+  },
+  {
+   "material": "Material_65",
+   "users": 1,
+   "nodes": [
+    {
+     "node": "Principled BSDF",
+     "kelvin": 2700.0,
+     "color_old": [
+      1.0,
+      0.6939,
+      0.3813
+     ],
+     "scale": 0.7596,
+     "strength": 2.2
+    }
+   ]
+  },
+  {
+   "material": "Material_66",
+   "users": 1,
+   "nodes": [
+    {
+     "node": "Principled BSDF",
+     "kelvin": 2700.0,
+     "color_old": [
+      1.0,
+      0.6939,
+      0.3813
+     ],
+     "scale": 0.7596,
+     "strength": 2.2
+    }
+   ]
+  },
+  {
+   "material": "Material_69",
+   "users": 0,
+   "nodes": [
+    {
+     "node": "Principled BSDF",
+     "kelvin": 2700.0,
+     "color_old": [
+      1.0,
+      0.6939,
+      0.3813
+     ],
+     "scale": 0.7596,
+     "strength": 2.2
+    }
+   ]
+  },
+  {
+   "material": "Material_71",
+   "users": 0,
+   "nodes": [
+    {
+     "node": "Principled BSDF",
+     "kelvin": 2700.0,
+     "color_old": [
+      1.0,
+      0.6939,
+      0.3813
+     ],
+     "scale": 0.7596,
+     "strength": 2.2
+    }
+   ]
+  },
+  {
+   "material": "Material_73",
+   "users": 0,
+   "nodes": [
+    {
+     "node": "Principled BSDF",
+     "kelvin": 2700.0,
+     "color_old": [
+      1.0,
+      0.6939,
+      0.3813
+     ],
+     "scale": 0.7596,
+     "strength": 2.2
+    }
+   ]
+  },
+  {
+   "material": "Material_75",
+   "users": 0,
+   "nodes": [
+    {
+     "node": "Principled BSDF",
+     "kelvin": 2700.0,
+     "color_old": [
+      1.0,
+      0.6939,
+      0.3813
+     ],
+     "scale": 0.7596,
+     "strength": 2.2
+    }
+   ]
+  },
+  {
+   "material": "Material_76",
+   "users": 0,
+   "nodes": [
+    {
+     "node": "Principled BSDF",
+     "kelvin": 2700.0,
+     "color_old": [
+      1.0,
+      0.6939,
+      0.3813
+     ],
+     "scale": 0.7596,
+     "strength": 2.2
+    }
+   ]
+  },
+  {
+   "material": "Material_77",
+   "users": 0,
+   "nodes": [
+    {
+     "node": "Principled BSDF",
+     "kelvin": 2700.0,
+     "color_old": [
+      1.0,
+      0.6939,
+      0.3813
+     ],
+     "scale": 0.7596,
+     "strength": 2.2
+    }
+   ]
+  },
+  {
+   "material": "Material_78",
+   "users": 0,
+   "nodes": [
+    {
+     "node": "Principled BSDF",
+     "kelvin": 2700.0,
+     "color_old": [
+      1.0,
+      0.6939,
+      0.3813
+     ],
+     "scale": 0.7596,
+     "strength": 2.2
+    }
+   ]
+  },
+  {
+   "material": "Material_79",
+   "users": 0,
+   "nodes": [
+    {
+     "node": "Principled BSDF",
+     "kelvin": 2700.0,
+     "color_old": [
+      1.0,
+      0.6939,
+      0.3813
+     ],
+     "scale": 0.7596,
+     "strength": 2.2
+    }
+   ]
+  },
+  {
+   "material": "Material_80",
+   "users": 0,
+   "nodes": [
+    {
+     "node": "Principled BSDF",
+     "kelvin": 2700.0,
+     "color_old": [
+      1.0,
+      0.6939,
+      0.3813
+     ],
+     "scale": 0.7596,
+     "strength": 2.2
+    }
+   ]
+  },
+  {
+   "material": "Material_81",
+   "users": 0,
+   "nodes": [
+    {
+     "node": "Principled BSDF",
+     "kelvin": 2700.0,
+     "color_old": [
+      1.0,
+      0.6939,
+      0.3813
+     ],
+     "scale": 0.7596,
+     "strength": 2.2
+    }
+   ]
+  },
+  {
+   "material": "Track lens",
+   "users": 9,
+   "nodes": [
+    {
+     "node": "Principled BSDF",
+     "kelvin": 2700.0,
+     "color_old": [
+      1.0,
+      0.6867,
+      0.3515
+     ],
+     "scale": 0.7521,
+     "strength": 8.0
+    }
+   ]
+  }
+ ],
+ "luminance_change_1280px_64spp": {
+  "views": {
+   "bed2_a": {
+    "linear_pct": 2.0,
+    "display_pct": -1.1,
+    "clip_pct_before": 0.0,
+    "clip_pct_after": 0.0
+   },
+   "bed2_b": {
+    "linear_pct": 3.4,
+    "display_pct": -0.4,
+    "clip_pct_before": 0.0,
+    "clip_pct_after": 0.0
+   },
+   "dining_a": {
+    "linear_pct": 2.9,
+    "display_pct": -0.7,
+    "clip_pct_before": 0.0446,
+    "clip_pct_after": 0.004
+   },
+   "dining_b": {
+    "linear_pct": 4.7,
+    "display_pct": -0.0,
+    "clip_pct_before": 0.0364,
+    "clip_pct_after": 0.012
+   },
+   "foyer_a": {
+    "linear_pct": 7.6,
+    "display_pct": 6.4,
+    "clip_pct_before": 0.0,
+    "clip_pct_after": 0.0
+   },
+   "foyer_b": {
+    "linear_pct": 49.3,
+    "display_pct": 19.2,
+    "clip_pct_before": 0.003,
+    "clip_pct_after": 0.0
+   },
+   "foyer_up": {
+    "linear_pct": -17.2,
+    "display_pct": -3.9,
+    "clip_pct_before": 0.0049,
+    "clip_pct_after": 0.0
+   },
+   "living_a": {
+    "linear_pct": 11.2,
+    "display_pct": 5.1,
+    "clip_pct_before": 0.0003,
+    "clip_pct_after": 0.0001
+   },
+   "living_b": {
+    "linear_pct": 1.1,
+    "display_pct": -0.9,
+    "clip_pct_before": 0.0047,
+    "clip_pct_after": 0.0022
+   },
+   "master_a": {
+    "linear_pct": 0.3,
+    "display_pct": -0.1,
+    "clip_pct_before": 0.0,
+    "clip_pct_after": 0.0
+   },
+   "master_b": {
+    "linear_pct": 0.1,
+    "display_pct": -0.0,
+    "clip_pct_before": 0.0003,
+    "clip_pct_after": 0.0
+   }
+  },
+  "bed2": {
+   "linear_pct": 2.7,
+   "display_pct": -0.8
+  },
+  "dining": {
+   "linear_pct": 3.9,
+   "display_pct": -0.4
+  },
+  "foyer": {
+   "linear_pct": 2.9,
+   "display_pct": 5.6
+  },
+  "living": {
+   "linear_pct": 5.6,
+   "display_pct": 1.9
+  },
+  "master": {
+   "linear_pct": 0.2,
+   "display_pct": -0.1
+  }
+ },
+ "lights": [
+  {
+   "name": "Bathroom 1 – black sconce lamp",
+   "type": "POINT",
+   "room": "Bathroom 1",
+   "kelvin": 2700.0,
+   "gain": 0.95,
+   "energy_old": 3.5,
+   "energy_new": 3.325,
+   "color_old": [
+    1.0,
+    0.76,
+    0.54
+   ],
+   "was_temperature": false
+  },
+  {
+   "name": "Bathroom 1 – downlight 0 spot",
+   "type": "SPOT",
+   "room": "Bathroom 1",
+   "kelvin": 2700.0,
+   "gain": 0.95,
+   "energy_old": 16.0,
+   "energy_new": 15.2,
+   "color_old": [
+    1.0,
+    0.76,
+    0.54
+   ],
+   "was_temperature": false
+  },
+  {
+   "name": "Bathroom 1 – downlight 1 spot",
+   "type": "SPOT",
+   "room": "Bathroom 1",
+   "kelvin": 2700.0,
+   "gain": 0.95,
+   "energy_old": 24.0,
+   "energy_new": 22.8,
+   "color_old": [
+    1.0,
+    0.76,
+    0.54
+   ],
+   "was_temperature": false
+  },
+  {
+   "name": "Bathroom 1 – relief graze 0",
+   "type": "SPOT",
+   "room": "Bathroom 1",
+   "kelvin": 2700.0,
+   "gain": 0.95,
+   "energy_old": 32.0,
+   "energy_new": 30.4,
+   "color_old": [
+    1.0,
+    0.76,
+    0.54
+   ],
+   "was_temperature": false
+  },
+  {
+   "name": "Bathroom 1 – relief graze 1",
+   "type": "SPOT",
+   "room": "Bathroom 1",
+   "kelvin": 2700.0,
+   "gain": 0.95,
+   "energy_old": 32.0,
+   "energy_new": 30.4,
+   "color_old": [
+    1.0,
+    0.76,
+    0.54
+   ],
+   "was_temperature": false
+  },
+  {
+   "name": "Bathroom 1 – relief graze 2",
+   "type": "SPOT",
+   "room": "Bathroom 1",
+   "kelvin": 2700.0,
+   "gain": 0.95,
+   "energy_old": 32.0,
+   "energy_new": 30.4,
+   "color_old": [
+    1.0,
+    0.76,
+    0.54
+   ],
+   "was_temperature": false
+  },
+  {
+   "name": "Bathroom 1 – relief graze 3",
+   "type": "SPOT",
+   "room": "Bathroom 1",
+   "kelvin": 2700.0,
+   "gain": 0.95,
+   "energy_old": 32.0,
+   "energy_new": 30.4,
+   "color_old": [
+    1.0,
+    0.76,
+    0.54
+   ],
+   "was_temperature": false
+  },
+  {
+   "name": "Bathroom 2 – downlight 0 spot",
+   "type": "SPOT",
+   "room": "Bathroom 2",
+   "kelvin": 2700.0,
+   "gain": 0.95,
+   "energy_old": 30.799999237060547,
+   "energy_new": 29.26,
+   "color_old": [
+    1.0,
+    0.76,
+    0.54
+   ],
+   "was_temperature": false
+  },
+  {
+   "name": "Bathroom 2 – downlight 1 spot",
+   "type": "SPOT",
+   "room": "Bathroom 2",
+   "kelvin": 2700.0,
+   "gain": 0.95,
+   "energy_old": 30.799999237060547,
+   "energy_new": 29.26,
+   "color_old": [
+    1.0,
+    0.76,
+    0.54
+   ],
+   "was_temperature": false
+  },
+  {
+   "name": "Bathroom 2 – sconce 0 lamp",
+   "type": "POINT",
+   "room": "Bathroom 2",
+   "kelvin": 2700.0,
+   "gain": 0.95,
+   "energy_old": 3.5,
+   "energy_new": 3.325,
+   "color_old": [
+    1.0,
+    0.76,
+    0.54
+   ],
+   "was_temperature": false
+  },
+  {
+   "name": "Bathroom 2 – sconce 1 lamp",
+   "type": "POINT",
+   "room": "Bathroom 2",
+   "kelvin": 2700.0,
+   "gain": 0.95,
+   "energy_old": 3.5,
+   "energy_new": 3.325,
+   "color_old": [
+    1.0,
+    0.76,
+    0.54
+   ],
+   "was_temperature": false
+  },
+  {
+   "name": "Bathroom 2 – wall washer",
+   "type": "AREA",
+   "room": "Bathroom 2",
+   "kelvin": 2700.0,
+   "gain": 0.95,
+   "energy_old": 33.65999984741211,
+   "energy_new": 31.977,
+   "color_old": [
+    1.0,
+    0.76,
+    0.54
+   ],
+   "was_temperature": false
+  },
+  {
+   "name": "Bathroom 3 – downlight 0 spot",
+   "type": "SPOT",
+   "room": "Bathroom 3",
+   "kelvin": 2700.0,
+   "gain": 0.95,
+   "energy_old": 30.799999237060547,
+   "energy_new": 29.26,
+   "color_old": [
+    1.0,
+    0.76,
+    0.54
+   ],
+   "was_temperature": false
+  },
+  {
+   "name": "Bathroom 3 – downlight 1 spot",
+   "type": "SPOT",
+   "room": "Bathroom 3",
+   "kelvin": 2700.0,
+   "gain": 0.95,
+   "energy_old": 30.799999237060547,
+   "energy_new": 29.26,
+   "color_old": [
+    1.0,
+    0.76,
+    0.54
+   ],
+   "was_temperature": false
+  },
+  {
+   "name": "Bathroom 3 – sconce 0 lamp",
+   "type": "POINT",
+   "room": "Bathroom 3",
+   "kelvin": 2700.0,
+   "gain": 0.95,
+   "energy_old": 3.5,
+   "energy_new": 3.325,
+   "color_old": [
+    1.0,
+    0.76,
+    0.54
+   ],
+   "was_temperature": false
+  },
+  {
+   "name": "Bathroom 3 – sconce 1 lamp",
+   "type": "POINT",
+   "room": "Bathroom 3",
+   "kelvin": 2700.0,
+   "gain": 0.95,
+   "energy_old": 3.5,
+   "energy_new": 3.325,
+   "color_old": [
+    1.0,
+    0.76,
+    0.54
+   ],
+   "was_temperature": false
+  },
+  {
+   "name": "Bathroom 3 – wall washer",
+   "type": "AREA",
+   "room": "Bathroom 3",
+   "kelvin": 2700.0,
+   "gain": 0.95,
+   "energy_old": 33.65999984741211,
+   "energy_new": 31.977,
+   "color_old": [
+    1.0,
+    0.76,
+    0.54
+   ],
+   "was_temperature": false
+  },
+  {
+   "name": "Bedroom 1 – Light",
+   "type": "POINT",
+   "room": "Bedroom 1",
+   "kelvin": 2700.0,
+   "gain": 0.95,
+   "energy_old": 60.0,
+   "energy_new": 57.0,
+   "color_old": [
+    1.0,
+    0.84,
+    0.64
+   ],
+   "was_temperature": false
+  },
+  {
+   "name": "Bedroom 2 – Light",
+   "type": "POINT",
+   "room": "Bedroom 2",
+   "kelvin": 2700.0,
+   "gain": 0.95,
+   "energy_old": 60.0,
+   "energy_new": 57.0,
+   "color_old": [
+    1.0,
+    0.84,
+    0.64
+   ],
+   "was_temperature": false
+  },
+  {
+   "name": "Bedroom 3 – Light",
+   "type": "POINT",
+   "room": null,
+   "kelvin": 2700.0,
+   "gain": 0.948,
+   "energy_old": 60.0,
+   "energy_new": 56.85,
+   "color_old": [
+    1.0,
+    0.84,
+    0.64
+   ],
+   "was_temperature": false
+  },
+  {
+   "name": "Dining – Light",
+   "type": "POINT",
+   "room": "Dining",
+   "kelvin": 2700.0,
+   "gain": 0.91,
+   "energy_old": 50.0,
+   "energy_new": 45.5,
+   "color_old": [
+    1.0,
+    0.84,
+    0.64
+   ],
+   "was_temperature": false
+  },
+  {
+   "name": "Family Lounge – Light",
+   "type": "POINT",
+   "room": "Family Lounge",
+   "kelvin": 2700.0,
+   "gain": 0.93,
+   "energy_old": 70.0,
+   "energy_new": 65.1,
+   "color_old": [
+    1.0,
+    0.84,
+    0.64
+   ],
+   "was_temperature": false
+  },
+  {
+   "name": "Family Lounge – track spot0",
+   "type": "SPOT",
+   "room": "Family Lounge",
+   "kelvin": 2700.0,
+   "gain": 0.93,
+   "energy_old": 110.0,
+   "energy_new": 102.3,
+   "color_old": [
+    1.0,
+    0.84,
+    0.68
+   ],
+   "was_temperature": false
+  },
+  {
+   "name": "Family Lounge – track spot1",
+   "type": "SPOT",
+   "room": "Family Lounge",
+   "kelvin": 2700.0,
+   "gain": 0.93,
+   "energy_old": 110.0,
+   "energy_new": 102.3,
+   "color_old": [
+    1.0,
+    0.84,
+    0.68
+   ],
+   "was_temperature": false
+  },
+  {
+   "name": "Family Lounge – track spot2",
+   "type": "SPOT",
+   "room": "Family Lounge",
+   "kelvin": 2700.0,
+   "gain": 0.93,
+   "energy_old": 110.0,
+   "energy_new": 102.3,
+   "color_old": [
+    1.0,
+    0.84,
+    0.68
+   ],
+   "was_temperature": false
+  },
+  {
+   "name": "Family Lounge – track spot3",
+   "type": "SPOT",
+   "room": "Family Lounge",
+   "kelvin": 2700.0,
+   "gain": 0.93,
+   "energy_old": 110.0,
+   "energy_new": 102.3,
+   "color_old": [
+    1.0,
+    0.84,
+    0.68
+   ],
+   "was_temperature": false
+  },
+  {
+   "name": "Foyer – Light",
+   "type": "POINT",
+   "room": "Foyer",
+   "kelvin": 2700.0,
+   "gain": 2.0,
+   "energy_old": 45.0,
+   "energy_new": 90.0,
+   "color_old": [
+    1.0,
+    0.84,
+    0.64
+   ],
+   "was_temperature": false
+  },
+  {
+   "name": "Kitchen – Light",
+   "type": "POINT",
+   "room": "Kitchen",
+   "kelvin": 2700.0,
+   "gain": 0.91,
+   "energy_old": 80.0,
+   "energy_new": 72.8,
+   "color_old": [
+    1.0,
+    0.84,
+    0.64
+   ],
+   "was_temperature": false
+  },
+  {
+   "name": "Lamp 0",
+   "type": "POINT",
+   "room": "Foyer",
+   "kelvin": 2700.0,
+   "gain": 1.0,
+   "energy_old": 18.0,
+   "energy_new": 18.0,
+   "color_old": [
+    1.0,
+    0.79,
+    0.6
+   ],
+   "was_temperature": false
+  },
+  {
+   "name": "Lamp 1",
+   "type": "POINT",
+   "room": "Foyer",
+   "kelvin": 2700.0,
+   "gain": 1.0,
+   "energy_old": 24.0,
+   "energy_new": 24.0,
+   "color_old": [
+    1.0,
+    0.79,
+    0.6
+   ],
+   "was_temperature": false
+  },
+  {
+   "name": "Lamp 10",
+   "type": "POINT",
+   "room": "Kitchen",
+   "kelvin": 2700.0,
+   "gain": 0.91,
+   "energy_old": 24.0,
+   "energy_new": 21.84,
+   "color_old": [
+    1.0,
+    0.79,
+    0.6
+   ],
+   "was_temperature": false
+  },
+  {
+   "name": "Lamp 14",
+   "type": "POINT",
+   "room": "Bedroom 1",
+   "kelvin": 2700.0,
+   "gain": 0.95,
+   "energy_old": 15.0,
+   "energy_new": 14.25,
+   "color_old": [
+    1.0,
+    0.79,
+    0.6
+   ],
+   "was_temperature": false
+  },
+  {
+   "name": "Lamp 15",
+   "type": "POINT",
+   "room": "Bedroom 1",
+   "kelvin": 2700.0,
+   "gain": 0.95,
+   "energy_old": 15.0,
+   "energy_new": 14.25,
+   "color_old": [
+    1.0,
+    0.79,
+    0.6
+   ],
+   "was_temperature": false
+  },
+  {
+   "name": "Lamp 16",
+   "type": "POINT",
+   "room": "Bedroom 1",
+   "kelvin": 2700.0,
+   "gain": 0.95,
+   "energy_old": 15.0,
+   "energy_new": 14.25,
+   "color_old": [
+    1.0,
+    0.79,
+    0.6
+   ],
+   "was_temperature": false
+  },
+  {
+   "name": "Lamp 17",
+   "type": "POINT",
+   "room": "Passage & Linen",
+   "kelvin": 2700.0,
+   "gain": 1.0,
+   "energy_old": 12.0,
+   "energy_new": 12.0,
+   "color_old": [
+    1.0,
+    0.79,
+    0.6
+   ],
+   "was_temperature": false
+  },
+  {
+   "name": "Lamp 19",
+   "type": "POINT",
+   "room": "Bedroom 2",
+   "kelvin": 2700.0,
+   "gain": 0.95,
+   "energy_old": 15.0,
+   "energy_new": 14.25,
+   "color_old": [
+    1.0,
+    0.79,
+    0.6
+   ],
+   "was_temperature": false
+  },
+  {
+   "name": "Lamp 2",
+   "type": "POINT",
+   "room": "Living",
+   "kelvin": 2700.0,
+   "gain": 0.93,
+   "energy_old": 18.0,
+   "energy_new": 16.74,
+   "color_old": [
+    1.0,
+    0.79,
+    0.6
+   ],
+   "was_temperature": false
+  },
+  {
+   "name": "Lamp 20",
+   "type": "POINT",
+   "room": "Bedroom 2",
+   "kelvin": 2700.0,
+   "gain": 0.95,
+   "energy_old": 15.0,
+   "energy_new": 14.25,
+   "color_old": [
+    1.0,
+    0.79,
+    0.6
+   ],
+   "was_temperature": false
+  },
+  {
+   "name": "Lamp 21",
+   "type": "POINT",
+   "room": "Bedroom 2",
+   "kelvin": 2700.0,
+   "gain": 0.95,
+   "energy_old": 15.0,
+   "energy_new": 14.25,
+   "color_old": [
+    1.0,
+    0.79,
+    0.6
+   ],
+   "was_temperature": false
+  },
+  {
+   "name": "Lamp 27",
+   "type": "POINT",
+   "room": "Family Lounge",
+   "kelvin": 2700.0,
+   "gain": 0.93,
+   "energy_old": 18.0,
+   "energy_new": 16.74,
+   "color_old": [
+    1.0,
+    0.79,
+    0.6
+   ],
+   "was_temperature": false
+  },
+  {
+   "name": "Lamp 29",
+   "type": "POINT",
+   "room": null,
+   "kelvin": 2700.0,
+   "gain": 0.948,
+   "energy_old": 15.0,
+   "energy_new": 14.212,
+   "color_old": [
+    1.0,
+    0.79,
+    0.6
+   ],
+   "was_temperature": false
+  },
+  {
+   "name": "Lamp 3",
+   "type": "POINT",
+   "room": "Living",
+   "kelvin": 2700.0,
+   "gain": 0.93,
+   "energy_old": 30.0,
+   "energy_new": 27.9,
+   "color_old": [
+    1.0,
+    0.79,
+    0.6
+   ],
+   "was_temperature": false
+  },
+  {
+   "name": "Lamp 30",
+   "type": "POINT",
+   "room": null,
+   "kelvin": 2700.0,
+   "gain": 0.948,
+   "energy_old": 15.0,
+   "energy_new": 14.212,
+   "color_old": [
+    1.0,
+    0.79,
+    0.6
+   ],
+   "was_temperature": false
+  },
+  {
+   "name": "Lamp 31",
+   "type": "POINT",
+   "room": "Bedroom 3",
+   "kelvin": 2700.0,
+   "gain": 0.95,
+   "energy_old": 15.0,
+   "energy_new": 14.25,
+   "color_old": [
+    1.0,
+    0.79,
+    0.6
+   ],
+   "was_temperature": false
+  },
+  {
+   "name": "Lamp 4",
+   "type": "POINT",
+   "room": "Dining",
+   "kelvin": 2700.0,
+   "gain": 0.91,
+   "energy_old": 24.0,
+   "energy_new": 21.84,
+   "color_old": [
+    1.0,
+    0.79,
+    0.6
+   ],
+   "was_temperature": false
+  },
+  {
+   "name": "Lamp 5",
+   "type": "POINT",
+   "room": "Dining",
+   "kelvin": 2700.0,
+   "gain": 0.91,
+   "energy_old": 24.0,
+   "energy_new": 21.84,
+   "color_old": [
+    1.0,
+    0.79,
+    0.6
+   ],
+   "was_temperature": false
+  },
+  {
+   "name": "Lamp 6",
+   "type": "POINT",
+   "room": "Dining",
+   "kelvin": 2700.0,
+   "gain": 0.91,
+   "energy_old": 24.0,
+   "energy_new": 21.84,
+   "color_old": [
+    1.0,
+    0.79,
+    0.6
+   ],
+   "was_temperature": false
+  },
+  {
+   "name": "Lamp 7",
+   "type": "POINT",
+   "room": "Dining",
+   "kelvin": 2700.0,
+   "gain": 0.91,
+   "energy_old": 18.0,
+   "energy_new": 16.38,
+   "color_old": [
+    1.0,
+    0.79,
+    0.6
+   ],
+   "was_temperature": false
+  },
+  {
+   "name": "Lamp 8",
+   "type": "POINT",
+   "room": "Dining",
+   "kelvin": 2700.0,
+   "gain": 0.91,
+   "energy_old": 18.0,
+   "energy_new": 16.38,
+   "color_old": [
+    1.0,
+    0.79,
+    0.6
+   ],
+   "was_temperature": false
+  },
+  {
+   "name": "Lamp 9",
+   "type": "POINT",
+   "room": "Kitchen",
+   "kelvin": 2700.0,
+   "gain": 0.91,
+   "energy_old": 24.0,
+   "energy_new": 21.84,
+   "color_old": [
+    1.0,
+    0.79,
+    0.6
+   ],
+   "was_temperature": false
+  },
+  {
+   "name": "Living – Light",
+   "type": "POINT",
+   "room": "Living",
+   "kelvin": 2700.0,
+   "gain": 0.93,
+   "energy_old": 70.0,
+   "energy_new": 65.1,
+   "color_old": [
+    1.0,
+    0.84,
+    0.64
+   ],
+   "was_temperature": false
+  },
+  {
+   "name": "Living – track spot0",
+   "type": "SPOT",
+   "room": "Living",
+   "kelvin": 2700.0,
+   "gain": 0.93,
+   "energy_old": 160.0,
+   "energy_new": 148.8,
+   "color_old": [
+    1.0,
+    0.84,
+    0.68
+   ],
+   "was_temperature": false
+  },
+  {
+   "name": "Living – track spot1",
+   "type": "SPOT",
+   "room": "Living",
+   "kelvin": 2700.0,
+   "gain": 0.93,
+   "energy_old": 160.0,
+   "energy_new": 148.8,
+   "color_old": [
+    1.0,
+    0.84,
+    0.68
+   ],
+   "was_temperature": false
+  },
+  {
+   "name": "Living – track spot2",
+   "type": "SPOT",
+   "room": "Living",
+   "kelvin": 2700.0,
+   "gain": 0.93,
+   "energy_old": 160.0,
+   "energy_new": 148.8,
+   "color_old": [
+    1.0,
+    0.84,
+    0.68
+   ],
+   "was_temperature": false
+  },
+  {
+   "name": "Living – track spot3",
+   "type": "SPOT",
+   "room": "Living",
+   "kelvin": 2700.0,
+   "gain": 0.93,
+   "energy_old": 160.0,
+   "energy_new": 148.8,
+   "color_old": [
+    1.0,
+    0.84,
+    0.68
+   ],
+   "was_temperature": false
+  },
+  {
+   "name": "Living – track spot4",
+   "type": "SPOT",
+   "room": "Living",
+   "kelvin": 2700.0,
+   "gain": 0.93,
+   "energy_old": 160.0,
+   "energy_new": 148.8,
+   "color_old": [
+    1.0,
+    0.84,
+    0.68
+   ],
+   "was_temperature": false
+  },
+  {
+   "name": "Maid's Bathroom – Light",
+   "type": "POINT",
+   "room": "Maid's Bathroom",
+   "kelvin": 2700.0,
+   "gain": 0.95,
+   "energy_old": 25.0,
+   "energy_new": 23.75,
+   "color_old": [
+    1.0,
+    0.84,
+    0.64
+   ],
+   "was_temperature": false
+  },
+  {
+   "name": "Maid's Room – Light",
+   "type": "POINT",
+   "room": "Maid's Room",
+   "kelvin": 2700.0,
+   "gain": 0.95,
+   "energy_old": 45.0,
+   "energy_new": 42.75,
+   "color_old": [
+    1.0,
+    0.84,
+    0.64
+   ],
+   "was_temperature": false
+  },
+  {
+   "name": "Master Bathroom – downlight 0 spot",
+   "type": "SPOT",
+   "room": "Master Bathroom",
+   "kelvin": 2700.0,
+   "gain": 0.95,
+   "energy_old": 48.0,
+   "energy_new": 45.6,
+   "color_old": [
+    1.0,
+    0.76,
+    0.54
+   ],
+   "was_temperature": false
+  },
+  {
+   "name": "Master Bathroom – downlight 1 spot",
+   "type": "SPOT",
+   "room": "Master Bathroom",
+   "kelvin": 2700.0,
+   "gain": 0.95,
+   "energy_old": 14.0,
+   "energy_new": 13.3,
+   "color_old": [
+    1.0,
+    0.76,
+    0.54
+   ],
+   "was_temperature": false
+  },
+  {
+   "name": "Master Bathroom – downlight 2 spot",
+   "type": "SPOT",
+   "room": "Master Bathroom",
+   "kelvin": 2700.0,
+   "gain": 0.95,
+   "energy_old": 36.0,
+   "energy_new": 34.2,
+   "color_old": [
+    1.0,
+    0.76,
+    0.54
+   ],
+   "was_temperature": false
+  },
+  {
+   "name": "Master Bathroom – mirror wash",
+   "type": "AREA",
+   "room": "Master Bathroom",
+   "kelvin": 2700.0,
+   "gain": 0.95,
+   "energy_old": 45.0,
+   "energy_new": 42.75,
+   "color_old": [
+    1.0,
+    0.76,
+    0.54
+   ],
+   "was_temperature": false
+  },
+  {
+   "name": "Master Bathroom – mosaic wash 0",
+   "type": "AREA",
+   "room": "Master Bathroom",
+   "kelvin": 2700.0,
+   "gain": 0.95,
+   "energy_old": 28.91200065612793,
+   "energy_new": 27.466,
+   "color_old": [
+    1.0,
+    0.76,
+    0.54
+   ],
+   "was_temperature": false
+  },
+  {
+   "name": "Master Bathroom – mosaic wash 1",
+   "type": "AREA",
+   "room": "Master Bathroom",
+   "kelvin": 2700.0,
+   "gain": 0.95,
+   "energy_old": 14.704000473022461,
+   "energy_new": 13.969,
+   "color_old": [
+    1.0,
+    0.76,
+    0.54
+   ],
+   "was_temperature": false
+  },
+  {
+   "name": "Master Bedroom – Bedside lamp E light",
+   "type": "POINT",
+   "room": "Master Bedroom",
+   "kelvin": 2700.0,
+   "gain": 1.0,
+   "energy_old": 25.0,
+   "energy_new": 25.0,
+   "color_old": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "was_temperature": true
+  },
+  {
+   "name": "Master Bedroom – Bedside lamp W light",
+   "type": "POINT",
+   "room": "Master Bedroom",
+   "kelvin": 2700.0,
+   "gain": 1.0,
+   "energy_old": 25.0,
+   "energy_new": 25.0,
+   "color_old": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "was_temperature": true
+  },
+  {
+   "name": "Master Bedroom – Light",
+   "type": "POINT",
+   "room": "Master Bedroom",
+   "kelvin": 2700.0,
+   "gain": 1.0,
+   "energy_old": 20.0,
+   "energy_new": 20.0,
+   "color_old": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "was_temperature": true
+  },
+  {
+   "name": "Master Bedroom – carving spot",
+   "type": "SPOT",
+   "room": "Master Bedroom",
+   "kelvin": 2700.0,
+   "gain": 1.0,
+   "energy_old": 18.0,
+   "energy_new": 18.0,
+   "color_old": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "was_temperature": true
+  },
+  {
+   "name": "Master Walk-in – dressing light",
+   "type": "AREA",
+   "room": "Master Bedroom",
+   "kelvin": 2700.0,
+   "gain": 1.0,
+   "energy_old": 10.0,
+   "energy_new": 10.0,
+   "color_old": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "was_temperature": true
+  },
+  {
+   "name": "Master Walk-in – fill",
+   "type": "AREA",
+   "room": "Master Bedroom",
+   "kelvin": 2700.0,
+   "gain": 1.0,
+   "energy_old": 20.0,
+   "energy_new": 20.0,
+   "color_old": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "was_temperature": true
+  },
+  {
+   "name": "Master Walk-in – mirror sconce 1 light",
+   "type": "POINT",
+   "room": "Master Bedroom",
+   "kelvin": 2700.0,
+   "gain": 1.0,
+   "energy_old": 8.0,
+   "energy_new": 8.0,
+   "color_old": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "was_temperature": true
+  },
+  {
+   "name": "Master Walk-in – mirror sconce 2 light",
+   "type": "POINT",
+   "room": "Master Bedroom",
+   "kelvin": 2700.0,
+   "gain": 1.0,
+   "energy_old": 8.0,
+   "energy_new": 8.0,
+   "color_old": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "was_temperature": true
+  },
+  {
+   "name": "Master Walk-in – pendant light",
+   "type": "POINT",
+   "room": "Master Bedroom",
+   "kelvin": 2700.0,
+   "gain": 1.0,
+   "energy_old": 22.0,
+   "energy_new": 22.0,
+   "color_old": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "was_temperature": true
+  },
+  {
+   "name": "Passage & Linen – Light",
+   "type": "POINT",
+   "room": "Passage & Linen",
+   "kelvin": 2700.0,
+   "gain": 1.0,
+   "energy_old": 30.0,
+   "energy_new": 30.0,
+   "color_old": [
+    1.0,
+    0.84,
+    0.64
+   ],
+   "was_temperature": false
+  },
+  {
+   "name": "Powder Room – downlight 0 spot",
+   "type": "SPOT",
+   "room": "Powder Room",
+   "kelvin": 2700.0,
+   "gain": 1.0,
+   "energy_old": 28.0,
+   "energy_new": 28.0,
+   "color_old": [
+    1.0,
+    0.76,
+    0.54
+   ],
+   "was_temperature": false
+  },
+  {
+   "name": "Powder Room – downlight 1 spot",
+   "type": "SPOT",
+   "room": "Powder Room",
+   "kelvin": 2700.0,
+   "gain": 1.0,
+   "energy_old": 28.0,
+   "energy_new": 28.0,
+   "color_old": [
+    1.0,
+    0.76,
+    0.54
+   ],
+   "was_temperature": false
+  },
+  {
+   "name": "Powder Room – glass pendant 0 lamp",
+   "type": "POINT",
+   "room": "Powder Room",
+   "kelvin": 2700.0,
+   "gain": 1.0,
+   "energy_old": 4.0,
+   "energy_new": 4.0,
+   "color_old": [
+    1.0,
+    0.76,
+    0.54
+   ],
+   "was_temperature": false
+  },
+  {
+   "name": "Powder Room – glass pendant 1 lamp",
+   "type": "POINT",
+   "room": "Powder Room",
+   "kelvin": 2700.0,
+   "gain": 1.0,
+   "energy_old": 4.0,
+   "energy_new": 4.0,
+   "color_old": [
+    1.0,
+    0.76,
+    0.54
+   ],
+   "was_temperature": false
+  },
+  {
+   "name": "Utility / Drying – Light",
+   "type": "POINT",
+   "room": "Utility / Drying",
+   "kelvin": 2700.0,
+   "gain": 0.91,
+   "energy_old": 35.0,
+   "energy_new": 31.85,
+   "color_old": [
+    1.0,
+    0.84,
+    0.64
+   ],
+   "was_temperature": false
+  },
+  {
+   "name": "Wet Kitchen – Light",
+   "type": "POINT",
+   "room": "Wet Kitchen",
+   "kelvin": 2700.0,
+   "gain": 0.91,
+   "energy_old": 45.0,
+   "energy_new": 40.95,
+   "color_old": [
+    1.0,
+    0.84,
+    0.64
+   ],
+   "was_temperature": false
+  }
+ ]
+}
