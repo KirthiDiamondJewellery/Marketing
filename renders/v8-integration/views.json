@@ -276,5 +276,85 @@
     "pixels": 632
    }
   }
+ },
+ "05_bedroom_2.jpg": {
+  "room": "Bedroom 2",
+  "rect": [
+   -7.869,
+   -5.363,
+   -3.569,
+   -2.013
+  ],
+  "cam": [
+   -3.869,
+   -2.313,
+   1.5
+  ],
+  "yaw_deg": -142.7,
+  "lens": 20.0,
+  "wb": 3000.0,
+  "exposure_ev": 0.1,
+  "grade": {
+   "wb": 3000.0,
+   "ev": 0.0,
+   "test": "lowest warm step",
+   "neutral_source": "plaster walls / ceilings",
+   "neutral_px": 45,
+   "teal_fraction": 0.0,
+   "candidates": {
+    "3000": {
+     "rb": 29.0,
+     "luma": 87.2,
+     "teal_hue": null
+    },
+    "3250": {
+     "rb": 40.0,
+     "luma": 86.6,
+     "teal_hue": null
+    },
+    "3500": {
+     "rb": 50.0,
+     "luma": 86.3,
+     "teal_hue": null
+    },
+    "3800": {
+     "rb": 58.0,
+     "luma": 85.8,
+     "teal_hue": null
+    },
+    "4200": {
+     "rb": 68.0,
+     "luma": 85.1,
+     "teal_hue": null
+    },
+    "5000": {
+     "rb": 82.0,
+     "luma": 84.5,
+     "teal_hue": null
+    }
+   }
+  },
+  "spp": 48,
+  "seconds": 418.1,
+  "samples": {
+   "Door teak": {
+    "target_albedo": "#7a4f2c",
+    "sampled_render": "#5b3226",
+    "hue_deg": 13.6,
+    "pixels": 25
+   },
+   "v8_cane old teak outdoor oiled satin": {
+    "target_albedo": "#7a4f2c",
+    "sampled_render": "#3b2d39",
+    "hue_deg": 308.6,
+    "pixels": 18
+   },
+   "v8_skirting teak": {
+    "target_albedo": "#7a4f2c",
+    "sampled_render": "#502319",
+    "hue_deg": 10.9,
+    "pixels": 16
+   }
+  }
  }
 }
