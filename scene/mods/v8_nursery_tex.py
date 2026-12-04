@@ -194,46 +194,90 @@ def paper(img, rnd_seed=3):
     a[..., :3] *= (1 + 0.010 * lo[..., None] + 0.012 * fine[..., None]); return Image.fromarray(np.clip(a, 0, 255).astype(np.uint8))
 
 
+def painterly(im, seed=7):
+    """watercolour treatment: value variation inside painted shapes, darker pooled edges, soft bleed"""
+    a = np.asarray(im).astype(np.float32); h, w = a.shape[:2]; rng = np.random.default_rng(seed)
+    ground = np.array(C['cream'], np.float32); dist = np.abs(a - ground).sum(2); mask = np.clip(dist / 60.0, 0, 1)
+    def noise(cell):
+        n = rng.normal(0, 1, (h // cell + 2, w // cell + 2)).astype(np.float32)
+        return np.array(Image.fromarray(n).resize((w, h), Image.BICUBIC))
+    var = 1 + 0.045 * noise(60) + 0.025 * noise(12)
+    a = a * (1 - mask[..., None]) + a * var[..., None] * mask[..., None]
+    m_img = Image.fromarray((mask * 255).astype(np.uint8)); edge = np.asarray(m_img.filter(ImageFilter.FIND_EDGES).filter(ImageFilter.GaussianBlur(1.2))).astype(np.float32) / 255
+    a *= (1 - 0.22 * np.clip(edge * 3, 0, 1))[..., None]
+    bleed = np.asarray(Image.fromarray(np.clip(a, 0, 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(2.0))).astype(np.float32)
+    a = 0.82 * a + 0.18 * bleed
+    return Image.fromarray(np.clip(a, 0, 255).astype(np.uint8))
+
+
+def vine_border(cv, rnd, w_m):
+    """loose blossom vines and leaves falling from under the crown, as in the reference"""
+    u = 0.05
+    while u < w_m:
+        L = rnd.uniform(0.12, 0.32); a = -math.pi / 2 + rnd.uniform(-0.5, 0.5)
+        p0 = (u, Z1 - 0.06); tip = (u + L * math.cos(a) * 0.6, Z1 - 0.06 - L)
+        sp = bez(p0, (u + rnd.uniform(-0.08, 0.08), Z1 - 0.06 - L * 0.4), tip, 10); cv.line(sp, A(C['trunk_d'], 160), 0.0025)
+        for j in range(1, 10):
+            p = sp[j]
+            if rnd.random() < 0.7: leaf(cv, p[0], p[1], 0.03, 0.009, rnd.uniform(-2.6, -0.5), C['sage'] if j % 2 else C['olive'], rnd)
+            if rnd.random() < 0.25:
+                c2 = jit(rnd, rnd.choice((C['blush'], C['rose'], C['ochre'])), 10)
+                for pp in range(5):
+                    t = pp * 2 * math.pi / 5; cv.ell(p[0] + 0.009 * math.cos(t), p[1] + 0.009 * math.sin(t), 0.008, 0.008, A(c2, 220))
+        u += rnd.uniform(0.22, 0.45)
+
+
+def flowering_tree(cv, rnd, u, z, h):
+    """slender pink-blossom tree (the reference's rose trees)"""
+    fruit_tree(cv, rnd, u, z, h, fruit=C['blush'])
+    for k in range(40):
+        a = rnd.uniform(0, 2 * math.pi); r = rnd.uniform(0.05, 0.28) * h / 1.6
+        p = (u + r * math.cos(a), z + h * rnd.uniform(0.55, 0.92) + r * 0.4 * math.sin(a))
+        c2 = jit(rnd, rnd.choice((C['blush'], C['rose'], C['pink'])), 12)
+        for pp in range(5):
+            t = pp * 2 * math.pi / 5; cv.ell(p[0] + 0.009 * math.cos(t), p[1] + 0.009 * math.sin(t), 0.0085, 0.0085, A(c2, 225))
+
+
 def mural(out):
     rnd = random.Random(13); cv = Canvas(CHAIN_LEN, Z0, Z1, PX)
     hills(cv, rnd, CHAIN_LEN)
-    # --- north wall u 0..3.72 (crib centred at u ~1.77): the focal scene
-    fruit_tree(cv, rnd, 0.30, 1.05, 1.55)
-    blossom(cv, rnd, 0.75, 1.0, 0.75)
-    palm(cv, rnd, 1.25, 1.12, 1.45, lean=0.08)
-    broadleaf(cv, rnd, 1.50, 1.02, 0.45)
-    flamingo(cv, rnd, 1.95, 1.0, 0.75, face=-1)
-    blossom(cv, rnd, 2.15, 1.05, 1.15, C['rose'])
-    deer(cv, rnd, 2.55, 1.30, 0.9, face=-1)
-    palm(cv, rnd, 3.0, 1.18, 1.25, lean=-0.06)
-    tuft(cv, rnd, 3.25, 1.0, 0.25)
-    fruit_tree(cv, rnd, 3.50, 1.05, 1.35)
-    # --- west wall u 3.72..7.07 (visible: u 3.72..4.19 full, above the sliding door, u 6.20..7.07 full)
-    blossom(cv, rnd, 3.98, 1.0, 1.3)
-    tuft(cv, rnd, 4.1, 1.0, 0.3)
-    palm(cv, rnd, 6.55, 1.12, 1.5, lean=0.07)
-    blossom(cv, rnd, 6.9, 1.0, 0.8, C['rose'])
-    # --- south wall u 7.07..11.37 (x = -7.869 + (u - 7.07)); glider SW, daybed x -6.27..-4.67 -> u 8.67..10.27
-    fruit_tree(cv, rnd, 7.45, 1.05, 1.5, fruit=(226, 170, 90))
-    flamingo(cv, rnd, 7.95, 1.0, 0.7, face=1)
-    flamingo(cv, rnd, 8.25, 0.98, 0.62, face=-1)
-    blossom(cv, rnd, 8.6, 1.0, 1.1)
-    palm(cv, rnd, 9.1, 1.15, 1.40, lean=-0.07)
-    deer(cv, rnd, 9.65, 1.18, 0.75, face=1, grazing=True)
-    broadleaf(cv, rnd, 10.15, 1.0, 0.5)
-    fruit_tree(cv, rnd, 10.55, 1.05, 1.45)
-    blossom(cv, rnd, 11.05, 1.0, 1.25, C['rose'])
-    # --- east strip u 11.37..12.24
-    palm(cv, rnd, 11.8, 1.12, 1.45, lean=0.05)
-    tuft(cv, rnd, 12.05, 1.0, 0.28)
-    for k in range(26):
+    # --- north wall u 0..3.72 (crib centred at u ~1.77; bath door u 2.92..3.69 below z 2.1): the focal scene
+    fruit_tree(cv, rnd, 0.22, 1.05, 1.95)
+    flowering_tree(cv, rnd, 0.80, 1.02, 1.55)
+    palm(cv, rnd, 1.22, 1.12, 1.62, lean=0.08)
+    broadleaf(cv, rnd, 1.45, 1.02, 0.50)
+    flamingo(cv, rnd, 1.95, 1.0, 0.78, face=-1)
+    blossom(cv, rnd, 2.15, 1.05, 1.2, C['rose'])
+    deer(cv, rnd, 2.50, 1.30, 0.95, face=-1)
+    palm(cv, rnd, 2.88, 1.18, 1.50, lean=-0.05)
+    fruit_tree(cv, rnd, 3.45, 1.05, 1.85)
+    # --- west wall u 3.72..7.04 (visible: u 3.72..4.19, above the balcony door z > 2.3, u 6.20..7.04)
+    flowering_tree(cv, rnd, 3.98, 1.0, 1.75)
+    for uu in np.arange(4.3, 6.2, 0.45): flowering_tree(cv, rnd, uu, 1.9, 0.75)     # canopies over the balcony door
+    palm(cv, rnd, 6.50, 1.12, 1.62, lean=0.07)
+    blossom(cv, rnd, 6.85, 1.0, 0.95, C['rose'])
+    # --- south wall u 7.04..11.34 (x = -7.869 + (u - 7.04)); glider SW, daybed x -6.33..-4.77, sconce at x -6.56
+    fruit_tree(cv, rnd, 7.35, 1.05, 1.9, fruit=(226, 170, 90))
+    flamingo(cv, rnd, 7.85, 1.0, 0.72, face=1)
+    flamingo(cv, rnd, 8.12, 0.98, 0.64, face=-1)
+    flowering_tree(cv, rnd, 8.75, 1.02, 1.6)
+    palm(cv, rnd, 9.25, 1.15, 1.62, lean=-0.07)
+    deer(cv, rnd, 9.80, 1.18, 0.78, face=1, grazing=True)
+    broadleaf(cv, rnd, 10.25, 1.0, 0.55)
+    fruit_tree(cv, rnd, 10.65, 1.05, 1.85)
+    flowering_tree(cv, rnd, 11.10, 1.0, 1.6)
+    # --- east strip u 11.34..12.20
+    palm(cv, rnd, 11.75, 1.12, 1.6, lean=0.05)
+    fruit_tree(cv, rnd, 12.10, 1.05, 1.7)
+    for k in range(34):
         u = rnd.uniform(0.1, CHAIN_LEN - 0.1); r = rnd.random()
         if r < 0.45: blossom(cv, rnd, u, rnd.uniform(0.97, 1.05), rnd.uniform(0.35, 0.7), rnd.choice((C['blush'], C['rose'], C['blush'])))
         elif r < 0.8: tuft(cv, rnd, u, rnd.uniform(0.96, 1.02), rnd.uniform(0.15, 0.28))
         else: broadleaf(cv, rnd, u, rnd.uniform(0.97, 1.02), rnd.uniform(0.3, 0.45))
-    for k in range(14): bird(cv, rnd, rnd.uniform(0.2, CHAIN_LEN - 0.2), rnd.uniform(2.45, 2.75), rnd.uniform(0.02, 0.035))
-    im = cv.im.filter(ImageFilter.GaussianBlur(0.7 * SS)).resize((cv.W // SS, cv.H // SS), Image.LANCZOS).convert('RGB')
-    paper(im).save(out, optimize=True); print('mural', out, im.size)
+    vine_border(cv, rnd, CHAIN_LEN)
+    for k in range(14): bird(cv, rnd, rnd.uniform(0.2, CHAIN_LEN - 0.2), rnd.uniform(2.35, 2.65), rnd.uniform(0.02, 0.035))
+    im = cv.im.filter(ImageFilter.GaussianBlur(0.6 * SS)).resize((cv.W // SS, cv.H // SS), Image.LANCZOS).convert('RGB')
+    paper(painterly(im)).save(out, optimize=True); print('mural', out, im.size)
 
 
 def rug(out, w_m=2.0, d_m=1.45, px=420):
