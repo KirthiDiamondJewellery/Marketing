@@ -280,7 +280,7 @@ def mural(out):
 
 
 def rug(out, w_m=2.5, d_m=2.0, px=420):
-    """flat-weave cotton dhurrie: cream ground, sage and ochre bands toward the ends, small ochre/sage buti grid in the field"""
+    """flat-weave dhurrie: plain cream wool field (tonal, no motifs), indigo / saffron / peacock striped bands at the ends and borders"""
     rnd = random.Random(5); W, H = int(w_m * px * SS), int(d_m * px * SS)
     im = Image.new('RGB', (W, H), (236, 229, 212)); d = ImageDraw.Draw(im, 'RGBA'); s = px * SS
     sage, sage2, ochre, ink = (163, 179, 155), (128, 146, 120), (201, 162, 74), (120, 112, 96)
@@ -291,68 +291,96 @@ def rug(out, w_m=2.5, d_m=2.0, px=420):
     for side in (0, 1):                      # indigo + ochre border along the long edges too
         b0 = 0.04 * s if side == 0 else H - 0.10 * s
         d.rectangle([0, b0, W, b0 + 0.06 * s], fill=(11, 38, 128, 255)); d.rectangle([0, b0 + (0.075 if side == 0 else -0.025) * s, W, b0 + (0.09 if side == 0 else -0.01) * s], fill=(211, 154, 53, 255))
-    for k in range(int((w_m - 0.8) / 0.16)):                 # buti grid
-        for j in range(1, int((d_m - 0.2) / 0.16) - 1):
-            x = (0.40 + k * 0.16 + (0.08 if j % 2 else 0)) * s; y = (0.12 + j * 0.16) * s
-            if x > W - 0.40 * s: continue
-            col = ochre if (k + j) % 2 else sage2; r = 0.014 * s
-            for p in range(4):
-                a = p * math.pi / 2; d.ellipse([x + r * math.cos(a) - r * 0.55, y + r * math.sin(a) - r * 0.55, x + r * math.cos(a) + r * 0.55, y + r * math.sin(a) + r * 0.55], fill=col + (230,))
-            d.ellipse([x - r * 0.3, y - r * 0.3, x + r * 0.3, y + r * 0.3], fill=ink + (200,))
     a = np.asarray(im).astype(np.float32); rng = np.random.default_rng(1)
     weft = (np.sin(np.arange(H) * 2 * np.pi / (0.004 * s)) * 0.04)[:, None]      # flat-weave weft ribs
-    a *= (1 + weft + 0.05 * rng.normal(0, 1, a.shape[:2]))[..., None]
+    abr = np.asarray(Image.fromarray((rng.random((int(d_m * 6), int(w_m * 6))) * 255).astype(np.uint8)).resize((W, H), Image.BICUBIC)).astype(np.float32) / 255
+    a *= (1 + weft + 0.05 * rng.normal(0, 1, a.shape[:2]) + 0.05 * (abr - 0.5))[..., None]     # tonal wool abrash
     im = Image.fromarray(np.clip(a, 0, 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(0.8 * SS)).resize((W // SS, H // SS), Image.LANCZOS)
     im.save(out, optimize=True); print('rug', out, im.size)
 
 
 def blockprint(out, n=1024):
-    """indigo Bagru/dabu hand-block print tile (one repeat = 0.09 m): dense ochre 6-petal flowers with cream centres, cream leaf
-    sprigs and dot clusters; layers printed with slight misregistration, ink bleed and uneven take-up; fine cotton weave"""
-    rnd = random.Random(2); S2 = n * SS; INDG = (11, 38, 128); OCH = (201, 150, 52); CRM = (234, 222, 194)
-    base = Image.new('RGB', (S2, S2), INDG)
-    def layer(draw_fn, col, off):
-        L = Image.new('L', (S2, S2), 0); d = ImageDraw.Draw(L); draw_fn(d, off)
-        L = L.filter(ImageFilter.GaussianBlur(2.2 * SS))                                    # ink bleed
-        a = np.asarray(L).astype(np.float32) / 255; rng = np.random.default_rng(len(col) + off[0] + 7)
-        nz = np.asarray(Image.fromarray((rng.random((S2 // 6, S2 // 6)) * 255).astype(np.uint8)).resize((S2, S2), Image.BICUBIC)).astype(np.float32) / 255
-        take = np.clip((a - 0.5 + 0.32 * (nz - 0.5)) / 0.12, 0, 1)                                   # rough hand-printed edge
-        take *= np.clip(0.80 + 0.3 * rng.random(a.shape), 0, 1) * (rng.random(a.shape) > 0.015)      # uneven take-up, pinholes
+    """indigo Bagru/dabu hand-block print tile (one tile = 0.18 m, motif repeat ~90 mm, half-drop): three motif variants (8-petal
+    saffron rosette with a rust centre, rust buta with saffron dots, small cream 4-petal flower) joined by cream vine sprigs and dot
+    trios; every stamp has its own misregistration offset and slight rotation per colour layer, ink bleed, blotchy take-up and a
+    cotton weave"""
+    rnd = random.Random(12); S2 = n * SS; INDG = (11, 38, 128); SAF = (205, 148, 48); RUST = (166, 72, 40); CRM = (236, 224, 196)
+    stamps = {'saf': [], 'rust': [], 'crm': []}
+    def P(cx, cy, r, a, x, y):                       # motif-local (x, y) in units of r, rotated by a, at (cx, cy) px
+        ca, sa = math.cos(a), math.sin(a); return (cx + r * (x * ca - y * sa), cy + r * (x * sa + y * ca))
+    def rosette(cx, cy, r, a):
+        stamps['saf'].append(('petals8', cx, cy, r, a)); stamps['rust'].append(('disc', cx, cy, r * 0.36, a)); stamps['crm'].append(('ring', cx, cy, r, a))
+    def buta(cx, cy, r, a):
+        stamps['rust'].append(('buta', cx, cy, r, a)); stamps['saf'].append(('butadots', cx, cy, r, a)); stamps['crm'].append(('butaring', cx, cy, r, a))
+    def small(cx, cy, r, a):
+        stamps['crm'].append(('petals4', cx, cy, r, a)); stamps['saf'].append(('disc', cx, cy, r * 0.3, a))
+    R0 = S2 * 0.15
+    for (fx, fy) in ((0.25, 0.25), (0.75, 0.75)): rosette(fx * S2, fy * S2, R0, rnd.uniform(-0.15, 0.15))
+    for (fx, fy, a) in ((0.75, 0.25, 0.5), (0.25, 0.75, -2.6)): buta(fx * S2, fy * S2, R0 * 1.15, a + rnd.uniform(-0.15, 0.15))
+    for (fx, fy) in ((0.0, 0.0), (0.5, 0.5), (0.5, 0.0), (0.0, 0.5)): small(fx * S2, fy * S2, R0 * 0.48, rnd.uniform(0, 1.5))
+    for (fx, fy, a) in ((0.5, 0.25, 0.3), (0.0, 0.25, 2.9), (0.5, 0.75, -2.8), (0.0, 0.75, -0.2), (0.25, 0.5, 1.7), (0.75, 0.5, -1.4), (0.25, 0.0, 1.4), (0.75, 0.0, -1.7)):
+        stamps['crm'].append(('sprig', fx * S2, fy * S2, R0 * 0.62, a + rnd.uniform(-0.2, 0.2)))
+    for (fx, fy) in ((0.375, 0.125), (0.625, 0.375), (0.125, 0.625), (0.875, 0.875), (0.125, 0.375), (0.875, 0.125), (0.375, 0.875), (0.625, 0.625)):
+        stamps['crm'].append(('trio', fx * S2, fy * S2, R0 * 0.20, rnd.uniform(0, 6.28)))
+    def draw(d, kind, cx, cy, r, a):
+        if kind == 'petals8':
+            for p in range(8):
+                t = a + p * math.pi / 4
+                d.polygon([P(cx, cy, r, t, x, y) for x, y in ((0.28, 0.0), (0.60, 0.26), (1.0, 0.0), (0.60, -0.26))], fill=255)
+        elif kind == 'petals4':
+            for p in range(4):
+                t = a + p * math.pi / 2; c = P(cx, cy, r, t, 0.62, 0)
+                d.ellipse([c[0] - r * 0.40, c[1] - r * 0.40, c[0] + r * 0.40, c[1] + r * 0.40], fill=255)
+        elif kind == 'disc': d.ellipse([cx - r, cy - r, cx + r, cy + r], fill=255)
+        elif kind == 'ring':
+            for p in range(16):
+                c = P(cx, cy, r, a + p * math.pi / 8, 1.18, 0); d.ellipse([c[0] - r * 0.07, c[1] - r * 0.07, c[0] + r * 0.07, c[1] + r * 0.07], fill=255)
+        elif kind in ('buta', 'butadots', 'butaring'):
+            def qb(p0, c, p1, n=14): return [((1 - t) ** 2 * p0[0] + 2 * (1 - t) * t * c[0] + t * t * p1[0], (1 - t) ** 2 * p0[1] + 2 * (1 - t) * t * c[1] + t * t * p1[1]) for t in [i / n for i in range(n + 1)]]
+            pts = [(0.55 * math.cos(t), -0.25 + 0.55 * math.sin(t)) for t in [math.radians(-5 - 190 * i / 20) for i in range(21)]]   # round body
+            pts += qb((-0.55, -0.20), (-0.55, 0.75), (0.45, 0.95))[1:] + qb((0.45, 0.95), (0.20, 0.55), (0.55, -0.30))[1:-1]          # curled tip
+            if kind == 'buta':
+                d.polygon([P(cx, cy, r, a, x, y) for x, y in pts], fill=255)
+            elif kind == 'butaring':
+                for k in range(0, len(pts), 2):
+                    x, y = pts[k]; c = P(cx, cy, r, a, x * 1.14, y * 1.10 - 0.02); d.ellipse([c[0] - r * 0.05, c[1] - r * 0.05, c[0] + r * 0.05, c[1] + r * 0.05], fill=255)
+            else:
+                for k in range(0, len(pts), 3):
+                    x, y = pts[k]; c = P(cx, cy, r, a, x * 0.70, y * 0.70 - 0.05); d.ellipse([c[0] - r * 0.07, c[1] - r * 0.07, c[0] + r * 0.07, c[1] + r * 0.07], fill=255)
+                c = P(cx, cy, r, a, -0.05, -0.2); d.ellipse([c[0] - r * 0.17, c[1] - r * 0.17, c[0] + r * 0.17, c[1] + r * 0.17], fill=255)
+        elif kind == 'sprig':
+            pts = [P(cx, cy, r, a, -1 + 2 * t, 0.18 * math.sin(t * 6)) for t in [i / 12 for i in range(13)]]
+            d.line(pts, fill=255, width=max(2, int(r * 0.13)))
+            for j, k in ((2, 1), (4, -1), (6, 1), (8, -1), (10, 1)):
+                x0 = -1 + 2 * j / 12
+                d.polygon([P(cx, cy, r, a, x, y) for x, y in ((x0, 0), (x0 + 0.15, k * 0.22), (x0 + 0.42, k * 0.30), (x0 + 0.22, k * 0.06))], fill=255)
+        elif kind == 'trio':
+            for p in range(3):
+                c = P(cx, cy, r, a + p * 2.094, 1.0, 0); d.ellipse([c[0] - r * 0.6, c[1] - r * 0.6, c[0] + r * 0.6, c[1] + r * 0.6], fill=255)
+    def layer(key, col, seed):
+        L = Image.new('L', (S2, S2), 0); d = ImageDraw.Draw(L); rg = random.Random(seed)
+        for kind, cx, cy, r, a in stamps[key]:
+            ox, oy = rg.uniform(-5, 5) * SS, rg.uniform(-5, 5) * SS; da = rg.uniform(-0.07, 0.07)    # per-stamp misregistration
+            for dx in (-S2, 0, S2):
+                for dy in (-S2, 0, S2): draw(d, kind, cx + ox + dx, cy + oy + dy, r, a + da)
+        L = L.filter(ImageFilter.GaussianBlur(2.4 * SS))                                              # ink bleed
+        a = np.asarray(L).astype(np.float32) / 255; rng = np.random.default_rng(seed)
+        nz = np.asarray(Image.fromarray((rng.random((S2 // 5, S2 // 5)) * 255).astype(np.uint8)).resize((S2, S2), Image.BICUBIC)).astype(np.float32) / 255
+        big = np.asarray(Image.fromarray((rng.random((12, 12)) * 255).astype(np.uint8)).resize((S2, S2), Image.BICUBIC)).astype(np.float32) / 255
+        take = np.clip((a - 0.5 + 0.36 * (nz - 0.5)) / 0.12, 0, 1)                                    # blotchy hand-printed edge
+        take *= np.clip(0.70 + 0.35 * big + 0.15 * rng.random(a.shape), 0, 1) * (rng.random(a.shape) > 0.02)   # uneven ink load, pinholes
         return take, col
-    def wrap(d, f, x, y, *args):                       # draw a motif and its wrapped copies so the tile repeats seamlessly
-        for dx in (-S2, 0, S2):
-            for dy in (-S2, 0, S2): f(d, x + dx, y + dy, *args)
-    def flower(d, x, y, r):
-        for p in range(6):
-            a = p * math.pi / 3; d.ellipse([x + r * math.cos(a) - r * 0.55, y + r * math.sin(a) - r * 0.55, x + r * math.cos(a) + r * 0.55, y + r * math.sin(a) + r * 0.55], fill=255)
-    def centre(d, x, y, r): d.ellipse([x - r * 0.42, y - r * 0.42, x + r * 0.42, y + r * 0.42], fill=255)
-    def sprig(d, x, y, r, a0):
-        pts = [(x + 2.4 * r * t * math.cos(a0) + 0.4 * r * math.sin(t * 3) * math.sin(a0), y + 2.4 * r * t * math.sin(a0) - 0.4 * r * math.sin(t * 3) * math.cos(a0)) for t in [i / 10 for i in range(11)]]
-        d.line(pts, fill=255, width=max(2, int(r * 0.16)))
-        for j, k in ((3, 1), (5, -1), (7, 1), (9, -1)):
-            px, py = pts[j]; a = a0 + k * 0.9; lx, ly = px + 0.55 * r * math.cos(a), py + 0.55 * r * math.sin(a)
-            d.polygon([(px, py), (lx + 0.22 * r * math.cos(a + 1.57), ly + 0.22 * r * math.sin(a + 1.57)), (px + 1.0 * r * math.cos(a), py + 1.0 * r * math.sin(a)), (lx - 0.22 * r * math.cos(a + 1.57), ly - 0.22 * r * math.sin(a + 1.57))], fill=255)
-    def dots(d, x, y, r):
-        for p in range(4):
-            a = p * math.pi / 2 + math.pi / 4; d.ellipse([x + r * math.cos(a) - r * 0.28, y + r * math.sin(a) - r * 0.28, x + r * math.cos(a) + r * 0.28, y + r * math.sin(a) + r * 0.28], fill=255)
-    fl = [(0.25, 0.25, 0.085), (0.75, 0.75, 0.085), (0.75, 0.25, 0.06), (0.25, 0.75, 0.06), (0.0, 0.0, 0.045), (0.5, 0.5, 0.045)]
-    ochre = layer(lambda d, o: [wrap(d, flower, (fx * S2) + o[0], (fy * S2) + o[1], r * S2) for fx, fy, r in fl], OCH, (rnd.randint(4, 9) * SS, rnd.randint(-6, 6) * SS))
-    def veins(d, x, y, r):
-        for p in range(6):
-            a = p * math.pi / 3; d.line([(x + r * 0.45 * math.cos(a), y + r * 0.45 * math.sin(a)), (x + r * 1.25 * math.cos(a), y + r * 1.25 * math.sin(a))], fill=255, width=max(2, int(r * 0.09)))
-        d.ellipse([x - r * 1.62, y - r * 1.62, x + r * 1.62, y + r * 1.62], outline=255, width=max(2, int(r * 0.07)))
-    outline = layer(lambda d, o: [wrap(d, veins, (fx * S2) + o[0], (fy * S2) + o[1], r * S2) for fx, fy, r in fl], (8, 26, 92), (0, 0))
-    cream = layer(lambda d, o: ([wrap(d, centre, (fx * S2) + o[0], (fy * S2) + o[1], r * S2) for fx, fy, r in fl] +
-                                [wrap(d, sprig, (sx * S2) + o[0], (sy * S2) + o[1], 0.04 * S2, a) for sx, sy, a in ((0.5, 0.15, 0.8), (0.0, 0.62, 3.9), (0.5, 0.88, 2.4), (0.0, 0.38, -0.8), (0.62, 0.0, 1.9), (0.38, 0.5, -2.2))] +
-                                [wrap(d, dots, (sx * S2) + o[0], (sy * S2) + o[1], 0.022 * S2) for sx, sy in ((0.5, 0.32), (0.12, 0.5), (0.88, 0.5), (0.5, 0.68), (0.12, 0.12), (0.88, 0.88))]), CRM, (0, 0))
-    a = np.asarray(base).astype(np.float32)
-    for take, col in (ochre, outline, cream): a = a * (1 - take[..., None]) + np.array(col, np.float32) * take[..., None]
-    rng = np.random.default_rng(4); yy, xx = np.mgrid[0:S2, 0:S2]
-    weave = 1 + 0.05 * np.sin(xx * 2 * np.pi / (3.2 * SS)) * np.sin(yy * 2 * np.pi / (3.2 * SS)) + 0.05 * rng.normal(0, 1, (S2, S2))
+    a = np.ones((S2, S2, 3), np.float32) * np.array(INDG, np.float32)
+    rng = np.random.default_rng(4); grd = np.asarray(Image.fromarray((rng.random((16, 16)) * 255).astype(np.uint8)).resize((S2, S2), Image.BICUBIC)).astype(np.float32) / 255
+    a *= (0.93 + 0.14 * grd)[..., None]                                                               # uneven indigo dye
+    for take, col in (layer('saf', SAF, 21), layer('rust', RUST, 22), layer('crm', CRM, 23)):
+        a = a * (1 - take[..., None]) + np.array(col, np.float32) * take[..., None]
+    yy, xx = np.mgrid[0:S2, 0:S2]
+    weave = 1 + 0.06 * np.sin(xx * 2 * np.pi / (3.0 * SS)) * np.sin(yy * 2 * np.pi / (3.0 * SS)) + 0.05 * rng.normal(0, 1, (S2, S2))
     a *= weave[..., None]
     Image.fromarray(np.clip(a, 0, 255).astype(np.uint8)).resize((n, n), Image.LANCZOS).save(out, optimize=True); print('blockprint', out)
 
 
 if __name__ == '__main__':
     od = sys.argv[1] if len(sys.argv) > 1 else os.path.dirname(os.path.abspath(__file__))
-    rug(os.path.join(od, 'v8_nursery_rug.png'), 2.95, 2.30); blockprint(os.path.join(od, 'v8_nursery_blockprint.png'))
+    rug(os.path.join(od, 'v8_nursery_rug.png'), 2.95, 2.30)      # (blockprint() kept for reference; the client removed the printed ottoman)

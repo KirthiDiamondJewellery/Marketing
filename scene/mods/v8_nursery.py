@@ -9,16 +9,20 @@ Removed: adult bed, nightstands (+ lamps and their point lights), desk, desk lam
 old rug, the wardrobe (it becomes the sage built-in joinery) and the cane ceiling pendant (+ its light; the chandelier replaces it).
 Built (every object named 'v8_nursery ...', collection 'v8_nursery objects'):
   - herringbone oak floor over the room floor;
-  - jungle-walk mural (v8_nursery_mural.png, composed by v8_nursery_mural_compose.py; u = wall-chain metres, z 0.90..2.90) above a
-    sage panelled wainscot (ogee cap 0.965 m, base rail with shadow gap, picture-frame mouldings), continuous round the corners,
-    stopping at the openings; teak architrave round the passage door; matte ochre stepped-cove crown round the whole room;
+  - jungle-walk mural wallpaper (v8_nursery_mural.png, composed by v8_nursery_mural_compose.py; u = wall-chain metres, z 0.90..2.90):
+    hero section on the daybed wall (ends on an antique-brass bead at the bath-door jamb), continuous paper across the whole crib
+    wall (deer over the crib), landscape band on the window piers; above a sage panelled wainscot (ogee cap 0.965 m, base rail with
+    shadow gap, picture-frame mouldings), stopping at the openings; old-teak architrave round the passage door; matte ochre
+    stepped-cove crown round the whole room;
   - floor-to-ceiling sage joinery (east wall) with drawers, panelled cupboards, arched LED-washed niche, antique-brass mushroom knobs;
-  - oak crib (south wall) with arched slatted sides, under-drawer, fitted sheet;
-  - cream slipcovered glider angled to the crib + ottoman on the rug, indigo/ochre block-print lumbar, dusty-blue drum table with an
-    antique teak pitara, sage pleated antique-brass sconce;
-  - walnut platform daybed alone on the north wall (oatmeal linen, bolster, chunky-knit ochre cushion, sage throw);
-  - cream 5-arm chandelier with linen shades and glass drops; sage linen drapes on a 25 mm antique-brass rod under the crown;
-  - sage / ochre cotton dhurrie rug (2.5 x 2.0 m); soft window fill + 2700 K ceiling bounce (camera-invisible area lights).
+  - pale oak crib (south wall) with arched slatted sides, under-drawer, fitted sheet;
+  - oatmeal boucle nursery glider (rounded track arms, crushed seat cushion, raked tight back) on a walnut glider base, saffron lumbar,
+    cloth-draped peacock chunky-knit throw; round saffron chunky-knit pouf; peacock drum table with a painted pitara; saffron
+    pleated antique-brass sconce;
+  - walnut platform daybed alone on the north wall (indigo linen mattress, saffron bolster, saffron chunky-knit + indigo linen cushions);
+  - cream 5-arm chandelier with linen shades, frosted diffusers and glass drops; sage linen drapes on a 25 mm antique-brass rod;
+  - flat-weave rug (2.95 x 2.30 m): plain cream wool field, indigo / saffron / peacock striped border; soft window fill + 2700 K
+    ceiling bounce (camera-invisible area lights).
 Clearances: >= 0.8 m in front of the joinery, Bathroom 1 door zone empty, passage door swing empty, >= 0.9 m walkways.
 Objects are found by name and skipped if missing."""
 import bpy, bmesh, math, os, sys, json, random
@@ -485,11 +489,12 @@ def knob(name, p, parent, out=(-1, 0, 0), d=0.028):
     return R
 
 
-def rail(name, wall, s0, s1, prof, material, parent):
-    """moulding along a wall from s0 to s1; prof = [(d off the wall, z), ...] (closed by the wall), ends capped square"""
+def rail(name, wall, s0, s1, prof, material, parent, mitre=(False, False)):
+    """moulding along a wall from s0 to s1; prof = [(d off the wall, z), ...] (closed by the wall); ends capped square (stops at
+    openings / casings) or mitred at 45 deg where the run meets an inside room corner (mitre = (at s0, at s1))"""
     bm = bmesh.new(); rings = []
-    for s in (s0, s1):
-        rings.append([bm.verts.new((*_wall_pt(wall, s, d), z)) for d, z in prof])
+    for s, sg_, mt in ((s0, 1, mitre[0]), (s1, -1, mitre[1])):
+        rings.append([bm.verts.new((*_wall_pt(wall, s + (sg_ * d if mt else 0.0), d), z)) for d, z in prof])
     n = len(prof)
     for j in range(n): bm.faces.new((rings[0][j], rings[0][(j + 1) % n], rings[1][(j + 1) % n], rings[1][j]))
     bm.faces.new(rings[0]); bm.faces.new(list(reversed(rings[1])))
@@ -535,8 +540,9 @@ def make_walls():
                 size = (along, depth, zhi - zlo) if dy == 0 else (depth, along, zhi - zlo)
                 return box(nm_, size, (x, y, (zlo + zhi) / 2), material, R, bevel=bev)
             wbox(f'Wainscot panel {name}{k}', ln, 0.014, 0.106, 0.905, mid, 0.007, 0.0)
-            rail(f'Wainscot ogee cap {name}{k}', wall, a, b, OGEE, sg, R)
-            grain_uv(rail(f'Wainscot base rail {name}{k}', wall, a, b, BASE, old_teak_uv(), R), 1.5, seed=k + 3)
+            mt = (a < 1e-4 and name != 'N', b > L - 1e-4 and name != 'E')    # inside room corners (N starts / E ends at the joinery)
+            rail(f'Wainscot ogee cap {name}{k}', wall, a, b, OGEE, sg, R, mitre=mt)
+            grain_uv(rail(f'Wainscot base rail {name}{k}', wall, a, b, BASE, old_teak_uv(), R, mitre=mt), 1.5, seed=k + 3)   # 100 mm old-teak skirting
             nb = max(1, round((ln - 0.1) / 0.8)); bw = (ln - 0.10 * (nb + 1)) / nb
             if bw < 0.18: continue
             for j in range(nb):
@@ -550,6 +556,10 @@ def make_walls():
                 for nm2, (s0, s1, z0, z1) in (('L', (a - CASING, a, 0.0, h + CASING)), ('R', (b, b + CASING, 0.0, h + CASING)), ('head', (a, b, h, h + CASING))):
                     x, y = _wall_pt(wall, (s0 + s1) / 2, 0.010)
                     grain_uv(box(f'Passage architrave {nm2}', (s1 - s0, 0.020, z1 - z0), (x, y, (z0 + z1) / 2), old_teak_uv(), R, bevel=0.003), 1.5)
+    # the hero-wall artwork ends on the bath-door jamb line: a 20 mm antique-brass bead from the cap rail to the crown finishes it
+    # (no printed field meets cream on a bare cut)
+    w = next(w for w in WALLS if w[0] == 'N'); x, y = _wall_pt(w, 2.92 - 0.010, 0.004)
+    box('Mural end bead N', (0.020, 0.008, 2.73 - (DADO + 0.002)), (x, y, (2.73 + DADO + 0.002) / 2), brass(), R, bevel=0.002)
     make_crown(R)
     return R
 
@@ -580,7 +590,7 @@ def make_crown(R):
 def pillow(name, w, h, t, material, parent, crease=0.0, sag=0.0, nu=22, nv=16, piping=None, knit=False, ears=False):
     """soft pillow in the local XZ plane (w along x, h along z, thickness t along y); crease = centre dip, sag = top droop;
     knit = real displaced chunky-knit V-stitch columns on both faces"""
-    if knit: nu, nv = max(nu, 130), max(nv, 130)
+    if knit: nu, nv = max(nu, 180), max(nv, 180)
     if ears: nu, nv = max(nu, 30), max(nv, 24)
     bm = bmesh.new(); front, back = {}, {}
     def pos(i, j, side):
@@ -590,10 +600,8 @@ def pillow(name, w, h, t, material, parent, crease=0.0, sag=0.0, nu=22, nv=16, p
         y = side * t / 2 * f * (1 - crease * math.exp(-(u / 0.12) ** 2) * (1 - v * v))
         pinch = 0.10 if ears else 0.05
         x = u * w / 2 * (1 - pinch * (1 - v * v)); z = v * h / 2 * (1 - (pinch * 0.8 if ears else 0) * (1 - u * u)) - sag * (1 - u * u) * max(0.0, v) ** 2
-        if knit and side != 0:      # chunky knit: V-stitch loops ~20 mm, 11 mm deep
-            c = x / 0.040; fx = c - math.floor(c) - 0.5; r = z / 0.022 + abs(fx) * 0.9; fr = r - math.floor(r) - 0.5
-            loop = max(0.0, 1 - (2 * fx) ** 2) ** 0.6 * (0.55 + 0.45 * math.cos(2 * math.pi * fr))
-            y += side * 0.011 * f * loop
+        if knit and side != 0:      # chunky knit: paired V-stitch loops, ~16 mm lobes, 14 mm deep (see knit_h)
+            y += side * 0.014 * min(1.0, f * 2.5) * (knit_h(x + 0.5, z + 0.5, 0.034, 0.026) - 0.3)
         return (x, y, z)
     border = lambda i, j: i in (0, nu) or j in (0, nv)
     for i in range(nu + 1):
@@ -790,19 +798,19 @@ def make_joinery():
         bx(f'side frame {nm}', a, b, JY - 0.022, JY - 0.012, za, zb, sg, 0.002)
     for nm, (y0, y1) in (('A', A), ('B', B), ('C', C_)):
         for j, (za, zb) in enumerate(((0.10, 0.465), (0.485, 0.845))):
-            bx(f'drawer {nm}{j}', xd, xf, y0 + 0.012, y1 - 0.012, za, zb, sg, 0.003)
+            bx(f'drawer {nm}{j}', xd, xf, y0 + 0.012, y1 - 0.012, za, zb, sg, 0.005)
             for kk in ((0.5,) if (y1 - y0) < 0.85 else (0.3, 0.7)):
                 knob(f'drawer knob {nm}{j}.{kk}', Vector((xd - 0.010, y0 + (y1 - y0) * kk, (za + zb) / 2)), R)
             for nm2, (a, b, c, d) in (('b', (y0 + 0.08, y1 - 0.08, za + 0.06, za + 0.074)), ('t', (y0 + 0.08, y1 - 0.08, zb - 0.074, zb - 0.06)),
                                       ('l', (y0 + 0.08, y0 + 0.094, za + 0.074, zb - 0.074)), ('r', (y1 - 0.094, y1 - 0.08, za + 0.074, zb - 0.074))):
-                bx(f'drawer frame {nm}{j}{nm2}', xd - 0.008, xd, a, b, c, d, sg, 0.002)
+                bx(f'drawer frame {nm}{j}{nm2}', xd - 0.008, xd, a, b, c, d, sg, 0.0028)
     for nm, (y0, y1), ky in (('A', A, A[1] - 0.07), ('C', C_, C_[0] + 0.07)):
         za, zb = 0.92, 2.72
-        bx(f'door {nm}', xd, xf, y0 + 0.012, y1 - 0.012, za, zb, sg, 0.003)
+        bx(f'door {nm}', xd, xf, y0 + 0.012, y1 - 0.012, za, zb, sg, 0.005)
         for pz0, pz1 in ((za + 0.10, za + 0.95), (za + 1.05, zb - 0.10)):
             for nm2, (a, b, c, d) in (('b', (y0 + 0.09, y1 - 0.09, pz0, pz0 + 0.018)), ('t', (y0 + 0.09, y1 - 0.09, pz1 - 0.018, pz1)),
                                       ('l', (y0 + 0.09, y0 + 0.108, pz0 + 0.018, pz1 - 0.018)), ('r', (y1 - 0.108, y1 - 0.09, pz0 + 0.018, pz1 - 0.018))):
-                bx(f'door frame {nm}{pz0:.2f}{nm2}', xd - 0.01, xd, a, b, c, d, sg, 0.002)
+                bx(f'door frame {nm}{pz0:.2f}{nm2}', xd - 0.01, xd, a, b, c, d, sg, 0.0028)
         knob(f'door knob {nm}', Vector((xd - 0.010, ky, 1.30)), R, d=0.030)
     ya, yb = B[0], B[1]; r = 0.37; yc = (ya + yb) / 2; zs = 2.18
     bx('niche pillar L', xd, xf, ya, yc - r, 0.90, zs, sg, 0.002)
@@ -827,21 +835,29 @@ def make_joinery():
         try: lo.visible_camera = False; lo.visible_glossy = False
         except Exception: pass
         LOG['created'].append(lo.name)
-    make_stacker(R, (-3.86, yc + 0.08, 0.90), 1.7)
-    t = new_root('Niche teddy'); t.parent = R; place(t, (-3.86, yc, 1.31), -math.pi / 2); make_bear(t, (0, 0, 0), 1.1, '#c9a27c')
-    pot = mat('pot cream', '#e9e0d0', rough=0.5)
-    cyl('Niche plant pot', 0.075, 0.13, (-3.82, yc + 0.18, 1.71 + 0.065), pot, R, r_top=0.085, segs=32, bevel=0.006)
+    # styling: one larger piece per shelf. counter: stacker + teddy; shelf 1: books (indigo 240 standing, saffron leaning, sage pair
+    # flat under the elephant); shelf 2: trailing plant in a 200 mm terracotta pot; shelf 3: 260 mm seagrass basket of muslin rolls
+    make_stacker(R, (-3.86, yc + 0.20, 0.90), 1.7)
+    t = new_root('Niche teddy'); t.parent = R; place(t, (-3.88, yc - 0.12, 0.90), -math.pi / 2 + 0.25); make_bear(t, (0, 0, 0), 1.35, '#c9a27c')
+    bk = lambda c: mat('book ' + c, c, rough=0.7)
+    box('Niche book indigo', (0.17, 0.034, 0.24), (-3.84, yc - 0.20, 1.31 + 0.12), bk('#1c3888'), R, bevel=0.003)
+    box('Niche book saffron', (0.15, 0.028, 0.20), (-3.84, yc - 0.17, 1.31 + 0.098), bk('#d39a35'), R, bevel=0.003, rot=Matrix.Rotation(math.radians(-14), 3, 'X'))
+    box('Niche book sage', (0.22, 0.16, 0.030), (-3.84, yc + 0.12, 1.31 + 0.015), bk('#a9b796'), R, bevel=0.003)
+    box('Niche book cream', (0.20, 0.15, 0.024), (-3.845, yc + 0.12, 1.34 + 0.012), bk('#e6d9bd'), R, bevel=0.003, rot=Matrix.Rotation(0.12, 3, 'Z'))
+    b2 = new_root('Niche wooden elephant'); b2.parent = R; place(b2, (-3.86, yc + 0.12, 1.364), -math.pi / 2); make_wood_elephant(b2, 1.25)
+    pot = mat('terracotta pot', '#b0603a', rough=0.75, noise_var=0.12)
+    cyl('Niche plant pot', 0.085, 0.17, (-3.83, yc, 1.71 + 0.085), pot, R, r_top=0.10, segs=36, bevel=0.006)
+    cyl('Niche plant pot rim', 0.104, 0.025, (-3.83, yc, 1.71 + 0.17), pot, R, segs=36, bevel=0.004)
     leafm = mat('trailing leaf', '#5f7a45', rough=0.5); rnd = random.Random(4)
-    for k in range(12):
-        a = (k / 12 - 0.5) * 1.8; p0 = Vector((-3.82, yc + 0.18, 1.835)); ln = rnd.uniform(0.10, 0.30)
-        pts = [p0 + Vector((-0.06 * math.cos(a) * i - (0.0 if i < 3 else 0.02 * (i - 2)), 0.06 * math.sin(a) * i, 0.02 * i if i < 2 else 0.04 - 0.05 * (i - 2) ** 1.25)) for i in range(int(ln / 0.06) + 3)]
+    for k in range(18):
+        a = (k / 18 - 0.5) * 2.4; p0 = Vector((-3.83, yc, 1.89)); ln = rnd.uniform(0.15, 0.42)
+        pts = [p0 + Vector((-0.06 * math.cos(a) * i - (0.0 if i < 3 else 0.02 * (i - 2)), 0.07 * math.sin(a) * i, 0.03 * i if i < 2 else 0.06 - 0.06 * (i - 2) ** 1.25)) for i in range(int(ln / 0.06) + 3)]
         pts = [Vector((max(p.x, xd + 0.015) if p.z < 1.71 else max(p.x, xf + 0.02), p.y, p.z)) for p in pts]
         tube(f'Niche plant stem {k}', pts, 0.0025, leafm, R, m=5)
         for j, p in enumerate(pts[1:]):
-            sphere(f'Niche plant leaf {k}.{j}', 0.026, (p.x, p.y + rnd.uniform(-0.015, 0.015), p.z), leafm, R, scale=(1, 0.35, 0.8), segs=10)
-    b2 = new_root('Niche wooden elephant'); b2.parent = R; place(b2, (-3.86, yc - 0.13, 2.11), -math.pi / 2); make_wood_elephant(b2)
-    for k, (c, h) in enumerate((('#1c3888', 0.22), ('#d39a35', 0.18), ('#a9b796', 0.20))):
-        box(f'Niche book {k}', (0.15 + 0.012 * k, 0.026 + 0.006 * (k % 2), h), (-3.83, yc + 0.12 + k * 0.028, 2.11 + h / 2), mat('book ' + c, c, rough=0.7), R, bevel=0.002)
+            sphere(f'Niche plant leaf {k}.{j}', 0.03, (p.x, p.y + rnd.uniform(-0.015, 0.015), p.z), leafm, R, scale=(1, 0.35, 0.8), segs=10)
+    make_basket('Niche basket', R, (-3.85, yc, 2.11), 0.24, 0.26, 0.20, col='#b08a55', handles=True,
+                fill=[('roll', '#f1ead9'), ('roll', '#c9d3c0'), ('roll', '#f1ead9')])
     return R
 
 
@@ -895,84 +911,352 @@ def make_crib(loc, yaw):
     return R
 
 
+def rrect2(w, d, r, n=8):
+    """closed rounded rectangle (no repeated point), CCW, 4*(n+1) points"""
+    w = max(w, 0.002); d = max(d, 0.002); r = max(1e-4, min(r, w / 2 - 1e-4, d / 2 - 1e-4))
+    pts = []
+    for (sx, sy, a0) in ((1, 1, 0), (-1, 1, 90), (-1, -1, 180), (1, -1, 270)):
+        ox, oy = sx * (w / 2 - r), sy * (d / 2 - r)
+        for i in range(n + 1):
+            a = math.radians(a0 + 90 * i / n); pts.append((ox + r * math.cos(a), oy + r * math.sin(a)))
+    return pts
+
+
+def loft(name, rings, material, parent, cap0=True, cap1=True, smooth=True):
+    """mesh through closed rings of equal length (list of lists of 3D points); optional fan caps"""
+    bm = bmesh.new(); vs = [[bm.verts.new(p) for p in r] for r in rings]; n = len(rings[0])
+    for a, b in zip(vs, vs[1:]):
+        for i in range(n): bm.faces.new((a[i], a[(i + 1) % n], b[(i + 1) % n], b[i]))
+    for cap, rr in ((cap0, vs[0]), (cap1, vs[-1])):
+        if cap:
+            c = bm.verts.new(sum((v.co for v in rr), Vector()) / n)
+            for i in range(n): bm.faces.new((rr[i], rr[(i + 1) % n], c))
+    bmesh.ops.remove_doubles(bm, verts=bm.verts, dist=1e-7); bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    return obj_from_bm(name, bm, material, parent, smooth=smooth)
+
+
+def cushion(name, w, d, h, material, parent, M=None, r_plan=0.03, r_edge=0.03, crown=0.0, bulge=0.0, piping=None, pipe_r=0.004,
+            pipe_where=('top', 'bottom'), n_edge=6, n_side=8, n_top=12, nc=8):
+    """upholstered block, base at z 0, centred on x/y: plan corners r_plan, rounded top/bottom edges r_edge, sides bulge out
+    (bulge, m, max at mid-height), top crowned (crown > 0) or crushed / sagging (crown < 0) toward the centre. Built as concentric
+    rounded-rect rings so the surface is smooth everywhere (no lid seam). piping: self-welt tubes centred ON the surface at the
+    45-degree point of the edge round (flush welt, no overhang). M: 4x4 placement in the parent's space."""
+    M = M or Matrix.Identity(4); rings = []
+    def ring(off, z):
+        return [(M @ Vector((x, y, z)))[:] for x, y in rrect2(w + 2 * off, d + 2 * off, r_plan + off, nc)]
+    inset_max = min(w, d) / 2 - 0.003
+    for k in range(n_top, 0, -1):                                  # bottom face, centre -> edge (flat)
+        s = k / n_top; rings.append(ring(-(r_edge + (inset_max - r_edge) * s), 0.0))
+    for k in range(n_edge + 1):                                    # bottom edge round
+        a = -math.pi / 2 + math.pi / 2 * k / n_edge; rings.append(ring(r_edge * (math.cos(a) - 1), r_edge + r_edge * math.sin(a)))
+    for k in range(1, n_side):                                     # side with bulge
+        t = k / n_side; rings.append(ring(bulge * math.sin(math.pi * t), r_edge + (h - 2 * r_edge) * t))
+    for k in range(n_edge + 1):                                    # top edge round
+        a = math.pi / 2 * k / n_edge; rings.append(ring(r_edge * (math.cos(a) - 1), h - r_edge + r_edge * math.sin(a)))
+    for k in range(1, n_top + 1):                                  # top face, edge -> centre, crowned / crushed
+        s = k / n_top; rings.append(ring(-(r_edge + (inset_max - r_edge) * s), h + crown * (1 - (1 - s) ** 2.2)))
+    o = loft(name, rings, material, parent)
+    if piping:
+        oc = r_edge * (math.cos(math.pi / 4) - 1); dz = r_edge * math.sin(math.pi / 4)
+        for wh, z in (('top', h - r_edge + dz), ('bottom', r_edge - dz)):
+            if wh in pipe_where:
+                pts = ring(oc, z); tube(f'{name} welt {wh}', pts + [pts[0]], pipe_r, piping, parent, m=8)
+    return o
+
+
+def knit_h(u, v, sw=0.030, rh=0.024):
+    """chunky-knit V-stitch height field in [0, 1]: columns of paired leaning loops (sw wide, rh tall)"""
+    c = u / sw; fx = c - math.floor(c) - 0.5                       # -0.5..0.5 across a stitch column
+    r = v / rh + abs(fx) * 0.9; fr = r - math.floor(r) - 0.5        # chevron lean
+    dx = (abs(fx) - 0.25) / 0.25                                     # each lobe centred at |fx| = 0.25
+    lobe = max(0.0, 1 - dx * dx) ** 0.5 * max(0.0, 1 - (2 * fr) ** 2) ** 0.6
+    return lobe
+
+
+def knit_displace(o, depth, sw, rh, uv_name=None):
+    """displace a mesh along vertex normals by the knit height field evaluated on its (metric) UVs"""
+    me = o.data; uvl = me.uv_layers[uv_name] if uv_name else me.uv_layers[0]; uvv = {}
+    for l in me.loops: uvv[l.vertex_index] = uvl.data[l.index].uv[:]
+    nrm = [v.normal.copy() for v in me.vertices]
+    for v in me.vertices:
+        if v.index in uvv:
+            u, w_ = uvv[v.index]; v.co += nrm[v.index] * depth * (knit_h(u, w_, sw, rh) - 0.35)
+    me.update()
+
+
+def knit_mat(name, hexcol, dark=0.55):
+    """chunky knit yarn: base colour with groove darkening (pointiness) and a fine fibre bump"""
+    full = PFX + name; m = bpy.data.materials.get(full)
+    if m: return m
+    m = mat(name, hexcol, rough=0.95); nt = m.node_tree; p = _P(m); tc = next(n for n in nt.nodes if n.type == 'TEX_COORD')
+    geo = nt.nodes.new('ShaderNodeNewGeometry'); mr = nt.nodes.new('ShaderNodeMapRange')
+    mr.inputs['From Min'].default_value = 0.42; mr.inputs['From Max'].default_value = 0.56; mr.inputs['To Min'].default_value = dark; mr.inputs['To Max'].default_value = 1.0
+    nt.links.new(geo.outputs['Pointiness'], mr.inputs['Value'])
+    src = p.inputs['Base Color'].links[0].from_socket if p.inputs['Base Color'].links else None
+    mx = nt.nodes.new('ShaderNodeMix'); mx.data_type = 'RGBA'; mx.blend_type = 'MULTIPLY'; mx.inputs['Factor'].default_value = 1.0
+    if src: nt.links.new(src, mx.inputs['A'])
+    else: mx.inputs['A'].default_value = p.inputs['Base Color'].default_value
+    cv = nt.nodes.new('ShaderNodeCombineColor')
+    for i in range(3): nt.links.new(mr.outputs['Result'], cv.inputs[i])
+    nt.links.new(cv.outputs['Color'], mx.inputs['B']); nt.links.new(mx.outputs['Result'], p.inputs['Base Color'])
+    n = nt.nodes.new('ShaderNodeTexNoise'); n.inputs['Scale'].default_value = 900; n.inputs['Detail'].default_value = 3
+    nt.links.new(tc.outputs['Object'], n.inputs['Vector'])
+    b = nt.nodes.new('ShaderNodeBump'); b.inputs['Strength'].default_value = 0.35; b.inputs['Distance'].default_value = 0.0008
+    nt.links.new(n.outputs['Fac'], b.inputs['Height']); nt.links.new(b.outputs['Normal'], p.inputs['Normal'])
+    return m
+
+
+def cloth_drape(name, parent, x0, x1, y0, y1, z, colliders, material, res=0.012, frames=70, stiff=1.2):
+    """flat grid (parent-local x0..x1, y0..y1 at height z) dropped with Blender cloth onto colliders; returns the object (sim applied)
+    and the hanging-edge (x = x1) vertex positions in parent space. UV 'knit' = metric (x, y) of the flat grid."""
+    nx = int(round((x1 - x0) / res)); ny = int(round((y1 - y0) / res)); bm = bmesh.new(); uvl = bm.loops.layers.uv.new('knit'); g = {}
+    for i in range(nx + 1):
+        for j in range(ny + 1): g[i, j] = bm.verts.new((x0 + (x1 - x0) * i / nx, y0 + (y1 - y0) * j / ny, z))
+    for i in range(nx):
+        for j in range(ny):
+            f = bm.faces.new((g[i, j], g[i + 1, j], g[i + 1, j + 1], g[i, j + 1]))
+            for l in f.loops: l[uvl].uv = (l.vert.co.x - x0, l.vert.co.y - y0)
+    o = obj_from_bm(name, bm, material, parent)
+    for c in colliders:
+        cm = c.modifiers.new('v8n_collision', 'COLLISION'); c.collision.thickness_outer = 0.006; c.collision.cloth_friction = 20.0
+    cm = o.modifiers.new('v8n_cloth', 'CLOTH'); s = cm.settings
+    s.quality = 8; s.mass = 0.4; s.air_damping = 2.0
+    s.tension_stiffness = 15; s.compression_stiffness = 15; s.shear_stiffness = 8; s.bending_stiffness = stiff
+    cs = cm.collision_settings; cs.distance_min = 0.006; cs.use_self_collision = True; cs.self_distance_min = 0.004; cs.collision_quality = 4
+    sc = bpy.context.scene; fs, fe = sc.frame_start, sc.frame_end; fc = sc.frame_current
+    sc.frame_start, sc.frame_end = 1, max(frames, fe); cm.point_cache.frame_start = 1; cm.point_cache.frame_end = frames
+    for f in range(1, frames + 1): sc.frame_set(f)
+    dg = bpy.context.evaluated_depsgraph_get(); me = bpy.data.meshes.new_from_object(o.evaluated_get(dg), depsgraph=dg)
+    old = o.data; o.modifiers.clear(); o.data = me; me.name = old.name
+    if old.users == 0: bpy.data.meshes.remove(old)
+    for c in colliders:
+        m_ = c.modifiers.get('v8n_collision')
+        if m_: c.modifiers.remove(m_)
+    sc.frame_start, sc.frame_end = fs, fe; sc.frame_set(fc)
+    edge = [me.vertices[i_].co.copy() for i_ in range(len(me.vertices)) if abs(_uv_x(me, i_) - (x1 - x0)) < 1e-5]
+    return o, edge
+
+
+def _uv_x(me, vi, _cache={}):
+    key = me.as_pointer()
+    if key not in _cache:
+        uvl = me.uv_layers['knit']; d = {}
+        for l in me.loops: d[l.vertex_index] = uvl.data[l.index].uv[0]
+        _cache.clear(); _cache[key] = d
+    return _cache[key].get(vi, -1)
+
+
+def subsurf_apply(o, levels=2):
+    m = o.modifiers.new('ss', 'SUBSURF'); m.levels = levels; m.render_levels = levels
+    dg = bpy.context.evaluated_depsgraph_get(); me = bpy.data.meshes.new_from_object(o.evaluated_get(dg), depsgraph=dg)
+    old = o.data; o.modifiers.clear(); o.data = me; me.name = old.name
+    if old.users == 0: bpy.data.meshes.remove(old)
+    for p in me.polygons: p.use_smooth = True
+    return o
+
+
+def make_bolster(name, Lb, Rb, loc, material, parent, pipe_mat):
+    """bolster along x: 5 mm belly sag, piped end seams, gathered pleated ends drawn into a covered button"""
+    nseg = 48
+    def ring(x, r, pleat=0.0, z_off=0.0):
+        return [(x, (r * (1 + pleat * math.sin(16 * 2 * math.pi * j / nseg))) * math.cos(2 * math.pi * j / nseg),
+                 z_off + (r * (1 + pleat * math.sin(16 * 2 * math.pi * j / nseg))) * math.sin(2 * math.pi * j / nseg)) for j in range(nseg)]
+    def sagz(x): return -0.005 * (1 - (2 * x / Lb) ** 2)
+    end = []
+    for k in range(9):                                              # end face from the button (r 12 mm) out to the seam, pleated
+        t = k / 8; r = 0.012 + (Rb - 0.012) * t; x = -Lb / 2 - 0.018 * (1 - t) ** 1.6
+        end.append(ring(x, r, 0.10 * (1 - t) * t * 2.5, sagz(-Lb / 2)))
+    body = [ring(-Lb / 2 + Lb * k / 30, Rb * (1 + 0.02 * math.sin(math.pi * k / 30)), 0.0, sagz(-Lb / 2 + Lb * k / 30)) for k in range(31)]
+    end2 = [[(-p[0], p[1], p[2]) for p in r] for r in reversed(end)]
+    M = Matrix.Translation(loc)
+    rings = [[(M @ Vector(p))[:] for p in r] for r in end + body[1:-1] + end2]
+    o = loft(name, rings, material, parent)
+    for sx in (-1, 1):
+        x = sx * Lb / 2; pts = [(M @ Vector(p))[:] for p in ring(x, Rb + 0.001, 0.0, sagz(x))]
+        tube(f'{name} piping {sx:+d}', pts + [pts[0]], 0.0045, pipe_mat, parent, m=8)
+        sphere(f'{name} button {sx:+d}', 0.016, (M @ Vector((sx * (Lb / 2 + 0.018), 0, sagz(x))))[:], material, parent, scale=(0.5, 1, 1), segs=16)
+    return o
+
+
 def make_glider(loc, yaw):
-    """nursery glider: oatmeal boucle body on a visible walnut glider mechanism (two curved walnut side runners on a walnut base
-    with brass glide links), slim raked tight back, rounded track arms with piped seams, separate crushed seat cushion with a front
-    welt, saffron lumbar cushion with corner ears + peacock piping, peacock knit throw with fringe draped over the right arm; front -Y"""
-    R = new_root('Glider armchair', loc, yaw); B = boucle_oat(); Wd = walnut_uv(); br = brass(); W, D = 0.74, 0.80
-    pip = boucle_oat(); base = []
-    # --- glider mechanism (visible 120 mm gap under the body)
+    """nursery glider (front -Y): oatmeal boucle; rounded track arms (68 mm top radius) with self-piped front panels; separate seat
+    cushion with a crushed top and self welts; tight back raked 15 deg; on a visible walnut glider base (20 mm plinth, two curved
+    side runners, antique-brass swing links); saffron lumbar with ears and sag (no outline); peacock chunky-knit throw draped by a
+    cloth simulation over the window-side arm onto the seat, 60 mm fringe"""
+    R = new_root('Glider armchair', loc, yaw); B = boucle_oat(); Wd = walnut_uv(); br = brass()
+    W, D, aw, zb = 0.76, 0.82, 0.15, 0.15; base = []
+    # --- walnut glider base: plinth frame, curved runners, brass links
     for sx in (-1, 1):
-        base.append(box(f'Glider base rail {sx:+d}', (0.05, D - 0.06, 0.035), (sx * (W / 2 - 0.10), 0, 0.0175), Wd, R, bevel=0.004))
-        pts = [(sx * (W / 2 - 0.10), y, 0.085 + 0.035 * (2 * y / (D - 0.12)) ** 2) for y in [-(D - 0.12) / 2 + (D - 0.12) * i / 20 for i in range(21)]]
-        tube(f'Glider runner {sx:+d}', pts, 0.016, Wd, R, m=10)
-        for yy in (-0.20, 0.20):
-            tube(f'Glider brass link {sx:+d}{yy:+.1f}', [(sx * (W / 2 - 0.085), yy, 0.035), (sx * (W / 2 - 0.085), yy * 0.8, 0.12)], 0.006, br, R, m=8)
-    for sy in (-1, 1): base.append(box(f'Glider base stretcher {sy:+d}', (W - 0.20, 0.04, 0.03), (0, sy * (D / 2 - 0.10), 0.015), Wd, R, bevel=0.004))
+        base.append(box(f'Glider plinth side {sx:+d}', (0.05, D - 0.04, 0.02), (sx * (W / 2 - 0.08), 0, 0.01), Wd, R, bevel=0.003))
+    for sy in (-1, 1):
+        base.append(box(f'Glider plinth rail {sy:+d}', (W - 0.21, 0.05, 0.02), (0, sy * (D / 2 - 0.045), 0.01), Wd, R, bevel=0.003))
+    for sx in (-1, 1):
+        x = sx * (W / 2 - 0.08); L = D - 0.02; rings = []
+        for i in range(25):
+            y = -L / 2 + L * i / 24; zc = 0.085 + 0.045 * (2 * y / L) ** 2
+            rings.append([(x + px, y, zc + pz) for px, pz in rrect2(0.034, 0.034, 0.006, 3)])
+        base.append(loft(f'Glider runner {sx:+d}', rings, Wd, R))
+        for yy in (-0.24, 0.24):
+            tube(f'Glider brass link {sx:+d}{yy:+.2f}', [(x + sx * 0.024, yy, 0.02), (x + sx * 0.024, yy * 0.86, 0.10 + 0.045 * (2 * yy / L) ** 2)], 0.006, br, R, m=10)
+            cyl(f'Glider link pivot {sx:+d}{yy:+.2f}', 0.011, 0.008, (x + sx * 0.024, yy, 0.022), br, R, axis='X', segs=16)
     for i, o in enumerate(base): grain_uv(o, 1.6, seed=40 + i)
-    # --- upholstered body
-    soft_box('Glider seat deck', (W - 0.02, D - 0.06, 0.14), (0, 0, 0.13 + 0.07), B, R, bevel=0.035)
-    soft_box('Glider seat cushion', (W - 0.20, D - 0.22, 0.12), (0, -0.05, 0.27 + 0.06), B, R, bevel=0.04, sag=0.024, cuts=14)
-    tube('Glider seat front welt', [(-(W - 0.20) / 2 + 0.04, -0.05 - (D - 0.22) / 2 + 0.004, 0.36), ((W - 0.20) / 2 - 0.04, -0.05 - (D - 0.22) / 2 + 0.004, 0.36)], 0.0045, pip, R, m=8)
-    for sx in (-1, 1):
-        ax = sx * (W / 2 - 0.05)
-        soft_box(f'Glider arm {sx:+d}', (0.09, D - 0.08, 0.30), (ax, 0.0, 0.20 + 0.15), B, R, bevel=0.04)
-        cyl(f'Glider arm roll {sx:+d}', 0.05, D - 0.10, (ax, -0.01, 0.50), B, R, axis='Y', segs=40, bevel=0.025)
-        for side in (-1, 1):
-            tube(f'Glider arm piping {sx:+d}{side:+d}', [(ax + side * 0.048, -(D - 0.10) / 2 - 0.01, 0.50), (ax + side * 0.048, (D - 0.10) / 2 - 0.01, 0.50)], 0.0042, pip, R, m=8)
-    soft_box('Glider tight back', (W - 0.06, 0.11, 0.50), (0, D / 2 - 0.07, 0.30 + 0.25), B, R, bevel=0.045, rot=Matrix.Rotation(math.radians(-10), 3, 'X'))
-    tube('Glider back piping', [(-(W - 0.06) / 2 + 0.03, D / 2 - 0.105, 0.82), ((W - 0.06) / 2 - 0.03, D / 2 - 0.105, 0.82)], 0.0045, pip, R, m=8)
-    saf = linen_weave('saffron linen', SAFFRON, 380, 0.2); pea = mat('piping peacock', PEACOCK, rough=0.7)
-    o, p = pillow('Glider lumbar', 0.46, 0.30, 0.13, saf, R, crease=0.35, sag=0.012, piping=pea, ears=True)
-    M = Matrix.Translation((0, 0.16, 0.52)) @ Matrix.Rotation(math.radians(-15), 4, 'X'); o.matrix_basis = M; p.matrix_basis = M
-    # --- peacock knit throw draped over the right arm, fringe at the hanging end
-    th = linen_weave('peacock knit throw', PEACOCK, 150, 0.45); fr = mat('peacock fringe', PEACOCK, rough=0.95)
-    ax = W / 2 - 0.05; top = 0.55 + 0.006
-    sec = [(ax - 0.16, 0.37), (ax - 0.12, 0.40), (ax - 0.06, top - 0.01), (ax - 0.02, top)] + [(ax + 0.055 * math.sin(a), top - 0.055 * (1 - math.cos(a))) for a in [math.pi / 2 * i / 6 for i in range(1, 7)]] + \
-          [(ax + 0.058, top - 0.15), (ax + 0.064, top - 0.27), (ax + 0.07, top - 0.36)]
-    knit_throw('Glider peacock throw', R, sec, -0.17, 0.17, th, fr)
+    ld = bpy.data.lights.new(PFX + 'Glider base fill', 'AREA'); ld.shape = 'RECTANGLE'; ld.size, ld.size_y = 0.6, 0.25; ld.energy = 10.0; ld.color = WARM
+    lo = bpy.data.objects.new(PFX + 'Glider base fill', ld); _link(lo); lo.parent = R; lo.location = (0, -0.75, 0.30)
+    lo.rotation_euler = (math.radians(-70), 0, 0)
+    try: lo.visible_camera = False; lo.visible_glossy = False
+    except Exception: pass
+    LOG['created'].append(lo.name)
+    # --- upholstered body (bottom of the body at zb, 150 mm over the floor so the walnut base reads)
+    cushion('Glider seat deck', W - 2 * aw + 0.04, D - 0.08, 0.17, B, R, M=Matrix.Translation((0, 0.0, zb)), r_plan=0.02, r_edge=0.02)
+    arms = []
+    for sx in (-1, 1):                                             # rounded track arm: profile in XZ swept along y, soft nose
+        ax = sx * (W / 2 - aw / 2); zt = 0.63; yf, yb = -D / 2, D / 2 - 0.03; rings = []
+        def prof(ins, y):
+            pts = rrect2(aw - 2 * ins, (zt - zb) - ins, 0.068 - ins, 10)          # (x, z) with the top rounded
+            return [(ax + px, y, zb + (zt - zb - ins) / 2 + pz) for px, pz in pts]
+        rn = 0.035
+        for k in range(7):                                          # front nose round
+            a = math.pi / 2 * k / 6; rings.append(prof(rn * (1 - math.sin(a)) * 0.6, yf + rn * (1 - math.cos(a))))
+        for k in range(1, 12):
+            rings.append(prof(-0.006 * math.sin(math.pi * k / 12), yf + rn + (yb - yf - rn) * k / 12))
+        rings.append(prof(0.0, yb))
+        arms.append(loft(f'Glider arm {sx:+d}', rings, B, R))
+        pts = prof(rn * 0.18, yf + 0.006); tube(f'Glider arm front piping {sx:+d}', pts + [pts[0]], 0.0042, B, R, m=8)
+    # tight back, raked 15 deg, between the arms
+    Mb = Matrix.Translation((0, D / 2 - 0.15, zb + 0.13)) @ Matrix.Rotation(math.radians(-15), 4, 'X')
+    cushion('Glider tight back', W - 2 * aw + 0.03, 0.17, 0.66, B, R, M=Mb, r_plan=0.05, r_edge=0.07, bulge=0.012, crown=0.0,
+            piping=B, pipe_where=('top',))
+    # separate seat cushion: crushed 18 mm, self welts top and bottom
+    seat = cushion('Glider seat cushion', W - 2 * aw - 0.006, D - 0.25, 0.13, B, R, M=Matrix.Translation((0, -0.085, zb + 0.17)),
+                   r_plan=0.04, r_edge=0.03, crown=-0.018, bulge=0.008, piping=B)
+    # saffron lumbar: ears, sag, crease, no contrast outline
+    saf = linen_weave('saffron linen', SAFFRON, 380, 0.2)
+    o, _ = pillow('Glider lumbar', 0.42, 0.28, 0.13, saf, R, crease=0.35, sag=0.014, ears=True)
+    o.matrix_basis = Matrix.Translation((0.0, 0.13, zb + 0.17 + 0.11 + 0.15)) @ Matrix.Rotation(math.radians(-17), 4, 'X') @ Matrix.Rotation(math.radians(4), 4, 'Y')
+    # peacock chunky-knit throw: cloth-sim drape over the +x arm onto the seat, knit loops displaced, fringe on the hanging edge
+    kn = knit_mat('peacock chunky knit', PEACOCK); fr = mat('peacock fringe', PEACOCK, rough=0.95)
+    ax = W / 2 - aw / 2
+    th, edge = cloth_drape('Glider peacock throw', R, ax - 0.30, ax + 0.38, -0.34, 0.02, 0.665, arms + [seat], kn, res=0.012, frames=90)
+    subsurf_apply(th, 2); knit_displace(th, 0.009, 0.026, 0.020, 'knit'); solidify_apply(th, 0.007, 0.0)
+    bm = bmesh.new(); rnd = random.Random(5)
+    edge.sort(key=lambda p: p.y)
+    for k in range(len(edge) * 2 - 1):
+        p = edge[k // 2] if k % 2 == 0 else (edge[k // 2] + edge[k // 2 + 1]) / 2
+        L = 0.06 * rnd.uniform(0.85, 1.15); top = Vector(p); bot = top + Vector((rnd.uniform(-0.006, 0.006), rnd.uniform(-0.004, 0.004), -L))
+        rings = []
+        for t in range(5):
+            c = top + (bot - top) * t / 4; rr = 0.0028 * (1 - 0.3 * t / 4)
+            rings.append([bm.verts.new(c + Vector((rr * math.cos(2 * math.pi * q / 5), rr * math.sin(2 * math.pi * q / 5), 0))) for q in range(5)])
+        for a_, b_ in zip(rings, rings[1:]):
+            for q in range(5): bm.faces.new((a_[q], a_[(q + 1) % 5], b_[(q + 1) % 5], b_[q]))
+    obj_from_bm('Glider peacock throw fringe', bm, fr, R)
     return R
 
 
-def make_ottoman(loc, yaw):
-    """the room's patterned hero piece: upholstered in the indigo Bagru block print, 25 mm edge radius, soft domed top, self-piped
-    welts, on short tapered walnut legs"""
-    R = new_root('Ottoman', loc, yaw); P = blockprint_mat(0.09); Wd = walnut_uv(); legs = []
-    for sx in (-1, 1):
-        for sy in (-1, 1):
-            bm = bmesh.new(); bmesh.ops.create_cone(bm, cap_ends=True, segments=4, radius1=0.016, radius2=0.024, depth=0.09)
-            bmesh.ops.rotate(bm, cent=(0, 0, 0), matrix=Matrix.Rotation(math.pi / 4, 3, 'Z'), verts=bm.verts)
-            bmesh.ops.translate(bm, vec=(sx * 0.25, sy * 0.17, 0.045), verts=bm.verts); legs.append(obj_from_bm(f'Ottoman leg {sx:+d}{sy:+d}', bm, Wd, R, smooth=False))
-    for i, o in enumerate(legs): grain_uv(o, 1.6, seed=60 + i)
-    soft_box('Ottoman body', (0.60, 0.44, 0.31), (0, 0, 0.09 + 0.155), P, R, bevel=0.025, sag=-0.014, cuts=16)
-    tube('Ottoman top welt', rounded_rect(0, 0, 0.60 - 0.002, 0.44 - 0.002, 0.03, 0.40 - 0.022), 0.0045, P, R, m=8)
-    tube('Ottoman base welt', rounded_rect(0, 0, 0.60 - 0.002, 0.44 - 0.002, 0.03, 0.09 + 0.022), 0.0045, P, R, m=8)
+def make_pouf(loc, yaw=0.0, D=0.45, H=0.32):
+    """client decision r5: soft round chunky-knit footstool for the glider, solid saffron, ~450 mm across x 320 mm high: barrel profile
+    with a soft domed top, squashed where it sits (flat contact, belly bulging just above the floor), real displaced knit (paired
+    V-stitch columns, a whole number round the circumference so there is no seam), a slight sag in the top centre; no print, no legs"""
+    R = new_root('Knit pouf', loc, yaw); kn = knit_mat('saffron chunky knit', SAFFRON, 0.5); Rr = D / 2
+    nprof = 150; ncol = 44; sw = 2 * math.pi * Rr / ncol; nseg = ncol * 8; rh = 0.028; bm = bmesh.new(); rings = []
+    prof = []                                            # (r, z, arc) from the bottom centre round to the top centre
+    for k in range(nprof + 1):
+        t = k / nprof; a = -math.pi / 2 + math.pi * t
+        c, s_ = math.cos(a), math.sin(a)
+        r = Rr * (abs(c) ** 0.42) * (1 + 0.035 * math.exp(-((s_ + 0.55) / 0.35) ** 2))     # barrel; belly bulge low down
+        z = H / 2 + H / 2 * (math.copysign(abs(s_) ** 0.75, s_))
+        if s_ < -0.92: z = max(z, 0.0); r = r                                                 # flat squashed contact
+        if s_ > 0: z -= 0.012 * (1 - (r / Rr) ** 2) * (s_ > 0.9)                             # top sag
+        prof.append([r, max(0.0, z)])
+    arc = [0.0]
+    for (r0, z0), (r1, z1) in zip(prof, prof[1:]): arc.append(arc[-1] + math.hypot(r1 - r0, z1 - z0))
+    for k, (r, z) in enumerate(prof):
+        row = []
+        for j in range(nseg):
+            th = 2 * math.pi * j / nseg; nrm = Vector((math.cos(th), math.sin(th), 0))
+            # outward normal of the profile in the (r, z) plane
+            k0, k1 = max(0, k - 1), min(nprof, k + 1); dr = prof[k1][0] - prof[k0][0]; dz = prof[k1][1] - prof[k0][1]; ln = math.hypot(dr, dz) or 1
+            nr, nz = dz / ln, -dr / ln
+            fade = min(1.0, r / (Rr * 0.25)) * (1.0 if z > 0.004 else 0.0)
+            d = 0.015 * fade * (knit_h(th * Rr, arc[k], sw, rh) - 0.35)
+            row.append(bm.verts.new(((r + nr * d) * math.cos(th), (r + nr * d) * math.sin(th), z + nz * d)))
+        rings.append(row)
+    for a_, b_ in zip(rings, rings[1:]):
+        for j in range(nseg): bm.faces.new((a_[j], a_[(j + 1) % nseg], b_[(j + 1) % nseg], b_[j]))
+    bmesh.ops.remove_doubles(bm, verts=bm.verts, dist=1e-6); bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    obj_from_bm('Knit pouf body', bm, kn, R)
     return R
 
 
 def make_pitara(parent, loc, yaw):
-    old = old_teak_uv(dirt=0.45); br = brass()
-    P = new_root('Antique pitara'); P.parent = parent; place(P, loc, yaw); parts = []
-    parts.append(box('Pitara body', (0.30, 0.20, 0.12), (0, 0, 0.06), old, P, bevel=0.006))
-    parts.append(box('Pitara lid band', (0.305, 0.205, 0.02), (0, 0, 0.13), old, P, bevel=0.005))
-    bm = bmesh.new(); prof = [(0.1025 * math.cos(a), 0.14 + 0.040 * math.sin(a)) for a in [math.pi * i / 16 for i in range(17)]]
-    rows = [[bm.verts.new((x, y, z)) for y, z in prof] for x in (-0.152, 0.152)]
-    for i in range(len(prof) - 1): bm.faces.new((rows[0][i], rows[0][i + 1], rows[1][i + 1], rows[1][i]))
-    bm.faces.new(rows[0]); bm.faces.new(list(reversed(rows[1]))); bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
-    parts.append(obj_from_bm('Pitara dome lid', bm, old, P))
-    for i in range(5): parts.append(box(f'Pitara carving {i}', (0.012, 0.003, 0.07), (-0.10 + i * 0.05, -0.1005, 0.06), old, P, bevel=0.0015))
-    for i, o in enumerate(parts): grain_uv(o, 2.2, seed=80 + i)
+    """flat-lidded painted wooden pitara ~280 x 180 x 150: saffron lac-painted body with a cream painted border, indigo lid with worn
+    edges, antique-brass corner caps and hasp"""
+    br = brass(); P = new_root('Painted pitara'); P.parent = parent; place(P, loc, yaw)
+    def painted(name, hexcol):
+        full = PFX + name; m = bpy.data.materials.get(full)
+        if m: return m
+        m = mat(name, hexcol, rough=0.38, noise_var=0.06); nt = m.node_tree; p = _P(m)
+        geo = nt.nodes.new('ShaderNodeNewGeometry'); mr = nt.nodes.new('ShaderNodeMapRange')
+        mr.inputs['From Min'].default_value = 0.52; mr.inputs['From Max'].default_value = 0.60
+        nz = nt.nodes.new('ShaderNodeTexNoise'); nz.inputs['Scale'].default_value = 180
+        mul = nt.nodes.new('ShaderNodeMath'); mul.operation = 'MULTIPLY'
+        nt.links.new(geo.outputs['Pointiness'], mr.inputs['Value']); nt.links.new(mr.outputs['Result'], mul.inputs[0]); nt.links.new(nz.outputs['Fac'], mul.inputs[1])
+        mx = nt.nodes.new('ShaderNodeMix'); mx.data_type = 'RGBA'; mx.inputs['B'].default_value = (*srgb('#7a4f2c'), 1)   # wood shows at worn edges
+        src = p.inputs['Base Color'].links[0].from_socket if p.inputs['Base Color'].links else None
+        if src: nt.links.new(src, mx.inputs['A'])
+        else: mx.inputs['A'].default_value = p.inputs['Base Color'].default_value
+        nt.links.new(mul.outputs[0], mx.inputs['Factor']); nt.links.new(mx.outputs['Result'], p.inputs['Base Color'])
+        return m
+    body = painted('pitara saffron lac', '#c98a2e'); lid = painted('pitara indigo lid', INDIGO); crm = mat('pitara cream paint', '#e8dcc0', rough=0.5)
+    L, Wt, Hb, Hl = 0.28, 0.18, 0.12, 0.03
+    box('Pitara body', (L, Wt, Hb), (0, 0, Hb / 2), body, P, bevel=0.004, segs=3)
+    box('Pitara lid', (L + 0.008, Wt + 0.008, Hl), (0, 0, Hb + Hl / 2), lid, P, bevel=0.005, segs=3)
+    for sy in (-1, 1):                                              # painted cream border panels on the long faces
+        for nm, (sx_, sz_, cx, cz) in (('t', (L - 0.04, 0.005, 0, Hb - 0.022)), ('b', (L - 0.04, 0.005, 0, 0.022)),
+                                       ('l', (0.005, Hb - 0.044, -L / 2 + 0.022, Hb / 2)), ('r', (0.005, Hb - 0.044, L / 2 - 0.022, Hb / 2))):
+            box(f'Pitara border {sy:+d}{nm}', (sx_, 0.0012, sz_), (cx, sy * (Wt / 2 + 0.0004), cz), crm, P, bevel=0.0)
+        for k in range(3):
+            sphere(f'Pitara painted dot {sy:+d}{k}', 0.009, ((k - 1) * 0.07, sy * (Wt / 2 + 0.0005), Hb / 2), crm, P, scale=(1, 0.08, 1), segs=12)
     for sx in (-1, 1):
         for sy in (-1, 1):
-            box(f'Pitara corner strap {sx:+d}{sy:+d}', (0.03, 0.03, 0.142), (sx * 0.142, sy * 0.092, 0.071), br, P, bevel=0.002)
-        tube(f'Pitara lid strap {sx:+d}', [(sx * 0.11, 0.104 * math.cos(a), 0.14 + 0.043 * math.sin(a)) for a in [math.pi * i / 16 for i in range(17)]], 0.004, br, P, m=6)
-    box('Pitara hasp', (0.03, 0.006, 0.06), (0, -0.104, 0.12), br, P, bevel=0.002)
-    cyl('Pitara lock', 0.012, 0.008, (0, -0.108, 0.085), br, P, axis='Y', segs=16)
+            for z0, hh in ((0.0, 0.03), (Hb + Hl - 0.026, 0.026)):
+                box(f'Pitara corner cap {sx:+d}{sy:+d}{z0:.2f}', (0.026, 0.026, hh), (sx * (L / 2 - 0.009), sy * (Wt / 2 - 0.009), z0 + hh / 2), br, P, bevel=0.002)
+    box('Pitara hasp', (0.024, 0.005, 0.05), (0, -(Wt / 2 + 0.006), Hb + 0.002), br, P, bevel=0.0015)
+    cyl('Pitara hasp staple', 0.007, 0.007, (0, -(Wt / 2 + 0.008), Hb - 0.016), br, P, axis='Y', segs=14)
+    return P
+
+
+def make_bead_lamp(parent, loc):
+    """the nursery's own table lamp (replaces the removed gourd lamp #83, no cane / rattan): turned wooden-bead column (graduated
+    oak and walnut beads with antique-brass spacers) on a 100 mm walnut foot, solid saffron linen drum shade with a self-trim
+    band, 2700 K 4 W; ~600 mm tall"""
+    P = new_root('Bead table lamp'); P.parent = parent; P.location = loc; br = brass(); oakm = oak_uv(); wal = walnut_uv(); parts = []
+    parts.append(cyl('Lamp foot', 0.050, 0.022, (0, 0, 0.011), wal, P, segs=40, bevel=0.006)); z = 0.022
+    for k, (r, m_) in enumerate(((0.040, oakm), (0.032, wal), (0.046, oakm), (0.030, wal), (0.036, oakm), (0.024, wal))):
+        z += 0.004; cyl(f'Lamp spacer {k}', 0.012, 0.008, (0, 0, z), br, P, segs=20, bevel=0.002); z += 0.004
+        parts.append(sphere(f'Lamp bead {k}', r, (0, 0, z + r * 0.92), m_, P, scale=(1, 1, 0.92), segs=28)); z += 2 * r * 0.92
+    cyl('Lamp neck', 0.008, 0.05, (0, 0, z + 0.025), br, P, segs=16); z += 0.05
+    for i, o in enumerate(parts): grain_uv(o, 1.8, seed=140 + i)
+    sh = bpy.data.materials.get(PFX + 'lamp shade solid saffron')
+    if not sh:
+        sh = mat('lamp shade solid saffron', SAFFRON, rough=0.85, subsurf=0.2); sp = _P(sh)
+        if 'Transmission Weight' in sp.inputs: sp.inputs['Transmission Weight'].default_value = 0.0
+    zs = z - 0.04
+    bm = bmesh.new(); segs = 48; rings = []
+    for rr, zz in ((0.105, zs), (0.105, zs + 0.135)):
+        rings.append([bm.verts.new((rr * math.cos(2 * math.pi * j / segs), rr * math.sin(2 * math.pi * j / segs), zz)) for j in range(segs)])
+    for j in range(segs): bm.faces.new((rings[0][j], rings[0][(j + 1) % segs], rings[1][(j + 1) % segs], rings[1][j]))
+    o = obj_from_bm('Lamp drum shade', bm, sh, P); solidify_apply(o, 0.003, 0.0)
+    for zz in (zs + 0.006, zs + 0.129): torus_arc(f'Lamp shade trim {zz:.3f}', 0.1065, 0.003, 0, 2 * math.pi, (0, 0, zz), sh, P, n=48, m=6, plane='XY')
+    sphere('Lamp bulb', 0.022, (0, 0, zs + 0.06), get_mat('Lamp bulb', mat('bulb', '#fff0d8', rough=0.3)), P)
+    ld = bpy.data.lights.new(PFX + 'Bead lamp light', 'POINT'); ld.energy = 4.0; ld.shadow_soft_size = 0.03; ld.color = WARM
+    lo = bpy.data.objects.new(PFX + 'Bead lamp light', ld); _link(lo); lo.parent = P; lo.location = (0, 0, zs + 0.065); LOG['created'].append(lo.name)
     return P
 
 
 def make_drum_table(loc):
-    """450 mm peacock painted-wood drum table: lacquer with fine vertical brush texture, antique-brass foot ring"""
+    """450 mm peacock painted-wood drum table: lacquer with fine vertical brush texture, antique-brass foot ring; a flat-lidded painted
+    pitara set off-centre with the bead table lamp beside it"""
     R = new_root('Peacock drum table', loc)
     m = bpy.data.materials.get(PFX + 'peacock brushed lacquer')
     if not m:
@@ -986,32 +1270,33 @@ def make_drum_table(loc):
     cyl('Drum body', 0.215, 0.46, (0, 0, 0.02 + 0.23), m, R, segs=72, bevel=0.01)
     cyl('Drum top', 0.225, 0.02, (0, 0, 0.49), m, R, segs=72, bevel=0.008)
     torus_arc('Drum brass foot ring', 0.212, 0.010, 0, 2 * math.pi, (0, 0, 0.010), brass(), R, n=72, m=10, plane='XY')
-    make_pitara(R, (0.03, 0.0, 0.50), math.radians(-30))
+    make_pitara(R, (0.05, -0.045, 0.50), math.radians(-24))
+    make_bead_lamp(R, (-0.12, 0.115, 0.50))
     return R
 
 
 def make_daybed(loc, yaw):
-    """walnut platform daybed after nursery-daybed-ref.jpg: 40 mm walnut rim, 4 square 60 mm legs set in 120 mm, indigo woven-linen
-    mattress (top ~420 mm) with piped edges, soft roll and sag, full-length saffron bolster against the wall, one displaced
-    chunky-knit saffron cushion and one self-piped indigo block-print cushion; front -Y"""
+    """walnut platform daybed after nursery-daybed-ref.jpg: 40 mm walnut rim, 4 square 60 mm legs set in 120 mm; indigo woven-linen
+    mattress with 30 mm rounded edges, 12 mm plan corner radius, 6 mm dark-indigo piping top and bottom and a 12 mm sag; saffron
+    bolster with belly sag, piped ends and gathered buttoned end caps; one displaced chunky-knit saffron cushion (~25 mm loops, centre
+    crease) and one self-piped indigo slub-linen cushion; front -Y"""
     R = new_root('Daybed', loc, yaw); Wd = walnut_uv(); W, D = 1.80, 0.84; parts = []
     for sx in (-1, 1):
         for sy in (-1, 1):
             parts.append(box(f'Daybed leg {sx:+d}{sy:+d}', (0.06, 0.06, 0.23), (sx * (W / 2 - 0.12), sy * (D / 2 - 0.12), 0.115), Wd, R, bevel=0.002, segs=1))
     parts.append(box('Daybed rim', (W, D, 0.04), (0, 0, 0.25), Wd, R, bevel=0.002, segs=1))
     for i, o in enumerate(parts): grain_uv(o, 1.5, seed=20 + i)
-    ind = linen_weave('indigo linen', INDIGO, 420, 0.35); pipe = mat('piping indigo dark', '#081a5c', rough=0.7)
-    soft_box('Daybed mattress', (W - 0.06, D - 0.03, 0.15), (0, 0.015, 0.27 + 0.075), ind, R, bevel=0.045, sag=0.018, cuts=18)
-    for zz in (0.27 + 0.15 - 0.012, 0.27 + 0.006):
-        tube(f'Daybed mattress piping {zz:.2f}', rounded_rect(0, 0.015, W - 0.06 + 0.002, D - 0.03 + 0.002, 0.045, zz), 0.0045, pipe, R, m=8)
+    ind = linen_weave('indigo linen slub', INDIGO, 260, 0.55); pipe = mat('piping indigo dark', '#081a5c', rough=0.7)
+    cushion('Daybed mattress', W - 0.06, D - 0.03, 0.15, ind, R, M=Matrix.Translation((0, 0.015, 0.27)), r_plan=0.012, r_edge=0.03,
+            crown=-0.012, bulge=0.006, piping=pipe, pipe_r=0.0032, n_top=16)
     sbol = linen_weave('saffron linen', SAFFRON, 380, 0.2)
-    cyl('Daybed bolster', 0.09, W - 0.12, (0, D / 2 - 0.105, 0.42 - 0.006 + 0.088), sbol, R, axis='X', segs=48, bevel=0.035)
-    knit = linen_weave('saffron chunky knit', SAFFRON, 160, 0.25)
-    o, _ = pillow('Daybed knit cushion', 0.45, 0.45, 0.16, knit, R, crease=0.18, sag=0.03, knit=True, ears=True)
-    o.matrix_basis = Matrix.Translation((-W / 2 + 0.38, D / 2 - 0.27, 0.42 + 0.21)) @ Matrix.Rotation(math.radians(6), 4, 'Y') @ Matrix.Rotation(math.radians(-16), 4, 'X')
-    bp = blockprint_mat(0.09)
-    o2, p2 = pillow('Daybed print cushion', 0.40, 0.40, 0.14, bp, R, crease=0.25, sag=0.02, piping=bp, ears=True)
-    M = Matrix.Translation((W / 2 - 0.36, D / 2 - 0.26, 0.42 + 0.19)) @ Matrix.Rotation(math.radians(-5), 4, 'Y') @ Matrix.Rotation(math.radians(-17), 4, 'X')
+    make_bolster('Daybed bolster', W - 0.20, 0.088, (0, D / 2 - 0.105, 0.42 - 0.012 + 0.088), sbol, R, sbol)
+    knit = knit_mat('saffron chunky knit', SAFFRON, 0.5)
+    o, _ = pillow('Daybed knit cushion', 0.45, 0.45, 0.16, knit, R, crease=0.22, sag=0.03, knit=True, ears=True)
+    o.matrix_basis = Matrix.Translation((-W / 2 + 0.38, D / 2 - 0.27, 0.42 - 0.012 + 0.21)) @ Matrix.Rotation(math.radians(6), 4, 'Y') @ Matrix.Rotation(math.radians(-16), 4, 'X')
+    ic = linen_weave('indigo linen slub', INDIGO, 260, 0.55)
+    o2, p2 = pillow('Daybed indigo cushion', 0.40, 0.40, 0.14, ic, R, crease=0.25, sag=0.02, piping=ic, ears=True)
+    M = Matrix.Translation((W / 2 - 0.36, D / 2 - 0.26, 0.42 - 0.012 + 0.19)) @ Matrix.Rotation(math.radians(-5), 4, 'Y') @ Matrix.Rotation(math.radians(-17), 4, 'X')
     o2.matrix_basis = M; p2.matrix_basis = M
     return R
 
@@ -1034,8 +1319,11 @@ def make_crib_art(xc, z0, w=1.20, h=0.90):
                                   ('left', (xc - w / 2 + fw / 2, z0 + h / 2, fw, h - 2 * fw)), ('right', (xc + w / 2 - fw / 2, z0 + h / 2, fw, h - 2 * fw))):
         parts.append(box(f'Framed print moulding {nm}', (sx, fd, sz), (cx, yw + fd / 2, cz), Wd, R, bevel=0.004))
     for i, o in enumerate(parts): grain_uv(o, 1.6, seed=90 + i)
-    tube('Framed print brass bead', [(xc - iw / 2, yw + 0.016, z0 + fw), (xc + iw / 2, yw + 0.016, z0 + fw), (xc + iw / 2, yw + 0.016, z0 + fw + ih),
-                                     (xc - iw / 2, yw + 0.016, z0 + fw + ih), (xc - iw / 2, yw + 0.016, z0 + fw)], 0.0035, br, R, m=8)
+    bw, bt = 0.008, 0.005                                 # 8 mm antique-brass inner fillet, face 6 mm behind the moulding face
+    yb = yw + fd - 0.006 - bt / 2
+    for nm, (cx, cz, sx, sz) in (('top', (xc, z0 + h - fw - bw / 2, iw, bw)), ('bottom', (xc, z0 + fw + bw / 2, iw, bw)),
+                                  ('left', (xc - iw / 2 + bw / 2, z0 + h / 2, bw, ih - 2 * bw)), ('right', (xc + iw / 2 - bw / 2, z0 + h / 2, bw, ih - 2 * bw))):
+        box(f'Framed print brass bead {nm}', (sx, bt + 0.010, sz), (cx, yb - 0.005, cz), br, R, bevel=0.0015)
     return R
 
 
@@ -1066,12 +1354,17 @@ def make_chandelier(loc):
         glass = mat('crystal drop', '#ffffff', rough=0.02); p = _P(glass)
         if 'Transmission Weight' in p.inputs: p.inputs['Transmission Weight'].default_value = 1.0
         p.inputs['IOR'].default_value = 1.5
+    frost = bpy.data.materials.get(PFX + 'frosted diffuser')
+    if not frost:
+        frost = mat('frosted diffuser', '#f6ead6', rough=0.7, subsurf=0.0); fp = _P(frost)
+        if 'Transmission Weight' in fp.inputs: fp.inputs['Transmission Weight'].default_value = 0.6
     def lathe(name, prof, mat_, segs=32):
         bm = bmesh.new(); rings = [[bm.verts.new((max(r, 1e-4) * math.cos(2 * math.pi * j / segs), max(r, 1e-4) * math.sin(2 * math.pi * j / segs), z)) for j in range(segs)] for r, z in prof]
         for a_, b_ in zip(rings, rings[1:]):
             for j in range(segs): bm.faces.new((a_[j], a_[(j + 1) % segs], b_[(j + 1) % segs], b_[j]))
         return obj_from_bm(name, bm, mat_, R)
     lathe('Chandelier ceiling rose', [(0.0, -0.045), (0.018, -0.045), (0.022, -0.038), (0.035, -0.034), (0.045, -0.026), (0.055, -0.012), (0.060, -0.004), (0.062, 0.0)], paint)
+    lathe('Chandelier plaster rose', [(0.0, -0.004), (0.050, -0.004), (0.070, -0.010), (0.090, -0.012), (0.105, -0.009), (0.115, -0.006), (0.120, -0.002), (0.121, 0.0)], paint, 48)
     torus_arc('Chandelier rose bead', 0.048, 0.004, 0, 2 * math.pi, (0, 0, -0.022), brass(), R, n=40, m=8, plane='XY')
     zc = -0.50
     for i in range(16):
@@ -1094,12 +1387,13 @@ def make_chandelier(loc):
         cyl(f'Chandelier candle {k}', 0.012, 0.075, (ex, ey, ez + 0.048), paint, R, segs=20)
         sphere(f'Chandelier bulb {k}', 0.013, (ex, ey, ez + 0.096), get_mat('Lamp bulb', mat('bulb', '#fff0d8', rough=0.3)), R, scale=(1, 1, 1.5))
         sh = pleated_shade(f'Chandelier shade {k}', 0.070, 0.042, 0.11, 0.0, shade, R, n=20, depth=0.005); sh.location = (ex, ey, ez + 0.068)
+        cyl(f'Chandelier frosted diffuser {k}', 0.064, 0.002, (ex, ey, ez + 0.074), frost, R, segs=32)
         sphere(f'Chandelier drop {k}', 0.014, (ex * 0.93, ey * 0.93, ez - 0.05), glass, R, scale=(1, 1, 1.9), segs=16)
         mx_, my_ = 0.13 * math.cos(a + 0.63), 0.13 * math.sin(a + 0.63)
         sphere(f'Chandelier mid drop {k}', 0.010, (mx_, my_, za - 0.09), glass, R, scale=(1, 1, 1.9), segs=14)
         tube(f'Chandelier mid drop wire {k}', [(mx_, my_, za - 0.072), (mx_ * 0.9, my_ * 0.9, za - 0.04)], 0.0008, paint, R, m=4)
         tube(f'Chandelier drop wire {k}', [(ex * 0.93, ey * 0.93, ez - 0.026), (ex * 0.95, ey * 0.95, ez - 0.004)], 0.0008, paint, R, m=4)
-        ld = bpy.data.lights.new(f'{PFX}Chandelier light {k}', 'POINT'); ld.energy = 7.0; ld.shadow_soft_size = 0.03; ld.color = WARM
+        ld = bpy.data.lights.new(f'{PFX}Chandelier light {k}', 'POINT'); ld.energy = 4.9; ld.shadow_soft_size = 0.03; ld.color = WARM
         lo = bpy.data.objects.new(f'{PFX}Chandelier light {k}', ld); _link(lo); lo.parent = R; lo.location = (ex, ey, ez + 0.10); LOG['created'].append(lo.name)
     return R
 
@@ -1185,10 +1479,9 @@ def apply(log=print):
     make_crib((-5.60, Y0 + 0.050 + 0.39, FZ + 0.008), math.pi)                  # south wall, back clear of the ogee cap
     gy = math.pi - math.radians(15)
     make_glider((-7.12, 0.30, FZ + 0.008), gy)                                    # SW corner, angled 15 deg toward the crib
-    make_ottoman((-6.74, 1.20, FZ + 0.008), gy)                           # in front, on the rug
+    make_pouf((-6.78, 1.12, FZ + 0.008), 0.3)                              # round knit footstool in front of the glider, on the rug
     make_drum_table((-7.38, 1.05, FZ + 0.008))                                    # beside the glider (window side)
     make_daybed((-5.92, YN - 0.050 - 0.42, FZ), 0.0)                      # alone on the north wall, back against the wainscot
-    make_crib_art(-5.60, DADO + 0.25)
     make_sconce((-7.55, Y0 + 0.003), (0, 1), 1.52)
     make_chandelier((-6.00, 1.15, CEIL))
     make_rug((-6.125, 0.92), w=2.95, d=2.30)
@@ -1259,9 +1552,49 @@ REVIEW_R2 = {
 }
 
 
+REVIEW_R5 = {
+    'glider': 'Verified no old v5 armchair or duplicate glider overlaps the spot (only v8_nursery Glider parts). Body rebuilt from scratch: rounded track '
+              'arms (profile swept along y, 68 mm top radius, soft 35 mm nose) with self-piped front panels; separate seat cushion (crushed 18 mm, '
+              'side bulge, self welts top and bottom); tight back raked 15 deg; body lifted 150 mm on a walnut base (20 mm plinth frame, two curved '
+              'runners, antique-brass swing links) with a small camera-invisible fill so the base reads; lumbar without piping, with ears and sag; '
+              'peacock throw = Blender cloth sim over the window-side arm, subdivided, displaced chunky knit (26 x 20 mm stitches, 9 mm), 60 mm fringe. '
+              'Close-up: nursery_glider_detail.jpg.',
+    'ottoman': 'CLIENT DECISION: the printed box ottoman is removed (box, print, legs) together with the matching daybed print cushion. '
+               'Replaced by a round saffron chunky-knit pouf (450 x 320 mm) in front of the glider: barrel profile, soft domed top with a slight '
+               'sag, squashed flat where it sits with the belly bulging just above the floor, displaced knit (44 paired V-stitch columns round the '
+               'circumference, 15 mm deep, no seam), no print, no legs. The mural is the one patterned hero. Indigo repeats: daybed mattress, '
+               'indigo slub-linen daybed cushion (replaces the print cushion), rug border stripes.',
+    'rug': 'Field is now plain cream wool (tonal abrash, weft ribs, no motifs); indigo / saffron / peacock striped ends and borders kept.',
+    'daybed': 'Mattress rebuilt: 30 mm edge round, 12 mm plan corner radius, 12 mm sag, 6 mm dark-indigo piping top and bottom, coarser slub '
+              'weave bump; bolster with 5 mm belly sag, piped ends, pleated gathered end caps into covered buttons; knit cushion = real displaced '
+              'paired V-stitch chunky knit (~17 mm lobes, 14 mm deep) with crease; print cushion uses the new block print.',
+    'framing': 'crib_wall: square to the wall at 1.45 m, 26 mm, from the north wall (door casing a <5% sliver at the left edge, print uncut); '
+               'glider_corner: 26 mm, near-level (shift -0.12), turned into the room so the balcony is a sliver; window_wall: camera stepped past '
+               'the crib and ottoman, 1.55 m, slider and both drapes centred, nothing in the foreground.',
+    'crib wall': 'CLIENT DECISION: the framed print and its frame are removed; the crib wall is continuous wallpaper from the cap rail to the '
+                 'crown and from the window corner to the passage-door casing and over the door head (no frame, border or alpha). Every column '
+                 'is a real artwork column at the hero-wall scale and ground line: deer + palms centred over the crib, banyan + langur, the '
+                 'elephant pair and parakeets toward the window corner (sconce in the misty-hill band), bamboo + mango by the door joined on '
+                 'the artwork wrap seam (x 2880 | 0), mango canopy mirrored over the door head. Per wall: 1 deer, 1 langur, 2 elephants, 2 parakeets.',
+    'low items': 'Pitara: flat-lidded 280 x 180 x 150 painted box (saffron lac body with cream painted border, indigo lid, worn edges, brass corner '
+                 'caps + hasp) set off-centre on the drum beside the new bead table lamp. Chandelier: bulbs -30%, frosted diffuser discs in the shades, 120 mm plaster rose. Joinery: '
+                 'one larger piece per shelf (basket of muslin rolls / trailing plant in a terracotta pot / books + elephant / teddy + stacker), '
+                 'varied books (indigo 240 standing, saffron leaning, two flat), door and drawer bevels 5 mm, frame bevels 2.8 mm.',
+    'table lamp': 'The shared gourd table lamp #83 stays removed; the nursery has its own lamp on the drum table: turned wooden-bead column '
+                  '(graduated oak and walnut beads, antique-brass spacers) on a walnut foot, solid saffron linen drum shade with self trim, 4 W '
+                  '2700 K, ~600 mm; no cane or rattan.',
+    'skirting': 'The wainscot carries its own skirting: 100 x 24 mm old-teak base rail (old_teak_uv, the same tone as the passage '
+                'architrave and joinery plinth) on every wall run of the room (N, W piers, S, E strip), mitred 45 deg at the three inside '
+                'corners (cap rail too), stopping square at the bath-door opening, the balcony lining, the passage-door casing and the '
+                'joinery plinth. Low preview: nursery_skirting_detail.jpg.',
+    'mural': 'Hero-wall artwork now ends on a 20 mm antique-brass bead from the cap rail to the crown on the bath-door jamb line; bottom fade '
+             'removed (ground band at full strength onto the cap).',
+}
+
+
 def write_json(path):
     roots = [n for n in LOG['created'] if bpy.data.objects.get(n) and bpy.data.objects[n].parent is None]
-    json.dump({**LOG, 'created_roots': roots, 'review_round1': REVIEW_NOTES, 'review_round2': REVIEW_R2}, open(path, 'w'), indent=1, ensure_ascii=False)
+    json.dump({**LOG, 'created_roots': roots, 'review_round1': REVIEW_NOTES, 'review_round2': REVIEW_R2, 'review_round5': REVIEW_R5}, open(path, 'w'), indent=1, ensure_ascii=False)
 
 
 if __name__ == '__main__':

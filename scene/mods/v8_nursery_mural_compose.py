@@ -3,17 +3,18 @@
 SRC = references/nursery-mural/jungle_walk_2880x1440.png. OUT (default v8_nursery_mural.png next to this file) is the wall-chain
 texture v8_nursery.make_walls() loads: PX px per metre along the chain u (CHAIN_LEN m), rows = z from 2.90 (top) down to 0.90 m.
 
-One continuous scene, each motif once:
+One continuous scene:
 - the artwork sits at SRC_PPM px/m (mother elephant ~0.6 m, banyan / mango ~1.6 m); its ground line on the dado cap, top at 2.74 m;
 - a painted landscape band (misty far hills, nearer hills, sandy ground) at the artwork's own horizon heights and colours runs unbroken
   round all four walls, so the horizon and ground line wrap every corner at one height;
 - north (daybed / hero) wall: the artwork from the banyan to the bamboo (source x 520..2880): banyan + langur, elephants, parakeets,
   mango, bamboo; its left edge meets the bath-door jamb; the artwork's left section (palms + deer) is NOT repeated here;
-- south (crib) wall: the artwork's left section (palms + deer, source x 0..520) over the crib, then open misty landscape and cream
-  sky (clear around the sconce near the window corner); west (window) and east strips: landscape band only;
-- the block edges are feathered into the landscape band of the same height and colour (no free-floating vignettes);
-- the chain runs right-to-left for a viewer in the room, so blocks are mirrored to read correctly; the lowest 150 mm above the
-  dado cap fades to cream; light paper grain."""
+- south (crib) wall: continuous wallpaper (client decision): every column a real artwork column, deer + palms over the crib, banyan,
+  the elephant pair and parakeets toward the window corner, bamboo + mango by the door, mango canopy mirrored over the door head;
+  west (window) piers and the east strip: landscape band only;
+- blocks are hard-edged (no alpha); the hero block ends on the bath-door jamb (antique-brass bead in the model);
+- the chain runs right-to-left for a viewer in the room, so blocks are mirrored to read correctly; the ground band runs at full
+  strength down onto the dado cap (no fade); light paper grain."""
 import math, os, sys
 import numpy as np
 from PIL import Image, ImageOps, ImageFilter
@@ -78,24 +79,25 @@ def main(src, out):
         canvas[ya:yb, xa:xb] = canvas[ya:yb, xa:xb] * (1 - A[ya - ry:yb - ry, xa - cx0:xb - cx0]) + arr[ya - ry:yb - ry, xa - cx0:xb - cx0] * A[ya - ry:yb - ry, xa - cx0:xb - cx0]
     # north / hero wall: banyan .. bamboo; viewer-left edge on the bath-door jamb (u 2.92), right end runs into the joinery
     paste(520, 2880, 2.92, feather=(0.0, 0.0))
-    # south / crib wall: palms + deer once, centred over the crib's east half; open landscape either side
-    # small distant tree clumps on the horizon (artwork's background trees, content-keyed so only the trees carry over)
-    def clump(x0, y0, x1, y1, u_c, z_base, scale=1.0, mirror=True, thr=75.0, alpha=0.9):
-        im = S.crop((x0, y0, x1, y1)); im = im.resize((max(1, round(im.width * k * scale)), max(1, round(im.height * k * scale))), Image.LANCZOS)
-        arr = np.asarray(ImageOps.mirror(im) if mirror else im).astype(np.float32); h, w = arr.shape[:2]
-        dl = np.maximum(cream.mean() - arr.mean(2), 0); sat = np.maximum((arr.max(2) - arr.min(2)) - 40, 0); cm = np.clip((dl * 1.6 + sat * 2 - thr) / 40, 0, 1)
-        cm = np.asarray(Image.fromarray((cm * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(1.5))).astype(np.float32)[..., None] / 255
-        cx0 = int(round(u_c * PX)) - w // 2; ry = int(round((Z1 - z_base) * PX)) - h
-        xa, xb = max(0, cx0), min(W, cx0 + w); ya, yb = max(0, ry), min(H, ry + h)
-        fe = np.ones(w, np.float32); fw = max(1, int(0.08 * PX)); fe[:fw] = np.linspace(0, 1, fw); fe[-fw:] = np.linspace(1, 0, fw)
-        cm = cm * fe[None, :, None]
-        A = cm[ya - ry:yb - ry, xa - cx0:xb - cx0] * alpha
-        canvas[ya:yb, xa:xb] = canvas[ya:yb, xa:xb] * (1 - A) + arr[ya - ry:yb - ry, xa - cx0:xb - cx0] * A
-    # framed print for the crib wall (until the companion panel arrives): the artwork's deer / palms section, solid crop
-    S.crop((0, 690, 700, 1210)).resize((1400, 1040), Image.LANCZOS).save(os.path.join(os.path.dirname(os.path.abspath(out)), 'v8_nursery_print_deer.png'))
-    # lowest 150 mm above the cap fades to cream; paper grain
-    z = Z1 - (np.arange(H) + 0.5) / PX; f = np.clip((z - CAP) / 0.15, 0, 1) ** 1.4
-    canvas = canvas * f[:, None, None] + cream * (1 - f[:, None, None])
+    # south / crib wall = continuous WALLPAPER from the cap rail to the crown, room corner to the passage-door casing and over the
+    # door head (client decision r5). Different arrangement from the hero wall, every column a real artwork column (no alpha):
+    #   s 0..2.70 (window corner -> just past the crib): artwork x 2138..0 read left-to-right as 0..2138: palms + DEER centred over
+    #     the crib (deer src x 340 at s 2.27 = crib centre x -5.60), banyan + langur, the elephant pair and the parakeets toward the
+    #     window corner (the sconce sits in the misty-hill band above the calf);
+    #   s 2.70..3.71: artwork x 2880..2080 (bamboo + mango), joined at s 2.70 on the artwork's own wrap seam (x 2880 | 0);
+    #   s 3.71..4.30: mango canopy mirrored about x 2080 (over the door head and the 130 mm pier: no animals).
+    # one deer, one langur, two elephants, two parakeets on this wall; horizon and ground line identical to the hero wall
+    Sr = np.asarray(S.resize((round(S.width * k), round(S.height * k)), Image.LANCZOS)).astype(np.float32); hS = Sr.shape[0]
+    def src_x(sw):
+        if sw >= 3.71: return 2080 + (sw - 3.71) * SRC_PPM
+        if sw >= 2.70: return 2880 - (sw - 2.70) * SRC_PPM
+        return (2.70 - sw) * SRC_PPM
+    u_s0, L_s = 7.04, 4.30
+    ya, yb = max(0, top_row), min(H, top_row + hS)
+    for cx in range(int(round(u_s0 * PX)), min(W, int(round((u_s0 + L_s) * PX)))):
+        sw = (cx + 0.5) / PX - u_s0; sx = int(round(src_x(sw) * k)) % Sr.shape[1]
+        canvas[ya:yb, cx] = Sr[ya - top_row:yb - top_row, sx]
+    # no fade at the bottom: the ground band runs at full strength down onto the cap rail
     lo = rng.normal(0, 1, (H // 48 + 2, W // 48 + 2)).astype(np.float32); lo = np.array(Image.fromarray(lo).resize((W, H), Image.BICUBIC))
     canvas *= (1 + 0.004 * lo + 0.012 * (rng.random((H, W)).astype(np.float32) - 0.5))[..., None]
     Image.fromarray(np.clip(canvas, 0, 255).astype(np.uint8)).save(out, optimize=True)

@@ -20,13 +20,16 @@ cam = bpy.data.objects.new('v8prev cam', bpy.data.cameras.new('v8prev cam')); sc
 cam.data.sensor_width = 36; cam.data.clip_start = 0.05
 VIEWS = {   # (camera, look-at, lens mm, shift_y): level cameras (straight verticals), 1.45-1.55 m eye height, 24 mm
     'door_view':      ((-4.35, 0.78, 1.50), (-6.2, 3.3), 24, -0.04),
-    'crib_wall':      ((-4.95, 2.95, 1.50), (-5.80, 0.10), 24, -0.20),
+    'crib_wall':      ((-6.55, 3.00, 1.45), (-6.55, 0.00), 26, -0.13),
     'joinery':        ((-7.35, 2.62, 1.50), (-3.8, 2.55), 24, 0.12),
-    'glider_corner':  ((-4.95, 2.95, 1.50), (-6.60, 0.20), 24, -0.21),
+    'glider_corner':  ((-4.95, 2.95, 1.50), (-6.30, 0.00), 26, -0.12),
     'daybed':         ((-4.55, 0.75, 1.45), (-5.90, 2.60), 24, -0.14),
-    'window_wall':    ((-4.60, 1.60, 1.50), (-7.87, 1.45), 24, -0.06),
+    'window_wall':    ((-5.85, 1.56, 1.55), (-7.87, 1.56), 24, 0.10),
     'plan_check':     ((-5.72, 1.39, 2.55), None, 0, 0),
     'from_bath_door': ((-7.35, 2.80, 1.50), (-4.6, 0.6), 24, 0.06),
+    'glider_detail':  ((-6.30, 1.80, 1.20), (-7.15, 0.28), 28, -0.36),
+    'skirting_detail': ((-6.75, 1.25, 0.50), (-7.869, -0.283), 26, 0.0),
+    'daybed_detail':  ((-5.00, 1.00, 1.25), (-5.95, 2.60), 30, -0.30),
 }
 os.makedirs(out, exist_ok=True)
 for k, (loc, tgt, lens, sh) in VIEWS.items():
@@ -41,7 +44,14 @@ for k, (loc, tgt, lens, sh) in VIEWS.items():
         cam.data.lens = lens; cam.data.shift_y = sh; cam.data.sensor_fit = 'HORIZONTAL'
         for o in bpy.data.objects:
             if o.name.startswith('v8_nursery Chandelier') or o.name.startswith('v8_nursery Fill'): o.hide_render = False
+    def root(o):
+        while o.parent: o = o.parent
+        return o.name
+    HIDE = {'skirting_detail': ('v8_nursery Glider armchair', 'v8_nursery Peacock drum table', 'v8_nursery Knit pouf')}   # detail only
+    hid2 = [o for o in bpy.data.objects if root(o) in HIDE.get(k, ())]
+    for o in hid2: o.hide_render = True
     sc.render.filepath = os.path.join(out, f'nursery_{k}.jpg'); bpy.ops.render.render(write_still=True); print('WROTE', sc.render.filepath, flush=True)
+    for o in hid2: o.hide_render = False
     if tgt is None:      # annotate the plan: clear path from the daybed's west end to the balcony opening
         from PIL import Image, ImageDraw
         im = Image.open(sc.render.filepath); d = ImageDraw.Draw(im); W_, H_ = im.size; ppm = W_ / cam.data.ortho_scale
