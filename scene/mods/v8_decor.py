@@ -23,7 +23,8 @@ re-seated by a downward ray cast so nothing floats; footprints that clipped a wa
              the remaining 7 ferns get individual yaw and a 0.88-1.0 scale about their base.
   Coordinator round (settle-package review + client notes "colour and clash", "prints as accents", no new cane/rattan/woven pieces):
   Family     Plant #136 -> monstera in a peacock-glazed pot; Plant #137 -> olive standard in a rust-glazed pot;
-             Urli #132 -> peacock-glazed bowl; Pouf #134 -> solid-teak bajot stool (room already has its patterned hero: the kilim rug).
+             Urli #132 -> peacock-glazed bowl; Pouf #134 -> solid-teak bajot stool ONLY if #134 still exists (the family package
+             normally replaces it first with the ikat drum ottoman = the room's patterned hero; then this swap is skipped).
   Living     Urli #17 -> stacked art books (mustard / teal / rani pink) + small antique-brass bowl; Plant #22 removed (wedged behind
              side table + lamp + curtain), so the corner reads calm.
   Deck       Plant #161 -> areca in a saffron glaze; Pouf #159 -> kilim floor cushion (saffron / indigo / madder), on the dhurrie;
@@ -1037,7 +1038,7 @@ def swap_pouf(src, tag, kind, seed):
         w = 0.56; h = 0.2
         pillow(B, (0, 0, h / 2), (w, w, h), mk, 18, 0.2)
         o = B.emit(tag)
-    else:                                            # family: low solid-teak bajot stool, turned legs, bevelled top
+    else:                                            # family fallback (only if the family package has not replaced #134): plain solid-teak bajot
         mt = mat_teak(); top = 0.40; th = 0.045; legh = top - th
         rbox(B, (-0.21, -0.21, legh), (0.21, 0.21, top), mt)
         rbox(B, (-0.18, -0.18, legh - 0.06), (0.18, 0.18, legh), mt)                       # apron
