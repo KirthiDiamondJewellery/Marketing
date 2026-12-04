@@ -1,0 +1,536 @@
+{
+ "version": 1,
+ "units": "m",
+ "up": "y",
+ "floorY": 0,
+ "ceilingY": 2.903,
+ "rooms": [
+  {
+   "id": "bathroom_1",
+   "name": "Bathroom 1",
+   "glb": "room_bathroom_1.glb",
+   "bbox": [
+    -8.015,
+    -0.0,
+    -4.724,
+    -5.436,
+    2.903,
+    -3.136
+   ],
+   "tris": 70900,
+   "bytes": 1154472,
+   "kinds": {
+    "ceiling": 225,
+    "floor": 2,
+    "furn": 18459,
+    "glass": 2204,
+    "wall": 50010
+   },
+   "atlases": {
+    "arch": 512,
+    "furn": 512,
+    "metal": 512
+   }
+  },
+  {
+   "id": "bathroom_2",
+   "name": "Bathroom 2",
+   "glb": "room_bathroom_2.glb",
+   "bbox": [
+    -8.015,
+    0.0,
+    0.338,
+    -5.431,
+    2.903,
+    1.914
+   ],
+   "tris": 33031,
+   "bytes": 719856,
+   "kinds": {
+    "ceiling": 1294,
+    "floor": 2,
+    "furn": 23184,
+    "glass": 2204,
+    "wall": 6347
+   },
+   "atlases": {
+    "arch": 512,
+    "furn": 512,
+    "metal": 512
+   }
+  },
+  {
+   "id": "bathroom_3",
+   "name": "Bathroom 3",
+   "glb": "room_bathroom_3.glb",
+   "bbox": [
+    4.583,
+    -0.0,
+    -2.771,
+    6.129,
+    2.909,
+    0.639
+   ],
+   "tris": 35531,
+   "bytes": 790120,
+   "kinds": {
+    "ceiling": 1280,
+    "floor": 2,
+    "furn": 24467,
+    "glass": 2204,
+    "wall": 7578
+   },
+   "atlases": {
+    "arch": 512,
+    "furn": 512,
+    "metal": 512
+   }
+  },
+  {
+   "id": "bedroom_1",
+   "name": "Bedroom 1",
+   "glb": "room_bedroom_1.glb",
+   "bbox": [
+    -8.029,
+    -0.016,
+    -3.174,
+    -3.566,
+    2.903,
+    0.338
+   ],
+   "tris": 90353,
+   "bytes": 2771620,
+   "kinds": {
+    "ceiling": 6483,
+    "floor": 110,
+    "furn": 71356,
+    "glass": 2,
+    "sheer": 8214,
+    "wall": 4188
+   },
+   "atlases": {
+    "arch": 768,
+    "furn": 2048,
+    "metal": 512
+   }
+  },
+  {
+   "id": "bedroom_2",
+   "name": "Bedroom 2",
+   "glb": "room_bedroom_2.glb",
+   "bbox": [
+    -8.029,
+    -0.016,
+    1.906,
+    -3.566,
+    2.903,
+    5.364
+   ],
+   "tris": 92993,
+   "bytes": 2116288,
+   "kinds": {
+    "ceiling": 6422,
+    "floor": 218,
+    "furn": 73744,
+    "glass": 2,
+    "sheer": 8208,
+    "wall": 4399
+   },
+   "atlases": {
+    "arch": 768,
+    "furn": 1280,
+    "metal": 512
+   }
+  },
+  {
+   "id": "bedroom_3",
+   "name": "Bedroom 3",
+   "glb": "room_bedroom_3.glb",
+   "bbox": [
+    4.485,
+    -0.016,
+    -4.02,
+    9.595,
+    2.909,
+    0.389
+   ],
+   "tris": 81596,
+   "bytes": 1962036,
+   "kinds": {
+    "ceiling": 5443,
+    "floor": 220,
+    "furn": 64108,
+    "sheer": 8201,
+    "wall": 3624
+   },
+   "atlases": {
+    "arch": 512,
+    "furn": 1280,
+    "metal": 512
+   }
+  },
+  {
+   "id": "deck_terrace_garden",
+   "name": "Deck & Terrace Garden",
+   "glb": "room_deck_terrace_garden.glb",
+   "bbox": [
+    1.025,
+    -0.034,
+    0.486,
+    9.551,
+    3.02,
+    6.023
+   ],
+   "tris": 116702,
+   "bytes": 4585796,
+   "kinds": {
+    "beam": 188,
+    "ceiling": 46,
+    "floor": 225,
+    "glass": 98,
+    "outdoor": 115044,
+    "wall": 1101
+   },
+   "atlases": {
+    "arch": 512,
+    "furn": 1792,
+    "metal": 768
+   }
+  },
+  {
+   "id": "kitchen",
+   "name": "Kitchen",
+   "glb": "room_kitchen.glb",
+   "bbox": [
+    -3.775,
+    -0.016,
+    -7.762,
+    0.787,
+    3.02,
+    -3.831
+   ],
+   "tris": 54704,
+   "bytes": 1317392,
+   "kinds": {
+    "beam": 564,
+    "ceiling": 5492,
+    "floor": 110,
+    "furn": 47861,
+    "glass": 4,
+    "wall": 673
+   },
+   "atlases": {
+    "arch": 512,
+    "furn": 1024,
+    "metal": 256
+   }
+  },
+  {
+   "id": "living",
+   "name": "Living",
+   "glb": "room_living.glb",
+   "bbox": [
+    1.015,
+    -0.0,
+    -4.034,
+    4.604,
+    3.02,
+    0.668
+   ],
+   "tris": 78808,
+   "bytes": 2081508,
+   "kinds": {
+    "ceiling": 9888,
+    "floor": 2,
+    "furn": 59151,
+    "glass": 428,
+    "sheer": 8484,
+    "wall": 855
+   },
+   "atlases": {
+    "arch": 256,
+    "furn": 1024,
+    "metal": 512
+   }
+  },
+  {
+   "id": "master_bedroom",
+   "name": "Master Bedroom",
+   "glb": "room_master_bedroom.glb",
+   "bbox": [
+    -5.025,
+    -0.034,
+    0.031,
+    1.257,
+    2.903,
+    9.34
+   ],
+   "tris": 157405,
+   "bytes": 6044448,
+   "kinds": {
+    "beam": 376,
+    "ceiling": 8949,
+    "floor": 326,
+    "furn": 133976,
+    "glass": 10,
+    "sheer": 8207,
+    "wall": 5561
+   },
+   "atlases": {
+    "arch": 768,
+    "furn": 3328,
+    "metal": 1024
+   }
+  }
+ ],
+ "spawn": {
+  "pos": [
+   2.3,
+   1.6,
+   -4.75
+  ],
+  "yaw": -3.0185,
+  "room": "foyer",
+  "yawConvention": "three.js Euler Y; 0 looks along -Z"
+ },
+ "panos": [
+  {
+   "id": "foyer",
+   "name": "Foyer",
+   "pos": [
+    2.3,
+    1.5,
+    -4.75
+   ],
+   "img": "pano_foyer.jpg",
+   "links": [
+    "living",
+    "dining",
+    "deck"
+   ]
+  },
+  {
+   "id": "living",
+   "name": "Living room",
+   "pos": [
+    2.9,
+    1.5,
+    0.1
+   ],
+   "img": "pano_living.jpg",
+   "links": [
+    "foyer",
+    "dining",
+    "kitchen",
+    "family",
+    "deck",
+    "bed3"
+   ]
+  },
+  {
+   "id": "dining",
+   "name": "Dining",
+   "pos": [
+    -0.2,
+    1.5,
+    -3.2
+   ],
+   "img": "pano_dining.jpg",
+   "links": [
+    "foyer",
+    "living",
+    "kitchen",
+    "powder",
+    "family",
+    "deck",
+    "bed1"
+   ]
+  },
+  {
+   "id": "kitchen",
+   "name": "Kitchen",
+   "pos": [
+    -1.1,
+    1.5,
+    -5.9
+   ],
+   "img": "pano_kitchen.jpg",
+   "links": [
+    "living",
+    "dining"
+   ]
+  },
+  {
+   "id": "powder",
+   "name": "Powder room",
+   "pos": [
+    -4.63,
+    1.45,
+    -3.93
+   ],
+   "img": "pano_powder.jpg",
+   "links": [
+    "dining"
+   ]
+  },
+  {
+   "id": "family",
+   "name": "Family lounge",
+   "pos": [
+    -0.6,
+    1.5,
+    4.0
+   ],
+   "img": "pano_family.jpg",
+   "links": [
+    "living",
+    "dining",
+    "deck",
+    "master",
+    "bed2"
+   ]
+  },
+  {
+   "id": "master",
+   "name": "Master bedroom",
+   "pos": [
+    0.2,
+    1.5,
+    8.0
+   ],
+   "img": "pano_master.jpg",
+   "links": [
+    "walkin",
+    "family",
+    "master_bath"
+   ]
+  },
+  {
+   "id": "walkin",
+   "name": "Walk-in wardrobe",
+   "pos": [
+    -3.93,
+    1.5,
+    8.45
+   ],
+   "img": "pano_walkin.jpg",
+   "links": [
+    "master",
+    "master_bath"
+   ]
+  },
+  {
+   "id": "master_bath",
+   "name": "Master bathroom",
+   "pos": [
+    -6.44,
+    1.45,
+    6.17
+   ],
+   "img": "pano_master_bath.jpg",
+   "links": [
+    "master",
+    "walkin"
+   ]
+  },
+  {
+   "id": "bed1",
+   "name": "Bedroom 1",
+   "pos": [
+    -5.72,
+    1.5,
+    -0.39
+   ],
+   "img": "pano_bed1.jpg",
+   "links": [
+    "dining",
+    "bath1"
+   ]
+  },
+  {
+   "id": "bath1",
+   "name": "Bathroom 1",
+   "pos": [
+    -6.9,
+    1.45,
+    -3.93
+   ],
+   "img": "pano_bath1.jpg",
+   "links": [
+    "bed1"
+   ]
+  },
+  {
+   "id": "bed2",
+   "name": "Bedroom 2",
+   "pos": [
+    -7.01,
+    1.5,
+    2.68
+   ],
+   "img": "pano_bed2.jpg",
+   "links": [
+    "family",
+    "bath2"
+   ]
+  },
+  {
+   "id": "bath2",
+   "name": "Bathroom 2",
+   "pos": [
+    -7.14,
+    1.45,
+    1.3
+   ],
+   "img": "pano_bath2.jpg",
+   "links": [
+    "bed2"
+   ]
+  },
+  {
+   "id": "bed3",
+   "name": "Bedroom 3",
+   "pos": [
+    8.06,
+    1.5,
+    -3.09
+   ],
+   "img": "pano_bed3.jpg",
+   "links": [
+    "living",
+    "bath3"
+   ]
+  },
+  {
+   "id": "bath3",
+   "name": "Bathroom 3",
+   "pos": [
+    5.36,
+    1.45,
+    -1.13
+   ],
+   "img": "pano_bath3.jpg",
+   "links": [
+    "bed3"
+   ]
+  },
+  {
+   "id": "deck",
+   "name": "Deck & terrace",
+   "pos": [
+    3.4,
+    1.5,
+    2.6
+   ],
+   "img": "pano_deck.jpg",
+   "links": [
+    "foyer",
+    "living",
+    "dining",
+    "family"
+   ]
+  }
+ ],
+ "panoConvention": "equirect; image centre looks along blender +X = three +X; image x = 0.5 - yaw/2pi, yaw CCW from +X seen from above",
+ "env": "env.jpg"
+}
