@@ -16,8 +16,8 @@ c.max_bounces = 8; c.diffuse_bounces = 4; c.glossy_bounces = 4; c.sample_clamp_i
 sc.render.resolution_x, sc.render.resolution_y, sc.render.resolution_percentage = 1280, 800, int(os.environ.get('PCT', 100))
 sc.render.image_settings.file_format = 'JPEG'; sc.render.image_settings.quality = 90
 sc.render.use_compositing = False
-sc.view_settings.use_white_balance = True            # STYLE render grade: 2700 K lamps, 3500 K camera white balance
-sc.view_settings.white_balance_temperature = 3500
+sc.view_settings.use_white_balance = True            # STYLE render grade: 2700 K lamps; camera WB (nursery: daylight-dominated)
+sc.view_settings.white_balance_temperature = int(os.environ.get('WB_K', 4200))   # 4000-4500 K for the daylight-dominated nursery views (orchestrator)
 cam = bpy.data.objects.new('v8prev cam', bpy.data.cameras.new('v8prev cam')); sc.collection.objects.link(cam); sc.camera = cam
 cam.data.sensor_width = 36; cam.data.clip_start = 0.05
 VIEWS = {   # (camera, look-at, lens mm, shift_y): level cameras (straight verticals), 1.45-1.55 m eye height, 24 mm
@@ -27,13 +27,13 @@ VIEWS = {   # (camera, look-at, lens mm, shift_y): level cameras (straight verti
     'glider_corner':  ((-4.95, 2.95, 1.50), (-6.30, 0.00), 26, -0.12),
     'daybed':         ((-4.55, 0.75, 1.45), (-5.90, 2.60), 24, -0.14),
     'window_wall':    ((-4.18, 1.50, 1.40), (-7.87, 1.50), 24, -0.034),
-    'plan_check':     ((-5.72, 1.39, 2.55), None, 0, 0),
+    'plan_check':     ((-5.72, 1.39, 3.40), None, 0, 0),
     'from_bath_door': ((-7.35, 2.80, 1.50), (-4.6, 0.6), 24, 0.06),
     'glider_detail':  ((-6.30, 1.80, 1.20), (-7.15, 0.28), 28, -0.36),
     'skirting_detail': ((-6.75, 1.25, 0.50), (-7.869, -0.283), 26, 0.0),
     'skirting_casing': ((-4.30, 0.70, 0.40), (-4.75, -0.28), 26, 0.0),
     'skirting_jamb':  ((-7.00, 1.95, 0.35), (-7.87, 2.57), 26, 0.0),
-    'niche_detail':   ((-5.00, 1.81, 1.55), (-3.62, 1.81), 32, 0.0),
+    'niche_detail':   ((-5.00, 1.81, 1.55), (-3.62, 1.81), 32, 0.10),
     'chandelier_rose': ((-4.60, 2.60, 1.50), (-6.00, 1.15), 28, 0.42),
     'daybed_detail':  ((-5.00, 1.00, 1.25), (-5.95, 2.60), 30, -0.30),
 }
@@ -42,7 +42,7 @@ for k, (loc, tgt, lens, sh) in VIEWS.items():
     if want and k not in want: continue
     if tgt is None:      # orthographic plan from just under the ceiling (chandelier hidden for this view)
         cam.data.type = 'ORTHO'; cam.data.ortho_scale = 4.7; cam.location = loc; cam.rotation_euler = (0, 0, 0); cam.data.shift_y = 0
-        hid = [o for o in bpy.data.objects if o.name.startswith('v8_nursery Chandelier') or o.name.startswith('v8_nursery Fill')]
+        hid = [o for o in bpy.data.objects if o.name.startswith('v8_nursery Chandelier') or o.name.startswith('v8_nursery Fill') or o.name == 'Ceilings']   # plan cut above the joinery
         for o in hid: o.hide_render = True
     else:
         cam.data.type = 'PERSP'
@@ -50,6 +50,8 @@ for k, (loc, tgt, lens, sh) in VIEWS.items():
         cam.data.lens = lens; cam.data.shift_y = sh; cam.data.sensor_fit = 'HORIZONTAL'
         for o in bpy.data.objects:
             if o.name.startswith('v8_nursery Chandelier') or o.name.startswith('v8_nursery Fill'): o.hide_render = False
+    for o in bpy.data.objects:          # out of package scope: cane balcony chairs (handed to the balcony package) hidden in nursery previews
+        if o.name.startswith('West Balcony – Chair #18'): o.hide_render = True
     def root(o):
         while o.parent: o = o.parent
         return o.name

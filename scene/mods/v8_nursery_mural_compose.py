@@ -83,10 +83,10 @@ def main(src, out):
     #    over the door head (palm crowns) and on round the NW corner onto the window pier: u 3.577..4.186 = x 2880..2398 (artwork wrap
     #    seam x 0|2880 on the 31 mm pier) -> horizon continuous round the corner;
     #  west piers: north pier = art (above); south pier u 6.204..7.04 = landscape span;
-    #  south (crib) wall, s = u - 7.04: s 0..2.043 landscape span (open misty hills, sandy ground, fern foreground) -> the art fades in
-    #    over 30 mm from x 520; s 2.043..2.70 = x 520..0 palms + DEER centred over the crib (x 340 at s 2.27); s 2.70..3.71 =
-    #    x 2880..2080 bamboo + mango (wrap seam); s >= 3.71 mango canopy reflected about x 2080 over the door head, the pier and on
-    #    round the SE corner along the east strip to the joinery (reflected again at x 2880).
+    #  south (crib) wall, s = u - 7.04, art at FULL opacity from the window inside corner to the joinery (no fades, no column
+    #    edges): s 0..0.64 = x 505..0 deer + palms (block edge on the window corner, a real stop), then on the artwork's own wrap
+    #    seam (x 0|2880) into the bamboo / palm / mango grove, continued by reflection about the bamboo (x 2880) and the mango crown
+    #    edge (x 2090) across the crib, over the door head, round the SE corner and along the east strip to the joinery;
     #  -> elephants, langur, parakeets only on the hero wall; deer only on the crib wall.
     Sr = np.asarray(S.resize((round(S.width * k), round(S.height * k)), Image.LANCZOS)).astype(np.float32); hS, wS = Sr.shape[:2]
     def refl(x):
@@ -95,12 +95,10 @@ def main(src, out):
         if u < 3.577: return 520 + (2.92 - u) * SRC_PPM, 1.0
         if u < 4.19: return 2880 - (u - 3.577) * SRC_PPM, 1.0
         if u < 7.04: return None, 0.0
-        sw = u - 7.04
-        if sw >= 3.71: return refl(2080 + (sw - 3.71) * SRC_PPM), 1.0
-        if sw >= 2.70: return 2880 - (sw - 2.70) * SRC_PPM, 1.0
-        if sw >= 2.0625: return (2.70 - sw) * SRC_PPM, 1.0
-        a_ = max(0.0, 1 - (2.0625 - sw) / 0.03)
-        return (505 + (2.0625 - sw) * SRC_PPM, a_) if a_ > 0 else (None, 0.0)
+        sw = u - 7.04                                                # crib wall + east strip: art at FULL opacity everywhere
+        if sw < 0.6375: return 505 - sw * SRC_PPM, 1.0             # deer + palms; the block's right edge is the window inside corner
+        t = (sw - 0.6375) * SRC_PPM; m = t % 1580.0                  # artwork wrap seam x 0|2880, then the mango + bamboo grove
+        return (2880 - m if m <= 790 else 2090 + (m - 790)), 1.0     # reflected about the bamboo (x 2880) and the mango edge (x 2090)
     ya, yb = max(0, top_row), min(H, top_row + hS)
     # fern foreground for the landscape spans: the artwork's own fern strip (z < 1.135, under the elephants' feet, x 1100..2000),
     # reflected-tiled, blended in over 25 mm so the spans land on the cap with the same foreground as the art
@@ -118,12 +116,6 @@ def main(src, out):
         if sx is None: canvas[ya:yb, cx] = band_col; continue
         col = Sr[ya - top_row:yb - top_row, int(round(sx * k)) % wS]
         canvas[ya:yb, cx] = col * a_ + band_col * (1 - a_)
-    # the banyan canopy reaches over the deer (x > 280, z > 2.40): it belongs to the hero wall, so here it dissolves into the sky
-    def ss(x, e0, e1): t = np.clip((x - e0) / (e1 - e0), 0, 1); return t * t * (3 - 2 * t)
-    ca, cb = int(round((7.04 + 2.0325) * PX)), int(round((7.04 + 2.70 - 280 / SRC_PPM) * PX)); rz = zrow(2.40)
-    zz = Z1 - (np.arange(rz) + 0.5) / PX; srcx = (2.70 - ((np.arange(ca, cb) + 0.5) / PX - 7.04)) * SRC_PPM
-    A = (ss(zz, 2.40, 2.53)[:, None] * ss(srcx, 280, 350)[None, :])[..., None]
-    canvas[:rz, ca:cb] = canvas[:rz, ca:cb] * (1 - A) + band0[:rz, ca:cb] * A
     # seam tone match: at each seam the per-row colour step (median of 40 px each side, clamped, smoothed in z) is spread as a linear ramp over
     # `span` m on one side, so skies, hills and ground meet without a visible step
     def tone_match(u_seam, side, span):
@@ -135,8 +127,7 @@ def main(src, out):
         for i in range(n):
             w_ = 1 - i / n; x = c - 1 - i if side < 0 else c + i
             canvas[:, x] += d * w_
-    tone_match(7.04 + 2.0625, -1, 0.60)            # landscape span (lower chain u) toward the deer block
-    tone_match(7.04 + 2.70, +1, 0.35)             # artwork wrap seam x 0|2880 on the crib wall
+    tone_match(7.04 + 0.6375, +1, 0.35)           # artwork wrap seam x 0|2880 on the crib wall
     tone_match(3.577, -1, 0.35)                   # artwork wrap seam over the bath door
     # no fade at the bottom: the ground band runs at full strength down onto the cap rail
     lo = rng.normal(0, 1, (H // 48 + 2, W // 48 + 2)).astype(np.float32); lo = np.array(Image.fromarray(lo).resize((W, H), Image.BICUBIC))

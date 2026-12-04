@@ -383,4 +383,4 @@ def blockprint(out, n=1024):
 
 if __name__ == '__main__':
     od = sys.argv[1] if len(sys.argv) > 1 else os.path.dirname(os.path.abspath(__file__))
-    rug(os.path.join(od, 'v8_nursery_rug.png'), 2.95, 2.30)      # (blockprint() kept for reference; the client removed the printed ottoman)
+    rug(os.path.join(od, 'v8_nursery_rug.png'), 2.95, 2.30); blockprint(os.path.join(od, 'v8_nursery_blockprint.png'))   # print: one daybed cushion only
