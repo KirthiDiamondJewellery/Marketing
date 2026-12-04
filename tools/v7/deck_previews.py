@@ -14,8 +14,8 @@ WB_DAY, WB_DUSK = 5000.0, 3500.0   # STYLE.md @380a094: daylight-lit views 5000 
 VIEWS = {   # name: (eye, target, lens[, shift_y])  - eye 1.45-1.6 m, 24-28 mm, level-ish
     'deck_bar_hero': ((4.55, -5.92, 1.50), (6.00, -1.87, 0.89), 26),          # the whole L, all stools + feet, foot rail, floor, slat head / soffit; clear foreground
     'deck_bar_hero_dusk': ((4.55, -5.92, 1.50), (6.00, -1.87, 0.95), 26),     # a little more sky / river bend top right
-    'deck_bar': ((4.85, -3.80, 1.50), (5.35, -1.00, 1.58), 28),                # tilted up: no stool pad at the bottom edge
-    'deck_bar_dusk': ((4.60, -3.90, 1.50), (6.60, -1.20, 1.62), 24),          # the lit backbar + return, the dusk sky over the east parapet
+    'deck_bar': ((4.85, -3.80, 1.50), (5.00, -1.00, 1.58), 28),                # tilted up: no stool pad at the bottom edge
+    'deck_bar_dusk': ((4.60, -3.90, 1.50), (6.30, -1.05, 1.62), 24),          # the lit backbar + return, the dusk sky over the east parapet
     'deck_bar_seat': ((5.40, -2.60, 1.45), (12.0, -3.0, 1.50), 24),          # counter <= ~10 % of the frame
     'deck_from_living': ((3.45, 2.05, 1.50), (3.45, -4.5, 1.10), 24),
     'deck_outward': ((6.15, -4.65, 1.55), (1.70, -4.10, 0.70), 24),           # from the column side: the whole group (jhoola, both chairs, table) with the planter + river on the left

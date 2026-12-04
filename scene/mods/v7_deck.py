@@ -880,10 +880,10 @@ def column_jasmine():
             side = Vector((1, 0, 0)) if ax == 'x' else Vector((0, 1, 0))
             for p in pts[1:]:
                 p = Vector(p); dens = 1.0 - 0.4 * (p.z / 2.6)
-                for sg in (-1, 1):
-                    if rng.random() > dens + 0.25: continue
-                    axv = (side * sg * rng.uniform(0.5, 1.0) + n * rng.uniform(0.35, 0.7) + Vector((0, 0, rng.uniform(-0.3, 0.5)))).normalized()
-                    lb.leaf(p + n * 0.004, axv, n, rng.uniform(0.04, 0.065), 0.024, leaf, fold=0.2, bend=0.05)
+                for sg in (-1, 1, -1, 1):                  # two leaf pairs per node: a full, glossy climber
+                    if rng.random() > dens + 0.35: continue
+                    axv = (side * sg * rng.uniform(0.5, 1.0) + n * rng.uniform(0.35, 0.7) + Vector((0, 0, rng.uniform(-0.4, 0.6)))).normalized()
+                    lb.leaf(p + n * 0.004 + Vector((0, 0, rng.uniform(-0.02, 0.02))), axv, n, rng.uniform(0.05, 0.08), 0.03, leaf, fold=0.2, bend=0.05)
                 if p.z > 1.0 and rng.random() < 0.3:
                     c = p + n * 0.03 + side * rng.uniform(-0.03, 0.03)
                     for q in range(5):
