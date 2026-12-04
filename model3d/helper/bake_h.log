@@ -1,0 +1,3 @@
+[  440.0s]   maids_room: exported room_maids_room.glb 0.60 MB, 23043 tris {'ceiling': 283, 'floor': 2, 'furn': 19602, 'wall': 3156}, export 2s, ROOM TOTAL 439s
+[  927.1s]   passage_linen: exported room_passage_linen.glb 0.35 MB, 8914 tris {'ceiling': 248, 'floor': 110, 'furn': 5591, 'wall': 2965}, export 2s, ROOM TOTAL 487s
+[ 1234.2s]   utility_drying: exported room_utility_drying.glb 0.34 MB, 9389 tris {'ceiling': 201, 'floor': 110, 'furn': 3079, 'glass': 8, 'wall': 5991}, export 1s, ROOM TOTAL 307s
