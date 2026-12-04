@@ -84,20 +84,31 @@ def teak():
     m = bpy.data.materials.new(n); nt, N, L = _nodes(m)
     out = N('ShaderNodeOutputMaterial'); bs = N('ShaderNodeBsdfPrincipled'); L(bs.outputs[0], out.inputs[0])
     p, rnd = _board_coords(N, L)
-    st = N('ShaderNodeVectorMath'); st.operation = 'MULTIPLY'; st.inputs[1].default_value = (1.0, 1.0, 0.07); L(p, st.inputs[0])
-    wv = N('ShaderNodeTexWave'); wv.wave_type = 'BANDS'; wv.bands_direction = 'X'; wv.wave_profile = 'SIN'
-    wv.inputs['Scale'].default_value = 14.0; wv.inputs['Distortion'].default_value = 2.2; wv.inputs['Detail'].default_value = 3.0
-    wv.inputs['Detail Scale'].default_value = 1.2; L(st.outputs[0], wv.inputs['Vector'])
-    st2 = N('ShaderNodeVectorMath'); st2.operation = 'MULTIPLY'; st2.inputs[1].default_value = (1.0, 1.0, 0.03); L(p, st2.inputs[0])
-    fn = N('ShaderNodeTexNoise'); fn.inputs['Scale'].default_value = 260.0; fn.inputs['Detail'].default_value = 2.0; L(st2.outputs[0], fn.inputs['Vector'])
+    def vmul(v, k):
+        n_ = N('ShaderNodeVectorMath'); n_.operation = 'MULTIPLY'; n_.inputs[1].default_value = k; L(v, n_.inputs[0]); return n_.outputs[0]
+    # low-frequency warp so the grain wanders like sawn timber, never ruler-straight
+    wn = N('ShaderNodeTexNoise'); wn.inputs['Scale'].default_value = 3.5; wn.inputs['Detail'].default_value = 2.0; L(vmul(p, (1.0, 1.0, 0.15)), wn.inputs['Vector'])
+    wsub = N('ShaderNodeVectorMath'); wsub.operation = 'SUBTRACT'; L(wn.outputs['Color'], wsub.inputs[0]); wsub.inputs[1].default_value = (0.5, 0.5, 0.5)
+    p2n = N('ShaderNodeVectorMath'); p2n.operation = 'ADD'; L(p, p2n.inputs[0]); L(vmul(wsub.outputs[0], (0.045, 0.045, 0.0)), p2n.inputs[1]); p2 = p2n.outputs[0]
+    # thin, wandering dark grain lines: two distorted wave sets sharpened with a high power (lines, not stripes)
+    def lines(scale, dist, pw, ofs):
+        w_ = N('ShaderNodeTexWave'); w_.wave_type = 'BANDS'; w_.bands_direction = 'X'; w_.wave_profile = 'SIN'
+        w_.inputs['Scale'].default_value = scale; w_.inputs['Distortion'].default_value = dist; w_.inputs['Detail'].default_value = 3.0
+        w_.inputs['Detail Scale'].default_value = 1.5; w_.inputs['Phase Offset'].default_value = ofs; L(vmul(p2, (1.0, 1.0, 0.04)), w_.inputs['Vector'])
+        return _math(N, L, 'POWER', w_.outputs['Fac'], pw)
+    gl = _math(N, L, 'ADD', _math(N, L, 'MULTIPLY', lines(6.0, 7.0, 9.0, 0.0), 0.75), _math(N, L, 'MULTIPLY', lines(15.0, 5.0, 14.0, 2.1), 0.45))
+    sk = N('ShaderNodeTexNoise'); sk.inputs['Scale'].default_value = 7.0; sk.inputs['Detail'].default_value = 4.0
+    sk.inputs['Roughness'].default_value = 0.5; L(vmul(p2, (1.0, 1.0, 0.06)), sk.inputs['Vector'])           # soft tonal streaks
+    fn = N('ShaderNodeTexNoise'); fn.inputs['Scale'].default_value = 520.0; fn.inputs['Detail'].default_value = 1.0; L(vmul(p, (1.0, 1.0, 0.01)), fn.inputs['Vector'])
     bn = N('ShaderNodeTexNoise'); bn.inputs['Scale'].default_value = 1.6; bn.inputs['Detail'].default_value = 1.0; L(p, bn.inputs['Vector'])
     wr = N('ShaderNodeValToRGB'); r = wr.color_ramp; r.interpolation = 'EASE'
-    r.elements[0].position = 0.0; r.elements[0].color = (*_lin('#5a371b'), 1)
-    r.elements[1].position = 0.55; r.elements[1].color = (*_lin('#7a4e2a'), 1)
-    e = r.elements.new(0.85); e.color = (*_lin('#8a5a30'), 1)
-    fine = _math(N, L, 'MULTIPLY', fn.outputs['Fac'], 0.35)
-    tot = _math(N, L, 'ADD', _math(N, L, 'MULTIPLY', wv.outputs['Fac'], 0.75), fine)
-    tot = _math(N, L, 'ADD', tot, _math(N, L, 'MULTIPLY', _math(N, L, 'SUBTRACT', bn.outputs['Fac'], 0.5), 0.5))
+    r.elements[0].position = 0.0; r.elements[0].color = (*_lin('#4e2f17'), 1)
+    r.elements[1].position = 0.42; r.elements[1].color = (*_lin('#74482a'), 1)
+    e = r.elements.new(0.78); e.color = (*_lin('#8a5a30'), 1)
+    fine = _math(N, L, 'MULTIPLY', _math(N, L, 'SUBTRACT', fn.outputs['Fac'], 0.5), 0.10)
+    tone = _math(N, L, 'ADD', _math(N, L, 'MULTIPLY', sk.outputs['Fac'], 0.55), 0.30)                         # ~0.47-0.85
+    tone = _math(N, L, 'ADD', tone, _math(N, L, 'MULTIPLY', _math(N, L, 'SUBTRACT', bn.outputs['Fac'], 0.5), 0.25))
+    tot = _math(N, L, 'SUBTRACT', _math(N, L, 'ADD', tone, fine), _math(N, L, 'MULTIPLY', gl, 0.33))
     L(tot, wr.inputs['Fac'])
     hs = N('ShaderNodeHueSaturation'); L(wr.outputs['Color'], hs.inputs['Color'])
     r2 = _math(N, L, 'FRACT', _math(N, L, 'MULTIPLY', rnd, 17.31))
@@ -113,7 +124,7 @@ def teak():
     rough = _math(N, L, 'ADD', rough, _math(N, L, 'MULTIPLY', _math(N, L, 'SUBTRACT', 1.0, ao.outputs['AO']), 0.08))
     L(_math(N, L, 'MINIMUM', rough, 0.62), bs.inputs['Roughness'])
     bp = N('ShaderNodeBump'); bp.inputs['Strength'].default_value = 0.08; bp.inputs['Distance'].default_value = 0.0004
-    L(_math(N, L, 'ADD', wv.outputs['Fac'], fine), bp.inputs['Height']); L(bp.outputs[0], bs.inputs['Normal'])
+    L(_math(N, L, 'SUBTRACT', fine, _math(N, L, 'MULTIPLY', gl, 0.3)), bp.inputs['Height']); L(bp.outputs[0], bs.inputs['Normal'])
     return m
 
 
