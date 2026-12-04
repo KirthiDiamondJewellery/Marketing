@@ -27,7 +27,7 @@
     2.6
    ],
    "to": [
-    -4.269,
+    -3.95,
     -1.143,
     2.753
    ],
@@ -59,7 +59,6 @@
   }
  ],
  "created": [
-  "v8_linen LED diffusers",
   "v8_linen Linen library (root)",
   "v8_linen books",
   "v8_linen carcass",
@@ -79,19 +78,10 @@
   "v8_linen passage skirting",
   "v8_linen shelf LED 0-0",
   "v8_linen shelf LED 0-1",
-  "v8_linen shelf LED 0-2",
-  "v8_linen shelf LED 1-0",
-  "v8_linen shelf LED 1-1",
-  "v8_linen shelf LED 1-2",
   "v8_linen shelf LED 2-0",
   "v8_linen shelf LED 2-1",
-  "v8_linen shelf LED 2-2",
-  "v8_linen shelf LED 3-0",
-  "v8_linen shelf LED 3-1",
-  "v8_linen shelf LED 3-2",
   "v8_linen shelf LED 4-0",
   "v8_linen shelf LED 4-1",
-  "v8_linen shelf LED 4-2",
   "v8_linen shelf decor"
  ],
  "warnings": [
@@ -118,8 +108,8 @@
  "ladder_lean_deg": 8.0,
  "walkway_m": 1.01,
  "ladder_y": [
-  -0.847,
-  -0.413
+  -0.808,
+  -0.434
  ],
  "sconce": {
   "x": -3.647,
@@ -130,11 +120,11 @@
   "intersections": [],
   "floating": [],
   "supports": {
-   "v8_linen carcass": 116,
-   "v8_linen folded linens": 30,
-   "v8_linen books": 11,
+   "v8_linen carcass": 90,
+   "v8_linen folded linens": 35,
+   "v8_linen books": 9,
    "Floor Passage & Linen": 6
   },
-  "placed_items": 163
+  "placed_items": 140
  }
 }
