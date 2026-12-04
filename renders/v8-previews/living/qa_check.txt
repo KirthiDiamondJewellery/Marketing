@@ -1,0 +1,36 @@
+00:00.334  blend            | Read blend: "/root/w/out/v8_living_out.blend"
+== bounds / support
+v8_living Sofa                                       x 3.440..4.439  y 0.936..2.983  z 0.0000..0.886
+v8_living Antique sandook (carved teak chest)        x 2.481..3.079  y 1.462..2.498  z 0.0009..0.422
+v8_living Lounge chair (teak + cane)                 x 1.338..2.617  y 0.530..1.709  z 0.0000..1.029
+Living – Urli #17                                    x 2.629..2.931  y 1.829..2.131  z 0.4205..0.507
+Living – Plant #22                                   x 3.842..4.438  y 0.424..0.976  z 0.0000..1.270
+Living – Round table #19                             x 1.117..1.542  y 1.338..1.763  z 0.0000..0.550
+Living – Table lamp #20                              x 1.152..1.508  y 1.372..1.728  z 0.5505..1.071
+Living – Floor lamp #21                              x 1.038..1.502  y 0.568..1.032  z 0.0000..1.620
+Living – Round table #15                             x 2.508..2.812  y 0.708..1.012  z 0.0000..0.520
+Living – Rug #11                                     x 1.843..3.837  y 0.525..3.215  z 0.0040..0.018
+Living – Armchair #13                                x 1.522..2.286  y 1.687..2.433  z 0.0000..0.758
+Living – Pouf #23                                    x 2.575..3.025  y 2.514..2.966  z 0.0000..0.391
+Living – Pouf #24                                    x 2.674..3.046  y 1.065..1.435  z 0.0000..0.391
+== intersections (mine vs walls/openings/other furniture/mine)
+== floating (bottom vs floor 0 or the surface directly below)
+  v8_living Sofa: on floor (zmin 0.0000)
+  v8_living Antique sandook (carved teak chest): on floor (zmin 0.0009)
+  v8_living Lounge chair (teak + cane): on floor (zmin 0.0000)
+  Living – Urli #17: zmin 0.4205, gap to support below 0.0020000040531158447  OK
+  Living – Plant #22: on floor (zmin 0.0000)
+  Living – Round table #19: on floor (zmin 0.0000)
+  Living – Table lamp #20: zmin 0.5505, gap to support below -0.0  OK
+  Living – Floor lamp #21: on floor (zmin 0.0000)
+  Living – Round table #15: on floor (zmin 0.0000)
+  Living – Rug #11: on floor (zmin 0.0040)
+  Living – Armchair #13: on floor (zmin 0.0000)
+  Living – Pouf #23: on floor (zmin 0.0000)
+  Living – Pouf #24: on floor (zmin 0.0000)
+== clearances (footprints of all furniture in the room, ignoring rugs)
+  walkway along slider (x1.03..3.0, y-0.38..0.52): ['Living – Curtains #26']
+  open slider half approach (x3.0..4.44, y-0.49..0.45): ['Living – Plant #22', 'Living – Curtains #26']
+  Bed 3 door approach (x3.5..4.49, y3.06..3.98): clear
+  corridor north (x1.03..4.49, y3.06..4.0): ['Foyer – Plant #9']
+RESULT PASS

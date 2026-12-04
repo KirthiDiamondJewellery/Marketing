@@ -1,0 +1,42 @@
+"""Preview stills for v8_living:  python3 v8_living_preview.py in.blend outdir [spp] [view ...]
+Cycles CPU, 1280x800, OIDN denoise, the blend's own colour management. Views are defined below (camera at eye height unless noted)."""
+import bpy, sys, os, math
+from mathutils import Vector
+a = sys.argv[1:]; blend, out = a[0], a[1]; spp = int(a[2]) if len(a) > 2 else 64; want = a[3:]
+os.makedirs(out, exist_ok=True); bpy.ops.wm.open_mainfile(filepath=os.path.abspath(blend)); sc = bpy.context.scene
+V = {   # name: (camera xy, look-at xy, lens mm, shift_y). Eye height 1.5 m, level camera (straight verticals), framing by lens shift.
+    'top':          ((2.76, 1.76), (2.76, 1.7601), 'ORTHO', 0.0),
+    'from_foyer':   ((2.25, 4.75), (3.20, 1.20), 24, -0.16),
+    'from_dining':  ((0.15, 2.95), (4.00, 1.25), 26, -0.17),
+    'sofa':         ((1.55, 1.45), (4.30, 2.05), 28, -0.20),
+    'antique_chest':((1.55, 3.80), (3.00, 1.70), 28, -0.30),
+    'lounge_chair': ((3.30, 2.60), (1.60, 0.95), 24, -0.25),
+    'slider_plant': ((2.30, 3.70), (3.90, -0.40), 24, -0.14),
+    'door_lamp':    ((1.45, 1.35), (4.45, 3.45), 26, -0.12),
+}
+EYE = 1.5
+c = sc.cycles; sc.render.engine = 'CYCLES'; c.device = 'CPU'; c.samples = spp; c.use_adaptive_sampling = True; c.adaptive_threshold = 0.02
+c.use_denoising = True
+try: c.denoiser = 'OPENIMAGEDENOISE'
+except Exception: pass
+c.max_bounces = 8; c.diffuse_bounces = 4; c.glossy_bounces = 4; c.transparent_max_bounces = 12; c.sample_clamp_indirect = 10
+sc.render.resolution_x, sc.render.resolution_y, sc.render.resolution_percentage = 1280, 800, 100
+sc.render.image_settings.file_format = 'JPEG'; sc.render.image_settings.quality = 90; sc.render.use_persistent_data = True
+ceil = bpy.data.objects.get('Ceilings')
+if ceil: ceil.hide_render = False
+cam = bpy.data.objects.new('v8_preview_cam', bpy.data.cameras.new('v8_preview_cam')); sc.collection.objects.link(cam); sc.camera = cam
+cam.data.sensor_width = 36; cam.data.clip_start = 0.05
+hide_top = [o for o in bpy.data.objects if o.name.startswith(('Living – Ceiling pendant', 'Living – track', 'Ceilings'))]
+for name, (xy, txy, lens, shift) in V.items():
+    if name == 'top': loc, tgt = (xy[0], xy[1], 2.62), (txy[0], txy[1], 0.0)
+    else: loc, tgt = (xy[0], xy[1], EYE), (txy[0], txy[1], EYE)
+    if want and name not in want: continue
+    for o in hide_top:
+        for ch in [o] + list(o.children_recursive): ch.hide_render = (name == 'top') or (ch.name == 'Ceilings' and False)
+    if name == 'top':
+        cam.data.type = 'ORTHO'; cam.data.ortho_scale = 5.0; cam.data.clip_start = 0.05
+    else:
+        cam.data.type = 'PERSP'; cam.data.lens = lens; cam.data.sensor_fit = 'HORIZONTAL'
+    cam.data.shift_y = shift
+    cam.location = loc; cam.rotation_euler = (Vector(tgt) - Vector(loc)).to_track_quat('-Z', 'Y').to_euler()
+    sc.render.filepath = os.path.join(out, f'{name}.jpg'); bpy.ops.render.render(write_still=True); print('wrote', sc.render.filepath, flush=True)

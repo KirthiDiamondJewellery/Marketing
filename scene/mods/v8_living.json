@@ -1,0 +1,199 @@
+{
+ "package": "living",
+ "scope": "Living room x 1.03..4.49, y -0.49..4.02 (furnishings only)",
+ "removed": [
+  {
+   "name": "Living – Sofa #12",
+   "why": "replaced by cream boucle sofa (client)"
+  },
+  {
+   "name": "Living – Round table #16",
+   "why": "replaced by antique carved teak sandook (audit #22)"
+  },
+  {
+   "name": "Living – Armchair #14",
+   "why": "replaced by teak + cane lounge chair (audit #24, no leather)"
+  },
+  {
+   "name": "Living – Round table #18",
+   "why": "redundant low brass table next to the new coffee chest; it stood in the walkway along the slider"
+  }
+ ],
+ "moved": [
+  {
+   "name": "Living – Urli #17",
+   "from_": [
+    2.755,
+    1.362,
+    0.38
+   ],
+   "to": [
+    2.78,
+    1.98,
+    0.42
+   ],
+   "lights": [],
+   "why": "onto the sandook top (its table was replaced)"
+  },
+  {
+   "name": "Living – Plant #22",
+   "from_": [
+    4.237,
+    -0.305,
+    0.0
+   ],
+   "to": [
+    4.14,
+    0.7,
+    0.0
+   ],
+   "lights": [],
+   "why": "off the open slider track / curtain / brick (audit #20), scaled x0.8, turned 90 deg"
+  },
+  {
+   "name": "Living – Round table #19",
+   "from_": [
+    4.022,
+    0.081,
+    0.0
+   ],
+   "to": [
+    1.33,
+    1.55,
+    0.0
+   ],
+   "lights": [],
+   "why": "cleared from the open slider half; now between the two chairs"
+  },
+  {
+   "name": "Living – Table lamp #20",
+   "from_": [
+    4.022,
+    0.081,
+    0.55
+   ],
+   "to": [
+    1.33,
+    1.55,
+    0.551
+   ],
+   "lights": [
+    "Lamp 2"
+   ],
+   "why": "with its side table"
+  },
+  {
+   "name": "Living – Floor lamp #21",
+   "from_": [
+    4.237,
+    2.906,
+    0.0
+   ],
+   "to": [
+    1.27,
+    0.8,
+    0.0
+   ],
+   "lights": [
+    "Lamp 3"
+   ],
+   "why": "shade overlapped the Bedroom 3 door jamb (audit #29); now a reading lamp behind the lounge chair"
+  },
+  {
+   "name": "Living – Round table #15",
+   "from_": [
+    1.836,
+    1.271,
+    0.0
+   ],
+   "to": [
+    2.66,
+    0.86,
+    0.0
+   ],
+   "lights": [],
+   "why": "side table for the lounge chair"
+  },
+  {
+   "name": "Living – Rug #11",
+   "from_": [
+    2.567,
+    1.362,
+    0.004
+   ],
+   "to": [
+    2.84,
+    1.87,
+    0.004
+   ],
+   "lights": [],
+   "why": "re-centred under the new seating group"
+  },
+  {
+   "name": "Living – Armchair #13",
+   "from_": [
+    1.895,
+    1.937,
+    0.0
+   ],
+   "to": [
+    1.904,
+    2.06,
+    0.0
+   ],
+   "lights": [],
+   "why": "nudged north to make room for the lounge chair"
+  },
+  {
+   "name": "Living – Pouf #23",
+   "from_": [
+    3.0,
+    2.349,
+    0.0
+   ],
+   "to": [
+    2.8,
+    2.74,
+    0.0
+   ],
+   "lights": [],
+   "why": "cleared from the new chest"
+  },
+  {
+   "name": "Living – Pouf #24",
+   "from_": [
+    2.2,
+    2.449,
+    0.0
+   ],
+   "to": [
+    2.86,
+    1.25,
+    0.0
+   ],
+   "lights": [],
+   "why": "cleared from Armchair #13 (audit #41)"
+  }
+ ],
+ "created": [
+  "v8_living Sofa",
+  "v8_living Sofa_fringe",
+  "v8_living Sofa_plinth",
+  "v8_living Sofa_scatter0",
+  "v8_living Sofa_scatter1",
+  "v8_living Sofa_scatter2",
+  "v8_living Sofa_throw",
+  "v8_living Sofa_upholstery",
+  "v8_living Antique sandook (carved teak chest)",
+  "v8_living Antique sandook_brass",
+  "v8_living Antique sandook_teak",
+  "v8_living Lounge chair (teak + cane)",
+  "v8_living Lounge chair (teak + cane)_cane",
+  "v8_living Lounge chair (teak + cane)_cushion",
+  "v8_living Lounge chair (teak + cane)_wood",
+  "v8_living Lounge chair_lumbar"
+ ],
+ "notes": [
+  "old sofa Living – Sofa #12 bounds [3.53, 0.4, 0.0]..[4.46, 2.73, 0.88]"
+ ]
+}
