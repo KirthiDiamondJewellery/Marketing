@@ -1,0 +1,22 @@
+HIGGSFIELD SETTINGS
+Model: Seedance (latest)   Mode: Video edit (video-to-video)
+Inputs: Seedance-v5-clip-1.mp4, then clips 2, 3 and 4 (same prompt each time)
+Duration: match input   Aspect: 16:9   Resolution: 1080p (4K if credits allow)
+Keep "preserve motion / structure" as high as the tool allows.
+
+PROMPT
+Ultra-realistic architectural interior film of a real, lived-in Indian apartment with a rustic, warm, slightly bohemian character - calm and uncluttered, never sleek-modern. Keep the exact camera path, room layout, walls, doors, windows and every piece of furniture where the source video shows it; only make materials, light and detail photographic.
+
+Materials everywhere: warm limewashed plaster walls with soft hand-trowelled texture, matte honey oak plank floors, aged unlacquered brass, reclaimed dark teak ceiling beams, terracotta, jute and cane, block-printed cotton. No chrome, no stainless steel, no gloss lacquer.
+Open living, dining and family space with no dividers between them.
+Living: exposed red-brick gallery wall with antique gilt frames, ivory sofa with mustard, olive and rust cushions, tan leather mid-century lounge chair, velvet poufs, jute rug, black track spotlights washing the brick.
+Dining: teak table with cane-back chairs, brass pendants, palm-leaf wallpaper, carved antique sideboard, teak beams overhead.
+Kitchen: warm walnut cabinets, glossy sage-green square zellige tiles with cream grout, honed Calacatta marble island with waterfall ends, aged brass taps and pulls, plaster hood, opal globe pendants, olive stools.
+Family lounge: tan leather sofa facing a red-brick TV wall, black ceiling fan, kilim rug, petrol and ochre accents.
+Master suite: carved antique teak king bed set in a terracotta arch niche, chik blinds, Jaipur rug, ceiling fan, an arched opening into a walk-in wardrobe with open timber rails, shelves and a terracotta bench.
+Deck: teak jhoola swing, lanterns, terracotta planters, lush plants, golden landscape beyond.
+
+Light: soft low golden late-afternoon sun through slim black steel-framed glass doors, long warm light patches on the oak floor, warm 2700K lamp glow, gentle soft shadows, realistic reflections in glass, marble and brass, subtle fabric texture. Shot on a full-frame cinema camera, 18 mm lens, smooth gimbal at eye level, natural depth, true-to-life colour, Architectural Digest quality.
+
+NEGATIVE / AVOID
+cartoon, CGI look, plastic surfaces, chrome, stainless steel, warped or bending walls, flickering textures, morphing furniture, changing layout, added room dividers or screens, extra doors or windows, people, text, watermark, oversaturated colours

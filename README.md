@@ -12,3 +12,8 @@ Read `DESIGN.md` before changing anything.
 - `renders/` — finished walkthrough videos and stills
 
 Requirements: Python with the `bpy` pip module (Blender 5.x), ffmpeg, Node (for `model3d/tools`).
+
+## Viewing the 360° tour
+
+`tour/` is a self-contained web page (16 panoramas, 3072×1536 or larger). Browsers block local file loading, so serve it:
+`cd tour && python3 -m http.server 8000`, then open http://localhost:8000 (drag to look, tap the brass markers to move between rooms, map in the corner).
