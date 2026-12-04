@@ -13,6 +13,7 @@
   "V8_NO_ASSETS": "1"
  },
  "global_steps": [
+  "final_heads_sweep",
   "door_teak_retune",
   "finish_family_retune",
   "door_leaf_heights",
@@ -137,7 +138,8 @@
    "textures": [
     "teak_veneer"
    ],
-   "note": "needs the teak_veneer scan in <S>/assets/tex (not in the repo): fetched from Poly Haven (CC0) into the asset cache by the fetch_textures hook"
+   "note": "needs the teak_veneer scan in <S>/assets/tex (not in the repo): fetched from Poly Haven (CC0) into the asset cache by the fetch_textures hook; FINAL A2b rev 3 pinned @7795736 (orchestrator 21:32); bed axis -1.04",
+   "sha": "7795736"
   },
   {
    "module": "v8_walkin_pantry",

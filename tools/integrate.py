@@ -487,7 +487,24 @@ def step_door_leaf_heights(log):
     log(f"[global] door leaves: {len(rep['changed'])} stretched to their lining heads, {len(rep['skipped'])} skipped")
     return rep
 
-GLOBAL = {'door_teak_retune': step_door_teak_retune, 'finish_family_retune': step_finish_family_retune, 'lights_2700': step_lights_2700, 'door_leaf_heights': step_door_leaf_heights}
+SWEEP_PREFIXES = ('v8_wallfix ', 'v8_walkin_a2 ', 'Door ')      # wallfix doors, A2b master-bath door, pantry-rebuilt utility door
+
+
+def step_final_heads_sweep(log):
+    """orchestrator (21:32): order wallfix -> A2b -> FINAL heads_to_linings sweep. Re-runs v8_wallfix.heads_to_linings (the staged module,
+    unedited) over every door lining family, whichever package (re)built it, so no 2.10 / 2.30 soffit face is left inside a lining."""
+    bpy = _bpy(); mods = os.path.join(WORKDIR, 'stage', 'scene', 'mods'); tools_ = os.path.join(WORKDIR, 'stage', 'scene', 'tools')
+    for p_ in (tools_, mods):
+        if p_ not in sys.path: sys.path.insert(0, p_)
+    import v8_wallfix as WF
+    w = bpy.data.objects.get('Walls'); rep = {}
+    for pf in SWEEP_PREFIXES:
+        try: rep[pf] = WF.heads_to_linings(WF.WallIndex(w) if w else None, prefix=pf)
+        except Exception as e: rep[pf] = 'error ' + repr(e)[:160]
+        log(f'[global] final heads_to_linings sweep {pf!r}: {rep[pf]} soffit faces removed')
+    bpy.context.view_layer.update(); return rep
+
+GLOBAL = {'door_teak_retune': step_door_teak_retune, 'finish_family_retune': step_finish_family_retune, 'lights_2700': step_lights_2700, 'door_leaf_heights': step_door_leaf_heights, 'final_heads_sweep': step_final_heads_sweep}
 
 
 # ============================================================================================ 3. main
