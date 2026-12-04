@@ -96,3 +96,83 @@ Then send W a message with your branch name and the content of `frames.json`.
   ```bash
   ffprobe -v error -count_frames -select_streams v:0 -show_entries stream=nb_read_frames -of csv=p=0 renders/v8-segments/seg_kKK.mp4
   ```
+
+---
+
+# GLB worker brief: per-room light-baked models for the 3D viewer
+
+You bake one group of rooms for the phone 3D viewer (`model3d/site`). There are 6 GLB workers, g00 to g05. Helper W merges the results and republishes the viewer.
+
+## Inputs from the orchestrator
+
+| Input | Value |
+|---|---|
+| Your index | `NN` (00-05) |
+| Your output branch | `apartment-13c-glb-gNN` |
+
+Push to that branch only. No blend, no work/ or cache/ files in git.
+
+## Room groups
+
+The groups are balanced by estimated bake time (measured kitchen 26.6 min at 96 samples / scale 1.0 on 4 CPUs). Each group is estimated at about 0.94 h of baking, plus about 3 min of scene preparation.
+
+| Worker | `--rooms` |
+|---|---|
+| g00 | `master_bedroom,foyer` |
+| g01 | `bedroom_1,passage_linen,utility_drying,maids_bathroom` (the nursery, with small rooms only) |
+| g02 | `kitchen,living,maids_room,bathroom_1` |
+| g03 | `bedroom_2,dining,west_balcony,master_balcony` |
+| g04 | `deck_terrace_garden,family_lounge,bathroom_3,bathroom_2` |
+| g05 | `wet_kitchen,bedroom_3,master_bathroom,powder_room` |
+
+## 1. Set up (before the freeze)
+
+Same as section 1 of the render brief: `bpy`, a checkout of `apartment-13c-helper-w`, and `python3.13 tools/walk_v8.py info`. Then:
+
+```bash
+(cd model3d/tools && npm ci)        # gltf-transform quantize (KHR_mesh_quantization)
+```
+
+Send the orchestrator: `gNN ready <room ids>`.
+
+## 2. Wait for `GO <sha256>`, then fetch the blend
+
+Do section 2 of the render brief. The sha256 printed by `sha256sum -c` must equal the one in the GO message.
+
+## 3. Bake
+
+```bash
+export BLEND=~/w/out/v8.blend
+python3.13 tools/export_glb_v8.py --rooms <your ids> --samples 96 --scale 1.0 --force \
+        --site ~/w/glb/site --work ~/w/glb/work --skip-extras > ~/w/glb/bake.log 2>&1
+```
+
+- `tools/export_glb_v8.py` runs the unchanged `model3d/bake3d.py` on the shared blend.
+- It uses its own prep cache (`model3d/cache_v8`, built on the first run, about 2.5 min) and the camera grade of `v8.blend`.
+- Run it under a harness-tracked background task.
+- The log prints `ROOM TOTAL` per room. A rerun with `--force-older-than <file>` resumes after a crash.
+
+## 4. Deliver
+
+```bash
+git checkout -B apartment-13c-glb-gNN origin/apartment-13c-helper-w
+mkdir -p model3d/site-glb/gNN
+cp ~/w/glb/site/room_*.glb model3d/site-glb/gNN/
+cp ~/w/glb/site/manifest.json model3d/site-glb/gNN/manifest_gNN.json
+cp ~/w/glb/work/atlas_*.jpg model3d/site-glb/gNN/ 2>/dev/null || true
+git add model3d/site-glb/gNN && git commit -m "v8 GLB group gNN: <room ids>"
+git push -u origin apartment-13c-glb-gNN
+```
+
+End the commit message with your session's attribution trailer. Then send:
+- `gNN done <files> <sha256>` on success;
+- `gNN FAILED <reason>` on failure, with the last 20 lines of `bake.log`.
+
+## Checks before you push
+
+- [ ] One `room_<id>.glb` per room in your group.
+- [ ] Each GLB is between 0.3 and 6 MB.
+- [ ] `bake.log` shows `ROOM TOTAL` for every room and no Traceback.
+- [ ] `manifest_gNN.json` lists exactly your rooms.
+
+W merges the six `manifest_gNN.json` files into `model3d/site/manifest.json`, copies the GLBs into `model3d/site/`, and republishes the viewer.
