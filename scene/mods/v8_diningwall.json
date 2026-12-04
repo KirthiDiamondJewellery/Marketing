@@ -1,17 +1,22 @@
 {
  "package": "v8_diningwall",
- "round": 6,
+ "round": 7,
  "option": "B (client choice): teal limewash + reeded teak pilasters, run to the family-lounge brick TV wall",
  "render_grade": {
   "lamps": "2700 K blackbody (preview)",
   "world_fill": "x0.5 (preview)",
   "sun_angle_deg": 3,
-  "WB_per_camera": {
-   "wall_overview": 5000,
-   "door_skirting": 5000,
-   "brick_return": 5000,
-   "others": 3500
-  }
+  "WB_all_views_K": 3500,
+  "EV": {
+   "wall_overview": 0.3,
+   "door_skirting": 0.3,
+   "brick_return": 1.0,
+   "door_head_junction": 0.5
+  },
+  "preview_only_hidden": {
+   "brick_return": "potted_plant_01_*.009 (family package)"
+  },
+  "note": "teal-wall views kept at 3500 K: at 3800 K the teal drops to h159-164 (below 165); 3800 K variants kept locally"
  },
  "teal_albedo": {
   "material": "Peacock teal limewash",
@@ -69,6 +74,8 @@
   "MATERIAL OVERRIDE (object-linked, keep): dining pendant bulbs -> 2700 K blackbody 2.2, cone linings -> warm opal: Dining – Pendant lamp #38 bulb, Dining – Pendant lamp #38 cone, Dining – Pendant lamp #39 bulb, Dining – Pendant lamp #39 cone, Dining – Pendant lamp #40 bulb, Dining – Pendant lamp #40 cone",
   "MATERIAL OVERRIDE (object-linked, keep): Dining – Candle #37 candle, Dining – Table lamp #43 base, Dining – Table lamp #44 base, Dining – Vase #36 vase -> burnt-orange glaze / teal glass",
   "MATERIAL OVERRIDE (object-linked, keep): Dining – Table lamp #43 shade, Dining – Table lamp #44 shade -> warm linen #efe4cf, translucent",
+  "sideboard lamps: v8_diningwall lamp diffuser 43, Lamp 7 x0.6 2700 K, v8_diningwall lamp diffuser 44, Lamp 8 x0.6 2700 K",
+  "MATERIAL OVERRIDE (object-linked, keep): pendant cones -> translucent linen + opal diffuser discs: Dining – Pendant lamp #38 cone, Dining – Pendant lamp #39 cone, Dining – Pendant lamp #40 cone",
   "Baths filament: emission -> blackbody 2700 K (feeds Emission Color), strength 25 -> 1.2",
   "Powder Room – glass pendant 0 lamp: 2700 K, 2.5 W",
   "Powder Room – glass pendant 1 lamp: 2700 K, 2.5 W"
@@ -81,6 +88,7 @@
   "Walls family-lounge west face + Passage arch wall lounge face: material -> 'v8_diningwall peacock-teal limewash' (no geometry change)"
  ],
  "moved": [
+  "sideboard group +0.20 m in y (console y 0.505->0.705): Dining – Console #41, Dining – Mirror #42, Dining – Table lamp #43, Dining – Table lamp #44, Dining – Urli #45, Lamp 7, Lamp 8",
   "Dining – Mandir #46: ritual pieces kept and moved onto the new mandir ledge: Dining – Mandir #46 diya, Dining – Mandir #46 flame, Dining – Mandir #46 idol, Dining – Mandir #46 idol plinth, Dining – Mandir #46 marigold, Dining – Mandir #46 marigold.001, Dining – Mandir #46 marigold.002, Dining – Mandir #46 marigold.003, Dining – Mandir #46 marigold.004, Dining – Mandir #46 marigold.005, Dining – Mandir #46 marigold.006, Dining – Mandir #46 marigold.007, Dining – Mandir #46 marigold.008, Dining – Mandir #46 marigold.009, Dining – Mandir #46 marigold.010, Dining – Mandir #46 marigold.011, Dining – Mandir #46 marigold.012, Dining – Mandir #46 marigold.013, Dining – Mandir #46 marigold.014",
   "Dining – Chair #33: root y 2.606 -> 2.721 (dy +0.115; arms now 2 cm clear of the table top)",
   "Dining – Chair #34: root y 0.017 -> -0.098 (dy -0.115; arms now 2 cm clear of the table top)",
@@ -156,7 +164,12 @@
   "v8_diningwall cabinet brass surahi",
   "v8_diningwall cabinet valance",
   "v8_diningwall cabinet strip crown",
-  "v8_diningwall cabinet strip under shelf"
+  "v8_diningwall cabinet strip under shelf",
+  "v8_diningwall lamp diffuser 43",
+  "v8_diningwall lamp diffuser 44",
+  "v8_diningwall pendant diffuser 38",
+  "v8_diningwall pendant diffuser 39",
+  "v8_diningwall pendant diffuser 40"
  ],
  "created_materials": [
   "Antique brass",
@@ -173,7 +186,8 @@
   "r1 palm wallpaper removed; r2 skirting, walkway, rug; r3 colour direction; r4 paint edges",
   "r5 (client: option B): flat wall, nothing recessed (only the palm-wallpaper faces are removed from Walls); teal over the door head to the kitchen-arch corner; tall surface-mounted arched teak vitrine to the wall plate (glazed display bay + closed cupboard + crown); two reeded wall-plate-teak pilasters (43 mm proud, two-tier capital) framing the passage arch; teal run extended along the family-lounge west wall to the brick TV wall; option A deleted",
   "cane: this package adds NO cane / rattan / woven panels; the sideboard (Dining – Console #41) footprint and position never change (v8_cane runs after this package)",
-  "r6: one 'Peacock teal limewash' #196f74 on the whole run (hue spread 164-166 deg); carved old-teak mandir rebuilt (wall-plate teak) with 154 mm clear each side; vitrine valance + glass IOR 1.5 / rough 0.03; linen shades #efe4cf; pendants +15 cm, lighter antique brass; family skirting to the brick; v8_wallfix-safe door lookup; defensive apply"
+  "r6: one 'Peacock teal limewash' #196f74 on the whole run (hue spread 164-166 deg); carved old-teak mandir rebuilt (wall-plate teak) with 154 mm clear each side; vitrine valance + glass IOR 1.5 / rough 0.03; linen shades #efe4cf; pendants +15 cm, lighter antique brass; family skirting to the brick; v8_wallfix-safe door lookup; defensive apply",
+  "r7: limewash varies value only; sideboard group +0.20 m; mandir 165 mm clear of the pilaster shaft, 329 mm from the sideboard, terracotta back #a8482a; one old-teak tone 0.72 ('Door teak' veneer) on mandir / vitrine / pilasters; pendants -> translucent linen cones + opal diffusers, brass #9a7a48-#b08d57; table lamps 2700 K x0.6 with linen diffuser tops"
  ],
  "geometry": {
   "wall_run_y": [
@@ -210,13 +224,13 @@
   "finish: flat slab x -3.469..-3.444, y -0.283..3.948, no recess / boolean; carried over the door head to the kitchen-arch inside corner",
   "pilaster north: shaft y -0.363..-0.233, 43 mm proud; plinth -0.373..-0.223 x 50 mm; capital to -3.386, top z 2.733 (west plate underside)",
   "pilaster south: shaft y -2.063..-1.933, 43 mm proud; plinth -2.073..-1.923 x 50 mm; capital to -3.386, top z 2.733 (west plate underside)",
-  "mandir rebuilt: y -0.069..0.351 (clear 0.154 m to the pilaster plinth, 0.154 m to the sideboard), x -3.424..-3.004, top z 1.896",
+  "mandir rebuilt: y -0.044..0.376 (clear 0.189 m to the pilaster plinth, 0.329 m to the sideboard), x -3.424..-3.004, top z 1.896",
   "north door jamb stands on Kitchen arch – teak skirting W (top z 0.100); no north plinth block",
   "skirting kitchen arch west pier: skipped, already covered by Kitchen arch – teak skirting W",
   "skirting kitchen arch west jamb: skipped, already covered by Kitchen arch – teak skirting W",
   "skirting kitchen arch east jamb: skipped, already covered by Kitchen arch – teak skirting E",
   "skirting kitchen arch east pier: skipped, already covered by Kitchen arch – teak skirting E",
-  "tall vitrine: y 2.369..2.889, z 0.98..2.733 (crown scribed to the plate), x -3.444..-3.259; display opening crown 1.962, upper cupboard 2.007..2.648"
+  "tall vitrine: y 2.469..2.989, z 0.98..2.733 (crown scribed to the plate), x -3.444..-3.259; display opening crown 1.962, upper cupboard 2.007..2.648"
  ],
  "check_on_v5+v6_doors+v7_kitchen+v7_dining_ceiling(2e405dc)": {
   "intersections_over_1mm": [
