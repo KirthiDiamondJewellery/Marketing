@@ -263,11 +263,20 @@ def bake_albedo(materials, res=48):
     for i, c in enumerate([(0, 0), (1, 0), (1, 1), (0, 1)]): uv[i].uv = c
     ob = bpy.data.objects.new('_bake_plane', me); sc.collection.objects.link(ob); ob.location = (0, 0, -50)
     img = bpy.data.images.new('_bake_img', res, res, float_buffer=True)
-    for o in bpy.context.view_layer.objects: o.select_set(False)
+    for o in list(bpy.context.view_layer.objects):
+        if o is not None: o.select_set(False)
     ob.select_set(True); bpy.context.view_layer.objects.active = ob
     for m in materials:
         if not m or not m.use_nodes: continue
         _bake_attrs(me, m)
+        # a metal's diffuse colour is black: bake its base colour as a dielectric, then restore Metallic
+        saved = []
+        for p_ in m.node_tree.nodes:
+            if p_.type == 'BSDF_PRINCIPLED':
+                s_ = p_.inputs['Metallic']; lk = s_.links[0].from_socket if s_.is_linked else None
+                saved.append((p_, lk, s_.default_value))
+                if lk is not None: m.node_tree.links.remove(s_.links[0])
+                s_.default_value = 0.0
         ob.data.materials.clear(); ob.data.materials.append(m)
         n = m.node_tree.nodes.new('ShaderNodeTexImage'); n.image = img; m.node_tree.nodes.active = n
         try:
@@ -277,6 +286,9 @@ def bake_albedo(materials, res=48):
         except Exception as e:
             out[m.name] = None; print('bake failed', m.name, e)
         m.node_tree.nodes.remove(n)
+        for p_, lk, v in saved:
+            p_.inputs['Metallic'].default_value = v
+            if lk is not None: m.node_tree.links.new(lk, p_.inputs['Metallic'])
     bpy.data.objects.remove(ob); bpy.data.meshes.remove(me); bpy.data.images.remove(img)
     sc.render.engine = eng; sc.cycles.samples = samp
     return out

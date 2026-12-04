@@ -19,7 +19,7 @@ def args():
     ap = argparse.ArgumentParser(); ap.add_argument('--blend', default='~/w/out/v8.blend')
     ap.add_argument('--out', default=os.path.join(REPO, 'renders', 'v8-integration')); ap.add_argument('--spp', type=int, default=48)
     ap.add_argument('--res', default='1280x800'); ap.add_argument('--rooms', default=''); ap.add_argument('--list', action='store_true')
-    ap.add_argument('--threads', type=int, default=0)
+    ap.add_argument('--threads', type=int, default=0); ap.add_argument('--force', action='store_true')
     return ap.parse_args(sys.argv[sys.argv.index('--') + 1:] if '--' in sys.argv else sys.argv[1:])
 
 
@@ -68,6 +68,9 @@ def main():
     rx, ry = (int(v) for v in a.res.split('x'))
     sc.render.engine = 'CYCLES'; c = sc.cycles; c.device = 'CPU'; c.samples = a.spp; c.use_adaptive_sampling = True; c.adaptive_threshold = 0.03
     c.use_denoising = True
+    # tour-pano light paths (scene/pano.py): 8 / 4 diffuse / 3 glossy / 6 transmission, indirect clamp 4; scene synced ONCE for all cameras
+    c.max_bounces = 8; c.diffuse_bounces = 4; c.glossy_bounces = 3; c.transmission_bounces = 6; c.sample_clamp_indirect = 4.0
+    sc.render.use_persistent_data = True
     try: c.denoiser = 'OPENIMAGEDENOISE'
     except Exception: pass
     if a.threads: sc.render.threads_mode = 'FIXED'; sc.render.threads = a.threads
@@ -76,7 +79,8 @@ def main():
     sc.view_settings.use_white_balance = True
     cd = bpy.data.cameras.new('integration cam'); cam = bpy.data.objects.new('integration cam', cd); sc.collection.objects.link(cam); sc.camera = cam
     cd.sensor_width = 36; cd.clip_start = 0.05; cd.shift_y = -0.08
-    dg = bpy.context.evaluated_depsgraph_get(); meta = {}
+    dg = bpy.context.evaluated_depsgraph_get()
+    vp = os.path.join(a.out, 'views.json'); meta = json.load(open(vp)) if os.path.exists(vp) else {}
     for i, (name, r) in enumerate(R, 1):
         area = (r[2] - r[0]) * (r[3] - r[1]); cd.lens = 16 if min(r[2] - r[0], r[3] - r[1]) < 2.6 else 18 if area < 14 else 20
         p, yaw = pick_camera(name, r, dg, cd.lens)
@@ -84,6 +88,7 @@ def main():
         sc.view_settings.white_balance_temperature = 4250 if name in OUTDOOR else 3500
         fn = '%02d_%s.jpg' % (i, name.lower().replace(' & ', '_').replace(' / ', '_').replace("'", '').replace(' ', '_'))
         sc.render.filepath = os.path.join(a.out, fn); t = time.time()
+        if os.path.exists(sc.render.filepath) and not a.force: print(f'[render] {fn} exists, skipped', flush=True); continue
         bpy.ops.render.render(write_still=True)
         meta[fn] = dict(room=name, cam=[round(v, 3) for v in p], yaw_deg=round(math.degrees(yaw), 1), lens=cd.lens, wb=sc.view_settings.white_balance_temperature,
                         spp=a.spp, seconds=round(time.time() - t, 1))

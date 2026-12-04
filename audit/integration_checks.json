@@ -4684,9 +4684,9 @@
     "swings_into": "west (Utility)",
     "swing_sweep_obstacles": [
      {
-      "root": "Openings",
+      "root": "v8_wallfix Door Maid's Room – Utility / Drying",
       "verts": 478,
-      "pkg": "v5"
+      "pkg": "v8_wallfix"
      },
      {
       "root": "v8_walkin_pantry Walk-in pantry (root)",
@@ -4735,8 +4735,8 @@
     "front_face": 6.824,
     "obstacles_within_0_9m": [
      {
-      "root": "Openings",
-      "pkg": "v5",
+      "root": "Door Utility / Drying – Wet Kitchen",
+      "pkg": "v8_walkin_pantry",
       "clear_m": 0.462
      }
     ],
@@ -4760,8 +4760,8 @@
     "front_face": 6.824,
     "obstacles_within_0_9m": [
      {
-      "root": "Openings",
-      "pkg": "v5",
+      "root": "Door Utility / Drying – Wet Kitchen",
+      "pkg": "v8_walkin_pantry",
       "clear_m": 0.463
      }
     ],
@@ -4800,5 +4800,984 @@
     "clear_0_9m": false
    }
   ]
+ },
+ "j": [
+  {
+   "family": "antique brass",
+   "n": 17,
+   "spread_8bit": 86,
+   "median": "#ad8649",
+   "outliers": [
+    {
+     "material": "Decor brass bright",
+     "hex": "#dfbd73",
+     "packages": [
+      "v5",
+      "v8_rooms"
+     ],
+     "dev": 55
+    },
+    {
+     "material": "Decor brass aged",
+     "hex": "#d3b26e",
+     "packages": [
+      "v5",
+      "v7_dining_ceiling",
+      "v8_decor",
+      "v8_family",
+      "v8_rooms"
+     ],
+     "dev": 44
+    },
+    {
+     "material": "Decor brass hammered",
+     "hex": "#d3b26e",
+     "packages": [
+      "v8_family"
+     ],
+     "dev": 44
+    },
+    {
+     "material": "Beam spot brass patina",
+     "hex": "#896d49",
+     "packages": [
+      "v7_dining_ceiling"
+     ],
+     "dev": 36
+    },
+    {
+     "material": "Antique brass",
+     "hex": "#8e6d3d",
+     "packages": [
+      "v5",
+      "v7_deck",
+      "v7_kitchen",
+      "v7_main_kitchen",
+      "v8_baths",
+      "v8_cane",
+      "v8_diningwall",
+      "v8_family",
+      "v8_feature_light",
+      "v8_linen",
+      "v8_living",
+      "v8_master_walkin_a2",
+      "v8_nursery",
+      "v8_rooms",
+      "v8_walkin_pantry"
+     ],
+     "dev": 31
+    },
+    {
+     "material": "v8_decor hammered brass",
+     "hex": "#907130",
+     "packages": [
+      "v8_decor"
+     ],
+     "dev": 29
+    },
+    {
+     "material": "v8_decor lota antique brass",
+     "hex": "#907130",
+     "packages": [
+      "v8_decor"
+     ],
+     "dev": 29
+    }
+   ],
+   "all": [
+    {
+     "material": "Antique brass",
+     "hex": "#8e6d3d",
+     "packages": [
+      "v5",
+      "v7_deck",
+      "v7_kitchen",
+      "v7_main_kitchen",
+      "v8_baths",
+      "v8_cane",
+      "v8_diningwall",
+      "v8_family",
+      "v8_feature_light",
+      "v8_linen",
+      "v8_living",
+      "v8_master_walkin_a2",
+      "v8_nursery",
+      "v8_rooms",
+      "v8_walkin_pantry"
+     ],
+     "dev": 31
+    },
+    {
+     "material": "Baths brass lattice",
+     "hex": "#ad8749",
+     "packages": [
+      "v5"
+     ],
+     "dev": 1
+    },
+    {
+     "material": "Beam spot brass patina",
+     "hex": "#896d49",
+     "packages": [
+      "v7_dining_ceiling"
+     ],
+     "dev": 36
+    },
+    {
+     "material": "brass",
+     "hex": "#a6803e",
+     "packages": [
+      "v5"
+     ],
+     "dev": 11
+    },
+    {
+     "material": "Brass door hardware",
+     "hex": "#c2984c",
+     "packages": [
+      "v8_master_walkin_a2",
+      "v8_wallfix"
+     ],
+     "dev": 21
+    },
+    {
+     "material": "cg_brass_satin",
+     "hex": "#c59d4c",
+     "packages": [
+      "v5",
+      "v8_settle"
+     ],
+     "dev": 24
+    },
+    {
+     "material": "Decor brass aged",
+     "hex": "#d3b26e",
+     "packages": [
+      "v5",
+      "v7_dining_ceiling",
+      "v8_decor",
+      "v8_family",
+      "v8_rooms"
+     ],
+     "dev": 44
+    },
+    {
+     "material": "Decor brass bright",
+     "hex": "#dfbd73",
+     "packages": [
+      "v5",
+      "v8_rooms"
+     ],
+     "dev": 55
+    },
+    {
+     "material": "Decor brass hammered",
+     "hex": "#d3b26e",
+     "packages": [
+      "v8_family"
+     ],
+     "dev": 44
+    },
+    {
+     "material": "Lamp brass",
+     "hex": "#a6803e",
+     "packages": [],
+     "dev": 11
+    },
+    {
+     "material": "Master aged brass",
+     "hex": "#ad8749",
+     "packages": [
+      "v5",
+      "v8_wallfix"
+     ],
+     "dev": 1
+    },
+    {
+     "material": "seat_brass",
+     "hex": "#a6803e",
+     "packages": [
+      "v5",
+      "v8_wallfix"
+     ],
+     "dev": 11
+    },
+    {
+     "material": "soft_brass",
+     "hex": "#b58639",
+     "packages": [
+      "v5"
+     ],
+     "dev": 16
+    },
+    {
+     "material": "v8 antique brass",
+     "hex": "#9a7842",
+     "packages": [
+      "v8_fullheight"
+     ],
+     "dev": 19
+    },
+    {
+     "material": "v8_decor hammered brass",
+     "hex": "#907130",
+     "packages": [
+      "v8_decor"
+     ],
+     "dev": 29
+    },
+    {
+     "material": "v8_decor lota antique brass",
+     "hex": "#907130",
+     "packages": [
+      "v8_decor"
+     ],
+     "dev": 29
+    },
+    {
+     "material": "v8_rooms aged brass satin",
+     "hex": "#c2984c",
+     "packages": [
+      "v8_rooms"
+     ],
+     "dev": 21
+    }
+   ]
+  },
+  {
+   "family": "old teak",
+   "n": 36,
+   "spread_8bit": 116,
+   "median": "#714b2c",
+   "outliers": [
+    {
+     "material": "Wood teak",
+     "hex": "#ad8055",
+     "packages": [
+      "v5"
+     ],
+     "dev": 60
+    },
+    {
+     "material": "Baths teak",
+     "hex": "#ac8055",
+     "packages": [
+      "v5",
+      "v8_baths"
+     ],
+     "dev": 59
+    },
+    {
+     "material": "v8_baths teak vertical",
+     "hex": "#ac7f54",
+     "packages": [
+      "v5"
+     ],
+     "dev": 59
+    },
+    {
+     "material": "v8_living teak plinth ebonised",
+     "hex": "#392314",
+     "packages": [
+      "v8_living"
+     ],
+     "dev": 56
+    },
+    {
+     "material": "Master Bedroom – King bed (antique teak) accent",
+     "hex": "#a7512e",
+     "packages": [
+      "v5"
+     ],
+     "dev": 54
+    },
+    {
+     "material": "Master teak dark",
+     "hex": "#45291a",
+     "packages": [
+      "v8_wallfix"
+     ],
+     "dev": 44
+    },
+    {
+     "material": "Door teak antique",
+     "hex": "#492918",
+     "packages": [
+      "v8_wallfix"
+     ],
+     "dev": 40
+    },
+    {
+     "material": "v8_skirting Door teak antique",
+     "hex": "#492918",
+     "packages": [
+      "v8_skirting"
+     ],
+     "dev": 40
+    },
+    {
+     "material": "v8_skirting teak",
+     "hex": "#946e50",
+     "packages": [
+      "v8_skirting"
+     ],
+     "dev": 36
+    },
+    {
+     "material": "Master antique teak carved",
+     "hex": "#4f3020",
+     "packages": [
+      "v5"
+     ],
+     "dev": 34
+    },
+    {
+     "material": "Door teak",
+     "hex": "#905e35",
+     "packages": [
+      "v5",
+      "v8_diningwall",
+      "v8_master_walkin_a2",
+      "v8_wallfix"
+     ],
+     "dev": 31
+    },
+    {
+     "material": "v8_family weathered teak Z",
+     "hex": "#77634b",
+     "packages": [
+      "v8_family"
+     ],
+     "dev": 31
+    },
+    {
+     "material": "v8 old teak",
+     "hex": "#8a5534",
+     "packages": [
+      "v5",
+      "v8_fullheight"
+     ],
+     "dev": 25
+    },
+    {
+     "material": "v8_nursery old teak",
+     "hex": "#603213",
+     "packages": [
+      "v8_nursery"
+     ],
+     "dev": 25
+    }
+   ],
+   "all": [
+    {
+     "material": "Baths teak",
+     "hex": "#ac8055",
+     "packages": [
+      "v5",
+      "v8_baths"
+     ],
+     "dev": 59
+    },
+    {
+     "material": "Beam teak aged",
+     "hex": "#704927",
+     "packages": [
+      "v5",
+      "v7_dining_ceiling",
+      "v8_diningwall",
+      "v8_feature_light",
+      "v8_walkin_pantry"
+     ],
+     "dev": 5
+    },
+    {
+     "material": "Beam teak end grain",
+     "hex": "#5b3e26",
+     "packages": [
+      "v7_dining_ceiling"
+     ],
+     "dev": 22
+    },
+    {
+     "material": "cg_wood_6e4528_teak_veneer",
+     "hex": "#6c4427",
+     "packages": [
+      "v5"
+     ],
+     "dev": 7
+    },
+    {
+     "material": "cg_wood_8a5a33_teak_veneer",
+     "hex": "#885932",
+     "packages": [
+      "v5",
+      "v8_rooms",
+      "v8_settle"
+     ],
+     "dev": 23
+    },
+    {
+     "material": "Decor wood teak uv",
+     "hex": "#80532f",
+     "packages": [
+      "v5",
+      "v8_family",
+      "v8_living",
+      "v8_rooms"
+     ],
+     "dev": 15
+    },
+    {
+     "material": "Door teak",
+     "hex": "#905e35",
+     "packages": [
+      "v5",
+      "v8_diningwall",
+      "v8_master_walkin_a2",
+      "v8_wallfix"
+     ],
+     "dev": 31
+    },
+    {
+     "material": "Door teak antique",
+     "hex": "#492918",
+     "packages": [
+      "v8_wallfix"
+     ],
+     "dev": 40
+    },
+    {
+     "material": "Fan blade teak",
+     "hex": "#6d4b30",
+     "packages": [
+      "v5"
+     ],
+     "dev": 4
+    },
+    {
+     "material": "Master antique teak carved",
+     "hex": "#4f3020",
+     "packages": [
+      "v5"
+     ],
+     "dev": 34
+    },
+    {
+     "material": "Master Bedroom – King bed (antique teak) accent",
+     "hex": "#a7512e",
+     "packages": [
+      "v5"
+     ],
+     "dev": 54
+    },
+    {
+     "material": "Master teak",
+     "hex": "#694126",
+     "packages": [
+      "v8_master_walkin_a2",
+      "v8_wallfix"
+     ],
+     "dev": 10
+    },
+    {
+     "material": "Master teak dark",
+     "hex": "#45291a",
+     "packages": [
+      "v8_wallfix"
+     ],
+     "dev": 44
+    },
+    {
+     "material": "V7 old teak",
+     "hex": "#71553a",
+     "packages": [
+      "v7_kitchen",
+      "v8_walkin_pantry"
+     ],
+     "dev": 14
+    },
+    {
+     "material": "V7 teak joinery",
+     "hex": "#7c553a",
+     "packages": [
+      "v5",
+      "v7_deck"
+     ],
+     "dev": 14
+    },
+    {
+     "material": "v8 old teak",
+     "hex": "#8a5534",
+     "packages": [
+      "v5",
+      "v8_fullheight"
+     ],
+     "dev": 25
+    },
+    {
+     "material": "v8 old teak (fillet)",
+     "hex": "#5f3921",
+     "packages": [
+      "v8_fullheight"
+     ],
+     "dev": 18
+    },
+    {
+     "material": "v8_baths teak vertical",
+     "hex": "#ac7f54",
+     "packages": [
+      "v5"
+     ],
+     "dev": 59
+    },
+    {
+     "material": "v8_cane old teak outdoor oiled satin",
+     "hex": "#744b2a",
+     "packages": [
+      "v8_cane"
+     ],
+     "dev": 3
+    },
+    {
+     "material": "v8_cane walnut-teak satin",
+     "hex": "#5f3d28",
+     "packages": [
+      "v8_cane"
+     ],
+     "dev": 18
+    },
+    {
+     "material": "v8_decor old teak",
+     "hex": "#6e4525",
+     "packages": [
+      "v8_decor"
+     ],
+     "dev": 7
+    },
+    {
+     "material": "v8_decor old teak carved",
+     "hex": "#6e4525",
+     "packages": [
+      "v8_decor"
+     ],
+     "dev": 7
+    },
+    {
+     "material": "v8_family old teak X",
+     "hex": "#714a2a",
+     "packages": [
+      "v5",
+      "v8_family"
+     ],
+     "dev": 2
+    },
+    {
+     "material": "v8_family old teak Z",
+     "hex": "#714a2a",
+     "packages": [
+      "v5",
+      "v8_family"
+     ],
+     "dev": 2
+    },
+    {
+     "material": "v8_family weathered teak Z",
+     "hex": "#77634b",
+     "packages": [
+      "v8_family"
+     ],
+     "dev": 31
+    },
+    {
+     "material": "v8_linen old teak",
+     "hex": "#72553e",
+     "packages": [
+      "v8_linen"
+     ],
+     "dev": 18
+    },
+    {
+     "material": "v8_linen old teak door M",
+     "hex": "#73573c",
+     "packages": [
+      "v8_linen"
+     ],
+     "dev": 16
+    },
+    {
+     "material": "v8_linen old teak door S",
+     "hex": "#745543",
+     "packages": [
+      "v8_linen"
+     ],
+     "dev": 23
+    },
+    {
+     "material": "v8_living teak antique",
+     "hex": "#664024",
+     "packages": [
+      "v8_living"
+     ],
+     "dev": 11
+    },
+    {
+     "material": "v8_living teak plinth ebonised",
+     "hex": "#392314",
+     "packages": [
+      "v8_living"
+     ],
+     "dev": 56
+    },
+    {
+     "material": "v8_nursery old teak",
+     "hex": "#603213",
+     "packages": [
+      "v8_nursery"
+     ],
+     "dev": 25
+    },
+    {
+     "material": "v8_rooms desk teak",
+     "hex": "#885932",
+     "packages": [
+      "v5",
+      "v8_rooms"
+     ],
+     "dev": 23
+    },
+    {
+     "material": "v8_skirting Door teak antique",
+     "hex": "#492918",
+     "packages": [
+      "v8_skirting"
+     ],
+     "dev": 40
+    },
+    {
+     "material": "v8_skirting teak",
+     "hex": "#946e50",
+     "packages": [
+      "v8_skirting"
+     ],
+     "dev": 36
+    },
+    {
+     "material": "v8_walkin_a2 old teak",
+     "hex": "#785236",
+     "packages": [
+      "v8_master_walkin_a2"
+     ],
+     "dev": 10
+    },
+    {
+     "material": "Wood teak",
+     "hex": "#ad8055",
+     "packages": [
+      "v5"
+     ],
+     "dev": 60
+    }
+   ]
+  },
+  {
+   "family": "sage paint",
+   "n": 5,
+   "spread_8bit": 71,
+   "median": "#9dad94",
+   "outliers": [
+    {
+     "material": "Plaster Paint Passage & Linen",
+     "hex": "#cdc1b3",
+     "packages": [
+      "v5",
+      "v7_kitchen",
+      "v8_wallfix"
+     ],
+     "dev": 48
+    },
+    {
+     "material": "Kitchen glaze sage",
+     "hex": "#869274",
+     "packages": [
+      "v7_main_kitchen"
+     ],
+     "dev": 32
+    }
+   ],
+   "all": [
+    {
+     "material": "Kitchen glaze sage",
+     "hex": "#869274",
+     "packages": [
+      "v7_main_kitchen"
+     ],
+     "dev": 32
+    },
+    {
+     "material": "Plaster Paint Passage & Linen",
+     "hex": "#cdc1b3",
+     "packages": [
+      "v5",
+      "v7_kitchen",
+      "v8_wallfix"
+     ],
+     "dev": 48
+    },
+    {
+     "material": "Sage paint",
+     "hex": "#9dad94",
+     "packages": [
+      "v5",
+      "v7_kitchen",
+      "v7_main_kitchen",
+      "v8_fullheight",
+      "v8_nursery",
+      "v8_walkin_pantry"
+     ],
+     "dev": 0
+    },
+    {
+     "material": "Sage paint (fillet)",
+     "hex": "#8e9d85",
+     "packages": [
+      "v8_fullheight"
+     ],
+     "dev": 16
+    },
+    {
+     "material": "v8_nursery drape sage linen",
+     "hex": "#a0b098",
+     "packages": [
+      "v8_nursery"
+     ],
+     "dev": 4
+    }
+   ]
+  },
+  {
+   "family": "oak",
+   "n": 9,
+   "spread_8bit": 72,
+   "median": "#9f7951",
+   "outliers": [
+    {
+     "material": "Kitchen v7 dark oak",
+     "hex": "#6e553a",
+     "packages": [
+      "v7_main_kitchen"
+     ],
+     "dev": 49
+    },
+    {
+     "material": "v8wp oiled oak X",
+     "hex": "#b2997d",
+     "packages": [
+      "v8_walkin_pantry"
+     ],
+     "dev": 44
+    },
+    {
+     "material": "v8wp oiled oak Y",
+     "hex": "#b2997d",
+     "packages": [
+      "v8_walkin_pantry"
+     ],
+     "dev": 44
+    }
+   ],
+   "all": [
+    {
+     "material": "Kitchen v7 dark oak",
+     "hex": "#6e553a",
+     "packages": [
+      "v7_main_kitchen"
+     ],
+     "dev": 49
+    },
+    {
+     "material": "Kitchen v7 oak",
+     "hex": "#b68859",
+     "packages": [
+      "v7_main_kitchen"
+     ],
+     "dev": 23
+    },
+    {
+     "material": "PBR Floor oak",
+     "hex": "#9f7352",
+     "packages": [
+      "v5"
+     ],
+     "dev": 6
+    },
+    {
+     "material": "V7 board oak",
+     "hex": "#ab8051",
+     "packages": [
+      "v7_kitchen"
+     ],
+     "dev": 12
+    },
+    {
+     "material": "v8_nursery herringbone oak",
+     "hex": "#9f7950",
+     "packages": [
+      "v8_nursery"
+     ],
+     "dev": 1
+    },
+    {
+     "material": "v8_nursery oak natural",
+     "hex": "#9f794e",
+     "packages": [
+      "v8_nursery"
+     ],
+     "dev": 3
+    },
+    {
+     "material": "v8_nursery oak pale natural",
+     "hex": "#956e42",
+     "packages": [
+      "v8_nursery"
+     ],
+     "dev": 15
+    },
+    {
+     "material": "v8wp oiled oak X",
+     "hex": "#b2997d",
+     "packages": [
+      "v8_walkin_pantry"
+     ],
+     "dev": 44
+    },
+    {
+     "material": "v8wp oiled oak Y",
+     "hex": "#b2997d",
+     "packages": [
+      "v8_walkin_pantry"
+     ],
+     "dev": 44
+    }
+   ]
+  },
+  {
+   "family": "lime plaster",
+   "n": 6,
+   "spread_8bit": 217,
+   "median": "#ce978d",
+   "outliers": [
+    {
+     "material": "v8_diningwall peacock-teal limewash",
+     "hex": "#135f6b",
+     "packages": [
+      "v5",
+      "v7_kitchen",
+      "v8_diningwall"
+     ],
+     "dev": 187
+    },
+    {
+     "material": "v8_diningwall burnt-orange lime",
+     "hex": "#c16637",
+     "packages": [
+      "v8_diningwall"
+     ],
+     "dev": 86
+    },
+    {
+     "material": "Lime plaster",
+     "hex": "#ece5db",
+     "packages": [
+      "v7_kitchen",
+      "v8_walkin_pantry"
+     ],
+     "dev": 77
+    },
+    {
+     "material": "Master limewash terracotta",
+     "hex": "#a7654a",
+     "packages": [
+      "v8_wallfix"
+     ],
+     "dev": 67
+    },
+    {
+     "material": "Warm limewash v8",
+     "hex": "#e3d8c3",
+     "packages": [
+      "v5"
+     ],
+     "dev": 64
+    },
+    {
+     "material": "Master limewash sand",
+     "hex": "#dbc9b0",
+     "packages": [
+      "v5",
+      "v8_master_walkin_a2",
+      "v8_wallfix"
+     ],
+     "dev": 49
+    }
+   ],
+   "all": [
+    {
+     "material": "Lime plaster",
+     "hex": "#ece5db",
+     "packages": [
+      "v7_kitchen",
+      "v8_walkin_pantry"
+     ],
+     "dev": 77
+    },
+    {
+     "material": "Master limewash sand",
+     "hex": "#dbc9b0",
+     "packages": [
+      "v5",
+      "v8_master_walkin_a2",
+      "v8_wallfix"
+     ],
+     "dev": 49
+    },
+    {
+     "material": "Master limewash terracotta",
+     "hex": "#a7654a",
+     "packages": [
+      "v8_wallfix"
+     ],
+     "dev": 67
+    },
+    {
+     "material": "v8_diningwall burnt-orange lime",
+     "hex": "#c16637",
+     "packages": [
+      "v8_diningwall"
+     ],
+     "dev": 86
+    },
+    {
+     "material": "v8_diningwall peacock-teal limewash",
+     "hex": "#135f6b",
+     "packages": [
+      "v5",
+      "v7_kitchen",
+      "v8_diningwall"
+     ],
+     "dev": 187
+    },
+    {
+     "material": "Warm limewash v8",
+     "hex": "#e3d8c3",
+     "packages": [
+      "v5"
+     ],
+     "dev": 64
+    }
+   ]
+  }
+ ],
+ "timings": {
+  "j": 165.2
  }
 }

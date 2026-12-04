@@ -35,8 +35,11 @@ def args():
     return ap.parse_args(sys.argv[sys.argv.index('--') + 1:] if '--' in sys.argv else sys.argv[1:])
 
 
+GROUP_EMPTIES = ('Openings',)          # every door / window empty is parented here: a door is its own family
+
+
 def root(o):
-    while o.parent is not None: o = o.parent
+    while o.parent is not None and o.parent.name not in GROUP_EMPTIES: o = o.parent
     return o
 
 
@@ -389,7 +392,7 @@ def check_h_families(owner, tol=24):
     out = []; jobs = []
     for fam, keys in FAMILIES.items():
         ms = [m for m in bpy.data.materials if m.users and m.use_nodes and any(k in m.name.lower() for k in keys)
-              and not any(x in m.name.lower() for x in ('bulb', 'glow', 'emit', 'light'))]
+              and not any(x in m.name.lower() for x in ('bulb', 'glow', 'emit', 'light', 'cover', 'fabric', 'cushion', 'groove'))]
         if len(ms) < 2: continue
         jobs.append((fam, ms[:60]))
     # who uses what, then empty the scene IN MEMORY (never saved) so each Cycles bake syncs only the bake plane, not the 6 GB flat
@@ -399,6 +402,7 @@ def check_h_families(owner, tol=24):
             for sl in o.material_slots:
                 if sl.material: users[sl.material.name].add(owner_pkg(owner, o.name))
     for o in list(bpy.data.objects): bpy.data.objects.remove(o, do_unlink=True)
+    bpy.context.view_layer.update()
     alb = bake_albedo([m for _, ms in jobs for m in ms], res=24)
     for fam, ms in jobs:
         rows = []
@@ -553,7 +557,7 @@ def main():
     dg = bpy.context.evaluated_depsgraph_get(); geo = Geo(dg)
     R = {}; T = {}
     if a.only != 'abcdefghij' and os.path.exists(a.json):          # partial run: keep the other checks' results
-        R = {k: v for k, v in json.load(open(a.json)).items() if k != 'timings'}
+        R = {k: v for k, v in json.load(open(a.json)).items() if k != 'timings' and not (k.endswith('_error') and k[0] in a.only)}
     def run(k, f):
         if k not in a.only: return
         t = time.time()

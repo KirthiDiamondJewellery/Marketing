@@ -551,16 +551,59 @@ Built 2026-12-04 17:14:54 UTC by tools/integrate.py from tools/integration_manif
 
 _none_
 
+### Finish families across packages (different names, same finish; STYLE.md: one shared material per family)
+
+- **antique brass**: 17 materials, median #ad8649, spread 86/255; outliers (> 24 from median):
+  - `Decor brass bright` #dfbd73 (dev 55) used by v5, v8_rooms
+  - `Decor brass aged` #d3b26e (dev 44) used by v5, v7_dining_ceiling, v8_decor, v8_family
+  - `Decor brass hammered` #d3b26e (dev 44) used by v8_family
+  - `Beam spot brass patina` #896d49 (dev 36) used by v7_dining_ceiling
+  - `Antique brass` #8e6d3d (dev 31) used by v5, v7_deck, v7_kitchen, v7_main_kitchen
+  - `v8_decor hammered brass` #907130 (dev 29) used by v8_decor
+  - `v8_decor lota antique brass` #907130 (dev 29) used by v8_decor
+- **old teak**: 36 materials, median #714b2c, spread 116/255; outliers (> 24 from median):
+  - `Wood teak` #ad8055 (dev 60) used by v5
+  - `Baths teak` #ac8055 (dev 59) used by v5, v8_baths
+  - `v8_baths teak vertical` #ac7f54 (dev 59) used by v5
+  - `v8_living teak plinth ebonised` #392314 (dev 56) used by v8_living
+  - `Master Bedroom – King bed (antique teak) accent` #a7512e (dev 54) used by v5
+  - `Master teak dark` #45291a (dev 44) used by v8_wallfix
+  - `Door teak antique` #492918 (dev 40) used by v8_wallfix
+  - `v8_skirting Door teak antique` #492918 (dev 40) used by v8_skirting
+  - `v8_skirting teak` #946e50 (dev 36) used by v8_skirting
+  - `Master antique teak carved` #4f3020 (dev 34) used by v5
+  - `Door teak` #905e35 (dev 31) used by v5, v8_diningwall, v8_master_walkin_a2, v8_wallfix
+  - `v8_family weathered teak Z` #77634b (dev 31) used by v8_family
+  - `v8 old teak` #8a5534 (dev 25) used by v5, v8_fullheight
+  - `v8_nursery old teak` #603213 (dev 25) used by v8_nursery
+- **sage paint**: 5 materials, median #9dad94, spread 71/255; outliers (> 24 from median):
+  - `Plaster Paint Passage & Linen` #cdc1b3 (dev 48) used by v5, v7_kitchen, v8_wallfix
+  - `Kitchen glaze sage` #869274 (dev 32) used by v7_main_kitchen
+- **oak**: 9 materials, median #9f7951, spread 72/255; outliers (> 24 from median):
+  - `Kitchen v7 dark oak` #6e553a (dev 49) used by v7_main_kitchen
+  - `v8wp oiled oak X` #b2997d (dev 44) used by v8_walkin_pantry
+  - `v8wp oiled oak Y` #b2997d (dev 44) used by v8_walkin_pantry
+- **lime plaster**: 6 materials, median #ce978d, spread 217/255; outliers (> 24 from median):
+  - `v8_diningwall peacock-teal limewash` #135f6b (dev 187) used by v5, v7_kitchen, v8_diningwall
+  - `v8_diningwall burnt-orange lime` #c16637 (dev 86) used by v8_diningwall
+  - `Lime plaster` #ece5db (dev 77) used by v7_kitchen, v8_walkin_pantry
+  - `Master limewash terracotta` #a7654a (dev 67) used by v8_wallfix
+  - `Warm limewash v8` #e3d8c3 (dev 64) used by v5
+  - `Master limewash sand` #dbc9b0 (dev 49) used by v5, v8_master_walkin_a2, v8_wallfix
+
 ## (i) Utility door after v8_walkin_pantry moved it 0.371 m south (wallfix SWING_FLIP, C utility tall cupboard)
 
 ### Door swing
 
+- {"door": "Door Utility / Drying – Wet Kitchen", "owner": "v8_walkin_pantry", "lining": [[-6.389, 5.473], [-6.289, 6.307]], "hinge": [-6.404, 6.279], "leaf_radius": 0.784, "leaf_angle_deg": 180.0, "swings_into": "west (Utility)", "swing_sweep_obstacles": [{"root": "v8_wallfix Door Maid's Room – Utility / Drying", "verts": 478, "pkg": "v8_wallfix"}, {"root": "v8_walkin_pantry Walk-in pantry (root)", "verts": 96, "pkg": "v8_walkin_pantry"}], "ok": false}
 
 ### Washer front clearance (0.9 m zone)
 
-- {"washer": "v8_baths Bathroom 2 – wall washer lip", "owner": "v8_baths", "front": "-x", "front_face": -5.511, "obstacles_within_0_9m": [{"root": "Bathroom 2 – rain shower", "pkg": "v5", "clear_m": 0.002}, {"root": "Bathroom 2 – shower screen", "pkg": "v5", "clear_m": 0.678}, {"root": "v8_baths Bathroom 2 – shower screen edge cap", "pkg": "v8_baths", "clear_m": 0.681}, {"root": "Bathroom 2 – sconce 1", "pkg": "v5", "clear_m": 0.769}, {"root": "v8_baths Bathroom 2 – teak ledge root", "pkg": "v8_baths", "clear_m": 0.809}], "front_clear_m": 0.002}
-- {"washer": "v8_baths Bathroom 3 – wall washer lip", "owner": "v8_baths", "front": "+y", "front_face": -0.421, "obstacles_within_0_9m": [{"root": "Bathroom 3 – rain shower", "pkg": "v5", "clear_m": 0.002}], "front_clear_m": 0.002}
+- {"appliance": "Utility / Drying – Decor appliance 1 (V7 appliance enamel)", "box": [[-7.838, 5.281, 0.0], [-7.206, 5.897, 0.86]], "front": "+y", "front_face": 5.897, "obstacles_within_0_9m": [], "front_clear_m": 0.9}
+- {"appliance": "Utility / Drying – Decor appliance 2 (V7 appliance enamel)", "box": [[-7.736, 6.824, 0.0], [-7.077, 7.22, 1.615]], "front": "-y", "front_face": 6.824, "obstacles_within_0_9m": [{"root": "Door Utility / Drying – Wet Kitchen", "pkg": "v8_walkin_pantry", "clear_m": 0.462}], "front_clear_m": 0.462}
+- {"appliance": "Utility / Drying – Decor appliance 3 (V7 appliance enamel)", "box": [[-7.098, 6.824, 0.0], [-7.077, 7.22, 1.6]], "front": "-y", "front_face": 6.824, "obstacles_within_0_9m": [{"root": "Door Utility / Drying – Wet Kitchen", "pkg": "v8_walkin_pantry", "clear_m": 0.463}], "front_clear_m": 0.463}
 
 ### Maid's door: 0.9 m clear approach each side
 
-_no maid's door found_
+- {"door": "v8_wallfix Door Maid's Room – Utility / Drying", "side": "-y", "zone": [-7.052, 6.492, -6.389, 7.392], "obstacles": [], "clear_0_9m": true}
+- {"door": "v8_wallfix Door Maid's Room – Utility / Drying", "side": "+y", "zone": [-7.052, 7.504, -6.389, 8.404], "obstacles": [{"root": "Maid's Room – Bed #61", "verts": 648, "pkg": "v5"}], "clear_0_9m": false}
