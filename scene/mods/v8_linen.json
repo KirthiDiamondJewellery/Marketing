@@ -41,8 +41,8 @@
     1.89
    ],
    "to": [
-    -3.687,
-    -0.505,
+    -4.742,
+    -1.79,
     1.985
    ],
    "note": "into the new library arm, 2700 K"
@@ -50,11 +50,11 @@
  ],
  "modified": [
   {
-   "name": "Door Bed 1 \u2013 Passage & Linen lining",
+   "name": "v8_wallfix Door Bed 1 \u2013 Passage & Linen lining",
    "change": "material slot 'Door teak' -> 'v8_linen old teak (object)' (object link)"
   },
   {
-   "name": "Door Passage & Linen \u2013 Bed 2 lining",
+   "name": "v8_wallfix Door Passage & Linen \u2013 Bed 2 lining",
    "change": "material slot 'Door teak' -> 'v8_linen old teak (object)' (object link)"
   },
   {
@@ -78,6 +78,7 @@
   "v8_linen folded linens",
   "v8_linen hinges M",
   "v8_linen hinges S",
+  "v8_linen knob fill",
   "v8_linen library arm sconce",
   "v8_linen library ladder",
   "v8_linen library rail",
@@ -124,19 +125,20 @@
   -0.454
  ],
  "sconce": {
-  "x": -3.647,
+  "x": -4.742,
   "z": 2.02,
-  "plate_to_architrave_m": 0.1
+  "side": "south wall, west of Bed 2 door",
+  "plate_to_architrave_m": 0.101
  },
  "check": {
   "intersections": [],
   "floating": [],
   "supports": {
-   "v8_linen carcass": 87,
-   "v8_linen folded linens": 14,
-   "v8_linen books": 8,
+   "v8_linen carcass": 88,
+   "v8_linen folded linens": 13,
+   "v8_linen books": 10,
    "Floor Passage & Linen": 6
   },
-  "placed_items": 115
+  "placed_items": 117
  }
 }
