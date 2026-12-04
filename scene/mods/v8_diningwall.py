@@ -280,9 +280,9 @@ def _antique_brass():
     L.new(geo.outputs['Position'], n_big.inputs['Vector'])                 # 20-40 cm patches in world space
     n_sm = N.new('ShaderNodeTexNoise'); n_sm.inputs['Scale'].default_value = 9.0; n_sm.inputs['Detail'].default_value = 8.0
     n_sm.inputs['Roughness'].default_value = 0.65; L.new(tc.outputs['Object'], n_sm.inputs['Vector'])
-    base = mixc(rng(n_sm.outputs['Fac'], 0.0, 1.0, 0.35, 0.65), _lin('#7b6033'), _lin('#8e6e3a'))
+    base = mixc(rng(n_sm.outputs['Fac'], 0.0, 1.0, 0.35, 0.65), _lin('#8a6a32'), _lin('#9a7638'))
     sep = N.new('ShaderNodeSeparateXYZ'); L.new(tc.outputs['Generated'], sep.inputs['Vector'])
-    topdark = rng(sep.outputs['Z'], 1.0, 0.78, 0.15, 1.0)                    # ~20 % darker towards the top
+    topdark = rng(sep.outputs['Z'], 1.0, 0.88, 0.15, 1.0)                    # ~12 % darker towards the top
     vm = N.new('ShaderNodeVectorMath'); vm.operation = 'SCALE'; L.new(base, vm.inputs[0]); L.new(topdark, vm.inputs['Scale'])
     pr = rng(geo.outputs['Pointiness'], 0.0, 1.0, 0.53, 0.64)
     wa = N.new('ShaderNodeAttribute'); wa.attribute_type = 'GEOMETRY'; wa.attribute_name = 'v8_wear'
@@ -291,7 +291,7 @@ def _antique_brass():
     ao = N.new('ShaderNodeAmbientOcclusion'); ao.only_local = True; ao.samples = 8; ao.inputs['Distance'].default_value = 0.035
     oa = N.new('ShaderNodeAttribute'); oa.attribute_type = 'GEOMETRY'; oa.attribute_name = 'v8_oxide'
     rim = rng(sep.outputs['Z'], 0.75, 0.0, 0.0, 0.05)                         # oxidised band at the bottom edge (cone rim bead / vessel foot)
-    blot = rng(n_big.outputs['Fac'], 0.0, 0.65, 0.50, 0.72)                   # broad brown-green patina blotches
+    blot = rng(n_big.outputs['Fac'], 0.0, 0.35, 0.55, 0.75)                   # broad brown-green patina blotches
     ox = op('MAXIMUM', op('MAXIMUM', rng(ao.outputs['AO'], 0.9, 0.0, 0.45, 0.97), oa.outputs['Fac'], True), op('MAXIMUM', rim, blot, True), True)
     c2 = mixc(ox, c1, _lin('#4a3a1c'))
     L.new(c2, bs.inputs['Base Color'])
@@ -902,6 +902,7 @@ def _rebuild_mandir(m_teak, m_brass, y_lo, y_hi):
     amalaka and a brass kalash. The ritual pieces of the old mandir (idol, idol plinth, diya + flame, marigolds) are kept and moved onto
     the new ledge; every other old part is deleted."""
     root = _root('Dining – Mandir #')
+    m_teak = bpy.data.materials.get('Beam teak aged') or m_teak         # the wall-plate / pilaster teak: reads true old teak in teal-bounced shade
     W, D = 0.42, 0.40
     yc = (y_lo + y_hi) / 2; xb = XF + SK_T + 0.002; xf = xb + D; xc = (xb + xf) / 2
     tone_lo = 0.38
