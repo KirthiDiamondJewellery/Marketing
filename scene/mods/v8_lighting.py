@@ -703,6 +703,12 @@ def fix_fans(log=print, report=None):
                 li.data.shadow_soft_size = min(float(li.data.shadow_soft_size), 0.04); opal.visible_shadow = False
                 _light_exclude(li, [opal], PREFIX + room + ' fan glass not lit by own lamp'); li[TAG + '_in_kit'] = 1
                 out.append(dict(name=li.name, old=old, new=tuple(round(v, 3) for v in c), why='inside the upstream amber fan glass'))
+            gm = opal.material_slots[0].material if opal.material_slots else None
+            if gm is not None and not gm.get(TAG + '_low'):         # low-power amber glow: warm, never the brightest thing
+                for n in gm.node_tree.nodes:
+                    if n.type == 'BSDF_PRINCIPLED': n.inputs['Emission Strength'].default_value *= 0.25
+                    if n.type == 'EMISSION': n.inputs['Strength'].default_value *= 0.25
+                gm[TAG + '_low'] = 1; out.append(f'{gm.name} emission x0.25')
             log(f'v8_lighting: {opal.name}: fan re-finished upstream (e.g. v7_dining_ceiling) -> kit kept, lamp moved inside the glass'); continue
         lo, hi = _wbounds([opal]); c = (lo + hi) / 2; r = max(hi.x - lo.x, hi.y - lo.y) / 2
         prof = [(r + 0.0008, hi.z - c.z), (r + 0.007, hi.z - c.z), (r + 0.009, -0.004), (r + 0.006, -0.012), (r + 0.0008, -0.011)]   # bezel just outside the glass
