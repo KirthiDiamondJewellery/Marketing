@@ -147,6 +147,7 @@ def probe_wb2(sc, tmp, room='', spp=16, res=(320, 200), cam=None, dg=None):
                 teal_fraction=round(teal, 3))
 
 
+BRASS_LIT = '#a88a55-#c2a46e (lit)'
 TEAL_KEYS = ('peacock-teal', 'peacock teal')       # v8_diningwall option B limewash (dining run + family west wall)
 TEAL_HUE = (165.0, 185.0)
 
@@ -349,7 +350,10 @@ def sample_materials(sc, cam, dg, path, W, nx=96, ny=60):
             ev_ = ob.evaluated_get(dg).data                       # ray_cast face index refers to the EVALUATED mesh (modifiers)
             mi = ev_.polygons[fi].material_index if fi < len(ev_.polygons) else 0
             m = ob.material_slots[min(mi, len(ob.material_slots) - 1)].material
-            if m is None or m.name not in W: continue
+            if m is None: continue
+            if m.name not in W:
+                if 'brass' in m.name.lower() and not _emissive(m): W[m.name] = BRASS_LIT       # coordinator 21:41: every brass in view
+                else: continue
             hits.setdefault(m.name, []).append(px[min(w - 1, int(u * w)), min(h - 1, int(v * h))])
     out = {}
     for n, cols in hits.items():
@@ -361,6 +365,10 @@ def sample_materials(sc, cam, dg, path, W, nx=96, ny=60):
         hue = round(colorsys.rgb_to_hsv(*(v / 255 for v in med))[0] * 360, 1)
         out[n] = dict(target_albedo=W[n], sampled_render='#%02x%02x%02x' % tuple(med), hue_deg=hue, pixels=len(cols))
         if any(t in n.lower() for t in TEAL_KEYS): out[n]['teal_hue_ok'] = TEAL_HUE[0] <= hue <= TEAL_HUE[1]
+        if W[n] == BRASS_LIT:                    # lit antique brass must sit between #a88a55 and #c2a46e (per channel, +-6)
+            lo_, hi_ = (0xa8, 0x8a, 0x55), (0xc2, 0xa4, 0x6e)
+            out[n]['brass_ok'] = all(lo_[k] - 6 <= med[k] <= hi_[k] + 6 for k in range(3))
+            if not out[n]['brass_ok']: out[n]['brass_flag'] = 'copper / red' if med[0] - med[1] > 40 else 'dark bronze' if sum(med) < 3 * 0x80 else 'off-range'
     return out
 
 
@@ -415,7 +423,7 @@ def main():
         print(f'[render] {fn} {meta[fn]}', flush=True)
         meta['_door_leaves'] = DOOR_LOG          # leaves stretched to their 2.40 lining heads (integrate.py door_leaf_heights)
         json.dump(meta, open(os.path.join(a.out, 'views.json'), 'w'), indent=1)
-        rows = [(m, d['target_albedo'], d['sampled_render'], d.get('hue_deg', ''), f, '%d K %+.2f EV (%s)' % (v['wb'], v.get('grade', {}).get('ev', 0), v.get('grade', {}).get('test', '')), d['pixels']) for f, v in sorted(meta.items()) if not f.startswith('_') for m, d in v.get('samples', {}).items()]
+        rows = [(m, d['target_albedo'], d['sampled_render'] + (' FLAG ' + d['brass_flag'] if d.get('brass_flag') else '') + ((' teal ' + ('ok' if d['teal_hue_ok'] else 'OUT')) if 'teal_hue_ok' in d else ''), d.get('hue_deg', ''), f, '%d K %+.2f EV (%s)' % (v['wb'], v.get('grade', {}).get('ev', 0), v.get('grade', {}).get('test', '')), d['pixels']) for f, v in sorted(meta.items()) if not f.startswith('_') for m, d in v.get('samples', {}).items()]
         with open(os.path.join(a.out, 'SAMPLES.md'), 'w') as fh:
             fh.write('# Integration colour changes: target albedo -> sampled render (median sRGB of the pixels showing that material, 3500 K grade)\n\n'
                      'Sampled = median of the LIT half of the pixels showing that material (ray-cast grid). Teal limewash must sit at hue 165-185.\n\n| material | target | sampled render | hue | view | camera WB (rule) | pixels |\n|---|---|---|---|---|---|---|\n')
