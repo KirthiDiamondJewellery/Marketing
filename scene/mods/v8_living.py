@@ -1366,7 +1366,7 @@ LAYOUT = dict(
     plant=(4.13, 0.70),                              # bird of paradise beside the sofa's south end
     plant_box=(3.80, 0.47, 4.43, 0.94),              # its foliage stays inside this plan box: off the slider approach (y>=0.46), 9 cm off the sofa arm, off the brick
     side19=(1.31, 1.60),                             # teak side table + clay table lamp between the two chairs: the corner's one light
-    pendant_y=2.65,                                  # dome pendant on the living beam (x 2.755): 0.8 m further from the lantern than r6
+    pendant_y=1.85,                                  # r8: 400 mm brass dome on the living beam (x 2.755) centred over the sandook / seating group; 1.58 m in plan from the lantern, 2.3 m from the curtain track
     pouf23=(2.80, 2.735),                             # madder-rust velvet drum pouf at the chest's north end
     pouf24=(2.86, 0.98),                             # teal pouf beside the planter's chair, clear of the chest
     rug11=(2.59, 1.87),
@@ -1493,7 +1493,7 @@ def apply(layout=None):
         pd.location.y += dy
         if Lp is not None and Lp.parent is None: Lp.location.y += dy
         bpy.context.view_layer.update(); mn2, mx2 = _hbounds(pd)
-        LOG['moved'].append(dict(name=pd.name, why=f'canopy / rod / cord in antique brass ({nb} slots, object-level); slid {dy:+.2f} m along the living beam to y {lay["pendant_y"]:.2f} (0.80 m further from the brick-corner lantern at (3.94, 0.80), over the north half of the seating), bottom {mn2.z:.2f} m', lights=[Lp.name] if Lp else []))
+        LOG['moved'].append(dict(name=pd.name, why=f'canopy / rod / cord in antique brass ({nb} slots, object-level); slid {dy:+.2f} m along the living beam to y {lay["pendant_y"]:.2f} (centred over the sandook and the seating group, {math.hypot(2.755 - 3.94, lay["pendant_y"] - 0.80):.2f} m in plan from the brick-corner lantern at (3.94, 0.80), 2.3 m from the curtain track at y -0.44), bottom {mn2.z:.2f} m', lights=[Lp.name] if Lp else []))
     _safe('pendant', pendant)
     # --- 5b. (feature_light r4 decision) the 0.6 m cream paper dome competed with the driftwood paper lantern: swap it for a 400 mm antique-brass dome
     def brass_dome():
