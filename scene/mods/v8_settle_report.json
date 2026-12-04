@@ -1,0 +1,6659 @@
+{
+ "pkg": "v8_settle",
+ "objects_checked": 343,
+ "moved": [
+  "Master Bedroom \u2013 Plant #122",
+  "Family Lounge \u2013 Plant #137",
+  "Maid's Room \u2013 Bed #61",
+  "Bedroom 1 \u2013 Nightstand #78",
+  "Bedroom 1 \u2013 Nightstand #78 lamp",
+  "Bedroom 1 \u2013 Nightstand #79",
+  "Bedroom 1 \u2013 Nightstand #79 lamp",
+  "Bedroom 2 \u2013 Nightstand #96",
+  "Bedroom 2 \u2013 Nightstand #96 lamp",
+  "Bedroom 2 \u2013 Nightstand #97",
+  "Bedroom 2 \u2013 Nightstand #97 lamp",
+  "Bedroom 3 \u2013 Nightstand #141",
+  "Bedroom 3 \u2013 Nightstand #141 lamp",
+  "Bedroom 3 \u2013 Nightstand #142",
+  "Bedroom 3 \u2013 Nightstand #142 lamp",
+  "Dining \u2013 Chair #33",
+  "Dining \u2013 Chair #34",
+  "Living \u2013 Pouf #24",
+  "Deck & Terrace Garden \u2013 Pot plant #183",
+  "Deck & Terrace Garden \u2013 Pot plant #184",
+  "Deck & Terrace Garden \u2013 Pot plant #185",
+  "Deck & Terrace Garden \u2013 Tree #169 planter",
+  "Deck & Terrace Garden \u2013 Tree #170 planter",
+  "Deck & Terrace Garden \u2013 Tulsi planter #171",
+  "Deck & Terrace Garden \u2013 Rug #153",
+  "Deck & Terrace Garden \u2013 Pot plant #166",
+  "Deck & Terrace Garden \u2013 Pot plant #167",
+  "West Balcony \u2013 Pot plant #193",
+  "West Balcony \u2013 Pot plant #194",
+  "West Balcony \u2013 Pot plant #195",
+  "Deck & Terrace Garden \u2013 Pot plant #168",
+  "Master Balcony \u2013 Plant #216",
+  "Deck & Terrace Garden \u2013 Lantern #162",
+  "Deck & Terrace Garden \u2013 Lantern #163",
+  "Deck & Terrace Garden \u2013 Lantern #164",
+  "Master Balcony \u2013 Chair #215",
+  "West Balcony \u2013 Chair #186",
+  "West Balcony \u2013 Chair #187",
+  "West Balcony \u2013 Chair #188",
+  "West Balcony \u2013 Chair #189",
+  "West Balcony \u2013 Plant #190",
+  "West Balcony \u2013 Plant #191",
+  "West Balcony \u2013 Plant #192",
+  "Deck & Terrace Garden \u2013 Plant #160",
+  "Bedroom 1 \u2013 Bed #77",
+  "Deck & Terrace Garden \u2013 Armchair #156",
+  "Deck & Terrace Garden \u2013 Lantern #165",
+  "Deck & Terrace Garden \u2013 Armchair #155",
+  "Deck & Terrace Garden \u2013 Pouf #159",
+  "Deck & Terrace Garden \u2013 Round table #157",
+  "Deck & Terrace Garden \u2013 Urli #158",
+  "Lamp 14",
+  "Lamp 15",
+  "Lamp 19",
+  "Lamp 20",
+  "Lamp 29",
+  "Lamp 30"
+ ],
+ "objects": [
+  {
+   "name": "Master Bedroom \u2013 Plant #122",
+   "kind": "movable",
+   "class": "free-standing",
+   "actions": [
+    {
+     "action": "wall push blocked (would collide), log only",
+     "tried": [
+      {
+       "dir": [
+        0.0,
+        1.0,
+        0.0
+       ],
+       "depth": 0.2094,
+       "blocked_by": [
+        "Master Bedroom \u2013 Curtains #123"
+       ]
+      }
+     ]
+    },
+    {
+     "action": "nudged clear of Master Bedroom \u2013 Decor (4.9 cm overlap, +1 cm)",
+     "dx": 0.0591,
+     "dy": 0.0,
+     "dz": 0.0,
+     "dist": 0.0591
+    },
+    {
+     "action": "pushed out of wall (20.9 cm deep, +1 cm clearance)",
+     "dx": 0.0,
+     "dy": 0.2194,
+     "dz": 0.0,
+     "dist": 0.2194
+    }
+   ],
+   "support": "Floor Master Bedroom",
+   "gap": -0.0,
+   "sink": 0.0,
+   "moved": [
+    0.0591,
+    0.2194,
+    0.0
+   ],
+   "dist": 0.2272
+  },
+  {
+   "name": "Family Lounge \u2013 Plant #137",
+   "kind": "movable",
+   "class": "free-standing",
+   "actions": [
+    {
+     "action": "pushed out of wall (7.3 cm deep, +1 cm clearance)",
+     "dx": 0.0,
+     "dy": 0.0827,
+     "dz": 0.0,
+     "dist": 0.0827
+    },
+    {
+     "action": "nudged clear of Family Lounge \u2013 TV unit #125 (2.7 cm overlap, +1 cm)",
+     "dx": -0.0366,
+     "dy": 0.0,
+     "dz": 0.0,
+     "dist": 0.0366
+    },
+    {
+     "action": "wall push blocked (would collide), log only",
+     "tried": [
+      {
+       "dir": [
+        1.0,
+        0.0,
+        0.0
+       ],
+       "depth": 0.1,
+       "blocked_by": [
+        "Family Lounge \u2013 brick TV wall",
+        "Family Lounge \u2013 TV unit #125"
+       ]
+      }
+     ]
+    }
+   ],
+   "support": "Floor Family Lounge",
+   "gap": -0.0,
+   "sink": 0.0,
+   "moved": [
+    -0.0366,
+    0.0827,
+    0.0
+   ],
+   "dist": 0.0904
+  },
+  {
+   "name": "Maid's Room \u2013 Bed #61",
+   "kind": "movable",
+   "class": "free-standing",
+   "actions": [
+    {
+     "action": "pushed out of wall (4.6 cm deep, +1 cm clearance)",
+     "dx": 0.0,
+     "dy": -0.0562,
+     "dz": 0.0,
+     "dist": 0.0562
+    },
+    {
+     "action": "blocks door approach (clear 0.47 m of 0.63 m), log only",
+     "other": "Door Maid's Room \u2013 Maid's Bath"
+    },
+    {
+     "action": "blocks door approach (clear 0.02 m of 0.66 m), log only",
+     "other": "Door Maid's Room \u2013 Utility / Drying"
+    }
+   ],
+   "support": "Floor Maid's Room",
+   "gap": 0.0,
+   "sink": -0.0,
+   "moved": [
+    0.0,
+    -0.0562,
+    0.0
+   ],
+   "dist": 0.0562
+  },
+  {
+   "name": "Bedroom 1 \u2013 Nightstand #78",
+   "kind": "movable",
+   "class": "free-standing",
+   "actions": [
+    {
+     "action": "pushed out of wall (0.5 cm deep, +1 cm clearance)",
+     "dx": 0.0,
+     "dy": -0.0152,
+     "dz": 0.0,
+     "dist": 0.0152
+    },
+    {
+     "action": "interpenetration logged",
+     "other": "Bedroom 1 \u2013 Armchair #84",
+     "depth": 0.2047
+    },
+    {
+     "action": "dropped onto Floor Bedroom 1 (5.0 cm gap)",
+     "dx": 0.0,
+     "dy": 0.0,
+     "dz": -0.05,
+     "dist": 0.05
+    },
+    {
+     "action": "blocks door approach (clear 0.14 m of 0.77 m), log only",
+     "other": "Door Bath 1 \u2013 Bed 1"
+    }
+   ],
+   "support": "Floor Bedroom 1",
+   "gap": 0.05,
+   "sink": 0.0,
+   "moved": [
+    0.0,
+    -0.0152,
+    -0.05
+   ],
+   "dist": 0.0522
+  },
+  {
+   "name": "Bedroom 1 \u2013 Nightstand #78 lamp",
+   "kind": "movable",
+   "class": "free-standing",
+   "actions": [
+    {
+     "action": "carried (pushed out of wall (0.5 cm deep, +1 cm clearance) of Bedroom 1 \u2013 Nightstand #78)",
+     "dx": 0.0,
+     "dy": -0.0152,
+     "dz": 0.0,
+     "dist": 0.0152
+    },
+    {
+     "action": "interpenetration logged",
+     "other": "Bedroom 1 \u2013 Armchair #84",
+     "depth": 0.0805
+    },
+    {
+     "action": "carried (dropped onto Floor Bedroom 1 (5.0 cm gap) of Bedroom 1 \u2013 Nightstand #78)",
+     "dx": 0.0,
+     "dy": 0.0,
+     "dz": -0.05,
+     "dist": 0.05
+    },
+    {
+     "action": "blocks door approach (clear 0.14 m of 0.77 m), log only",
+     "other": "Door Bath 1 \u2013 Bed 1"
+    }
+   ],
+   "support": "Bedroom 1 \u2013 Nightstand #78",
+   "gap": 0.0,
+   "sink": 0.0,
+   "moved": [
+    0.0,
+    -0.0152,
+    -0.05
+   ],
+   "dist": 0.0522
+  },
+  {
+   "name": "Bedroom 1 \u2013 Nightstand #79",
+   "kind": "movable",
+   "class": "free-standing",
+   "actions": [
+    {
+     "action": "pushed out of wall (0.5 cm deep, +1 cm clearance)",
+     "dx": 0.0,
+     "dy": -0.0152,
+     "dz": 0.0,
+     "dist": 0.0152
+    },
+    {
+     "action": "dropped onto Floor Bedroom 1 (5.0 cm gap)",
+     "dx": 0.0,
+     "dy": 0.0,
+     "dz": -0.05,
+     "dist": 0.05
+    }
+   ],
+   "support": "Floor Bedroom 1",
+   "gap": 0.05,
+   "sink": 0.0,
+   "moved": [
+    0.0,
+    -0.0152,
+    -0.05
+   ],
+   "dist": 0.0522
+  },
+  {
+   "name": "Bedroom 1 \u2013 Nightstand #79 lamp",
+   "kind": "movable",
+   "class": "free-standing",
+   "actions": [
+    {
+     "action": "carried (pushed out of wall (0.5 cm deep, +1 cm clearance) of Bedroom 1 \u2013 Nightstand #79)",
+     "dx": 0.0,
+     "dy": -0.0152,
+     "dz": 0.0,
+     "dist": 0.0152
+    },
+    {
+     "action": "carried (dropped onto Floor Bedroom 1 (5.0 cm gap) of Bedroom 1 \u2013 Nightstand #79)",
+     "dx": 0.0,
+     "dy": 0.0,
+     "dz": -0.05,
+     "dist": 0.05
+    }
+   ],
+   "support": "Bedroom 1 \u2013 Nightstand #79",
+   "gap": 0.0,
+   "sink": 0.0,
+   "moved": [
+    0.0,
+    -0.0152,
+    -0.05
+   ],
+   "dist": 0.0522
+  },
+  {
+   "name": "Bedroom 2 \u2013 Nightstand #96",
+   "kind": "movable",
+   "class": "free-standing",
+   "actions": [
+    {
+     "action": "dropped onto Floor Bedroom 2 (5.0 cm gap)",
+     "dx": 0.0,
+     "dy": 0.0,
+     "dz": -0.05,
+     "dist": 0.05
+    }
+   ],
+   "support": "Floor Bedroom 2",
+   "gap": 0.05,
+   "sink": 0.0,
+   "moved": [
+    0.0,
+    0.0,
+    -0.05
+   ],
+   "dist": 0.05
+  },
+  {
+   "name": "Bedroom 2 \u2013 Nightstand #96 lamp",
+   "kind": "movable",
+   "class": "free-standing",
+   "actions": [
+    {
+     "action": "carried (dropped onto Floor Bedroom 2 (5.0 cm gap) of Bedroom 2 \u2013 Nightstand #96)",
+     "dx": 0.0,
+     "dy": 0.0,
+     "dz": -0.05,
+     "dist": 0.05
+    }
+   ],
+   "support": "Bedroom 2 \u2013 Nightstand #96",
+   "gap": 0.0,
+   "sink": 0.0,
+   "moved": [
+    0.0,
+    0.0,
+    -0.05
+   ],
+   "dist": 0.05
+  },
+  {
+   "name": "Bedroom 2 \u2013 Nightstand #97",
+   "kind": "movable",
+   "class": "free-standing",
+   "actions": [
+    {
+     "action": "dropped onto Floor Bedroom 2 (5.0 cm gap)",
+     "dx": 0.0,
+     "dy": 0.0,
+     "dz": -0.05,
+     "dist": 0.05
+    }
+   ],
+   "support": "Floor Bedroom 2",
+   "gap": 0.05,
+   "sink": 0.0,
+   "moved": [
+    0.0,
+    0.0,
+    -0.05
+   ],
+   "dist": 0.05
+  },
+  {
+   "name": "Bedroom 2 \u2013 Nightstand #97 lamp",
+   "kind": "movable",
+   "class": "free-standing",
+   "actions": [
+    {
+     "action": "carried (dropped onto Floor Bedroom 2 (5.0 cm gap) of Bedroom 2 \u2013 Nightstand #97)",
+     "dx": 0.0,
+     "dy": 0.0,
+     "dz": -0.05,
+     "dist": 0.05
+    }
+   ],
+   "support": "Bedroom 2 \u2013 Nightstand #97",
+   "gap": 0.0,
+   "sink": 0.0,
+   "moved": [
+    0.0,
+    0.0,
+    -0.05
+   ],
+   "dist": 0.05
+  },
+  {
+   "name": "Bedroom 3 \u2013 Nightstand #141",
+   "kind": "movable",
+   "class": "free-standing",
+   "actions": [
+    {
+     "action": "dropped onto Floor Bedroom 3 (5.0 cm gap)",
+     "dx": 0.0,
+     "dy": 0.0,
+     "dz": -0.05,
+     "dist": 0.05
+    }
+   ],
+   "support": "Floor Bedroom 3",
+   "gap": 0.05,
+   "sink": 0.0,
+   "moved": [
+    0.0,
+    0.0,
+    -0.05
+   ],
+   "dist": 0.05
+  },
+  {
+   "name": "Bedroom 3 \u2013 Nightstand #141 lamp",
+   "kind": "movable",
+   "class": "free-standing",
+   "actions": [
+    {
+     "action": "carried (dropped onto Floor Bedroom 3 (5.0 cm gap) of Bedroom 3 \u2013 Nightstand #141)",
+     "dx": 0.0,
+     "dy": 0.0,
+     "dz": -0.05,
+     "dist": 0.05
+    }
+   ],
+   "support": "Bedroom 3 \u2013 Nightstand #141",
+   "gap": 0.0,
+   "sink": 0.0,
+   "moved": [
+    0.0,
+    0.0,
+    -0.05
+   ],
+   "dist": 0.05
+  },
+  {
+   "name": "Bedroom 3 \u2013 Nightstand #142",
+   "kind": "movable",
+   "class": "free-standing",
+   "actions": [
+    {
+     "action": "dropped onto Floor Bedroom 3 (5.0 cm gap)",
+     "dx": 0.0,
+     "dy": 0.0,
+     "dz": -0.05,
+     "dist": 0.05
+    }
+   ],
+   "support": "Floor Bedroom 3",
+   "gap": 0.05,
+   "sink": 0.0,
+   "moved": [
+    0.0,
+    0.0,
+    -0.05
+   ],
+   "dist": 0.05
+  },
+  {
+   "name": "Bedroom 3 \u2013 Nightstand #142 lamp",
+   "kind": "movable",
+   "class": "free-standing",
+   "actions": [
+    {
+     "action": "carried (dropped onto Floor Bedroom 3 (5.0 cm gap) of Bedroom 3 \u2013 Nightstand #142)",
+     "dx": 0.0,
+     "dy": 0.0,
+     "dz": -0.05,
+     "dist": 0.05
+    }
+   ],
+   "support": "Bedroom 3 \u2013 Nightstand #142",
+   "gap": 0.0,
+   "sink": 0.0,
+   "moved": [
+    0.0,
+    0.0,
+    -0.05
+   ],
+   "dist": 0.05
+  },
+  {
+   "name": "Dining \u2013 Chair #33",
+   "kind": "movable",
+   "class": "free-standing",
+   "actions": [
+    {
+     "action": "nudged clear of Dining \u2013 Table #28 (3.2 cm overlap, +1 cm)",
+     "dx": 0.0,
+     "dy": 0.0417,
+     "dz": 0.0,
+     "dist": 0.0417
+    }
+   ],
+   "support": "Floor Dining",
+   "gap": 0.0,
+   "sink": -0.0,
+   "moved": [
+    0.0,
+    0.0417,
+    0.0
+   ],
+   "dist": 0.0417
+  },
+  {
+   "name": "Dining \u2013 Chair #34",
+   "kind": "movable",
+   "class": "free-standing",
+   "actions": [
+    {
+     "action": "nudged clear of Dining \u2013 Table #28 (3.2 cm overlap, +1 cm)",
+     "dx": 0.0,
+     "dy": -0.0417,
+     "dz": 0.0,
+     "dist": 0.0417
+    }
+   ],
+   "support": "Floor Dining",
+   "gap": -0.0,
+   "sink": 0.0,
+   "moved": [
+    0.0,
+    -0.0417,
+    0.0
+   ],
+   "dist": 0.0417
+  },
+  {
+   "name": "Living \u2013 Pouf #24",
+   "kind": "movable",
+   "class": "free-standing",
+   "actions": [
+    {
+     "action": "nudged clear of Living \u2013 Armchair #13 (2.6 cm overlap, +1 cm)",
+     "dx": 0.0,
+     "dy": 0.0356,
+     "dz": 0.0,
+     "dist": 0.0356
+    }
+   ],
+   "support": "Floor Living",
+   "gap": 0.0,
+   "sink": -0.0,
+   "moved": [
+    0.0,
+    0.0356,
+    0.0
+   ],
+   "dist": 0.0356
+  },
+  {
+   "name": "Deck & Terrace Garden \u2013 Pot plant #183",
+   "kind": "movable",
+   "class": "free-standing",
+   "actions": [
+    {
+     "action": "dropped onto Floor Deck & Terrace Garden (3.0 cm gap)",
+     "dx": 0.0,
+     "dy": 0.0,
+     "dz": -0.03,
+     "dist": 0.03
+    }
+   ],
+   "support": "Floor Deck & Terrace Garden",
+   "gap": 0.03,
+   "sink": 0.0,
+   "moved": [
+    0.0,
+    0.0,
+    -0.03
+   ],
+   "dist": 0.03
+  },
+  {
+   "name": "Deck & Terrace Garden \u2013 Pot plant #184",
+   "kind": "movable",
+   "class": "free-standing",
+   "actions": [
+    {
+     "action": "dropped onto Floor Deck & Terrace Garden (3.0 cm gap)",
+     "dx": 0.0,
+     "dy": 0.0,
+     "dz": -0.03,
+     "dist": 0.03
+    }
+   ],
+   "support": "Floor Deck & Terrace Garden",
+   "gap": 0.03,
+   "sink": 0.0,
+   "moved": [
+    0.0,
+    0.0,
+    -0.03
+   ],
+   "dist": 0.03
+  },
+  {
+   "name": "Deck & Terrace Garden \u2013 Pot plant #185",
+   "kind": "movable",
+   "class": "free-standing",
+   "actions": [
+    {
+     "action": "dropped onto Floor Deck & Terrace Garden (3.0 cm gap)",
+     "dx": 0.0,
+     "dy": 0.0,
+     "dz": -0.03,
+     "dist": 0.03
+    }
+   ],
+   "support": "Floor Deck & Terrace Garden",
+   "gap": 0.03,
+   "sink": 0.0,
+   "moved": [
+    0.0,
+    0.0,
+    -0.03
+   ],
+   "dist": 0.03
+  },
+  {
+   "name": "Deck & Terrace Garden \u2013 Tree #169 planter",
+   "kind": "movable",
+   "class": "free-standing",
+   "actions": [
+    {
+     "action": "dropped onto Floor Deck & Terrace Garden (3.0 cm gap)",
+     "dx": 0.0,
+     "dy": 0.0,
+     "dz": -0.03,
+     "dist": 0.03
+    }
+   ],
+   "support": "Floor Deck & Terrace Garden",
+   "gap": 0.03,
+   "sink": 0.0,
+   "moved": [
+    0.0,
+    0.0,
+    -0.03
+   ],
+   "dist": 0.03
+  },
+  {
+   "name": "Deck & Terrace Garden \u2013 Tree #170 planter",
+   "kind": "movable",
+   "class": "free-standing",
+   "actions": [
+    {
+     "action": "dropped onto Floor Deck & Terrace Garden (3.0 cm gap)",
+     "dx": 0.0,
+     "dy": 0.0,
+     "dz": -0.03,
+     "dist": 0.03
+    }
+   ],
+   "support": "Floor Deck & Terrace Garden",
+   "gap": 0.03,
+   "sink": 0.0,
+   "moved": [
+    0.0,
+    0.0,
+    -0.03
+   ],
+   "dist": 0.03
+  },
+  {
+   "name": "Deck & Terrace Garden \u2013 Tulsi planter #171",
+   "kind": "movable",
+   "class": "free-standing",
+   "actions": [
+    {
+     "action": "dropped onto Floor Deck & Terrace Garden (3.0 cm gap)",
+     "dx": 0.0,
+     "dy": 0.0,
+     "dz": -0.03,
+     "dist": 0.03
+    }
+   ],
+   "support": "Floor Deck & Terrace Garden",
+   "gap": 0.03,
+   "sink": 0.0,
+   "moved": [
+    0.0,
+    0.0,
+    -0.03
+   ],
+   "dist": 0.03
+  },
+  {
+   "name": "Deck & Terrace Garden \u2013 Rug #153",
+   "kind": "soft",
+   "class": "floor covering",
+   "actions": [
+    {
+     "action": "dropped onto Floor Deck & Terrace Garden (2.4 cm gap)",
+     "dx": 0.0,
+     "dy": 0.0,
+     "dz": -0.024,
+     "dist": 0.024
+    }
+   ],
+   "support": "Floor Deck & Terrace Garden",
+   "gap": 0.024,
+   "sink": 0.0,
+   "moved": [
+    0.0,
+    0.0,
+    -0.024
+   ],
+   "dist": 0.024
+  },
+  {
+   "name": "Deck & Terrace Garden \u2013 Lantern #162",
+   "kind": "movable",
+   "class": "free-standing",
+   "actions": [
+    {
+     "action": "dropped onto Floor Deck & Terrace Garden (2.0 cm gap)",
+     "dx": 0.0,
+     "dy": 0.0,
+     "dz": -0.02,
+     "dist": 0.02
+    }
+   ],
+   "support": "Floor Deck & Terrace Garden",
+   "gap": 0.02,
+   "sink": 0.0,
+   "moved": [
+    0.0,
+    0.0,
+    -0.02
+   ],
+   "dist": 0.02
+  },
+  {
+   "name": "Deck & Terrace Garden \u2013 Lantern #163",
+   "kind": "movable",
+   "class": "free-standing",
+   "actions": [
+    {
+     "action": "dropped onto Floor Deck & Terrace Garden (2.0 cm gap)",
+     "dx": 0.0,
+     "dy": 0.0,
+     "dz": -0.02,
+     "dist": 0.02
+    }
+   ],
+   "support": "Floor Deck & Terrace Garden",
+   "gap": 0.02,
+   "sink": 0.0,
+   "moved": [
+    0.0,
+    0.0,
+    -0.02
+   ],
+   "dist": 0.02
+  },
+  {
+   "name": "Deck & Terrace Garden \u2013 Lantern #164",
+   "kind": "movable",
+   "class": "free-standing",
+   "actions": [
+    {
+     "action": "dropped onto Floor Deck & Terrace Garden (2.0 cm gap)",
+     "dx": 0.0,
+     "dy": 0.0,
+     "dz": -0.02,
+     "dist": 0.02
+    }
+   ],
+   "support": "Floor Deck & Terrace Garden",
+   "gap": 0.02,
+   "sink": 0.0,
+   "moved": [
+    0.0,
+    0.0,
+    -0.02
+   ],
+   "dist": 0.02
+  },
+  {
+   "name": "Deck & Terrace Garden \u2013 Plant #160",
+   "kind": "movable",
+   "class": "free-standing",
+   "actions": [
+    {
+     "action": "dropped onto Floor Deck & Terrace Garden (2.0 cm gap)",
+     "dx": 0.0,
+     "dy": 0.0,
+     "dz": -0.02,
+     "dist": 0.02
+    },
+    {
+     "action": "overlaps opening/door (log only)",
+     "other": "Sliding door Family Lounge \u2013 Deck & Terrace Garden"
+    }
+   ],
+   "support": "Floor Deck & Terrace Garden",
+   "gap": 0.02,
+   "sink": 0.0,
+   "moved": [
+    0.0,
+    0.0,
+    -0.02
+   ],
+   "dist": 0.02
+  },
+  {
+   "name": "Deck & Terrace Garden \u2013 Pot plant #166",
+   "kind": "movable",
+   "class": "free-standing",
+   "actions": [
+    {
+     "action": "dropped onto Floor Deck & Terrace Garden (2.0 cm gap)",
+     "dx": 0.0,
+     "dy": 0.0,
+     "dz": -0.02,
+     "dist": 0.02
+    }
+   ],
+   "support": "Floor Deck & Terrace Garden",
+   "gap": 0.02,
+   "sink": 0.0,
+   "moved": [
+    0.0,
+    0.0,
+    -0.02
+   ],
+   "dist": 0.02
+  },
+  {
+   "name": "Deck & Terrace Garden \u2013 Pot plant #167",
+   "kind": "movable",
+   "class": "free-standing",
+   "actions": [
+    {
+     "action": "dropped onto Floor Deck & Terrace Garden (2.0 cm gap)",
+     "dx": 0.0,
+     "dy": 0.0,
+     "dz": -0.02,
+     "dist": 0.02
+    }
+   ],
+   "support": "Floor Deck & Terrace Garden",
+   "gap": 0.02,
+   "sink": 0.0,
+   "moved": [
+    0.0,
+    0.0,
+    -0.02
+   ],
+   "dist": 0.02
+  },
+  {
+   "name": "Deck & Terrace Garden \u2013 Pot plant #168",
+   "kind": "movable",
+   "class": "free-standing",
+   "actions": [
+    {
+     "action": "dropped onto Floor Deck & Terrace Garden (2.0 cm gap)",
+     "dx": 0.0,
+     "dy": 0.0,
+     "dz": -0.02,
+     "dist": 0.02
+    }
+   ],
+   "support": "Floor Deck & Terrace Garden",
+   "gap": 0.02,
+   "sink": 0.0,
+   "moved": [
+    0.0,
+    0.0,
+    -0.02
+   ],
+   "dist": 0.02
+  },
+  {
+   "name": "Master Balcony \u2013 Chair #215",
+   "kind": "movable",
+   "class": "free-standing",
+   "actions": [
+    {
+     "action": "dropped onto Floor (2.0 cm gap)",
+     "dx": 0.0,
+     "dy": 0.0,
+     "dz": -0.02,
+     "dist": 0.02
+    }
+   ],
+   "support": "Floor",
+   "gap": 0.02,
+   "sink": 0.0,
+   "moved": [
+    0.0,
+    0.0,
+    -0.02
+   ],
+   "dist": 0.02
+  },
+  {
+   "name": "Master Balcony \u2013 Plant #216",
+   "kind": "movable",
+   "class": "free-standing",
+   "actions": [
+    {
+     "action": "dropped onto Floor (2.0 cm gap)",
+     "dx": 0.0,
+     "dy": 0.0,
+     "dz": -0.02,
+     "dist": 0.02
+    }
+   ],
+   "support": "Floor",
+   "gap": 0.02,
+   "sink": 0.0,
+   "moved": [
+    0.0,
+    0.0,
+    -0.02
+   ],
+   "dist": 0.02
+  },
+  {
+   "name": "West Balcony \u2013 Chair #186",
+   "kind": "movable",
+   "class": "free-standing",
+   "actions": [
+    {
+     "action": "dropped onto Floor West Balcony (2.0 cm gap)",
+     "dx": 0.0,
+     "dy": 0.0,
+     "dz": -0.02,
+     "dist": 0.02
+    },
+    {
+     "action": "blocks door approach (clear 0.43 m of 2.02 m), log only",
+     "other": "Sliding door West Balcony \u2013 Bed 1"
+    }
+   ],
+   "support": "Floor West Balcony",
+   "gap": 0.02,
+   "sink": 0.0,
+   "moved": [
+    0.0,
+    0.0,
+    -0.02
+   ],
+   "dist": 0.02
+  },
+  {
+   "name": "West Balcony \u2013 Chair #187",
+   "kind": "movable",
+   "class": "free-standing",
+   "actions": [
+    {
+     "action": "dropped onto Floor West Balcony (2.0 cm gap)",
+     "dx": 0.0,
+     "dy": 0.0,
+     "dz": -0.02,
+     "dist": 0.02
+    },
+    {
+     "action": "blocks door approach (clear 0.43 m of 2.02 m), log only",
+     "other": "Sliding door West Balcony \u2013 Bed 1"
+    }
+   ],
+   "support": "Floor West Balcony",
+   "gap": 0.02,
+   "sink": 0.0,
+   "moved": [
+    0.0,
+    0.0,
+    -0.02
+   ],
+   "dist": 0.02
+  },
+  {
+   "name": "West Balcony \u2013 Chair #188",
+   "kind": "movable",
+   "class": "free-standing",
+   "actions": [
+    {
+     "action": "dropped onto Floor West Balcony (2.0 cm gap)",
+     "dx": 0.0,
+     "dy": 0.0,
+     "dz": -0.02,
+     "dist": 0.02
+    },
+    {
+     "action": "blocks door approach (clear 0.43 m of 2.02 m), log only",
+     "other": "Sliding door West Balcony \u2013 Bed 2"
+    }
+   ],
+   "support": "Floor West Balcony",
+   "gap": 0.02,
+   "sink": 0.0,
+   "moved": [
+    0.0,
+    0.0,
+    -0.02
+   ],
+   "dist": 0.02
+  },
+  {
+   "name": "West Balcony \u2013 Chair #189",
+   "kind": "movable",
+   "class": "free-standing",
+   "actions": [
+    {
+     "action": "dropped onto Floor West Balcony (2.0 cm gap)",
+     "dx": 0.0,
+     "dy": 0.0,
+     "dz": -0.02,
+     "dist": 0.02
+    },
+    {
+     "action": "blocks door approach (clear 0.43 m of 2.02 m), log only",
+     "other": "Sliding door West Balcony \u2013 Bed 2"
+    }
+   ],
+   "support": "Floor West Balcony",
+   "gap": 0.02,
+   "sink": 0.0,
+   "moved": [
+    0.0,
+    0.0,
+    -0.02
+   ],
+   "dist": 0.02
+  },
+  {
+   "name": "West Balcony \u2013 Plant #190",
+   "kind": "movable",
+   "class": "free-standing",
+   "actions": [
+    {
+     "action": "dropped onto Floor West Balcony (2.0 cm gap)",
+     "dx": 0.0,
+     "dy": 0.0,
+     "dz": -0.02,
+     "dist": 0.02
+    }
+   ],
+   "support": "Floor West Balcony",
+   "gap": 0.02,
+   "sink": 0.0,
+   "moved": [
+    0.0,
+    0.0,
+    -0.02
+   ],
+   "dist": 0.02
+  },
+  {
+   "name": "West Balcony \u2013 Plant #191",
+   "kind": "movable",
+   "class": "free-standing",
+   "actions": [
+    {
+     "action": "dropped onto Floor West Balcony (2.0 cm gap)",
+     "dx": 0.0,
+     "dy": 0.0,
+     "dz": -0.02,
+     "dist": 0.02
+    }
+   ],
+   "support": "Floor West Balcony",
+   "gap": 0.02,
+   "sink": 0.0,
+   "moved": [
+    0.0,
+    0.0,
+    -0.02
+   ],
+   "dist": 0.02
+  },
+  {
+   "name": "West Balcony \u2013 Plant #192",
+   "kind": "movable",
+   "class": "free-standing",
+   "actions": [
+    {
+     "action": "dropped onto Floor West Balcony (2.0 cm gap)",
+     "dx": 0.0,
+     "dy": 0.0,
+     "dz": -0.02,
+     "dist": 0.02
+    },
+    {
+     "action": "blocks door approach (clear 0.43 m of 2.02 m), log only",
+     "other": "Sliding door West Balcony \u2013 Bed 2"
+    }
+   ],
+   "support": "Floor West Balcony",
+   "gap": 0.02,
+   "sink": 0.0,
+   "moved": [
+    0.0,
+    0.0,
+    -0.02
+   ],
+   "dist": 0.02
+  },
+  {
+   "name": "West Balcony \u2013 Pot plant #193",
+   "kind": "movable",
+   "class": "free-standing",
+   "actions": [
+    {
+     "action": "dropped onto Floor West Balcony (2.0 cm gap)",
+     "dx": 0.0,
+     "dy": 0.0,
+     "dz": -0.02,
+     "dist": 0.02
+    }
+   ],
+   "support": "Floor West Balcony",
+   "gap": 0.02,
+   "sink": 0.0,
+   "moved": [
+    0.0,
+    0.0,
+    -0.02
+   ],
+   "dist": 0.02
+  },
+  {
+   "name": "West Balcony \u2013 Pot plant #194",
+   "kind": "movable",
+   "class": "free-standing",
+   "actions": [
+    {
+     "action": "dropped onto Floor West Balcony (2.0 cm gap)",
+     "dx": 0.0,
+     "dy": 0.0,
+     "dz": -0.02,
+     "dist": 0.02
+    }
+   ],
+   "support": "Floor West Balcony",
+   "gap": 0.02,
+   "sink": 0.0,
+   "moved": [
+    0.0,
+    0.0,
+    -0.02
+   ],
+   "dist": 0.02
+  },
+  {
+   "name": "West Balcony \u2013 Pot plant #195",
+   "kind": "movable",
+   "class": "free-standing",
+   "actions": [
+    {
+     "action": "dropped onto Floor West Balcony (2.0 cm gap)",
+     "dx": 0.0,
+     "dy": 0.0,
+     "dz": -0.02,
+     "dist": 0.02
+    }
+   ],
+   "support": "Floor West Balcony",
+   "gap": 0.02,
+   "sink": 0.0,
+   "moved": [
+    0.0,
+    0.0,
+    -0.02
+   ],
+   "dist": 0.02
+  },
+  {
+   "name": "Bedroom 1 \u2013 Bed #77",
+   "kind": "movable",
+   "class": "free-standing",
+   "actions": [
+    {
+     "action": "pushed out of wall (0.5 cm deep, +1 cm clearance)",
+     "dx": 0.0,
+     "dy": -0.0152,
+     "dz": 0.0,
+     "dist": 0.0152
+    }
+   ],
+   "support": "Floor Bedroom 1",
+   "gap": 0.0,
+   "sink": -0.0,
+   "moved": [
+    0.0,
+    -0.0152,
+    0.0
+   ],
+   "dist": 0.0152
+  },
+  {
+   "name": "Deck & Terrace Garden \u2013 Armchair #156",
+   "kind": "movable",
+   "class": "free-standing",
+   "actions": [
+    {
+     "action": "dropped onto Deck & Terrace Garden \u2013 Rug #153 (0.8 cm gap)",
+     "dx": 0.0,
+     "dy": 0.0,
+     "dz": -0.008,
+     "dist": 0.008
+    }
+   ],
+   "support": "Deck & Terrace Garden \u2013 Rug #153",
+   "gap": 0.008,
+   "sink": 0.0,
+   "moved": [
+    0.0,
+    0.0,
+    -0.008
+   ],
+   "dist": 0.008
+  },
+  {
+   "name": "Deck & Terrace Garden \u2013 Lantern #165",
+   "kind": "movable",
+   "class": "free-standing",
+   "actions": [
+    {
+     "action": "dropped onto Floor Deck & Terrace Garden (0.8 cm gap)",
+     "dx": 0.0,
+     "dy": 0.0,
+     "dz": -0.0079,
+     "dist": 0.0079
+    }
+   ],
+   "support": "Floor Deck & Terrace Garden",
+   "gap": 0.0079,
+   "sink": 0.0,
+   "moved": [
+    0.0,
+    0.0,
+    -0.0079
+   ],
+   "dist": 0.0079
+  },
+  {
+   "name": "Deck & Terrace Garden \u2013 Armchair #155",
+   "kind": "movable",
+   "class": "free-standing",
+   "actions": [
+    {
+     "action": "dropped onto Deck & Terrace Garden \u2013 Rug #153 (0.8 cm gap)",
+     "dx": 0.0,
+     "dy": 0.0,
+     "dz": -0.0078,
+     "dist": 0.0078
+    }
+   ],
+   "support": "Deck & Terrace Garden \u2013 Rug #153",
+   "gap": 0.0078,
+   "sink": 0.0,
+   "moved": [
+    0.0,
+    0.0,
+    -0.0078
+   ],
+   "dist": 0.0078
+  },
+  {
+   "name": "Deck & Terrace Garden \u2013 Pouf #159",
+   "kind": "movable",
+   "class": "free-standing",
+   "actions": [
+    {
+     "action": "dropped onto Deck & Terrace Garden \u2013 Rug #153 (0.7 cm gap)",
+     "dx": 0.0,
+     "dy": 0.0,
+     "dz": -0.0074,
+     "dist": 0.0074
+    }
+   ],
+   "support": "Deck & Terrace Garden \u2013 Rug #153",
+   "gap": 0.0074,
+   "sink": 0.0,
+   "moved": [
+    0.0,
+    0.0,
+    -0.0074
+   ],
+   "dist": 0.0074
+  },
+  {
+   "name": "Deck & Terrace Garden \u2013 Round table #157",
+   "kind": "movable",
+   "class": "free-standing",
+   "actions": [
+    {
+     "action": "dropped onto Deck & Terrace Garden \u2013 Rug #153 (0.7 cm gap)",
+     "dx": 0.0,
+     "dy": 0.0,
+     "dz": -0.0073,
+     "dist": 0.0073
+    }
+   ],
+   "support": "Deck & Terrace Garden \u2013 Rug #153",
+   "gap": 0.0073,
+   "sink": 0.0,
+   "moved": [
+    0.0,
+    0.0,
+    -0.0073
+   ],
+   "dist": 0.0073
+  },
+  {
+   "name": "Deck & Terrace Garden \u2013 Urli #158",
+   "kind": "movable",
+   "class": "free-standing",
+   "actions": [
+    {
+     "action": "carried (dropped onto Deck & Terrace Garden \u2013 Rug #153 (0.7 cm gap) of Deck & Terrace Garden \u2013 Round table #157)",
+     "dx": 0.0,
+     "dy": 0.0,
+     "dz": -0.0073,
+     "dist": 0.0073
+    }
+   ],
+   "support": "Deck & Terrace Garden \u2013 Round table #157",
+   "gap": 0.0012,
+   "sink": 0.0,
+   "moved": [
+    0.0,
+    0.0,
+    -0.0073
+   ],
+   "dist": 0.0073
+  },
+  {
+   "name": "Bathroom 1 \u2013 arched mirror",
+   "kind": "static",
+   "class": "wall-mounted/hung/light",
+   "actions": [
+    {
+     "action": "checked (not movable)"
+    }
+   ],
+   "moved": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dist": 0.0
+  },
+  {
+   "name": "Bathroom 1 \u2013 bidet spray",
+   "kind": "static",
+   "class": "bathroom/kitchen fixture",
+   "actions": [
+    {
+     "action": "checked (not movable)"
+    }
+   ],
+   "moved": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dist": 0.0
+  },
+  {
+   "name": "Bathroom 1 \u2013 black sconce",
+   "kind": "static",
+   "class": "wall-mounted/hung/light",
+   "actions": [
+    {
+     "action": "checked (not movable)"
+    }
+   ],
+   "moved": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dist": 0.0
+  },
+  {
+   "name": "Bathroom 1 \u2013 black spout",
+   "kind": "static",
+   "class": "bathroom/kitchen fixture",
+   "actions": [
+    {
+     "action": "checked (not movable)"
+    }
+   ],
+   "moved": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dist": 0.0
+  },
+  {
+   "name": "Bathroom 1 \u2013 brass towel shelf",
+   "kind": "static",
+   "class": "wall-mounted/hung/light",
+   "actions": [
+    {
+     "action": "checked (not movable)"
+    }
+   ],
+   "moved": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dist": 0.0
+  },
+  {
+   "name": "Bathroom 1 \u2013 brush holder",
+   "kind": "movable",
+   "class": "free-standing",
+   "actions": [
+    {
+     "action": "ok"
+    }
+   ],
+   "support": "Floor Bathroom 1",
+   "gap": 0.0,
+   "sink": -0.0,
+   "moved": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dist": 0.0
+  },
+  {
+   "name": "Bathroom 1 \u2013 carved relief",
+   "kind": "static",
+   "class": "world-assembled (origin at 0,0,0)",
+   "actions": [
+    {
+     "action": "checked (not movable)"
+    }
+   ],
+   "moved": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dist": 0.0
+  },
+  {
+   "name": "Bathroom 1 \u2013 classic WC",
+   "kind": "static",
+   "class": "bathroom/kitchen fixture",
+   "actions": [
+    {
+     "action": "checked (not movable)"
+    }
+   ],
+   "moved": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dist": 0.0
+  },
+  {
+   "name": "Bathroom 1 \u2013 downlight 0",
+   "kind": "static",
+   "class": "world-assembled (origin at 0,0,0)",
+   "actions": [
+    {
+     "action": "checked (not movable)"
+    }
+   ],
+   "moved": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dist": 0.0
+  },
+  {
+   "name": "Bathroom 1 \u2013 downlight 1",
+   "kind": "static",
+   "class": "world-assembled (origin at 0,0,0)",
+   "actions": [
+    {
+     "action": "checked (not movable)"
+    }
+   ],
+   "moved": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dist": 0.0
+  },
+  {
+   "name": "Bathroom 1 \u2013 drain root",
+   "kind": "static",
+   "class": "world-assembled (origin at 0,0,0)",
+   "actions": [
+    {
+     "action": "checked (not movable)"
+    }
+   ],
+   "moved": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dist": 0.0
+  },
+  {
+   "name": "Bathroom 1 \u2013 rain shower",
+   "kind": "static",
+   "class": "bathroom/kitchen fixture",
+   "actions": [
+    {
+     "action": "checked (not movable)"
+    }
+   ],
+   "moved": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dist": 0.0
+  },
+  {
+   "name": "Bathroom 1 \u2013 roll holder",
+   "kind": "static",
+   "class": "wall-mounted/hung/light",
+   "actions": [
+    {
+     "action": "checked (not movable)"
+    }
+   ],
+   "moved": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dist": 0.0
+  },
+  {
+   "name": "Bathroom 1 \u2013 shower screen",
+   "kind": "static",
+   "class": "bathroom/kitchen fixture",
+   "actions": [
+    {
+     "action": "checked (not movable)"
+    }
+   ],
+   "moved": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dist": 0.0
+  },
+  {
+   "name": "Bathroom 1 \u2013 washstand",
+   "kind": "static",
+   "class": "bathroom/kitchen fixture",
+   "actions": [
+    {
+     "action": "checked (not movable)"
+    }
+   ],
+   "moved": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dist": 0.0
+  },
+  {
+   "name": "Bathroom 1 \u2013 white vessel",
+   "kind": "static",
+   "class": "bathroom/kitchen fixture",
+   "actions": [
+    {
+     "action": "checked (not movable)"
+    }
+   ],
+   "moved": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dist": 0.0
+  },
+  {
+   "name": "Bathroom 2 \u2013 bidet spray",
+   "kind": "static",
+   "class": "bathroom/kitchen fixture",
+   "actions": [
+    {
+     "action": "checked (not movable)"
+    }
+   ],
+   "moved": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dist": 0.0
+  },
+  {
+   "name": "Bathroom 2 \u2013 brass mixer",
+   "kind": "static",
+   "class": "bathroom/kitchen fixture",
+   "actions": [
+    {
+     "action": "checked (not movable)"
+    }
+   ],
+   "moved": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dist": 0.0
+  },
+  {
+   "name": "Bathroom 2 \u2013 brass towel shelf",
+   "kind": "static",
+   "class": "wall-mounted/hung/light",
+   "actions": [
+    {
+     "action": "checked (not movable)"
+    }
+   ],
+   "moved": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dist": 0.0
+  },
+  {
+   "name": "Bathroom 2 \u2013 downlight 0",
+   "kind": "static",
+   "class": "world-assembled (origin at 0,0,0)",
+   "actions": [
+    {
+     "action": "checked (not movable)"
+    }
+   ],
+   "moved": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dist": 0.0
+  },
+  {
+   "name": "Bathroom 2 \u2013 downlight 1",
+   "kind": "static",
+   "class": "world-assembled (origin at 0,0,0)",
+   "actions": [
+    {
+     "action": "checked (not movable)"
+    }
+   ],
+   "moved": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dist": 0.0
+  },
+  {
+   "name": "Bathroom 2 \u2013 floating vanity",
+   "kind": "static",
+   "class": "bathroom/kitchen fixture",
+   "actions": [
+    {
+     "action": "checked (not movable)"
+    }
+   ],
+   "moved": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dist": 0.0
+  },
+  {
+   "name": "Bathroom 2 \u2013 jute mat",
+   "kind": "soft",
+   "class": "floor covering",
+   "actions": [
+    {
+     "action": "ok"
+    }
+   ],
+   "support": "Floor Bathroom 2",
+   "gap": -0.0,
+   "sink": 0.0,
+   "moved": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dist": 0.0
+  },
+  {
+   "name": "Bathroom 2 \u2013 oval vessel",
+   "kind": "static",
+   "class": "bathroom/kitchen fixture",
+   "actions": [
+    {
+     "action": "checked (not movable)"
+    }
+   ],
+   "moved": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dist": 0.0
+  },
+  {
+   "name": "Bathroom 2 \u2013 rain shower",
+   "kind": "static",
+   "class": "bathroom/kitchen fixture",
+   "actions": [
+    {
+     "action": "checked (not movable)"
+    }
+   ],
+   "moved": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dist": 0.0
+  },
+  {
+   "name": "Bathroom 2 \u2013 roll holder",
+   "kind": "static",
+   "class": "wall-mounted/hung/light",
+   "actions": [
+    {
+     "action": "checked (not movable)"
+    }
+   ],
+   "moved": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dist": 0.0
+  },
+  {
+   "name": "Bathroom 2 \u2013 round timber mirror",
+   "kind": "static",
+   "class": "wall-mounted/hung/light",
+   "actions": [
+    {
+     "action": "checked (not movable)"
+    }
+   ],
+   "moved": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dist": 0.0
+  },
+  {
+   "name": "Bathroom 2 \u2013 sconce 0",
+   "kind": "static",
+   "class": "wall-mounted/hung/light",
+   "actions": [
+    {
+     "action": "checked (not movable)"
+    }
+   ],
+   "moved": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dist": 0.0
+  },
+  {
+   "name": "Bathroom 2 \u2013 sconce 1",
+   "kind": "static",
+   "class": "wall-mounted/hung/light",
+   "actions": [
+    {
+     "action": "checked (not movable)"
+    }
+   ],
+   "moved": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dist": 0.0
+  },
+  {
+   "name": "Bathroom 2 \u2013 shower screen",
+   "kind": "static",
+   "class": "bathroom/kitchen fixture",
+   "actions": [
+    {
+     "action": "checked (not movable)"
+    }
+   ],
+   "moved": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dist": 0.0
+  },
+  {
+   "name": "Bathroom 2 \u2013 wall-hung WC",
+   "kind": "static",
+   "class": "wall-mounted/hung/light",
+   "actions": [
+    {
+     "action": "checked (not movable)"
+    }
+   ],
+   "moved": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dist": 0.0
+  },
+  {
+   "name": "Bathroom 3 \u2013 bidet spray",
+   "kind": "static",
+   "class": "bathroom/kitchen fixture",
+   "actions": [
+    {
+     "action": "checked (not movable)"
+    }
+   ],
+   "moved": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dist": 0.0
+  },
+  {
+   "name": "Bathroom 3 \u2013 brass mixer",
+   "kind": "static",
+   "class": "bathroom/kitchen fixture",
+   "actions": [
+    {
+     "action": "checked (not movable)"
+    }
+   ],
+   "moved": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dist": 0.0
+  },
+  {
+   "name": "Bathroom 3 \u2013 brass towel shelf",
+   "kind": "static",
+   "class": "wall-mounted/hung/light",
+   "actions": [
+    {
+     "action": "checked (not movable)"
+    }
+   ],
+   "moved": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dist": 0.0
+  },
+  {
+   "name": "Bathroom 3 \u2013 downlight 0",
+   "kind": "static",
+   "class": "world-assembled (origin at 0,0,0)",
+   "actions": [
+    {
+     "action": "checked (not movable)"
+    }
+   ],
+   "moved": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dist": 0.0
+  },
+  {
+   "name": "Bathroom 3 \u2013 downlight 1",
+   "kind": "static",
+   "class": "world-assembled (origin at 0,0,0)",
+   "actions": [
+    {
+     "action": "checked (not movable)"
+    }
+   ],
+   "moved": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dist": 0.0
+  },
+  {
+   "name": "Bathroom 3 \u2013 floating vanity",
+   "kind": "static",
+   "class": "bathroom/kitchen fixture",
+   "actions": [
+    {
+     "action": "checked (not movable)"
+    }
+   ],
+   "moved": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dist": 0.0
+  },
+  {
+   "name": "Bathroom 3 \u2013 jute mat",
+   "kind": "soft",
+   "class": "floor covering",
+   "actions": [
+    {
+     "action": "ok"
+    }
+   ],
+   "support": "Floor Bathroom 3",
+   "gap": 0.0,
+   "sink": -0.0,
+   "moved": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dist": 0.0
+  },
+  {
+   "name": "Bathroom 3 \u2013 oval vessel",
+   "kind": "static",
+   "class": "bathroom/kitchen fixture",
+   "actions": [
+    {
+     "action": "checked (not movable)"
+    }
+   ],
+   "moved": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dist": 0.0
+  },
+  {
+   "name": "Bathroom 3 \u2013 rain shower",
+   "kind": "static",
+   "class": "bathroom/kitchen fixture",
+   "actions": [
+    {
+     "action": "checked (not movable)"
+    }
+   ],
+   "moved": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dist": 0.0
+  },
+  {
+   "name": "Bathroom 3 \u2013 roll holder",
+   "kind": "static",
+   "class": "wall-mounted/hung/light",
+   "actions": [
+    {
+     "action": "checked (not movable)"
+    }
+   ],
+   "moved": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dist": 0.0
+  },
+  {
+   "name": "Bathroom 3 \u2013 round timber mirror",
+   "kind": "static",
+   "class": "wall-mounted/hung/light",
+   "actions": [
+    {
+     "action": "checked (not movable)"
+    }
+   ],
+   "moved": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dist": 0.0
+  },
+  {
+   "name": "Bathroom 3 \u2013 sconce 0",
+   "kind": "static",
+   "class": "wall-mounted/hung/light",
+   "actions": [
+    {
+     "action": "checked (not movable)"
+    }
+   ],
+   "moved": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dist": 0.0
+  },
+  {
+   "name": "Bathroom 3 \u2013 sconce 1",
+   "kind": "static",
+   "class": "wall-mounted/hung/light",
+   "actions": [
+    {
+     "action": "checked (not movable)"
+    }
+   ],
+   "moved": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dist": 0.0
+  },
+  {
+   "name": "Bathroom 3 \u2013 shower screen",
+   "kind": "static",
+   "class": "bathroom/kitchen fixture",
+   "actions": [
+    {
+     "action": "checked (not movable)"
+    }
+   ],
+   "moved": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dist": 0.0
+  },
+  {
+   "name": "Bathroom 3 \u2013 wall-hung WC",
+   "kind": "static",
+   "class": "wall-mounted/hung/light",
+   "actions": [
+    {
+     "action": "checked (not movable)"
+    }
+   ],
+   "moved": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dist": 0.0
+  },
+  {
+   "name": "Bedroom 1 \u2013 Armchair #84",
+   "kind": "movable",
+   "class": "free-standing",
+   "actions": [
+    {
+     "action": "blocks door approach (clear 0.14 m of 0.77 m), log only",
+     "other": "Door Bath 1 \u2013 Bed 1"
+    }
+   ],
+   "support": "Floor Bedroom 1",
+   "gap": 0.0,
+   "sink": -0.0,
+   "moved": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dist": 0.0
+  },
+  {
+   "name": "Bedroom 1 \u2013 Ceiling pendant",
+   "kind": "static",
+   "class": "structure/door/beam/ceiling",
+   "actions": [
+    {
+     "action": "checked (not movable)"
+    }
+   ],
+   "moved": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dist": 0.0
+  },
+  {
+   "name": "Bedroom 1 \u2013 Chair #82",
+   "kind": "movable",
+   "class": "free-standing",
+   "actions": [
+    {
+     "action": "ok"
+    }
+   ],
+   "support": "Floor Bedroom 1",
+   "gap": 0.0,
+   "sink": -0.0,
+   "moved": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dist": 0.0
+  },
+  {
+   "name": "Bedroom 1 \u2013 Curtains #86",
+   "kind": "static",
+   "class": "wall-mounted/hung/light",
+   "actions": [
+    {
+     "action": "checked (not movable)"
+    }
+   ],
+   "moved": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dist": 0.0
+  },
+  {
+   "name": "Bedroom 1 \u2013 Plant #85",
+   "kind": "movable",
+   "class": "free-standing",
+   "actions": [
+    {
+     "action": "blocks door approach (clear 0.66 m of 0.80 m), log only",
+     "other": "Door Bed 1 \u2013 Passage & Linen"
+    }
+   ],
+   "support": "Floor Bedroom 1",
+   "gap": -0.0,
+   "sink": 0.0,
+   "moved": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dist": 0.0
+  },
+  {
+   "name": "Bedroom 1 \u2013 Rug #76",
+   "kind": "soft",
+   "class": "floor covering",
+   "actions": [
+    {
+     "action": "ok"
+    }
+   ],
+   "support": "Floor Bedroom 1",
+   "gap": 0.004,
+   "sink": 0.0,
+   "moved": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dist": 0.0
+  },
+  {
+   "name": "Bedroom 1 \u2013 Table #81",
+   "kind": "movable",
+   "class": "free-standing",
+   "actions": [
+    {
+     "action": "ok"
+    }
+   ],
+   "support": "Floor Bedroom 1",
+   "gap": -0.0,
+   "sink": 0.0,
+   "moved": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dist": 0.0
+  },
+  {
+   "name": "Bedroom 1 \u2013 Table lamp #83",
+   "kind": "movable",
+   "class": "free-standing",
+   "actions": [
+    {
+     "action": "ok"
+    }
+   ],
+   "support": "Bedroom 1 \u2013 Table #81",
+   "gap": 0.0,
+   "sink": 0.0,
+   "moved": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dist": 0.0
+  },
+  {
+   "name": "Bedroom 1 \u2013 Wardrobe #80",
+   "kind": "static",
+   "class": "built-in",
+   "actions": [
+    {
+     "action": "checked (not movable)"
+    }
+   ],
+   "moved": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dist": 0.0
+  },
+  {
+   "name": "Bedroom 2 \u2013 Bed #95",
+   "kind": "movable",
+   "class": "free-standing",
+   "actions": [
+    {
+     "action": "ok"
+    }
+   ],
+   "support": "Floor Bedroom 2",
+   "gap": -0.0,
+   "sink": 0.0,
+   "moved": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dist": 0.0
+  },
+  {
+   "name": "Bedroom 2 \u2013 Ceiling pendant",
+   "kind": "static",
+   "class": "structure/door/beam/ceiling",
+   "actions": [
+    {
+     "action": "checked (not movable)"
+    }
+   ],
+   "moved": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dist": 0.0
+  },
+  {
+   "name": "Bedroom 2 \u2013 Chair #100",
+   "kind": "movable",
+   "class": "free-standing",
+   "actions": [
+    {
+     "action": "ok"
+    }
+   ],
+   "support": "Floor Bedroom 2",
+   "gap": -0.0,
+   "sink": 0.0,
+   "moved": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dist": 0.0
+  },
+  {
+   "name": "Bedroom 2 \u2013 Curtains #103",
+   "kind": "static",
+   "class": "wall-mounted/hung/light",
+   "actions": [
+    {
+     "action": "checked (not movable)"
+    }
+   ],
+   "moved": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dist": 0.0
+  },
+  {
+   "name": "Bedroom 2 \u2013 Pouf #102",
+   "kind": "movable",
+   "class": "free-standing",
+   "actions": [
+    {
+     "action": "blocks door approach (clear 0.30 m of 0.77 m), log only",
+     "other": "Door Bath 2 \u2013 Bed 2"
+    }
+   ],
+   "support": "Floor Bedroom 2",
+   "gap": -0.0,
+   "sink": 0.0,
+   "moved": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dist": 0.0
+  },
+  {
+   "name": "Bedroom 2 \u2013 Rug #94",
+   "kind": "soft",
+   "class": "floor covering",
+   "actions": [
+    {
+     "action": "ok"
+    }
+   ],
+   "support": "Floor Bedroom 2",
+   "gap": 0.004,
+   "sink": 0.0,
+   "moved": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dist": 0.0
+  },
+  {
+   "name": "Bedroom 2 \u2013 Table #99",
+   "kind": "movable",
+   "class": "free-standing",
+   "actions": [
+    {
+     "action": "ok"
+    }
+   ],
+   "support": "Floor Bedroom 2",
+   "gap": -0.0,
+   "sink": 0.0,
+   "moved": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dist": 0.0
+  },
+  {
+   "name": "Bedroom 2 \u2013 Table lamp #101",
+   "kind": "movable",
+   "class": "free-standing",
+   "actions": [
+    {
+     "action": "ok"
+    }
+   ],
+   "support": "Bedroom 2 \u2013 Table #99",
+   "gap": 0.0,
+   "sink": 0.0,
+   "moved": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dist": 0.0
+  },
+  {
+   "name": "Bedroom 2 \u2013 Wardrobe #98",
+   "kind": "static",
+   "class": "built-in",
+   "actions": [
+    {
+     "action": "checked (not movable)"
+    }
+   ],
+   "moved": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dist": 0.0
+  },
+  {
+   "name": "Bedroom 3 \u2013 Bed #140",
+   "kind": "movable",
+   "class": "free-standing",
+   "actions": [
+    {
+     "action": "ok"
+    }
+   ],
+   "support": "Floor Bedroom 3",
+   "gap": 0.0,
+   "sink": -0.0,
+   "moved": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dist": 0.0
+  },
+  {
+   "name": "Bedroom 3 \u2013 Ceiling pendant",
+   "kind": "static",
+   "class": "structure/door/beam/ceiling",
+   "actions": [
+    {
+     "action": "checked (not movable)"
+    }
+   ],
+   "moved": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dist": 0.0
+  },
+  {
+   "name": "Bedroom 3 \u2013 Chair #145",
+   "kind": "movable",
+   "class": "free-standing",
+   "actions": [
+    {
+     "action": "ok"
+    }
+   ],
+   "support": "Floor Bedroom 3",
+   "gap": 0.0,
+   "sink": -0.0,
+   "moved": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dist": 0.0
+  },
+  {
+   "name": "Bedroom 3 \u2013 Curtains #148",
+   "kind": "static",
+   "class": "wall-mounted/hung/light",
+   "actions": [
+    {
+     "action": "checked (not movable)"
+    }
+   ],
+   "moved": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dist": 0.0
+  },
+  {
+   "name": "Bedroom 3 \u2013 Plant #147",
+   "kind": "movable",
+   "class": "free-standing",
+   "actions": [
+    {
+     "action": "ok"
+    }
+   ],
+   "support": "Floor Bedroom 3",
+   "gap": -0.0,
+   "sink": 0.0,
+   "moved": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dist": 0.0
+  },
+  {
+   "name": "Bedroom 3 \u2013 Rug #139",
+   "kind": "soft",
+   "class": "floor covering",
+   "actions": [
+    {
+     "action": "ok"
+    }
+   ],
+   "support": "Floor Bedroom 3",
+   "gap": 0.004,
+   "sink": 0.0,
+   "moved": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dist": 0.0
+  },
+  {
+   "name": "Bedroom 3 \u2013 Table #144",
+   "kind": "movable",
+   "class": "free-standing",
+   "actions": [
+    {
+     "action": "ok"
+    }
+   ],
+   "support": "Floor Bedroom 3",
+   "gap": 0.0,
+   "sink": -0.0,
+   "moved": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dist": 0.0
+  },
+  {
+   "name": "Bedroom 3 \u2013 Table lamp #146",
+   "kind": "movable",
+   "class": "free-standing",
+   "actions": [
+    {
+     "action": "ok"
+    }
+   ],
+   "support": "Bedroom 3 \u2013 Table #144",
+   "gap": 0.0,
+   "sink": 0.0,
+   "moved": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dist": 0.0
+  },
+  {
+   "name": "Bedroom 3 \u2013 Wardrobe #143",
+   "kind": "static",
+   "class": "built-in",
+   "actions": [
+    {
+     "action": "checked (not movable)"
+    }
+   ],
+   "moved": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dist": 0.0
+  },
+  {
+   "name": "Ceilings",
+   "kind": "static",
+   "class": "structure",
+   "actions": [
+    {
+     "action": "checked (not movable)"
+    }
+   ],
+   "moved": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dist": 0.0
+  },
+  {
+   "name": "Deck & Terrace Garden \u2013 Jhoola swing #154",
+   "kind": "static",
+   "class": "structure/door/beam/ceiling",
+   "actions": [
+    {
+     "action": "checked (not movable)"
+    }
+   ],
+   "moved": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dist": 0.0
+  },
+  {
+   "name": "Deck & Terrace Garden \u2013 Plant #161",
+   "kind": "movable",
+   "class": "free-standing",
+   "actions": [
+    {
+     "action": "interpenetration logged",
+     "other": "Deck & Terrace Garden \u2013 Shrub #177",
+     "depth": null
+    }
+   ],
+   "support": "Deck & Terrace Garden \u2013 Shrub #177",
+   "gap": -0.0009,
+   "sink": 0.0009,
+   "moved": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dist": 0.0
+  },
+  {
+   "name": "Deck & Terrace Garden \u2013 Shrub #172",
+   "kind": "static",
+   "class": "planted in bed",
+   "actions": [
+    {
+     "action": "checked (not movable)"
+    }
+   ],
+   "moved": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dist": 0.0
+  },
+  {
+   "name": "Deck & Terrace Garden \u2013 Shrub #173",
+   "kind": "static",
+   "class": "planted in bed",
+   "actions": [
+    {
+     "action": "checked (not movable)"
+    }
+   ],
+   "moved": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dist": 0.0
+  },
+  {
+   "name": "Deck & Terrace Garden \u2013 Shrub #174",
+   "kind": "static",
+   "class": "planted in bed",
+   "actions": [
+    {
+     "action": "checked (not movable)"
+    }
+   ],
+   "moved": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dist": 0.0
+  },
+  {
+   "name": "Deck & Terrace Garden \u2013 Shrub #175",
+   "kind": "static",
+   "class": "planted in bed",
+   "actions": [
+    {
+     "action": "checked (not movable)"
+    }
+   ],
+   "moved": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dist": 0.0
+  },
+  {
+   "name": "Deck & Terrace Garden \u2013 Shrub #176",
+   "kind": "static",
+   "class": "planted in bed",
+   "actions": [
+    {
+     "action": "checked (not movable)"
+    }
+   ],
+   "moved": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dist": 0.0
+  },
+  {
+   "name": "Deck & Terrace Garden \u2013 Shrub #177",
+   "kind": "static",
+   "class": "planted in bed",
+   "actions": [
+    {
+     "action": "checked (not movable)"
+    }
+   ],
+   "moved": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dist": 0.0
+  },
+  {
+   "name": "Deck & Terrace Garden \u2013 Shrub #178",
+   "kind": "static",
+   "class": "planted in bed",
+   "actions": [
+    {
+     "action": "checked (not movable)"
+    }
+   ],
+   "moved": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dist": 0.0
+  },
+  {
+   "name": "Deck & Terrace Garden \u2013 Shrub #179",
+   "kind": "static",
+   "class": "planted in bed",
+   "actions": [
+    {
+     "action": "checked (not movable)"
+    }
+   ],
+   "moved": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dist": 0.0
+  },
+  {
+   "name": "Deck & Terrace Garden \u2013 Shrub #180",
+   "kind": "static",
+   "class": "planted in bed",
+   "actions": [
+    {
+     "action": "checked (not movable)"
+    }
+   ],
+   "moved": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dist": 0.0
+  },
+  {
+   "name": "Deck & Terrace Garden \u2013 Shrub #181",
+   "kind": "static",
+   "class": "planted in bed",
+   "actions": [
+    {
+     "action": "checked (not movable)"
+    }
+   ],
+   "moved": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dist": 0.0
+  },
+  {
+   "name": "Deck & Terrace Garden \u2013 Shrub #182",
+   "kind": "static",
+   "class": "planted in bed",
+   "actions": [
+    {
+     "action": "checked (not movable)"
+    }
+   ],
+   "moved": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dist": 0.0
+  },
+  {
+   "name": "Dining \u2013 Bench #32",
+   "kind": "movable",
+   "class": "free-standing",
+   "actions": [
+    {
+     "action": "ok"
+    }
+   ],
+   "support": "Floor Dining",
+   "gap": 0.0,
+   "sink": -0.0,
+   "moved": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dist": 0.0
+  },
+  {
+   "name": "Dining \u2013 Candle #37",
+   "kind": "movable",
+   "class": "free-standing",
+   "actions": [
+    {
+     "action": "ok"
+    }
+   ],
+   "support": "Dining \u2013 Table #28",
+   "gap": 0.0,
+   "sink": -0.0,
+   "moved": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dist": 0.0
+  },
+  {
+   "name": "Dining \u2013 Chair #29",
+   "kind": "movable",
+   "class": "free-standing",
+   "actions": [
+    {
+     "action": "ok"
+    }
+   ],
+   "support": "Floor Dining",
+   "gap": -0.0028,
+   "sink": -0.0,
+   "moved": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dist": 0.0
+  },
+  {
+   "name": "Dining \u2013 Chair #30",
+   "kind": "movable",
+   "class": "free-standing",
+   "actions": [
+    {
+     "action": "ok"
+    }
+   ],
+   "support": "Floor Dining",
+   "gap": -0.0027,
+   "sink": -0.0,
+   "moved": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dist": 0.0
+  },
+  {
+   "name": "Dining \u2013 Chair #31",
+   "kind": "movable",
+   "class": "free-standing",
+   "actions": [
+    {
+     "action": "ok"
+    }
+   ],
+   "support": "Floor Dining",
+   "gap": 0.0,
+   "sink": -0.0,
+   "moved": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dist": 0.0
+  },
+  {
+   "name": "Dining \u2013 Console #41",
+   "kind": "movable",
+   "class": "free-standing",
+   "actions": [
+    {
+     "action": "ok"
+    }
+   ],
+   "support": "Floor Dining",
+   "gap": 0.0,
+   "sink": -0.0,
+   "moved": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dist": 0.0
+  },
+  {
+   "name": "Dining \u2013 Light fixture",
+   "kind": "static",
+   "class": "wall-mounted/hung/light",
+   "actions": [
+    {
+     "action": "checked (not movable)"
+    }
+   ],
+   "moved": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dist": 0.0
+  },
+  {
+   "name": "Dining \u2013 Mandir #46",
+   "kind": "movable",
+   "class": "free-standing",
+   "actions": [
+    {
+     "action": "ok"
+    }
+   ],
+   "support": "Floor Dining",
+   "gap": 0.0,
+   "sink": -0.0,
+   "moved": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dist": 0.0
+  },
+  {
+   "name": "Dining \u2013 Mirror #42",
+   "kind": "static",
+   "class": "wall-mounted/hung/light",
+   "actions": [
+    {
+     "action": "checked (not movable)"
+    }
+   ],
+   "moved": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dist": 0.0
+  },
+  {
+   "name": "Dining \u2013 Pendant lamp #38",
+   "kind": "static",
+   "class": "wall-mounted/hung/light",
+   "actions": [
+    {
+     "action": "checked (not movable)"
+    }
+   ],
+   "moved": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dist": 0.0
+  },
+  {
+   "name": "Dining \u2013 Pendant lamp #39",
+   "kind": "static",
+   "class": "wall-mounted/hung/light",
+   "actions": [
+    {
+     "action": "checked (not movable)"
+    }
+   ],
+   "moved": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dist": 0.0
+  },
+  {
+   "name": "Dining \u2013 Pendant lamp #40",
+   "kind": "static",
+   "class": "wall-mounted/hung/light",
+   "actions": [
+    {
+     "action": "checked (not movable)"
+    }
+   ],
+   "moved": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dist": 0.0
+  },
+  {
+   "name": "Dining \u2013 Rug #27",
+   "kind": "soft",
+   "class": "floor covering",
+   "actions": [
+    {
+     "action": "ok"
+    }
+   ],
+   "support": "Floor Dining",
+   "gap": 0.004,
+   "sink": 0.0,
+   "moved": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dist": 0.0
+  },
+  {
+   "name": "Dining \u2013 Table #28",
+   "kind": "movable",
+   "class": "free-standing",
+   "actions": [
+    {
+     "action": "ok"
+    }
+   ],
+   "support": "Floor Dining",
+   "gap": 0.0,
+   "sink": -0.0,
+   "moved": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dist": 0.0
+  },
+  {
+   "name": "Dining \u2013 Table lamp #43",
+   "kind": "movable",
+   "class": "free-standing",
+   "actions": [
+    {
+     "action": "ok"
+    }
+   ],
+   "support": "Dining \u2013 Console #41",
+   "gap": 0.0,
+   "sink": 0.0,
+   "moved": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dist": 0.0
+  },
+  {
+   "name": "Dining \u2013 Table lamp #44",
+   "kind": "movable",
+   "class": "free-standing",
+   "actions": [
+    {
+     "action": "ok"
+    }
+   ],
+   "support": "Dining \u2013 Console #41",
+   "gap": 0.0,
+   "sink": 0.0,
+   "moved": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dist": 0.0
+  },
+  {
+   "name": "Dining \u2013 Urli #35",
+   "kind": "movable",
+   "class": "free-standing",
+   "actions": [
+    {
+     "action": "ok"
+    }
+   ],
+   "support": "Dining \u2013 Table #28",
+   "gap": 0.0,
+   "sink": -0.0,
+   "moved": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dist": 0.0
+  },
+  {
+   "name": "Dining \u2013 Urli #45",
+   "kind": "movable",
+   "class": "free-standing",
+   "actions": [
+    {
+     "action": "ok"
+    }
+   ],
+   "support": "Dining \u2013 Console #41",
+   "gap": 0.0,
+   "sink": 0.0,
+   "moved": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dist": 0.0
+  },
+  {
+   "name": "Dining \u2013 Vase #36",
+   "kind": "movable",
+   "class": "free-standing",
+   "actions": [
+    {
+     "action": "ok"
+    }
+   ],
+   "support": "Dining \u2013 Table #28",
+   "gap": -0.0002,
+   "sink": 0.0002,
+   "moved": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dist": 0.0
+  },
+  {
+   "name": "Dining \u2013 beam main",
+   "kind": "static",
+   "class": "structure/door/beam/ceiling",
+   "actions": [
+    {
+     "action": "checked (not movable)"
+    }
+   ],
+   "moved": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dist": 0.0
+  },
+  {
+   "name": "Dining \u2013 beam plate",
+   "kind": "static",
+   "class": "structure/door/beam/ceiling",
+   "actions": [
+    {
+     "action": "checked (not movable)"
+    }
+   ],
+   "moved": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dist": 0.0
+  },
+  {
+   "name": "Dining \u2013 beam plate.001",
+   "kind": "static",
+   "class": "structure/door/beam/ceiling",
+   "actions": [
+    {
+     "action": "checked (not movable)"
+    }
+   ],
+   "moved": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dist": 0.0
+  },
+  {
+   "name": "Dining \u2013 rafter",
+   "kind": "static",
+   "class": "structure/door/beam/ceiling",
+   "actions": [
+    {
+     "action": "checked (not movable)"
+    }
+   ],
+   "moved": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dist": 0.0
+  },
+  {
+   "name": "Dining \u2013 rafter.001",
+   "kind": "static",
+   "class": "structure/door/beam/ceiling",
+   "actions": [
+    {
+     "action": "checked (not movable)"
+    }
+   ],
+   "moved": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dist": 0.0
+  },
+  {
+   "name": "Dining \u2013 rafter.002",
+   "kind": "static",
+   "class": "structure/door/beam/ceiling",
+   "actions": [
+    {
+     "action": "checked (not movable)"
+    }
+   ],
+   "moved": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dist": 0.0
+  },
+  {
+   "name": "Dining \u2013 rafter.003",
+   "kind": "static",
+   "class": "structure/door/beam/ceiling",
+   "actions": [
+    {
+     "action": "checked (not movable)"
+    }
+   ],
+   "moved": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dist": 0.0
+  },
+  {
+   "name": "Dining \u2013 rafter.004",
+   "kind": "static",
+   "class": "structure/door/beam/ceiling",
+   "actions": [
+    {
+     "action": "checked (not movable)"
+    }
+   ],
+   "moved": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dist": 0.0
+  },
+  {
+   "name": "Dining \u2013 rafter.005",
+   "kind": "static",
+   "class": "structure/door/beam/ceiling",
+   "actions": [
+    {
+     "action": "checked (not movable)"
+    }
+   ],
+   "moved": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dist": 0.0
+  },
+  {
+   "name": "Family Lounge \u2013 Armchair #133",
+   "kind": "movable",
+   "class": "free-standing",
+   "actions": [
+    {
+     "action": "ok"
+    }
+   ],
+   "support": "Floor Family Lounge",
+   "gap": -0.0,
+   "sink": 0.0,
+   "moved": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dist": 0.0
+  },
+  {
+   "name": "Family Lounge \u2013 Books #130",
+   "kind": "movable",
+   "class": "free-standing",
+   "actions": [
+    {
+     "action": "ok"
+    }
+   ],
+   "support": "Family Lounge \u2013 Console #127",
+   "gap": 0.0,
+   "sink": 0.0,
+   "moved": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dist": 0.0
+  },
+  {
+   "name": "Family Lounge \u2013 Ceiling fan",
+   "kind": "static",
+   "class": "structure/door/beam/ceiling",
+   "actions": [
+    {
+     "action": "checked (not movable)"
+    }
+   ],
+   "moved": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dist": 0.0
+  },
+  {
+   "name": "Family Lounge \u2013 Console #127",
+   "kind": "movable",
+   "class": "free-standing",
+   "actions": [
+    {
+     "action": "ok"
+    }
+   ],
+   "support": "Floor Family Lounge",
+   "gap": -0.0,
+   "sink": 0.0,
+   "moved": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dist": 0.0
+  },
+  {
+   "name": "Family Lounge \u2013 Curtains #138",
+   "kind": "static",
+   "class": "wall-mounted/hung/light",
+   "actions": [
+    {
+     "action": "checked (not movable)"
+    }
+   ],
+   "moved": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dist": 0.0
+  },
+  {
+   "name": "Family Lounge \u2013 Plant #136",
+   "kind": "movable",
+   "class": "free-standing",
+   "actions": [
+    {
+     "action": "ok"
+    }
+   ],
+   "support": "Floor Family Lounge",
+   "gap": -0.0,
+   "sink": 0.0,
+   "moved": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dist": 0.0
+  },
+  {
+   "name": "Family Lounge \u2013 Pouf #134",
+   "kind": "movable",
+   "class": "free-standing",
+   "actions": [
+    {
+     "action": "ok"
+    }
+   ],
+   "support": "Floor Family Lounge",
+   "gap": -0.0,
+   "sink": 0.0,
+   "moved": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dist": 0.0
+  },
+  {
+   "name": "Family Lounge \u2013 Rug #124",
+   "kind": "soft",
+   "class": "floor covering",
+   "actions": [
+    {
+     "action": "ok"
+    }
+   ],
+   "support": "Floor Family Lounge",
+   "gap": 0.004,
+   "sink": 0.0,
+   "moved": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dist": 0.0
+  },
+  {
+   "name": "Family Lounge \u2013 Sofa #126",
+   "kind": "movable",
+   "class": "free-standing",
+   "actions": [
+    {
+     "action": "ok"
+    }
+   ],
+   "support": "Floor Family Lounge",
+   "gap": -0.0,
+   "sink": 0.0,
+   "moved": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dist": 0.0
+  },
+  {
+   "name": "Family Lounge \u2013 TV unit #125",
+   "kind": "static",
+   "class": "wall-mounted/hung/light",
+   "actions": [
+    {
+     "action": "checked (not movable)"
+    }
+   ],
+   "moved": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dist": 0.0
+  },
+  {
+   "name": "Family Lounge \u2013 TV unit #125 TV",
+   "kind": "static",
+   "class": "wall-mounted/hung/light",
+   "actions": [
+    {
+     "action": "checked (not movable)"
+    }
+   ],
+   "moved": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dist": 0.0
+  },
+  {
+   "name": "Family Lounge \u2013 Table #131",
+   "kind": "movable",
+   "class": "free-standing",
+   "actions": [
+    {
+     "action": "ok"
+    }
+   ],
+   "support": "Floor Family Lounge",
+   "gap": -0.0,
+   "sink": 0.0,
+   "moved": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dist": 0.0
+  },
+  {
+   "name": "Family Lounge \u2013 Table lamp #128",
+   "kind": "movable",
+   "class": "free-standing",
+   "actions": [
+    {
+     "action": "ok"
+    }
+   ],
+   "support": "Family Lounge \u2013 Console #127",
+   "gap": 0.0,
+   "sink": -0.0,
+   "moved": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dist": 0.0
+  },
+  {
+   "name": "Family Lounge \u2013 Urli #132",
+   "kind": "movable",
+   "class": "free-standing",
+   "actions": [
+    {
+     "action": "ok"
+    }
+   ],
+   "support": "Family Lounge \u2013 Table #131",
+   "gap": 0.0,
+   "sink": -0.0,
+   "moved": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dist": 0.0
+  },
+  {
+   "name": "Family Lounge \u2013 Vase #129",
+   "kind": "movable",
+   "class": "free-standing",
+   "actions": [
+    {
+     "action": "ok"
+    }
+   ],
+   "support": "Family Lounge \u2013 Console #127",
+   "gap": -0.0002,
+   "sink": 0.0002,
+   "moved": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dist": 0.0
+  },
+  {
+   "name": "Family Lounge \u2013 track",
+   "kind": "static",
+   "class": "world-assembled (origin at 0,0,0)",
+   "actions": [
+    {
+     "action": "checked (not movable)"
+    }
+   ],
+   "moved": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dist": 0.0
+  },
+  {
+   "name": "Foyer \u2013 Bench #6",
+   "kind": "movable",
+   "class": "free-standing",
+   "actions": [
+    {
+     "action": "ok"
+    }
+   ],
+   "support": "Floor Foyer",
+   "gap": 0.0,
+   "sink": -0.0,
+   "moved": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dist": 0.0
+  },
+  {
+   "name": "Foyer \u2013 Console #1",
+   "kind": "movable",
+   "class": "free-standing",
+   "actions": [
+    {
+     "action": "ok"
+    }
+   ],
+   "support": "Floor Foyer",
+   "gap": 0.0,
+   "sink": -0.0,
+   "moved": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dist": 0.0
+  },
+  {
+   "name": "Foyer \u2013 Light fixture",
+   "kind": "static",
+   "class": "wall-mounted/hung/light",
+   "actions": [
+    {
+     "action": "checked (not movable)"
+    }
+   ],
+   "moved": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dist": 0.0
+  },
+  {
+   "name": "Foyer \u2013 Mirror #2",
+   "kind": "static",
+   "class": "wall-mounted/hung/light",
+   "actions": [
+    {
+     "action": "checked (not movable)"
+    }
+   ],
+   "moved": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dist": 0.0
+  },
+  {
+   "name": "Foyer \u2013 Pendant lamp #10",
+   "kind": "static",
+   "class": "wall-mounted/hung/light",
+   "actions": [
+    {
+     "action": "checked (not movable)"
+    }
+   ],
+   "moved": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dist": 0.0
+  },
+  {
+   "name": "Foyer \u2013 Plant #9",
+   "kind": "movable",
+   "class": "free-standing",
+   "actions": [
+    {
+     "action": "ok"
+    }
+   ],
+   "support": "Floor Foyer",
+   "gap": 0.0,
+   "sink": -0.0,
+   "moved": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dist": 0.0
+  },
+  {
+   "name": "Foyer \u2013 Rug #8",
+   "kind": "soft",
+   "class": "floor covering",
+   "actions": [
+    {
+     "action": "ok"
+    }
+   ],
+   "support": "Floor Foyer",
+   "gap": 0.004,
+   "sink": 0.0,
+   "moved": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dist": 0.0
+  },
+  {
+   "name": "Foyer \u2013 Table lamp #3",
+   "kind": "movable",
+   "class": "free-standing",
+   "actions": [
+    {
+     "action": "ok"
+    }
+   ],
+   "support": "Foyer \u2013 Console #1",
+   "gap": 0.0,
+   "sink": -0.0,
+   "moved": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dist": 0.0
+  },
+  {
+   "name": "Foyer \u2013 Urli #5",
+   "kind": "movable",
+   "class": "free-standing",
+   "actions": [
+    {
+     "action": "ok"
+    }
+   ],
+   "support": "Foyer \u2013 Console #1",
+   "gap": 0.0,
+   "sink": -0.0,
+   "moved": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dist": 0.0
+  },
+  {
+   "name": "Foyer \u2013 Vase #4",
+   "kind": "movable",
+   "class": "free-standing",
+   "actions": [
+    {
+     "action": "ok"
+    }
+   ],
+   "support": "Foyer \u2013 Console #1",
+   "gap": -0.0002,
+   "sink": 0.0002,
+   "moved": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dist": 0.0
+  },
+  {
+   "name": "Foyer \u2013 Wall art #7",
+   "kind": "static",
+   "class": "wall-mounted/hung/light",
+   "actions": [
+    {
+     "action": "checked (not movable)"
+    }
+   ],
+   "moved": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dist": 0.0
+  },
+  {
+   "name": "Kitchen fitout",
+   "kind": "static",
+   "class": "world-assembled (origin at 0,0,0)",
+   "actions": [
+    {
+     "action": "checked (not movable)"
+    }
+   ],
+   "moved": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dist": 0.0
+  },
+  {
+   "name": "Kitchen \u2013 Light fixture",
+   "kind": "static",
+   "class": "wall-mounted/hung/light",
+   "actions": [
+    {
+     "action": "checked (not movable)"
+    }
+   ],
+   "moved": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dist": 0.0
+  },
+  {
+   "name": "Kitchen \u2013 Pot plant #57",
+   "kind": "movable",
+   "class": "free-standing",
+   "actions": [
+    {
+     "action": "interpenetration logged",
+     "other": "Kitchen fitout",
+     "depth": null
+    },
+    {
+     "action": "embedded in a built-in/fixture, support not adjusted (log only)",
+     "sink": 0.0991
+    }
+   ],
+   "support": "Kitchen fitout",
+   "gap": -0.0,
+   "sink": 0.0991,
+   "moved": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dist": 0.0
+  },
+  {
+   "name": "Kitchen \u2013 Stool #52",
+   "kind": "movable",
+   "class": "free-standing",
+   "actions": [
+    {
+     "action": "ok"
+    }
+   ],
+   "support": "Floor Kitchen",
+   "gap": 0.0,
+   "sink": -0.0,
+   "moved": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dist": 0.0
+  },
+  {
+   "name": "Kitchen \u2013 Stool #53",
+   "kind": "movable",
+   "class": "free-standing",
+   "actions": [
+    {
+     "action": "ok"
+    }
+   ],
+   "support": "Floor Kitchen",
+   "gap": 0.0,
+   "sink": -0.0,
+   "moved": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dist": 0.0
+  },
+  {
+   "name": "Kitchen \u2013 Stool #54",
+   "kind": "movable",
+   "class": "free-standing",
+   "actions": [
+    {
+     "action": "ok"
+    }
+   ],
+   "support": "Floor Kitchen",
+   "gap": 0.0,
+   "sink": -0.0,
+   "moved": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dist": 0.0
+  },
+  {
+   "name": "Kitchen \u2013 Vase #58",
+   "kind": "movable",
+   "class": "free-standing",
+   "actions": [
+    {
+     "action": "interpenetration logged",
+     "other": "Kitchen fitout",
+     "depth": 0.1712
+    }
+   ],
+   "support": "Kitchen fitout",
+   "gap": -0.0002,
+   "sink": 0.0002,
+   "moved": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dist": 0.0
+  },
+  {
+   "name": "Kitchen \u2013 globe pendant",
+   "kind": "static",
+   "class": "wall-mounted/hung/light",
+   "actions": [
+    {
+     "action": "checked (not movable)"
+    }
+   ],
+   "moved": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dist": 0.0
+  },
+  {
+   "name": "Kitchen \u2013 globe pendant.001",
+   "kind": "static",
+   "class": "wall-mounted/hung/light",
+   "actions": [
+    {
+     "action": "checked (not movable)"
+    }
+   ],
+   "moved": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dist": 0.0
+  },
+  {
+   "name": "Kitchen \u2013 island waterfall",
+   "kind": "static",
+   "class": "world-assembled (origin at 0,0,0)",
+   "actions": [
+    {
+     "action": "checked (not movable)"
+    }
+   ],
+   "moved": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dist": 0.0
+  },
+  {
+   "name": "Kitchen \u2013 island waterfall.001",
+   "kind": "static",
+   "class": "world-assembled (origin at 0,0,0)",
+   "actions": [
+    {
+     "action": "checked (not movable)"
+    }
+   ],
+   "moved": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dist": 0.0
+  },
+  {
+   "name": "Kitchen \u2013 rafter",
+   "kind": "static",
+   "class": "structure/door/beam/ceiling",
+   "actions": [
+    {
+     "action": "checked (not movable)"
+    }
+   ],
+   "moved": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dist": 0.0
+  },
+  {
+   "name": "Kitchen \u2013 rafter.001",
+   "kind": "static",
+   "class": "structure/door/beam/ceiling",
+   "actions": [
+    {
+     "action": "checked (not movable)"
+    }
+   ],
+   "moved": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dist": 0.0
+  },
+  {
+   "name": "Kitchen \u2013 rafter.002",
+   "kind": "static",
+   "class": "structure/door/beam/ceiling",
+   "actions": [
+    {
+     "action": "checked (not movable)"
+    }
+   ],
+   "moved": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dist": 0.0
+  },
+  {
+   "name": "Lamp 14",
+   "kind": "light",
+   "class": "light",
+   "actions": [
+    {
+     "action": "carried with Bedroom 1 \u2013 Nightstand #78",
+     "dx": 0.0,
+     "dy": -0.0152,
+     "dz": 0.0,
+     "dist": 0.0152
+    },
+    {
+     "action": "carried with Bedroom 1 \u2013 Nightstand #78",
+     "dx": 0.0,
+     "dy": 0.0,
+     "dz": -0.05,
+     "dist": 0.05
+    }
+   ]
+  },
+  {
+   "name": "Lamp 15",
+   "kind": "light",
+   "class": "light",
+   "actions": [
+    {
+     "action": "carried with Bedroom 1 \u2013 Nightstand #79",
+     "dx": 0.0,
+     "dy": -0.0152,
+     "dz": 0.0,
+     "dist": 0.0152
+    },
+    {
+     "action": "carried with Bedroom 1 \u2013 Nightstand #79",
+     "dx": 0.0,
+     "dy": 0.0,
+     "dz": -0.05,
+     "dist": 0.05
+    }
+   ]
+  },
+  {
+   "name": "Lamp 19",
+   "kind": "light",
+   "class": "light",
+   "actions": [
+    {
+     "action": "carried with Bedroom 2 \u2013 Nightstand #96",
+     "dx": 0.0,
+     "dy": 0.0,
+     "dz": -0.05,
+     "dist": 0.05
+    }
+   ]
+  },
+  {
+   "name": "Lamp 20",
+   "kind": "light",
+   "class": "light",
+   "actions": [
+    {
+     "action": "carried with Bedroom 2 \u2013 Nightstand #97",
+     "dx": 0.0,
+     "dy": 0.0,
+     "dz": -0.05,
+     "dist": 0.05
+    }
+   ]
+  },
+  {
+   "name": "Lamp 29",
+   "kind": "light",
+   "class": "light",
+   "actions": [
+    {
+     "action": "carried with Bedroom 3 \u2013 Nightstand #141",
+     "dx": 0.0,
+     "dy": 0.0,
+     "dz": -0.05,
+     "dist": 0.05
+    }
+   ]
+  },
+  {
+   "name": "Lamp 30",
+   "kind": "light",
+   "class": "light",
+   "actions": [
+    {
+     "action": "carried with Bedroom 3 \u2013 Nightstand #142",
+     "dx": 0.0,
+     "dy": 0.0,
+     "dz": -0.05,
+     "dist": 0.05
+    }
+   ]
+  },
+  {
+   "name": "Living \u2013 Armchair #13",
+   "kind": "movable",
+   "class": "free-standing",
+   "actions": [
+    {
+     "action": "ok"
+    }
+   ],
+   "support": "Floor Living",
+   "gap": 0.0,
+   "sink": -0.0,
+   "moved": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dist": 0.0
+  },
+  {
+   "name": "Living \u2013 Armchair #14",
+   "kind": "movable",
+   "class": "free-standing",
+   "actions": [
+    {
+     "action": "ok"
+    }
+   ],
+   "support": "Floor Living",
+   "gap": 0.0,
+   "sink": -0.0,
+   "moved": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dist": 0.0
+  },
+  {
+   "name": "Living \u2013 Ceiling pendant",
+   "kind": "static",
+   "class": "structure/door/beam/ceiling",
+   "actions": [
+    {
+     "action": "checked (not movable)"
+    }
+   ],
+   "moved": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dist": 0.0
+  },
+  {
+   "name": "Living \u2013 Curtains #26",
+   "kind": "static",
+   "class": "wall-mounted/hung/light",
+   "actions": [
+    {
+     "action": "checked (not movable)"
+    }
+   ],
+   "moved": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dist": 0.0
+  },
+  {
+   "name": "Living \u2013 Floor lamp #21",
+   "kind": "movable",
+   "class": "free-standing",
+   "actions": [
+    {
+     "action": "ok"
+    }
+   ],
+   "support": "Floor Living",
+   "gap": 0.0,
+   "sink": -0.0,
+   "moved": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dist": 0.0
+  },
+  {
+   "name": "Living \u2013 Plant #22",
+   "kind": "movable",
+   "class": "free-standing",
+   "actions": [
+    {
+     "action": "wall push blocked (would collide), log only",
+     "tried": [
+      {
+       "dir": [
+        -1.0,
+        0.0,
+        0.0
+       ],
+       "depth": 0.1159,
+       "blocked_by": [
+        "Living \u2013 Round table #19"
+       ]
+      }
+     ]
+    },
+    {
+     "action": "wall push blocked (would collide), log only",
+     "tried": [
+      {
+       "dir": [
+        -1.0,
+        0.0,
+        0.0
+       ],
+       "depth": 0.1159,
+       "blocked_by": [
+        "Living \u2013 Round table #19"
+       ]
+      }
+     ]
+    },
+    {
+     "action": "overlaps opening/door (log only)",
+     "other": "Sliding door Living \u2013 Deck & Terrace Garden"
+    }
+   ],
+   "support": "Floor Living",
+   "gap": -0.0,
+   "sink": 0.0,
+   "moved": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dist": 0.0
+  },
+  {
+   "name": "Living \u2013 Pouf #23",
+   "kind": "movable",
+   "class": "free-standing",
+   "actions": [
+    {
+     "action": "ok"
+    }
+   ],
+   "support": "Floor Living",
+   "gap": 0.0,
+   "sink": -0.0,
+   "moved": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dist": 0.0
+  },
+  {
+   "name": "Living \u2013 Round table #15",
+   "kind": "movable",
+   "class": "free-standing",
+   "actions": [
+    {
+     "action": "ok"
+    }
+   ],
+   "support": "Floor Living",
+   "gap": 0.0,
+   "sink": -0.0,
+   "moved": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dist": 0.0
+  },
+  {
+   "name": "Living \u2013 Round table #16",
+   "kind": "movable",
+   "class": "free-standing",
+   "actions": [
+    {
+     "action": "ok"
+    }
+   ],
+   "support": "Floor Living",
+   "gap": 0.0,
+   "sink": -0.0,
+   "moved": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dist": 0.0
+  },
+  {
+   "name": "Living \u2013 Round table #18",
+   "kind": "movable",
+   "class": "free-standing",
+   "actions": [
+    {
+     "action": "ok"
+    }
+   ],
+   "support": "Floor Living",
+   "gap": 0.0,
+   "sink": -0.0,
+   "moved": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dist": 0.0
+  },
+  {
+   "name": "Living \u2013 Round table #19",
+   "kind": "movable",
+   "class": "free-standing",
+   "actions": [
+    {
+     "action": "ok"
+    }
+   ],
+   "support": "Floor Living",
+   "gap": -0.0,
+   "sink": 0.0,
+   "moved": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dist": 0.0
+  },
+  {
+   "name": "Living \u2013 Rug #11",
+   "kind": "soft",
+   "class": "floor covering",
+   "actions": [
+    {
+     "action": "ok"
+    }
+   ],
+   "support": "Floor Living",
+   "gap": 0.004,
+   "sink": 0.0,
+   "moved": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dist": 0.0
+  },
+  {
+   "name": "Living \u2013 Sofa #12",
+   "kind": "movable",
+   "class": "free-standing",
+   "actions": [
+    {
+     "action": "ok"
+    }
+   ],
+   "support": "Floor Living",
+   "gap": 0.0,
+   "sink": -0.0,
+   "moved": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dist": 0.0
+  },
+  {
+   "name": "Living \u2013 Table lamp #20",
+   "kind": "movable",
+   "class": "free-standing",
+   "actions": [
+    {
+     "action": "ok"
+    }
+   ],
+   "support": "Living \u2013 Round table #19",
+   "gap": 0.0,
+   "sink": -0.0,
+   "moved": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dist": 0.0
+  },
+  {
+   "name": "Living \u2013 Urli #17",
+   "kind": "movable",
+   "class": "free-standing",
+   "actions": [
+    {
+     "action": "ok"
+    }
+   ],
+   "support": "Living \u2013 Round table #16",
+   "gap": 0.0,
+   "sink": 0.0,
+   "moved": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dist": 0.0
+  },
+  {
+   "name": "Living \u2013 Wall art #25",
+   "kind": "static",
+   "class": "wall-mounted/hung/light",
+   "actions": [
+    {
+     "action": "checked (not movable)"
+    }
+   ],
+   "moved": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dist": 0.0
+  },
+  {
+   "name": "Living \u2013 gallery botanical",
+   "kind": "static",
+   "class": "wall-mounted/hung/light",
+   "actions": [
+    {
+     "action": "checked (not movable)"
+    }
+   ],
+   "moved": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dist": 0.0
+  },
+  {
+   "name": "Living \u2013 gallery fancy_picture_frame_01",
+   "kind": "static",
+   "class": "wall-mounted/hung/light",
+   "actions": [
+    {
+     "action": "checked (not movable)"
+    }
+   ],
+   "moved": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dist": 0.0
+  },
+  {
+   "name": "Living \u2013 gallery fancy_picture_frame_01.001",
+   "kind": "static",
+   "class": "wall-mounted/hung/light",
+   "actions": [
+    {
+     "action": "checked (not movable)"
+    }
+   ],
+   "moved": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dist": 0.0
+  },
+  {
+   "name": "Living \u2013 gallery fancy_picture_frame_02",
+   "kind": "static",
+   "class": "wall-mounted/hung/light",
+   "actions": [
+    {
+     "action": "checked (not movable)"
+    }
+   ],
+   "moved": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dist": 0.0
+  },
+  {
+   "name": "Living \u2013 gallery ornate_mirror_01",
+   "kind": "static",
+   "class": "wall-mounted/hung/light",
+   "actions": [
+    {
+     "action": "checked (not movable)"
+    }
+   ],
+   "moved": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dist": 0.0
+  },
+  {
+   "name": "Living \u2013 track",
+   "kind": "static",
+   "class": "world-assembled (origin at 0,0,0)",
+   "actions": [
+    {
+     "action": "checked (not movable)"
+    }
+   ],
+   "moved": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dist": 0.0
+  },
+  {
+   "name": "Maid's Bathroom \u2013 Light fixture",
+   "kind": "static",
+   "class": "wall-mounted/hung/light",
+   "actions": [
+    {
+     "action": "checked (not movable)"
+    }
+   ],
+   "moved": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dist": 0.0
+  },
+  {
+   "name": "Maid's Bathroom \u2013 Shower #66",
+   "kind": "static",
+   "class": "bathroom/kitchen fixture",
+   "actions": [
+    {
+     "action": "checked (not movable)"
+    }
+   ],
+   "moved": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dist": 0.0
+  },
+  {
+   "name": "Maid's Bathroom \u2013 Vanity #65",
+   "kind": "static",
+   "class": "bathroom/kitchen fixture",
+   "actions": [
+    {
+     "action": "checked (not movable)"
+    }
+   ],
+   "moved": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dist": 0.0
+  },
+  {
+   "name": "Maid's Bathroom \u2013 WC #64",
+   "kind": "static",
+   "class": "bathroom/kitchen fixture",
+   "actions": [
+    {
+     "action": "fixture/built-in in wall (log only, never moved)",
+     "depth": 0.1206
+    }
+   ],
+   "moved": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dist": 0.0
+  },
+  {
+   "name": "Maid's Bathroom \u2013 bidet spray",
+   "kind": "static",
+   "class": "bathroom/kitchen fixture",
+   "actions": [
+    {
+     "action": "checked (not movable)"
+    }
+   ],
+   "moved": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dist": 0.0
+  },
+  {
+   "name": "Maid's Bathroom \u2013 brass towel shelf",
+   "kind": "static",
+   "class": "wall-mounted/hung/light",
+   "actions": [
+    {
+     "action": "blocks door approach (clear 0.37 m of 0.63 m), log only",
+     "other": "Door Maid's Room \u2013 Maid's Bath"
+    }
+   ],
+   "moved": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dist": 0.0
+  },
+  {
+   "name": "Maid's Room \u2013 Decor",
+   "kind": "static",
+   "class": "built-in",
+   "actions": [
+    {
+     "action": "checked (not movable)"
+    }
+   ],
+   "moved": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dist": 0.0
+  },
+  {
+   "name": "Maid's Room \u2013 Light fixture",
+   "kind": "static",
+   "class": "wall-mounted/hung/light",
+   "actions": [
+    {
+     "action": "checked (not movable)"
+    }
+   ],
+   "moved": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dist": 0.0
+  },
+  {
+   "name": "Maid's Room \u2013 Rug #63",
+   "kind": "soft",
+   "class": "floor covering",
+   "actions": [
+    {
+     "action": "ok"
+    }
+   ],
+   "support": "Floor Maid's Room",
+   "gap": 0.004,
+   "sink": 0.0,
+   "moved": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dist": 0.0
+  },
+  {
+   "name": "Maid's Room \u2013 Table #62",
+   "kind": "movable",
+   "class": "free-standing",
+   "actions": [
+    {
+     "action": "blocks door approach (clear 0.02 m of 0.66 m), log only",
+     "other": "Door Maid's Room \u2013 Utility / Drying"
+    }
+   ],
+   "support": "Floor Maid's Room",
+   "gap": 0.0,
+   "sink": -0.0,
+   "moved": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dist": 0.0
+  },
+  {
+   "name": "Master Bathroom \u2013 bench root",
+   "kind": "static",
+   "class": "world-assembled (origin at 0,0,0)",
+   "actions": [
+    {
+     "action": "checked (not movable)"
+    }
+   ],
+   "moved": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dist": 0.0
+  },
+  {
+   "name": "Master Bathroom \u2013 bidet spray",
+   "kind": "static",
+   "class": "bathroom/kitchen fixture",
+   "actions": [
+    {
+     "action": "checked (not movable)"
+    }
+   ],
+   "moved": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dist": 0.0
+  },
+  {
+   "name": "Master Bathroom \u2013 brass towel shelf",
+   "kind": "static",
+   "class": "wall-mounted/hung/light",
+   "actions": [
+    {
+     "action": "checked (not movable)"
+    }
+   ],
+   "moved": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dist": 0.0
+  },
+  {
+   "name": "Master Bathroom \u2013 bronze mirror",
+   "kind": "static",
+   "class": "wall-mounted/hung/light",
+   "actions": [
+    {
+     "action": "checked (not movable)"
+    }
+   ],
+   "moved": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dist": 0.0
+  },
+  {
+   "name": "Master Bathroom \u2013 bronze spout",
+   "kind": "static",
+   "class": "bathroom/kitchen fixture",
+   "actions": [
+    {
+     "action": "checked (not movable)"
+    }
+   ],
+   "moved": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dist": 0.0
+  },
+  {
+   "name": "Master Bathroom \u2013 downlight 0",
+   "kind": "static",
+   "class": "world-assembled (origin at 0,0,0)",
+   "actions": [
+    {
+     "action": "checked (not movable)"
+    }
+   ],
+   "moved": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dist": 0.0
+  },
+  {
+   "name": "Master Bathroom \u2013 downlight 1",
+   "kind": "static",
+   "class": "world-assembled (origin at 0,0,0)",
+   "actions": [
+    {
+     "action": "checked (not movable)"
+    }
+   ],
+   "moved": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dist": 0.0
+  },
+  {
+   "name": "Master Bathroom \u2013 downlight 2",
+   "kind": "static",
+   "class": "world-assembled (origin at 0,0,0)",
+   "actions": [
+    {
+     "action": "checked (not movable)"
+    }
+   ],
+   "moved": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dist": 0.0
+  },
+  {
+   "name": "Master Bathroom \u2013 drain root",
+   "kind": "static",
+   "class": "world-assembled (origin at 0,0,0)",
+   "actions": [
+    {
+     "action": "checked (not movable)"
+    }
+   ],
+   "moved": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dist": 0.0
+  },
+  {
+   "name": "Master Bathroom \u2013 mosaic panel",
+   "kind": "static",
+   "class": "world-assembled (origin at 0,0,0)",
+   "actions": [
+    {
+     "action": "checked (not movable)"
+    }
+   ],
+   "moved": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dist": 0.0
+  },
+  {
+   "name": "Master Bathroom \u2013 rain shower",
+   "kind": "static",
+   "class": "bathroom/kitchen fixture",
+   "actions": [
+    {
+     "action": "checked (not movable)"
+    }
+   ],
+   "moved": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dist": 0.0
+  },
+  {
+   "name": "Master Bathroom \u2013 shower return",
+   "kind": "static",
+   "class": "bathroom/kitchen fixture",
+   "actions": [
+    {
+     "action": "checked (not movable)"
+    }
+   ],
+   "moved": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dist": 0.0
+  },
+  {
+   "name": "Master Bathroom \u2013 shower screen",
+   "kind": "static",
+   "class": "bathroom/kitchen fixture",
+   "actions": [
+    {
+     "action": "checked (not movable)"
+    }
+   ],
+   "moved": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dist": 0.0
+  },
+  {
+   "name": "Master Bathroom \u2013 stone vessel",
+   "kind": "static",
+   "class": "bathroom/kitchen fixture",
+   "actions": [
+    {
+     "action": "checked (not movable)"
+    }
+   ],
+   "moved": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dist": 0.0
+  },
+  {
+   "name": "Master Bathroom \u2013 vanity groove root 0",
+   "kind": "static",
+   "class": "world-assembled (origin at 0,0,0)",
+   "actions": [
+    {
+     "action": "checked (not movable)"
+    }
+   ],
+   "moved": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dist": 0.0
+  },
+  {
+   "name": "Master Bathroom \u2013 vanity groove root 1",
+   "kind": "static",
+   "class": "world-assembled (origin at 0,0,0)",
+   "actions": [
+    {
+     "action": "checked (not movable)"
+    }
+   ],
+   "moved": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dist": 0.0
+  },
+  {
+   "name": "Master Bathroom \u2013 wall-hung WC",
+   "kind": "static",
+   "class": "wall-mounted/hung/light",
+   "actions": [
+    {
+     "action": "checked (not movable)"
+    }
+   ],
+   "moved": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dist": 0.0
+  },
+  {
+   "name": "Master Bathroom \u2013 walnut vanity",
+   "kind": "static",
+   "class": "bathroom/kitchen fixture",
+   "actions": [
+    {
+     "action": "checked (not movable)"
+    }
+   ],
+   "moved": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dist": 0.0
+  },
+  {
+   "name": "Master Bedroom \u2013 Bedside lamp E",
+   "kind": "movable",
+   "class": "free-standing",
+   "actions": [
+    {
+     "action": "ok"
+    }
+   ],
+   "support": "Master Bedroom \u2013 Nightstand E",
+   "gap": 0.0,
+   "sink": 0.0,
+   "moved": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dist": 0.0
+  },
+  {
+   "name": "Master Bedroom \u2013 Bedside lamp W",
+   "kind": "movable",
+   "class": "free-standing",
+   "actions": [
+    {
+     "action": "ok"
+    }
+   ],
+   "support": "Master Bedroom \u2013 Nightstand W",
+   "gap": 0.0,
+   "sink": 0.0,
+   "moved": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dist": 0.0
+  },
+  {
+   "name": "Master Bedroom \u2013 Ceiling fan",
+   "kind": "static",
+   "class": "structure/door/beam/ceiling",
+   "actions": [
+    {
+     "action": "checked (not movable)"
+    }
+   ],
+   "moved": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dist": 0.0
+  },
+  {
+   "name": "Master Bedroom \u2013 Curtains #123",
+   "kind": "static",
+   "class": "wall-mounted/hung/light",
+   "actions": [
+    {
+     "action": "checked (not movable)"
+    }
+   ],
+   "moved": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dist": 0.0
+  },
+  {
+   "name": "Master Bedroom \u2013 Decor",
+   "kind": "static",
+   "class": "built-in",
+   "actions": [
+    {
+     "action": "fixture/built-in in wall (log only, never moved)",
+     "depth": 0.2313
+    }
+   ],
+   "moved": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dist": 0.0
+  },
+  {
+   "name": "Master Bedroom \u2013 Jaipur rug",
+   "kind": "soft",
+   "class": "floor covering",
+   "actions": [
+    {
+     "action": "ok"
+    }
+   ],
+   "support": "Floor Master Bedroom",
+   "gap": -0.0,
+   "sink": 0.0,
+   "moved": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dist": 0.0
+  },
+  {
+   "name": "Master Bedroom \u2013 King bed (antique teak)",
+   "kind": "movable",
+   "class": "free-standing",
+   "actions": [
+    {
+     "action": "ok"
+    }
+   ],
+   "support": "Floor Master Bedroom",
+   "gap": -0.0,
+   "sink": 0.0,
+   "moved": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dist": 0.0
+  },
+  {
+   "name": "Master Bedroom \u2013 Nightstand E",
+   "kind": "movable",
+   "class": "free-standing",
+   "actions": [
+    {
+     "action": "ok"
+    }
+   ],
+   "support": "Floor Master Bedroom",
+   "gap": -0.0,
+   "sink": 0.0,
+   "moved": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dist": 0.0
+  },
+  {
+   "name": "Master Bedroom \u2013 Nightstand W",
+   "kind": "movable",
+   "class": "free-standing",
+   "actions": [
+    {
+     "action": "ok"
+    }
+   ],
+   "support": "Floor Master Bedroom",
+   "gap": -0.0,
+   "sink": 0.0,
+   "moved": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dist": 0.0
+  },
+  {
+   "name": "Master Bedroom \u2013 antique carved door panel",
+   "kind": "static",
+   "class": "structure/door/beam/ceiling",
+   "actions": [
+    {
+     "action": "checked (not movable)"
+    }
+   ],
+   "moved": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dist": 0.0
+  },
+  {
+   "name": "Master Bedroom \u2013 block print textile",
+   "kind": "static",
+   "class": "wall-mounted/hung/light",
+   "actions": [
+    {
+     "action": "checked (not movable)"
+    }
+   ],
+   "moved": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dist": 0.0
+  },
+  {
+   "name": "Master Bedroom \u2013 ceiling beam 1",
+   "kind": "static",
+   "class": "world-assembled (origin at 0,0,0)",
+   "actions": [
+    {
+     "action": "checked (not movable)"
+    }
+   ],
+   "moved": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dist": 0.0
+  },
+  {
+   "name": "Master Bedroom \u2013 ceiling beam 2",
+   "kind": "static",
+   "class": "world-assembled (origin at 0,0,0)",
+   "actions": [
+    {
+     "action": "checked (not movable)"
+    }
+   ],
+   "moved": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dist": 0.0
+  },
+  {
+   "name": "Master Bedroom \u2013 ceiling spot",
+   "kind": "static",
+   "class": "structure/door/beam/ceiling",
+   "actions": [
+    {
+     "action": "checked (not movable)"
+    }
+   ],
+   "moved": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dist": 0.0
+  },
+  {
+   "name": "Master Bedroom \u2013 chik blinds",
+   "kind": "static",
+   "class": "world-assembled (origin at 0,0,0)",
+   "actions": [
+    {
+     "action": "checked (not movable)"
+    }
+   ],
+   "moved": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dist": 0.0
+  },
+  {
+   "name": "Master Bedroom \u2013 teak skirting",
+   "kind": "static",
+   "class": "world-assembled (origin at 0,0,0)",
+   "actions": [
+    {
+     "action": "checked (not movable)"
+    }
+   ],
+   "moved": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dist": 0.0
+  },
+  {
+   "name": "Master Bedroom \u2013 terracotta arch panel",
+   "kind": "static",
+   "class": "world-assembled (origin at 0,0,0)",
+   "actions": [
+    {
+     "action": "checked (not movable)"
+    }
+   ],
+   "moved": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dist": 0.0
+  },
+  {
+   "name": "Master Walk-in \u2013 LED strip hanging",
+   "kind": "static",
+   "class": "world-assembled (origin at 0,0,0)",
+   "actions": [
+    {
+     "action": "checked (not movable)"
+    }
+   ],
+   "moved": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dist": 0.0
+  },
+  {
+   "name": "Master Walk-in \u2013 LED strip shelves",
+   "kind": "static",
+   "class": "world-assembled (origin at 0,0,0)",
+   "actions": [
+    {
+     "action": "checked (not movable)"
+    }
+   ],
+   "moved": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dist": 0.0
+  },
+  {
+   "name": "Master Walk-in \u2013 aisle runner",
+   "kind": "soft",
+   "class": "floor covering",
+   "actions": [
+    {
+     "action": "ok"
+    }
+   ],
+   "support": "Floor Master Bedroom",
+   "gap": -0.0,
+   "sink": 0.0,
+   "moved": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dist": 0.0
+  },
+  {
+   "name": "Master Walk-in \u2013 arch architrave east",
+   "kind": "static",
+   "class": "world-assembled (origin at 0,0,0)",
+   "actions": [
+    {
+     "action": "checked (not movable)"
+    }
+   ],
+   "moved": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dist": 0.0
+  },
+  {
+   "name": "Master Walk-in \u2013 arch architrave west",
+   "kind": "static",
+   "class": "world-assembled (origin at 0,0,0)",
+   "actions": [
+    {
+     "action": "checked (not movable)"
+    }
+   ],
+   "moved": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dist": 0.0
+  },
+  {
+   "name": "Master Walk-in \u2013 arch lining",
+   "kind": "static",
+   "class": "world-assembled (origin at 0,0,0)",
+   "actions": [
+    {
+     "action": "checked (not movable)"
+    }
+   ],
+   "moved": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dist": 0.0
+  },
+  {
+   "name": "Master Walk-in \u2013 basket 1",
+   "kind": "movable",
+   "class": "free-standing",
+   "actions": [
+    {
+     "action": "ok"
+    }
+   ],
+   "support": "Master Walk-in \u2013 shelves and drawers",
+   "gap": 0.002,
+   "sink": 0.0,
+   "moved": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dist": 0.0
+  },
+  {
+   "name": "Master Walk-in \u2013 basket 2",
+   "kind": "movable",
+   "class": "free-standing",
+   "actions": [
+    {
+     "action": "ok"
+    }
+   ],
+   "support": "Master Walk-in \u2013 shelves and drawers",
+   "gap": 0.002,
+   "sink": 0.0,
+   "moved": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dist": 0.0
+  },
+  {
+   "name": "Master Walk-in \u2013 basket 3",
+   "kind": "movable",
+   "class": "free-standing",
+   "actions": [
+    {
+     "action": "ok"
+    }
+   ],
+   "support": "Master Walk-in \u2013 shelves and drawers",
+   "gap": 0.0014,
+   "sink": 0.0,
+   "moved": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dist": 0.0
+  },
+  {
+   "name": "Master Walk-in \u2013 cane pendant",
+   "kind": "static",
+   "class": "wall-mounted/hung/light",
+   "actions": [
+    {
+     "action": "checked (not movable)"
+    }
+   ],
+   "moved": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dist": 0.0
+  },
+  {
+   "name": "Master Walk-in \u2013 dressing bench",
+   "kind": "movable",
+   "class": "free-standing",
+   "actions": [
+    {
+     "action": "ok"
+    }
+   ],
+   "support": "Master Walk-in \u2013 dressing dhurrie",
+   "gap": -0.0002,
+   "sink": 0.0,
+   "moved": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dist": 0.0
+  },
+  {
+   "name": "Master Walk-in \u2013 dressing dhurrie",
+   "kind": "soft",
+   "class": "floor covering",
+   "actions": [
+    {
+     "action": "ok"
+    }
+   ],
+   "support": "Floor Master Bedroom",
+   "gap": -0.0,
+   "sink": 0.0,
+   "moved": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dist": 0.0
+  },
+  {
+   "name": "Master Walk-in \u2013 dressing mirror frame",
+   "kind": "static",
+   "class": "world-assembled (origin at 0,0,0)",
+   "actions": [
+    {
+     "action": "checked (not movable)"
+    }
+   ],
+   "moved": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dist": 0.0
+  },
+  {
+   "name": "Master Walk-in \u2013 dressing mirror glass",
+   "kind": "static",
+   "class": "world-assembled (origin at 0,0,0)",
+   "actions": [
+    {
+     "action": "checked (not movable)"
+    }
+   ],
+   "moved": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dist": 0.0
+  },
+  {
+   "name": "Master Walk-in \u2013 dressing mirror rail",
+   "kind": "static",
+   "class": "world-assembled (origin at 0,0,0)",
+   "actions": [
+    {
+     "action": "checked (not movable)"
+    }
+   ],
+   "moved": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dist": 0.0
+  },
+  {
+   "name": "Master Walk-in \u2013 flush light",
+   "kind": "static",
+   "class": "world-assembled (origin at 0,0,0)",
+   "actions": [
+    {
+     "action": "checked (not movable)"
+    }
+   ],
+   "moved": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dist": 0.0
+  },
+  {
+   "name": "Master Walk-in \u2013 hanging rails",
+   "kind": "static",
+   "class": "world-assembled (origin at 0,0,0)",
+   "actions": [
+    {
+     "action": "checked (not movable)"
+    }
+   ],
+   "moved": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dist": 0.0
+  },
+  {
+   "name": "Master Walk-in \u2013 miniature",
+   "kind": "static",
+   "class": "wall-mounted/hung/light",
+   "actions": [
+    {
+     "action": "checked (not movable)"
+    }
+   ],
+   "moved": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dist": 0.0
+  },
+  {
+   "name": "Master Walk-in \u2013 mirror sconce 1",
+   "kind": "static",
+   "class": "wall-mounted/hung/light",
+   "actions": [
+    {
+     "action": "checked (not movable)"
+    }
+   ],
+   "moved": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dist": 0.0
+  },
+  {
+   "name": "Master Walk-in \u2013 mirror sconce 2",
+   "kind": "static",
+   "class": "wall-mounted/hung/light",
+   "actions": [
+    {
+     "action": "checked (not movable)"
+    }
+   ],
+   "moved": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dist": 0.0
+  },
+  {
+   "name": "Master Walk-in \u2013 shelves and drawers",
+   "kind": "static",
+   "class": "world-assembled (origin at 0,0,0)",
+   "actions": [
+    {
+     "action": "checked (not movable)"
+    }
+   ],
+   "moved": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dist": 0.0
+  },
+  {
+   "name": "Master Walk-in \u2013 shoes",
+   "kind": "static",
+   "class": "world-assembled (origin at 0,0,0)",
+   "actions": [
+    {
+     "action": "checked (not movable)"
+    }
+   ],
+   "moved": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dist": 0.0
+  },
+  {
+   "name": "Passage & Linen \u2013 Light fixture",
+   "kind": "static",
+   "class": "wall-mounted/hung/light",
+   "actions": [
+    {
+     "action": "checked (not movable)"
+    }
+   ],
+   "moved": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dist": 0.0
+  },
+  {
+   "name": "Passage & Linen \u2013 Rug #88",
+   "kind": "soft",
+   "class": "floor covering",
+   "actions": [
+    {
+     "action": "ok"
+    }
+   ],
+   "support": "Floor Passage & Linen",
+   "gap": 0.004,
+   "sink": 0.0,
+   "moved": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dist": 0.0
+  },
+  {
+   "name": "Passage & Linen \u2013 Wall sconce #89",
+   "kind": "static",
+   "class": "wall-mounted/hung/light",
+   "actions": [
+    {
+     "action": "checked (not movable)"
+    }
+   ],
+   "moved": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dist": 0.0
+  },
+  {
+   "name": "Passage & Linen \u2013 Wardrobe #87",
+   "kind": "static",
+   "class": "built-in",
+   "actions": [
+    {
+     "action": "checked (not movable)"
+    }
+   ],
+   "moved": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dist": 0.0
+  },
+  {
+   "name": "Powder Room \u2013 bidet spray",
+   "kind": "static",
+   "class": "bathroom/kitchen fixture",
+   "actions": [
+    {
+     "action": "checked (not movable)"
+    }
+   ],
+   "moved": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dist": 0.0
+  },
+  {
+   "name": "Powder Room \u2013 brass bin",
+   "kind": "movable",
+   "class": "free-standing",
+   "actions": [
+    {
+     "action": "ok"
+    }
+   ],
+   "support": "Floor Powder Room",
+   "gap": 0.0,
+   "sink": -0.0,
+   "moved": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dist": 0.0
+  },
+  {
+   "name": "Powder Room \u2013 brass towel shelf",
+   "kind": "static",
+   "class": "wall-mounted/hung/light",
+   "actions": [
+    {
+     "action": "checked (not movable)"
+    }
+   ],
+   "moved": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dist": 0.0
+  },
+  {
+   "name": "Powder Room \u2013 cove ceiling",
+   "kind": "static",
+   "class": "world-assembled (origin at 0,0,0)",
+   "actions": [
+    {
+     "action": "checked (not movable)"
+    }
+   ],
+   "moved": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dist": 0.0
+  },
+  {
+   "name": "Powder Room \u2013 downlight 0",
+   "kind": "static",
+   "class": "world-assembled (origin at 0,0,0)",
+   "actions": [
+    {
+     "action": "checked (not movable)"
+    }
+   ],
+   "moved": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dist": 0.0
+  },
+  {
+   "name": "Powder Room \u2013 downlight 1",
+   "kind": "static",
+   "class": "world-assembled (origin at 0,0,0)",
+   "actions": [
+    {
+     "action": "checked (not movable)"
+    }
+   ],
+   "moved": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dist": 0.0
+  },
+  {
+   "name": "Powder Room \u2013 glass pendant 0",
+   "kind": "static",
+   "class": "wall-mounted/hung/light",
+   "actions": [
+    {
+     "action": "checked (not movable)"
+    }
+   ],
+   "moved": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dist": 0.0
+  },
+  {
+   "name": "Powder Room \u2013 glass pendant 1",
+   "kind": "static",
+   "class": "wall-mounted/hung/light",
+   "actions": [
+    {
+     "action": "checked (not movable)"
+    }
+   ],
+   "moved": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dist": 0.0
+  },
+  {
+   "name": "Powder Room \u2013 marble vanity",
+   "kind": "static",
+   "class": "bathroom/kitchen fixture",
+   "actions": [
+    {
+     "action": "checked (not movable)"
+    }
+   ],
+   "moved": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dist": 0.0
+  },
+  {
+   "name": "Powder Room \u2013 olive branches",
+   "kind": "movable",
+   "class": "free-standing",
+   "actions": [
+    {
+     "action": "interpenetration logged",
+     "other": "Powder Room \u2013 marble vanity",
+     "depth": 0.1591
+    }
+   ],
+   "support": "Powder Room \u2013 marble vanity",
+   "gap": -0.0001,
+   "sink": 0.0001,
+   "moved": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dist": 0.0
+  },
+  {
+   "name": "Powder Room \u2013 roll holder",
+   "kind": "static",
+   "class": "wall-mounted/hung/light",
+   "actions": [
+    {
+     "action": "checked (not movable)"
+    }
+   ],
+   "moved": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dist": 0.0
+  },
+  {
+   "name": "Powder Room \u2013 round brass mirror",
+   "kind": "static",
+   "class": "wall-mounted/hung/light",
+   "actions": [
+    {
+     "action": "checked (not movable)"
+    }
+   ],
+   "moved": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dist": 0.0
+  },
+  {
+   "name": "Powder Room \u2013 skirting E root",
+   "kind": "static",
+   "class": "world-assembled (origin at 0,0,0)",
+   "actions": [
+    {
+     "action": "checked (not movable)"
+    }
+   ],
+   "moved": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dist": 0.0
+  },
+  {
+   "name": "Powder Room \u2013 skirting N root",
+   "kind": "static",
+   "class": "world-assembled (origin at 0,0,0)",
+   "actions": [
+    {
+     "action": "checked (not movable)"
+    }
+   ],
+   "moved": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dist": 0.0
+  },
+  {
+   "name": "Powder Room \u2013 skirting S root",
+   "kind": "static",
+   "class": "world-assembled (origin at 0,0,0)",
+   "actions": [
+    {
+     "action": "checked (not movable)"
+    }
+   ],
+   "moved": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dist": 0.0
+  },
+  {
+   "name": "Powder Room \u2013 skirting W root",
+   "kind": "static",
+   "class": "world-assembled (origin at 0,0,0)",
+   "actions": [
+    {
+     "action": "checked (not movable)"
+    }
+   ],
+   "moved": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dist": 0.0
+  },
+  {
+   "name": "Powder Room \u2013 wall-hung WC",
+   "kind": "static",
+   "class": "wall-mounted/hung/light",
+   "actions": [
+    {
+     "action": "checked (not movable)"
+    }
+   ],
+   "moved": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dist": 0.0
+  },
+  {
+   "name": "Utility / Drying \u2013 Decor",
+   "kind": "static",
+   "class": "built-in",
+   "actions": [
+    {
+     "action": "blocks door approach (clear 0.12 m of 0.66 m), log only",
+     "other": "Door Maid's Room \u2013 Utility / Drying"
+    }
+   ],
+   "moved": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dist": 0.0
+  },
+  {
+   "name": "Utility / Drying \u2013 Light fixture",
+   "kind": "static",
+   "class": "wall-mounted/hung/light",
+   "actions": [
+    {
+     "action": "checked (not movable)"
+    }
+   ],
+   "moved": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dist": 0.0
+  },
+  {
+   "name": "West Balcony \u2013 Decor",
+   "kind": "static",
+   "class": "built-in",
+   "actions": [
+    {
+     "action": "blocks door approach (clear 0.43 m of 2.02 m), log only",
+     "other": "Sliding door West Balcony \u2013 Bed 1"
+    },
+    {
+     "action": "blocks door approach (clear 0.43 m of 2.02 m), log only",
+     "other": "Sliding door West Balcony \u2013 Bed 2"
+    }
+   ],
+   "moved": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dist": 0.0
+  },
+  {
+   "name": "West Balcony \u2013 Shrub #196",
+   "kind": "static",
+   "class": "planted in bed",
+   "actions": [
+    {
+     "action": "checked (not movable)"
+    }
+   ],
+   "moved": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dist": 0.0
+  },
+  {
+   "name": "West Balcony \u2013 Shrub #197",
+   "kind": "static",
+   "class": "planted in bed",
+   "actions": [
+    {
+     "action": "checked (not movable)"
+    }
+   ],
+   "moved": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dist": 0.0
+  },
+  {
+   "name": "West Balcony \u2013 Shrub #198",
+   "kind": "static",
+   "class": "planted in bed",
+   "actions": [
+    {
+     "action": "checked (not movable)"
+    }
+   ],
+   "moved": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dist": 0.0
+  },
+  {
+   "name": "West Balcony \u2013 Shrub #199",
+   "kind": "static",
+   "class": "planted in bed",
+   "actions": [
+    {
+     "action": "checked (not movable)"
+    }
+   ],
+   "moved": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dist": 0.0
+  },
+  {
+   "name": "West Balcony \u2013 Shrub #200",
+   "kind": "static",
+   "class": "planted in bed",
+   "actions": [
+    {
+     "action": "checked (not movable)"
+    }
+   ],
+   "moved": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dist": 0.0
+  },
+  {
+   "name": "West Balcony \u2013 Shrub #201",
+   "kind": "static",
+   "class": "planted in bed",
+   "actions": [
+    {
+     "action": "checked (not movable)"
+    }
+   ],
+   "moved": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dist": 0.0
+  },
+  {
+   "name": "West Balcony \u2013 Shrub #202",
+   "kind": "static",
+   "class": "planted in bed",
+   "actions": [
+    {
+     "action": "checked (not movable)"
+    }
+   ],
+   "moved": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dist": 0.0
+  },
+  {
+   "name": "West Balcony \u2013 Shrub #203",
+   "kind": "static",
+   "class": "planted in bed",
+   "actions": [
+    {
+     "action": "checked (not movable)"
+    }
+   ],
+   "moved": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dist": 0.0
+  },
+  {
+   "name": "West Balcony \u2013 Shrub #204",
+   "kind": "static",
+   "class": "planted in bed",
+   "actions": [
+    {
+     "action": "checked (not movable)"
+    }
+   ],
+   "moved": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dist": 0.0
+  },
+  {
+   "name": "West Balcony \u2013 Shrub #205",
+   "kind": "static",
+   "class": "planted in bed",
+   "actions": [
+    {
+     "action": "checked (not movable)"
+    }
+   ],
+   "moved": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dist": 0.0
+  },
+  {
+   "name": "West Balcony \u2013 Shrub #206",
+   "kind": "static",
+   "class": "planted in bed",
+   "actions": [
+    {
+     "action": "checked (not movable)"
+    }
+   ],
+   "moved": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dist": 0.0
+  },
+  {
+   "name": "West Balcony \u2013 Shrub #207",
+   "kind": "static",
+   "class": "planted in bed",
+   "actions": [
+    {
+     "action": "checked (not movable)"
+    }
+   ],
+   "moved": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dist": 0.0
+  },
+  {
+   "name": "West Balcony \u2013 Shrub #208",
+   "kind": "static",
+   "class": "planted in bed",
+   "actions": [
+    {
+     "action": "checked (not movable)"
+    }
+   ],
+   "moved": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dist": 0.0
+  },
+  {
+   "name": "West Balcony \u2013 Shrub #209",
+   "kind": "static",
+   "class": "planted in bed",
+   "actions": [
+    {
+     "action": "checked (not movable)"
+    }
+   ],
+   "moved": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dist": 0.0
+  },
+  {
+   "name": "West Balcony \u2013 Shrub #210",
+   "kind": "static",
+   "class": "planted in bed",
+   "actions": [
+    {
+     "action": "checked (not movable)"
+    }
+   ],
+   "moved": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dist": 0.0
+  },
+  {
+   "name": "West Balcony \u2013 Shrub #211",
+   "kind": "static",
+   "class": "planted in bed",
+   "actions": [
+    {
+     "action": "checked (not movable)"
+    }
+   ],
+   "moved": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dist": 0.0
+  },
+  {
+   "name": "West Balcony \u2013 Shrub #212",
+   "kind": "static",
+   "class": "planted in bed",
+   "actions": [
+    {
+     "action": "checked (not movable)"
+    }
+   ],
+   "moved": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dist": 0.0
+  },
+  {
+   "name": "West Balcony \u2013 Shrub #213",
+   "kind": "static",
+   "class": "planted in bed",
+   "actions": [
+    {
+     "action": "checked (not movable)"
+    }
+   ],
+   "moved": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dist": 0.0
+  },
+  {
+   "name": "West Balcony \u2013 Shrub #214",
+   "kind": "static",
+   "class": "planted in bed",
+   "actions": [
+    {
+     "action": "checked (not movable)"
+    }
+   ],
+   "moved": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dist": 0.0
+  },
+  {
+   "name": "Wet Kitchen \u2013 Counter #59",
+   "kind": "static",
+   "class": "built-in",
+   "actions": [
+    {
+     "action": "fixture/built-in in wall (log only, never moved)",
+     "depth": 0.0064
+    }
+   ],
+   "moved": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dist": 0.0
+  },
+  {
+   "name": "Wet Kitchen \u2013 Counter #60",
+   "kind": "static",
+   "class": "built-in",
+   "actions": [
+    {
+     "action": "checked (not movable)"
+    }
+   ],
+   "moved": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dist": 0.0
+  },
+  {
+   "name": "Wet Kitchen \u2013 Decor",
+   "kind": "static",
+   "class": "built-in",
+   "actions": [
+    {
+     "action": "checked (not movable)"
+    }
+   ],
+   "moved": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dist": 0.0
+  },
+  {
+   "name": "Wet Kitchen \u2013 Light fixture",
+   "kind": "static",
+   "class": "wall-mounted/hung/light",
+   "actions": [
+    {
+     "action": "checked (not movable)"
+    }
+   ],
+   "moved": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dist": 0.0
+  }
+ ],
+ "overlap_pairs": [
+  {
+   "a": "Bedroom 1 \u2013 Armchair #84",
+   "b": "Bedroom 1 \u2013 Nightstand #78",
+   "depth": 0.2047,
+   "action": "logged, not simple (depth > 15 cm)"
+  },
+  {
+   "a": "Bedroom 1 \u2013 Armchair #84",
+   "b": "Bedroom 1 \u2013 Nightstand #78 lamp",
+   "depth": 0.0805,
+   "action": "logged, Bedroom 1 \u2013 Nightstand #78 lamp rests on Bedroom 1 \u2013 Nightstand #78 (moves only with it)"
+  },
+  {
+   "a": "Bedroom 2 \u2013 Nightstand #97",
+   "b": "Bedroom 2 \u2013 Wardrobe #98",
+   "depth": 0.0039,
+   "action": "ok (<= 1 cm)"
+  },
+  {
+   "a": "Deck & Terrace Garden \u2013 Plant #161",
+   "b": "Deck & Terrace Garden \u2013 Shrub #177",
+   "depth": null,
+   "action": "logged, not simple (depth > 15 cm)"
+  },
+  {
+   "a": "Dining \u2013 Chair #33",
+   "b": "Dining \u2013 Table #28",
+   "depth": 0.0317,
+   "action": "nudged Dining \u2013 Chair #33 by 0.0417 m"
+  },
+  {
+   "a": "Dining \u2013 Chair #34",
+   "b": "Dining \u2013 Table #28",
+   "depth": 0.0317,
+   "action": "nudged Dining \u2013 Chair #34 by 0.0417 m"
+  },
+  {
+   "a": "Family Lounge \u2013 Plant #137",
+   "b": "Family Lounge \u2013 TV unit #125",
+   "depth": 0.0266,
+   "action": "nudged Family Lounge \u2013 Plant #137 by 0.0366 m"
+  },
+  {
+   "a": "Kitchen fitout",
+   "b": "Kitchen \u2013 Pot plant #57",
+   "depth": null,
+   "action": "logged, not simple (depth > 15 cm)"
+  },
+  {
+   "a": "Kitchen fitout",
+   "b": "Kitchen \u2013 Vase #58",
+   "depth": 0.1712,
+   "action": "logged, not simple (depth > 15 cm)"
+  },
+  {
+   "a": "Living \u2013 Armchair #13",
+   "b": "Living \u2013 Pouf #24",
+   "depth": 0.0256,
+   "action": "nudged Living \u2013 Pouf #24 by 0.0356 m"
+  },
+  {
+   "a": "Master Bedroom \u2013 Bedside lamp E",
+   "b": "Master Bedroom \u2013 terracotta arch panel",
+   "depth": 0.0053,
+   "action": "ok (<= 1 cm)"
+  },
+  {
+   "a": "Master Bedroom \u2013 Bedside lamp W",
+   "b": "Master Bedroom \u2013 terracotta arch panel",
+   "depth": 0.0053,
+   "action": "ok (<= 1 cm)"
+  },
+  {
+   "a": "Master Bedroom \u2013 Decor",
+   "b": "Master Bedroom \u2013 Plant #122",
+   "depth": 0.0491,
+   "action": "nudged Master Bedroom \u2013 Plant #122 by 0.0591 m"
+  },
+  {
+   "a": "Master Bedroom \u2013 King bed (antique teak)",
+   "b": "Master Bedroom \u2013 terracotta arch panel",
+   "depth": 0.0045,
+   "action": "ok (<= 1 cm)"
+  },
+  {
+   "a": "Powder Room \u2013 marble vanity",
+   "b": "Powder Room \u2013 olive branches",
+   "depth": 0.1591,
+   "action": "logged, not simple (depth > 15 cm)"
+  }
+ ],
+ "doorway_blockers": [
+  {
+   "door": "Door Bath 1 \u2013 Bed 1",
+   "side": "a",
+   "opening_m": 0.766,
+   "clear_m": 0.137,
+   "pieces": [
+    "Bedroom 1 \u2013 Armchair #84",
+    "Bedroom 1 \u2013 Nightstand #78",
+    "Bedroom 1 \u2013 Nightstand #78 lamp"
+   ]
+  },
+  {
+   "door": "Door Bath 2 \u2013 Bed 2",
+   "side": "a",
+   "opening_m": 0.766,
+   "clear_m": 0.304,
+   "pieces": [
+    "Bedroom 2 \u2013 Pouf #102"
+   ]
+  },
+  {
+   "door": "Door Bed 1 \u2013 Passage & Linen",
+   "side": "b",
+   "opening_m": 0.8,
+   "clear_m": 0.66,
+   "pieces": [
+    "Bedroom 1 \u2013 Plant #85"
+   ]
+  },
+  {
+   "door": "Door Maid's Room \u2013 Maid's Bath",
+   "side": "a",
+   "opening_m": 0.628,
+   "clear_m": 0.465,
+   "pieces": [
+    "Maid's Room \u2013 Bed #61"
+   ]
+  },
+  {
+   "door": "Door Maid's Room \u2013 Maid's Bath",
+   "side": "b",
+   "opening_m": 0.628,
+   "clear_m": 0.372,
+   "pieces": [
+    "Maid's Bathroom \u2013 brass towel shelf"
+   ]
+  },
+  {
+   "door": "Door Maid's Room \u2013 Utility / Drying",
+   "side": "a",
+   "opening_m": 0.663,
+   "clear_m": 0.122,
+   "pieces": [
+    "Utility / Drying \u2013 Decor"
+   ]
+  },
+  {
+   "door": "Door Maid's Room \u2013 Utility / Drying",
+   "side": "b",
+   "opening_m": 0.663,
+   "clear_m": 0.02,
+   "pieces": [
+    "Maid's Room \u2013 Bed #61",
+    "Maid's Room \u2013 Table #62"
+   ]
+  },
+  {
+   "door": "Sliding door West Balcony \u2013 Bed 1",
+   "side": "a",
+   "opening_m": 2.018,
+   "clear_m": 0.426,
+   "pieces": [
+    "West Balcony \u2013 Chair #186",
+    "West Balcony \u2013 Chair #187",
+    "West Balcony \u2013 Decor"
+   ]
+  },
+  {
+   "door": "Sliding door West Balcony \u2013 Bed 2",
+   "side": "a",
+   "opening_m": 2.018,
+   "clear_m": 0.426,
+   "pieces": [
+    "West Balcony \u2013 Chair #188",
+    "West Balcony \u2013 Chair #189",
+    "West Balcony \u2013 Decor",
+    "West Balcony \u2013 Plant #192"
+   ]
+  }
+ ],
+ "thresholds": {
+  "float_gap": [
+   0.003,
+   0.15
+  ],
+  "sink": [
+   0.003,
+   0.15
+  ],
+  "wall": [
+   0.005,
+   0.2
+  ],
+  "clearance": 0.01,
+  "overlap_min": 0.01,
+  "nudge_max": 0.15
+ }
+}

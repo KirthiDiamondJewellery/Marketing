@@ -1,0 +1,835 @@
+{
+ "pkg": "v8_settle",
+ "tested_on": "v5.blend",
+ "created": [],
+ "removed": [],
+ "moved": [
+  {
+   "name": "Master Bedroom \u2013 Plant #122",
+   "delta": [
+    0.0591,
+    0.2194,
+    0.0
+   ],
+   "why": "wall push blocked (would collide), log only; nudged clear of Master Bedroom \u2013 Decor (4.9 cm overlap, +1 cm); pushed out of wall (20.9 cm deep, +1 cm clearance)"
+  },
+  {
+   "name": "Family Lounge \u2013 Plant #137",
+   "delta": [
+    -0.0366,
+    0.0827,
+    0.0
+   ],
+   "why": "pushed out of wall (7.3 cm deep, +1 cm clearance); nudged clear of Family Lounge \u2013 TV unit #125 (2.7 cm overlap, +1 cm); wall push blocked (would collide), log only"
+  },
+  {
+   "name": "Maid's Room \u2013 Bed #61",
+   "delta": [
+    0.0,
+    -0.0562,
+    0.0
+   ],
+   "why": "pushed out of wall (4.6 cm deep, +1 cm clearance); blocks door approach (clear 0.47 m of 0.63 m), log only; blocks door approach (clear 0.02 m of 0.66 m), log only"
+  },
+  {
+   "name": "Bedroom 1 \u2013 Nightstand #78",
+   "delta": [
+    0.0,
+    -0.0152,
+    -0.05
+   ],
+   "why": "pushed out of wall (0.5 cm deep, +1 cm clearance); interpenetration logged; dropped onto Floor Bedroom 1 (5.0 cm gap); blocks door approach (clear 0.14 m of 0.77 m), log only"
+  },
+  {
+   "name": "Bedroom 1 \u2013 Nightstand #78 lamp",
+   "delta": [
+    0.0,
+    -0.0152,
+    -0.05
+   ],
+   "why": "carried (pushed out of wall (0.5 cm deep, +1 cm clearance) of Bedroom 1 \u2013 Nightstand #78); interpenetration logged; carried (dropped onto Floor Bedroom 1 (5.0 cm gap) of Bedroom 1 \u2013 Nightstand #78); blocks door approach (clear 0.14 m of 0.77 m), log only"
+  },
+  {
+   "name": "Bedroom 1 \u2013 Nightstand #79",
+   "delta": [
+    0.0,
+    -0.0152,
+    -0.05
+   ],
+   "why": "pushed out of wall (0.5 cm deep, +1 cm clearance); dropped onto Floor Bedroom 1 (5.0 cm gap)"
+  },
+  {
+   "name": "Bedroom 1 \u2013 Nightstand #79 lamp",
+   "delta": [
+    0.0,
+    -0.0152,
+    -0.05
+   ],
+   "why": "carried (pushed out of wall (0.5 cm deep, +1 cm clearance) of Bedroom 1 \u2013 Nightstand #79); carried (dropped onto Floor Bedroom 1 (5.0 cm gap) of Bedroom 1 \u2013 Nightstand #79)"
+  },
+  {
+   "name": "Bedroom 2 \u2013 Nightstand #96",
+   "delta": [
+    0.0,
+    0.0,
+    -0.05
+   ],
+   "why": "dropped onto Floor Bedroom 2 (5.0 cm gap)"
+  },
+  {
+   "name": "Bedroom 2 \u2013 Nightstand #96 lamp",
+   "delta": [
+    0.0,
+    0.0,
+    -0.05
+   ],
+   "why": "carried (dropped onto Floor Bedroom 2 (5.0 cm gap) of Bedroom 2 \u2013 Nightstand #96)"
+  },
+  {
+   "name": "Bedroom 2 \u2013 Nightstand #97",
+   "delta": [
+    0.0,
+    0.0,
+    -0.05
+   ],
+   "why": "dropped onto Floor Bedroom 2 (5.0 cm gap)"
+  },
+  {
+   "name": "Bedroom 2 \u2013 Nightstand #97 lamp",
+   "delta": [
+    0.0,
+    0.0,
+    -0.05
+   ],
+   "why": "carried (dropped onto Floor Bedroom 2 (5.0 cm gap) of Bedroom 2 \u2013 Nightstand #97)"
+  },
+  {
+   "name": "Bedroom 3 \u2013 Nightstand #141",
+   "delta": [
+    0.0,
+    0.0,
+    -0.05
+   ],
+   "why": "dropped onto Floor Bedroom 3 (5.0 cm gap)"
+  },
+  {
+   "name": "Bedroom 3 \u2013 Nightstand #141 lamp",
+   "delta": [
+    0.0,
+    0.0,
+    -0.05
+   ],
+   "why": "carried (dropped onto Floor Bedroom 3 (5.0 cm gap) of Bedroom 3 \u2013 Nightstand #141)"
+  },
+  {
+   "name": "Bedroom 3 \u2013 Nightstand #142",
+   "delta": [
+    0.0,
+    0.0,
+    -0.05
+   ],
+   "why": "dropped onto Floor Bedroom 3 (5.0 cm gap)"
+  },
+  {
+   "name": "Bedroom 3 \u2013 Nightstand #142 lamp",
+   "delta": [
+    0.0,
+    0.0,
+    -0.05
+   ],
+   "why": "carried (dropped onto Floor Bedroom 3 (5.0 cm gap) of Bedroom 3 \u2013 Nightstand #142)"
+  },
+  {
+   "name": "Dining \u2013 Chair #33",
+   "delta": [
+    0.0,
+    0.0417,
+    0.0
+   ],
+   "why": "nudged clear of Dining \u2013 Table #28 (3.2 cm overlap, +1 cm)"
+  },
+  {
+   "name": "Dining \u2013 Chair #34",
+   "delta": [
+    0.0,
+    -0.0417,
+    0.0
+   ],
+   "why": "nudged clear of Dining \u2013 Table #28 (3.2 cm overlap, +1 cm)"
+  },
+  {
+   "name": "Living \u2013 Pouf #24",
+   "delta": [
+    0.0,
+    0.0356,
+    0.0
+   ],
+   "why": "nudged clear of Living \u2013 Armchair #13 (2.6 cm overlap, +1 cm)"
+  },
+  {
+   "name": "Deck & Terrace Garden \u2013 Pot plant #183",
+   "delta": [
+    0.0,
+    0.0,
+    -0.03
+   ],
+   "why": "dropped onto Floor Deck & Terrace Garden (3.0 cm gap)"
+  },
+  {
+   "name": "Deck & Terrace Garden \u2013 Pot plant #184",
+   "delta": [
+    0.0,
+    0.0,
+    -0.03
+   ],
+   "why": "dropped onto Floor Deck & Terrace Garden (3.0 cm gap)"
+  },
+  {
+   "name": "Deck & Terrace Garden \u2013 Pot plant #185",
+   "delta": [
+    0.0,
+    0.0,
+    -0.03
+   ],
+   "why": "dropped onto Floor Deck & Terrace Garden (3.0 cm gap)"
+  },
+  {
+   "name": "Deck & Terrace Garden \u2013 Tree #169 planter",
+   "delta": [
+    0.0,
+    0.0,
+    -0.03
+   ],
+   "why": "dropped onto Floor Deck & Terrace Garden (3.0 cm gap)"
+  },
+  {
+   "name": "Deck & Terrace Garden \u2013 Tree #170 planter",
+   "delta": [
+    0.0,
+    0.0,
+    -0.03
+   ],
+   "why": "dropped onto Floor Deck & Terrace Garden (3.0 cm gap)"
+  },
+  {
+   "name": "Deck & Terrace Garden \u2013 Tulsi planter #171",
+   "delta": [
+    0.0,
+    0.0,
+    -0.03
+   ],
+   "why": "dropped onto Floor Deck & Terrace Garden (3.0 cm gap)"
+  },
+  {
+   "name": "Deck & Terrace Garden \u2013 Rug #153",
+   "delta": [
+    0.0,
+    0.0,
+    -0.024
+   ],
+   "why": "dropped onto Floor Deck & Terrace Garden (2.4 cm gap)"
+  },
+  {
+   "name": "Deck & Terrace Garden \u2013 Lantern #162",
+   "delta": [
+    0.0,
+    0.0,
+    -0.02
+   ],
+   "why": "dropped onto Floor Deck & Terrace Garden (2.0 cm gap)"
+  },
+  {
+   "name": "Deck & Terrace Garden \u2013 Lantern #163",
+   "delta": [
+    0.0,
+    0.0,
+    -0.02
+   ],
+   "why": "dropped onto Floor Deck & Terrace Garden (2.0 cm gap)"
+  },
+  {
+   "name": "Deck & Terrace Garden \u2013 Lantern #164",
+   "delta": [
+    0.0,
+    0.0,
+    -0.02
+   ],
+   "why": "dropped onto Floor Deck & Terrace Garden (2.0 cm gap)"
+  },
+  {
+   "name": "Deck & Terrace Garden \u2013 Plant #160",
+   "delta": [
+    0.0,
+    0.0,
+    -0.02
+   ],
+   "why": "dropped onto Floor Deck & Terrace Garden (2.0 cm gap); overlaps opening/door (log only)"
+  },
+  {
+   "name": "Deck & Terrace Garden \u2013 Pot plant #166",
+   "delta": [
+    0.0,
+    0.0,
+    -0.02
+   ],
+   "why": "dropped onto Floor Deck & Terrace Garden (2.0 cm gap)"
+  },
+  {
+   "name": "Deck & Terrace Garden \u2013 Pot plant #167",
+   "delta": [
+    0.0,
+    0.0,
+    -0.02
+   ],
+   "why": "dropped onto Floor Deck & Terrace Garden (2.0 cm gap)"
+  },
+  {
+   "name": "Deck & Terrace Garden \u2013 Pot plant #168",
+   "delta": [
+    0.0,
+    0.0,
+    -0.02
+   ],
+   "why": "dropped onto Floor Deck & Terrace Garden (2.0 cm gap)"
+  },
+  {
+   "name": "Master Balcony \u2013 Chair #215",
+   "delta": [
+    0.0,
+    0.0,
+    -0.02
+   ],
+   "why": "dropped onto Floor (2.0 cm gap)"
+  },
+  {
+   "name": "Master Balcony \u2013 Plant #216",
+   "delta": [
+    0.0,
+    0.0,
+    -0.02
+   ],
+   "why": "dropped onto Floor (2.0 cm gap)"
+  },
+  {
+   "name": "West Balcony \u2013 Chair #186",
+   "delta": [
+    0.0,
+    0.0,
+    -0.02
+   ],
+   "why": "dropped onto Floor West Balcony (2.0 cm gap); blocks door approach (clear 0.43 m of 2.02 m), log only"
+  },
+  {
+   "name": "West Balcony \u2013 Chair #187",
+   "delta": [
+    0.0,
+    0.0,
+    -0.02
+   ],
+   "why": "dropped onto Floor West Balcony (2.0 cm gap); blocks door approach (clear 0.43 m of 2.02 m), log only"
+  },
+  {
+   "name": "West Balcony \u2013 Chair #188",
+   "delta": [
+    0.0,
+    0.0,
+    -0.02
+   ],
+   "why": "dropped onto Floor West Balcony (2.0 cm gap); blocks door approach (clear 0.43 m of 2.02 m), log only"
+  },
+  {
+   "name": "West Balcony \u2013 Chair #189",
+   "delta": [
+    0.0,
+    0.0,
+    -0.02
+   ],
+   "why": "dropped onto Floor West Balcony (2.0 cm gap); blocks door approach (clear 0.43 m of 2.02 m), log only"
+  },
+  {
+   "name": "West Balcony \u2013 Plant #190",
+   "delta": [
+    0.0,
+    0.0,
+    -0.02
+   ],
+   "why": "dropped onto Floor West Balcony (2.0 cm gap)"
+  },
+  {
+   "name": "West Balcony \u2013 Plant #191",
+   "delta": [
+    0.0,
+    0.0,
+    -0.02
+   ],
+   "why": "dropped onto Floor West Balcony (2.0 cm gap)"
+  },
+  {
+   "name": "West Balcony \u2013 Plant #192",
+   "delta": [
+    0.0,
+    0.0,
+    -0.02
+   ],
+   "why": "dropped onto Floor West Balcony (2.0 cm gap); blocks door approach (clear 0.43 m of 2.02 m), log only"
+  },
+  {
+   "name": "West Balcony \u2013 Pot plant #193",
+   "delta": [
+    0.0,
+    0.0,
+    -0.02
+   ],
+   "why": "dropped onto Floor West Balcony (2.0 cm gap)"
+  },
+  {
+   "name": "West Balcony \u2013 Pot plant #194",
+   "delta": [
+    0.0,
+    0.0,
+    -0.02
+   ],
+   "why": "dropped onto Floor West Balcony (2.0 cm gap)"
+  },
+  {
+   "name": "West Balcony \u2013 Pot plant #195",
+   "delta": [
+    0.0,
+    0.0,
+    -0.02
+   ],
+   "why": "dropped onto Floor West Balcony (2.0 cm gap)"
+  },
+  {
+   "name": "Bedroom 1 \u2013 Bed #77",
+   "delta": [
+    0.0,
+    -0.0152,
+    0.0
+   ],
+   "why": "pushed out of wall (0.5 cm deep, +1 cm clearance)"
+  },
+  {
+   "name": "Deck & Terrace Garden \u2013 Armchair #156",
+   "delta": [
+    0.0,
+    0.0,
+    -0.008
+   ],
+   "why": "dropped onto Deck & Terrace Garden \u2013 Rug #153 (0.8 cm gap)"
+  },
+  {
+   "name": "Deck & Terrace Garden \u2013 Lantern #165",
+   "delta": [
+    0.0,
+    0.0,
+    -0.0079
+   ],
+   "why": "dropped onto Floor Deck & Terrace Garden (0.8 cm gap)"
+  },
+  {
+   "name": "Deck & Terrace Garden \u2013 Armchair #155",
+   "delta": [
+    0.0,
+    0.0,
+    -0.0078
+   ],
+   "why": "dropped onto Deck & Terrace Garden \u2013 Rug #153 (0.8 cm gap)"
+  },
+  {
+   "name": "Deck & Terrace Garden \u2013 Pouf #159",
+   "delta": [
+    0.0,
+    0.0,
+    -0.0074
+   ],
+   "why": "dropped onto Deck & Terrace Garden \u2013 Rug #153 (0.7 cm gap)"
+  },
+  {
+   "name": "Deck & Terrace Garden \u2013 Round table #157",
+   "delta": [
+    0.0,
+    0.0,
+    -0.0073
+   ],
+   "why": "dropped onto Deck & Terrace Garden \u2013 Rug #153 (0.7 cm gap)"
+  },
+  {
+   "name": "Deck & Terrace Garden \u2013 Urli #158",
+   "delta": [
+    0.0,
+    0.0,
+    -0.0073
+   ],
+   "why": "carried (dropped onto Deck & Terrace Garden \u2013 Rug #153 (0.7 cm gap) of Deck & Terrace Garden \u2013 Round table #157)"
+  },
+  {
+   "name": "Lamp 14",
+   "delta": [
+    0.0,
+    -0.0152,
+    -0.05
+   ],
+   "why": "carried with Bedroom 1 \u2013 Nightstand #78; carried with Bedroom 1 \u2013 Nightstand #78"
+  },
+  {
+   "name": "Lamp 15",
+   "delta": [
+    0.0,
+    -0.0152,
+    -0.05
+   ],
+   "why": "carried with Bedroom 1 \u2013 Nightstand #79; carried with Bedroom 1 \u2013 Nightstand #79"
+  },
+  {
+   "name": "Lamp 19",
+   "delta": [
+    0.0,
+    0.0,
+    -0.05
+   ],
+   "why": "carried with Bedroom 2 \u2013 Nightstand #96"
+  },
+  {
+   "name": "Lamp 20",
+   "delta": [
+    0.0,
+    0.0,
+    -0.05
+   ],
+   "why": "carried with Bedroom 2 \u2013 Nightstand #97"
+  },
+  {
+   "name": "Lamp 29",
+   "delta": [
+    0.0,
+    0.0,
+    -0.05
+   ],
+   "why": "carried with Bedroom 3 \u2013 Nightstand #141"
+  },
+  {
+   "name": "Lamp 30",
+   "delta": [
+    0.0,
+    0.0,
+    -0.05
+   ],
+   "why": "carried with Bedroom 3 \u2013 Nightstand #142"
+  }
+ ],
+ "open_issues_logged": [
+  {
+   "name": "Master Bedroom \u2013 Plant #122",
+   "issue": "wall push blocked (would collide), log only",
+   "tried": [
+    {
+     "dir": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "depth": 0.2094,
+     "blocked_by": [
+      "Master Bedroom \u2013 Curtains #123"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Family Lounge \u2013 Plant #137",
+   "issue": "wall push blocked (would collide), log only",
+   "tried": [
+    {
+     "dir": [
+      1.0,
+      0.0,
+      0.0
+     ],
+     "depth": 0.1,
+     "blocked_by": [
+      "Family Lounge \u2013 brick TV wall",
+      "Family Lounge \u2013 TV unit #125"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Maid's Room \u2013 Bed #61",
+   "issue": "blocks door approach (clear 0.47 m of 0.63 m), log only",
+   "other": "Door Maid's Room \u2013 Maid's Bath"
+  },
+  {
+   "name": "Maid's Room \u2013 Bed #61",
+   "issue": "blocks door approach (clear 0.02 m of 0.66 m), log only",
+   "other": "Door Maid's Room \u2013 Utility / Drying"
+  },
+  {
+   "name": "Bedroom 1 \u2013 Nightstand #78",
+   "issue": "interpenetration logged",
+   "other": "Bedroom 1 \u2013 Armchair #84",
+   "depth": 0.2047
+  },
+  {
+   "name": "Bedroom 1 \u2013 Nightstand #78",
+   "issue": "blocks door approach (clear 0.14 m of 0.77 m), log only",
+   "other": "Door Bath 1 \u2013 Bed 1"
+  },
+  {
+   "name": "Bedroom 1 \u2013 Nightstand #78 lamp",
+   "issue": "interpenetration logged",
+   "other": "Bedroom 1 \u2013 Armchair #84",
+   "depth": 0.0805
+  },
+  {
+   "name": "Bedroom 1 \u2013 Nightstand #78 lamp",
+   "issue": "blocks door approach (clear 0.14 m of 0.77 m), log only",
+   "other": "Door Bath 1 \u2013 Bed 1"
+  },
+  {
+   "name": "Deck & Terrace Garden \u2013 Plant #160",
+   "issue": "overlaps opening/door (log only)",
+   "other": "Sliding door Family Lounge \u2013 Deck & Terrace Garden"
+  },
+  {
+   "name": "West Balcony \u2013 Chair #186",
+   "issue": "blocks door approach (clear 0.43 m of 2.02 m), log only",
+   "other": "Sliding door West Balcony \u2013 Bed 1"
+  },
+  {
+   "name": "West Balcony \u2013 Chair #187",
+   "issue": "blocks door approach (clear 0.43 m of 2.02 m), log only",
+   "other": "Sliding door West Balcony \u2013 Bed 1"
+  },
+  {
+   "name": "West Balcony \u2013 Chair #188",
+   "issue": "blocks door approach (clear 0.43 m of 2.02 m), log only",
+   "other": "Sliding door West Balcony \u2013 Bed 2"
+  },
+  {
+   "name": "West Balcony \u2013 Chair #189",
+   "issue": "blocks door approach (clear 0.43 m of 2.02 m), log only",
+   "other": "Sliding door West Balcony \u2013 Bed 2"
+  },
+  {
+   "name": "West Balcony \u2013 Plant #192",
+   "issue": "blocks door approach (clear 0.43 m of 2.02 m), log only",
+   "other": "Sliding door West Balcony \u2013 Bed 2"
+  },
+  {
+   "name": "Bedroom 1 \u2013 Armchair #84",
+   "issue": "blocks door approach (clear 0.14 m of 0.77 m), log only",
+   "other": "Door Bath 1 \u2013 Bed 1"
+  },
+  {
+   "name": "Bedroom 1 \u2013 Plant #85",
+   "issue": "blocks door approach (clear 0.66 m of 0.80 m), log only",
+   "other": "Door Bed 1 \u2013 Passage & Linen"
+  },
+  {
+   "name": "Bedroom 2 \u2013 Pouf #102",
+   "issue": "blocks door approach (clear 0.30 m of 0.77 m), log only",
+   "other": "Door Bath 2 \u2013 Bed 2"
+  },
+  {
+   "name": "Deck & Terrace Garden \u2013 Plant #161",
+   "issue": "interpenetration logged",
+   "other": "Deck & Terrace Garden \u2013 Shrub #177",
+   "depth": null
+  },
+  {
+   "name": "Kitchen \u2013 Pot plant #57",
+   "issue": "interpenetration logged",
+   "other": "Kitchen fitout",
+   "depth": null
+  },
+  {
+   "name": "Kitchen \u2013 Pot plant #57",
+   "issue": "embedded in a built-in/fixture, support not adjusted (log only)",
+   "sink": 0.0991
+  },
+  {
+   "name": "Kitchen \u2013 Vase #58",
+   "issue": "interpenetration logged",
+   "other": "Kitchen fitout",
+   "depth": 0.1712
+  },
+  {
+   "name": "Living \u2013 Plant #22",
+   "issue": "wall push blocked (would collide), log only",
+   "tried": [
+    {
+     "dir": [
+      -1.0,
+      0.0,
+      0.0
+     ],
+     "depth": 0.1159,
+     "blocked_by": [
+      "Living \u2013 Round table #19"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Living \u2013 Plant #22",
+   "issue": "wall push blocked (would collide), log only",
+   "tried": [
+    {
+     "dir": [
+      -1.0,
+      0.0,
+      0.0
+     ],
+     "depth": 0.1159,
+     "blocked_by": [
+      "Living \u2013 Round table #19"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Living \u2013 Plant #22",
+   "issue": "overlaps opening/door (log only)",
+   "other": "Sliding door Living \u2013 Deck & Terrace Garden"
+  },
+  {
+   "name": "Maid's Bathroom \u2013 WC #64",
+   "issue": "fixture/built-in in wall (log only, never moved)",
+   "depth": 0.1206
+  },
+  {
+   "name": "Maid's Bathroom \u2013 brass towel shelf",
+   "issue": "blocks door approach (clear 0.37 m of 0.63 m), log only",
+   "other": "Door Maid's Room \u2013 Maid's Bath"
+  },
+  {
+   "name": "Maid's Room \u2013 Table #62",
+   "issue": "blocks door approach (clear 0.02 m of 0.66 m), log only",
+   "other": "Door Maid's Room \u2013 Utility / Drying"
+  },
+  {
+   "name": "Master Bedroom \u2013 Decor",
+   "issue": "fixture/built-in in wall (log only, never moved)",
+   "depth": 0.2313
+  },
+  {
+   "name": "Powder Room \u2013 olive branches",
+   "issue": "interpenetration logged",
+   "other": "Powder Room \u2013 marble vanity",
+   "depth": 0.1591
+  },
+  {
+   "name": "Utility / Drying \u2013 Decor",
+   "issue": "blocks door approach (clear 0.12 m of 0.66 m), log only",
+   "other": "Door Maid's Room \u2013 Utility / Drying"
+  },
+  {
+   "name": "West Balcony \u2013 Decor",
+   "issue": "blocks door approach (clear 0.43 m of 2.02 m), log only",
+   "other": "Sliding door West Balcony \u2013 Bed 1"
+  },
+  {
+   "name": "West Balcony \u2013 Decor",
+   "issue": "blocks door approach (clear 0.43 m of 2.02 m), log only",
+   "other": "Sliding door West Balcony \u2013 Bed 2"
+  },
+  {
+   "name": "Wet Kitchen \u2013 Counter #59",
+   "issue": "fixture/built-in in wall (log only, never moved)",
+   "depth": 0.0064
+  }
+ ],
+ "doorway_blockers": [
+  {
+   "door": "Door Bath 1 \u2013 Bed 1",
+   "side": "a",
+   "opening_m": 0.766,
+   "clear_m": 0.137,
+   "pieces": [
+    "Bedroom 1 \u2013 Armchair #84",
+    "Bedroom 1 \u2013 Nightstand #78",
+    "Bedroom 1 \u2013 Nightstand #78 lamp"
+   ]
+  },
+  {
+   "door": "Door Bath 2 \u2013 Bed 2",
+   "side": "a",
+   "opening_m": 0.766,
+   "clear_m": 0.304,
+   "pieces": [
+    "Bedroom 2 \u2013 Pouf #102"
+   ]
+  },
+  {
+   "door": "Door Bed 1 \u2013 Passage & Linen",
+   "side": "b",
+   "opening_m": 0.8,
+   "clear_m": 0.66,
+   "pieces": [
+    "Bedroom 1 \u2013 Plant #85"
+   ]
+  },
+  {
+   "door": "Door Maid's Room \u2013 Maid's Bath",
+   "side": "a",
+   "opening_m": 0.628,
+   "clear_m": 0.465,
+   "pieces": [
+    "Maid's Room \u2013 Bed #61"
+   ]
+  },
+  {
+   "door": "Door Maid's Room \u2013 Maid's Bath",
+   "side": "b",
+   "opening_m": 0.628,
+   "clear_m": 0.372,
+   "pieces": [
+    "Maid's Bathroom \u2013 brass towel shelf"
+   ]
+  },
+  {
+   "door": "Door Maid's Room \u2013 Utility / Drying",
+   "side": "a",
+   "opening_m": 0.663,
+   "clear_m": 0.122,
+   "pieces": [
+    "Utility / Drying \u2013 Decor"
+   ]
+  },
+  {
+   "door": "Door Maid's Room \u2013 Utility / Drying",
+   "side": "b",
+   "opening_m": 0.663,
+   "clear_m": 0.02,
+   "pieces": [
+    "Maid's Room \u2013 Bed #61",
+    "Maid's Room \u2013 Table #62"
+   ]
+  },
+  {
+   "door": "Sliding door West Balcony \u2013 Bed 1",
+   "side": "a",
+   "opening_m": 2.018,
+   "clear_m": 0.426,
+   "pieces": [
+    "West Balcony \u2013 Chair #186",
+    "West Balcony \u2013 Chair #187",
+    "West Balcony \u2013 Decor"
+   ]
+  },
+  {
+   "door": "Sliding door West Balcony \u2013 Bed 2",
+   "side": "a",
+   "opening_m": 2.018,
+   "clear_m": 0.426,
+   "pieces": [
+    "West Balcony \u2013 Chair #188",
+    "West Balcony \u2013 Chair #189",
+    "West Balcony \u2013 Decor",
+    "West Balcony \u2013 Plant #192"
+   ]
+  }
+ ],
+ "note": "Moves are computed from geometry at run time; on a blend already changed by other v7/v8 mods the list will differ. v8_settle_report.json lists every object checked with its action and distance. A second run on the output moves 0 objects."
+}
