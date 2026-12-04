@@ -252,13 +252,13 @@ def _tune_teak(m):
     CLAMPED: grain fac lerps #6f4729..#85572e (mean #7a4f2c), then +-5 % value and +-3 deg hue per object; an object property
     'teak_value' (default 1) scales value (fan blades 0.92). Roughness 0.45..0.65 with noise breakup; a fine bump from the grain."""
     nt = m.node_tree; N = nt.nodes; L = nt.links
-    if N.get('v8 teak r3c'): return
+    if N.get('v8 teak r5'): return
     N.clear()
     def node(t, x=0, y=0, **kw):
         n = N.new(t); n.location = (x, y)
         for k, v in kw.items(): setattr(n, k, v)
         return n
-    tag = node('ShaderNodeValue', -1600, 500); tag.name = 'v8 teak r3c'; tag.label = 'v8 teak r3c (one old-teak material)'
+    tag = node('ShaderNodeValue', -1600, 500); tag.name = 'v8 teak r5'; tag.label = 'v8 teak r5 (one old-teak material)'
     out = node('ShaderNodeOutputMaterial', 1000, 0); bsdf = node('ShaderNodeBsdfPrincipled', 700, 0)
     L.new(bsdf.outputs[0], out.inputs['Surface'])
     tc = node('ShaderNodeTexCoord', -1600, 0); oi = node('ShaderNodeObjectInfo', -1600, -300)
@@ -276,10 +276,10 @@ def _tune_teak(m):
     L.new(math('MULTIPLY', math('COSINE', ang), rad), off.inputs[1]); L.new(math('MULTIPLY', math('SINE', ang), rad), off.inputs[2])
     va = node('ShaderNodeVectorMath', -950, 0, operation='ADD'); L.new(tc.outputs['Object'], va.inputs[0]); L.new(off.outputs[0], va.inputs[1])
     # slight taper of the rings along the member (cone, not a perfect cylinder) + low-frequency wobble
-    wob = node('ShaderNodeTexNoise', -800, 250); wob.inputs['Scale'].default_value = 1.2; wob.inputs['Detail'].default_value = 2.0
+    wob = node('ShaderNodeTexNoise', -800, 250); wob.inputs['Scale'].default_value = 2.5; wob.inputs['Detail'].default_value = 2.0
     L.new(va.outputs[0], wob.inputs['Vector'])
     wv = node('ShaderNodeVectorMath', -650, 250, operation='SUBTRACT'); L.new(wob.outputs['Color'], wv.inputs[0]); wv.inputs[1].default_value = (0.5, 0.5, 0.5)
-    ws = node('ShaderNodeVectorMath', -500, 250, operation='SCALE'); L.new(wv.outputs[0], ws.inputs[0]); ws.inputs['Scale'].default_value = 0.03
+    ws = node('ShaderNodeVectorMath', -500, 250, operation='SCALE'); L.new(wv.outputs[0], ws.inputs[0]); ws.inputs['Scale'].default_value = 0.09
     vg = node('ShaderNodeVectorMath', -350, 100, operation='ADD'); L.new(va.outputs[0], vg.inputs[0]); L.new(ws.outputs[0], vg.inputs[1])
     rings = node('ShaderNodeTexWave', -150, 200, wave_type='RINGS', rings_direction='X', wave_profile='SAW')
     rings.inputs['Scale'].default_value = 105.0; rings.inputs['Distortion'].default_value = 2.5
@@ -299,7 +299,10 @@ def _tune_teak(m):
     br.inputs['Detail Scale'].default_value = 0.8; L.new(vg.outputs[0], br.inputs['Vector'])
     bb_ = node('ShaderNodeMapRange', 50, 650, clamp=True); bb_.inputs[1].default_value = 0.35; bb_.inputs[2].default_value = 0.9
     L.new(br.outputs['Fac'], bb_.inputs[0])
-    t2 = math('SUBTRACT', math('SUBTRACT', t1, math('MULTIPLY', lw.outputs[0], 0.45)), math('MULTIPLY', bb_.outputs[0], 0.75))
+    t2 = math('SUBTRACT', math('SUBTRACT', t1, math('MULTIPLY', lw.outputs[0], 0.15)), math('MULTIPLY', bb_.outputs[0], 0.25))
+    fsc = node('ShaderNodeVectorMath', -350, 800, operation='MULTIPLY'); L.new(vg.outputs[0], fsc.inputs[0]); fsc.inputs[1].default_value = (2.0, 90.0, 90.0)
+    fib = node('ShaderNodeTexNoise', -150, 850); fib.inputs['Scale'].default_value = 1.0; fib.inputs['Detail'].default_value = 3.0; L.new(fsc.outputs[0], fib.inputs['Vector'])
+    t2 = math('ADD', t2, math('MULTIPLY_ADD', fib.outputs['Fac'], 0.30, -0.15))                    # ~30 % fine straight fibre streaks along the member
     tone = math('MULTIPLY', math('MULTIPLY_ADD', kn.outputs[0], 0.6, 0.4), t2)
     tone = math('MULTIPLY_ADD', tone, 1.0, 0.42)
     mix = node('ShaderNodeMix', 300, 200, data_type='RGBA', clamp_factor=True); mix.inputs[6].default_value = _lin(TEAK_LO); mix.inputs[7].default_value = _lin(TEAK_HI)
@@ -569,7 +572,6 @@ def _apply():
     specs = []; objs = []
     def add(room, *a):
         o, s = _beam(*a, mat=mat, coll=coll[room]); objs.append(o); specs.append(s)
-        if room in ('Kitchen', 'Wet Kitchen'): o['teak_kitchen'] = 1.0
         return s
     add('Dining', 'Dining – ceiling header north', (x_w - EMB, yn_c), (x_e + EMB, yn_c), HDR_W, HDR_D, TOP)
     add('Dining', 'Dining – ceiling plate west', (x_w + PLT_W / 2, y_s), (x_w + PLT_W / 2, yn_in), PLT_W, PLT_D, TOP)
@@ -598,7 +600,7 @@ def _apply():
     # ---- kitchen (v8 beams r2 #3): plate on the arch wall, west / east wall plates, rafters at 600 mm c/c with the first one 350 mm clear
     #      north of the arch plate (so 3-4 rafters read through the arch from the family / dining cameras); the island pendants pick the
     #      rafter on their line (v7_main_kitchen hangs them from the rafter in 5.10..5.60)
-    K_PITCH, K_FIRST = 0.60, 0.35
+    K_PITCH, K_FIRST = 0.60, 0.50
     def joinery_hit(p, d):
         p = Vector(p); d = Vector(d); t = 0.0
         while t < 6:
@@ -622,7 +624,7 @@ def _apply():
     if tb_x is None or tb_yn is None: tb_x = tb_yn = None
     def n_clear(y):                                                 # rafter clear of ceiling-high joinery on the north wall
         hs = [joinery_hit((x, y - 0.3, TOP - RAF_D + 0.01), (0, 1, 0)) for x in (-2.8, -1.5, -0.5, 0.4)]
-        lim = min([h.y for h in hs if h] + [ky_n - 0.25])
+        lim = min([h.y for h in hs if h] + [ky_n - 0.62])          # v8 r5: clear of the north-wall sage wall cabinets (front ~7.03)
         return y + RAF_W / 2 < lim - 0.03
     k_y = []; y = kys_in + K_FIRST + RAF_W / 2
     while n_clear(y): k_y.append(round(y, 4)); y += K_PITCH
@@ -827,6 +829,13 @@ def _apply():
                                              (xd, ys, (xd - 0.75, 4.95, 1.4)))):
                 m = Vector((x, y, TOP - RAF_D))
                 fits.append(_fitting('Kitchen – beam spot %d' % k, m, (0, 0, -1), Vector(tgt) - (m + Vector((0, 0, -0.075))), 45, 36, coll['Kitchen'], 'under'))
+        # v8 r5: soft 2700 K up-wash in the kitchen bays (bounce off the ceiling warms the rafter sides; no visible source)
+        for k, y in enumerate(k_y[:-1]):
+            for j, x in enumerate((-1.9, -0.6)):
+                ud = bpy.data.lights.new('Kitchen – rafter up-wash %d%d' % (k, j), 'SPOT'); ud.energy = 14.0; ud.use_temperature = True; ud.temperature = TEMP
+                ud.color = (1, 1, 1); ud.spot_size = math.radians(160); ud.spot_blend = 1.0; ud.shadow_soft_size = 0.2
+                uo = _tag(bpy.data.objects.new(ud.name, ud)); coll['Kitchen'].objects.link(uo)
+                uo.location = (x, y + K_PITCH / 2, TOP - RAF_D - 0.01); uo.rotation_euler = Vector((0, 0, 1)).to_track_quat('-Z', 'Y').to_euler()
         if wk_y:                                                    # wet kitchen: beam spots on the rafter nearest the worktop
             y = min(wk_y)
             for k, (x, tgt) in enumerate(((-5.95, (-5.99, 5.12, 0.91)), (-4.15, (-4.1, 5.12, 0.95)))):

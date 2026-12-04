@@ -9,7 +9,7 @@ daylight-dominated views 5000 K +0.5 EV; kitchen lamp-lit views +0.3 EV (soffits
 import bpy, sys, os
 from mathutils import Vector
 CAMS = {   # name: (loc, target, lens, shift_y)
-    'dining_up_NE':   ((-2.75, 0.15, 1.25), (-0.6, 2.9, 2.9), 14, 0.0),
+    'dining_up_NE':   ((-2.25, 0.15, 1.25), (-0.6, 2.9, 2.9), 14, 0.0),                    # r5: 0.5 m east, the mandir pillar leaves the frame
     'dining_up_SW':   ((0.35, 3.45, 1.25), (-2.3, 0.3, 2.9), 14, 0.0),
     'family_up':      ((0.4, -1.0, 1.25), (-2.2, -4.6, 2.9), 14, 0.0),
     'living_up':      ((1.5, -0.2, 1.25), (4.0, 3.3, 2.9), 14, 0.0),
