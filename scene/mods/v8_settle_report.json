@@ -1,6 +1,6 @@
 {
  "pkg": "v8_settle",
- "objects_checked": 375,
+ "objects_checked": 373,
  "moved": [
   "Maid's Bathroom \u2013 brass towel shelf",
   "West Balcony \u2013 Chair #188",
@@ -10,25 +10,31 @@
   "West Balcony \u2013 Plant #192",
   "Deck & Terrace Garden \u2013 Plant #161",
   "Bedroom 2 \u2013 Rug #94",
+  "Bedroom 3 \u2013 Nightstand #141",
+  "Bedroom 3 \u2013 Nightstand #141 lamp",
+  "Bedroom 3 \u2013 Bed #140",
+  "Bedroom 3 \u2013 Nightstand #142",
+  "Bedroom 3 \u2013 Nightstand #142 lamp",
+  "Family Lounge \u2013 Armchair #133",
   "West Balcony \u2013 Pot plant #195",
+  "Bedroom 3 \u2013 Chair #145",
   "Living \u2013 Pouf #23",
   "Deck & Terrace Garden \u2013 Plant #160",
   "Master Bedroom \u2013 Jaipur rug",
+  "West Balcony \u2013 Plant #191",
   "Family Lounge \u2013 Plant #136",
   "Deck & Terrace Garden \u2013 Lantern #165",
   "Maid's Room \u2013 Bed #61",
+  "Bedroom 2 \u2013 Table #99",
+  "Bedroom 2 \u2013 Table lamp #101",
   "Bedroom 1 \u2013 Nightstand #78",
   "Bedroom 1 \u2013 Nightstand #78 lamp",
   "Bedroom 1 \u2013 Nightstand #79",
   "Bedroom 1 \u2013 Nightstand #79 lamp",
-  "Bedroom 3 \u2013 Nightstand #142",
-  "Bedroom 3 \u2013 Nightstand #142 lamp",
-  "Bedroom 2 \u2013 Nightstand #96",
-  "Bedroom 2 \u2013 Nightstand #96 lamp",
   "Bedroom 2 \u2013 Nightstand #97",
   "Bedroom 2 \u2013 Nightstand #97 lamp",
-  "Bedroom 3 \u2013 Nightstand #141",
-  "Bedroom 3 \u2013 Nightstand #141 lamp",
+  "Bedroom 2 \u2013 Nightstand #96",
+  "Bedroom 2 \u2013 Nightstand #96 lamp",
   "Dining \u2013 Chair #33",
   "Dining \u2013 Chair #34",
   "Deck & Terrace Garden \u2013 Pot plant #183",
@@ -38,7 +44,6 @@
   "Deck & Terrace Garden \u2013 Tree #170 planter",
   "Deck & Terrace Garden \u2013 Tulsi planter #171",
   "West Balcony \u2013 Plant #190",
-  "West Balcony \u2013 Plant #191",
   "Deck & Terrace Garden \u2013 Pot plant #166",
   "Deck & Terrace Garden \u2013 Pot plant #167",
   "West Balcony \u2013 Pot plant #193",
@@ -73,11 +78,12 @@
   "Living \u2013 Round table #16",
   "Living \u2013 Urli #17",
   "Lamp 14",
-  "Lamp 15",
-  "Lamp 19",
-  "Lamp 20",
   "Lamp 29",
-  "Lamp 30"
+  "Lamp 30",
+  "Lamp 21",
+  "Lamp 20",
+  "Lamp 15",
+  "Lamp 19"
  ],
  "hidden": [
   "Bedroom 1 \u2013 Armchair #84",
@@ -86,7 +92,9 @@
   "Bedroom 1 \u2013 Plant #85",
   "Bedroom 2 \u2013 Pouf #102",
   "Maid's Room \u2013 Table #62",
-  "Living \u2013 Plant #22"
+  "Living \u2013 Plant #22",
+  "Bedroom 2 \u2013 Chair #100",
+  "West Balcony \u2013 Pot plant #194"
  ],
  "removed": [
   "Family Lounge \u2013 Plant #137",
@@ -311,6 +319,13 @@
      "dy": 0.0,
      "dz": -0.1306,
      "dist": 0.1306
+    },
+    {
+     "action": "sunk 4 mm into the grass bed (contact)",
+     "dx": 0.0,
+     "dy": 0.0,
+     "dz": -0.004,
+     "dist": 0.004
     }
    ],
    "support": "Floor Deck & Terrace Garden",
@@ -319,9 +334,9 @@
    "moved": [
     0.0,
     -0.6534,
-    -0.1306
+    -0.1346
    ],
-   "dist": 0.6663
+   "dist": 0.6671
   },
   {
    "name": "Bedroom 2 \u2013 Rug #94",
@@ -336,11 +351,14 @@
      "dist": 0.6013
     },
     {
-     "action": "fringe regenerated (266 tassels: 6-8 cm, 3-4 mm, random length/angle/bend, drooping flat, warm ecru)"
+     "action": "fringe regenerated v2 (179 knotted bundles of 2-3 strands, 5-7 cm +-1.2 cm, ~4 mm, yaw +-10 deg, last 2/3 flat at floor +1 mm, cotton #e6dcc6)"
+    },
+    {
+     "action": "widened around the bed (window side 45 cm, wardrobe side to 5 cm off it, 50 cm past the foot), desk off it: body 2.46 x 1.63 -> 2.84 x 1.92 m by moving vertices (not object scale); mirror-mapped about the centre at the image's real 1.61 x 2.45 m scale (x0.978/x1.010 to land the mirror on a symmetric row); fringe regenerated (211 knotted bundles, 5-7 cm cotton, flat on the floor)"
     }
    ],
    "support": "Floor Bedroom 2",
-   "gap": 0.0012,
+   "gap": 0.001,
    "sink": 0.0,
    "moved": [
     0.0,
@@ -348,6 +366,185 @@
     0.0
    ],
    "dist": 0.6013
+  },
+  {
+   "name": "Bedroom 3 \u2013 Nightstand #141",
+   "kind": "movable",
+   "class": "free-standing",
+   "actions": [
+    {
+     "action": "bed + nightstand #141 slid 58 cm along the head wall (bed clears the wallfix M11 pier by 2 cm); nightstand #142 stands in front of the pier face, 2 cm off it and off the bed",
+     "dx": 0.0,
+     "dy": 0.5815,
+     "dz": 0.0,
+     "dist": 0.5815
+    },
+    {
+     "action": "dropped onto Floor Bedroom 3 (5.0 cm gap)",
+     "dx": 0.0,
+     "dy": 0.0,
+     "dz": -0.05,
+     "dist": 0.05
+    }
+   ],
+   "support": "Floor Bedroom 3",
+   "gap": 0.05,
+   "sink": 0.0,
+   "moved": [
+    0.0,
+    0.5815,
+    -0.05
+   ],
+   "dist": 0.5837
+  },
+  {
+   "name": "Bedroom 3 \u2013 Nightstand #141 lamp",
+   "kind": "movable",
+   "class": "free-standing",
+   "actions": [
+    {
+     "action": "carried (bed + nightstand #141 slid 58 cm along the head wall (bed clears the wallfix M11 pier by 2 cm); nightstand #142 stands in front of the pier face, 2 cm off it and off the bed of Bedroom 3 \u2013 Nightstand #141)",
+     "dx": 0.0,
+     "dy": 0.5815,
+     "dz": 0.0,
+     "dist": 0.5815
+    },
+    {
+     "action": "carried (dropped onto Floor Bedroom 3 (5.0 cm gap) of Bedroom 3 \u2013 Nightstand #141)",
+     "dx": 0.0,
+     "dy": 0.0,
+     "dz": -0.05,
+     "dist": 0.05
+    }
+   ],
+   "support": "Bedroom 3 \u2013 Nightstand #141",
+   "gap": 0.0,
+   "sink": 0.0,
+   "moved": [
+    0.0,
+    0.5815,
+    -0.05
+   ],
+   "dist": 0.5837
+  },
+  {
+   "name": "Bedroom 3 \u2013 Bed #140",
+   "kind": "movable",
+   "class": "free-standing",
+   "actions": [
+    {
+     "action": "bed + nightstand #141 slid 58 cm along the head wall (bed clears the wallfix M11 pier by 2 cm); nightstand #142 stands in front of the pier face, 2 cm off it and off the bed",
+     "dx": 0.0,
+     "dy": 0.5815,
+     "dz": 0.0,
+     "dist": 0.5815
+    },
+    {
+     "action": "bed: rug runs under the lower 71% (foot legs on, head legs off by design)",
+     "rug": "Bedroom 3 \u2013 Rug #139",
+     "on": 96,
+     "of": 128
+    }
+   ],
+   "support": "Floor Bedroom 3",
+   "gap": 0.0,
+   "sink": -0.0,
+   "moved": [
+    0.0,
+    0.5815,
+    0.0
+   ],
+   "dist": 0.5815
+  },
+  {
+   "name": "Bedroom 3 \u2013 Nightstand #142",
+   "kind": "movable",
+   "class": "free-standing",
+   "actions": [
+    {
+     "action": "bed + nightstand #141 slid 58 cm along the head wall (bed clears the wallfix M11 pier by 2 cm); nightstand #142 stands in front of the pier face, 2 cm off it and off the bed",
+     "dx": 0.165,
+     "dy": 0.4658,
+     "dz": 0.0,
+     "dist": 0.4941
+    },
+    {
+     "action": "dropped onto Floor Bedroom 3 (5.0 cm gap)",
+     "dx": 0.0,
+     "dy": 0.0,
+     "dz": -0.05,
+     "dist": 0.05
+    }
+   ],
+   "support": "Floor Bedroom 3",
+   "gap": 0.05,
+   "sink": 0.0,
+   "moved": [
+    0.165,
+    0.4658,
+    -0.05
+   ],
+   "dist": 0.4966
+  },
+  {
+   "name": "Bedroom 3 \u2013 Nightstand #142 lamp",
+   "kind": "movable",
+   "class": "free-standing",
+   "actions": [
+    {
+     "action": "carried (bed + nightstand #141 slid 58 cm along the head wall (bed clears the wallfix M11 pier by 2 cm); nightstand #142 stands in front of the pier face, 2 cm off it and off the bed of Bedroom 3 \u2013 Nightstand #142)",
+     "dx": 0.165,
+     "dy": 0.4658,
+     "dz": 0.0,
+     "dist": 0.4941
+    },
+    {
+     "action": "carried (dropped onto Floor Bedroom 3 (5.0 cm gap) of Bedroom 3 \u2013 Nightstand #142)",
+     "dx": 0.0,
+     "dy": 0.0,
+     "dz": -0.05,
+     "dist": 0.05
+    }
+   ],
+   "support": "Bedroom 3 \u2013 Nightstand #142",
+   "gap": 0.0,
+   "sink": 0.0,
+   "moved": [
+    0.165,
+    0.4658,
+    -0.05
+   ],
+   "dist": 0.4966
+  },
+  {
+   "name": "Family Lounge \u2013 Armchair #133",
+   "kind": "movable",
+   "class": "free-standing",
+   "actions": [
+    {
+     "action": "onto the kilim: all four feet >= 10 cm inside",
+     "dx": 0.4926,
+     "dy": 0.0,
+     "dz": 0.0,
+     "dist": 0.4926
+    },
+    {
+     "action": "seated 1.5 mm into the pile of Family Lounge \u2013 Rug #124 (was 1.2 cm deep)",
+     "dx": 0.0,
+     "dy": 0.0,
+     "dz": 0.0101,
+     "dist": 0.0101
+    }
+   ],
+   "support": "Floor Family Lounge",
+   "gap": -0.0,
+   "sink": 0.0,
+   "moved": [
+    0.4926,
+    0.0,
+    0.0101
+   ],
+   "dist": 0.4927
   },
   {
    "name": "West Balcony \u2013 Pot plant #195",
@@ -380,6 +577,29 @@
    "dist": 0.3448
   },
   {
+   "name": "Bedroom 3 \u2013 Chair #145",
+   "kind": "movable",
+   "class": "free-standing",
+   "actions": [
+    {
+     "action": "tucked toward the desk (aisle beside the moved bed)",
+     "dx": 0.0,
+     "dy": 0.28,
+     "dz": 0.0,
+     "dist": 0.28
+    }
+   ],
+   "support": "Floor Bedroom 3",
+   "gap": 0.0,
+   "sink": -0.0,
+   "moved": [
+    0.0,
+    0.28,
+    0.0
+   ],
+   "dist": 0.28
+  },
+  {
    "name": "Living \u2013 Pouf #23",
    "kind": "movable",
    "class": "free-standing",
@@ -390,6 +610,13 @@
      "dy": -0.1168,
      "dz": 0.0,
      "dist": 0.2716
+    },
+    {
+     "action": "slid out to 40 cm off the coffee-table rim (on its axis)",
+     "dx": 0.0,
+     "dy": 0.2014,
+     "dz": 0.0,
+     "dist": 0.2014
     },
     {
      "action": "seated 1.5 mm into the pile of Living \u2013 Rug #11 (was 0.6 cm deep)",
@@ -404,10 +631,10 @@
    "sink": -0.0,
    "moved": [
     -0.2451,
-    -0.1168,
+    0.0846,
     0.0045
    ],
-   "dist": 0.2716
+   "dist": 0.2594
   },
   {
    "name": "Deck & Terrace Garden \u2013 Plant #160",
@@ -420,6 +647,9 @@
      "dy": -0.2447,
      "dz": 0.0,
      "dist": 0.2447
+    },
+    {
+     "action": "turned 0 deg: leaves 36.2 cm off the slider frame/glass (plan)"
     },
     {
      "action": "dropped onto Floor Deck & Terrace Garden (2.0 cm gap)",
@@ -455,7 +685,7 @@
      "action": "bed coverage 80% from the foot; head -y; nightstand gap 3.0 cm, 3.0 cm"
     },
     {
-     "action": "fringe regenerated (387 tassels: 6-8 cm, 3-4 mm, random length/angle/bend, drooping flat, warm ecru)"
+     "action": "fringe regenerated v2 (258 knotted bundles of 2-3 strands, 5-7 cm +-1.2 cm, ~4 mm, yaw +-10 deg, last 2/3 flat at floor +1 mm, cotton #e6dcc6)"
     }
    ],
    "support": "Floor Master Bedroom",
@@ -467,6 +697,46 @@
     0.0
    ],
    "dist": 0.1932
+  },
+  {
+   "name": "West Balcony \u2013 Plant #191",
+   "kind": "movable",
+   "class": "free-standing",
+   "actions": [
+    {
+     "action": "pulled 1.1 cm out so no leaf passes a wall face (2 cm clear)",
+     "dx": -0.0111,
+     "dy": 0.0,
+     "dz": 0.0,
+     "dist": 0.0111
+    },
+    {
+     "action": "leaf/pot clearance to the x+ wall face (-8.069): 2.0 cm"
+    },
+    {
+     "action": "moved clear of the wallfix NW-5/M2 duct box and ledge (2 cm+)",
+     "dx": 0.0,
+     "dy": -0.1614,
+     "dz": 0.0,
+     "dist": 0.1614
+    },
+    {
+     "action": "dropped onto Floor West Balcony (2.0 cm gap)",
+     "dx": 0.0,
+     "dy": 0.0,
+     "dz": -0.02,
+     "dist": 0.02
+    }
+   ],
+   "support": "Floor West Balcony",
+   "gap": 0.02,
+   "sink": 0.0,
+   "moved": [
+    -0.0111,
+    -0.1614,
+    -0.02
+   ],
+   "dist": 0.163
   },
   {
    "name": "Family Lounge \u2013 Plant #136",
@@ -500,11 +770,11 @@
    "class": "free-standing",
    "actions": [
     {
-     "action": "moved fully off the edge of Deck & Terrace Garden \u2013 Rug #153 (13 cm), no foot on the fringe",
-     "dx": 0.1283,
+     "action": "moved fully off the edge of Deck & Terrace Garden \u2013 Rug #153 (12 cm), no foot on the fringe",
+     "dx": 0.123,
      "dy": 0.0,
      "dz": 0.0,
-     "dist": 0.1283
+     "dist": 0.123
     },
     {
      "action": "dropped onto Floor Deck & Terrace Garden (2.0 cm gap)",
@@ -518,11 +788,11 @@
    "gap": 0.02,
    "sink": 0.0,
    "moved": [
-    0.1283,
+    0.123,
     0.0,
     -0.02
    ],
-   "dist": 0.1299
+   "dist": 0.1246
   },
   {
    "name": "Maid's Room \u2013 Bed #61",
@@ -559,6 +829,62 @@
     0.0
    ],
    "dist": 0.1228
+  },
+  {
+   "name": "Bedroom 2 \u2013 Table #99",
+   "kind": "movable",
+   "class": "free-standing",
+   "actions": [
+    {
+     "action": "kept on the wall",
+     "dx": 0.0,
+     "dy": 0.1023,
+     "dz": 0.0,
+     "dist": 0.1023
+    },
+    {
+     "action": "made a 30 cm deep writing shelf (was 51 cm), against the wall"
+    }
+   ],
+   "support": "Floor Bedroom 2",
+   "gap": -0.0,
+   "sink": 0.0,
+   "moved": [
+    0.0,
+    0.1023,
+    0.0
+   ],
+   "dist": 0.1023
+  },
+  {
+   "name": "Bedroom 2 \u2013 Table lamp #101",
+   "kind": "movable",
+   "class": "free-standing",
+   "actions": [
+    {
+     "action": "carried (kept on the wall of Bedroom 2 \u2013 Table #99)",
+     "dx": 0.0,
+     "dy": 0.1023,
+     "dz": 0.0,
+     "dist": 0.1023
+    },
+    {
+     "action": "back against the wall on the slimmer desk",
+     "dx": 0.0,
+     "dy": -0.0484,
+     "dz": 0.0,
+     "dist": 0.0484
+    }
+   ],
+   "support": "Bedroom 2 \u2013 Table #99",
+   "gap": 0.0,
+   "sink": 0.0,
+   "moved": [
+    0.0,
+    0.0539,
+    0.0
+   ],
+   "dist": 0.0539
   },
   {
    "name": "Bedroom 1 \u2013 Nightstand #78",
@@ -695,6 +1021,76 @@
    "dist": 0.0522
   },
   {
+   "name": "Bedroom 2 \u2013 Nightstand #97",
+   "kind": "movable",
+   "class": "free-standing",
+   "actions": [
+    {
+     "action": "narrowed to 30 cm (was 42 cm): fits the 33 cm gap between bed and wardrobe"
+    },
+    {
+     "action": "centred between bed and wardrobe (1.5 cm each side)",
+     "dx": 0.0051,
+     "dy": 0.0,
+     "dz": 0.0,
+     "dist": 0.0051
+    },
+    {
+     "action": "dropped onto Floor Bedroom 2 (5.0 cm gap)",
+     "dx": 0.0,
+     "dy": 0.0,
+     "dz": -0.05,
+     "dist": 0.05
+    }
+   ],
+   "support": "Floor Bedroom 2",
+   "gap": 0.05,
+   "sink": 0.0,
+   "moved": [
+    0.0051,
+    0.0,
+    -0.05
+   ],
+   "dist": 0.0503
+  },
+  {
+   "name": "Bedroom 2 \u2013 Nightstand #97 lamp",
+   "kind": "movable",
+   "class": "free-standing",
+   "actions": [
+    {
+     "action": "carried (centred between bed and wardrobe (1.5 cm each side) of Bedroom 2 \u2013 Nightstand #97)",
+     "dx": 0.0051,
+     "dy": 0.0,
+     "dz": 0.0,
+     "dist": 0.0051
+    },
+    {
+     "action": "centred on the narrowed nightstand",
+     "dx": -0.0,
+     "dy": 0.0,
+     "dz": 0.0,
+     "dist": 0.0
+    },
+    {
+     "action": "carried (dropped onto Floor Bedroom 2 (5.0 cm gap) of Bedroom 2 \u2013 Nightstand #97)",
+     "dx": 0.0,
+     "dy": 0.0,
+     "dz": -0.05,
+     "dist": 0.05
+    }
+   ],
+   "support": "Bedroom 2 \u2013 Nightstand #97",
+   "gap": 0.0,
+   "sink": 0.0,
+   "moved": [
+    0.0051,
+    0.0,
+    -0.05
+   ],
+   "dist": 0.0503
+  },
+  {
    "name": "Bedroom 2 \u2013 Nightstand #96",
    "kind": "movable",
    "class": "free-standing",
@@ -731,154 +1127,6 @@
     }
    ],
    "support": "Bedroom 2 \u2013 Nightstand #96",
-   "gap": 0.0,
-   "sink": 0.0,
-   "moved": [
-    0.0,
-    0.0,
-    -0.05
-   ],
-   "dist": 0.05
-  },
-  {
-   "name": "Bedroom 2 \u2013 Nightstand #97",
-   "kind": "movable",
-   "class": "free-standing",
-   "actions": [
-    {
-     "action": "dropped onto Floor Bedroom 2 (5.0 cm gap)",
-     "dx": 0.0,
-     "dy": 0.0,
-     "dz": -0.05,
-     "dist": 0.05
-    }
-   ],
-   "support": "Floor Bedroom 2",
-   "gap": 0.05,
-   "sink": 0.0,
-   "moved": [
-    0.0,
-    0.0,
-    -0.05
-   ],
-   "dist": 0.05
-  },
-  {
-   "name": "Bedroom 2 \u2013 Nightstand #97 lamp",
-   "kind": "movable",
-   "class": "free-standing",
-   "actions": [
-    {
-     "action": "carried (dropped onto Floor Bedroom 2 (5.0 cm gap) of Bedroom 2 \u2013 Nightstand #97)",
-     "dx": 0.0,
-     "dy": 0.0,
-     "dz": -0.05,
-     "dist": 0.05
-    }
-   ],
-   "support": "Bedroom 2 \u2013 Nightstand #97",
-   "gap": 0.0,
-   "sink": 0.0,
-   "moved": [
-    0.0,
-    0.0,
-    -0.05
-   ],
-   "dist": 0.05
-  },
-  {
-   "name": "Bedroom 3 \u2013 Nightstand #141",
-   "kind": "movable",
-   "class": "free-standing",
-   "actions": [
-    {
-     "action": "dropped onto Floor Bedroom 3 (5.0 cm gap)",
-     "dx": 0.0,
-     "dy": 0.0,
-     "dz": -0.05,
-     "dist": 0.05
-    }
-   ],
-   "support": "Floor Bedroom 3",
-   "gap": 0.05,
-   "sink": 0.0,
-   "moved": [
-    0.0,
-    0.0,
-    -0.05
-   ],
-   "dist": 0.05
-  },
-  {
-   "name": "Bedroom 3 \u2013 Nightstand #141 lamp",
-   "kind": "movable",
-   "class": "free-standing",
-   "actions": [
-    {
-     "action": "carried (dropped onto Floor Bedroom 3 (5.0 cm gap) of Bedroom 3 \u2013 Nightstand #141)",
-     "dx": 0.0,
-     "dy": 0.0,
-     "dz": -0.05,
-     "dist": 0.05
-    }
-   ],
-   "support": "Bedroom 3 \u2013 Nightstand #141",
-   "gap": 0.0,
-   "sink": 0.0,
-   "moved": [
-    0.0,
-    0.0,
-    -0.05
-   ],
-   "dist": 0.05
-  },
-  {
-   "name": "Bedroom 3 \u2013 Nightstand #142",
-   "kind": "movable",
-   "class": "free-standing",
-   "actions": [
-    {
-     "action": "interpenetration logged (nudge blocked)",
-     "other": "v8_wallfix M11 RCC pier 300, projects 190 into bed3 2",
-     "depth": 0.145
-    },
-    {
-     "action": "dropped onto v8_wallfix M11 RCC pier 300, projects 190 into bed3 2 (5.0 cm gap)",
-     "dx": 0.0,
-     "dy": 0.0,
-     "dz": -0.05,
-     "dist": 0.05
-    }
-   ],
-   "support": "v8_wallfix M11 RCC pier 300, projects 190 into bed3 2",
-   "gap": 0.05,
-   "sink": 0.0,
-   "moved": [
-    0.0,
-    0.0,
-    -0.05
-   ],
-   "dist": 0.05
-  },
-  {
-   "name": "Bedroom 3 \u2013 Nightstand #142 lamp",
-   "kind": "movable",
-   "class": "free-standing",
-   "actions": [
-    {
-     "action": "interpenetration logged",
-     "other": "v8_wallfix M11 RCC pier 300, projects 190 into bed3 2",
-     "depth": 0.0734
-    },
-    {
-     "action": "carried (dropped onto v8_wallfix M11 RCC pier 300, projects 190 into bed3 2 (5.0 cm gap) of Bedroom 3 \u2013 Nightstand #142)",
-     "dx": 0.0,
-     "dy": 0.0,
-     "dz": -0.05,
-     "dist": 0.05
-    }
-   ],
-   "support": "Bedroom 3 \u2013 Nightstand #142",
    "gap": 0.0,
    "sink": 0.0,
    "moved": [
@@ -1100,49 +1348,6 @@
     },
     {
      "action": "leaf/pot clearance to the x+ wall face (-8.069): 2.0 cm"
-    },
-    {
-     "action": "dropped onto Floor West Balcony (2.0 cm gap)",
-     "dx": 0.0,
-     "dy": 0.0,
-     "dz": -0.02,
-     "dist": 0.02
-    }
-   ],
-   "support": "Floor West Balcony",
-   "gap": 0.02,
-   "sink": 0.0,
-   "moved": [
-    -0.0111,
-    0.0,
-    -0.02
-   ],
-   "dist": 0.0229
-  },
-  {
-   "name": "West Balcony \u2013 Plant #191",
-   "kind": "movable",
-   "class": "free-standing",
-   "actions": [
-    {
-     "action": "pulled 1.1 cm out so no leaf passes a wall face (2 cm clear)",
-     "dx": -0.0111,
-     "dy": 0.0,
-     "dz": 0.0,
-     "dist": 0.0111
-    },
-    {
-     "action": "leaf/pot clearance to the x+ wall face (-8.069): 2.0 cm"
-    },
-    {
-     "action": "interpenetration logged",
-     "other": "v8_wallfix NW-5/M2 external duct box 30 x 83 on the west ba 1",
-     "depth": 0.0416
-    },
-    {
-     "action": "interpenetration logged",
-     "other": "v8_wallfix NW-5/M2 hatched ledge slab S 1",
-     "depth": 0.1422
     },
     {
      "action": "dropped onto Floor West Balcony (2.0 cm gap)",
@@ -1436,11 +1641,11 @@
      "action": "clearance to Living \u2013 Armchair #14: 15.5 cm (3D mesh, sampled)"
     },
     {
-     "action": "seated 1.5 mm into the pile of Living \u2013 Rug #11 (was 1.6 cm deep)",
+     "action": "seated 1.5 mm into the pile of Living \u2013 Rug #11 (was 1.5 cm deep)",
      "dx": 0.0,
      "dy": 0.0,
-     "dz": 0.0142,
-     "dist": 0.0142
+     "dz": 0.014,
+     "dist": 0.014
     }
    ],
    "support": "Floor Living",
@@ -1449,9 +1654,9 @@
    "moved": [
     0.0,
     0.0,
-    0.0142
+    0.014
    ],
-   "dist": 0.0142
+   "dist": 0.014
   },
   {
    "name": "Living \u2013 Round table #18",
@@ -1692,8 +1897,8 @@
      "action": "seated 1.5 mm into the pile of Living \u2013 Rug #11 (was 1.1 cm deep)",
      "dx": 0.0,
      "dy": 0.0,
-     "dz": 0.0098,
-     "dist": 0.0098
+     "dz": 0.0097,
+     "dist": 0.0097
     }
    ],
    "support": "Floor Living",
@@ -1702,9 +1907,9 @@
    "moved": [
     0.0,
     0.0,
-    0.0098
+    0.0097
    ],
-   "dist": 0.0098
+   "dist": 0.0097
   },
   {
    "name": "Dining \u2013 Chair #29",
@@ -1899,8 +2104,8 @@
      "action": "seated 1.5 mm into the pile of Living \u2013 Rug #11 (was 0.5 cm deep)",
      "dx": 0.0,
      "dy": 0.0,
-     "dz": 0.0034,
-     "dist": 0.0034
+     "dz": 0.0035,
+     "dist": 0.0035
     }
    ],
    "support": "Floor Living",
@@ -1909,9 +2114,9 @@
    "moved": [
     0.0,
     0.0,
-    0.0034
+    0.0035
    ],
-   "dist": 0.0034
+   "dist": 0.0035
   },
   {
    "name": "Living \u2013 Urli #17",
@@ -1922,8 +2127,8 @@
      "action": "carried (seated 1.5 mm into the pile of Living \u2013 Rug #11 (was 0.5 cm deep) of Living \u2013 Round table #16)",
      "dx": 0.0,
      "dy": 0.0,
-     "dz": 0.0034,
-     "dist": 0.0034
+     "dz": 0.0035,
+     "dist": 0.0035
     }
    ],
    "support": "Living \u2013 Round table #16",
@@ -1932,9 +2137,9 @@
    "moved": [
     0.0,
     0.0,
-    0.0034
+    0.0035
    ],
-   "dist": 0.0034
+   "dist": 0.0035
   },
   {
    "name": "Bathroom 1 \u2013 arched mirror",
@@ -2838,6 +3043,9 @@
    "class": "free-standing",
    "actions": [
     {
+     "action": "foot rail to desk front: 0.91 m"
+    },
+    {
      "action": "bed: rug runs under the lower 68% (foot legs on, head legs off by design)",
      "rug": "Bedroom 2 \u2013 Rug #94",
      "on": 32,
@@ -2876,18 +3084,11 @@
    "class": "free-standing",
    "actions": [
     {
-     "action": "ok"
+     "action": "hidden (kept in file): a 57 cm chair cannot tuck under the 30 cm writing shelf; the foot-rail walkway needs the room"
     }
    ],
-   "support": "Floor Bedroom 2",
-   "gap": -0.0,
-   "sink": 0.0,
-   "moved": [
-    0.0,
-    0.0,
-    0.0
-   ],
-   "dist": 0.0
+   "dist": 0,
+   "hidden": true
   },
   {
    "name": "Bedroom 2 \u2013 Curtains #103",
@@ -2918,44 +3119,6 @@
    "hidden": true
   },
   {
-   "name": "Bedroom 2 \u2013 Table #99",
-   "kind": "movable",
-   "class": "free-standing",
-   "actions": [
-    {
-     "action": "ok"
-    }
-   ],
-   "support": "Floor Bedroom 2",
-   "gap": -0.0,
-   "sink": 0.0,
-   "moved": [
-    0.0,
-    0.0,
-    0.0
-   ],
-   "dist": 0.0
-  },
-  {
-   "name": "Bedroom 2 \u2013 Table lamp #101",
-   "kind": "movable",
-   "class": "free-standing",
-   "actions": [
-    {
-     "action": "ok"
-    }
-   ],
-   "support": "Bedroom 2 \u2013 Table #99",
-   "gap": 0.0,
-   "sink": 0.0,
-   "moved": [
-    0.0,
-    0.0,
-    0.0
-   ],
-   "dist": 0.0
-  },
-  {
    "name": "Bedroom 2 \u2013 Wardrobe #98",
    "kind": "static",
    "class": "built-in",
@@ -2972,33 +3135,6 @@
    "dist": 0.0
   },
   {
-   "name": "Bedroom 3 \u2013 Bed #140",
-   "kind": "movable",
-   "class": "free-standing",
-   "actions": [
-    {
-     "action": "interpenetration logged",
-     "other": "v8_wallfix M11 RCC pier 300, projects 190 into bed3 2",
-     "depth": 0.1525
-    },
-    {
-     "action": "bed: rug runs under the lower 68% (foot legs on, head legs off by design)",
-     "rug": "Bedroom 3 \u2013 Rug #139",
-     "on": 96,
-     "of": 128
-    }
-   ],
-   "support": "Floor Bedroom 3",
-   "gap": -0.0,
-   "sink": -0.0,
-   "moved": [
-    0.0,
-    0.0,
-    0.0
-   ],
-   "dist": 0.0
-  },
-  {
    "name": "Bedroom 3 \u2013 Ceiling pendant",
    "kind": "static",
    "class": "structure/door/beam/ceiling",
@@ -3007,25 +3143,6 @@
      "action": "checked (not movable)"
     }
    ],
-   "moved": [
-    0.0,
-    0.0,
-    0.0
-   ],
-   "dist": 0.0
-  },
-  {
-   "name": "Bedroom 3 \u2013 Chair #145",
-   "kind": "movable",
-   "class": "free-standing",
-   "actions": [
-    {
-     "action": "ok"
-    }
-   ],
-   "support": "Floor Bedroom 3",
-   "gap": 0.0,
-   "sink": -0.0,
    "moved": [
     0.0,
     0.0,
@@ -3074,11 +3191,14 @@
    "class": "floor covering",
    "actions": [
     {
-     "action": "runs under the lower 2/3 of the bed (foot legs on, head legs and nightstands off): body 1.52 x 2.02 -> 1.90 x 2.02 m by moving vertices (not object scale); mirror-mapped about the centre at the image's real 1.50 x 2.02 m scale (x1.008/x0.988 to land the mirror on a symmetric row); fringe regenerated (313 tassels, 6-8 cm)"
+     "action": "runs under the lower 2/3 of the bed (foot legs on, head legs and nightstands off): body 1.52 x 2.02 -> 1.90 x 2.02 m by moving vertices (not object scale); mirror-mapped about the centre at the image's real 1.50 x 2.02 m scale (x1.008/x0.988 to land the mirror on a symmetric row); fringe regenerated (207 knotted bundles, 5-7 cm cotton, flat on the floor)"
+    },
+    {
+     "action": "resized around the moved bed (sides/foot as far as the desk chair and wardrobe allow, nightstands off): body 1.90 x 2.02 -> 1.97 x 2.71 m by moving vertices (not object scale); mirror-mapped about the centre at the image's real 1.50 x 2.02 m scale (x1.022/x0.982 to land the mirror on a symmetric row); fringe regenerated (215 knotted bundles, 5-7 cm cotton, flat on the floor)"
     }
    ],
    "support": "Floor Bedroom 3",
-   "gap": 0.0012,
+   "gap": 0.001,
    "sink": 0.0,
    "moved": [
     0.0,
@@ -3179,11 +3299,11 @@
    "class": "floor covering",
    "actions": [
     {
-     "action": "fringe regenerated (325 tassels: 6-8 cm, 3-4 mm, random length/angle/bend, drooping flat, warm ecru)"
+     "action": "fringe regenerated v2 (215 knotted bundles of 2-3 strands, 5-7 cm +-1.2 cm, ~4 mm, yaw +-10 deg, last 2/3 flat at floor +1 mm, cotton #e6dcc6)"
     }
    ],
    "support": "Floor Deck & Terrace Garden",
-   "gap": 0.0012,
+   "gap": 0.001,
    "sink": 0.0,
    "moved": [
     0.0,
@@ -3492,11 +3612,11 @@
    "class": "floor covering",
    "actions": [
     {
-     "action": "rebuilt at 2.6 x 3.4 m centred on the table: body 1.84 x 2.79 -> 2.60 x 3.40 m by moving vertices (not object scale); mirror-mapped about the centre at the image's real 1.83 x 2.78 m scale (x0.987/x1.012 to land the mirror on a symmetric row); fringe regenerated (431 tassels, 6-8 cm)"
+     "action": "rebuilt at 2.6 x 3.4 m centred on the table: body 1.84 x 2.79 -> 2.60 x 3.40 m by moving vertices (not object scale); mirror-mapped about the centre at the image's real 1.83 x 2.78 m scale (x0.987/x1.012 to land the mirror on a symmetric row); fringe regenerated (287 knotted bundles, 5-7 cm cotton, flat on the floor)"
     }
    ],
    "support": "Floor Dining",
-   "gap": 0.0012,
+   "gap": 0.001,
    "sink": 0.0,
    "moved": [
     0.0,
@@ -3707,28 +3827,6 @@
    "dist": 0.0
   },
   {
-   "name": "Family Lounge \u2013 Armchair #133",
-   "kind": "movable",
-   "class": "free-standing",
-   "actions": [
-    {
-     "action": "straddles a rug edge (some feet on the rug, some off), log only",
-     "rug": "Family Lounge \u2013 Rug #124",
-     "on": 81,
-     "of": 162
-    }
-   ],
-   "support": "Floor Family Lounge",
-   "gap": -0.0,
-   "sink": 0.0,
-   "moved": [
-    0.0,
-    0.0,
-    0.0
-   ],
-   "dist": 0.0
-  },
-  {
    "name": "Family Lounge \u2013 Books #130",
    "kind": "movable",
    "class": "free-standing",
@@ -3815,11 +3913,11 @@
    "class": "floor covering",
    "actions": [
     {
-     "action": "fringe regenerated (257 tassels: 6-8 cm, 3-4 mm, random length/angle/bend, drooping flat, warm ecru)"
+     "action": "fringe regenerated v2 (170 knotted bundles of 2-3 strands, 5-7 cm +-1.2 cm, ~4 mm, yaw +-10 deg, last 2/3 flat at floor +1 mm, cotton #e6dcc6)"
     }
    ],
    "support": "Floor Family Lounge",
-   "gap": 0.0012,
+   "gap": 0.001,
    "sink": 0.0,
    "moved": [
     0.0,
@@ -4025,11 +4123,11 @@
    "class": "floor covering",
    "actions": [
     {
-     "action": "fringe regenerated (163 tassels: 6-8 cm, 3-4 mm, random length/angle/bend, drooping flat, warm ecru)"
+     "action": "fringe regenerated v2 (109 knotted bundles of 2-3 strands, 5-7 cm +-1.2 cm, ~4 mm, yaw +-10 deg, last 2/3 flat at floor +1 mm, cotton #e6dcc6)"
     }
    ],
    "support": "Floor Foyer",
-   "gap": 0.0012,
+   "gap": 0.001,
    "sink": 0.0,
    "moved": [
     0.0,
@@ -4412,6 +4510,20 @@
    "actions": [
     {
      "action": "carried with Bedroom 2 \u2013 Nightstand #97",
+     "dx": 0.0051,
+     "dy": 0.0,
+     "dz": 0.0,
+     "dist": 0.0051
+    },
+    {
+     "action": "carried with Bedroom 2 \u2013 Nightstand #97 lamp",
+     "dx": -0.0,
+     "dy": 0.0,
+     "dz": 0.0,
+     "dist": 0.0
+    },
+    {
+     "action": "carried with Bedroom 2 \u2013 Nightstand #97",
      "dx": 0.0,
      "dy": 0.0,
      "dz": -0.05,
@@ -4420,10 +4532,38 @@
    ]
   },
   {
+   "name": "Lamp 21",
+   "kind": "light",
+   "class": "light",
+   "actions": [
+    {
+     "action": "carried with Bedroom 2 \u2013 Table #99",
+     "dx": 0.0,
+     "dy": 0.1023,
+     "dz": 0.0,
+     "dist": 0.1023
+    },
+    {
+     "action": "carried with Bedroom 2 \u2013 Table lamp #101",
+     "dx": 0.0,
+     "dy": -0.0484,
+     "dz": 0.0,
+     "dist": 0.0484
+    }
+   ]
+  },
+  {
    "name": "Lamp 29",
    "kind": "light",
    "class": "light",
    "actions": [
+    {
+     "action": "carried with Bedroom 3 \u2013 Nightstand #141",
+     "dx": 0.0,
+     "dy": 0.5815,
+     "dz": 0.0,
+     "dist": 0.5815
+    },
     {
      "action": "carried with Bedroom 3 \u2013 Nightstand #141",
      "dx": 0.0,
@@ -4438,6 +4578,13 @@
    "kind": "light",
    "class": "light",
    "actions": [
+    {
+     "action": "carried with Bedroom 3 \u2013 Nightstand #142",
+     "dx": 0.165,
+     "dy": 0.4658,
+     "dz": 0.0,
+     "dist": 0.4941
+    },
     {
      "action": "carried with Bedroom 3 \u2013 Nightstand #142",
      "dx": 0.0,
@@ -4547,11 +4694,14 @@
    "class": "floor covering",
    "actions": [
     {
-     "action": "extended 10 cm past the lounge-chair back legs so all four legs stand on the jute: body 1.99 x 2.53 -> 2.15 x 2.53 m by moving vertices (not object scale); tiling texture, linear UVs at the original density; fringe regenerated (355 tassels, 6-8 cm)"
+     "action": "extended 10 cm past the lounge-chair back legs so all four legs stand on the jute: body 1.99 x 2.53 -> 2.15 x 2.53 m by moving vertices (not object scale); tiling texture, linear UVs at the original density; fringe regenerated (237 knotted bundles, 5-7 cm cotton, flat on the floor)"
+    },
+    {
+     "action": "extended north so Pouf #23 (40 cm off the table) stands fully on it: body 2.15 x 2.53 -> 2.15 x 2.62 m by moving vertices (not object scale); tiling texture, linear UVs at the original density; fringe regenerated (237 knotted bundles, 5-7 cm cotton, flat on the floor)"
     }
    ],
    "support": "Floor Living",
-   "gap": 0.0012,
+   "gap": 0.001,
    "sink": 0.0,
    "moved": [
     0.0,
@@ -4848,11 +4998,11 @@
    "class": "floor covering",
    "actions": [
     {
-     "action": "fringe regenerated (89 tassels: 6-8 cm, 3-4 mm, random length/angle/bend, drooping flat, warm ecru)"
+     "action": "fringe regenerated v2 (58 knotted bundles of 2-3 strands, 5-7 cm +-1.2 cm, ~4 mm, yaw +-10 deg, last 2/3 flat at floor +1 mm, cotton #e6dcc6)"
     }
    ],
    "support": "Floor Maid's Room",
-   "gap": 0.0012,
+   "gap": 0.001,
    "sink": 0.0,
    "moved": [
     0.0,
@@ -5368,11 +5518,11 @@
    "class": "floor covering",
    "actions": [
     {
-     "action": "fringe regenerated (159 tassels: 6-8 cm, 3-4 mm, random length/angle/bend, drooping flat, warm ecru)"
+     "action": "fringe regenerated v2 (105 knotted bundles of 2-3 strands, 5-7 cm +-1.2 cm, ~4 mm, yaw +-10 deg, last 2/3 flat at floor +1 mm, cotton #e6dcc6)"
     }
    ],
    "support": "Floor Passage & Linen",
-   "gap": 0.0012,
+   "gap": 0.001,
    "sink": 0.0,
    "moved": [
     0.0,
@@ -5697,8 +5847,7 @@
    "class": "built-in",
    "actions": [
     {
-     "action": "blocks door approach (clear 0.12 m of 0.66 m), log only",
-     "other": "v8_wallfix Door Maid's Room \u2013 Utility / Drying"
+     "action": "drying rack stood across the maid/utility door approach: 6 loose parts removed (the rest of the piece kept)"
     }
    ],
    "moved": [
@@ -5746,35 +5895,11 @@
    "class": "free-standing",
    "actions": [
     {
-     "action": "interpenetration logged",
-     "other": "v8_wallfix NW-5/M2 external duct box 30 x 83 on the west ba 1",
-     "depth": 0.1094
-    },
-    {
-     "action": "interpenetration logged",
-     "other": "v8_wallfix NW-5/M2 external duct box 30 x 83 on the west ba 2",
-     "depth": 0.2672
-    },
-    {
-     "action": "interpenetration logged",
-     "other": "v8_wallfix NW-5/M2 external duct box 30 x 83 on the west ba 3",
-     "depth": 0.0898
-    },
-    {
-     "action": "interpenetration logged",
-     "other": "v8_wallfix NW-5/M2 external duct box 30 x 83 on the west ba 4",
-     "depth": 0.0695
+     "action": "hidden (kept in file): sits in the wallfix NW-5/M2 duct box / ledge; no clear spot on the balcony"
     }
    ],
-   "support": "v8_wallfix NW-5/M2 external duct box 30 x 83 on the west ba 2",
-   "gap": -0.0007,
-   "sink": 0.0,
-   "moved": [
-    0.0,
-    0.0,
-    0.0
-   ],
-   "dist": 0.0
+   "dist": 0,
+   "hidden": true
   },
   {
    "name": "West Balcony \u2013 Shrub #196",
@@ -7241,30 +7366,6 @@
  ],
  "overlap_pairs": [
   {
-   "a": "Bedroom 2 \u2013 Nightstand #97",
-   "b": "Bedroom 2 \u2013 Wardrobe #98",
-   "depth": 0.0039,
-   "action": "ok (<= 1 cm)"
-  },
-  {
-   "a": "Bedroom 3 \u2013 Bed #140",
-   "b": "v8_wallfix M11 RCC pier 300, projects 190 into bed3 2",
-   "depth": 0.1525,
-   "action": "logged, not simple (depth > 15 cm)"
-  },
-  {
-   "a": "Bedroom 3 \u2013 Nightstand #142",
-   "b": "v8_wallfix M11 RCC pier 300, projects 190 into bed3 2",
-   "depth": 0.145,
-   "action": "logged, nudge blocked by Bedroom 3 \u2013 Bed #140"
-  },
-  {
-   "a": "Bedroom 3 \u2013 Nightstand #142 lamp",
-   "b": "v8_wallfix M11 RCC pier 300, projects 190 into bed3 2",
-   "depth": 0.0734,
-   "action": "logged, Bedroom 3 \u2013 Nightstand #142 lamp rests on Bedroom 3 \u2013 Nightstand #142 (moves only with it)"
-  },
-  {
    "a": "Dining \u2013 Chair #33",
    "b": "Dining \u2013 Table #28",
    "depth": 0.0317,
@@ -7275,54 +7376,10 @@
    "b": "Dining \u2013 Table #28",
    "depth": 0.0317,
    "action": "nudged Dining \u2013 Chair #34 by 0.0417 m"
-  },
-  {
-   "a": "v8_wallfix NW-5/M2 external duct box 30 x 83 on the west ba 1",
-   "b": "West Balcony \u2013 Plant #191",
-   "depth": 0.0416,
-   "action": "logged, not simple (multiple overlaps)"
-  },
-  {
-   "a": "v8_wallfix NW-5/M2 external duct box 30 x 83 on the west ba 1",
-   "b": "West Balcony \u2013 Pot plant #194",
-   "depth": 0.1094,
-   "action": "logged, not simple (multiple overlaps)"
-  },
-  {
-   "a": "v8_wallfix NW-5/M2 external duct box 30 x 83 on the west ba 2",
-   "b": "West Balcony \u2013 Pot plant #194",
-   "depth": 0.2672,
-   "action": "logged, not simple (depth > 15 cm)"
-  },
-  {
-   "a": "v8_wallfix NW-5/M2 external duct box 30 x 83 on the west ba 3",
-   "b": "West Balcony \u2013 Pot plant #194",
-   "depth": 0.0898,
-   "action": "logged, not simple (multiple overlaps)"
-  },
-  {
-   "a": "v8_wallfix NW-5/M2 external duct box 30 x 83 on the west ba 4",
-   "b": "West Balcony \u2013 Pot plant #194",
-   "depth": 0.0695,
-   "action": "logged, not simple (multiple overlaps)"
-  },
-  {
-   "a": "v8_wallfix NW-5/M2 hatched ledge slab S 1",
-   "b": "West Balcony \u2013 Plant #191",
-   "depth": 0.1422,
-   "action": "logged, not simple (multiple overlaps)"
   }
  ],
- "doorway_blockers": [
-  {
-   "door": "v8_wallfix Door Maid's Room \u2013 Utility / Drying",
-   "side": "a",
-   "opening_m": 0.663,
-   "clear_m": 0.122,
-   "pieces": [
-    "Utility / Drying \u2013 Decor"
-   ]
-  },
+ "doorway_blockers": [],
+ "doorway_blockers_external": [
   {
    "door": "v8_wallfix Door Master Bath \u2013 Master Bed",
    "side": "b",

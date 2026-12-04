@@ -439,7 +439,7 @@ class Scene:
     def check_doorways(self):
         """log-only: a door is 'blocked' when, within 0.6 m in front of its threshold on either side, pieces leave no clear passage
         as wide as min(0.8 m, opening - 0.1 m). Uses the threshold/sill child (doors are modelled standing open)."""
-        self.doorways = []
+        self.doorways = []; self.doorways_ext = []
         for op in bpy.data.objects.get('Openings').children if bpy.data.objects.get('Openings') else []:
             if not re.match(r'(sliding )?door', re.sub(r'^v8_wallfix ', '', op.name), re.I): continue
             th = [c for c in op.children_recursive if c.type == 'MESH' and re.search(r'threshold|sill', c.name, re.I)]
@@ -463,7 +463,8 @@ class Scene:
                 free = max(free, mx[wa] - cur)
                 if free < need:
                     names = sorted({b[2].name for b in blocks})
-                    self.doorways.append({'door': op.name, 'side': side, 'opening_m': round(width, 3), 'clear_m': round(float(free), 3), 'pieces': names})
+                    ext = all(n.startswith('v8_') and not n.startswith('v8_settle') for n in names)      # built by another v8 package
+                    (self.doorways_ext if ext else self.doorways).append({'door': op.name, 'side': side, 'opening_m': round(width, 3), 'clear_m': round(float(free), 3), 'pieces': names})
                     for b in blocks:
                         self.rec(b[2], action=f'blocks door approach (clear {free:.2f} m of {width:.2f} m), log only', other=op.name)
 
@@ -561,6 +562,7 @@ def targeted(S):
     _safe('round3', round3, S)
     _safe('round4', round4, S)
     _safe('leaves off walls', round4_leaves, S)
+    _safe('round5', round5, S)
 
 
 def _wall_hit(S, p, d, maxd=3.0):
@@ -788,50 +790,86 @@ def _fringe_ends(o, body):
     return ends
 
 
+FRINGE_V = 2
+
+
+def _fringe_mat():
+    """one cotton material for every regenerated fringe: base colour = per-strand 'Col' (#e6dcc6 +- value), roughness 0.85, soft sheen"""
+    m = bpy.data.materials.get('v8_settle fringe cotton')
+    if m: return m
+    m = bpy.data.materials.new('v8_settle fringe cotton'); m.use_nodes = True; nt = m.node_tree
+    bs = next(n for n in nt.nodes if n.type == 'BSDF_PRINCIPLED'); at = nt.nodes.new('ShaderNodeAttribute'); at.attribute_name = 'Col'
+    nt.links.new(at.outputs['Color'], bs.inputs['Base Color']); bs.inputs['Roughness'].default_value = 0.85
+    for nm, v in (('Sheen Weight', 0.4), ('Sheen Roughness', 0.6)):
+        if nm in bs.inputs: bs.inputs[nm].default_value = v
+    return m
+
+
 def _fringe_regen(o, body, floor_z, seed, ends=None):
-    """regenerate the fringe mesh of `o` (same material, same ends) in o's local space"""
+    """v2: knotted cotton tassels. Bundles every 1.6-2.0 cm, each a knot 1.2 cm out from the bound edge and 2-3 strands (~4 mm) below it;
+    strand length 5-7 cm +- 1.2 cm, bundle yaw +-10 deg, strands splay +-6 deg; a short curve down from the edge, then the last 2/3 lies flat
+    on the floor (+1 mm). Colour #e6dcc6 with per-strand value variation, darker at the root."""
     rng = np.random.default_rng(seed)
     _, bmn, bmx = _local_bbox(body)
-    Mb = o.matrix_local.inverted() @ body.matrix_local        # body local -> fringe local
+    Mb = o.matrix_local.inverted() @ body.matrix_local
     ends = _fringe_ends(o, body) if ends is None else ends
     if not ends: return 0
-    zl = (o.matrix_world.inverted() @ Vector((0, 0, floor_z))).z if False else None
     inv = o.matrix_world.inverted()
     verts, faces, uvs, cols = [], [], [], []
-    base = np.array([0.96, 0.92, 0.84])                        # warm ecru
+    base = np.array([0.791, 0.716, 0.565])                       # #e6dcc6 in linear
+    def strand(rootl, d, side, L, w, zr, zf, c):
+        K = 8; r0 = len(verts)
+        for k in range(K):
+            t = k / (K - 1); q = np.zeros(3); q[:2] = rootl; q = q + d * (L * t)
+            q[2] = zf + (zr - zf) * (1 - min(1.0, t * 3)) ** 2       # curve down over the first third, flat after
+            sh = 0.82 + 0.18 * min(1.0, t * 4)                        # darker root
+            for sx, sz in ((-0.5, 0.0), (0.5, 0.0), (0.0, 0.55)):
+                verts.append((q[0] + side[0] * sx * w, q[1] + side[1] * sx * w, q[2] + sz * w)); cols.append(c * sh)
+        for k in range(K - 1):
+            for j in range(3):
+                a0 = r0 + k * 3 + j; a1 = r0 + k * 3 + (j + 1) % 3
+                faces.append((a0, a1, a1 + 3, a0 + 3)); uvs.append([(j / 3, k / (K - 1)), ((j + 1) / 3, k / (K - 1)), ((j + 1) / 3, (k + 1) / (K - 1)), (j / 3, (k + 1) / (K - 1))])
+    def knot(cl, z, r, c):
+        r0 = len(verts); N = 6
+        for zz, rr in ((z - r * 0.7, r * 0.55), (z, r), (z + r * 0.7, r * 0.55)):
+            for i in range(N):
+                a = 2 * math.pi * i / N; verts.append((cl[0] + rr * math.cos(a), cl[1] + rr * math.sin(a), zz)); cols.append(c * 0.9)
+        for ring in range(2):
+            for i in range(N):
+                a0 = r0 + ring * N + i; a1 = r0 + ring * N + (i + 1) % N
+                faces.append((a0, a1, a1 + N, a0 + N)); uvs.append([(0, 0), (1, 0), (1, 1), (0, 1)])
+    nb = 0
     for along, out, sg in ends:
-        p0 = Vector([0, 0, 0]); lo, hi = bmn[along] + 0.012, bmx[along] - 0.012
+        lo, hi = bmn[along] + 0.012, bmx[along] - 0.012
         edge = bmx[out] if sg > 0 else bmn[out]
-        s = lo + rng.uniform(0, FRINGE_PITCH)
+        s = lo + rng.uniform(0, 0.018)
         while s < hi:
-            L = rng.uniform(*FRINGE_LEN); w = rng.uniform(*FRINGE_W); ang = rng.normal(0, 0.10); bend = rng.normal(0, 0.004)
-            c = base * rng.uniform(0.92, 1.06) * (1 + rng.normal(0, 0.015, 3))
-            root = np.zeros(3); root[along] = s; root[out] = edge - sg * 0.004
+            root = np.zeros(3); root[along] = s; root[out] = edge - sg * 0.003
             wr = o.matrix_world @ (Mb @ Vector((root[0], root[1], (bmn[2] + bmx[2]) / 2)))
-            zr = (o.matrix_world.inverted() @ wr).z; ztip = (inv @ Vector((wr.x, wr.y, floor_z + 0.0012))).z
-            d = np.zeros(3); d[out] = sg; d[along] = math.sin(ang); d = d / np.linalg.norm(d); side = np.zeros(3); side[along] = 1.0
+            zr = (inv @ wr).z; zf = (inv @ Vector((wr.x, wr.y, floor_z + 0.001))).z
+            yaw = math.radians(rng.uniform(-10, 10))
+            d0 = np.zeros(3); d0[out] = sg * math.cos(yaw); d0[along] = math.sin(yaw)
             rootl = np.array(Mb @ Vector((root[0], root[1], 0)))[:2]
-            ring0 = len(verts); K = 5
-            for k in range(K):
-                t = k / (K - 1); q = np.zeros(3); q[:2] = rootl
-                q = q + d * (L * t) + side * bend * t * t
-                q[2] = ztip + (zr - ztip) * (1 - t) ** 3
-                for j, (sx, sz) in enumerate(((-0.5, 0.0), (0.5, 0.0), (0.0, 0.7))):     # triangular cross-section, flat side down
-                    verts.append((q[0] + side[0] * sx * w, q[1] + side[1] * sx * w, q[2] + sz * w * 0.6)); cols.append(c)
-            for k in range(K - 1):
-                for j in range(3):
-                    a0 = ring0 + k * 3 + j; a1 = ring0 + k * 3 + (j + 1) % 3
-                    faces.append((a0, a1, a1 + 3, a0 + 3)); uvs.append([((j) / 3, k * L / (K - 1)), ((j + 1) / 3, k * L / (K - 1)), ((j + 1) / 3, (k + 1) * L / (K - 1)), (j / 3, (k + 1) * L / (K - 1))])
-            s += FRINGE_PITCH * rng.uniform(0.8, 1.2)
-    old = o.data; me = bpy.data.meshes.new(old.name + '_v8')
-    me.from_pydata(verts, [], faces); me.update()
-    for m in old.materials: me.materials.append(m)
+            kl = rootl + d0[:2] * 0.012; zk = zf + (zr - zf) * (1 - 0.012 / 0.02) ** 2 if False else zf + (zr - zf) * 0.36
+            c = base * rng.uniform(0.92, 1.05)
+            knot(kl, zk + 0.002, 0.0035, c)
+            n = 2 if rng.random() < 0.5 else 3
+            for i in range(n):
+                spl = math.radians((i - (n - 1) / 2) * 6 + rng.normal(0, 2)); ca, sa = math.cos(spl), math.sin(spl)
+                d = np.zeros(3); d[0] = d0[0] * ca - d0[1] * sa; d[1] = d0[0] * sa + d0[1] * ca
+                side = np.array([-d[1], d[0], 0.0])
+                L = rng.uniform(0.05, 0.07) + rng.uniform(-0.012, 0.012)
+                w = rng.uniform(0.0035, 0.0042)
+                strand(rootl + side[:2] * (i - (n - 1) / 2) * 0.0035, d, side, L, w, zr, zf, c * rng.uniform(0.95, 1.05))
+            nb += 1; s += rng.uniform(0.016, 0.020)
+    old = o.data; me = bpy.data.meshes.new(old.name.split('_v8')[0] + '_v8f2')
+    me.from_pydata(verts, [], faces); me.update(); me.materials.append(_fringe_mat())
     uv = me.uv_layers.new(name='UVMap'); uv.data.foreach_set('uv', np.array(uvs, np.float32).ravel())
     ca = me.color_attributes.new('Col', 'FLOAT_COLOR', 'POINT'); ca.data.foreach_set('color', np.c_[np.array(cols), np.ones(len(cols))].astype(np.float32).ravel())
     for p in me.polygons: p.use_smooth = True
-    o.data = me; me['v8_settle_fringe'] = 1
+    o.data = me; me['v8_settle_fringe'] = FRINGE_V
     if old.users == 0: bpy.data.meshes.remove(old)
-    return len(faces) // 12
+    return nb
 
 
 def _rug_resize(S, name, mn_xy, mx_xy, why):
@@ -840,7 +878,8 @@ def _rug_resize(S, name, mn_xy, mx_xy, why):
     if not rug: return
     body, fr = _rug_parts(rug)
     if body is None: return
-    if abs(rug.root.matrix_world.to_euler().z) > 0.01: S.rec(rug, action='rotated rug, resize skipped (log only)'); return
+    rz = rug.root.matrix_world.to_euler().z
+    if abs(math.remainder(rz, math.pi / 2)) > 0.01: S.rec(rug, action='rotated rug (not a right angle), resize skipped (log only)'); return
     bw = np.array([list(body.matrix_world @ Vector(b)) for b in body.bound_box]); cmn, cmx = bw.min(0), bw.max(0)
     if np.all(np.abs(cmn[:2] - mn_xy) < 0.004) and np.all(np.abs(cmx[:2] - mx_xy) < 0.004): return
     Mi = body.matrix_world.inverted(); ends = _fringe_ends(fr, body) if fr is not None else []
@@ -849,7 +888,7 @@ def _rug_resize(S, name, mn_xy, mx_xy, why):
     n = _fringe_regen(fr, body, _floor_z(S, rug), _seed(name), ends) if fr is not None else 0
     _refresh(S, rug)
     S.rec(rug, action=f'{why}: body {cmx[0] - cmn[0]:.2f} x {cmx[1] - cmn[1]:.2f} -> {mx_xy[0] - mn_xy[0]:.2f} x {mx_xy[1] - mn_xy[1]:.2f} m by moving vertices '
-                      f'(not object scale); {how}; fringe regenerated ({n} tassels, 6-8 cm)')
+                      f'(not object scale); {how}; fringe regenerated ({n} knotted bundles, 5-7 cm cotton, flat on the floor)')
 
 
 def _seed(name): return sum(ord(ch) * (i + 1) for i, ch in enumerate(name)) % 99991     # stable across runs (no hash randomisation)
@@ -868,9 +907,9 @@ def _fringes_all(S, skip=r'^Bedroom 1 '):
     for it in list(S.items):
         if it.kind != 'soft' or re.search(skip, it.name): continue
         body, fr = _rug_parts(it)
-        if body is None or fr is None or fr.data.get('v8_settle_fringe'): continue
+        if body is None or fr is None or fr.data.get('v8_settle_fringe', 0) >= FRINGE_V: continue
         n = _fringe_regen(fr, body, _floor_z(S, it), _seed(it.name)); _refresh(S, it)
-        S.rec(it, action=f'fringe regenerated ({n} tassels: 6-8 cm, 3-4 mm, random length/angle/bend, drooping flat, warm ecru)')
+        S.rec(it, action=f'fringe regenerated v2 ({n} knotted bundles of 2-3 strands, 5-7 cm +-1.2 cm, ~4 mm, yaw +-10 deg, last 2/3 flat at floor +1 mm, cotton #e6dcc6)')
 
 
 def _body_bb(rug):
@@ -1027,6 +1066,165 @@ def _leaves_off_walls(S, it, gap=0.02):
         if cl < 0.30: S.rec(it, action=f'leaf/pot clearance to the {"xy"[a]}{"+" if sgn > 0 else "-"} wall face ({f:.3f}): {cl * 100:.1f} cm')
 
 
+def _group_move(S, plan, why):
+    """plan: {name: delta}. Moves each piece to start + delta exactly (pieces carried along by an earlier move are not moved twice)"""
+    start = {n: S.by_name[n].mn.copy() for n in plan if S.by_name.get(n)}
+    for n, d in plan.items():
+        it = S.by_name.get(n)
+        if not it: continue
+        rem = Vector(np.array(d) - (it.mn - start[n]))
+        if rem.length > 0.002: S.move(it, rem, why)
+
+
+def _search_move(S, it, cands, why, ok=None):
+    """first candidate offset (in order) that creates no new collision and passes ok(); returns the offset or None"""
+    for d in cands:
+        d = Vector(d)
+        if S.new_hits(it, d): continue
+        if ok is not None:
+            it.v = it.v + np.array(d); good = ok(it); it.v = it.v - np.array(d)
+            if not good: continue
+        S.move(it, d, why); return d
+    return None
+
+
+def _drop_islands(S, name, lo, hi, why):
+    """delete the loose parts of a world-assembled mesh whose plan bbox enters the box lo..hi (x, y); keeps the rest of the piece"""
+    import bmesh
+    o = bpy.data.objects.get(name)
+    if not o or o.type != 'MESH': return 0
+    bm = bmesh.new(); bm.from_mesh(o.data); bm.verts.ensure_lookup_table(); M = o.matrix_world; seen = set(); kill = []; dims = []
+    for v in bm.verts:
+        if v.index in seen: continue
+        st = [v]; comp = []; seen.add(v.index)
+        while st:
+            x = st.pop(); comp.append(x)
+            for e in x.link_edges:
+                y = e.other_vert(x)
+                if y.index not in seen: seen.add(y.index); st.append(y)
+        P = np.array([list(M @ x.co) for x in comp]); pmn, pmx = P.min(0), P.max(0)
+        if pmn[0] < hi[0] and pmx[0] > lo[0] and pmn[1] < hi[1] and pmx[1] > lo[1]: kill += comp; dims.append(pmx - pmn)
+    if not kill: bm.free(); return 0
+    bmesh.ops.delete(bm, geom=kill, context='VERTS'); me = o.data.copy(); bm.to_mesh(me); bm.free(); o.data = me
+    it = S.by_name.get(name)
+    if it: _refresh(S, it); S.rec(it, action=f'{why}: {len(dims)} loose parts removed (the rest of the piece kept)')
+    return len(dims)
+
+
+def round5(S):
+    """round-4 review (reviews/v8/settle_r4.md)"""
+    I = S.by_name.get
+    # H1. Bedroom 3: v8_wallfix M11 RCC pier (projects 19 cm along the head wall) clips the bed, Nightstand #142 and its lamp ->
+    #     bed + far nightstand slide along the head wall until the bed clears the pier by 2 cm; #142 stands in front of the pier face
+    pier = [o for o in S.items if o.name.startswith('v8_wallfix M11 RCC pier')]
+    bed = I('Bedroom 3 – Bed #140')
+    if pier and bed:
+        pmn = np.min([o.mn for o in pier], 0); pmx = np.max([o.mx for o in pier], 0)
+        if bed.mn[1] < pmx[1] + 0.02 and bed.mn[0] < pmx[0]:
+            dy = (pmx[1] + 0.02) - bed.mn[1]; plan = {}
+            for n in ('Bedroom 3 – Bed #140', 'Bedroom 3 – Nightstand #141', 'Bedroom 3 – Nightstand #141 lamp'): plan[n] = (0, dy, 0)
+            ns = I('Bedroom 3 – Nightstand #142')
+            if ns:
+                d = ((pmx[0] + 0.02) - ns.mn[0], (bed.mn[1] + dy - 0.02) - ns.mx[1], 0)
+                plan['Bedroom 3 – Nightstand #142'] = d; plan['Bedroom 3 – Nightstand #142 lamp'] = d
+            _group_move(S, plan, f'bed + nightstand #141 slid {dy * 100:.0f} cm along the head wall (bed clears the wallfix M11 pier by 2 cm); '
+                                 'nightstand #142 stands in front of the pier face, 2 cm off it and off the bed')
+        ch = I('Bedroom 3 – Chair #145'); tb = I('Bedroom 3 – Table #144')
+        if ch and tb:                                                   # desk chair tucked toward the desk: more room beside the bed
+            _search_move(S, ch, [(0, k * 0.02, 0) for k in range(14, 0, -1)], 'tucked toward the desk (aisle beside the moved bed)')
+        rg = I('Bedroom 3 – Rug #139')
+        if rg:
+            wd = [o for o in S.items if o.name.startswith('Bedroom 3 – Wardrobe')]
+            x0 = max([o.mx[0] for o in (I('Bedroom 3 – Nightstand #141'), I('Bedroom 3 – Nightstand #142')) if o] + [bed.mn[0] + 0.40]) + 0.03
+            x1 = min([bed.mx[0] + 0.55] + [o.mn[0] - 0.03 for o in wd])
+            y0 = bed.mn[1] - 0.45
+            y1 = min(bed.mx[1] + 0.45, (ch.mn[1] - 0.05) if ch else 9e9)
+            _rug_resize(S, 'Bedroom 3 – Rug #139', (x0, y0), (x1, y1), 'resized around the moved bed (sides/foot as far as the desk chair and wardrobe allow, nightstands off)')
+    # M3. Bedroom 2: the bed group slides toward the window wall (wardrobe access); the desk becomes a 30 cm deep writing shelf
+    #     so the strip from the foot rail to the desk is >= 0.9 m; the chair (cannot tuck under a 30 cm desk) leaves the room
+    b2 = I('Bedroom 2 – Bed #95')     # no slide west: that wall is the West Balcony slider and the bed group already sits at its 0.6 m approach
+    t99 = I('Bedroom 2 – Table #99')
+    if t99 and b2 and (t99.mx[1] - t99.mn[1]) > 0.32:
+        wall = t99.mx[1]; f = 0.30 / (t99.mx[1] - t99.mn[1]); _scale_world(S, t99, f, 1)
+        S.move(t99, Vector((0, wall - t99.mx[1], 0)), 'kept on the wall'); S.rec(t99, action='made a 30 cm deep writing shelf (was 51 cm), against the wall')
+        if I('Bedroom 2 – Chair #100'): _hide(S, 'Bedroom 2 – Chair #100', 'a 57 cm chair cannot tuck under the 30 cm writing shelf; the foot-rail walkway needs the room')
+        lp = I('Bedroom 2 – Table lamp #101')
+        if lp: S.move(lp, Vector((0, (wall - 0.01) - lp.mx[1], 0)), 'back against the wall on the slimmer desk')
+    if t99 and b2: S.rec(b2, action=f'foot rail to desk front: {(t99.mn[1] - b2.mx[1]):.2f} m')
+    n97, w98 = I('Bedroom 2 – Nightstand #97'), I('Bedroom 2 – Wardrobe #98')
+    if n97 and w98 and b2 and n97.mx[0] > w98.mn[0] - 0.015:
+        gap = w98.mn[0] - b2.mx[0]; w = n97.mx[0] - n97.mn[0]
+        if w > gap - 0.03:                                       # 42 cm stand in a 33 cm gap between bed and wardrobe -> a 30 cm stand
+            _scale_world(S, n97, (gap - 0.03) / w, 0); S.rec(n97, action=f'narrowed to {(gap - 0.03) * 100:.0f} cm (was {w * 100:.0f} cm): fits the {gap * 100:.0f} cm gap between bed and wardrobe')
+        c = (b2.mx[0] + w98.mn[0]) / 2 - (n97.mn[0] + n97.mx[0]) / 2; lp = I('Bedroom 2 – Nightstand #97 lamp')
+        S.move(n97, Vector((c, 0, 0)), 'centred between bed and wardrobe (1.5 cm each side)')
+        if lp: S.move(lp, Vector(((n97.mn[0] + n97.mx[0]) / 2 - (lp.mn[0] + lp.mx[0]) / 2, 0, 0)), 'centred on the narrowed nightstand')
+    r94 = I('Bedroom 2 – Rug #94')
+    if r94 and b2 and w98 and t99:                              # wider rug: ~45 cm past the window side, to the wardrobe, ~50 cm past the foot
+        rmn, rmx = _body_bb(r94)
+        _rug_resize(S, 'Bedroom 2 – Rug #94', (b2.mn[0] - 0.45, rmn[1]), (min(b2.mx[0] + 0.45, w98.mn[0] - 0.05), min(b2.mx[1] + 0.50, t99.mn[1] - 0.35)),
+                    'widened around the bed (window side 45 cm, wardrobe side to 5 cm off it, 50 cm past the foot), desk off it')
+    # M5. Family Lounge Armchair #133: all four feet >= 10 cm inside the kilim (or fully off it)
+    ac, kr = I('Family Lounge – Armchair #133'), I('Family Lounge – Rug #124')
+    if ac and kr:
+        rmn, rmx = _body_bb(kr)
+        def inside(it):
+            f = it.v[it.v[:, 2] < it.mn[2] + 0.03][:, :2]
+            return len(f) and np.all(f.min(0) >= rmn[:2] + 0.10) and np.all(f.max(0) <= rmx[:2] - 0.10)
+        if not inside(ac):
+            fmn = ac.v[ac.v[:, 2] < ac.mn[2] + 0.03][:, :2].min(0)
+            dx0 = (rmn[0] + 0.10) - fmn[0]
+            c = sorted(((dx0 + i * 0.02, j * 0.03, 0) for i in range(0, 20) for j in range(-8, 9)), key=lambda t: abs(t[0] - dx0) + abs(t[1]))
+            if _search_move(S, ac, c, 'onto the kilim: all four feet >= 10 cm inside', ok=inside) is None:
+                S.rec(ac, action='no spot with all feet 10 cm inside the kilim (log only)')
+    # M6a. Maid's Room -> Utility door: the drying rack of 'Utility / Drying – Decor' stands across the door approach -> removed from it
+    th = _threshold("Door Maid's Room – Utility / Drying")
+    if th is not None:
+        lo = (th[0][0] - 0.05, th[0][1] - 0.62); hi = (th[1][0] + 0.05, th[0][1] + 0.01)
+        _drop_islands(S, 'Utility / Drying – Decor', lo, hi, 'drying rack stood across the maid/utility door approach')
+    # M7. West Balcony plants inside the wallfix NW-5/M2 duct box and ledge -> moved >= 2 cm clear, else hidden
+    duct = [o for o in S.items if o.name.startswith('v8_wallfix NW-5/M2')]
+    if duct:
+        dmn = np.min([o.mn for o in duct], 0); dmx = np.max([o.mx for o in duct], 0)
+        for nm in ('West Balcony – Pot plant #194', 'West Balcony – Plant #191'):
+            it = I(nm)
+            if not it or not (it.mn[0] < dmx[0] and it.mx[0] > dmn[0] and it.mn[1] < dmx[1] and it.mx[1] > dmn[1]): continue
+            up = (dmx[1] + 0.02) - it.mn[1]; dn = (dmn[1] - 0.02) - it.mx[1]
+            cands = sorted([(0, up + k * 0.03, 0) for k in range(12)] + [(0, dn - k * 0.03, 0) for k in range(12)], key=lambda t: abs(t[1]))
+            if _search_move(S, it, cands, 'moved clear of the wallfix NW-5/M2 duct box and ledge (2 cm+)') is None:
+                _hide(S, nm, 'sits in the wallfix NW-5/M2 duct box / ledge; no clear spot on the balcony')
+    # Lows. Living: Pouf #23 40 cm off the coffee-table rim on its axis; brass tray table #18 to the sofa's free (north) arm
+    p23, t16 = I('Living – Pouf #23'), I('Living – Round table #16')
+    if p23 and t16 and I('Living – Rug #11'):                    # the rug grows north so the pouf stands >= 6 cm inside it
+        rmn, rmx = _body_bb(I('Living – Rug #11')); want = t16.mx[1] + 0.40 + (p23.mx[1] - p23.mn[1]) + 0.06
+        if rmx[1] < want - 0.003: _rug_resize(S, 'Living – Rug #11', (rmn[0], rmn[1]), (rmx[0], want), 'extended north so Pouf #23 (40 cm off the table) stands fully on it')
+    if p23 and t16:
+        dy = (t16.mx[1] + 0.40) - p23.mn[1]
+        if abs(dy) > 0.003: _try_move(S, p23, Vector((0, dy, 0)), 'slid out to 40 cm off the coffee-table rim (on its axis)')
+    # (brass tray #18 stays: the sofa's free arm is the Living -> Bed 3 door approach, measured 0.75 m clear with it there)
+    # Lows. Deck Plant #160: turned so its foliage keeps >= 5 cm off the living slider glazing
+    p160 = I('Deck & Terrace Garden – Plant #160'); sl = [o for o in S.doors if o.name.endswith('Sliding door Living – Deck & Terrace Garden')]
+    if p160 and sl:
+        best = None
+        for deg in (0, 45, 90, 135, 180, 225, 270, 315):
+            if deg: _turn(S, p160, math.radians(45))
+            cl = _xy_clear(p160, sl[0], zmax=3.0)
+            if best is None or cl > best[0] + 0.005: best = (cl, deg)
+        _turn(S, p160, math.radians(45))            # back to 0 after the full turn
+        if best[1]: _turn(S, p160, math.radians(best[1]))
+        S.rec(p160, action=f'turned {best[1]} deg: leaves {best[0] * 100:.1f} cm off the slider frame/glass (plan)')
+        if best[0] < 0.05:
+            d = Vector(((p160.mn[0] + p160.mx[0]) / 2 - (sl[0].mn[0] + sl[0].mx[0]) / 2, (p160.mn[1] + p160.mx[1]) / 2 - (sl[0].mn[1] + sl[0].mx[1]) / 2, 0))
+            d = d.normalized() * (0.05 - best[0] + 0.005); _try_move(S, p160, d, 'stepped out so the leaves stay 5 cm off the glazing')
+
+
+def round5_post(S):
+    """after the support pass: deck urn #161 sunk 4 mm into the grass (contact, no pasted-on look)"""
+    p = S.by_name.get('Deck & Terrace Garden – Plant #161')
+    if p and not p.root.get('v8_settle_sunk'):
+        S.move(p, Vector((0, 0, -0.004)), 'sunk 4 mm into the grass bed (contact)'); p.root['v8_settle_sunk'] = 1
+
+
 def _rug_under_bed(S, rug, bed, stands, cover=0.68, gap=0.03):
     """orientation-aware (v8_wallfix may re-lay the room): head = the bed end nearer the nightstands. The rug runs under >= 2/3 of the
     bed from the foot, and stops >= 3 cm short of the nightstands so their legs stay off it."""
@@ -1096,6 +1294,7 @@ def apply(log=print, report_path=None):
     for label, fn in (('review fixes', targeted), ('walls', Scene.pass_walls), ('overlap', Scene.pass_overlap), ('walls (2nd, after nudges)', Scene.pass_walls),
                       ('support', Scene.pass_support), ('static check', Scene.check_static), ('door check', Scene.check_doors), ('doorway check', Scene.check_doorways)):
         _safe(label, fn, S); LOG(f'v8 settle: {label} done', round(time.time() - t0, 1))
+        if label == 'support': _safe('round5 post-support', round5_post, S)
     for it in S.items:
         r = S.rec(it)
         r['moved'] = [round(it.moved.x, 4), round(it.moved.y, 4), round(it.moved.z, 4)]; r['dist'] = round(it.moved.length, 4)
@@ -1103,7 +1302,7 @@ def apply(log=print, report_path=None):
     moved = sorted([r for r in S.log.values() if r.get('dist', 0) > 0 or any('carried' in a['action'] for a in r['actions'] if r['kind'] == 'light')],
                    key=lambda r: -r.get('dist', 0))
     rep = {'pkg': 'v8_settle', 'objects_checked': len(S.items), 'moved': [r['name'] for r in moved], 'hidden': S.hidden, 'removed': S.removed, 'created': S.created, 'errors': ERRORS,
-           'objects': sorted(S.log.values(), key=lambda r: (-r.get('dist', 0), r['name'])), 'overlap_pairs': S.pairs, 'doorway_blockers': S.doorways,
+           'objects': sorted(S.log.values(), key=lambda r: (-r.get('dist', 0), r['name'])), 'overlap_pairs': S.pairs, 'doorway_blockers': S.doorways, 'doorway_blockers_external': getattr(S, 'doorways_ext', []),
            'thresholds': {'float_gap': [EPS_FLOAT, MAX_DROP], 'sink': [EPS_FLOAT, MAX_SINK], 'wall': [WALL_MIN, WALL_MAX], 'clearance': CLEAR,
                           'overlap_min': OVL_MIN, 'nudge_max': NUDGE_MAX}}
     LOG(f'v8 settle: moved {len(moved)} objects in {time.time() - t0:.1f}s')

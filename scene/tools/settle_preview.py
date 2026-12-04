@@ -3,6 +3,7 @@
     python3 settle_preview.py cams   <after.blend> <cams.json> name[,name..] ...   # pick 2 camera views per target (unobstructed, low, sees the base)
     python3 settle_preview.py render <any.blend> <cams.json> <out_dir> <tag> [spp]  # render every camera -> <out_dir>/<cam>_<tag>.jpg
 """
+import re
 import bpy, sys, json, math, os
 from mathutils import Vector
 
@@ -85,6 +86,11 @@ def render(cams, out, tag, spp):
     # surfaces, 5000 K (+ up to 0.5 EV when dim) where daylight does. 'wb'/'ev' per camera come from `classify` (measured, not guessed).
     sc.view_settings.use_white_balance = True
     ev0 = sc.view_settings.exposure
+    # PREVIEW CHAIN ONLY (coordinator r4 item 6b): the interim v8_wallfix walk-in dressing-mirror set stands in the master-bath door
+    # approach; v8_master_walkin_a2 (later in the shipped chain) replaces it. Hidden here for the previews, never in the module.
+    for o in bpy.data.objects:
+        if re.match(r'^v8_wallfix Master Walk-in – (dressing mirror|mirror sconce 1)', o.name) and not o.hide_render:
+            o.hide_render = True; print('preview-only hide:', o.name, flush=True)
     cam = bpy.data.objects.get('Camera')
     for k in cams:
         sc.view_settings.white_balance_temperature = k.get('wb', 5000); sc.view_settings.exposure = ev0 + k.get('ev', 0.0)

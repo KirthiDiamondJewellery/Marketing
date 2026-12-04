@@ -15,7 +15,9 @@
   "Bedroom 1 \u2013 Plant #85",
   "Bedroom 2 \u2013 Pouf #102",
   "Maid's Room \u2013 Table #62",
-  "Living \u2013 Plant #22"
+  "Living \u2013 Plant #22",
+  "Bedroom 2 \u2013 Chair #100",
+  "West Balcony \u2013 Pot plant #194"
  ],
  "moved": [
   "Maid's Bathroom \u2013 brass towel shelf",
@@ -26,25 +28,31 @@
   "West Balcony \u2013 Plant #192",
   "Deck & Terrace Garden \u2013 Plant #161",
   "Bedroom 2 \u2013 Rug #94",
+  "Bedroom 3 \u2013 Nightstand #141",
+  "Bedroom 3 \u2013 Nightstand #141 lamp",
+  "Bedroom 3 \u2013 Bed #140",
+  "Bedroom 3 \u2013 Nightstand #142",
+  "Bedroom 3 \u2013 Nightstand #142 lamp",
+  "Family Lounge \u2013 Armchair #133",
   "West Balcony \u2013 Pot plant #195",
+  "Bedroom 3 \u2013 Chair #145",
   "Living \u2013 Pouf #23",
   "Deck & Terrace Garden \u2013 Plant #160",
   "Master Bedroom \u2013 Jaipur rug",
+  "West Balcony \u2013 Plant #191",
   "Family Lounge \u2013 Plant #136",
   "Deck & Terrace Garden \u2013 Lantern #165",
   "Maid's Room \u2013 Bed #61",
+  "Bedroom 2 \u2013 Table #99",
+  "Bedroom 2 \u2013 Table lamp #101",
   "Bedroom 1 \u2013 Nightstand #78",
   "Bedroom 1 \u2013 Nightstand #78 lamp",
   "Bedroom 1 \u2013 Nightstand #79",
   "Bedroom 1 \u2013 Nightstand #79 lamp",
-  "Bedroom 3 \u2013 Nightstand #142",
-  "Bedroom 3 \u2013 Nightstand #142 lamp",
-  "Bedroom 2 \u2013 Nightstand #96",
-  "Bedroom 2 \u2013 Nightstand #96 lamp",
   "Bedroom 2 \u2013 Nightstand #97",
   "Bedroom 2 \u2013 Nightstand #97 lamp",
-  "Bedroom 3 \u2013 Nightstand #141",
-  "Bedroom 3 \u2013 Nightstand #141 lamp",
+  "Bedroom 2 \u2013 Nightstand #96",
+  "Bedroom 2 \u2013 Nightstand #96 lamp",
   "Dining \u2013 Chair #33",
   "Dining \u2013 Chair #34",
   "Deck & Terrace Garden \u2013 Pot plant #183",
@@ -54,7 +62,6 @@
   "Deck & Terrace Garden \u2013 Tree #170 planter",
   "Deck & Terrace Garden \u2013 Tulsi planter #171",
   "West Balcony \u2013 Plant #190",
-  "West Balcony \u2013 Plant #191",
   "Deck & Terrace Garden \u2013 Pot plant #166",
   "Deck & Terrace Garden \u2013 Pot plant #167",
   "West Balcony \u2013 Pot plant #193",
@@ -89,11 +96,12 @@
   "Living \u2013 Round table #16",
   "Living \u2013 Urli #17",
   "Lamp 14",
-  "Lamp 15",
-  "Lamp 19",
-  "Lamp 20",
   "Lamp 29",
-  "Lamp 30"
+  "Lamp 30",
+  "Lamp 21",
+  "Lamp 20",
+  "Lamp 15",
+  "Lamp 19"
  ],
  "open_issues_logged": [
   {
@@ -139,30 +147,7 @@
    ]
   }
  ],
- "doorway_blockers": [
-  {
-   "door": "v8_wallfix Door Maid's Room \u2013 Utility / Drying",
-   "side": "a",
-   "opening_m": 0.663,
-   "clear_m": 0.122,
-   "pieces": [
-    "Utility / Drying \u2013 Decor"
-   ]
-  },
-  {
-   "door": "v8_wallfix Door Master Bath \u2013 Master Bed",
-   "side": "b",
-   "opening_m": 0.8,
-   "clear_m": 0.0,
-   "pieces": [
-    "v8_wallfix Master Walk-in \u2013 dressing mirror frame",
-    "v8_wallfix Master Walk-in \u2013 dressing mirror glass",
-    "v8_wallfix Master Walk-in \u2013 dressing mirror rail",
-    "v8_wallfix Master Walk-in \u2013 mirror sconce 1",
-    "v8_wallfix Master Walk-in \u2013 teak skirting"
-   ]
-  }
- ],
+ "doorway_blockers": [],
  "note": "Moves are computed from geometry at run time, so on a blend other v7/v8 mods have changed the list will differ. v8_settle_report.json lists every object checked with its action and distance. A second run on the output moves 0 objects.",
  "rotated": [
   {
@@ -243,5 +228,21 @@
   ]
  },
  "errors": [],
- "chain": "report from v5 -> v8_wallfix (apartment-13c @c56cdeb) -> v8_settle; also runs on bare v5 (opening lookups fall back to the v8_wallfix names)"
+ "chain": "report from v5 -> v8_wallfix (apartment-13c @c56cdeb) -> v8_settle; also runs on bare v5 (opening lookups fall back to the v8_wallfix names)",
+ "doorway_blockers_external": [
+  {
+   "door": "v8_wallfix Door Master Bath \u2013 Master Bed",
+   "side": "b",
+   "opening_m": 0.8,
+   "clear_m": 0.0,
+   "pieces": [
+    "v8_wallfix Master Walk-in \u2013 dressing mirror frame",
+    "v8_wallfix Master Walk-in \u2013 dressing mirror glass",
+    "v8_wallfix Master Walk-in \u2013 dressing mirror rail",
+    "v8_wallfix Master Walk-in \u2013 mirror sconce 1",
+    "v8_wallfix Master Walk-in \u2013 teak skirting"
+   ]
+  }
+ ],
+ "fringe_generator": "v2: knotted bundles of 2-3 cotton strands (~4 mm), 5-7 cm +-1.2 cm, yaw +-10 deg, last 2/3 flat at floor +1 mm, #e6dcc6 +- value, darker root; material \"v8_settle fringe cotton\" (base = Col, roughness 0.85, sheen 0.4)"
 }
