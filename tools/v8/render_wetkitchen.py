@@ -47,7 +47,7 @@ TEAKMIN = {'wet_kitchen_b': 12.0, 'walkin_pantry': 12.0}   # r5 review: lit util
 HERO = {'wet_kitchen_a': [('sage', (420, 700), 85, 110)], 'wet_kitchen_b': [('sage', (640, 120), 85, 110)], 'pantry': [('sage', (1150, 400), 85, 110)],
         'walkin_pantry': [('sage', (410, 600), 85, 110)], 'kitchen_arch_from_dining': [('teal', (1250, 350), 165, 185)],
         'passage_arch_from_lounge': [('teal', (300, 300), 165, 185)]}       # STYLE 5db0a49 + ee9ea2a: hero colours on hue
-FIXED = {k: 3000.0 for k in ('wet_kitchen_a', 'wet_kitchen_b', 'pantry', 'walkin_pantry', 'kitchen_arch_from_dining', 'passage_arch_from_lounge')}   # coordinator r5: every view at 3000 K (STYLE 20a7bfd)
+FIXED = {k: 3000.0 for k in ('wet_kitchen_a', 'wet_kitchen_b', 'pantry', 'walkin_pantry')}   # STYLE 20a7bfd: sage-kitchen views at 3000 K; 04/05 (dining / lounge) take the STYLE 5db0a49+ee9ea2a ladder
 def _hue(px): return colorsys.rgb_to_hsv(*(v / 255 for v in px))[0] * 360
 from PIL import Image
 def _px(path, xy, rx=7):
