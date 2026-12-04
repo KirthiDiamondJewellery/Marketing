@@ -52,6 +52,31 @@
    "why": "#16 replaced by a 0.32 m deep teak writing desk (0.9 m walkway along the bed foot)"
   },
   {
+   "name": "Bedroom 3 – Table lamp #146",
+   "parts": [
+    "Bedroom 3 – Table lamp #146 base",
+    "Bedroom 3 – Table lamp #146 bulb",
+    "Bedroom 3 – Table lamp #146 shade",
+    "Bedroom 3 – Table lamp #146 stem"
+   ],
+   "why": "desk removed in the re-plan"
+  },
+  {
+   "name": "Bedroom 3 – Chair #145",
+   "parts": [
+    "Bedroom 3 – Chair #145_seat",
+    "Bedroom 3 – Chair #145_wood"
+   ],
+   "why": "desk removed in the re-plan"
+  },
+  {
+   "name": "Bedroom 3 – Table #144",
+   "parts": [
+    "Bedroom 3 – Table #144 mesh"
+   ],
+   "why": "desk removed: the wardrobe takes the north alcove and the 0.9 m paths leave no wall for it"
+  },
+  {
    "name": "Master Balcony – Plant #216",
    "parts": [
     "potted_plant_01_leaves.016",
@@ -145,24 +170,6 @@
    "why": "onto the west end of the new desk (shade 1.5 cm off the wall)"
   },
   {
-   "name": "Bedroom 3 – Nightstand #141",
-   "delta": [
-    0.0,
-    0.0,
-    -0.05
-   ],
-   "why": "#40 floating"
-  },
-  {
-   "name": "Bedroom 3 – Nightstand #141 lamp",
-   "delta": [
-    0.0,
-    0.0,
-    -0.05
-   ],
-   "why": "#40 floating"
-  },
-  {
    "name": "Bedroom 3 – Nightstand #142",
    "delta": [
     0.0,
@@ -181,6 +188,24 @@
    "why": "#40 floating"
   },
   {
+   "name": "Bedroom 3 – Nightstand #141",
+   "delta": [
+    0.0,
+    0.0,
+    -0.05
+   ],
+   "why": "#40 floating"
+  },
+  {
+   "name": "Bedroom 3 – Nightstand #141 lamp",
+   "delta": [
+    0.0,
+    0.0,
+    -0.05
+   ],
+   "why": "#40 floating"
+  },
+  {
    "name": "Bedroom 3 – Plant #147",
    "delta": [
     -2.13,
@@ -188,6 +213,77 @@
     0.0
    ],
    "why": "#17 out of the open half of the balcony slider, into the corner west of the curtain rod"
+  },
+  {
+   "name": "Bedroom 3 – Wardrobe #143",
+   "delta": "rotated +90 deg about z and moved",
+   "why": "Bed 3 re-plan: built into the M10 north alcove, facing south",
+   "final_bounds": [
+    [
+     7.392,
+     3.686,
+     0.0
+    ],
+    [
+     9.542,
+     4.306,
+     2.35
+    ]
+   ]
+  },
+  {
+   "name": "Bedroom 3 – Bed #140",
+   "delta": [
+    0.172,
+    -0.007,
+    0.0
+   ],
+   "why": "Bed 3 re-plan: headboard on the M11 pier face, 0.92 m from the foot to the E wall"
+  },
+  {
+   "name": "Bedroom 3 – Rug #139",
+   "delta": [
+    -0.401,
+    -0.007,
+    0.0
+   ],
+   "why": "rug turned with the bed, under its lower two-thirds"
+  },
+  {
+   "name": "Bedroom 3 – Nightstand #142",
+   "delta": [
+    0.175,
+    -0.074,
+    0.0
+   ],
+   "why": "S nightstand beside the re-planned bed head"
+  },
+  {
+   "name": "Bedroom 3 – Nightstand #142 lamp",
+   "delta": [
+    0.175,
+    -0.074,
+    0.0
+   ],
+   "why": "S nightstand beside the re-planned bed head"
+  },
+  {
+   "name": "Bedroom 3 – Nightstand #141",
+   "delta": [
+    0.175,
+    0.061,
+    0.0
+   ],
+   "why": "N nightstand beside the re-planned bed head"
+  },
+  {
+   "name": "Bedroom 3 – Nightstand #141 lamp",
+   "delta": [
+    0.175,
+    0.061,
+    0.0
+   ],
+   "why": "N nightstand beside the re-planned bed head"
   },
   {
    "name": "Maid's Bathroom – WC #64",
@@ -252,12 +348,16 @@
    "why": "styling: one framed warm abstract over the desk, teak frame"
   },
   {
-   "name": "material v8_rooms chair teak",
-   "why": "copy of seat_wood_c7a274"
+   "name": "v8_rooms Bedroom 3 headboard panel",
+   "why": "low teak panel filling the 19 cm recess behind the bed head (y 0.94-2.65, h 1.10); flush with the pier face"
   },
   {
-   "name": "v8_rooms Bedroom 3 desk art",
-   "why": "styling: one framed botanical over the desk (bare wall)"
+   "name": "v8_rooms Bedroom 3 headboard panel cap",
+   "why": "teak cap on the headboard panel (2 cm proud of the pier line)"
+  },
+  {
+   "name": "v8_rooms Bedroom 3 art",
+   "why": "styling: framed areca-frond botanical (antique-brass frame) on the E wall facing the bed"
   },
   {
    "name": "material v8_rooms antique bronze rail",
@@ -280,8 +380,8 @@
    "why": "copy of soft_cotton_b45a36"
   },
   {
-   "name": "material v8_rooms seat linen rani",
-   "why": "copy of seat_linen_8f9c7c"
+   "name": "material v8_rooms shade rani linen",
+   "why": "copy of Lamp shade #f2eadb"
   }
  ],
  "modified": [
@@ -296,14 +396,14 @@
    "why": "#19 0.9 m walkways"
   },
   {
-   "name": "Bedroom 3 – Table #144",
-   "change": "material cg_wood_c7a274_oak_veneer_01 -> v8_rooms desk teak",
-   "why": "#45 desk teak, not blonde oak"
+   "name": "Bedroom 3 – Wardrobe #143",
+   "change": "length 2.239 -> 2.150 m (four modules, 9 mm scribe each side)",
+   "why": "built into the M10 alcove"
   },
   {
-   "name": "Bedroom 3 – Chair #145",
-   "change": "material seat_wood_c7a274 -> v8_rooms chair teak",
-   "why": "#45 desk chair teak, not blonde oak"
+   "name": "Bedroom 3 – Bed #140",
+   "change": "frame width 1.867 -> 1.750 m (queen)",
+   "why": "Bed 3 re-plan"
   },
   {
    "name": "Balustrade Master Balcony glass and rail",
@@ -386,14 +486,20 @@
    "why": "client colour story: clash with the teal/mustard paisley"
   },
   {
-   "name": "Bedroom 3 – Chair #145",
-   "change": "material seat_linen_8f9c7c -> v8_rooms seat linen rani",
-   "why": "rani pink seat repeats the bedspread"
+   "name": "Bedroom 3 – Nightstand #141 lamp",
+   "change": "material Lamp shade #f2eadb -> v8_rooms shade rani linen",
+   "why": "rani pink linen shades repeat the bedspread (teal ceramic bases stay)"
+  },
+  {
+   "name": "Bedroom 3 – Nightstand #142 lamp",
+   "change": "material Lamp shade #f2eadb -> v8_rooms shade rani linen",
+   "why": "rani pink linen shades repeat the bedspread (teal ceramic bases stay)"
   }
  ],
  "skipped": [],
  "notes": [
   "Bedroom 2: bed x -6.863..-5.113; path to the west curtains 0.900 m; clear in front of the wardrobe 0.757 m",
+  "Bedroom 3: bed x 6.431..8.633 y 0.430..2.180; foot -> E wall 0.918; wardrobe front y 3.686 (clear to the north nightstand 1.052)",
   "master: v8_wallfix present -> door D, Plant #122, nightstands and curtains #123 are left to its master re-plan",
   "packed generated image art_botanical_s1_a069_v1.png",
   "packed generated image art_miniature_s0_a066_v1.png",
@@ -423,20 +529,20 @@
   },
   {
    "name": "Bedroom 3 – Wardrobe #143",
-   "moved": false,
+   "moved": true,
    "root_location": [
-    9.23,
-    2.699,
+    8.467,
+    4.005,
     0.0
    ],
    "bounds_min": [
-    8.911,
-    1.579,
+    7.392,
+    3.686,
     0.0
    ],
    "bounds_max": [
-    9.531,
-    3.819,
+    9.542,
+    4.306,
     2.35
    ]
   }

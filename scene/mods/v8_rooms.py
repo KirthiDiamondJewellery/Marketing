@@ -298,24 +298,88 @@ def wood_swaps(desk, chair, room):
 
 # ---------------------------------------------------------------- Bedroom 3  (#17, #40, #45)
 def bedroom3():
-    for n in ('Bedroom 3 – Nightstand #141', 'Bedroom 3 – Nightstand #142'):
-        o = need(n, '#40')
-        if o: drop_to_floor(o, (get(n + ' lamp'),))
+    """Re-plan on the corrected walls (WD-04 M10-M13, coordinator-approved option E):
+    wardrobe -> built into the new M10 north alcove (x 7.383-9.551, back on y 4.3075, 9 mm scribes), turned to face south;
+    bed (queen) -> headboard on the M11 pier face (x 6.411), x 6.43-8.63, y 0.43-2.18; a low teak panel fills the 19 cm recess behind its
+    north half (bath wall at x 6.221) so the bed face is continuous and the paisley wall shows above; nightstands 0.45 m both sides;
+    desk, desk chair and desk lamp removed (no room for one without losing the 0.9 m paths); the botanical hangs on the E wall by the bed foot.
+    Checks: foot -> E wall 0.92 m (path to the FD1A open half x 8.666-9.551), entry strip -> room >= 0.9 m, 0.75 m clear in front of the
+    wardrobe, no headboard on glass. Falls back to a minimal fix (nightstands, plant) when the bed or wardrobe is missing."""
+    bed = need('Bedroom 3 – Bed #140', 'bed 3 re-plan'); wr = need('Bedroom 3 – Wardrobe #143', 'bed 3 re-plan')
+    ns = [get('Bedroom 3 – Nightstand #142'), get('Bedroom 3 – Nightstand #141')]     # south, north
+    nl = [get('Bedroom 3 – Nightstand #142 lamp'), get('Bedroom 3 – Nightstand #141 lamp')]
+    for o, l in zip(ns, nl):
+        if o: drop_to_floor(o, (l,))
     pl = need('Bedroom 3 – Plant #147', '#17')
     if pl:
         lo, hi = fb(pl); c = (lo + hi) / 2
         move(pl, (7.14 - c.x, -0.05 - c.y, 0), '#17 out of the open half of the balcony slider, into the corner west of the curtain rod')
-    tb = get('Bedroom 3 – Table #144')
-    wood_swaps(tb, get('Bedroom 3 – Chair #145'), 'Bedroom 3')
-    if tb and not get(P + 'Bedroom 3 desk art'):
+    if not (bed and wr): return
+    # --- desk, chair, lamp go
+    for n, w in (('Bedroom 3 – Table lamp #146', 'desk removed in the re-plan'), ('Bedroom 3 – Chair #145', 'desk removed in the re-plan'),
+                 ('Bedroom 3 – Table #144', 'desk removed: the wardrobe takes the north alcove and the 0.9 m paths leave no wall for it')):
+        o = get(n)
+        if o: delete(o, w)
+    # --- wardrobe into the alcove, facing south (front was -x; +90 deg about z turns it to -y)
+    AX0, AX1, AY = 7.383, 9.551, 4.3075; SCRIBE = 0.009
+    lo, hi = fb(wr); c = (lo + hi) / 2
+    wr.matrix_world = Matrix.Translation((c.x, c.y, 0)) @ Matrix.Rotation(math.pi / 2, 4, 'Z') @ Matrix.Translation((-c.x, -c.y, 0)) @ wr.matrix_world; upd()
+    lo, hi = fb(wr); L = hi.x - lo.x; W = (AX1 - AX0) - 2 * SCRIBE
+    if L > W:
+        k = W / L; cx = (lo.x + hi.x) / 2
+        wr.matrix_world = Matrix.Translation((cx, 0, 0)) @ Matrix.Diagonal((k, 1, 1, 1)) @ Matrix.Translation((-cx, 0, 0)) @ wr.matrix_world; upd()
+        R['modified'].append({'name': wr.name, 'change': f'length {L:.3f} -> {W:.3f} m (four modules, 9 mm scribe each side)', 'why': 'built into the M10 alcove'})
+        lo, hi = fb(wr)
+    d = Vector((AX0 + SCRIBE - lo.x, (AY - 0.002) - hi.y, 0))
+    wr.matrix_world = Matrix.Translation(d) @ wr.matrix_world; upd(); lo, hi = fb(wr)
+    R['moved'].append({'name': wr.name, 'delta': 'rotated +90 deg about z and moved', 'why': 'Bed 3 re-plan: built into the M10 north alcove, facing south',
+                       'final_bounds': [r3(lo), r3(hi)]})
+    wfront = lo.y
+    # --- bed: queen, head on the pier face
+    BX0, BY0, BW = 6.431, 0.43, 1.75
+    lo, hi = fb(bed); Wb = hi.y - lo.y
+    if Wb > BW + 0.01:
+        cy = (lo.y + hi.y) / 2; k = BW / Wb
+        bed.matrix_world = Matrix.Translation((0, cy, 0)) @ Matrix.Diagonal((1, k, 1, 1)) @ Matrix.Translation((0, -cy, 0)) @ bed.matrix_world; upd()
+        R['modified'].append({'name': bed.name, 'change': f'frame width {Wb:.3f} -> {BW:.3f} m (queen)', 'why': 'Bed 3 re-plan'}); lo, hi = fb(bed)
+    move(bed, (BX0 - lo.x, BY0 - lo.y, 0), 'Bed 3 re-plan: headboard on the M11 pier face, 0.92 m from the foot to the E wall')
+    blo, bhi = fb(bed)
+    rug = get('Bedroom 3 – Rug #139')
+    if rug:                                                                    # rug turned with the bed, under its lower two-thirds
+        lo, hi = fb(rug); c = (lo + hi) / 2
+        rug.matrix_world = Matrix.Translation((c.x, c.y, 0)) @ Matrix.Rotation(math.pi / 2, 4, 'Z') @ Matrix.Translation((-c.x, -c.y, 0)) @ rug.matrix_world; upd()
+        lo, hi = fb(rug); c = (lo + hi) / 2
+        move(rug, ((blo.x + (bhi.x - blo.x) * 0.62) - c.x, (blo.y + bhi.y) / 2 - c.y, 0), 'rug turned with the bed, under its lower two-thirds')
+    for o, l, side in zip(ns, nl, ('S', 'N')):
+        if not o: continue
+        lo, hi = fb(o); ty = (blo.y - 0.03 - hi.y) if side == 'S' else (bhi.y + 0.03 - lo.y)
+        for q in (o, l):
+            if q: move(q, (blo.x + 0.01 - lo.x, ty, 0), f'{side} nightstand beside the re-planned bed head')
+    # --- low teak panel in the recess behind the bed's north half (bath wall x 6.221 behind the pier line x 6.411)
+    pier_x = 6.411
+    rd = wall_dist((pier_x - 0.01, 1.8, 0.6), (-1, 0, 0))                       # actual face behind the recess (paisley panel is 37.5 mm proud)
+    recess_x = pier_x - 0.01 - rd if rd and rd < 0.4 else 6.221
+    nlo, nhi = fb(ns[1]) if ns[1] else (blo, bhi)
+    y0, y1 = 0.943, max(bhi.y, nhi.y) + 0.02                                  # pier ends at y 0.94
+    hz = min(1.10, bhi.z)
+    teak = bpy.data.materials.get('cg_wood_8a5a33_teak_veneer')
+    pn = _teak_box(P + 'Bedroom 3 headboard panel', (pier_x - recess_x - 0.004, y1 - y0, hz), ((pier_x + recess_x) / 2 + 0.001, (y0 + y1) / 2, hz / 2), teak)
+    created(pn, f'low teak panel filling the 19 cm recess behind the bed head (y {y0:.2f}-{y1:.2f}, h {hz:.2f}); flush with the pier face')
+    cap = _teak_box(P + 'Bedroom 3 headboard panel cap', (pier_x - recess_x + 0.016, y1 - y0 + 0.01, 0.03), ((pier_x + recess_x) / 2 + 0.01, (y0 + y1) / 2 + 0.005, hz + 0.0155), teak)
+    created(cap, 'teak cap on the headboard panel (2 cm proud of the pier line)')
+    # --- botanical on the E wall beside the bed foot (out of the paths)
+    if not get(P + 'Bedroom 3 art'):
         try:
             import decor
-            dlo, dhi = fb(tb); nw = wall_dist(((dlo.x + dhi.x) / 2, dlo.y, 1.6), (0, 1, 0))
-            if nw:
-                art = decor.make_art(P + 'Bedroom 3 desk art', 0.52, 0.70, 'botanical', 'brass', 1)   # areca frond, slim antique-brass frame
-                art.matrix_world = Matrix.Translation(((dlo.x + dhi.x) / 2 + 0.08, dlo.y + nw - 0.002, 1.60)); upd()
-                created(art, 'styling: one framed botanical over the desk (bare wall)')
+            ew = wall_dist((bhi.x + 0.3, (blo.y + bhi.y) / 2, 1.5), (1, 0, 0))
+            if ew:
+                art = decor.make_art(P + 'Bedroom 3 art', 0.52, 0.70, 'botanical', 'brass', 1)
+                art.matrix_world = Matrix.Translation((bhi.x + 0.3 + ew - 0.002, (blo.y + bhi.y) / 2, 1.50)) @ Matrix.Rotation(-math.pi / 2, 4, 'Z'); upd()
+                created(art, 'styling: framed areca-frond botanical (antique-brass frame) on the E wall facing the bed')
         except Exception as e: R['skipped'].append(f'Bedroom 3 art: {e!r}')
+    R['notes'].append(f'Bedroom 3: bed x {blo.x:.3f}..{bhi.x:.3f} y {blo.y:.3f}..{bhi.y:.3f}; foot -> E wall {9.551 - bhi.x:.3f}; wardrobe front y {wfront:.3f} '
+                      f'(clear to the north nightstand {wfront - (fb(ns[1])[1].y if ns[1] else bhi.y):.3f})')
+    bpy.context.scene['v8_rooms_bed3_replanned'] = 1
 
 
 # ---------------------------------------------------------------- Master  (#7, #21, #36, #40)
@@ -505,10 +569,19 @@ def colour_story():
         if rgb: rgb.outputs[0].default_value = (*_lin(SAFFRON), 1)
         swap_mat(st, 'seat_cane', nw, 'no new cane (client): woven niwar cotton-tape seat in saffron')
     # Bedroom 3 - teal / mustard / rani pink. Its one print is the existing paisley feature wall, so no printed furniture here.
-    #   teal: wall ground, ceramic lamps, throw | mustard: paisleys, cushions, brass | rani pink: bedspread, desk-chair seat
+    #   teal: wall ground, ceramic lamp bases, throw | mustard: paisleys, cushions, brass | rani pink: bedspread, both lamp shades
     if get('Bedroom 3 – Bed #140'):
         _set_mix_b('Bedroom 3 – Bed #140 cover', RANI, 1.9)
         R['modified'].append({'name': 'Bedroom 3 – Bed #140', 'change': 'bedspread cream -> rani pink cotton (turn-down stays ivory)', 'why': 'client colour story: clash with the teal/mustard paisley'})
+    pm = bpy.data.materials.get(P + 'shade rani linen')
+    if not pm and bpy.data.materials.get('Lamp shade #f2eadb'):
+        pm = copy_mat('Lamp shade #f2eadb', P + 'shade rani linen')
+        for n in pm.node_tree.nodes:
+            if n.type == 'BSDF_DIFFUSE': n.inputs['Color'].default_value = (*_lin('#c94a7f'), 1)
+            if n.type == 'BSDF_TRANSLUCENT': n.inputs['Color'].default_value = (*_lin('#f0a2c0'), 1)
+    for n in ('Bedroom 3 – Nightstand #141 lamp', 'Bedroom 3 – Nightstand #142 lamp'):
+        o = get(n)
+        if o and pm: swap_mat(o, 'Lamp shade #f2eadb', pm, 'rani pink linen shades repeat the bedspread (teal ceramic bases stay)')
     ch = get('Bedroom 3 – Chair #145')
     if ch:
         m = copy_mat('seat_linen_8f9c7c', P + 'seat linen rani')
