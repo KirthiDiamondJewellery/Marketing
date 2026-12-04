@@ -47,6 +47,7 @@ TEAKMIN = {'wet_kitchen_b': 12.0, 'walkin_pantry': 12.0}   # r5 review: lit util
 HERO = {'wet_kitchen_a': [('sage', (300, 740), 85, 110)], 'wet_kitchen_b': [('sage', (640, 120), 85, 110)], 'pantry': [('sage', (1150, 400), 85, 110)],
         'walkin_pantry': [('sage', (410, 600), 85, 110)], 'kitchen_arch_from_dining': [('teal', (1250, 350), 165, 185)],
         'passage_arch_from_lounge': [('teal', (300, 300), 165, 185)]}       # STYLE 5db0a49 + ee9ea2a: hero colours on hue
+FIXED = {'wet_kitchen_a': 3000.0, 'wet_kitchen_b': 3000.0, 'pantry': 3000.0, 'walkin_pantry': 3000.0}   # STYLE 20a7bfd
 def _hue(px): return colorsys.rgb_to_hsv(*(v / 255 for v in px))[0] * 360
 from PIL import Image
 def _px(path, xy, rx=7):
@@ -72,6 +73,8 @@ for n in names:
         if pick is None and base_ok and hero_ok: pick = K_
         if base_ok and base_pick is None: base_pick = K_
     note = '' if pick else ' (no step keeps every hero on hue -> lowest step passing plaster + teak)'
-    pick = pick or base_pick or LADDER[-1]; vs.white_balance_temperature = pick; img.save_render(out, scene=sc)
+    pick = pick or base_pick or LADDER[-1]
+    if n in FIXED: pick, note = FIXED[n], ' (STYLE 20a7bfd: sage-kitchen view fixed at 3000 K)'
+    vs.white_balance_temperature = pick; img.save_render(out, scene=sc)
     for K_, nw, rb, sg, th, hs in rows: print('GRADE %-26s %6.0f K  plaster #%02x%02x%02x R-B %+4d   feature #%02x%02x%02x  teak h %s  %s %s' % (n, K_, *nw, rb, *sg, '%.1f' % th if th is not None else '-', '  '.join('%s h%.1f' % (l, h) for l, h, a, b in hs), '<- PICK' + note if K_ == pick else ''), flush=True)
     print('RENDERED', out, 'WB', pick, flush=True)
