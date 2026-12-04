@@ -12,7 +12,7 @@ if c: c.hide_render = False
 try:
     import detglass; detglass.fix_scene_glass()
 except Exception: pass
-sc.render.engine = 'CYCLES'; cy = sc.cycles; cy.device = 'CPU'; cy.samples = 16; cy.use_denoising = True
+sc.render.engine = 'CYCLES'; cy = sc.cycles; cy.device = 'CPU'; cy.samples = 10; cy.use_denoising = True
 sc.render.resolution_x, sc.render.resolution_y, sc.render.resolution_percentage = 320, 200, 100
 sc.render.image_settings.file_format = 'PNG'; sc.render.use_persistent_data = True
 sc.view_settings.use_white_balance = True; sc.view_settings.exposure = 0.0
@@ -21,7 +21,8 @@ from PIL import Image
 cam = sc.camera; res = {}
 def kind(m):
     n = m.name.lower()
-    if n.startswith('plaster') or 'balcony plaster warm' in n or n.startswith('ceiling'): return 'plaster'
+    if n == 'plaster ext' or 'balcony plaster warm' in n: return 'plaster_ext'
+    if n.startswith('plaster') or n.startswith('ceiling'): return 'plaster'
     if 'buta_teal' in n: return 'teal'
     if 'teak' in n: return 'teak'
     return None
@@ -45,7 +46,8 @@ for n in shots:
     for wb in LADDER:
         sc.view_settings.white_balance_temperature = wb; f = f'/tmp/claude-0/s/146363639841/scratchpad/g_{n}_{wb}.png'; sc.render.filepath = f
         bpy.ops.render.render(write_still=True); im = Image.open(f).convert('RGB'); row = {'wb': wb}
-        pl = [im.getpixel(q) for q in mask.get('plaster', [])]
+        pk = 'plaster' if len(mask.get('plaster', [])) >= 200 else 'plaster_ext'      # the room's own plaster; exterior only on balcony views
+        pl = [im.getpixel(q) for q in mask.get(pk, [])]
         pl = [c_ for c_ in pl if max(c_) < 245]; pl.sort(key=sum); lit = pl[len(pl) // 2:]
         row['plaster_rb'] = statistics.median(c_[0] - c_[2] for c_ in lit) if lit else None
         row['plaster_L'] = statistics.median(sum(c_) / 3 for c_ in lit) if lit else None

@@ -23,7 +23,7 @@ SHOTS = {   # name: (eye xy, look-at xy, lens mm, shift_y) - level camera at 1.5
  'maid_room':           ((-5.55,7.70), (-7.5,8.55), 24, -0.18),
  'maid_bath':           ((-5.10,7.85), (-3.9,8.20), 24, -0.20),
  'bed2_wide':           ((-7.45,-2.30), (-4.6,-4.6), 24, 0.04),
- 'west_balcony_frangipani': ((-8.55,4.55), (-8.75,6.7), 24, -0.10),
+ 'west_balcony_frangipani': ((-8.55,3.95), (-8.80,6.7), 22, -0.15),
  'utility_frangipani':  ((-6.60,5.70), (-8.6,6.7), 24, 0.0),
  'kitchen_to_utility':  ((-1.30,6.40), (-8.6,6.75), 32, 0.0),
  'living_curtain_end':  ((2.80,1.30), (4.45,-0.45), 28, 0.15),

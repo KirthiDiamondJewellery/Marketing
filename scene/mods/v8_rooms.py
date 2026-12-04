@@ -1771,6 +1771,101 @@ def r6_fixes():
                           f'clear foot -> desk/stool {min(dlo.y, slo.y) - bhi.y:.3f} m with the stool at rest; a stool drawn out to sit on occupies that zone only while in use')
 
 
+# ---------------------------------------------------------------- round 7 (review r6: changes too subtle / parapet faces missed)
+def _edge_dist_attr(o, name='hem_d'):
+    """per-vertex geodesic distance (m) to the open boundary, as a POINT float attribute (Dijkstra over edges)"""
+    import heapq
+    me = o.data; bm = bmesh.new(); bm.from_mesh(me); bm.verts.ensure_lookup_table()
+    D = [1e9] * len(bm.verts); h = []
+    for e in bm.edges:
+        if e.is_boundary:
+            for v in e.verts:
+                if D[v.index] > 0: D[v.index] = 0.0; heapq.heappush(h, (0.0, v.index))
+    while h:
+        d, i = heapq.heappop(h)
+        if d > D[i] or d > 0.2: continue
+        v = bm.verts[i]
+        for e in v.link_edges:
+            j = e.other_vert(v).index; nd = d + e.calc_length()
+            if nd < D[j]: D[j] = nd; heapq.heappush(h, (nd, j))
+    bm.free()
+    a = me.attributes.get(name) or me.attributes.new(name, 'FLOAT', 'POINT')
+    a.data.foreach_set('value', [min(x, 1.0) for x in D]); return a
+
+
+def r7_fixes():
+    # 1. Bed 2 shams: 27 % crown, 12-15 deg lean, crease displacement; sleeping pillows keep 134 mm loft
+    for side, lean in (('L', 12), ('R', 15)):
+        o = get(P + f'Bedroom 2 sham {side}')
+        if not o or o.get('v8_r7'): continue
+        for v in o.data.vertices: v.co.z *= 0.13 / 0.24                        # crown 0.24 -> 0.13 m on a 0.48 m face (27 %)
+        e = o.matrix_world.to_euler(); loc = o.matrix_world.translation.copy()
+        o.matrix_world = Matrix.Translation(loc) @ Matrix.Rotation(e.z, 4, 'Z') @ Matrix.Rotation(math.radians(lean), 4, 'X') @ Matrix.Rotation(math.pi, 4, 'Z') @ Matrix.Rotation(math.pi / 2, 4, 'X')
+        tx = bpy.data.textures.get(P + 'linen crease') or bpy.data.textures.new(P + 'linen crease', 'CLOUDS'); tx.noise_scale = 0.06
+        dm = o.modifiers.new('crease', 'DISPLACE'); dm.texture = tx; dm.strength = 0.012; dm.mid_level = 0.5; dm.texture_coords = 'LOCAL'
+        o['v8_r7'] = 1; upd()
+        R['modified'].append({'name': o.name, 'change': f'crown 27 %, lean {lean} deg, crease displacement 12 mm', 'why': 'review r6 M1'})
+    for side in ('L', 'R'):                                                    # stitched groove: flange line reads as a seam
+        o = get(P + f'Bedroom 2 sham {side}')
+        if o and not o.get('v8_groove'):
+            for v in o.data.vertices:
+                x, y = v.co.x, v.co.y
+                if abs(abs(x) - 0.28) < 0.012 and -0.01 < y < 0.49 or abs(y - 0.0) < 0.012 or abs(y - 0.48) < 0.012: v.co.z *= 0.55
+            o['v8_groove'] = 1
+    # 2. Bed 3 spread: hem on EVERY drop/fold edge (geodesic distance to the cloth boundary), visible kantha, deeper rani, softer rib
+    dv3 = get('Bedroom 3 – Bed #140 duvet'); km = bpy.data.materials.get(P + 'rani khadi kantha')
+    if dv3 and km and not km.get('v8_r7'):
+        _edge_dist_attr(dv3)
+        nt, N, L = _nt(km); pr = next(n for n in nt.nodes if n.type == 'BSDF_PRINCIPLED')
+        for n_ in nt.nodes:
+            if n_.type == 'MIX' and n_.blend_type == 'MULTIPLY' and not n_.inputs['A'].links: n_.inputs['A'].default_value = (*_lin('#9d2a5c'), 1)
+            if n_.type == 'BUMP' and abs(n_.inputs['Distance'].default_value - 0.0015) < 1e-6: n_.inputs['Strength'].default_value = 0.12
+            if n_.type == 'TEX_WAVE' and n_.bands_direction == 'Y': n_.inputs['Scale'].default_value = 1.0 / 0.030
+            if n_.type == 'TEX_WAVE' and n_.bands_direction == 'X': n_.inputs['Scale'].default_value = 1.0 / 0.008
+            if n_.type == 'MATH' and n_.operation == 'GREATER_THAN' and abs(n_.inputs[1].default_value - 0.90) < 1e-6: n_.inputs[1].default_value = 0.92
+            if n_.type == 'MIX' and n_.data_type == 'RGBA' and not n_.inputs['B'].links and abs(n_.inputs['B'].default_value[0] - _lin('#dc7ea4')[0]) < 1e-4:
+                n_.inputs['B'].default_value = (*_lin('#e8b4c8'), 1)
+        rr = next((n_ for n_ in nt.nodes if n_.type == 'MAP_RANGE' and abs(n_.inputs['To Min'].default_value - 0.74) < 1e-6), None)
+        if rr: rr.inputs['To Min'].default_value = 0.82; rr.inputs['To Max'].default_value = 0.88
+        # hem: replace the z-threshold with the geodesic attribute (0..35 mm from any edge -> mustard #c9961c)
+        at = N('ShaderNodeAttribute'); at.attribute_name = 'hem_d'; at.attribute_type = 'GEOMETRY'
+        lt = N('ShaderNodeMath'); lt.operation = 'LESS_THAN'; lt.inputs[1].default_value = 0.035; L(at.outputs['Fac'], lt.inputs[0])
+        old = next((n_ for n_ in nt.nodes if n_.type == 'MATH' and n_.operation == 'LESS_THAN' and n_ is not lt and n_.inputs[0].links and n_.inputs[0].links[0].from_node.type == 'SEPXYZ'), None)
+        if old:
+            mx = old.outputs[0].links[0].to_node; L(lt.outputs[0], mx.inputs[0]); mx.inputs['B'].default_value = (*_lin('#c9961c'), 1)
+        km['v8_r7'] = 1
+        R['modified'].append({'name': km.name, 'change': 'hem = geodesic 35 mm band on every cloth edge (drop + fold), #c9961c; kantha 4 mm dashes / 30 mm rows, thread #e8b4c8; ground #9d2a5c; weave bump 0.12; roughness 0.82-0.88', 'why': 'review r6 M2'})
+    # 3. West Balcony parapet + returns: ANY Plaster ext face touching the balcony volume (r6 tested face centres -> 14 faces only)
+    w = get('Walls'); wm = bpy.data.materials.get(P + 'balcony plaster warm')
+    sh = [o for o in bpy.data.objects if o.name.startswith('West Balcony – Shrub') or o.name.startswith('West Balcony – Plant') or o.name == P + 'West Balcony frangipani']
+    if w and wm and sh and not w.get('v8_r7_parapet'):
+        bb_ = [fb(o) for o in sh]; lo = Vector((min(b[0].x for b in bb_), min(b[0].y for b in bb_), 0)); hi = Vector((max(b[1].x for b in bb_), max(b[1].y for b in bb_), 0))   # roots are EMPTYs: hierarchy mesh bounds
+        x0, x1, y0, y1 = lo.x - 0.6, hi.x + 0.6, lo.y - 0.6, hi.y + 0.6
+        si = next(i for i, s in enumerate(w.material_slots) if s.material is wm)
+        ext = {i for i, s in enumerate(w.material_slots) if s.material and s.material.name == 'Plaster ext'}
+        mw = w.matrix_world; vs = w.data.vertices; k = 0
+        for p in w.data.polygons:
+            if p.material_index in ext:
+                pts = [mw @ vs[i].co for i in p.vertices]
+                fx0, fx1 = min(q.x for q in pts), max(q.x for q in pts); fy0, fy1 = min(q.y for q in pts), max(q.y for q in pts)
+                if min(q.z for q in pts) < 1.4 and fx1 >= x0 and fx0 <= x1 and fy1 >= y0 and fy0 <= y1: p.material_index = si; k += 1   # face bounds overlap (long parapet tris)
+        w['v8_r7_parapet'] = 1
+        R['modified'].append({'name': 'Walls', 'change': f'+{k} more West Balcony parapet / return faces -> warm plaster (any vertex inside the balcony volume, below 1.4 m)', 'why': 'review r6 M4'})
+    # 4. pot: clearer ageing (salt bloom up to 70 % on the upper third, damp band darker); floor clumps near the tree potted out
+    m = bpy.data.materials.get(P + 'aged terracotta')
+    if m and not m.get('v8_r7'):
+        for n_ in m.node_tree.nodes:
+            if n_.type == 'MAP_RANGE' and abs(n_.inputs['To Max'].default_value - 0.55) < 1e-6: n_.inputs['To Max'].default_value = 0.7; n_.inputs['From Min'].default_value = 0.72; n_.inputs['From Max'].default_value = 0.95
+            if n_.type == 'MAP_RANGE' and abs(n_.inputs['From Min'].default_value - 0.16) < 1e-6: n_.inputs['From Min'].default_value = 0.22
+        m['v8_r7'] = 1
+    fr = get(P + 'West Balcony frangipani')
+    if fr:
+        flo, fhi = fb(fr)
+        for o in [q for q in bpy.data.objects if q.parent is None and q.name.startswith('West Balcony – Shrub')]:
+            lo, hi = fb(o)
+            if hi.y > flo.y - 1.6 and lo.y < fhi.y + 0.5: delete(o, 'review r6 M3: loose floor clump beside the frangipani removed (pot it or remove it)')
+
+
 # ---------------------------------------------------------------- West Balcony tree  (#13)
 def _bark_mat():
     m = bpy.data.materials.get(P + 'frangipani bark')
@@ -1844,7 +1939,7 @@ def make_frangipani(name, seed=7, height=1.55, pot_r=0.25, pot_h=0.40):
         side = d.orthogonal().normalized(); up = d.cross(side)
         for k in range(5):
             a = 2 * math.pi * k / 5 + rng.uniform(-0.1, 0.1); r = Vector(side * math.cos(a) + up * math.sin(a))
-            tip = c + r * 0.034 + d * 0.012; mid = c + r * 0.018 + d * 0.012 + r.cross(d) * 0.012
+            tip = c + r * 0.05 + d * 0.016; mid = c + r * 0.027 + d * 0.016 + r.cross(d) * 0.018
             vs = [flowers.verts.new(c), flowers.verts.new(mid), flowers.verts.new(tip), flowers.verts.new(c + r * 0.02 - r.cross(d) * 0.006 + d * 0.008)]
             f = flowers.faces.new(vs)
             for l in f.loops: l[ft] = (0.85, 0.55, 0.08, 1) if l.vert is vs[0] else (0.92, 0.88, 0.74, 1)
@@ -1856,7 +1951,7 @@ def make_frangipani(name, seed=7, height=1.55, pot_r=0.25, pot_h=0.40):
         n = rng.choice((3, 4)) if level == 0 else 2
         for i in range(n):
             a = az + (2 * math.pi * i / n if level == 0 else (i - 0.5) * rng.uniform(0.9, 1.4)) + rng.uniform(-0.35, 0.35)
-            spread = (1.0, 0.65)[level] * rng.uniform(0.7, 1.3)
+            spread = (1.7, 0.9)[level] * rng.uniform(0.8, 1.25)
             dd = Vector((math.cos(a) * spread, math.sin(a) * spread, 1)).normalized()
             L = height * (0.17, 0.12)[level] * rng.uniform(0.6, 1.45)
             q, dq = branch(p, dd, L, r, r * 0.82, n=4, bend=0.22)
@@ -1870,16 +1965,16 @@ def make_frangipani(name, seed=7, height=1.55, pot_r=0.25, pot_h=0.40):
             dd = Vector((math.cos(a + s_ * 0.6) * 0.6, math.sin(a + s_ * 0.6) * 0.6, 1)).normalized(); tips.append(branch(q, dd, height * 0.09, 0.02, 0.016, n=3, bend=0.2))
         nodes.append((q, dq, 0.024))
     for q, dq, r in nodes:                                                     # thickened fork nodes
-        tube([q - dq * 0.03, q, q + dq * 0.03], r * 1.35, r * 1.2)
+        tube([q - dq * 0.05, q, q + dq * 0.05], r * 1.12, r * 1.02)
     fl_tips = set(rng.sample(range(len(tips)), min(len(tips), rng.choice((3, 4)))))
     for k, (p, dd) in enumerate(tips):
         nl = rng.randint(12, 17); sc_ = rng.uniform(0.85, 1.15)                # rosettes of long 25-35 cm leaves
         for m in range(nl):
             az = 2 * math.pi * m / nl + rng.uniform(-0.2, 0.2)
-            leaf(p + dd * 0.01, az, math.radians(rng.uniform(15, 65)), sc_ * rng.uniform(0.25, 0.35), sc_ * rng.uniform(0.045, 0.065))
+            leaf(p + dd * 0.01, az, math.radians(rng.uniform(15, 65)), sc_ * rng.uniform(0.25, 0.35), sc_ * rng.uniform(0.032, 0.042))
         if k in fl_tips:
-            for f in range(rng.randint(7, 11)):
-                a = rng.uniform(0, 2 * math.pi); off = Vector((math.cos(a), math.sin(a), 0)) * rng.uniform(0.015, 0.06)
+            for f in range(rng.randint(4, 6)):
+                a = rng.uniform(0, 2 * math.pi); off = Vector((math.cos(a), math.sin(a), 0)) * rng.uniform(0.02, 0.05)
                 flower(p + dd * rng.uniform(0.08, 0.14) + off, (dd + off * 4).normalized())
     objs = []
     for bm, nm, mt in ((bark, 'trunk', _bark_mat()), (leaves, 'leaves', _vc_mat(P + 'frangipani leaf', 0.42, transl=0.4)), (flowers, 'flowers', _vc_mat(P + 'frangipani flower', 0.5, sss=0.15))):
@@ -2010,7 +2105,7 @@ def apply(log=print):
     sc = bpy.context.scene
     if sc.get('v8_rooms_applied'): log('v8_rooms: already applied'); return R
     upd()
-    for step in (soffit_leftovers, bedroom2, bedroom3, master, maid, maid_almirah, maid_finish, balcony_tree, curtains, colour_story, bedroom2_r2, bedroom3_r2, maid_r2, curtain_rings_tidy, bedroom2_r3, bedroom3_r3, maid_r3, balustrade_r3, curtain_rods_r3, no_cane_r4, r4_fixes, r5_fixes, r6_fixes):
+    for step in (soffit_leftovers, bedroom2, bedroom3, master, maid, maid_almirah, maid_finish, balcony_tree, curtains, colour_story, bedroom2_r2, bedroom3_r2, maid_r2, curtain_rings_tidy, bedroom2_r3, bedroom3_r3, maid_r3, balustrade_r3, curtain_rods_r3, no_cane_r4, r4_fixes, r5_fixes, r6_fixes, r7_fixes):
         try: step()
         except Exception as e:
             import traceback; traceback.print_exc(); R['skipped'].append(f'{step.__name__}: ERROR {e!r}')

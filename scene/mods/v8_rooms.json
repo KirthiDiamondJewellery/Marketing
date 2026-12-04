@@ -273,6 +273,41 @@
     "v8_rooms Bedroom 2 writing chair_wood"
    ],
    "why": "review r5 walkway: chair could not tuck under a 0.32 m wall desk (0.448 m left at the footboard)"
+  },
+  {
+   "name": "West Balcony – Shrub #196",
+   "parts": [
+    "fern_02_b.012"
+   ],
+   "why": "review r6 M3: loose floor clump beside the frangipani removed (pot it or remove it)"
+  },
+  {
+   "name": "West Balcony – Shrub #208",
+   "parts": [
+    "fern_02_b.024"
+   ],
+   "why": "review r6 M3: loose floor clump beside the frangipani removed (pot it or remove it)"
+  },
+  {
+   "name": "West Balcony – Shrub #209",
+   "parts": [
+    "fern_02_b.025"
+   ],
+   "why": "review r6 M3: loose floor clump beside the frangipani removed (pot it or remove it)"
+  },
+  {
+   "name": "West Balcony – Shrub #210",
+   "parts": [
+    "fern_02_b.026"
+   ],
+   "why": "review r6 M3: loose floor clump beside the frangipani removed (pot it or remove it)"
+  },
+  {
+   "name": "West Balcony – Shrub #211",
+   "parts": [
+    "fern_02_b.027"
+   ],
+   "why": "review r6 M3: loose floor clump beside the frangipani removed (pot it or remove it)"
   }
  ],
  "moved": [
@@ -531,7 +566,7 @@
    "name": "West Balcony – Shrub #209",
    "delta": [
     0.04,
-    -0.528,
+    -0.491,
     0.0
    ],
    "why": "#13 fern clump clear of the new frangipani pot (and 4 cm off the parapet it clipped)"
@@ -718,7 +753,7 @@
   },
   {
    "name": "v8_rooms West Balcony frangipani",
-   "why": "#13 believable potted frangipani (procedural, terracotta pot, 1.49 m) instead of the cartoon blob tree; not another copy of potted_plant_01"
+   "why": "#13 believable potted frangipani (procedural, terracotta pot, 1.41 m) instead of the cartoon blob tree; not another copy of potted_plant_01"
   },
   {
    "name": "material v8_rooms niwar saffron",
@@ -1455,6 +1490,26 @@
    "name": "v8_rooms shade rani linen",
    "change": "ivory liner (transmitted colour #f2e6cf), matte linen 0.95",
    "why": "review r5 low: pink spill"
+  },
+  {
+   "name": "v8_rooms Bedroom 2 sham L",
+   "change": "crown 27 %, lean 12 deg, crease displacement 12 mm",
+   "why": "review r6 M1"
+  },
+  {
+   "name": "v8_rooms Bedroom 2 sham R",
+   "change": "crown 27 %, lean 15 deg, crease displacement 12 mm",
+   "why": "review r6 M1"
+  },
+  {
+   "name": "v8_rooms rani khadi kantha",
+   "change": "hem = geodesic 35 mm band on every cloth edge (drop + fold), #c9961c; kantha 4 mm dashes / 30 mm rows, thread #e8b4c8; ground #9d2a5c; weave bump 0.12; roughness 0.82-0.88",
+   "why": "review r6 M2"
+  },
+  {
+   "name": "Walls",
+   "change": "+113 more West Balcony parapet / return faces -> warm plaster (any vertex inside the balcony volume, below 1.4 m)",
+   "why": "review r6 M4"
   }
  ],
  "skipped": [],
