@@ -14,6 +14,7 @@
   "Living \u2013 Pouf #23",
   "Deck & Terrace Garden \u2013 Plant #160",
   "Master Bedroom \u2013 Plant #122",
+  "Family Lounge \u2013 Plant #136",
   "Deck & Terrace Garden \u2013 Lantern #165",
   "Maid's Room \u2013 Bed #61",
   "Master Bedroom \u2013 Jaipur rug",
@@ -37,6 +38,8 @@
   "Deck & Terrace Garden \u2013 Tree #169 planter",
   "Deck & Terrace Garden \u2013 Tree #170 planter",
   "Deck & Terrace Garden \u2013 Tulsi planter #171",
+  "West Balcony \u2013 Plant #190",
+  "West Balcony \u2013 Plant #191",
   "Deck & Terrace Garden \u2013 Pot plant #166",
   "Deck & Terrace Garden \u2013 Pot plant #167",
   "West Balcony \u2013 Pot plant #193",
@@ -47,8 +50,7 @@
   "Deck & Terrace Garden \u2013 Lantern #163",
   "Deck & Terrace Garden \u2013 Lantern #164",
   "Master Balcony \u2013 Chair #215",
-  "West Balcony \u2013 Plant #190",
-  "West Balcony \u2013 Plant #191",
+  "Foyer \u2013 Plant #9",
   "Bedroom 1 \u2013 Bed #77",
   "Living \u2013 Round table #15",
   "Living \u2013 Round table #18",
@@ -249,6 +251,16 @@
      "dist": 0.7122
     },
     {
+     "action": "pulled 1.1 cm out so no leaf passes a wall face (2 cm clear)",
+     "dx": -0.0111,
+     "dy": 0.0,
+     "dz": 0.0,
+     "dist": 0.0111
+    },
+    {
+     "action": "leaf/pot clearance to the x+ wall face (-8.069): 2.0 cm"
+    },
+    {
      "action": "dropped onto Floor West Balcony (3.0 cm gap)",
      "dx": 0.0,
      "dy": 0.0,
@@ -260,11 +272,11 @@
    "gap": 0.03,
    "sink": 0.0,
    "moved": [
-    0.0,
+    -0.0111,
     -0.7122,
     -0.03
    ],
-   "dist": 0.7128
+   "dist": 0.7129
   },
   {
    "name": "Deck & Terrace Garden \u2013 Plant #161",
@@ -282,6 +294,19 @@
      "dist": 0.66
     },
     {
+     "action": "pulled 0.7 cm out so no leaf passes a wall face (2 cm clear)",
+     "dx": 0.0,
+     "dy": 0.0066,
+     "dz": 0.0,
+     "dist": 0.0066
+    },
+    {
+     "action": "leaf/pot clearance to the x- wall face (1.231): 28.3 cm"
+    },
+    {
+     "action": "leaf/pot clearance to the y- wall face (-5.963): 2.0 cm"
+    },
+    {
      "action": "dropped onto Floor Deck & Terrace Garden (13.1 cm gap)",
      "dx": 0.0,
      "dy": 0.0,
@@ -294,10 +319,10 @@
    "sink": 0.0,
    "moved": [
     0.0,
-    -0.66,
+    -0.6534,
     -0.1306
    ],
-   "dist": 0.6728
+   "dist": 0.6663
   },
   {
    "name": "Bedroom 2 \u2013 Rug #94",
@@ -446,6 +471,16 @@
     },
     {
      "action": "created saucer 35 cm dia under the pot"
+    },
+    {
+     "action": "pulled 0.5 cm out so no leaf passes a wall face (2 cm clear)",
+     "dx": 0.0,
+     "dy": 0.005,
+     "dz": 0.0,
+     "dist": 0.005
+    },
+    {
+     "action": "leaf/pot clearance to the y- wall face (-9.113): 2.0 cm"
     }
    ],
    "support": "Master Bedroom \u2013 Plant #122 saucer (v8_settle)",
@@ -453,10 +488,36 @@
    "sink": 0.0,
    "moved": [
     -0.1231,
-    0.2028,
+    0.2078,
     0.008
    ],
-   "dist": 0.2374
+   "dist": 0.2417
+  },
+  {
+   "name": "Family Lounge \u2013 Plant #136",
+   "kind": "movable",
+   "class": "free-standing",
+   "actions": [
+    {
+     "action": "pulled 13.2 cm out so no leaf passes a wall face (2 cm clear)",
+     "dx": 0.1323,
+     "dy": 0.0,
+     "dz": 0.0,
+     "dist": 0.1323
+    },
+    {
+     "action": "leaf/pot clearance to the x- wall face (-3.444): 2.0 cm"
+    }
+   ],
+   "support": "Floor Family Lounge",
+   "gap": -0.0,
+   "sink": 0.0,
+   "moved": [
+    0.1323,
+    0.0,
+    0.0
+   ],
+   "dist": 0.1323
   },
   {
    "name": "Deck & Terrace Garden \u2013 Lantern #165",
@@ -1067,6 +1128,72 @@
    "dist": 0.03
   },
   {
+   "name": "West Balcony \u2013 Plant #190",
+   "kind": "movable",
+   "class": "free-standing",
+   "actions": [
+    {
+     "action": "pulled 1.1 cm out so no leaf passes a wall face (2 cm clear)",
+     "dx": -0.0111,
+     "dy": 0.0,
+     "dz": 0.0,
+     "dist": 0.0111
+    },
+    {
+     "action": "leaf/pot clearance to the x+ wall face (-8.069): 2.0 cm"
+    },
+    {
+     "action": "dropped onto Floor West Balcony (2.0 cm gap)",
+     "dx": 0.0,
+     "dy": 0.0,
+     "dz": -0.02,
+     "dist": 0.02
+    }
+   ],
+   "support": "Floor West Balcony",
+   "gap": 0.02,
+   "sink": 0.0,
+   "moved": [
+    -0.0111,
+    0.0,
+    -0.02
+   ],
+   "dist": 0.0229
+  },
+  {
+   "name": "West Balcony \u2013 Plant #191",
+   "kind": "movable",
+   "class": "free-standing",
+   "actions": [
+    {
+     "action": "pulled 1.1 cm out so no leaf passes a wall face (2 cm clear)",
+     "dx": -0.0111,
+     "dy": 0.0,
+     "dz": 0.0,
+     "dist": 0.0111
+    },
+    {
+     "action": "leaf/pot clearance to the x+ wall face (-8.069): 2.0 cm"
+    },
+    {
+     "action": "dropped onto Floor West Balcony (2.0 cm gap)",
+     "dx": 0.0,
+     "dy": 0.0,
+     "dz": -0.02,
+     "dist": 0.02
+    }
+   ],
+   "support": "Floor West Balcony",
+   "gap": 0.02,
+   "sink": 0.0,
+   "moved": [
+    -0.0111,
+    0.0,
+    -0.02
+   ],
+   "dist": 0.0229
+  },
+  {
    "name": "Deck & Terrace Garden \u2013 Lantern #162",
    "kind": "movable",
    "class": "free-standing",
@@ -1251,52 +1378,6 @@
    "dist": 0.02
   },
   {
-   "name": "West Balcony \u2013 Plant #190",
-   "kind": "movable",
-   "class": "free-standing",
-   "actions": [
-    {
-     "action": "dropped onto Floor West Balcony (2.0 cm gap)",
-     "dx": 0.0,
-     "dy": 0.0,
-     "dz": -0.02,
-     "dist": 0.02
-    }
-   ],
-   "support": "Floor West Balcony",
-   "gap": 0.02,
-   "sink": 0.0,
-   "moved": [
-    0.0,
-    0.0,
-    -0.02
-   ],
-   "dist": 0.02
-  },
-  {
-   "name": "West Balcony \u2013 Plant #191",
-   "kind": "movable",
-   "class": "free-standing",
-   "actions": [
-    {
-     "action": "dropped onto Floor West Balcony (2.0 cm gap)",
-     "dx": 0.0,
-     "dy": 0.0,
-     "dz": -0.02,
-     "dist": 0.02
-    }
-   ],
-   "support": "Floor West Balcony",
-   "gap": 0.02,
-   "sink": 0.0,
-   "moved": [
-    0.0,
-    0.0,
-    -0.02
-   ],
-   "dist": 0.02
-  },
-  {
    "name": "West Balcony \u2013 Pot plant #193",
    "kind": "movable",
    "class": "free-standing",
@@ -1341,6 +1422,32 @@
     -0.02
    ],
    "dist": 0.02
+  },
+  {
+   "name": "Foyer \u2013 Plant #9",
+   "kind": "movable",
+   "class": "free-standing",
+   "actions": [
+    {
+     "action": "pulled 1.9 cm out so no leaf passes a wall face (2 cm clear)",
+     "dx": -0.019,
+     "dy": 0.0,
+     "dz": 0.0,
+     "dist": 0.019
+    },
+    {
+     "action": "leaf/pot clearance to the x+ wall face (3.381): 2.0 cm"
+    }
+   ],
+   "support": "Floor Foyer",
+   "gap": 0.0,
+   "sink": -0.0,
+   "moved": [
+    -0.019,
+    0.0,
+    0.0
+   ],
+   "dist": 0.019
   },
   {
    "name": "Bedroom 1 \u2013 Bed #77",
@@ -2997,7 +3104,7 @@
    "class": "free-standing",
    "actions": [
     {
-     "action": "ok"
+     "action": "leaf/pot clearance to the x+ wall face (9.551): 4.1 cm"
     }
    ],
    "support": "Floor Bedroom 3",
@@ -3741,25 +3848,6 @@
    "dist": 0.0
   },
   {
-   "name": "Family Lounge \u2013 Plant #136",
-   "kind": "movable",
-   "class": "free-standing",
-   "actions": [
-    {
-     "action": "ok"
-    }
-   ],
-   "support": "Floor Family Lounge",
-   "gap": -0.0,
-   "sink": 0.0,
-   "moved": [
-    0.0,
-    0.0,
-    0.0
-   ],
-   "dist": 0.0
-  },
-  {
    "name": "Family Lounge \u2013 Plant #137",
    "kind": "movable",
    "class": "free-standing",
@@ -3973,25 +4061,6 @@
      "action": "checked (not movable)"
     }
    ],
-   "moved": [
-    0.0,
-    0.0,
-    0.0
-   ],
-   "dist": 0.0
-  },
-  {
-   "name": "Foyer \u2013 Plant #9",
-   "kind": "movable",
-   "class": "free-standing",
-   "actions": [
-    {
-     "action": "ok"
-    }
-   ],
-   "support": "Floor Foyer",
-   "gap": 0.0,
-   "sink": -0.0,
    "moved": [
     0.0,
     0.0,

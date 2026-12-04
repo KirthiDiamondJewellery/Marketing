@@ -977,6 +977,30 @@ def round4(S):
         gap = cu.mn[0] - p122.mx[0]
         if gap > 0.115: S.move(p122, Vector((gap - 0.11, 0, 0)), f'pulled back toward the corner: leaves 11 cm off the sheer (was {gap * 100:.0f} cm)')
         _saucer(S, p122)
+    # R4-8. (dining-wall helper) no leaf through a wall face: every visible plant pulled until its leaves clear each wall by >= 2 cm
+    for it in [o for o in S.items if re.search(r' – (Potted )?[Pp]lant #', o.name) and not o.root.hide_render and 'saucer' not in o.name]:
+        _leaves_off_walls(S, it)
+
+
+def _leaves_off_walls(S, it, gap=0.02):
+    c = (it.mn + it.mx) / 2; d = Vector((0, 0, 0)); faces = {}
+    for z in np.linspace(it.mn[2] + 0.15, it.mx[2] - 0.05, 5):
+        for a, sgn in ((0, -1), (0, 1), (1, -1), (1, 1)):
+            v = [0, 0, 0]; v[a] = sgn; h = _wall_hit(S, (c[0], c[1], z), v, 1.2)
+            if h is None: continue
+            f = h[a]; k = (a, sgn)
+            faces[k] = min(faces.get(k, f), f) if sgn > 0 else max(faces.get(k, f), f)
+    for (a, sgn), f in faces.items():
+        ext = it.mx[a] if sgn > 0 else it.mn[a]
+        need = (ext - (f - gap)) if sgn > 0 else ((f + gap) - ext)
+        if need > 0.003: d[a] += -need if sgn > 0 else need
+    if d.length > 0.003:
+        if _try_move(S, it, d, f'pulled {d.length * 100:.1f} cm out so no leaf passes a wall face (2 cm clear)'):
+            pass
+    for (a, sgn), f in faces.items():
+        ext = it.mx[a] if sgn > 0 else it.mn[a]
+        cl = (f - ext) if sgn > 0 else (ext - f)
+        if cl < 0.30: S.rec(it, action=f'leaf/pot clearance to the {"xy"[a]}{"+" if sgn > 0 else "-"} wall face ({f:.3f}): {cl * 100:.1f} cm')
 
 
 def _min3d(a, b):
