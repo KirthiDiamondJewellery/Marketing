@@ -357,7 +357,7 @@ def _in_range(h, lo, hi, tol=8):
     return all(l_[i] - tol <= a[i] <= u[i] + tol for i in range(3))
 
 
-TEAK_SKIP = ('fabric', 'cover', 'cushion', 'groove', 'accent', 'end grain', 'ebonised', 'ebonized', 'glow', 'emit', 'bulb', 'light', 'Door teak')
+TEAK_SKIP = ('fabric', 'cover', 'cushion', 'groove', 'accent', 'walnut', 'end grain', 'ebonised', 'ebonized', 'glow', 'emit', 'bulb', 'light', 'Door teak')
 BRASS_TARGET, BRASS_ROUGH = '#ad8649', 0.35
 
 
