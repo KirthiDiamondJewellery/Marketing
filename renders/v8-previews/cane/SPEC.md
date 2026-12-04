@@ -1,0 +1,68 @@
+# SPEC: v8 cane package. Less cane, more colour, prints as accents
+
+Client, Dec 4: *"Make the chair more interesting the image shows all cane and thatched even in the dining room storage." · "I like colour and clash of colours." · "With interesting prints for the material on the furniture as well, not everywhere, some as accents." · "I like this dining chair…" · "And they can alternate colour of the cushion."*
+Built by `scene/mods/v8_cane.py`. Audit: `CANE_AUDIT.md`. Fit check: `DINING_CHAIR_FIT.md`.
+
+## Print map: one hero print per sightline
+| Zone | Patterned hero | Print family | Scale | Shares colour with |
+|---|---|---|---|---|
+| Dining | back pads of the 8 client chairs | abstract brush-stroke chenille jacquard (cream / black / ochre-gold) | 32 cm repeat, patches 6–15 cm, 3.5 mm ribs | ochre ↔ mustard seats, black ↔ steel window frames |
+| Living | 2 ikat lumbar cushions only (the lounge chairs are **solid** velvet) | warp ikat lozenge | 9 cm repeat, feathered 4-row edges | rust + mustard ↔ sofa's rust block-print cushions and mustard throw; petrol pin line ↔ chairs |
+| Living sofa (v8_living, unchanged) | block-print buti / jaal cushions | hand-block | 6–8.5 cm | rust, indigo |
+
+The open living and dining zones now hold two different print *families*, abstract jacquard and geometric ikat. Neither is large: one is on chair backs and the other on two cushions. They share mustard and rust, and the big pieces (sofa, lounge chairs, rug field, table) stay solid. No print is used in more than one room.
+
+## 1. Statement living lounge chair (pair), replaces the teak + cane lounge chair and cane armchair #13
+- **Form:** a low, sculptural **barrel chair**. A continuous wrap-around back rises 0.81 m at the spine and falls in a cosine sweep to 0.59 m arms that end in round, column-like noses. The 11 cm shell is **fluted inside and out with 11 vertical channels**, so the chairs show a ribbed sculptural back to the dining side. A 13 cm round seat cushion with a 1.4 cm crown sits on a deep velvet plinth drum, carried on four short turned **old-teak bun feet** (Ø7 cm, 10 cm high).
+- **Size:** 0.84 W x 0.84 D x 0.81 H, seat 0.45. Same footprints as the two chairs it replaces, by the living room's west edge facing the sofa and sandook.
+- **Colour:** solid **deep petrol-blue cotton velvet #0B3550**: matte, crushed-pile mottle ±12 %, strong sheen at the edges. **Rust #A3401F velvet welts** run round the seat cushion and the base, as a tailored clash line.
+- **Print accent:** one lumbar cushion per chair, 46 x 27 x 13 cm with self piping. It is **warp ikat lozenges** in rust #A3401F, mustard #C9961C and ivory #EFE6D2, with a petrol #0D4E66 pin line and a 9 cm repeat.
+- **Why:** the brief asked for bold, not cane, and not fighting the dining chairs. The lounge chairs are the *solid* counterweight to the patterned dining backs. Petrol blue is the complementary clash to the rust and mustard around them (sofa cushions, throw, pouf, dining seats) and repeats the indigo cushion and teal pouf, so it is used more than once in the room. Helper U's driftwood and paper lantern hangs over this corner and is airy and suspended. The chairs answer it as heavy, low, rounded and **grounded** forms on short feet.
+- **Physical:** the feet are seated on whatever is under them. Chair A straddles the jute rug edge, so it tilts 1.8° the way a real chair does. Nothing touches the side table, floor lamp or poufs.
+
+## 2. Dining-side storage, re-faced (Family Lounge – Console #127, the sofa-back sideboard that faces the dining room)
+- The four cane door panels are removed.
+- **Reeded old-teak door fronts** replace them: 12 mm half-round reeds, vertical grain, set into the existing teak frames. A **2.2 mm antique-brass bead** frames each door.
+- The console's satin brass pulls and feet become **Antique brass**, the house fitting. The carcass, top and styling are unchanged.
+- **Why reeded teak:** the console is a large piece and STYLE.md says large pieces stay solid. Reeding keeps the texture and shadow line the cane gave, without the cane. The brass bead adds a fine jewellery line that links to the house's antique brass.
+
+## 3. Dining chair (the client's chair, 8 off)
+See `DINING_CHAIR_FIT.md`. In short:
+- **Frame:** oiled walnut-teak, round tapered splayed legs and a slim apron.
+- **Back pad:** a 46 x 22 cm wrap-around pad with rolled ends in a cream / black / ochre chenille jacquard.
+- **Seat:** a round 46 cm bouclé seat with visible loop texture and self piping.
+- **Seat colours, alternating:** rust #9E3B1E at the two ends, peacock teal #0B6670 / mustard #C9961C / teal down each side.
+- **Rug:** the dhurrie is resized to 2.50 x 3.70 m.
+
+## 4. Keep / replace verdict for every other cane item (cane survives in 2 places)
+| Item | Verdict | Replacement |
+|---|---|---|
+| Master Bedroom nightstands (cane fronts) + chik blinds | **KEEP: place 1** | DESIGN.md names cane as the master suite thread |
+| West Balcony chairs ×4 | **KEEP: place 2** | outdoor, where cane belongs |
+| Living, Bedroom 1/2/3 and Walk-in ceiling pendants (cane weave) | replace | hand-made **khadi paper** shade (#F3EAD8 with fibre flecks, translucent, so the 2700 K bulb glows through) + **Antique brass** rim. This is the same family as helper U's paper lantern. |
+| Family Lounge – Armchair #133 (cane panel) | replace | **rust velvet #9C3D22** upholstered panel (family accents are indigo + rust; it clashes with the emerald sofa) |
+| Bedroom 1 – Bed #77 headboard (cane webbing) | replace | upholstered **sage linen #9CAF94** (nursery palette) |
+| Bedroom 1 – Armchair #84 (cane) | replace | **cream bouclé #E9E1D3** panel (nursery glider family) |
+| Bedroom 3 – Bed #140 headboard (cane webbing) | replace | upholstered **terracotta linen #B4622D**, which clashes with the room's teal wallpaper |
+| Master Balcony – Chair #215 (cane) | replace | solid **oiled teak** panel |
+| Master Walk-in – wicker baskets ×3 | replace | stitched **oatmeal linen bins #D8CCB4** |
+| Powder Room – seagrass basket | replace | **unglazed terracotta pot #B5603A** |
+| Family Lounge – TV unit #125 (cane doors) | already gone | replaced by v8_family's carved teak console |
+| Jute rug (living) and jute mats (baths 2, 3) | keep | a textile, not cane; the DESIGN.md jute thread |
+
+## 5. Colour summary (hex, sRGB)
+| Use | Colour |
+|---|---|
+| Dining seat, ends | rust bouclé **#9E3B1E** |
+| Dining seat, sides 1 + 3 | peacock teal bouclé **#0B6670** |
+| Dining seat, sides 2 | mustard bouclé **#C9961C** |
+| Dining back jacquard | cream **#ECE5D3**, ink **#1E1912**, ochre-gold **#B8882C → #D9B158** |
+| Chair frames, feet | oiled walnut-teak (walnut veneer texture, warmed and darkened to ~#6B4423) |
+| Lounge velvet | deep petrol **#0B3550**, welts rust **#A3401F** |
+| Lumbar ikat | rust **#A3401F**, mustard **#C9961C**, ivory **#EFE6D2**, petrol pin **#0D4E66** |
+| Fittings | the house **Antique brass** material |
+
+STYLE.md checks: antique brass only; 2700 K light unchanged; no decor piece used more than twice (the lounge chair is a pair, the dining chairs are a dining set); one patterned hero per zone; large pieces solid; nothing floats or clips (`check()`: 0 / 0 / 0).
+
+## 6. Note for the client
+We have taken the cane out almost everywhere. It now stays only in your bedroom, on the bedside cabinets and blinds, and on the west balcony chairs, where it looks right. Your dining chair fits the plan well: the table seats eight of them with room to pull out on every side, and we have made the rug a little bigger so the chair legs stay on it. The seat cushions alternate rust at the two ends with peacock teal and mustard down the sides, so every neighbour is a different colour and each chair matches the one across the table. In the living room, the cane lounge chairs become a pair of sculptural, ribbed barrel chairs in deep petrol-blue velvet with rust piping and a rust-and-mustard ikat cushion. They are a bold solid colour, so they don't compete with the patterned chair backs in the dining room. The storage unit you see from the dining table now has reeded teak doors with a fine antique-brass edge instead of cane.

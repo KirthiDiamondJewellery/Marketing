@@ -1,0 +1,369 @@
+{
+ "removed": [
+  {
+   "name": "Dining \u2013 Bench #32",
+   "why": "dining seat replaced by the client chair (references/client/dining-chair-ref.jpg)",
+   "parts": 4
+  },
+  {
+   "name": "Dining \u2013 Chair #29",
+   "why": "dining seat replaced by the client chair (references/client/dining-chair-ref.jpg)",
+   "parts": 4
+  },
+  {
+   "name": "Dining \u2013 Chair #30",
+   "why": "dining seat replaced by the client chair (references/client/dining-chair-ref.jpg)",
+   "parts": 4
+  },
+  {
+   "name": "Dining \u2013 Chair #31",
+   "why": "dining seat replaced by the client chair (references/client/dining-chair-ref.jpg)",
+   "parts": 4
+  },
+  {
+   "name": "Dining \u2013 Chair #33",
+   "why": "dining seat replaced by the client chair (references/client/dining-chair-ref.jpg)",
+   "parts": 4
+  },
+  {
+   "name": "Dining \u2013 Chair #34",
+   "why": "dining seat replaced by the client chair (references/client/dining-chair-ref.jpg)",
+   "parts": 4
+  },
+  {
+   "name": "Living \u2013 Armchair #13",
+   "why": "cane lounge/arm chair replaced by the petrol-velvet barrel lounge pair",
+   "parts": 4
+  },
+  {
+   "name": "v8_living Lounge chair (teak + cane)",
+   "why": "cane lounge/arm chair replaced by the petrol-velvet barrel lounge pair",
+   "parts": 5
+  },
+  {
+   "name": "Family Lounge \u2013 Console #127 mesh: cane faces",
+   "why": "client: \"all cane ... even in the dining room storage\"",
+   "parts": 4
+  }
+ ],
+ "created": [
+  {
+   "name": "v8_cane Dining chair W1",
+   "at": [
+    -1.924,
+    0.572,
+    0.012
+   ],
+   "rz_deg": 90,
+   "seat": "teal #0B6670"
+  },
+  {
+   "name": "v8_cane Dining chair E1",
+   "at": [
+    -0.51,
+    0.572,
+    0.012
+   ],
+   "rz_deg": -90,
+   "seat": "teal #0B6670"
+  },
+  {
+   "name": "v8_cane Dining chair W2",
+   "at": [
+    -1.924,
+    1.312,
+    0.012
+   ],
+   "rz_deg": 90,
+   "seat": "mustard #C9961C"
+  },
+  {
+   "name": "v8_cane Dining chair E2",
+   "at": [
+    -0.51,
+    1.312,
+    0.012
+   ],
+   "rz_deg": -90,
+   "seat": "mustard #C9961C"
+  },
+  {
+   "name": "v8_cane Dining chair W3",
+   "at": [
+    -1.924,
+    2.052,
+    0.012
+   ],
+   "rz_deg": 90,
+   "seat": "teal #0B6670"
+  },
+  {
+   "name": "v8_cane Dining chair E3",
+   "at": [
+    -0.51,
+    2.052,
+    0.012
+   ],
+   "rz_deg": -90,
+   "seat": "teal #0B6670"
+  },
+  {
+   "name": "v8_cane Dining chair N (end)",
+   "at": [
+    -1.217,
+    2.622,
+    0.012
+   ],
+   "rz_deg": 0,
+   "seat": "rust #9E3B1E"
+  },
+  {
+   "name": "v8_cane Dining chair S (end)",
+   "at": [
+    -1.217,
+    0.002,
+    0.012
+   ],
+   "rz_deg": 180,
+   "seat": "rust #9E3B1E"
+  },
+  {
+   "name": "v8_cane Lounge chair A (petrol velvet barrel)",
+   "replaces": "Living \u2013 Armchair #13",
+   "at": [
+    1.904,
+    2.06
+   ],
+   "rz_deg": 90,
+   "feet_z": [
+    0.0159,
+    0.0161,
+    -0.0,
+    -0.0
+   ],
+   "tilt_deg": [
+    -1.77,
+    0.01
+   ]
+  },
+  {
+   "name": "v8_cane Lounge chair B (petrol velvet barrel)",
+   "replaces": "v8_living Lounge chair (teak + cane)",
+   "at": [
+    1.976,
+    1.115
+   ],
+   "rz_deg": 125,
+   "feet_z": [
+    0.0155,
+    0.0156,
+    0.0159,
+    -0.0
+   ],
+   "tilt_deg": [
+    -0.83,
+    -0.91
+   ]
+  },
+  {
+   "name": "v8_cane Console reeded teak doors (Family Lounge \u2013 Console #127)",
+   "panels": 4,
+   "what": "reeded old-teak door fronts (12 mm reeds) + antique-brass bead, satin brass -> Antique brass"
+  }
+ ],
+ "moved": [
+  "Dining \u2013 Rug #27: body 2.39 x 3.63 -> 2.50 x 3.70 m, centred on the table"
+ ],
+ "material_swaps": [
+  {
+   "object": "Bedroom 1 \u2013 Armchair #84_cane",
+   "root": "Bedroom 1 \u2013 Armchair #84",
+   "old": "seat_cane",
+   "new": "v8_cane boucle cream e9e1d3",
+   "why": "cane panel -> cream boucle-linen panel (nursery: soft cream glider family)"
+  },
+  {
+   "object": "Bedroom 1 \u2013 Bed #77 cane",
+   "root": "Bedroom 1 \u2013 Bed #77",
+   "old": "bed cane webbing",
+   "new": "v8_cane linen sage 9caf94",
+   "why": "cane-webbing headboard panel -> upholstered sage linen"
+  },
+  {
+   "object": "Bedroom 1 \u2013 Ceiling pendant dome",
+   "root": "Bedroom 1 \u2013 Ceiling pendant",
+   "old": "Lamp cane weave",
+   "new": "v8_cane khadi paper shade",
+   "why": "cane lamp weave -> khadi paper"
+  },
+  {
+   "object": "Bedroom 1 \u2013 Ceiling pendant rim",
+   "root": "Bedroom 1 \u2013 Ceiling pendant",
+   "old": "Lamp cane rim",
+   "new": "Antique brass",
+   "why": "cane rim -> antique brass"
+  },
+  {
+   "object": "Bedroom 2 \u2013 Ceiling pendant dome",
+   "root": "Bedroom 2 \u2013 Ceiling pendant",
+   "old": "Lamp cane weave",
+   "new": "v8_cane khadi paper shade",
+   "why": "cane lamp weave -> khadi paper"
+  },
+  {
+   "object": "Bedroom 2 \u2013 Ceiling pendant rim",
+   "root": "Bedroom 2 \u2013 Ceiling pendant",
+   "old": "Lamp cane rim",
+   "new": "Antique brass",
+   "why": "cane rim -> antique brass"
+  },
+  {
+   "object": "Bedroom 3 \u2013 Bed #140 cane",
+   "root": "Bedroom 3 \u2013 Bed #140",
+   "old": "bed cane webbing",
+   "new": "v8_cane linen terracotta b4622d",
+   "why": "cane-webbing headboard panel -> upholstered terracotta linen"
+  },
+  {
+   "object": "Bedroom 3 \u2013 Ceiling pendant dome",
+   "root": "Bedroom 3 \u2013 Ceiling pendant",
+   "old": "Lamp cane weave",
+   "new": "v8_cane khadi paper shade",
+   "why": "cane lamp weave -> khadi paper"
+  },
+  {
+   "object": "Bedroom 3 \u2013 Ceiling pendant rim",
+   "root": "Bedroom 3 \u2013 Ceiling pendant",
+   "old": "Lamp cane rim",
+   "new": "Antique brass",
+   "why": "cane rim -> antique brass"
+  },
+  {
+   "object": "Family Lounge \u2013 Armchair #133_cane",
+   "root": "Family Lounge \u2013 Armchair #133",
+   "old": "seat_cane",
+   "new": "v8_cane velvet rust 9c3d22",
+   "why": "cane back/seat panel -> rust velvet upholstered panel (family: indigo + rust accents)"
+  },
+  {
+   "object": "Family Lounge \u2013 Console #127 mesh",
+   "root": "Family Lounge \u2013 Console #127",
+   "old": "cg_cane_d9b77e",
+   "new": "v8_cane linen bin oatmeal d8ccb4",
+   "why": "woven -> linen"
+  },
+  {
+   "object": "Living \u2013 Ceiling pendant dome",
+   "root": "Living \u2013 Ceiling pendant",
+   "old": "Lamp cane weave",
+   "new": "v8_cane khadi paper shade",
+   "why": "cane lamp weave -> khadi paper"
+  },
+  {
+   "object": "Living \u2013 Ceiling pendant rim",
+   "root": "Living \u2013 Ceiling pendant",
+   "old": "Lamp cane rim",
+   "new": "Antique brass",
+   "why": "cane rim -> antique brass"
+  },
+  {
+   "object": "Master Balcony \u2013 Chair #215_cane",
+   "root": "Master Balcony \u2013 Chair #215",
+   "old": "seat_cane",
+   "new": "v8_cane walnut-teak oiled",
+   "why": "cane seat/back -> solid oiled teak slats look"
+  },
+  {
+   "object": "Master Walk-in \u2013 cane pendant dome",
+   "root": "Master Walk-in \u2013 cane pendant",
+   "old": "Lamp cane weave",
+   "new": "v8_cane khadi paper shade",
+   "why": "cane lamp weave -> khadi paper"
+  },
+  {
+   "object": "Master Walk-in \u2013 cane pendant rim",
+   "root": "Master Walk-in \u2013 cane pendant",
+   "old": "Lamp cane rim",
+   "new": "Antique brass",
+   "why": "cane rim -> antique brass"
+  },
+  {
+   "object": "Powder Room \u2013 marble vanity basket",
+   "root": "Powder Room \u2013 marble vanity",
+   "old": "Decor seagrass",
+   "new": "v8_cane unglazed terracotta b5603a",
+   "why": "seagrass basket -> unglazed terracotta pot"
+  },
+  {
+   "object": "wicker_basket_01.003",
+   "root": "Master Walk-in \u2013 basket 2",
+   "old": "wicker_basket_01",
+   "new": "v8_cane linen bin oatmeal d8ccb4",
+   "why": "wicker baskets -> stitched oatmeal linen bins"
+  },
+  {
+   "object": "wicker_basket_01.004",
+   "root": "Master Walk-in \u2013 basket 3",
+   "old": "wicker_basket_01",
+   "new": "v8_cane linen bin oatmeal d8ccb4",
+   "why": "wicker baskets -> stitched oatmeal linen bins"
+  },
+  {
+   "object": "wicker_basket_02_base.001",
+   "root": "Master Walk-in \u2013 basket 1",
+   "old": "wicker_basket_02",
+   "new": "v8_cane linen bin oatmeal d8ccb4",
+   "why": "wicker baskets -> stitched oatmeal linen bins"
+  },
+  {
+   "object": "wicker_basket_02_lid.001",
+   "root": "Master Walk-in \u2013 basket 1",
+   "old": "wicker_basket_02",
+   "new": "v8_cane linen bin oatmeal d8ccb4",
+   "why": "wicker baskets -> stitched oatmeal linen bins"
+  }
+ ],
+ "kept_cane": [
+  "Master Bedroom \u2013 chik blinds",
+  "Master Bedroom \u2013 Nightstand E mesh",
+  "Master Bedroom \u2013 Nightstand W mesh",
+  "West Balcony \u2013 Chair #186_cane",
+  "West Balcony \u2013 Chair #187_cane",
+  "West Balcony \u2013 Chair #188_cane",
+  "West Balcony \u2013 Chair #189_cane"
+ ],
+ "fit": {
+  "table": [
+   1.014,
+   2.22
+  ],
+  "table_top_z": 0.773,
+  "n_side": 3,
+  "n_end": 1,
+  "seats": 8,
+  "per_diner_side": 0.74,
+  "per_diner_end": 1.014,
+  "chair_push": 0.2,
+  "chairs": [
+   "v8_cane Dining chair W1",
+   "v8_cane Dining chair E1",
+   "v8_cane Dining chair W2",
+   "v8_cane Dining chair E2",
+   "v8_cane Dining chair W3",
+   "v8_cane Dining chair E3",
+   "v8_cane Dining chair N (end)",
+   "v8_cane Dining chair S (end)"
+  ]
+ },
+ "notes": [],
+ "check": {
+  "intersections": [],
+  "floating": [],
+  "legs_off_rug": [],
+  "ok": true,
+  "min_leg_margin_cm": {
+   "pull 0.0": 31.4,
+   "pull 0.3": 1.4
+  }
+ }
+}

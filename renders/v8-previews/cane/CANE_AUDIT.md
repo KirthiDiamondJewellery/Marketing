@@ -1,0 +1,42 @@
+# Cane audit: Apartment 13C (v5.blend + v8 living / diningwall / family packages)
+
+Client, Dec 4: *"Make the chair more interesting the image shows all cane and thatched even in the dining room storage."*
+
+**Method.** `scene/mods/v8_cane.py` was not used for this list. A separate scan opened `v5.blend` and the chained blend (v5 → v7_dining_ceiling → v8_living → v8_diningwall → v8_family). It matched object, material, node and image names against `cane|rattan|wicker|woven|weave|thatch|seagrass|bamboo|jute|basket|rush|straw|chik`. Every hit was then checked in a render or by its material.
+- `weave_plain / weave_slub / weave_pile / weave_rib / weave_boucle` are generic fabric normal maps on curtains, rugs, poufs and cushions. They are not cane and are left out of the list below.
+- Jute rugs and mats are woven textiles that DESIGN.md asks for ("at least one terracotta or jute element"). They are listed separately and kept.
+
+## Cane, rattan, wicker, seagrass and bamboo found
+
+| # | Object (root) | Room | Source (material / image / object) | Seen in | Verdict |
+|---|---|---|---|---|---|
+| 1 | Dining – Chair #29, #30, #31 (side) | Dining | `seat_cane` on `*_cane` back panel, v5 | 04_dining_wide (before: helper-o `lounge_chair.jpg`) | **Replace**: client's chair ×8 |
+| 2 | Dining – Chair #33, #34 (ends) | Dining | `seat_cane`, v5 (v8_diningwall only slid them) | same | **Replace**: client's chair |
+| 3 | Dining – Bench #32 | Dining | linen + walnut (not cane), but part of the same set | – | **Replace**: 3 client chairs on that side |
+| 4 | Family Lounge – Console #127 (sofa-back sideboard that faces the dining room: the client's "dining room storage") | Family / Dining edge | `cg_cane_d9b77e` + `cane_web_v2(_h).png` on 4 door panels | 03_dining_storage | **Re-face**: reeded teak + brass bead |
+| 5 | Living – Armchair #13 | Living | `seat_cane`, v5 | 01_living_chairs | **Replace**: petrol velvet barrel chair |
+| 6 | v8_living Lounge chair (teak + cane) (replaced Armchair #14) | Living | `seat_cane`, from the v8_living package | 01_living_chairs | **Replace**: petrol velvet barrel chair |
+| 7 | Living – Ceiling pendant | Living | `Lamp cane weave`, `Lamp cane rim` | 05_wide (top left) | **Replace**: khadi-paper shade + antique-brass rim |
+| 8 | Family Lounge – TV unit #125 | Family | `Lamp cane weave` door fronts, v5 | – | Already replaced by v8_family (carved teak console). Swapped to paper only if v8_family has not run |
+| 9 | Family Lounge – Armchair #133 | Family | `seat_cane` | 06_family | **Replace panel**: rust velvet |
+| 10 | Bedroom 1 – Bed #77 | Bedroom 1 (nursery) | `bed cane webbing`, `cane_webbing_rgba/height.png` | 06_bedroom1 | **Replace panel**: upholstered sage linen |
+| 11 | Bedroom 1 – Armchair #84 | Bedroom 1 | `seat_cane` | – | **Replace panel**: cream bouclé |
+| 12 | Bedroom 1 / 2 / 3 – Ceiling pendant | Bedrooms | `Lamp cane weave`, `Lamp cane rim` | 06_bedroom1 / 3 | **Replace**: khadi paper + antique brass |
+| 13 | Bedroom 3 – Bed #140 | Bedroom 3 | `bed cane webbing` | 06_bedroom3 | **Replace panel**: upholstered terracotta linen |
+| 14 | Master Bedroom – Nightstand E, W | Master | `cg_cane_d9b77e` door fronts | – | **KEEP** (cane place 1) |
+| 15 | Master Bedroom – chik blinds | Master | `Master chik cane` (split-cane chik) | – | **KEEP** (cane place 1) |
+| 16 | Master Walk-in – cane pendant | Walk-in | `Lamp cane weave`, `Lamp cane rim` | 06_master_walkin | **Replace**: khadi paper + antique brass |
+| 17 | Master Walk-in – basket 1, 2, 3 | Walk-in | `wicker_basket_01/02` (+ diff, nor, rough images) | 06_master_walkin | **Replace**: stitched oatmeal linen bins |
+| 18 | Master Balcony – Chair #215 | Master balcony | `seat_cane` | 06_master_balcony | **Replace panel**: solid oiled teak |
+| 19 | West Balcony – Chair #186, #187, #188, #189 | West balcony | `seat_cane` | – | **KEEP** (cane place 2, outdoors) |
+| 20 | Powder Room – marble vanity (basket) | Powder | `Decor seagrass` | 06_powder | **Replace**: unglazed terracotta pot |
+
+## Natural-fibre textiles (not cane, kept)
+Living – Rug #11 (`Living jute`, jute fringe), Bathroom 2 and 3 – jute mat (`Baths jute braid`). These are the DESIGN.md jute thread.
+
+## Result
+Before this change, cane appeared in **11 rooms**. After it, cane survives in **2 places**:
+1. **Master Bedroom**: cane-front nightstands and chik blinds. DESIGN.md names cane as the master suite's shared thread.
+2. **West Balcony**: four outdoor cane chairs, where cane is the honest outdoor material.
+
+Every other item above is replaced or re-faced by `scene/mods/v8_cane.py`. The full per-object list of swaps is in `scene/mods/v8_cane.json`.
