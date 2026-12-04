@@ -1,6 +1,6 @@
 """v7 RIVER BACKDROP generator: a procedural 3D river landscape rendered ONCE into a float panorama band, used as the window view.
 
-    python3 mods/v7_river.py <src.blend> <out.exr> [width=7168] [samples=64] [persp:<az>,<pitch>,<lens>,<out.jpg>]...
+    python3 mods/v7_river.py <src.blend> <out.exr> [width=7168] [samples=64]   (v7_deck renders 6144 x 32 spp: ~10 min on 4 cores) [persp:<az>,<pitch>,<lens>,<out.jpg>]...
 
 The landscape is built in a copy of the source scene (its 'Sun golden' lamp and its world sky image + mapping rotation are kept so the sun
 direction, colour and the sky reflected in the water are exactly the scene's), everything else is deleted, and an equirectangular camera at the
@@ -9,10 +9,15 @@ deck eye point renders latitudes LAT0..LAT1 (deg) to an RGBA EXR (film transpare
 World (camera at the origin = deck eye, 1.5 m above the apartment floor; the floor is 40 m above the ground -> ground z = -41.5):
   - the building stands on the north bank of a wide (0.8-0.9 km) river that runs WSW -> ENE ~140 m south of it and bends north ~0.6 km east,
     so the lounge (looking S) and the bar (looking E) both look over water;
-  - near bank: a riverside park (grass, a pale stone promenade with a low embankment, scattered trees, palms on the bank);
-  - water: dark olive, low-roughness, rippled, reflecting the scene sky and the golden sun (glitter path in the SE);
-  - a sand bar in the river, three wooden country boats;
-  - far bank: a riparian tree line, fields in a patchwork with groves, then wooded low hills (60-250 m) and a hazy ridge at 9-16 km;
+  - near bank (round 3): a long planted slope (28-48 m) down to an irregular water line: rough grass / dry grass / bare earth patches with a
+    bump 'displacement', hummocks, a worn footpath on the bank top, a 2-4 m wet mud strip at the water line under a paler dried-silt band,
+    reed / elephant-grass clumps at the edge, scrub and kans-grass tuft drifts over the slope, and irregular groves of mango, neem, banyan
+    (aerial roots) and coconut palms (scale 0.6-1.6) with open glades; no cypress columns, no promenade, no lamp-posts;
+  - sun for the landscape only: same azimuth, raised to ~26 deg with a 5 deg disc -> short, soft shadows;
+  - water: silty olive near / blue-grey far, Principled Fresnel, four ripple scales (swell, wavelets, ripples, cat's-paws in wind patches),
+    roughness 0.045-0.10; three wooden country boats; the old sand bar is gone;
+  - far bank: a riparian belt broken into groves with gaps (stepped skyline), palms, plastered village houses in a few clusters, fields
+    in a patchwork with groves, then wooded low hills (60-250 m) and a hazy ridge at 9-16 km;
   - aerial perspective: every landscape material fades towards the scene's own horizon sky colour in the view direction with distance.
 """
 import bpy, bmesh, math, os, sys, random
@@ -68,37 +73,46 @@ def _side_of_origin():
 
 # ------------------------------------------------------------------------------------------------ terrain
 def terrain(X, Y):
-    """-> z, albedo (N,3 linear), tree density, palm density (per m2)"""
+    """-> z, albedo (N,3 linear), wetness, tree / palm / reed / scrub / building-plot density (per m2)"""
     r = np.hypot(X, Y); th = np.arctan2(Y, X)
-    dist, hw, side = river_dist(X, Y); d = dist - hw                          # d < 0 in the water
+    dist, hw, side = river_dist(X, Y)
     near = side > 0
-    # sand bar in the river SW of the building
-    bx, by = (X + 380.0) / 260.0, (Y + 760.0) / 55.0; sb = 1.0 - (bx * bx + by * by)
-    # land relief
+    # irregular water line (+-3 m) so the bank never reads as a ruled edge
+    d = dist - hw + 3.0 * (fbm(X / 40.0, Y / 40.0, 3, 21) - 0.5) * 2.0          # d < 0 in the water
+    # ---------------------------------------------------------------- relief
     undul = (fbm(X / 180.0, Y / 180.0, 4, 1) - 0.5) * 3.0
     hills = (sstep(1800, 6500, r) * sstep(200, 1600, d)) * (40 + 230 * fbm(X / 2600.0, Y / 2600.0, 5, 2) ** 1.6)
     ridge_amp = 420 + 520 * fbm(np.cos(th) * 3.0 + 11, np.sin(th) * 3.0 + 5, 4, 3) + 160 * fbm(X / 1500.0, Y / 1500.0, 4, 4)
     ridge = sstep(8500, 15500, r) * ridge_amp
     land = Z0 + undul * sstep(60, 400, r) + hills + ridge
-    land = np.where(near & (r < 400), Z0 + undul * sstep(60, 400, r) * 0.4, land)
-    # banks: a 1.6 m embankment on the near side, a 25-70 m soft bank on the far side
-    bank_w = np.where(near, 16.0 + 8.0 * fbm(X / 120.0, Y / 120.0, 3, 15), 25.0 + 45.0 * fbm(X / 300.0, Y / 300.0, 3, 5))
-    z = ZW + (land - ZW) * sstep(0.0, bank_w, d)
-    bed = ZW - 1.5 - 3.0 * sstep(0, 60, -d)
+    hum = (fbm(X / 14.0, Y / 14.0, 3, 22) - 0.5) * 0.9                          # hummocks / scrub mounds on the near bank
+    land = np.where(near & (r < 600), Z0 + undul * 0.5 + hum, land)
+    # near bank: a long planted slope (28-48 m) from the riverside land down to the water; far bank: 25-70 m soft bank
+    bank_w = np.where(near, 28.0 + 20.0 * fbm(X / 120.0, Y / 120.0, 3, 15), 25.0 + 45.0 * fbm(X / 300.0, Y / 300.0, 3, 5))
+    t = np.clip(d / bank_w, 0, 1); prof = np.where(near, t ** 0.75, t * t * (3 - 2 * t))
+    z = ZW + 0.15 + (land - ZW - 0.15) * prof
+    z = z + np.where(near & (d > 0) & (d < 60), hum * 0.6 * sstep(0, 8, d), 0.0)
+    bed = ZW - 0.6 - 3.0 * sstep(0, 60, -d)
     z = np.where(d < 0, bed, z)
-    sbz = ZW + 0.35 + 0.9 * np.clip(sb, 0, 1) - 0.6
-    z = np.where(sb > 0, np.maximum(z, sbz), z)
-    # ---------------------------------------------------------------- albedo
-    g1, g2, g3 = _col('#4a5a2a'), _col('#6b6c3a'), _col('#3c4f25')
-    n1 = fbm(X / 35.0, Y / 35.0, 4, 6)[:, None]; n2 = fbm(X / 9.0, Y / 9.0, 3, 7)[:, None]
-    dry = sstep(0.55, 0.75, fbm(X / 70.0, Y / 70.0, 3, 13))[:, None]
-    alb = g1 * (1 - n1) + g2 * n1; alb = alb * (1 - dry * 0.6) + _col('#8a7f55') * dry * 0.6; alb = alb * (0.8 + 0.3 * n2)
-    sand = _col('#bba684'); mud = _col('#8d7a5c')
-    wet = sstep(ZW + 1.4, ZW + 0.2, z)[:, None]
-    alb = alb * (1 - wet) + (sand * 0.8 + mud * 0.2) * wet
-    # near-bank promenade (pale stone) + embankment top
-    prom = (near & (d > 26.0) & (d < 30.5)).astype(float)[:, None]
-    alb = alb * (1 - prom) + _col('#c4bba8') * (0.9 + 0.2 * n2) * prom
+    # ---------------------------------------------------------------- albedo: rough grass / dry grass / bare earth, scrub-dark patches
+    n1 = fbm(X / 35.0, Y / 35.0, 4, 6)[:, None]; n2 = fbm(X / 9.0, Y / 9.0, 3, 7)[:, None]; n3 = fbm(X / 3.0, Y / 3.0, 2, 23)[:, None]
+    g1, g2, g3 = _col('#55642c'), _col('#78773f'), _col('#3f5126')
+    dry = sstep(0.52, 0.72, fbm(X / 60.0, Y / 60.0, 3, 13))[:, None]
+    alb = g1 * (1 - n1) + g2 * n1
+    alb = alb * (1 - dry * 0.65) + _col('#94865a') * dry * 0.65
+    lush = sstep(0.5, 0.7, fbm(X / 22.0, Y / 22.0, 3, 24))[:, None]
+    alb = alb * (1 - lush * 0.6) + g3 * lush * 0.6
+    bare = (sstep(0.62, 0.74, fbm(X / 16.0, Y / 16.0, 3, 25)) * near)[:, None]
+    alb = alb * (1 - bare * 0.7) + _col('#7d6a50') * bare * 0.7
+    # a worn earth footpath along the top of the bank
+    pth = (near & (np.abs(d - (bank_w + 6.0 + 4.0 * (fbm(X / 80.0, Y / 80.0, 2, 26) - 0.5))) < 0.9) & (r > 40))[:, None].astype(float)
+    alb = alb * (1 - pth * 0.8) + _col('#8e7a5e') * pth * 0.8
+    alb = alb * (0.78 + 0.32 * n2) * (0.9 + 0.2 * n3)
+    # silt / mud: a 2-4 m wet strip at the water line (dark), a paler dried-silt band above it
+    wet = np.clip(sstep(3.5 + 1.5 * n1[:, 0], 0.0, d), 0, 1) * (d > -6)
+    silt = (sstep(-0.5, 2.0, d) * sstep(8.0 + 4 * n1[:, 0], 3.5, d))[:, None]
+    alb = alb * (1 - silt * 0.7) + _col('#8b7a5c') * (0.85 + 0.3 * n3) * silt * 0.7
+    alb = alb * (1 - wet[:, None]) + _col('#3a3125') * (0.85 + 0.3 * n3) * wet[:, None]
     # far side: field patchwork between 60 m and 2.6 km from the bank, groves
     ca, sa = math.cos(0.35), math.sin(0.35); u = (X * ca + Y * sa); v = (-X * sa + Y * ca)
     cu = np.floor(u / (90 + 60 * vnoise(v / 400.0, u / 400.0, 8))); cv = np.floor(v / 140.0)
@@ -109,37 +123,45 @@ def terrain(X, Y):
     grove = sstep(0.56, 0.64, fbm(X / 420.0, Y / 420.0, 4, 10))
     fz = (fields * (1 - grove))[:, None]; alb = alb * (1 - fz) + fcol * fz
     forest = _col('#34492a') * (0.8 + 0.4 * n1)
-    fo = np.clip(grove * (~near) + sstep(2600, 4200, d) + sstep(1800, 4000, r) * 0.6, 0, 1)[:, None] * (1 - wet)
+    fo = np.clip(grove * (~near) + sstep(2600, 4200, d) + sstep(1800, 4000, r) * 0.6, 0, 1)[:, None] * (1 - wet[:, None])
     alb = alb * (1 - fo) + forest * fo
     rock = sstep(0.62, 0.72, fbm(X / 900.0, Y / 900.0, 4, 11)) * sstep(3000, 8000, r)
     alb = alb * (1 - rock[:, None] * 0.6) + _col('#8a7d60') * rock[:, None] * 0.6
-    # ---------------------------------------------------------------- trees
-    clump = fbm(X / 60.0, Y / 60.0, 3, 12)
-    rip = sstep(4.0, 10.0, d) * sstep(70.0, 40.0, d) * np.where(near, 0.0, 1.0)
-    clump2 = fbm(X / 140.0, Y / 140.0, 4, 14)
-    park = (near & (d > 34) & (r > 32)) * (sstep(0.42, 0.58, clump2) * 1.0 + 0.12)
+    # ---------------------------------------------------------------- vegetation densities (clustered, with open glades)
+    clump = fbm(X / 45.0, Y / 45.0, 3, 12); clump2 = fbm(X / 110.0, Y / 110.0, 4, 14)
+    # far bank: a riparian belt broken into groves with gaps, so the skyline steps up and down
+    gap = sstep(0.36, 0.52, fbm(X / 160.0, Y / 160.0, 3, 27))
+    rip = sstep(4.0, 10.0, d) * sstep(90.0, 40.0, d) * np.where(near, 0.0, 1.0) * gap
+    # near bank: groves on the land, a broken tree line on the top of the slope, singles in the grass
+    grove_n = near * (d > 10) * (r > 34) * (sstep(0.50, 0.66, clump2) * 0.9 + sstep(0.55, 0.7, clump) * 0.5)
+    single = near * (d > 6) * (r > 34) * 0.2
     far_grove = (~near) * grove * sstep(60, 120, d)
-    td = 0.022 * (rip * (0.5 + clump)) + 0.012 * park + 0.016 * far_grove + 0.0005 * fields + 0.012 * sstep(1800, 3000, r) * (d > 200)
-    td = td * sstep(3600, 3000, r) * (d > 3) * (sb < 0)
-    pd = 0.004 * sstep(3.0, 7.0, d) * sstep(35.0, 20.0, d) * (~near) + 0.0016 * (near & (d > 31) & (d < 40)) * (clump > 0.5) + 0.0004 * (near & (d > 40) & (r > 30) & (r < 400)) * clump
-    pd = pd * (sb < 0) * sstep(2500, 2000, r)
-    alb = alb * (1.0 - 0.30 * np.clip(park, 0, 1))[:, None]
-    mott = (0.62 + 0.5 * fbm(X / 5.0, Y / 5.0, 3, 18) + 0.15 * fbm(X / 1.6, Y / 1.6, 2, 19))
-    alb = np.where((near & (d > 31))[:, None], alb * mott[:, None] * 0.85, alb)
-    # reed beds at the water line, low scrub on the near bank slope
-    rd = 0.05 * sstep(-3.0, 0.5, d) * sstep(9.0, 4.0, d) * sstep(0.35, 0.6, fbm(X / 25.0, Y / 25.0, 3, 16)) * (sb < 0) * sstep(3000, 2000, r)
-    sd = 0.010 * (near & (d > 5) & (d < 25)) * sstep(0.3, 0.55, fbm(X / 18.0, Y / 18.0, 3, 17)) + 0.006 * (near & (d > 34) & (r > 30)) * sstep(0.45, 0.62, fbm(X / 30.0, Y / 30.0, 3, 20))
-    mud = sstep(1.5, -0.5, d)[:, None] * (d > -4)[:, None]
-    alb = alb * (1 - 0.5 * mud) + _col('#4a3f2e') * 0.5 * mud
-    return z, alb, td, pd, rd, sd
-
+    td = 0.020 * (rip * (0.4 + clump)) + 0.011 * grove_n + 0.002 * single + 0.016 * far_grove + 0.0005 * fields + 0.012 * sstep(1800, 3000, r) * (d > 200)
+    td = td * sstep(3600, 3000, r) * (d > 4)
+    pd = 0.004 * sstep(3.0, 7.0, d) * sstep(35.0, 20.0, d) * (~near) * gap
+    pd = pd + 0.006 * near * sstep(2.0, 6.0, d) * sstep(45.0, 25.0, d) * sstep(0.55, 0.68, fbm(X / 35.0, Y / 35.0, 3, 28))
+    pd = pd + 0.0008 * near * (d > 40) * (r > 30) * (r < 600) * sstep(0.55, 0.7, clump)
+    pd = pd * sstep(2500, 2000, r)
+    alb = alb * (1.0 - 0.22 * np.clip(grove_n, 0, 1))[:, None]                 # leaf litter / shade-dark ground under the groves
+    # reeds / elephant grass in clumps at the water line; scrub over the slope and in the grass
+    rd = 0.10 * sstep(-2.5, 0.0, d) * sstep(6.0, 2.5, d) * sstep(0.30, 0.50, fbm(X / 18.0, Y / 18.0, 3, 16)) * sstep(3000, 2000, r)
+    sd = 0.045 * near * (d > 5) * (d < 50) * sstep(0.30, 0.55, fbm(X / 12.0, Y / 12.0, 3, 17)) * (r > 25)
+    sd = sd + 0.022 * near * (d > 45) * (r > 30) * sstep(0.45, 0.62, fbm(X / 20.0, Y / 20.0, 3, 20))
+    sd = sd + 0.006 * (~near) * sstep(2, 6, d) * sstep(40, 20, d) * (r < 3000)
+    # tall-grass / kans-grass tufts in drifts over the whole near bank (breaks the lawn read)
+    gd = 0.16 * near * sstep(4.0, 7.0, d) * (r > 22) * (r < 700) * sstep(0.38, 0.6, fbm(X / 9.0, Y / 9.0, 3, 30)) * (1 - 0.7 * dry[:, 0])
+    sd = np.stack([sd, gd])
+    # village plots on the far bank (a few clusters of plastered houses + a ghat), set back from the water
+    vil = 0.003 * (~near) * sstep(0.66, 0.74, fbm(X / 260.0, Y / 260.0, 3, 29)) * sstep(25, 45, d) * sstep(260, 160, d) * (r < 3200)
+    alb = alb * 0.85
+    return z, alb, wet, td, pd, rd, sd, vil
 def build_terrain(coll):
     _side_of_origin()
     rr = R_MIN * (R_MAX / R_MIN) ** (np.arange(N_R) / (N_R - 1)); aa = np.arange(N_A) * 2 * math.pi / N_A
     A, Rr = np.meshgrid(aa, rr); X = (Rr * np.cos(A)).ravel(); Y = (Rr * np.sin(A)).ravel()
     # centre cap
     X = np.concatenate([[0.0], X]); Y = np.concatenate([[0.0], Y])
-    z, alb, td, pd, rd, sd = terrain(X, Y)
+    z, alb, wet, td, pd, rd, sd, vil = terrain(X, Y); sd, gd = sd
     nv = len(X); co = np.column_stack([X, Y, z]).astype(np.float32)
     faces = []
     idx = lambda i, j: 1 + i * N_A + (j % N_A)
@@ -154,7 +176,7 @@ def build_terrain(coll):
     me.loops.add(len(loops)); me.loops.foreach_set('vertex_index', loops)
     me.polygons.add(len(sizes)); me.polygons.foreach_set('loop_start', starts)
     me.update(calc_edges=True); me.validate()
-    for nm, val in (('tdens', td), ('pdens', pd), ('rdens', rd), ('sdens', sd)):
+    for nm, val in (('tdens', td), ('pdens', pd), ('rdens', rd), ('sdens', sd), ('gdens', gd), ('wet', wet), ('vdens', vil)):
         at = me.attributes.new(nm, 'FLOAT', 'POINT'); at.data.foreach_set('value', val.astype(np.float32))
     ca = me.color_attributes.new('alb', 'FLOAT_COLOR', 'POINT')
     ca.data.foreach_set('color', np.column_stack([alb, np.ones(nv)]).astype(np.float32).ravel())
@@ -183,7 +205,7 @@ def _M(nt, op, a, b=None, clamp=False):
     return n.outputs[0]
 
 SKY = {}
-def haze(m, surf, k=9000.0, amax=0.82, warm=1.0):
+def haze(m, surf, k=5500.0, amax=0.85, warm=1.0):
     """surface shader -> mix towards a smooth horizon haze colour (mean horizon colour of the scene sky, brightened towards the sun)"""
     nt = m.node_tree; L = nt.links.new
     geo = _N(nt, 'NewGeometry'); dt = _N(nt, 'VectorMath', _operation='DOT_PRODUCT'); L(geo.outputs['Incoming'], dt.inputs[0]); dt.inputs[1].default_value = tuple(-c for c in SKY['sun'])
@@ -201,33 +223,44 @@ def _newmat(name):
 
 def m_terrain():
     m, nt, p = _newmat('RV terrain'); L = nt.links.new
-    at = _N(nt, 'Attribute', _attribute_name='alb'); tc = _N(nt, 'TexCoord')
+    at = _N(nt, 'Attribute', _attribute_name='alb'); wa = _N(nt, 'Attribute', _attribute_name='wet'); tc = _N(nt, 'TexCoord')
     n = _N(nt, 'TexNoise', Scale=0.08, Detail=6.0, Roughness=0.62); L(tc.outputs['Object'], n.inputs['Vector'])
-    n2 = _N(nt, 'TexNoise', Scale=0.9, Detail=3.0); L(tc.outputs['Object'], n2.inputs['Vector'])
+    n2 = _N(nt, 'TexNoise', Scale=0.9, Detail=4.0, Roughness=0.6); L(tc.outputs['Object'], n2.inputs['Vector'])
+    n3 = _N(nt, 'TexNoise', Scale=6.0, Detail=3.0); L(tc.outputs['Object'], n3.inputs['Vector'])
     mul = _N(nt, 'Mix', _data_type='RGBA', _blend_type='MULTIPLY'); mul.inputs[0].default_value = 1.0
     L(at.outputs['Color'], mul.inputs[6])
-    mr = _N(nt, 'MapRange'); L(n.outputs[0], mr.inputs[0]); mr.inputs[1].default_value = 0.3; mr.inputs[2].default_value = 0.7; mr.inputs[3].default_value = 0.72; mr.inputs[4].default_value = 1.2
+    mr = _N(nt, 'MapRange'); L(n.outputs[0], mr.inputs[0]); mr.inputs[1].default_value = 0.3; mr.inputs[2].default_value = 0.7; mr.inputs[3].default_value = 0.78; mr.inputs[4].default_value = 1.15
     cm = _N(nt, 'CombineColor'); [L(mr.outputs[0], cm.inputs[i]) for i in range(3)]; L(cm.outputs[0], mul.inputs[7])
-    L(mul.outputs[2], p.inputs['Base Color']); p.inputs['Roughness'].default_value = 0.92
-    b = _N(nt, 'Bump', Strength=0.35, Distance=0.6); L(n2.outputs[0], b.inputs['Height']); L(b.outputs[0], p.inputs['Normal'])
+    L(mul.outputs[2], p.inputs['Base Color'])
+    # wet mud is glossy, grass / soil matte
+    L(_M(nt, 'SUBTRACT', 0.95, _M(nt, 'MULTIPLY', _N(nt, 'Math', _operation='MINIMUM').outputs[0] if False else wa.outputs['Fac'], 0.6)), p.inputs['Roughness'])
+    hh = _M(nt, 'ADD', _M(nt, 'MULTIPLY', n2.outputs[0], 1.0), _M(nt, 'MULTIPLY', n3.outputs[0], 0.35))
+    b = _N(nt, 'Bump', Strength=0.9, Distance=1.2); L(hh, b.inputs['Height']); L(b.outputs[0], p.inputs['Normal'])
     haze(m, p.outputs[0]); return m
 
 def m_water():
+    """silty river: olive-green near, blue-grey far (Fresnel from the Principled specular), multi-scale wind ripples so the sky and sun
+    reflections break into streaks and glitter instead of a mirror blob"""
     m, nt, p = _newmat('RV water'); L = nt.links.new
-    p.inputs['Roughness'].default_value = 0.045; p.inputs['IOR'].default_value = 1.333
-    cam = _N(nt, 'CameraData'); gm = _M(nt, 'MINIMUM', _M(nt, 'DIVIDE', cam.outputs['View Distance'], 1400.0), 1.0)
-    bc = _N(nt, 'Mix', _data_type='RGBA'); L(gm, bc.inputs[0]); bc.inputs[6].default_value = (0.060, 0.064, 0.040, 1); bc.inputs[7].default_value = (0.016, 0.034, 0.038, 1)
+    p.inputs['IOR'].default_value = 1.333
+    cam = _N(nt, 'CameraData'); gm = _M(nt, 'MINIMUM', _M(nt, 'DIVIDE', cam.outputs['View Distance'], 900.0), 1.0)
+    bc = _N(nt, 'Mix', _data_type='RGBA'); L(gm, bc.inputs[0]); bc.inputs[6].default_value = (0.052, 0.058, 0.032, 1); bc.inputs[7].default_value = (0.030, 0.042, 0.046, 1)
     L(bc.outputs[2], p.inputs['Base Color'])
-    tc = _N(nt, 'TexCoord'); mp = _N(nt, 'Mapping'); mp.inputs['Scale'].default_value = (1.0, 3.2, 1.0); L(tc.outputs['Object'], mp.inputs['Vector'])
-    n1 = _N(nt, 'TexNoise', Scale=0.18, Detail=4.0, Roughness=0.55); L(mp.outputs[0], n1.inputs['Vector'])
-    n2 = _N(nt, 'TexNoise', Scale=1.6, Detail=2.0); L(mp.outputs[0], n2.inputs['Vector'])
-    n4 = _N(nt, 'TexNoise', Scale=0.035, Detail=2.0); L(mp.outputs[0], n4.inputs['Vector'])
-    h = _M(nt, 'ADD', _M(nt, 'MULTIPLY', n1.outputs[0], _M(nt, 'ADD', 0.4, n4.outputs[0])), _M(nt, 'MULTIPLY', n2.outputs[0], 0.3))
-    b = _N(nt, 'Bump', Strength=1.0, Distance=1.1); L(h, b.inputs['Height']); L(b.outputs[0], p.inputs['Normal'])
-    # slow broad current streaks: slightly rougher bands
-    n3 = _N(nt, 'TexNoise', Scale=0.004, Detail=2.0); L(mp.outputs[0], n3.inputs['Vector'])
-    L(_M(nt, 'ADD', 0.025, _M(nt, 'MULTIPLY', _M(nt, 'POWER', n3.outputs[0], 1.6), 0.16)), p.inputs['Roughness'])
-    haze(m, p.outputs[0], k=11000.0, amax=0.7); return m
+    tc = _N(nt, 'TexCoord'); mp = _N(nt, 'Mapping'); mp.inputs['Scale'].default_value = (1.0, 2.6, 1.0); mp.inputs['Rotation'].default_value = (0, 0, 0.5)
+    L(tc.outputs['Object'], mp.inputs['Vector'])
+    # four ripple scales: ~25 m swell, ~4 m wavelets, ~0.8 m ripples, ~0.2 m cat's-paws (wind patches modulate the small ones)
+    sw = _N(nt, 'TexNoise', Scale=0.04, Detail=2.0); L(mp.outputs[0], sw.inputs['Vector'])
+    w1 = _N(nt, 'TexNoise', Scale=0.25, Detail=3.0, Roughness=0.55); L(mp.outputs[0], w1.inputs['Vector'])
+    w2 = _N(nt, 'TexNoise', Scale=1.3, Detail=3.0, Roughness=0.5); L(mp.outputs[0], w2.inputs['Vector'])
+    w3 = _N(nt, 'TexNoise', Scale=5.0, Detail=2.0); L(mp.outputs[0], w3.inputs['Vector'])
+    wind = _N(nt, 'TexNoise', Scale=0.012, Detail=2.0); L(tc.outputs['Object'], wind.inputs['Vector'])
+    wf = _N(nt, 'MapRange'); L(wind.outputs[0], wf.inputs[0]); wf.inputs[1].default_value = 0.35; wf.inputs[2].default_value = 0.65; wf.inputs[3].default_value = 0.35; wf.inputs[4].default_value = 1.0
+    small = _M(nt, 'MULTIPLY', _M(nt, 'ADD', _M(nt, 'MULTIPLY', w2.outputs[0], 0.35), _M(nt, 'MULTIPLY', w3.outputs[0], 0.12)), wf.outputs[0])
+    h = _M(nt, 'ADD', _M(nt, 'ADD', _M(nt, 'MULTIPLY', sw.outputs[0], 3.0), _M(nt, 'MULTIPLY', w1.outputs[0], 1.0)), small)
+    b = _N(nt, 'Bump', Strength=0.2, Distance=0.6); L(h, b.inputs['Height']); L(b.outputs[0], p.inputs['Normal'])
+    # roughness 0.05-0.10: calm patches slightly glossier than wind patches
+    L(_M(nt, 'ADD', 0.045, _M(nt, 'MULTIPLY', wf.outputs[0], 0.055)), p.inputs['Roughness'])
+    haze(m, p.outputs[0], k=8000.0, amax=0.75); return m
 
 def m_leaves():
     m, nt, p = _newmat('RV leaves'); L = nt.links.new
@@ -260,11 +293,11 @@ def m_simple(name, hexc, rough=0.8):
 SPECIES = {  # leaf colour stops (dark -> light) per species
     'mango': ['#1f3318', '#2a4220', '#34502a', '#40602e'],
     'neem': ['#3a5424', '#4d6a2c', '#5f7c34', '#728c3e'],
-    'rain': ['#2f4a22', '#3d5a28', '#4b6a2f', '#5d7a36'],
-    'ashoka': ['#22381a', '#2e4820', '#3a5726', '#47662d'],
+    'banyan': ['#26401c', '#344f22', '#425e29', '#516c30'],
     'palm': ['#4a5e2a', '#5c7032', '#6e823a', '#849244'],
     'scrub': ['#46552a', '#5a6a32', '#6f7a3c', '#878a4a'],
     'reed': ['#6f7440', '#868a4c', '#9c9558', '#b0a468'],
+    'tuft': ['#5e5f2e', '#77733a', '#928a4c', '#a89a5e'],
 }
 def m_leafcard(name, stops, trans=0.35):
     m, nt, p = _newmat(name); L = nt.links.new
@@ -317,28 +350,34 @@ def _branches(bmT, rng, H0, cs, r0):
 
 def make_tree(name, kind, seed, mats, bark, coll):
     rng = random.Random(seed); bmL = bmesh.new(); bmT = bmesh.new()
-    if kind == 'mango':
-        H = rng.uniform(8, 12); cr = rng.uniform(4.0, 5.5); zc = H * 0.62
-        _trunk(bmT, (0, 0, -0.5), (0, 0, H * 0.38), 0.34, 0.26, 7)
-        cs = _crown(bmL, rng, cr, cr * 0.7, zc, 10, 2600, 0.42); _branches(bmT, rng, H * 0.36, cs, 0.15)
-    elif kind == 'neem':
-        H = rng.uniform(10, 15); cr = rng.uniform(3.5, 5.0); zc = H * 0.66
-        _trunk(bmT, (0, 0, -0.5), (0.2, 0.1, H * 0.5), 0.3, 0.18, 7)
-        cs = _crown(bmL, rng, cr, cr * 0.85, zc, 14, 1700, 0.34); _branches(bmT, rng, H * 0.45, cs, 0.12)
-    elif kind == 'rain':
-        H = rng.uniform(10, 14); cr = rng.uniform(7.0, 9.0); zc = H * 0.8
-        _trunk(bmT, (0, 0, -0.5), (0, 0, H * 0.45), 0.5, 0.36, 7)
-        cs = _crown(bmL, rng, cr, cr * 0.25, zc, 16, 3200, 0.45, flat=True); _branches(bmT, rng, H * 0.42, cs, 0.2)
-    elif kind == 'ashoka':
-        H = rng.uniform(12, 18); cr = rng.uniform(1.6, 2.3)
-        _trunk(bmT, (0, 0, -0.5), (0, 0, H * 0.9), 0.2, 0.08, 6)
-        for k in range(9):
-            t = k / 8; c = (rng.uniform(-0.3, 0.3), rng.uniform(-0.3, 0.3), H * (0.25 + 0.68 * t))
-            _cards(bmL, rng, c, cr * (1.0 - 0.6 * t) * rng.uniform(0.8, 1.1), 160, 0.32, 0.9)
+    if kind == 'mango':                       # dense dark dome, low-branching, crown nearly to the ground
+        H = rng.uniform(8, 12); cr = rng.uniform(4.2, 5.8); zc = H * 0.58
+        _trunk(bmT, (0, 0, -0.5), (0, 0, H * 0.25), 0.36, 0.28, 7)
+        cs = _crown(bmL, rng, cr, cr * 0.75, zc, 12, 3000, 0.42); _branches(bmT, rng, H * 0.22, cs, 0.16)
+    elif kind == 'neem':                      # taller, airy, finer leaves, an open irregular crown
+        H = rng.uniform(10, 15); cr = rng.uniform(3.6, 5.0); zc = H * 0.64
+        _trunk(bmT, (0, 0, -0.5), (rng.uniform(-0.6, 0.6), rng.uniform(-0.6, 0.6), H * 0.48), 0.3, 0.17, 7)
+        cs = _crown(bmL, rng, cr, cr * 0.9, zc, 16, 1500, 0.30); _branches(bmT, rng, H * 0.42, cs, 0.12)
+    elif kind == 'banyan':                    # very wide low dome on several trunks, aerial roots hanging from the limbs
+        H = rng.uniform(11, 15); cr = rng.uniform(9.0, 12.0); zc = H * 0.66
+        for k in range(4):
+            a_ = rng.uniform(0, 2 * math.pi); rr = rng.uniform(0.0, 1.4)
+            _trunk(bmT, (math.cos(a_) * rr, math.sin(a_) * rr, -0.5), (math.cos(a_) * rr * 1.5, math.sin(a_) * rr * 1.5, H * 0.42), 0.55 if k == 0 else 0.3, 0.3, 8)
+        cs = _crown(bmL, rng, cr, cr * 0.38, zc, 22, 5200, 0.46, flat=True, squash=0.65); _branches(bmT, rng, H * 0.4, cs, 0.22)
+        for k in range(26):
+            a_ = rng.uniform(0, 2 * math.pi); rr = cr * rng.uniform(0.25, 0.8); x, y = math.cos(a_) * rr, math.sin(a_) * rr
+            ztop = zc - cr * 0.38 * 0.5; zb = rng.uniform(-0.3, ztop * 0.6)
+            _trunk(bmT, (x, y, zb), (x + rng.uniform(-0.1, 0.1), y + rng.uniform(-0.1, 0.1), ztop), rng.uniform(0.03, 0.09), 0.03, 4)
     elif kind == 'scrub':
         H = rng.uniform(1.5, 3.2)
         for k in range(rng.randint(3, 5)):
             c = (rng.uniform(-1.4, 1.4), rng.uniform(-1.4, 1.4), H * 0.5); _cards(bmL, rng, c, H * rng.uniform(0.4, 0.6), 260, 0.26, 0.75)
+    elif kind == 'tuft':
+        for k in range(rng.randint(40, 70)):
+            a = rng.uniform(0, 2 * math.pi); rr = rng.uniform(0, 0.5); x, y = math.cos(a) * rr, math.sin(a) * rr; h = rng.uniform(0.5, 1.3)
+            lean = Vector((math.cos(a), math.sin(a), 0)) * rng.uniform(0.1, 0.5); w = rng.uniform(0.03, 0.06); side = Vector((-math.sin(a), math.cos(a), 0)) * w
+            base = Vector((x, y, -0.2)); top = base + Vector((0, 0, h)) + lean
+            v0 = bmL.verts.new(base - side); v1 = bmL.verts.new(base + side); v2 = bmL.verts.new(top); bmL.faces.new((v0, v1, v2))
     elif kind == 'reed':
         for k in range(110):
             a = rng.uniform(0, 2 * math.pi); rr = rng.uniform(0, 1.3) ** 0.7; x, y = math.cos(a) * rr, math.sin(a) * rr; h = rng.uniform(1.2, 2.6)
@@ -370,16 +409,38 @@ def build_prototypes():
     bark = m_simple('RV bark', '#3b342c', 0.85)
     mats = {k: m_leafcard('RV leaves ' + k, v, 0.25 if k == 'reed' else 0.35) for k, v in SPECIES.items()}
     cols = {}
-    plan = {'tdens': (('mango', 4), ('neem', 4), ('rain', 2), ('ashoka', 2)), 'pdens': (('palm', 4),), 'rdens': (('reed', 3),), 'sdens': (('scrub', 3),)}
+    plan = {'tdens': (('mango', 4), ('neem', 4), ('banyan', 2)), 'pdens': (('palm', 4),), 'rdens': (('reed', 3),), 'sdens': (('scrub', 3),), 'gdens': (('tuft', 3),)}
     k = 0
     for att, kinds in plan.items():
         c = bpy.data.collections.new('RV protos ' + att); cols[att] = c
         for kind, n in kinds:
             for i in range(n): make_tree(f'RV {kind} {i}', kind, 100 + k, mats, bark, c); k += 1
+    c = bpy.data.collections.new('RV protos vdens'); cols['vdens'] = c
+    walls = [m_simple('RV house ' + h, h, 0.85) for h in ('#d8ccb2', '#cdb894', '#e2d9c6', '#b9a27c', '#c98f6a')]
+    roof = m_simple('RV house opening', '#2a2420', 0.9)
+    for i in range(6): make_house(f'RV house {i}', 300 + i, walls, roof, c)
     return cols
 
+def make_house(name, seed, walls, roof, coll):
+    """a cluster of 2-5 flat-roofed plastered houses (1-3 storeys, parapets, a few dark openings) on one plot, ~14 x 14 m"""
+    rng = random.Random(seed); bm = bmesh.new(); dark = len(walls)
+    for k in range(rng.randint(2, 5)):
+        w, dpt, h = rng.uniform(4, 8), rng.uniform(4, 8), 3.1 * rng.randint(1, 3); x, y = rng.uniform(-5, 5), rng.uniform(-5, 5)
+        g = bmesh.ops.create_cube(bm, size=1.0); mi = rng.randrange(len(walls))
+        for v in g['verts']: v.co = Vector((x + v.co.x * w, y + v.co.y * dpt, -0.5 + (v.co.z + 0.5) * (h + 0.5)))
+        for f in {f for v in g['verts'] for f in v.link_faces}: f.material_index = mi
+        for j in range(rng.randint(1, 4)):                  # dark window / door openings on the river face
+            wz = -0.5 + 1.0 + 3.1 * rng.randrange(max(1, int(h / 3.1))); wx = x + rng.uniform(-w / 2 + 0.8, w / 2 - 0.8)
+            q = bmesh.ops.create_cube(bm, size=1.0)
+            for v in q['verts']: v.co = Vector((wx + v.co.x * 0.9, y - dpt / 2 - 0.02 + v.co.y * 0.06, wz + v.co.z * 1.3))
+            for f in {f for v in q['verts'] for f in v.link_faces}: f.material_index = dark
+    me = bpy.data.meshes.new(name); bm.to_mesh(me); bm.free()
+    for m in walls: me.materials.append(m)
+    me.materials.append(roof)
+    o = bpy.data.objects.new(name, me); coll.objects.link(o); return o
+
 # ------------------------------------------------------------------------------------------------ scatter (geometry nodes)
-SCALES = {'tdens': (0.6, 1.5), 'pdens': (0.8, 1.25), 'rdens': (0.7, 1.3), 'sdens': (0.6, 1.4)}
+SCALES = {'tdens': (0.6, 1.6), 'pdens': (0.75, 1.3), 'rdens': (0.7, 1.4), 'sdens': (0.5, 1.5), 'gdens': (0.6, 1.5), 'vdens': (0.8, 1.2)}
 def add_scatter(terr, cols):
     ng = bpy.data.node_groups.new('RV scatter', 'GeometryNodeTree')
     ng.interface.new_socket('Geometry', in_out='INPUT', socket_type='NodeSocketGeometry'); ng.interface.new_socket('Geometry', in_out='OUTPUT', socket_type='NodeSocketGeometry')
@@ -435,6 +496,8 @@ def setup(src):
     mp = next(n for n in nt.nodes if n.type == 'MAPPING'); bg = next(n for n in nt.nodes if n.type == 'BACKGROUND')
     SKY.update(img=env.image, rot=tuple(mp.inputs['Rotation'].default_value), strength=bg.inputs['Strength'].default_value)
     sun = bpy.data.objects['Sun golden']
+    # landscape only: same azimuth, sun raised to ~26 deg with a 5 deg disc -> shorter, softer tree shadows (no long hard stripes)
+    sun.rotation_euler.x = math.radians(64.0); sun.data.angle = math.radians(5.0); sun.data.energy *= 0.85; bpy.context.view_layer.update()
     sd = (sun.matrix_world.to_3x3() @ Vector((0, 0, 1))).normalized(); SKY['sun'] = (sd.x, sd.y, 0.0) if False else tuple(sd)
     im = SKY['img']; w_, h_ = im.size; px = np.empty(w_ * h_ * 4, np.float32); im.pixels.foreach_get(px); px = px.reshape(h_, w_, 4)
     r0 = int((0.5 + 1.0 / 180) * h_); r1 = int((0.5 + 5.0 / 180) * h_); band = px[r0:r1, :, :3].reshape(-1, 3)

@@ -30,6 +30,14 @@ Deck & Terrace Garden (Blender metres): timber deck x 1.231..6.341, y -4.303..-0
 4. RIVER VIEW: the camera-ray world (what windows show) = the scene's own sky + a float panorama band (lat -60..+10 deg) of a procedural 3D
    river landscape rendered once with mods/v7_river.py (same sun lamp, same sky, cached in S/assets/river/); it replaces the old kloofendal
    ground + the beige horizon haze band. Lighting rays still see the unchanged sky HDRI, so interior lighting is unchanged.
+5. ROUND 3 (review v8 deck r2): bar joinery, planter bed, handrails and jhoola frame on 'V7 deck old teak' (the flat's packed teak-veneer
+   scan graded to #6b4428-#8a5a30, per-object offset and +-5 % value variation, AO in the flutes / slat gaps); one black-stained backer
+   behind the slats (the bath vent no longer reads through); concealed floating-shelf fixings (no brass straps); 2700 K blackbody
+   everywhere: LED channels at 12 W/m + an under-shelf wash, up/down scallop spots at each globe sconce, cooler lamp; the world's 'deck
+   dusk' switch (blue-hour gradient sky + dimmed landscape for camera rays) and a softer, hazier day sky; camera rays that pass straight
+   through refractive glass see the same plate as above the handrail; pano v5 (planted riverbank, v7_river.py); jhoola / table / chairs
+   shifted to open a clear sight line to the bar for the hero shot, pouf beside the jhoola; Master Balcony glass gets a teak handrail +
+   corner posts; every free-standing piece settled onto the deck boards (-0.02) or the dhurrie (thinned to 5 mm).
 """
 import bpy, bmesh, math, os, sys, random, subprocess
 from mathutils import Vector, Matrix
@@ -51,7 +59,7 @@ PFX = ROOM + ' – '
 WALL_Y = -0.6925; WALL_Y2 = -0.5125; WALL_STEP_X = 6.221
 FLOOR_Z = -0.02
 DECK = (1.231, -4.303, 6.341, -0.7125)
-PANO_DIR = os.path.join(S, 'assets', 'river'); PANO = os.path.join(PANO_DIR, 'river_pano_v4.exr')
+PANO_DIR = os.path.join(S, 'assets', 'river'); PANO = os.environ.get('DECK_PANO') or os.path.join(PANO_DIR, 'river_pano_v5.exr')
 LAT0, LAT1 = -60.0, 10.0
 WARM = (1.0, 0.76, 0.54)
 
@@ -88,13 +96,14 @@ def _place(name, cx, cy, rot=None):
     bpy.context.view_layer.update(); return o
 
 LAYOUT = [  # name, bbox centre x, y, rotation (deg, None = keep)  -- the whole terrace is decked now (see deck_garden())
-    ('Jhoola swing #154', 3.55, -2.70, None),            # faces S; moved 0.6 m nearer the balustrade
-    ('Round table #157', 3.55, -3.85, None),
-    ('Urli #158', 3.55, -3.85, None),
-    ('Armchair #155', 2.35, -4.25, 10.0),                # front (-Y) faces the river, a shallow V either side of the table
-    ('Armchair #156', 4.75, -4.25, -10.0),
-    ('Rug #153', 3.55, -3.50, None),
-    ('Pouf #159', 5.55, -4.55, None),
+    ('Jhoola swing #154', 3.30, -2.70, None),            # faces S; 0.6 m nearer the balustrade, 0.25 m west to open the sight line to the bar
+    ('Round table #157', 3.42, -3.85, None),
+    ('Urli #158', 3.42, -3.85, None),
+    ('Armchair #155', 2.28, -4.25, 10.0),                # front (-Y) faces the river, a shallow V either side of the table
+    ('Armchair #156', 4.45, -4.25, -10.0),
+    ('Rug #153', 3.40, -3.50, None),
+    ('Pouf #159', 1.78, -3.45, None),                    # beside the jhoola's west end, clear of the armchair and of the bar approach
+    ('Plant #160', 1.66, -1.01, None),                   # was standing through the family-lounge slider glass
     ('Lantern #162', 1.52, -5.12, None),
     ('Lantern #165', 6.80, -0.78, None),
     ('Tree #170 planter', 7.20, -4.74, None),            # the two big tree pots stand south of the bar's sight line east to the river bend
@@ -116,10 +125,89 @@ def relayout():
     LOG('v7 deck: re-laid', len(moved), 'pieces')
     return moved
 
+SETTLE_FIRST = ['Rug #153']
+def settle(log=print):
+    """the deck boards are at FLOOR_Z (-0.02); v5 furniture stands at 0.0 -> every free-standing deck piece is dropped onto whatever is
+    under it (the deck, or the dhurrie for pieces standing on it).  The dhurrie is first thinned to a 5 mm flat-weave."""
+    sc = bpy.context.scene; dg = bpy.context.evaluated_depsgraph_get()
+    rug = bpy.data.objects.get(PFX + 'Rug #153')
+    if rug:
+        ms = [q for q in C.family(rug) if q.type == 'MESH']; lo, hi = C.bounds(ms); t = hi.z - lo.z
+        if t > 0.006: rug.scale.z *= 0.005 / t; bpy.context.view_layer.update()
+        rug.location.z += FLOOR_Z + 0.0005 - C.bounds(ms)[0].z; bpy.context.view_layer.update()       # flat on the deck boards
+    roots = [o for o in bpy.data.objects if o.parent is None and o.name.startswith(PFX) and o.name not in (PFX + 'Bar', PFX + 'Rug #153') and not any(k in o.name for k in
+             ('Glass balustrade', 'Planter bed', 'Shrub'))]
+    roots.sort(key=lambda o: (0 if any(o.name.endswith(n) for n in SETTLE_FIRST) else 1, C.bounds([q for q in C.family(o) if q.type == 'MESH'] or [o])[0].z if any(q.type == 'MESH' for q in C.family(o)) else 9))
+    n = 0
+    for r in roots:
+        fam = C.family(r); ms = [q for q in fam if q.type == 'MESH']
+        if not ms: continue
+        z0 = C.bounds(ms)[0].z
+        hide = [q for q in ms if not q.hide_viewport]
+        for q in hide: q.hide_viewport = True
+        bpy.context.view_layer.update(); dg = bpy.context.evaluated_depsgraph_get(); best = None
+        for q in ms:
+            M = q.matrix_world
+            for v in q.data.vertices:
+                p = M @ v.co
+                if p.z > z0 + 0.012: continue
+                hit, loc, *_ = sc.ray_cast(dg, p + Vector((0, 0, 0.0005 if r == rug else 0.006)), Vector((0, 0, -1)), distance=0.3)
+                if hit: best = loc.z if best is None else max(best, loc.z)
+        for q in hide: q.hide_viewport = False
+        if best is not None and abs(best - z0) > 1e-4:
+            r.location.z += best - z0 + 0.0005; n += 1
+        bpy.context.view_layer.update()
+    log('v7 deck: settled', n, 'free-standing pieces onto the deck boards / dhurrie')
+
 # ================================================================================================ materials
+TEAK_LO, TEAK_HI = '#6b4428', '#8a5a30'          # STYLE.md old-teak range
 def m_teak():
-    """the flat's old-teak joinery family (shared name with the kitchens / wardrobes)"""
-    return K.wood_material('V7 teak joinery', 'wood_oak_mid', ['oak_veneer_01', 'oak_veneer_03'], '#7e5230', tile=0.9, rough_mul=0.95, rough_add=0.14)
+    """deck old teak: the flat's own teak veneer scan (the packed 'teak_veneer' set used by 'Door teak' / 'Baths teak'), graded into the
+    STYLE old-teak range #6b4428-#8a5a30, satin.  Grain runs up the uprights (slats, flutes, posts) and along X on level faces; every
+    object gets its own texture offset and a +-5 % value / small hue shift (board-to-board variation); an AO term darkens the flute valleys,
+    the slat gaps and the shelf undersides."""
+    name = 'V7 deck old teak'
+    m = bpy.data.materials.get(name)
+    if m: return m
+    imgs = {k: bpy.data.images.get(f'teak_veneer_{k}_2k.jpg') for k in ('diff', 'rough', 'nor_gl')}
+    if imgs['diff'] is None:                             # no scan available: the procedural old-teak fallback
+        return K.wood_material(name, 'wood_teak', ['teak_veneer'], '#7b4f2c', tile=0.9, rough_mul=0.95, rough_add=0.1)
+    m = bpy.data.materials.new(name); m.use_nodes = True; nt = m.node_tree; p = P(m); L = nt.links.new
+    tc = _N(nt, 'TexCoord'); geo = _N(nt, 'NewGeometry'); oi = _N(nt, 'ObjectInfo')
+    sep = _N(nt, 'SeparateXYZ'); L(geo.outputs['Normal'], sep.inputs[0])
+    lvl = _math(nt, 'GREATER_THAN', _math(nt, 'ABSOLUTE', sep.outputs['Z']), 0.7)
+    so = _N(nt, 'SeparateXYZ'); L(tc.outputs['Object'], so.inputs[0])
+    up = _N(nt, 'CombineXYZ'); L(so.outputs['Z'], up.inputs[0]); L(_math(nt, 'ADD', so.outputs['X'], so.outputs['Y']), up.inputs[1])
+    fl = _N(nt, 'CombineXYZ'); L(so.outputs['X'], fl.inputs[0]); L(so.outputs['Y'], fl.inputs[1])
+    mv = _N(nt, 'Mix'); mv.data_type = 'VECTOR'; L(lvl, mv.inputs[0]); L(up.outputs[0], mv.inputs[4]); L(fl.outputs[0], mv.inputs[5])
+    off = _N(nt, 'CombineXYZ'); L(_math(nt, 'MULTIPLY', oi.outputs['Random'], 7.31), off.inputs[0]); L(_math(nt, 'MULTIPLY', oi.outputs['Random'], 3.17), off.inputs[1])
+    va = _N(nt, 'VectorMath'); va.operation = 'MULTIPLY_ADD'; L(mv.outputs[1], va.inputs[0]); va.inputs[1].default_value = (0.85, 0.85, 0.85); L(off.outputs[0], va.inputs[2])
+    tex = {}
+    for k, im in imgs.items():
+        if im is None: continue
+        t = _N(nt, 'TexImage'); t.image = im; L(va.outputs[0], t.inputs['Vector']); tex[k] = t
+        if k != 'diff':
+            try: im.colorspace_settings.name = 'Non-Color'
+            except Exception: pass
+    # grade: scan mean (0.70, 0.50, 0.35) linear -> #7b4f2c (middle of the old-teak range) linear
+    tgt = col('#7b4f2c'); gain = (tgt[0] / 0.70, tgt[1] / 0.50, tgt[2] / 0.35)
+    g = _N(nt, 'Mix'); g.data_type = 'RGBA'; g.blend_type = 'MULTIPLY'; g.inputs[0].default_value = 1.0; L(tex['diff'].outputs['Color'], g.inputs[6]); g.inputs[7].default_value = (*gain, 1)
+    hsv = _N(nt, 'HueSaturation'); L(g.outputs[2], hsv.inputs['Color'])
+    L(_math(nt, 'ADD', 0.49, _math(nt, 'MULTIPLY', oi.outputs['Random'], 0.02)), hsv.inputs['Hue'])
+    L(_math(nt, 'ADD', 0.95, _math(nt, 'MULTIPLY', oi.outputs['Random'], 0.10)), hsv.inputs['Value'])
+    ao = _N(nt, 'AmbientOcclusion'); ao.samples = 8; ao.inputs['Distance'].default_value = 0.025; ao.only_local = True
+    aom = _N(nt, 'MapRange'); L(ao.outputs['AO'], aom.inputs[0]); aom.inputs[3].default_value = 0.55; aom.inputs[4].default_value = 1.0
+    dk = _N(nt, 'Mix'); dk.data_type = 'RGBA'; dk.blend_type = 'MULTIPLY'; dk.inputs[0].default_value = 1.0; L(hsv.outputs[0], dk.inputs[6])
+    cm = _N(nt, 'CombineColor'); [L(aom.outputs[0], cm.inputs[i]) for i in range(3)]; L(cm.outputs[0], dk.inputs[7])
+    L(dk.outputs[2], p.inputs['Base Color'])
+    if 'rough' in tex:
+        rr = _N(nt, 'MapRange'); L(tex['rough'].outputs['Color'], rr.inputs[0]); rr.inputs[3].default_value = 0.42; rr.inputs[4].default_value = 0.62; L(rr.outputs[0], p.inputs['Roughness'])
+    else: p.inputs['Roughness'].default_value = 0.5
+    if 'nor_gl' in tex:
+        nm = _N(nt, 'NormalMap'); nm.inputs['Strength'].default_value = 0.35; L(tex['nor_gl'].outputs['Color'], nm.inputs['Color']); L(nm.outputs[0], p.inputs['Normal'])
+    try: p.inputs['Coat Weight'].default_value = 0.08; p.inputs['Coat Roughness'].default_value = 0.35
+    except Exception: pass
+    return m
 
 def m_terrazzo(): return MK.terrazzo()                 # shared 'Terrazzo worktop'
 def m_brass(): return MK.antique_brass()               # shared 'Antique brass'
@@ -147,8 +235,15 @@ def m_bottle(name, tint, dens=1.0):
 
 def m_black_steel(): return mat('V7 deck black steel', '#141312', 0.42, 0.85)
 def m_smoked_glass(): return mat('V7 deck smoked glass', '#3a3127', 0.03, 0.0, Transmission_Weight=0.85, IOR=1.5)
-def m_cooler_glow(): return mat('V7 deck cooler glow', '#ffe2b8', 0.5, 0.0, Emission_Color='#ffc98c', Emission_Strength=6.0)
-def m_led(): return mat('V7 deck LED', '#fff0dc', 0.4, 0.0, Emission_Color='#ffc68a', Emission_Strength=10.0)
+def _m_bb(name, strength):
+    """diffuser / lamp emission at 2700 K blackbody"""
+    m = bpy.data.materials.get(name)
+    if m: return m
+    m = mat(name, '#fff0dc', 0.4, 0.0, Emission_Strength=strength); nt = m.node_tree
+    bb = nt.nodes.new('ShaderNodeBlackbody'); bb.inputs['Temperature'].default_value = 2700.0; nt.links.new(bb.outputs[0], P(m).inputs['Emission Color'])
+    return m
+def m_cooler_glow(): return _m_bb('V7 deck cooler glow', 6.0)
+def m_led(): return _m_bb('V7 deck LED', 14.0)
 
 # ================================================================================================ geometry helpers
 def _box(name, x0, x1, y0, y1, z0, z1, m, bevel=0.004):
@@ -219,7 +314,7 @@ def build_bar():
     dark = mat('V7 deck plinth', '#2b2119', 0.7); parts = []; rng = random.Random(7)
     A = parts.append
     # ---------------------------------------------------------------- backbar carcass
-    A(_box('Bar backbar plinth', XB0 + 0.02, XB1, WALL_Y - 0.37, WALL_Y, FLOOR_Z, PL, dark, 0.003))
+    A(_box('Bar backbar plinth', XB0 + 0.02, XB1, WALL_Y - 0.37, WALL_Y - 0.001, FLOOR_Z + 0.001, PL, dark, 0.003))
     A(_box('Bar backbar top', XB0 - 0.015, XB1, YF - 0.03, WALL_Y, TOP_B[0], TOP_B[1], tz, 0.003))
     cx0, cx1, cz0, cz1 = XB0 + 0.02, XB0 + 0.62, PL + 0.02, TOP_B[0] - 0.02
     fr = 0.045
@@ -260,8 +355,8 @@ def build_bar():
     # ---------------------------------------------------------------- full-height slat wall: counter -> wall head, end trims, vent behind the slats
     sx0, sx1 = XB0, WALL_STEP_X; n = int((sx1 - sx0) / 0.05)
     vx0, vx1, vz0, vz1 = VENT
-    for nm, (a0, a1, b0, b1) in {'w': (sx0, vx0, TOP_B[1], SLAT_TOP), 'e': (vx1, sx1, TOP_B[1], SLAT_TOP), 'lo': (vx0, vx1, TOP_B[1], vz0), 'hi': (vx0, vx1, vz1, SLAT_TOP)}.items():
-        A(_box(f'Bar slat backing {nm}', a0, a1, WALL_Y - 0.008, WALL_Y, b0, b1, dark, 0.0))
+    backer = mat('V7 deck black-stained backer', '#121010', 0.8)
+    A(_box('Bar slat backer', sx0, sx1, WALL_Y - 0.010, WALL_Y - 0.001, TOP_B[1], SLAT_TOP, backer, 0.0))
     for i in range(n):
         x = sx0 + (i + 0.5) * (sx1 - sx0) / n; z0 = TOP_P[1] if x > XP0 - 0.025 else TOP_B[1]
         A(_box(f'Bar slat {i}', x - 0.019, x + 0.019, WALL_Y - 0.028, WALL_Y - 0.008, z0, SLAT_TOP, teak, 0.003))
@@ -270,9 +365,7 @@ def build_bar():
     A(_box('Bar slat trim top', sx0 - 0.032, sx1 + 0.03, WALL_Y - 0.05, WALL_Y, SLAT_TOP, SLAT_TOP + 0.04, teak, 0.004))
     for k, z in enumerate((1.30, 1.62)):
         A(_box(f'Bar shelf {k}', SH0, SH1, WALL_Y - 0.27, WALL_Y - 0.028, z, z + 0.05, teak, 0.006))
-        for bx in (SH0 + 0.12, SH1 - 0.12):
-            A(_box(f'Bar shelf bracket {k}{bx:.2f}', bx - 0.012, bx + 0.012, WALL_Y - 0.22, WALL_Y - 0.028, z - 0.012, z, brass, 0.002))
-            A(_box(f'Bar shelf bracket upright {k}{bx:.2f}', bx - 0.012, bx + 0.012, WALL_Y - 0.036, WALL_Y - 0.028, z - 0.14, z, brass, 0.002))
+        # concealed floating-shelf fixings: steel rods drilled into the shelf core (not modelled, nothing shows)
         A(_box(f'Bar shelf lip {k}', SH0, SH1, WALL_Y - 0.27, WALL_Y - 0.255, z - 0.028, z + 0.002, teak, 0.002))
         A(_box(f'Bar shelf LED {k}', SH0 + 0.04, SH1 - 0.04, WALL_Y - 0.25, WALL_Y - 0.238, z - 0.006, z - 0.002, m_led(), 0.0))
     # lower shelf: 3 bottles + a carafe; upper shelf: 2 wine glasses + a small antique-brass bowl
@@ -288,9 +381,9 @@ def build_bar():
     for k, x in enumerate(SCONCE_X):
         sc = VB.make_globe_sconce(PFX + f'Bar sconce {k}', brass); sc.matrix_world = _T(x, WALL_Y - 0.028, SCONCE_Z) @ _RZ(0); A(sc)
     # ---------------------------------------------------------------- counter return along the east edge (fluted west, south and east faces)
-    A(_box('Bar counter plinth', XP0 + 0.05, XP1 - 0.05, YP1 + 0.05, WALL_Y, FLOOR_Z, PL, dark, 0.003))
+    A(_box('Bar counter plinth', XP0 + 0.05, XP1 - 0.05, YP1 + 0.05, WALL_Y - 0.001, FLOOR_Z + 0.001, PL, dark, 0.003))
     A(_box('Bar counter body', XP0, XP1, YP1, WALL_Y, PL, TOP_P[0], teak, 0.004))
-    A(_box('Bar counter recess filler', WALL_STEP_X - 0.01, XP1, WALL_Y - 0.01, WALL_Y2, FLOOR_Z, TOP_P[1], teak, 0.003))
+    A(_box('Bar counter recess filler', WALL_STEP_X + 0.001, XP1, WALL_Y - 0.01, WALL_Y2 - 0.001, 0.001, TOP_P[1], teak, 0.003))   # stands on the building floor (z 0) in the wall recess
     A(_reeds('Bar counter flutes', 'y', YP1 + 0.02, YF - 0.05, XP0, PL + 0.02, TOP_P[0] - 0.02, teak, -1))
     A(_reeds('Bar counter end flutes', 'x', XP0 + 0.015, XP1 - 0.015, YP1, PL + 0.02, TOP_P[0] - 0.02, teak, -1))
     A(_reeds('Bar counter east flutes', 'y', YP1 + 0.02, WALL_Y - 0.02, XP1, PL + 0.02, TOP_P[0] - 0.02, teak, 1))
@@ -315,17 +408,27 @@ def build_bar():
         ax = Vector((0.18 * math.cos(a), 0.18 * math.sin(a), 1)).normalized(); b.leaf(base, ax, Vector((math.cos(a), math.sin(a), 0)), h, 0.045, leafm, fold=0.3, bend=0.05)
     A(b.obj(PFX + 'Bar snake plant leaves', angle=60))
     # ---------------------------------------------------------------- lights (all 2700 K, hidden from the camera)
+    led_w = 12.0 * (SH1 - SH0 - 0.08)                     # 12 W per metre of LED channel
     for k, z in enumerate((1.285, 1.605)):
-        A(VB._light(PFX + f'Bar shelf glow {k}', 'AREA', ((SH0 + SH1) / 2, WALL_Y - 0.2, z), 5.0, aim=((SH0 + SH1) / 2, WALL_Y - 0.2, 0.0), shape='RECTANGLE', sx=SH1 - SH0 - 0.1, sy=0.03))
-    A(VB._light(PFX + 'Bar cooler lamp', 'POINT', ((cx0 + cx1) / 2, YF + 0.14, cz1 - 0.08), 8.0, size=0.04, color=WARM))
+        A(VB._light(PFX + f'Bar shelf glow {k}', 'AREA', ((SH0 + SH1) / 2, WALL_Y - 0.2, z), led_w, aim=((SH0 + SH1) / 2, WALL_Y - 0.12, 0.0), shape='RECTANGLE', sx=SH1 - SH0 - 0.08, sy=0.02, spread=120))
+    # the bottom shelf channel also washes the worktop / backsplash slats below the lower shelf
+    A(VB._light(PFX + 'Bar under-shelf wash', 'AREA', ((SH0 + SH1) / 2, WALL_Y - 0.06, 1.27), led_w * 0.6, aim=((SH0 + SH1) / 2, WALL_Y - 0.03, 0.9), shape='RECTANGLE', sx=SH1 - SH0 - 0.08, sy=0.02, spread=100))
+    # globe sconces: a scallop up and down the slats from each (narrow spots grazing the slat face) + the globe's own glow
+    for k, x in enumerate(SCONCE_X):
+        for dz, nm in ((1, 'up'), (-1, 'down')):
+            A(VB._light(PFX + f'Bar sconce {k} scallop {nm}', 'SPOT', (x, WALL_Y - 0.075, SCONCE_Z + 0.08 * dz), 7.0, aim=(x, WALL_Y - 0.03, SCONCE_Z + 1.0 * dz), size=0.02, spot=58, blend=0.35))
+    A(VB._light(PFX + 'Bar cooler lamp', 'POINT', ((cx0 + cx1) / 2, YF + 0.14, cz1 - 0.08), 10.0, size=0.04, color=WARM))
     for p_ in parts:
         if p_.name.startswith('Bar '): p_.name = PFX + p_.name
     for q in parts:
         for o in C.family(q):
             if o.type == 'LIGHT':
-                o.data.color = WARM
+                o.data.color = (1, 1, 1)
+                try: o.data.use_temperature = True; o.data.temperature = 2700.0
+                except Exception: o.data.color = WARM
                 try: o.visible_camera = False
                 except Exception: pass
+                if 'sconce' in o.name and o.data.type == 'POINT': o.data.energy = 6.0      # the globe itself: a brighter warm glow
     root = new_root(PFX + 'Bar'); adopt(root, *[q for q in parts if q.parent is None]); root['dims'] = (XP1 - XB0, WALL_Y - YP1, TOP_P[1])
     _link(root, coll)
     # ---------------------------------------------------------------- stools: saffron cotton upholstered pads (no cane, no leather), antique-brass foot rings
@@ -375,10 +478,22 @@ def _blades(b, base, n, h, spread, m, rng, w=0.012, arch=0.25):
             if prev: b.face((prev[0], prev[1], row[1], row[0]), m)
             prev = row
 
+def _offset_poly(pts, d):
+    """offset a simple 2D polygon inwards by d (mitred corners)"""
+    import numpy as np
+    P_ = np.array(pts, float); n = len(P_); area = 0.5 * sum(P_[i, 0] * P_[(i + 1) % n, 1] - P_[(i + 1) % n, 0] * P_[i, 1] for i in range(n)); s = 1 if area > 0 else -1
+    out = []
+    for i in range(n):
+        a, b, c = P_[i - 1], P_[i], P_[(i + 1) % n]
+        e1 = (b - a) / np.linalg.norm(b - a); e2 = (c - b) / np.linalg.norm(c - b)
+        n1 = s * np.array((-e1[1], e1[0])); n2 = s * np.array((-e2[1], e2[0])); m = n1 + n2; m /= np.linalg.norm(m)
+        out.append(tuple(b + m * d / max(0.2, float(np.dot(m, n1)))))
+    return out
+
 def build_beds():
     coll = _coll(ROOM); teak = m_teak(); parts = []
     mulch = mat('V7 deck bed mulch', '#3a2e24', 0.95)
-    bm = bmesh.new(); vs = [bm.verts.new((x, y, FLOOR_Z)) for x, y in BED]; f = bm.faces.new(vs)
+    bm = bmesh.new(); vs = [bm.verts.new((x, y, FLOOR_Z + 0.001)) for x, y in _offset_poly(BED, 0.004)]; f = bm.faces.new(vs)   # 4 mm clear of the parapet / wall
     if f.normal.z < 0: f.normal_flip()
     ex = bmesh.ops.extrude_face_region(bm, geom=[f]); top = [g for g in ex['geom'] if isinstance(g, bmesh.types.BMFace)][0]
     bmesh.ops.translate(bm, vec=(0, 0, BED_H), verts=top.verts)
@@ -396,7 +511,7 @@ def build_beds():
     path = [(x, -5.68) for x in [1.45 + 0.0 * i for i in range(1)]]
     x = 1.45; spots = []
     while x < 8.55:
-        spots.append((x, -5.67 + rng.uniform(-0.05, 0.05))); x += rng.uniform(0.30, 0.48)
+        spots.append((x, -5.66 + rng.uniform(-0.04, 0.04))); x += rng.uniform(0.30, 0.48)
     for c in ((8.85, -5.62), (9.08, -5.42), (9.22, -5.20)): spots.append(c)
     kinds = []; order = ['fern', 'grass', 'mondo', 'sans', 'grass', 'fern', 'mondo']; oi = 0
     while len(kinds) < len(spots):
@@ -405,7 +520,7 @@ def build_beds():
     for (x, y), kd in zip(spots, kinds):
         if kd == 'fern' and nf < len(ferns):
             o = ferns[nf]; nf += 1; bb = _bbox(o); w0 = max(bb[1].x - bb[0].x, bb[1].y - bb[0].y)
-            s = rng.uniform(0.48, 0.6) / w0                                   # fern footprint 0.45..0.58 m -> fits the 0.56 m bed
+            s = rng.uniform(0.42, 0.50) / w0                                   # fern footprint 0.42..0.50 m -> clear of the glass
             o.rotation_euler = (0, 0, o.rotation_euler.z + rng.uniform(0, 2 * math.pi)); o.scale = tuple(v * s for v in o.scale); bpy.context.view_layer.update()
             bb = _bbox(o); c = (bb[0] + bb[1]) / 2; o.location.x += x - c.x; o.location.y += y - c.y; o.location.z += zs - bb[0].z + 0.01
         elif kd in ('grass', 'fern'):
@@ -439,7 +554,7 @@ def glazed_planter():
         lb.leaf(b1, (d + Vector((math.cos(a), math.sin(a), 0)) * 0.25).normalized(), Vector((math.cos(a + 1.57), math.sin(a + 1.57), 0)), rng.uniform(0.36, 0.48), 0.13, leafm, fold=0.15, bend=0.12)
     lv = lb.obj(PFX + 'Glazed planter leaves', angle=60)
     for pl in lv.data.polygons: pl.use_smooth = True
-    root = new_root(PFX + 'Glazed planter plant'); adopt(root, lv, *tubes); _link(root, coll)
+    root = new_root(PFX + 'Glazed planter plant'); adopt(root, lv, *tubes); adopt(pot, root); _link(pot, coll)        # the plant belongs to its pot
 
 def soft_furnishing():
     """hero colours teal / saffron / rani pink (each 3+ times), one print only (the dhurrie), antique brass on the swing chains + table"""
@@ -504,7 +619,7 @@ def rebuild_chains(a=0.0135, b=0.0072, r=0.0026, pitch=0.0205):
     LOG('v7 deck: swing chains rebuilt (%d strands, %.1f cm antique-brass links)' % (len(strands), 2 * (a + r) * 100))
 
 # ================================================================================================ 3. balustrade
-RAIL = [(1.231, -6.02), (8.52, -6.02), (9.07, -5.858), (9.45, -5.497), (9.61, -5.035), (9.61, -0.5125)]
+RAIL = [(1.261, -6.02), (8.52, -6.02), (9.07, -5.858), (9.45, -5.497), (9.61, -5.035), (9.61, -0.5425)]   # ends 30 mm off the building
 UPSTAND = 0.30; RAIL_H = 1.10
 
 def build_balustrade():
@@ -519,7 +634,7 @@ def build_balustrade():
         a, b = Vector((*a, 0)), Vector((*b, 0)); d = b - a; L = d.length; t = d.normalized(); ang = math.degrees(math.atan2(t.y, t.x))
         npan = max(1, math.ceil(L / 1.45)); pw = L / npan
         for k in range(npan + 1):
-            p = a + t * (pw * k); parts.append(box(f'Balustrade post {i}.{k}', (0.04, 0.04, RAIL_H - UPSTAND - 0.04), (p.x, p.y, (UPSTAND + RAIL_H - 0.04) / 2), steel, bevel=0.004))
+            p = a + t * (pw * k); parts.append(box(f'Balustrade post {i}.{k}', (0.04, 0.04, RAIL_H - UPSTAND - 0.042), (p.x, p.y, (UPSTAND + RAIL_H - 0.04) / 2 + 0.001), steel, bevel=0.004))
         for k in range(npan):
             p = a + t * (pw * (k + 0.5)); g = box(f'Balustrade glass {i}.{k}', (pw - 0.06, 0.012, RAIL_H - UPSTAND - 0.10), (0, 0, 0), glass, bevel=0.002)
             g.location = (p.x, p.y, UPSTAND + 0.04 + (RAIL_H - UPSTAND - 0.10) / 2); g.rotation_euler = (0, 0, math.radians(ang)); parts.append(g)
@@ -531,6 +646,21 @@ def build_balustrade():
     LOG('v7 deck: glass balustrade', len(parts), 'parts along', len(RAIL) - 1, 'runs')
     return root
 
+MB_RAIL = [(1.262, -6.945), (2.435, -6.945), (2.435, -9.245), (1.262, -9.245)]      # Master Balcony frameless glass, seen from the deck
+def master_balcony_rail():
+    """the Master Balcony's frameless glass (seen beside the deck) gets the deck's teak handrail on 40 mm black steel posts, so it reads
+    as a finished balustrade return instead of a glass cubicle"""
+    if not bpy.data.objects.get('Balustrade Master Balcony glass and rail'): return
+    coll = _coll('Master Balcony'); teak = m_teak(); steel = m_black_steel(); parts = []
+    for i, (a, b) in enumerate(zip(MB_RAIL[:-1], MB_RAIL[1:])):
+        a, b = Vector((*a, 0)), Vector((*b, 0)); d = b - a; L = d.length; ang = math.degrees(math.atan2(d.y, d.x))
+        hr = box(f'Master Balcony – teak handrail {i}', (L + 0.05, 0.05, 0.04), (0, 0, 0), teak, bevel=0.008)
+        hr.location = (a + b) / 2 + Vector((0, 0, 1.122)); hr.rotation_euler = (0, 0, math.radians(ang)); parts.append(hr)
+    for k, (x, y) in enumerate(((2.385, -6.99), (2.385, -9.20))):              # inside the two outer corners, just clear of the glass
+        parts.append(box(f'Master Balcony – rail post {k}', (0.04, 0.04, 1.117), (x, y, -0.019 + 1.117 / 2), steel, bevel=0.004))
+    root = new_root('Master Balcony – teak handrail'); adopt(root, *parts); _link(root, coll)
+    LOG('v7 deck: Master Balcony glass finished with a teak handrail + 2 corner posts')
+
 # ================================================================================================ 4. river view
 def ensure_pano(log=print):
     if os.path.exists(PANO): return PANO
@@ -539,7 +669,7 @@ def ensure_pano(log=print):
     if not src or bpy.data.is_dirty:
         src = os.path.join(PANO_DIR, '_src.blend'); bpy.ops.wm.save_as_mainfile(filepath=src, copy=True)
     log('v7 deck: rendering the river panorama (once) ->', PANO)
-    subprocess.run([sys.executable, os.path.join(_HERE, 'v7_river.py'), src, PANO, '6144', '32'], check=True)
+    subprocess.run([sys.executable, os.path.join(_HERE, 'v7_river.py'), src, PANO, '6144', '32'], check=True)   # ~25 min on 4 cores
     return PANO
 
 def river_world(log=print):
@@ -578,10 +708,34 @@ def river_world(log=print):
     if view is not None:
         f = nt.nodes.new('ShaderNodeMapRange'); f.interpolation_type = 'SMOOTHSTEP'; L(el, f.inputs[0]); f.inputs[1].default_value = math.radians(3.0); f.inputs[2].default_value = math.radians(6.5)
         mx = nt.nodes.new('ShaderNodeMix'); mx.data_type = 'RGBA'; L(f.outputs[0], mx.inputs[0]); L(sky.outputs['Color'], mx.inputs[6]); L(view.outputs['Color'], mx.inputs[7]); skyc = mx.outputs[2]
+    # daylight: a softer, hazier sky behind the landscape (less saturated, lifted towards the horizon haze)
+    hs = nt.nodes.new('ShaderNodeHueSaturation'); hs.inputs['Saturation'].default_value = 0.72; L(skyc, hs.inputs['Color'])
+    hz = nt.nodes.new('ShaderNodeMapRange'); hz.interpolation_type = 'SMOOTHSTEP'; L(el, hz.inputs[0]); hz.inputs[1].default_value = math.radians(2.0); hz.inputs[2].default_value = math.radians(22.0)
+    hz.inputs[3].default_value = 0.35; hz.inputs[4].default_value = 0.0
+    hm = nt.nodes.new('ShaderNodeMix'); hm.data_type = 'RGBA'; L(hz.outputs[0], hm.inputs[0]); L(hs.outputs[0], hm.inputs[6]); hm.inputs[7].default_value = (0.78, 0.80, 0.80, 1)
+    skyc = hm.outputs[2]
+    # dusk (blue hour) for the camera rays: a warm horizon glow under a deep blue sky, the landscape dimmed to a blue-grey silhouette.
+    # 'deck dusk' = 0 (day) / 1 (dusk) is set by the preview / render scripts; the lighting rays keep the scene sky.
+    dv = nt.nodes.new('ShaderNodeValue'); dv.name = dv.label = 'deck dusk'; dv.outputs[0].default_value = 0.0
+    dg = nt.nodes.new('ShaderNodeMapRange'); L(el, dg.inputs[0]); dg.inputs[1].default_value = 0.0; dg.inputs[2].default_value = math.radians(60.0)
+    rp = nt.nodes.new('ShaderNodeValToRGB'); L(dg.outputs[0], rp.inputs[0]); els = rp.color_ramp.elements
+    for i, (pos, c) in enumerate(((0.0, (1.00, 0.50, 0.24)), (0.05, (0.62, 0.40, 0.42)), (0.16, (0.22, 0.25, 0.42)), (0.45, (0.07, 0.09, 0.22)), (1.0, (0.03, 0.05, 0.16)))):
+        e = els[i] if i < 2 else els.new(pos); e.position = pos; e.color = (*c, 1)
+    dsk = nt.nodes.new('ShaderNodeVectorMath'); dsk.operation = 'SCALE'; L(rp.outputs[0], dsk.inputs[0]); dsk.inputs['Scale'].default_value = 2.0; dsk.label = 'dusk sky level'   # x0.05 lighting sky, +1.3 EV in the dusk grade
+    sky_mix = nt.nodes.new('ShaderNodeMix'); sky_mix.data_type = 'RGBA'; L(dv.outputs[0], sky_mix.inputs[0]); L(skyc, sky_mix.inputs[6]); L(dsk.outputs[0], sky_mix.inputs[7])
+    land_t = nt.nodes.new('ShaderNodeMix'); land_t.data_type = 'RGBA'; land_t.blend_type = 'MULTIPLY'; L(dv.outputs[0], land_t.inputs[0]); L(it.outputs['Color'], land_t.inputs[6])
+    land_t.inputs[7].default_value = (0.70, 0.85, 1.35, 1); land_t.label = 'dusk landscape tint'
     inv = M('SUBTRACT', 1.0, it.outputs['Alpha'])
-    sc_ = nt.nodes.new('ShaderNodeVectorMath'); sc_.operation = 'SCALE'; L(skyc, sc_.inputs[0]); L(inv, sc_.inputs['Scale'])
-    add = nt.nodes.new('ShaderNodeVectorMath'); add.operation = 'ADD'; L(sc_.outputs[0], add.inputs[0]); L(it.outputs['Color'], add.inputs[1])
+    sc_ = nt.nodes.new('ShaderNodeVectorMath'); sc_.operation = 'SCALE'; L(sky_mix.outputs[2], sc_.inputs[0]); L(inv, sc_.inputs['Scale'])
+    add = nt.nodes.new('ShaderNodeVectorMath'); add.operation = 'ADD'; L(sc_.outputs[0], add.inputs[0]); L(land_t.outputs[2], add.inputs[1])
     L(add.outputs[0], target)
+    # what counts as 'the view': camera rays, and camera rays that went straight through refractive glass (no diffuse / glossy bounce),
+    # so the plate seen through a balustrade or window pane is the same plate seen above it (no seam at the handrail)
+    fac_in = next((l.to_socket for l in lp.outputs['Is Camera Ray'].links), None)
+    if fac_in is not None:
+        bounced = M('GREATER_THAN', M('ADD', lp.outputs['Diffuse Depth'], lp.outputs['Glossy Depth']), 0.5)
+        thru = M('MULTIPLY', lp.outputs['Is Transmission Ray'], M('SUBTRACT', 1.0, bounced))
+        L(M('MAXIMUM', lp.outputs['Is Camera Ray'], thru), fac_in)
     # drop the old horizon haze chain (beige band below the horizon; nothing else reads it)
     for nm in ('Mix', 'Map Range', 'Separate XYZ', 'Texture Coordinate.001'):
         n = nt.nodes.get(nm)
@@ -594,7 +748,7 @@ def apply(log=print):
     global LOG; LOG = log
     sc = bpy.context.scene
     if sc.get('v7_deck_applied'): log('v7 deck: already applied'); return
-    deck_floor(); relayout(); soft_furnishing(); glazed_planter(); build_balustrade(); build_beds(); build_bar(); river_world(log)
+    deck_floor(); relayout(); soft_furnishing(); glazed_planter(); build_balustrade(); master_balcony_rail(); build_beds(); build_bar(); settle(log); river_world(log)
     bpy.context.view_layer.update(); sc['v7_deck_applied'] = 1
 
 if __name__ == '__main__':

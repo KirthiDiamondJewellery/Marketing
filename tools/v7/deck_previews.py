@@ -1,16 +1,24 @@
-"""render deck preview stills: python3 v7/deck_previews.py <blend> <outdir> [spp=48] [res=1280x800] [names...]"""
+"""render deck preview stills: python3 v7/deck_previews.py <blend> <outdir> [spp=64] [res=1280x800] [names...]
+
+House grade (STYLE.md): lamps 2700 K blackbody; camera white balance 4200 K for the daylight views, 3500 K for the dusk / lamp views.
+Dusk = blue hour: the lighting sky at 5 %, no sun, +1.3 EV, and the world's 'deck dusk' switch (v7_deck.river_world) turns the
+camera-ray sky into a deep blue-hour gradient with a warm horizon and dims the river panorama to a blue-grey silhouette.
+"""
 import bpy, sys, os, math
 from mathutils import Vector
 blend, outdir = sys.argv[1], sys.argv[2]
-spp = int(sys.argv[3]) if len(sys.argv) > 3 else 48
+spp = int(sys.argv[3]) if len(sys.argv) > 3 else 64
 rx, ry = (int(v) for v in (sys.argv[4] if len(sys.argv) > 4 else '1280x800').split('x'))
 only = sys.argv[5:]
-VIEWS = {   # name: (eye, target, lens)  - eye 1.45-1.6 m, 24-28 mm, level-ish
+WB_DAY, WB_DUSK = 4200.0, 3500.0
+VIEWS = {   # name: (eye, target, lens[, shift_y])  - eye 1.45-1.6 m, 24-28 mm, level-ish
+    'deck_bar_hero': ((5.55, -5.50, 1.50), (5.50, -1.50, 0.95), 24),          # the whole L, all stools, foot rail, floor, slat head / soffit
+    'deck_bar_hero_dusk': ((5.55, -5.50, 1.50), (5.50, -1.50, 0.95), 24),
+    'deck_bar': ((4.85, -3.80, 1.45), (5.35, -1.00, 1.30), 28),
+    'deck_bar_dusk': ((4.60, -3.90, 1.45), (6.60, -1.20, 1.40), 24),          # the lit backbar + return, the dusk sky over the east parapet
+    'deck_bar_seat': ((5.10, -2.60, 1.45), (12.0, -3.0, 1.30), 24),
     'deck_from_living': ((3.45, 2.05, 1.50), (3.45, -4.5, 1.10), 24),
-    'deck_outward': ((3.55, -0.85, 1.55), (3.60, -6.5, 1.10), 24),
-    'deck_bar': ((4.95, -3.35, 1.50), (5.30, -1.00, 1.15), 28),
-    'deck_bar_dusk': ((4.95, -3.35, 1.50), (5.30, -1.00, 1.15), 28),
-    'deck_bar_seat': ((5.10, -2.60, 1.50), (12.0, -3.0, 1.05), 24),
+    'deck_outward': ((1.70, -3.00, 1.50), (4.80, -6.60, 0.95), 24),           # beside the jhoola's west end (not behind it), towards the river
     'river_from_railing': ((5.2, -5.30, 1.60), (7.0, -12.0, 1.05), 24),
     'master_window': ((-2.2, -6.0, 1.50), (2.6, -12.5, 1.10), 24),
     'bed1_window': ((-4.4, 1.56, 1.50), (-12.0, 1.4, 1.30), 24),
@@ -21,28 +29,35 @@ c.device = 'CPU'; c.samples = spp; c.use_adaptive_sampling = True; c.adaptive_th
 try: c.denoiser = 'OPENIMAGEDENOISE'
 except Exception: pass
 sc.render.resolution_x, sc.render.resolution_y, sc.render.resolution_percentage = rx, ry, 100
-sc.render.threads_mode = 'FIXED'; sc.render.threads = 4
+sc.render.threads_mode = 'FIXED'; sc.render.threads = int(os.environ.get('THREADS', '4'))
 sc.render.image_settings.file_format = 'JPEG'; sc.render.image_settings.quality = 90
-vs = sc.view_settings                                   # house grade (STYLE.md): lamps 2700 K, camera white balance 3500 K
-try: vs.use_white_balance = True; vs.white_balance_temperature = 3500.0
-except Exception as e: print('white balance not set:', e)
+vs = sc.view_settings
 cd = bpy.data.cameras.new('deck_prev'); cam = bpy.data.objects.new('deck_prev', cd); sc.collection.objects.link(cam); sc.camera = cam
 cd.clip_start = 0.05; cd.clip_end = 500
 os.makedirs(outdir, exist_ok=True)
+nt = sc.world.node_tree; DUSK = nt.nodes.get('deck dusk')
+
 def dusk(on, _keep={}):
-    """blue-hour: sky at ~5 %, no sun, +1.3 EV, so the 2700 K sconces / hidden shelf LEDs / cooler read"""
-    nt = sc.world.node_tree; sun = bpy.data.objects.get('Sun golden')
-    if on:
+    sun = bpy.data.objects.get('Sun golden')
+    if on and not _keep:
         _keep['bg'] = [(n, n.inputs['Strength'].default_value) for n in nt.nodes if n.type == 'BACKGROUND']
         for n, v in _keep['bg']: n.inputs['Strength'].default_value = v * 0.05
         if sun: _keep['sun'] = sun.data.energy; sun.data.energy = 0.0
-        _keep['ev'] = sc.view_settings.exposure; sc.view_settings.exposure += 1.3
-    elif _keep:
+        _keep['ev'] = vs.exposure; vs.exposure += 1.3
+        if DUSK: DUSK.outputs[0].default_value = 1.0
+    elif not on and _keep:
         for n, v in _keep['bg']: n.inputs['Strength'].default_value = v
         if sun and 'sun' in _keep: sun.data.energy = _keep['sun']
-        sc.view_settings.exposure = _keep['ev']; _keep.clear()
-for name, (eye, tgt, lens) in VIEWS.items():
+        vs.exposure = _keep['ev']; _keep.clear()
+        if DUSK: DUSK.outputs[0].default_value = 0.0
+
+for name, v in VIEWS.items():
     if only and name not in only: continue
-    dusk(name.endswith('_dusk'))
-    cd.lens = lens; cam.location = eye; cam.rotation_euler = (Vector(tgt) - Vector(eye)).to_track_quat('-Z', 'Y').to_euler()
+    eye, tgt, lens = v[:3]
+    is_dusk = name.endswith('_dusk')
+    dusk(is_dusk)
+    try: vs.use_white_balance = True; vs.white_balance_temperature = WB_DUSK if is_dusk else WB_DAY
+    except Exception as e: print('white balance not set:', e)
+    cd.lens = lens; cd.shift_y = v[3] if len(v) > 3 else 0.0
+    cam.location = eye; cam.rotation_euler = (Vector(tgt) - Vector(eye)).to_track_quat('-Z', 'Y').to_euler()
     sc.render.filepath = os.path.join(outdir, name + '.jpg'); bpy.ops.render.render(write_still=True); print('wrote', sc.render.filepath, flush=True)
