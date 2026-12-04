@@ -1,41 +1,36 @@
-# Main kitchen r4 (evening, all views 3000 K). One build: v5 -> v8_wallfix @ad87e9d -> v7_kitchen (helper-x 1d35c10) -> v7_dining_ceiling (helper-k 37443bf) -> v7_main_kitchen @e506c6e
+# Main kitchen r5 (evening, all views 3000 K). One build: v5 -> v8_wallfix @ad87e9d -> v7_kitchen (helper-x dbb5fa9) -> v7_dining_ceiling (helper-k 37443bf) -> v7_main_kitchen @4fcd36e. 2x crops in crops/.
 
 ```
-Evening set, STYLE 20a7bfd: every view at 3000 K (EV +0.5). Hue rows at 3000 K.
-01_entrance: WB 3000 K, EV +0.5; plaster R-B +22; lit sage #5d5f4b h66; skirting teak h-; beam teak h15; teal h-
-02_window_back: WB 3000 K, EV +0.5; plaster R-B +22; lit sage #5d5848 h46; skirting teak h-; beam teak h6; teal h-
-03_range_wall: WB 3000 K, EV +0.5; plaster R-B +23; lit sage #393829 h56; skirting teak h-; beam teak h-; teal h-
-04_dresser_island: WB 3000 K, EV +0.5; plaster R-B +23; lit sage #6d705b h69; skirting teak h7; beam teak h3; teal h195
-05_wide: WB 3000 K, EV +0.5; plaster R-B +22; lit sage #585744 h57; skirting teak h-; beam teak h15; teal h-
+Evening set, STYLE 20a7bfd: every view at 3000 K. Hue rows at 3000 K.
+01_entrance: WB 3000 K, EV +0.0; plaster R-B +34; lit sage #7e7e67 h60; skirting teak h-; beam teak h16; teal h-
+02_window_back: WB 3000 K, EV +0.0; plaster R-B +36; lit sage #85826b h53; skirting teak h-; beam teak h8; teal h-
+03_range_wall: WB 3000 K, EV +0.0; plaster R-B +34; lit sage #6a6d57 h68; skirting teak h-; beam teak h-; teal h-
+04_dresser_island: WB 3000 K, EV +0.0; plaster R-B +33; lit sage #7e7f67 h62; skirting teak h8; beam teak h5; teal h193
+05_wide: WB 3000 K, EV +0.0; plaster R-B +34; lit sage #878972 h65; skirting teak h-; beam teak h18; teal h-
 
-sage: #9caf94 -> lit #6c705a / median #434132 / shaded #302e22 (01_entrance, WB 3000, n=8882)
-sage: #9caf94 -> lit #6d6856 / median #2f2e23 / shaded #2b2a1f (02_window_back, WB 3000, n=2786)
-sage: #9caf94 -> lit #454432 / median #373629 / shaded #302f23 (03_range_wall, WB 3000, n=10187)
-sage: #9caf94 -> lit #7e826b / median #4b4839 / shaded #363226 (04_dresser_island, WB 3000, n=7122)
-sage: #9caf94 -> lit #686752 / median #413d2f / shaded #333125 (05_wide, WB 3000, n=6943)
-terrazzo: #e8e2d6 -> lit #b1a295 / median #756557 / shaded #56473c (01_entrance, WB 3000, n=1829)
-terrazzo: #e8e2d6 -> lit #99897b / median #736255 / shaded #4f4037 (02_window_back, WB 3000, n=1903)
-terrazzo: #e8e2d6 -> lit #b2a595 / median #6a5a4c / shaded #524439 (03_range_wall, WB 3000, n=5699)
-terrazzo: #e8e2d6 -> lit #ada293 / median #766558 / shaded #5b4a3f (04_dresser_island, WB 3000, n=2987)
-terrazzo: #e8e2d6 -> lit #b3a696 / median #736354 / shaded #58493e (05_wide, WB 3000, n=1933)
-teak skirting: #8a5a30 (kitchen teak) -> lit #6c4b47 / median #4f3227 / shaded #3e271d (04_dresser_island, WB 3000, n=381)
-beam teak: K 37443bf -> lit #3f241a / median #30170f / shaded #27120b (01_entrance, WB 3000, n=2987)
-beam teak: K 37443bf -> lit #543430 / median #41221c / shaded #28140d (02_window_back, WB 3000, n=3430)
-beam teak: K 37443bf -> lit #493130 / median #2c160f / shaded #23100a (04_dresser_island, WB 3000, n=2098)
-beam teak: K 37443bf -> lit #3f2319 / median #311810 / shaded #29130c (05_wide, WB 3000, n=2424)
-brass: #a88a55-#c2a46e -> lit #71553c / median #3e291d / shaded #341f13 (01_entrance, WB 3000, n=378)
-brass: #a88a55-#c2a46e -> lit #604531 / median #41291c / shaded #311e14 (02_window_back, WB 3000, n=342)
-brass: #a88a55-#c2a46e -> lit #98765a / median #483021 / shaded #342015 (03_range_wall, WB 3000, n=360)
-brass: #a88a55-#c2a46e -> lit #72553f / median #4c3120 / shaded #322115 (04_dresser_island, WB 3000, n=286)
-brass: #a88a55-#c2a46e -> lit #7d5e47 / median #402c1f / shaded #352014 (05_wide, WB 3000, n=399)
-copper: #b88a6e-#eeb592 -> lit #583229 / median #46241b / shaded #381d13 (01_entrance, WB 3000, n=385)
-copper: #b88a6e-#eeb592 -> lit #62382e / median #4f291f / shaded #402017 (02_window_back, WB 3000, n=621)
-copper: #b88a6e-#eeb592 -> lit #64372a / median #4c271c / shaded #391c13 (03_range_wall, WB 3000, n=754)
-copper: #b88a6e-#eeb592 -> lit #60372c / median #4e281e / shaded #3d1e15 (04_dresser_island, WB 3000, n=796)
-copper: #b88a6e-#eeb592 -> lit #573328 / median #49251c / shaded #3c1e15 (05_wide, WB 3000, n=371)
-runner: #ece5d5 / #b3821f border -> lit #887869 / median #6a5f58 / shaded #554539 (01_entrance, WB 3000, n=30)
-runner: #ece5d5 / #b3821f border -> lit #8e8276 / median #675d58 / shaded #5a534f (05_wide, WB 3000, n=158)
-range enamel: #e9e0cc -> lit #5b483b / median #4e3d33 / shaded #44392e (01_entrance, WB 3000, n=201)
-range enamel: #e9e0cc -> lit #574438 / median #4e3e32 / shaded #47382d (03_range_wall, WB 3000, n=1216)
-range enamel: #e9e0cc -> lit #57463d / median #4f3f34 / shaded #43352c (05_wide, WB 3000, n=140)
+sage: #9caf94 -> lit #7e7e67 / median #646550 / shaded #4d4937 (01_entrance, WB 3000, n=8907)
+sage: #9caf94 -> lit #85826b / median #3b3c2a / shaded #383826 (02_window_back, WB 3000, n=2786)
+sage: #9caf94 -> lit #6a6d57 / median #626550 / shaded #545642 (03_range_wall, WB 3000, n=10269)
+sage: #9caf94 -> lit #7e7f67 / median #61624f / shaded #413e2d (04_dresser_island, WB 3000, n=7122)
+sage: #9caf94 -> lit #878972 / median #656752 / shaded #4e4b39 (05_wide, WB 3000, n=6968)
+terrazzo: #e8e2d6 -> lit #bfb0a3 / median #998979 / shaded #7d6f5e (01_entrance, WB 3000, n=1829)
+terrazzo: #e8e2d6 -> lit #bcae9f / median #a09080 / shaded #635344 (02_window_back, WB 3000, n=1903)
+terrazzo: #e8e2d6 -> lit #ad9f8f / median #8e7e6e / shaded #726253 (03_range_wall, WB 3000, n=5699)
+terrazzo: #e8e2d6 -> lit #bfb2a4 / median #9d8d7d / shaded #7d6555 (04_dresser_island, WB 3000, n=2987)
+terrazzo: #e8e2d6 -> lit #beafa2 / median #948473 / shaded #7a6a5a (05_wide, WB 3000, n=1933)
+teak skirting: #8a5a30 -> lit #472927 / median #2f1a14 / shaded #29150f (02_window_back, WB 3000, n=16)
+teak skirting: #8a5a30 -> lit #5e3e39 / median #42291f / shaded #332018 (04_dresser_island, WB 3000, n=370)
+brass: #a88a55-#c2a46e -> lit #77583f / median #4f3825 / shaded #432818 (01_entrance, WB 3000, n=378)
+brass: #a88a55-#c2a46e -> lit #735238 / median #563623 / shaded #432a1b (02_window_back, WB 3000, n=342)
+brass: #a88a55-#c2a46e -> lit #917154 / median #583c29 / shaded #3f2717 (03_range_wall, WB 3000, n=383)
+brass: #a88a55-#c2a46e -> lit #7d5d45 / median #5f422d / shaded #432c1c (04_dresser_island, WB 3000, n=298)
+brass: #a88a55-#c2a46e -> lit #7f624b / median #533b28 / shaded #432919 (05_wide, WB 3000, n=397)
+copper: #b88a6e-#eeb592 -> lit #714334 / median #5c3324 / shaded #4e2b1d (01_entrance, WB 3000, n=385)
+copper: #b88a6e-#eeb592 -> lit #764436 / median #623426 / shaded #512a1d (02_window_back, WB 3000, n=621)
+copper: #b88a6e-#eeb592 -> lit #764534 / median #623526 / shaded #53291c (03_range_wall, WB 3000, n=754)
+copper: #b88a6e-#eeb592 -> lit #724233 / median #623325 / shaded #51291c (04_dresser_island, WB 3000, n=796)
+copper: #b88a6e-#eeb592 -> lit #704335 / median #5f3325 / shaded #512a1c (05_wide, WB 3000, n=371)
+range enamel: #e9e0cc -> lit #927e6c / median #8a7966 / shaded #766757 (01_entrance, WB 3000, n=201)
+range enamel: #e9e0cc -> lit #907e6c / median #8d7b68 / shaded #776556 (03_range_wall, WB 3000, n=1216)
+range enamel: #e9e0cc -> lit #927f6d / median #8c7a68 / shaded #736154 (05_wide, WB 3000, n=140)
 ```
