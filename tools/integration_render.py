@@ -311,10 +311,17 @@ def probe_wb4(sc, tmp, room='', spp=16, res=(320, 200), cam=None, dg=None):
                 (d['emerald_hue'] is None or EMERALD_HUE[0] <= d['emerald_hue'] <= EMERALD_HUE[1]))
     dimev = lambda lu: 0.5 if lu < DIM_LUMA - 25 else 0.25 if lu < DIM_LUMA else 0.0
     warm = [wb for wb in WB_LADDER if cand[wb]['rb'] >= WARM_RB]
-    first = warm[0] if warm else WB_LADDER[-1]
-    ok = [wb for wb in WB_LADDER if wb >= first and teal_ok(wb)]
-    wb = ok[0] if ok else first
-    rule = ('lowest warm step' if warm else 'no step warm -> top step') + ('' if wb == first else ' (stepped up for hero hues: teal / teak / emerald / sage)')
+    if warm:
+        first = warm[0]
+        ok = [wb for wb in WB_LADDER if wb >= first and teal_ok(wb)]
+        wb = ok[0] if ok else first
+        rule = 'lowest warm step' + ('' if wb == first else ' (stepped up for hero hues: teal / teak / emerald / sage)')
+    else:
+        # no step keeps the plaster warm (e.g. the family lounge: the teal limewash bounce tints every white): the plaster can't decide,
+        # so the hero hues do -> the HIGHEST step at which every hero hue still passes (warmest acceptable), else the top step
+        ok = [wb for wb in WB_LADDER if teal_ok(wb)]
+        wb = ok[-1] if ok else WB_LADDER[-1]
+        rule = 'no step warm (tinted plaster) -> ' + ('highest step with every hero hue in range' if ok else 'top step (no hero-safe step)')
     if wb == 5000.0 and teal > 0.15 and cand[5000.0]['teal_hue'] is not None and not (TEAL_HUE[0] <= cand[5000.0]['teal_hue'] <= TEAL_HUE[1]):
         wb = 3500.0; rule = 'teal > 15 % of frame, 5000 K breaks it -> 3500 K'
     ev = dimev(cand[wb]['luma']) if wb >= 4200.0 else 0.0                      # +EV only for the daylight-side steps
