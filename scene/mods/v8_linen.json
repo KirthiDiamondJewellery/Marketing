@@ -1,0 +1,74 @@
+{
+ "package": "linen",
+ "removed": [
+  "Passage & Linen \u2013 Wardrobe #87 carcass",
+  "Passage & Linen \u2013 Wardrobe #87 door0",
+  "Passage & Linen \u2013 Wardrobe #87 door1",
+  "Passage & Linen \u2013 Wardrobe #87 door2",
+  "Passage & Linen \u2013 Wardrobe #87 plinth",
+  "Passage & Linen \u2013 Wardrobe #87 pull0",
+  "Passage & Linen \u2013 Wardrobe #87 pull1",
+  "Passage & Linen \u2013 Wardrobe #87 pull2",
+  "Passage & Linen \u2013 Wardrobe #87"
+ ],
+ "moved": [],
+ "created": [
+  "v8_linen LED strips",
+  "v8_linen Linen library (root)",
+  "v8_linen books",
+  "v8_linen brass objects",
+  "v8_linen carcass",
+  "v8_linen door M",
+  "v8_linen door N",
+  "v8_linen door S",
+  "v8_linen folded linens",
+  "v8_linen hinges M",
+  "v8_linen hinges N",
+  "v8_linen hinges S",
+  "v8_linen library ladder",
+  "v8_linen library rail",
+  "v8_linen shelf LED 0-0",
+  "v8_linen shelf LED 0-1",
+  "v8_linen shelf LED 0-2",
+  "v8_linen shelf LED 1-0",
+  "v8_linen shelf LED 1-1",
+  "v8_linen shelf LED 1-2",
+  "v8_linen shelf LED 2-0",
+  "v8_linen shelf LED 2-1",
+  "v8_linen shelf LED 2-2",
+  "v8_linen shelf LED 3-0",
+  "v8_linen shelf LED 3-1",
+  "v8_linen shelf LED 3-2",
+  "v8_linen shelf LED 4-0",
+  "v8_linen shelf LED 4-1",
+  "v8_linen shelf LED 4-2"
+ ],
+ "warnings": [],
+ "walls": {
+  "W": -5.339,
+  "N": -0.3825,
+  "S": -1.9125,
+  "C": 2.903
+ },
+ "dims": {
+  "x_back": -5.337,
+  "x_front_lower": -4.777,
+  "x_front_library": -4.997,
+  "y": [
+   -1.911,
+   -0.385
+  ],
+  "top": 2.901
+ },
+ "walkway_m": 1.114,
+ "check": {
+  "intersections": [],
+  "floating": [],
+  "supports": {
+   "v8_linen carcass": 147,
+   "v8_linen folded linens": 16,
+   "v8_linen books": 14,
+   "Floor Passage & Linen": 2
+  }
+ }
+}
