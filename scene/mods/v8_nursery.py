@@ -49,7 +49,7 @@ WALLS = [
     ('E', (X1, Y0), (0, 1), (-1, 0), JY - Y0, (JX - X0) + (YN - Y0) + (X1 - X0), []),
 ]
 CHAIN_LEN = 12.24                                  # must match v8_nursery_tex.CHAIN_LEN (image width / PX)
-EAST = [X1]                                        # east face of the short east strip (v8_wallfix NW-1 RCC section moves it to x -3.719)
+EAST = [X1, Y0]                                    # [x, y-extent] east face of the short east strip (v8_wallfix NW-1 RCC section moves it to x -3.719)
 BATH_DOOR = [-7.838, -7.073, 2.1]                  # x0, x1, head of the bath-door opening (refreshed from the scene at apply time)
 
 
@@ -96,7 +96,7 @@ def refresh_openings(log=print):
             vs = [o.matrix_world @ Vector(c) for c in o.bound_box]
             x0_, x1_ = min(v.x for v in vs), max(v.x for v in vs); y0_, y1_ = min(v.y for v in vs), max(v.y for v in vs)
             if abs(x1_ - X1) < 0.03 and X1 - 0.30 < x0_ < X1 - 0.02 and y0_ < Y0 + 0.05 and y1_ > JY:
-                EAST[0] = x0_
+                EAST[0] = x0_; EAST[1] = y1_
         if EAST[0] != X1:
             for i, w in enumerate(WALLS):
                 if w[0] == 'S': WALLS[i] = (w[0], w[1], w[2], w[3], EAST[0] - X0, w[5], w[6])
@@ -486,6 +486,19 @@ def remove_old():
 
 
 # ---------------------------------------------------------------- floor
+def clip_to_room(bm, e=0.002):
+    """clip a floor bmesh to the room's real inner faces (2 mm inside, nothing in a wall): X0, the east face (with the notch round the
+    v8_wallfix RCC section on the east strip), Y0 and the north face YN"""
+    for co, no in (((X0 + e, 0, 0), (-1, 0, 0)), ((X1 - e, 0, 0), (1, 0, 0)), ((0, Y0 + e, 0), (0, -1, 0)), ((0, YN - e, 0), (0, 1, 0))):
+        bmesh.ops.bisect_plane(bm, geom=list(bm.verts) + list(bm.edges) + list(bm.faces), plane_co=co, plane_no=no, clear_outer=True)
+    if EAST[0] < X1 - 1e-4:
+        xe, ye = EAST[0] - e, EAST[1] + e
+        for co, no in (((xe, 0, 0), (1, 0, 0)), ((0, ye, 0), (0, 1, 0))):
+            bmesh.ops.bisect_plane(bm, geom=list(bm.verts) + list(bm.edges) + list(bm.faces), plane_co=co, plane_no=no, clear_outer=False)
+        dead = [f for f in bm.faces if f.calc_center_median().x > xe and f.calc_center_median().y < ye]
+        bmesh.ops.delete(bm, geom=dead, context='FACES')
+
+
 def make_floor():
     """herringbone oak: 0.09 x 0.45 planks, two staircases rotated 45 deg, clipped to the room; dark base under the joints"""
     R = new_root('Herringbone floor'); w, n = 0.09, 5; L = n * w; rnd = random.Random(21)
@@ -494,6 +507,7 @@ def make_floor():
     base = mat('floor joint', '#3a2a1e', rough=0.8)
     bm0 = bmesh.new(); bmesh.ops.create_grid(bm0, x_segments=1, y_segments=1, size=0.5)
     bmesh.ops.scale(bm0, vec=(X1 - X0, Y1 - Y0, 1), verts=bm0.verts); bmesh.ops.translate(bm0, vec=((X0 + X1) / 2, (Y0 + Y1) / 2, 0.0015), verts=bm0.verts)
+    clip_to_room(bm0)
     obj_from_bm('Herringbone joint base', bm0, base, R, smooth=False)
     cx, cy = (X0 + X1) / 2, (Y0 + Y1) / 2; rot = Matrix.Rotation(math.radians(45), 2)
     bm = bmesh.new(); uvl = bm.loops.layers.uv.verify(); tone = bm.loops.layers.float_color.new('tone'); g = 0.0008
@@ -510,8 +524,7 @@ def make_floor():
                 for l, (px, py) in zip(f.loops, corners):
                     a, b = (px - x, py - y) if horiz else (py - y, px - x)
                     l[uvl].uv = (u0 + b, v0 + a); l[tone] = tc        # plank length along image v (grain)
-    for co, no in (((X0, 0, 0), (-1, 0, 0)), ((X1, 0, 0), (1, 0, 0)), ((0, Y0, 0), (0, -1, 0)), ((0, Y1, 0), (0, 1, 0))):
-        bmesh.ops.bisect_plane(bm, geom=list(bm.verts) + list(bm.edges) + list(bm.faces), plane_co=co, plane_no=no, clear_outer=True)
+    clip_to_room(bm)
     o = obj_from_bm('Herringbone planks', bm, m, R, smooth=False)
     return R
 
@@ -840,23 +853,28 @@ def tame_sheen():
 def make_joinery():
     R = new_root('Sage joinery'); sg = sage(); cream = mat('niche warm cream', '#efe3cb', rough=0.7)
     dark = mat('joinery plinth', '#8a9883', rough=0.6)
-    xb, xf, xd = X1, JX + 0.02, JX
-    A, B, C_ = (JY, 1.36), (1.36, 2.26), (2.26, YN)
+    xb, xf, xd = X1 - 0.002, JX + 0.02, JX                                    # 2 mm off the wall face (no coplanar contact)
+    yab = max(1.36, EAST[1] + 0.004) if EAST[0] < X1 - 1e-4 else 1.36       # A/B split just north of the RCC section
+    xbA = (EAST[0] if EAST[0] < X1 - 1e-4 else X1) - 0.002                             # section A backs onto the RCC face (no overlap)
+    A, B, C_ = (JY, yab), (yab, 2.26), (2.26, YN)
     zt = CEIL
     def bx(nm, x0, x1, y0, y1, z0, z1, m_=sg, bev=0.002):
         return box(nm, (x1 - x0, y1 - y0, z1 - z0), ((x0 + x1) / 2, (y0 + y1) / 2, (z0 + z1) / 2), m_, R, bevel=bev)
-    grain_uv(bx('plinth skirting', xf - 0.012, xb, JY + 0.01, YN, FZ, 0.10, old_teak_uv(), 0.002), 1.5, seed=7)
-    for nm, (y0, y1) in (('A', A), ('C', C_)): bx(f'carcass {nm}', xf, xb, y0, y1, 0.09, zt, sg, 0.0025)
+    grain_uv(bx('plinth skirting', xf - 0.012, xbA, JY + 0.01, A[1], FZ, 0.10, old_teak_uv(), 0.002), 1.5, seed=7)
+    grain_uv(bx('plinth skirting BC', xf - 0.012, xb, A[1], YN, FZ, 0.10, old_teak_uv(), 0.002), 1.5, seed=8)
+    bx('carcass A', xf, xbA, A[0], A[1], 0.09, zt, sg, 0.0025)
+    bx('carcass C', xf, xb, C_[0], C_[1], 0.09, zt, sg, 0.0025)
     bx('carcass B low', xf, xb, B[0], B[1], 0.09, 0.86, sg, 0.0025)
     bx('carcass B top', xf, xb, B[0], B[1], 2.62, zt, sg, 0.0025)
     bx('niche back', xb - 0.05, xb, B[0], B[1], 0.86, 2.62, cream, 0.0)
     bx('niche side L', xf, xb - 0.05, B[0], B[0] + 0.02, 0.86, 2.62, cream, 0.0)
     bx('niche side R', xf, xb - 0.05, B[1] - 0.02, B[1], 0.86, 2.62, cream, 0.0)
     bx('niche ceiling', xf, xb - 0.05, B[0], B[1], 2.60, 2.62, cream, 0.0)
-    bx('counter', JX - 0.02, xb, JY, YN, 0.86, 0.90, sg, 0.004)
-    bx('side panel', JX - 0.01, xb, JY - 0.012, JY, 0.09, zt, sg, 0.0025)
-    for nm, (a, b, za, zb) in (('b', (JX + 0.08, X1 - 0.08, 0.30, 0.318)), ('t', (JX + 0.08, X1 - 0.08, 2.45, 2.468)),
-                               ('l', (JX + 0.08, JX + 0.098, 0.318, 2.45)), ('r', (X1 - 0.098, X1 - 0.08, 0.318, 2.45))):
+    bx('counter', JX - 0.02, xbA, JY, A[1], 0.86, 0.90, sg, 0.004)
+    bx('counter BC', JX - 0.02, xb, A[1], YN, 0.86, 0.90, sg, 0.004)
+    bx('side panel', JX - 0.01, xbA, JY - 0.012, JY, 0.09, zt, sg, 0.0025)
+    for nm, (a, b, za, zb) in (('b', (JX + 0.08, xbA - 0.08, 0.30, 0.318)), ('t', (JX + 0.08, xbA - 0.08, 2.45, 2.468)),
+                               ('l', (JX + 0.08, JX + 0.098, 0.318, 2.45)), ('r', (xbA - 0.098, xbA - 0.08, 0.318, 2.45))):
         bx(f'side frame {nm}', a, b, JY - 0.022, JY - 0.012, za, zb, sg, 0.002)
     for nm, (y0, y1) in (('A', A), ('B', B), ('C', C_)):
         for j, (za, zb) in enumerate(((0.10, 0.465), (0.485, 0.845))):
@@ -1789,6 +1807,10 @@ REVIEW_R8 = {
              'skirting plinth blocks, passage architrave and bath-door backing follow them; the east-strip face follows the v8_wallfix NW-1 RCC '
              'section (x -3.719); the joinery now starts at y 0.66 so the wider passage-door leaf parks clear of it. apply() is defensive: '
              'every step isolated, failures logged in LOG[errors], temporary sim modifiers removed, frame restored.',
+    'integration (W build 4)': 'Floor planks + joint base clipped 2 mm inside the real faces (north face YN, east face with a notch round '
+                               'the NW-1 RCC section); crown follows the RCC face; joinery section A backs onto the RCC face, every joinery '
+                               'back sits 2 mm off the wall, plinth / counter split at the RCC; passage architrave R dropped where the jamb is '
+                               'flush with the RCC. Remaining BVH pairs are face contacts only (penetration 0).',
     'lows': 'drapes: fold spacing jitter +-15%; pearls 5-9 mm, varied spacing, pointed tips, 3 greens, curving strands, pearl mound; pouf '
             '500 x 380, saffron wool #d9a03a with sheen, chunkier 30 mm loops; crib fitted pale-saffron cotton sheet (crushed top, elastic '
             'tuck) and 3x finer oak grain; glider back raked 18 deg, indigo linen lumbar with welt (roughness 0.7); pitara lid #2f3c7a '

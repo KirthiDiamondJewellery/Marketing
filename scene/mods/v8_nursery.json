@@ -183,6 +183,7 @@
   "v8_nursery Crown moulding",
   "v8_nursery Sage joinery",
   "v8_nursery plinth skirting",
+  "v8_nursery plinth skirting BC",
   "v8_nursery carcass A",
   "v8_nursery carcass C",
   "v8_nursery carcass B low",
@@ -192,6 +193,7 @@
   "v8_nursery niche side R",
   "v8_nursery niche ceiling",
   "v8_nursery counter",
+  "v8_nursery counter BC",
   "v8_nursery side panel",
   "v8_nursery side frame b",
   "v8_nursery side frame t",
@@ -1208,6 +1210,7 @@
   "grade": "Camera WB 4200 K for all nursery previews (all are daylight-dominated); lamps stay 2700 K; albedos unchanged.",
   "crib_wall framing": "Kept as the wallpaper + furniture vignette (24 mm, 1.5 m, square, door casing <= 3%): crown + whole pouf cannot fit square in this room depth at 24 mm. Crown-proof views: door_view, from_bath_door, chandelier_rose, window_wall.",
   "chain": "Previewed on v5 -> v8_wallfix (apartment-13c c56cdeb) -> v8_nursery. Openings are read at apply time by v5 name with the 'v8_wallfix ' fallback (bath door, passage door, balcony slider: heads now 2.40, passage door 900 mm), so the paper, wainscot, skirting plinth blocks, passage architrave and bath-door backing follow them; the east-strip face follows the v8_wallfix NW-1 RCC section (x -3.719); the joinery now starts at y 0.66 so the wider passage-door leaf parks clear of it. apply() is defensive: every step isolated, failures logged in LOG[errors], temporary sim modifiers removed, frame restored.",
+  "integration (W build 4)": "Floor planks + joint base clipped 2 mm inside the real faces (north face YN, east face with a notch round the NW-1 RCC section); crown follows the RCC face; joinery section A backs onto the RCC face, every joinery back sits 2 mm off the wall, plinth / counter split at the RCC; passage architrave R dropped where the jamb is flush with the RCC. Remaining BVH pairs are face contacts only (penetration 0).",
   "lows": "drapes: fold spacing jitter +-15%; pearls 5-9 mm, varied spacing, pointed tips, 3 greens, curving strands, pearl mound; pouf 500 x 380, saffron wool #d9a03a with sheen, chunkier 30 mm loops; crib fitted pale-saffron cotton sheet (crushed top, elastic tuck) and 3x finer oak grain; glider back raked 18 deg, indigo linen lumbar with welt (roughness 0.7); pitara lid #2f3c7a roughness 0.6; daybed: one small indigo-saffron block-print cushion, bolster linen texture + ties, mattress compression; skirting butts into 20 mm old-teak plinth blocks at the balcony jambs and bath opening; daybed moved 50 mm west (0.92 m clear in front of the joinery); chandelier cream #e8dcc0 with warm-linen shades; plan_check cut above the joinery; cane balcony chairs (balcony package) hidden in nursery previews."
  }
 }
