@@ -238,7 +238,7 @@ def _opal_mat():
     p.inputs['Base Color'].default_value = (0.93, 0.86, 0.74, 1); p.inputs['Roughness'].default_value = 0.35
     for k, v in (('Transmission Weight', 0.25), ('Subsurface Weight', 0.15)):
         if k in p.inputs: p.inputs[k].default_value = v
-    p.inputs['Emission Strength'].default_value = 2.0
+    p.inputs['Emission Strength'].default_value = 1.2
     _blackbody_into(nt, p.inputs['Emission Color'], WARM_K, (1.0, 1.0, 1.0), p.location.x, p.location.y - 300)
     m[TAG] = 'created'
     return m
@@ -277,7 +277,7 @@ def fix_fittings(log=print, report=None):
         li = bpy.data.objects.get(f'{room} – Light')
         if li is not None and li.type == 'LIGHT':
             old = tuple(round(v, 3) for v in li.matrix_world.translation)
-            li.parent = None; li.location = (cx, cy, cz - FITTING_DROP - 0.075)
+            li.parent = None; li.location = (cx, cy, cz - FITTING_DROP - 0.35)   # far enough below that the opal does not blow out
             li.data.shadow_soft_size = min(float(li.data.shadow_soft_size), 0.06)
             try: li.visible_glossy = False
             except AttributeError: pass
