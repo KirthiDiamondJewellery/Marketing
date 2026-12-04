@@ -59,7 +59,7 @@ TB0 = 2.15; ZC = H - 0.055                                  # top band bottom, c
 LV = [0.12, 0.50, 0.90, 1.25, 1.60, 1.90]                   # W + back run shelf tops
 LVE = [1.41, 1.60, 1.90]                                    # E run shelf tops above the ledge
 TOP0, TOPZ = 0.87, 0.91
-DOOR = 'Door Utility / Drying – Wet Kitchen'; DY = -0.371
+DOOR = 'Door Utility / Drying – Wet Kitchen'; DY = -0.371; UHEAD = 2.40          # apartment-wide door head after v8_wallfix
 RUNNER = 'Wet Kitchen – cream flatweave runner'; RUNNER_Y = (YT + PY0) / 2
 REMOVE = ['Wet kitchen pantry', 'Wet Kitchen – v7.skirt', 'Wet Kitchen – niche herb pot', 'Wet Kitchen – niche herb plant', 'Wet Kitchen – copper jug',
           'Wet Kitchen – downlight 0', 'Wet Kitchen – downlight 1', 'Utility door – teak casing',      # v7 brass ceiling cylinders are kept (shared helper)
@@ -204,7 +204,7 @@ def _mats():
 # ================================================================================================ walls
 def _rebuild_utility_wall():
     """move the 'Walls' opening of the Utility door 0.371 m south: delete the faces of the W-wall strip (x -6.389..-6.289) between the S and N
-    walls and rebuild it as wall | new opening (y 5.473..6.307, head 2.10) | wall, keeping the per-side paint materials."""
+    walls and rebuild it as wall | new opening (y 5.473..6.307, head 2.40 = every door after v8_wallfix) | wall, keeping the per-side paint materials."""
     o = bpy.data.objects['Walls']; M = o.matrix_world; Mi = M.inverted(); me = o.data
     bm = bmesh.new(); bm.from_mesh(me); tol = 5e-4; kill = []
     uvl = bm.loops.layers.uv.active
@@ -234,26 +234,26 @@ def _rebuild_utility_wall():
         quad([(x0, y0, z0), (x0, y1, z0), (x1, y1, z0), (x1, y0, z0)], ine, XY)
         if '+y' in ends: quad([(x0, y1, z0), (x0, y1, z1), (x1, y1, z1), (x1, y1, z0)], ine, Yz)
         if '-y' in ends: quad([(x0, y0, z0), (x1, y0, z0), (x1, y0, z1), (x0, y0, z1)], ine, Yz)
-    box(WY0, ya, 0.0, H, {'+y'}); box(ya, yb, 2.10, H, {'+y', '-y'}); box(yb, WY1, 0.0, H, {'-y'})
+    box(WY0, ya, 0.0, H, {'+y'}); box(ya, yb, UHEAD, H, {'+y', '-y'}); box(yb, WY1, 0.0, H, {'-y'})
     bm.to_mesh(me); bm.free(); me.update()
     REP['modified'].append('Walls: W-wall strip x -6.389..-6.289 rebuilt, door opening y 5.844..6.678 -> 5.473..6.307 (%d faces replaced by 14)' % len(kill))
 
 def _move_door():
     """(re)hang the Utility door in the moved opening, whatever built it before (v5 'Door …' or v8_wallfix 'v8_wallfix Door …', which follows
     the corrected plan: 0.90 wide at y 5.778..6.678, head 2.4, swing flipped INTO the wet kitchen, where it would foul the sink run):
-    doors.make_door, 0.834 x 2.10 in the 100 mm wall, hinge at the N jamb (y 6.307), leaf open into the Utility; then the shared v7 restyle"""
+    doors.make_door, 0.834 x 2.40 in the 100 mm wall, hinge at the N jamb (y 6.307), leaf open into the Utility; then the shared v7 restyle"""
     import doors
     old = [o for o in bpy.data.objects if o.name in (DOOR, 'v8_wallfix ' + DOOR)]
     par = None
     for o in old:
         par = o.parent or par
         for q in C.family(o)[::-1]: bpy.data.objects.remove(q, do_unlink=True)
-    d = doors.make_door(DOOR, 6.307 - 5.473, 0.10, hinge=1, swing=1, head=2.10, threshold='stone')
+    d = doors.make_door(DOOR, 6.307 - 5.473, 0.10, hinge=1, swing=1, head=UHEAD, threshold='stone')
     d.location = (-6.339, (5.473 + 6.307) / 2, 0.0); d.rotation_euler = (0, 0, math.pi / 2)
     if par: d.parent = par; d.matrix_parent_inverse = par.matrix_world.inverted()
     V7._link(d, V7._coll('Wet Kitchen')); bpy.context.view_layer.update()
     V7.restyle_utility_door(casing=False)                            # shaker old-teak leaf (in place), brass lever; no casing: 36 mm nib to the sink
-    REP['moved'].append('%s re-hung in the moved opening (replacing %d earlier door roots): lining y 5.473..6.307, head 2.10, hinge north, leaf open into the Utility' % (DOOR, len(old)))
+    REP['moved'].append('%s re-hung in the moved opening (replacing %d earlier door roots): lining y 5.473..6.307, head %.2f, hinge north, leaf open into the Utility' % (DOOR, len(old), UHEAD))
 
 def _plaster_lining(M):
     """no architrave: clamp the lining flush with both wall faces (x -6.389..-6.289) and finish it in the wall plaster, so the reveal reads as
