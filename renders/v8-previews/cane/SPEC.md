@@ -6,7 +6,7 @@ Built by `scene/mods/v8_cane.py`. Audit: `CANE_AUDIT.md`. Fit check: `DINING_CHA
 ## Print map: one hero print per sightline
 | Zone | Patterned hero | Print family | Scale | Shares colour with |
 |---|---|---|---|---|
-| Dining | back pads of the 8 client chairs | abstract chenille jacquard: ochre-gold motifs outlined in a broken black brush line on cream (cream / black / ochre-gold) | 32 cm repeat, motifs 3–9 cm, 3.5 mm ribs | ochre ↔ mustard seats, black ↔ steel window frames |
+| Dining | back pads of the 8 client chairs | abstract chenille jacquard: ochre-gold motifs outlined in a broken black brush line on cream (cream / black / ochre-gold) | 32 cm repeat, motifs 4–9 cm with a 3–6 mm black brush outline, 3.5 mm ribs | ochre ↔ mustard seats, black ↔ steel window frames |
 | Living | 2 ikat lumbar cushions only (the lounge chairs are **solid** velvet) | warp ikat lozenge | 9 cm repeat, feathered 4-row edges | rust + mustard ↔ sofa's rust block-print cushions and mustard throw; petrol pin line ↔ chairs |
 | Living sofa (v8_living, unchanged) | block-print buti / jaal cushions | hand-block | 6–8.5 cm | rust, indigo |
 
@@ -14,7 +14,8 @@ The open living and dining zones now hold two different print *families*, abstra
 
 ## 1. Statement living lounge chair (pair), replaces the teak + cane lounge chair and cane armchair #13
 - **Form:** a low, sculptural **barrel chair**. A continuous wrap-around back rises 0.81 m at the spine and falls in a cosine sweep to 0.59 m arms that end in round, column-like noses. The 11 cm shell is **fluted inside and out with 11 vertical channels**, so the chairs show a ribbed sculptural back to the dining side. A 13 cm round seat cushion with a 1.4 cm crown sits on a deep velvet plinth drum, carried on four short turned **old-teak bun feet** (Ø7 cm, 10 cm high).
-- **Size:** 0.84 W x 0.84 D x 0.81 H, seat 0.45. Same footprints as the two chairs it replaces, by the living room's west edge facing the sofa and sandook.
+- **Size:** 0.84 W x 0.84 D x 0.81 H, seat 0.45. The drum is lifted onto 13 cm turned old-teak buns, set 27 cm out, so a 6 cm shadow gap shows under it.
+- **Layout (review r1):** the pair faces the sofa across the sandook, mirrored about the sofa's centre line. They sit **25 cm apart** shell to shell, and each is **turned 12°** in toward the sofa. The round lamp table moves 0.39 m to stand behind their gap, and the knee gap to the sandook is about 20 cm.
 - **Colour:** solid **deep petrol-blue cotton velvet #0B3550**: matte, crushed-pile mottle ±12 %, strong sheen at the edges. **Rust #A3401F velvet welts** run round the seat cushion and the base, as a tailored clash line.
 - **Print accent:** one lumbar cushion per chair, 46 x 27 x 13 cm with self piping. It is **warp ikat lozenges** in rust #A3401F, mustard #C9961C and ivory #EFE6D2, with a petrol #0D4E66 pin line and a 9 cm repeat.
 - **Why:** the brief asked for bold, not cane, and not fighting the dining chairs. The lounge chairs are the *solid* counterweight to the patterned dining backs. Petrol blue is the complementary clash to the rust and mustard around them (sofa cushions, throw, pouf, dining seats) and repeats the indigo cushion and teal pouf, so it is used more than once in the room. Helper U's driftwood and paper lantern hangs over this corner and is airy and suspended. The chairs answer it as heavy, low, rounded and **grounded** forms on short feet.
@@ -22,17 +23,17 @@ The open living and dining zones now hold two different print *families*, abstra
 
 ## 2. Dining-side storage, re-faced (Family Lounge – Console #127, the sofa-back sideboard that faces the dining room)
 - The four cane door panels are removed.
-- **Reeded old-teak door fronts** replace them: 12 mm half-round reeds, vertical grain, set into the existing teak frames. A **2.2 mm antique-brass bead** frames each door.
+- **Reeded old-teak door fronts** replace them: 12 mm half-round reeds, vertical grain, set into the existing teak frames. A **7 mm antique-brass bead** frames each door, and each door has a **9 cm antique-brass bar pull** 8 cm below its top.
 - The console's satin brass pulls and feet become **Antique brass**, the house fitting. The carcass, top and styling are unchanged.
 - **Why reeded teak:** the console is a large piece and STYLE.md says large pieces stay solid. Reeding keeps the texture and shadow line the cane gave, without the cane. The brass bead adds a fine jewellery line that links to the house's antique brass.
 
 ## 3. Dining chair (the client's chair, 8 off)
 See `DINING_CHAIR_FIT.md`. In short:
 - **Frame:** oiled walnut-teak, round tapered splayed legs and a slim apron.
-- **Back pad:** a 46 x 22 cm wrap-around pad with rolled ends in a cream / black / ochre chenille jacquard.
-- **Seat:** a round 46 cm bouclé seat with visible loop texture and self piping.
+- **Back pad:** one continuous 47 x 22 x 7.5 cm wrap-around sweep. Its ends curl back and close round, swelling at most 1.8 cm. It is covered in the cream / black / ochre chenille jacquard, with a 4 mm cream welt on the seams.
+- **Seat:** a round 46 cm, 8.6 cm crowned bouclé cushion with a big rounded edge, 4–5 mm loops, self piping and per-seat variation.
 - **Seat colours, alternating:** rust #9E3B1E at the two ends, peacock teal #0B6670 / mustard #C9961C / teal down each side.
-- **Rug:** the dhurrie is resized to 2.50 x 3.70 m.
+- **Rug:** the dhurrie is resized to 2.50 x 3.70 m and re-woven as a **near-solid oatmeal #D8CAAE flatweave with one narrow 4 cm rust #A3401F border**. The jacquard backs are the dining room's one patterned hero, and the seat colours carry the clash.
 
 ## 4. Keep / replace verdict for every other cane item (cane survives in 2 places)
 | Item | Verdict | Replacement |
@@ -42,12 +43,12 @@ See `DINING_CHAIR_FIT.md`. In short:
 | West Balcony chairs ×4 | **KEEP: place 2** | outdoor, where cane belongs |
 | Living, Bedroom 1/2/3 and Walk-in ceiling pendants (cane weave) | replace | hand-made **khadi paper** shade (#F3EAD8 with fibre flecks, translucent, so the 2700 K bulb glows through) + **Antique brass** rim. This is the same family as helper U's paper lantern. |
 | Family Lounge – Armchair #133 (cane panel) | replace | **rust velvet #9C3D22** upholstered panel (family accents are indigo + rust; it clashes with the emerald sofa) |
-| Bedroom 1 – Bed #77 headboard (cane webbing) | replace | upholstered **sage linen #9CAF94** (nursery palette) |
+| Bedroom 1 – Bed #77 headboard (cane webbing) | replace | upholstered **sage linen #9CAF94** (nursery palette), matte woven linen at roughness 0.86–0.95 |
 | Bedroom 1 – Armchair #84 (cane) | replace | **cream bouclé #E9E1D3** panel (nursery glider family). The chair moves 30 cm south to clear Nightstand #78, which its arm ran into in the base scene |
-| Bedroom 3 – Bed #140 headboard (cane webbing) | replace | upholstered **terracotta linen #B4622D**, which clashes with the room's teal wallpaper |
+| Bedroom 3 – Bed #140 headboard (cane webbing) | replace | upholstered **terracotta linen #B4622D**, which clashes with the room's teal wallpaper; matte woven linen at roughness 0.86–0.95, no gloss |
 | Master Balcony – Chair #215 (cane) | replace | solid **oiled teak** panel (the modelled lattice is hidden, not just recoloured) |
-| Master Walk-in – wicker baskets ×3 | replace | sewn **indigo linen bins #33466B** with a rolled rim, lid closed on its bin. Indigo clashes with the teak shelving; oatmeal washed out to white under the walk-in sconce |
-| Powder Room – seagrass basket | replace | **unglazed terracotta pot #B5603A** |
+| Master Walk-in – wicker baskets ×3 | replace | sewn **indigo linen bins #33466B**: matte canvas weave, no sheen, walls that slump and a rolled rim stitched in rust thread, sized to stay 3.5 cm clear of their cubby, with the lid closed on its bin. `make_linen_bin()` is public for the walk-in redesign (A2b). Indigo clashes with the teak shelving; oatmeal washed out to white under the walk-in sconce |
+| Powder Room – seagrass basket | replace | **unglazed terracotta pot #B5603A**, matte (0.88) with clay grain, tonal mottling and a paler dry rim. Its rolled towels are fitted inside it: the outer two at 82 % and lifted 7 mm onto the curved floor, the middle one at 90 %. A BVH test shows zero overlap. |
 | Family Lounge – TV unit #125 (cane doors) | already gone | replaced by v8_family's carved teak console |
 | Jute rug (living) and jute mats (baths 2, 3) | keep | a textile, not cane; the DESIGN.md jute thread |
 
@@ -58,7 +59,8 @@ See `DINING_CHAIR_FIT.md`. In short:
 | Dining seat, sides 1 + 3 | peacock teal bouclé **#0B6670** |
 | Dining seat, sides 2 | mustard bouclé **#C9961C** |
 | Dining back jacquard | cream **#EEE7D6**, ink **#17130E**, ochre-gold **#B98A2E → #DDB862** |
-| Chair frames, feet | oiled walnut-teak (walnut veneer texture, warmed and darkened to ~#6B4423) |
+| Chair frames, feet | walnut-teak **#64402A**, satin (walnut veneer figure re-coloured to that mean) |
+| Dining rug | oatmeal flatweave **#D8CAAE**, border rust **#A3401F** |
 | Lounge velvet | deep petrol **#0B3550**, welts rust **#A3401F** |
 | Lumbar ikat | rust **#A3401F**, mustard **#C9961C**, ivory **#EFE6D2**, petrol pin **#0D4E66** |
 | Fittings | the house **Antique brass** material |

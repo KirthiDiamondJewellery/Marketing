@@ -6,10 +6,10 @@ Measured in the chained blend (v5 → v7_dining_ceiling → v8_living → v8_din
 | | Client chair (brief) | Modelled |
 |---|---|---|
 | Overall W x D x H | ~52 x 52 x 78 cm | 47 x 52.5 x 78 cm. The 47 cm is the leg splay; the seat and back are 46 cm. |
-| Seat height | 46 cm | 46.7 cm at the crown of the bouclé (seat round 46 cm Ø, 6.4 cm cushion with self piping) |
-| Back pad | ~45 x 22 cm, horizontal oval, rolled ends, wraps round | 46 x 22 cm stadium-shaped pad on a 24 cm plan radius (wraps 115°); the ends swell into 17 cm rolls |
-| Back fabric | cream jacquard/chenille, abstract black + ochre-gold | seamless 32 cm repeat: ochre-gold motifs, 3–9 cm across, drawn in a broken 2–4 mm black contour on cream (about 16 % gold and 10 % black, the rest cream), with 3.5 mm chenille ribs and UV-mapped at real scale; colours cream #EEE7D6, ink #17130E, ochre-gold #B98A2E–#DDB862 |
-| Frame | walnut / teak tone, round tapered splayed legs, slim apron | oiled walnut-teak; legs Ø33 → 23 mm, splayed 6–7°; rear posts rake back into the pad; 40 x 20 mm apron; antique-brass foot ferrules |
+| Seat height | 46 cm | 46.7 cm at the crown of the bouclé: a round 46 cm Ø seat, an **8.6 cm crowned cushion** with a 3.5 cm rounded edge and self piping, and loop bump at a 4–5 mm scale. Each of the 8 cushions sits ±3 mm differently. The frame is 2 cm lower than in round 1, so the seat height is unchanged. |
+| Back pad | ~45 x 22 cm, horizontal oval, rolled ends, wraps round | **One continuous sweep**: 47 x 22 x 7.5 cm, an oval section on the 24 cm plan radius. Over the last 11 cm each end curls further back, swells by at most 1.8 cm and closes as a rounded stadium end; it is not a separate roll. A 4 mm cream welt runs along the top and bottom seams. The UVs run continuously round the ends, with no flat caps. |
+| Back fabric | cream jacquard/chenille, abstract black + ochre-gold | seamless 32 cm repeat: crisp ochre-gold motifs (#946319 → #C69440), 4–9 cm and drawn out along the pad. Each has a broken black brush outline (#17130E, 2.6–3.8 mm, with a 5–6 mm loaded-brush side) and short black veins inside the larger motifs. The ground is warm cream #EEE7D6 with 3.5 mm chenille ribs running along the pad. Coverage is about 12 % gold and 15 % black. The gold carries a pile bump so it reads as woven. Checked at 3 m: the outlines still register (04_dining_wide). |
+| Frame | walnut / teak tone, round tapered splayed legs, slim apron | walnut-teak **#64402A, satin** (roughness 0.35–0.45 with a thin coat; walnut figure re-coloured so its mean is #64402A; ±7 % per chair); legs Ø33 → 23 mm, splayed 6–7°; rear posts rake back into the pad; 40 x 20 mm apron; antique-brass foot ferrules |
 
 ## Measurements
 | Check | Requirement | Measured | Pass |
@@ -24,7 +24,7 @@ Measured in the chained blend (v5 → v7_dining_ceiling → v8_living → v8_din
 | Pull-out, **north** (circulation from the kitchen arch) | ≥ 90 cm | table edge y 2.42 → kitchen stools y 3.83: **1.41 m** | ✅ |
 | Pull-out, **south** (circulation to the family lounge) | ≥ 90 cm | table edge y 0.20 → sofa-back console y −2.13: **2.34 m** | ✅ |
 | Pull-out, **west** (console / mandir wall, not a through route) | ≥ 75 cm | table edge x −1.72 → console front x −2.96: **1.24 m** | ✅ |
-| Rug | 0.65–0.75 m past the table on every side, all legs on it when a chair is pulled out | old dhurrie 2.39 x 3.63 m (0.69 / 0.71 past). **New: 2.50 x 3.70 m → 0.74 m past the long sides, 0.74 m past the ends.** All 32 legs on the rug: pushed in ≥ 31 cm from the rug edge; pulled out 30 cm ≥ 1.4 cm (≥ 6 cm at a normal 25 cm pull-out). | ✅ (after resize) |
+| Rug | 0.65–0.75 m past the table on every side, all legs on it when a chair is pulled out | old dhurrie 2.39 x 3.63 m (0.69 / 0.71 past). **New: 2.50 x 3.70 m, re-woven as a near-solid oatmeal #D8CAAE flatweave with one 4 cm rust #A3401F border 8 cm in from the edge, so the chair backs are the room's one pattern; → 0.74 m past the long sides, 0.74 m past the ends.** All 32 legs on the rug: pushed in ≥ 31 cm from the rug edge; pulled out 30 cm ≥ 1.4 cm (≥ 6 cm at a normal 25 cm pull-out). | ✅ (after resize) |
 | Rug vs neighbours | – | rug x −2.47…0.03, y −0.54…3.16: 0.50 m clear of the console, clear of the mandir, inside the dining zone apart from 13 cm crossing into the open family edge | ✅ |
 | Physical check | 0 intersections, nothing floating | `v8_cane.check()`: **0 intersections, 0 floating, 0 legs off the rug** | ✅ |
 
@@ -49,6 +49,6 @@ Why these colours:
 
 **Two things change:**
 1. The dining set goes from 5 chairs + a bench to **8 matching chairs**. The bench and the cane chairs are gone.
-2. The dhurrie grows from 2.39 x 3.63 m to **2.50 x 3.70 m**, so the rug runs 0.74 m past the table on every side and all four legs stay on the rug when a chair is pulled out.
+2. The dhurrie grows from 2.39 x 3.63 m to **2.50 x 3.70 m** and becomes a calm oatmeal flatweave with a narrow rust border, so the rug runs 0.74 m past the table on every side and all four legs stay on the rug when a chair is pulled out.
 
 Note: with a diner seated on the west (wall) side, about 46 cm is left behind them to the console. That is fine for reaching the console, but it is not a walkway. The walking routes are the east, north and south sides, which all have 1.4 m or more.
