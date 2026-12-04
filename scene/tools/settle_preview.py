@@ -81,9 +81,20 @@ def render(cams, out, tag, spp):
     except Exception: pass
     sc.render.resolution_x, sc.render.resolution_y, sc.render.resolution_percentage = 1280, 800, 100
     sc.render.image_settings.file_format = 'JPEG'; sc.render.image_settings.quality = 88
+    # global render grade (STYLE.md @0db415c): lamps stay 2700 K, every preview uses a 3500 K camera white balance
+    sc.view_settings.use_white_balance = True
+    sc.view_settings.white_balance_temperature = 3500
     cam = bpy.data.objects.get('Camera')
     for k in cams:
-        loc = Vector(k['loc']); look = Vector(k['look'])
+        loc = Vector(k['loc'])
+        if k.get('ortho'):     # top-down plan view for clearance QA (camera below the ceiling, pendants clipped by clip_start)
+            cam.data.type = 'ORTHO'; cam.data.ortho_scale = k['ortho']; cam.location = loc
+            cam.rotation_euler = (0, 0, math.radians(k.get('rot', 0))); cam.data.shift_x = cam.data.shift_y = 0
+            cam.data.clip_start = k.get('clip', 0.05); cam.data.clip_end = 10; sc.camera = cam
+            sc.render.filepath = os.path.join(out, f'{k["cam"]}_{tag}.jpg'); bpy.ops.render.render(write_still=True)
+            print('wrote', sc.render.filepath, flush=True); continue
+        cam.data.type = 'PERSP'
+        look = Vector(k['look'])
         # level camera (straight verticals), aim with a vertical lens shift instead of tilting
         d = look - loc; h = math.hypot(d.x, d.y); yaw = math.atan2(d.y, d.x)
         cam.location = loc; cam.rotation_euler = (math.pi / 2, 0, yaw - math.pi / 2); cam.data.lens = k['lens']

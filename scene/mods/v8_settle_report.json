@@ -1,8 +1,7 @@
 {
  "pkg": "v8_settle",
- "objects_checked": 338,
+ "objects_checked": 337,
  "moved": [
-  "Bedroom 2 \u2013 Pouf #102",
   "Maid's Bathroom \u2013 brass towel shelf",
   "West Balcony \u2013 Chair #188",
   "West Balcony \u2013 Chair #186",
@@ -10,9 +9,14 @@
   "West Balcony \u2013 Chair #189",
   "West Balcony \u2013 Plant #192",
   "Deck & Terrace Garden \u2013 Plant #161",
+  "Bedroom 2 \u2013 Rug #94",
   "West Balcony \u2013 Pot plant #195",
+  "Living \u2013 Pouf #23",
+  "Deck & Terrace Garden \u2013 Plant #160",
   "Master Bedroom \u2013 Plant #122",
-  "Maid's Room \u2013 Table #62",
+  "Deck & Terrace Garden \u2013 Lantern #165",
+  "Maid's Room \u2013 Bed #61",
+  "Master Bedroom \u2013 Jaipur rug",
   "Bedroom 1 \u2013 Nightstand #78",
   "Bedroom 1 \u2013 Nightstand #78 lamp",
   "Bedroom 1 \u2013 Nightstand #79",
@@ -33,7 +37,6 @@
   "Deck & Terrace Garden \u2013 Tree #169 planter",
   "Deck & Terrace Garden \u2013 Tree #170 planter",
   "Deck & Terrace Garden \u2013 Tulsi planter #171",
-  "Deck & Terrace Garden \u2013 Rug #153",
   "Deck & Terrace Garden \u2013 Pot plant #166",
   "Deck & Terrace Garden \u2013 Pot plant #167",
   "West Balcony \u2013 Pot plant #193",
@@ -46,10 +49,11 @@
   "Master Balcony \u2013 Chair #215",
   "West Balcony \u2013 Plant #190",
   "West Balcony \u2013 Plant #191",
-  "Deck & Terrace Garden \u2013 Plant #160",
   "Bedroom 1 \u2013 Bed #77",
-  "Living \u2013 Round table #18",
   "Living \u2013 Round table #15",
+  "Living \u2013 Round table #18",
+  "Deck & Terrace Garden \u2013 Round table #157",
+  "Deck & Terrace Garden \u2013 Urli #158",
   "Dining \u2013 Table #28",
   "Dining \u2013 Candle #37",
   "Dining \u2013 Urli #35",
@@ -57,22 +61,17 @@
   "Family Lounge \u2013 Table #131",
   "Family Lounge \u2013 Urli #132",
   "Living \u2013 Armchair #14",
+  "Living \u2013 Armchair #13",
+  "Dining \u2013 Chair #29",
   "Dining \u2013 Chair #30",
   "Deck & Terrace Garden \u2013 Armchair #156",
-  "Deck & Terrace Garden \u2013 Lantern #165",
   "Deck & Terrace Garden \u2013 Armchair #155",
-  "Dining \u2013 Chair #29",
   "Dining \u2013 Chair #31",
   "Deck & Terrace Garden \u2013 Pouf #159",
-  "Deck & Terrace Garden \u2013 Round table #157",
-  "Deck & Terrace Garden \u2013 Urli #158",
-  "Maid's Room \u2013 Bed #61",
   "Family Lounge \u2013 Pouf #134",
   "Dining \u2013 Bench #32",
-  "Living \u2013 Pouf #23",
   "Living \u2013 Round table #16",
   "Living \u2013 Urli #17",
-  "Dining \u2013 Rug #27",
   "Lamp 14",
   "Lamp 15",
   "Lamp 19",
@@ -83,43 +82,20 @@
  "hidden": [
   "Bedroom 1 \u2013 Armchair #84",
   "Living \u2013 Pouf #24",
-  "Bedroom 1 \u2013 Plant #85"
+  "Bedroom 1 \u2013 Plant #85",
+  "Bedroom 2 \u2013 Pouf #102",
+  "Maid's Room \u2013 Table #62",
+  "Living \u2013 Plant #22"
  ],
  "removed": [
   "Family Lounge \u2013 Plant #137",
   "Kitchen \u2013 Pot plant #57"
  ],
+ "created": [
+  "Maid's Room \u2013 Bedside table (v8_settle)",
+  "Master Bedroom \u2013 Plant #122 saucer (v8_settle)"
+ ],
  "objects": [
-  {
-   "name": "Bedroom 2 \u2013 Pouf #102",
-   "kind": "movable",
-   "class": "free-standing",
-   "actions": [
-    {
-     "action": "moved to the foot of the bed (5 cm off it), out of the Bath 2 door approach",
-     "dx": 2.3806,
-     "dy": -0.346,
-     "dz": 0.0,
-     "dist": 2.4056
-    },
-    {
-     "action": "seated 1.5 mm into the pile of Bedroom 2 \u2013 Rug #94 (was 0.7 cm deep)",
-     "dx": 0.0,
-     "dy": 0.0,
-     "dz": 0.0054,
-     "dist": 0.0054
-    }
-   ],
-   "support": "Floor Bedroom 2",
-   "gap": -0.0,
-   "sink": 0.0,
-   "moved": [
-    2.3806,
-    -0.346,
-    0.0054
-   ],
-   "dist": 2.4056
-  },
   {
    "name": "Maid's Bathroom \u2013 brass towel shelf",
    "kind": "static",
@@ -296,22 +272,58 @@
    "class": "free-standing",
    "actions": [
     {
-     "action": "moved out of Deck & Terrace Garden \u2013 Shrub #177 to the nearest free flat spot",
-     "dx": -0.25,
-     "dy": 0.6,
-     "dz": -0.03,
-     "dist": 0.6507
+     "action": "pot reduced to 40 cm (was 57 cm), plant scaled with it"
+    },
+    {
+     "action": "back on the grass bed against the parapet (4.5 cm off), 15 cm+ off Shrub #177, outside the family slider approach",
+     "dx": 0.0,
+     "dy": -0.66,
+     "dz": 0.0,
+     "dist": 0.66
+    },
+    {
+     "action": "dropped onto Floor Deck & Terrace Garden (13.1 cm gap)",
+     "dx": 0.0,
+     "dy": 0.0,
+     "dz": -0.1306,
+     "dist": 0.1306
     }
    ],
    "support": "Floor Deck & Terrace Garden",
-   "gap": -0.0,
+   "gap": 0.1306,
    "sink": 0.0,
    "moved": [
-    -0.25,
-    0.6,
-    -0.03
+    0.0,
+    -0.66,
+    -0.1306
    ],
-   "dist": 0.6507
+   "dist": 0.6728
+  },
+  {
+   "name": "Bedroom 2 \u2013 Rug #94",
+   "kind": "soft",
+   "class": "floor covering",
+   "actions": [
+    {
+     "action": "slid toward the bed head: under the lower 2/3 of the bed, desk and chair fully off it",
+     "dx": 0.0,
+     "dy": -0.6013,
+     "dz": 0.0,
+     "dist": 0.6013
+    },
+    {
+     "action": "fringe regenerated (266 tassels: 6-8 cm, 3-4 mm, random length/angle/bend, drooping flat, warm ecru)"
+    }
+   ],
+   "support": "Floor Bedroom 2",
+   "gap": 0.0012,
+   "sink": 0.0,
+   "moved": [
+    0.0,
+    -0.6013,
+    0.0
+   ],
+   "dist": 0.6013
   },
   {
    "name": "West Balcony \u2013 Pot plant #195",
@@ -344,6 +356,66 @@
    "dist": 0.3448
   },
   {
+   "name": "Living \u2013 Pouf #23",
+   "kind": "movable",
+   "class": "free-standing",
+   "actions": [
+    {
+     "action": "centred on the coffee-table axis, centre 42.5 cm off the table edge (20 cm edge to edge)",
+     "dx": -0.2451,
+     "dy": -0.1168,
+     "dz": 0.0,
+     "dist": 0.2716
+    },
+    {
+     "action": "seated 1.5 mm into the pile of Living \u2013 Rug #11 (was 0.6 cm deep)",
+     "dx": 0.0,
+     "dy": 0.0,
+     "dz": 0.0045,
+     "dist": 0.0045
+    }
+   ],
+   "support": "Floor Living",
+   "gap": 0.0,
+   "sink": -0.0,
+   "moved": [
+    -0.2451,
+    -0.1168,
+    0.0045
+   ],
+   "dist": 0.2716
+  },
+  {
+   "name": "Deck & Terrace Garden \u2013 Plant #160",
+   "kind": "movable",
+   "class": "free-standing",
+   "actions": [
+    {
+     "action": "moved 15 cm clear of the living slider opening",
+     "dx": 0.0,
+     "dy": -0.2447,
+     "dz": 0.0,
+     "dist": 0.2447
+    },
+    {
+     "action": "dropped onto Floor Deck & Terrace Garden (2.0 cm gap)",
+     "dx": 0.0,
+     "dy": 0.0,
+     "dz": -0.02,
+     "dist": 0.02
+    }
+   ],
+   "support": "Floor Deck & Terrace Garden",
+   "gap": 0.02,
+   "sink": 0.0,
+   "moved": [
+    0.0,
+    -0.2447,
+    -0.02
+   ],
+   "dist": 0.2455
+  },
+  {
    "name": "Master Bedroom \u2013 Plant #122",
    "kind": "movable",
    "class": "free-standing",
@@ -357,40 +429,126 @@
      "dy": 0.2028,
      "dz": 0.0,
      "dist": 0.2801
+    },
+    {
+     "action": "pulled back toward the corner: leaves 11 cm off the sheer (was 18 cm)",
+     "dx": 0.07,
+     "dy": 0.0,
+     "dz": 0.0,
+     "dist": 0.07
+    },
+    {
+     "action": "set into a 2 cm terracotta saucer (grounds the foot)",
+     "dx": 0.0,
+     "dy": 0.0,
+     "dz": 0.008,
+     "dist": 0.008
+    },
+    {
+     "action": "created saucer 35 cm dia under the pot"
     }
    ],
-   "support": "Floor Master Bedroom",
-   "gap": -0.0,
+   "support": "Master Bedroom \u2013 Plant #122 saucer (v8_settle)",
+   "gap": 0.0,
    "sink": 0.0,
    "moved": [
-    -0.1931,
+    -0.1231,
     0.2028,
-    0.0
+    0.008
    ],
-   "dist": 0.2801
+   "dist": 0.2374
   },
   {
-   "name": "Maid's Room \u2013 Table #62",
+   "name": "Deck & Terrace Garden \u2013 Lantern #165",
    "kind": "movable",
    "class": "free-standing",
    "actions": [
     {
-     "action": "narrowed to 0.65 m so it stays 3 cm outside the utility door opening",
-     "dx": -0.0813,
+     "action": "moved fully off the edge of Deck & Terrace Garden \u2013 Rug #153 (13 cm), no foot on the fringe",
+     "dx": 0.1283,
      "dy": 0.0,
      "dz": 0.0,
-     "dist": 0.0813
+     "dist": 0.1283
+    },
+    {
+     "action": "dropped onto Floor Deck & Terrace Garden (2.0 cm gap)",
+     "dx": 0.0,
+     "dy": 0.0,
+     "dz": -0.02,
+     "dist": 0.02
+    }
+   ],
+   "support": "Floor Deck & Terrace Garden",
+   "gap": 0.02,
+   "sink": 0.0,
+   "moved": [
+    0.1283,
+    0.0,
+    -0.02
+   ],
+   "dist": 0.1299
+  },
+  {
+   "name": "Maid's Room \u2013 Bed #61",
+   "kind": "movable",
+   "class": "free-standing",
+   "actions": [
+    {
+     "action": "made a 0.95 m single (was 1.10 m wide)"
+    },
+    {
+     "action": "quilt set 2.5 cm off the north wall",
+     "dx": 0.0,
+     "dy": 0.0058,
+     "dz": 0.0,
+     "dist": 0.0058
+    },
+    {
+     "action": "pushed to the far (west) wall, 1 cm off",
+     "dx": -0.1227,
+     "dy": 0.0,
+     "dz": 0.0,
+     "dist": 0.1227
+    },
+    {
+     "action": "landing in front of the maid-bath threshold: 0.69 m"
     }
    ],
    "support": "Floor Maid's Room",
    "gap": 0.0,
    "sink": -0.0,
    "moved": [
-    -0.0813,
-    0.0,
+    -0.1227,
+    0.0058,
     0.0
    ],
-   "dist": 0.0813
+   "dist": 0.1228
+  },
+  {
+   "name": "Master Bedroom \u2013 Jaipur rug",
+   "kind": "soft",
+   "class": "floor covering",
+   "actions": [
+    {
+     "action": "slid toward the bed head so it runs under the lower 2/3 of the king bed",
+     "dx": 0.0,
+     "dy": 0.1176,
+     "dz": 0.0,
+     "dist": 0.1176
+    },
+    {
+     "action": "fringe regenerated (387 tassels: 6-8 cm, 3-4 mm, random length/angle/bend, drooping flat, warm ecru)"
+    }
+   ],
+   "support": "Floor Master Bedroom",
+   "gap": -0.0,
+   "sink": 0.0,
+   "moved": [
+    0.0,
+    0.1176,
+    0.0
+   ],
+   "dist": 0.1176
   },
   {
    "name": "Bedroom 1 \u2013 Nightstand #78",
@@ -909,29 +1067,6 @@
    "dist": 0.03
   },
   {
-   "name": "Deck & Terrace Garden \u2013 Rug #153",
-   "kind": "soft",
-   "class": "floor covering",
-   "actions": [
-    {
-     "action": "dropped onto Floor Deck & Terrace Garden (2.4 cm gap)",
-     "dx": 0.0,
-     "dy": 0.0,
-     "dz": -0.024,
-     "dist": 0.024
-    }
-   ],
-   "support": "Floor Deck & Terrace Garden",
-   "gap": 0.024,
-   "sink": 0.0,
-   "moved": [
-    0.0,
-    0.0,
-    -0.024
-   ],
-   "dist": 0.024
-  },
-  {
    "name": "Deck & Terrace Garden \u2013 Lantern #162",
    "kind": "movable",
    "class": "free-standing",
@@ -988,33 +1123,6 @@
      "dy": 0.0,
      "dz": -0.02,
      "dist": 0.02
-    }
-   ],
-   "support": "Floor Deck & Terrace Garden",
-   "gap": 0.02,
-   "sink": 0.0,
-   "moved": [
-    0.0,
-    0.0,
-    -0.02
-   ],
-   "dist": 0.02
-  },
-  {
-   "name": "Deck & Terrace Garden \u2013 Plant #160",
-   "kind": "movable",
-   "class": "free-standing",
-   "actions": [
-    {
-     "action": "dropped onto Floor Deck & Terrace Garden (2.0 cm gap)",
-     "dx": 0.0,
-     "dy": 0.0,
-     "dz": -0.02,
-     "dist": 0.02
-    },
-    {
-     "action": "overlaps opening/door (log only)",
-     "other": "Sliding door Family Lounge \u2013 Deck & Terrace Garden"
     }
    ],
    "support": "Floor Deck & Terrace Garden",
@@ -1247,7 +1355,7 @@
      "dist": 0.0152
     },
     {
-     "action": "straddles a rug edge (some feet on the rug, some off), log only",
+     "action": "straddles a rug edge (some feet on the rug, some off), log only (rug under 44% of the bed)",
      "rug": "Bedroom 1 \u2013 Rug #76",
      "on": 96,
      "of": 128
@@ -1264,16 +1372,22 @@
    "dist": 0.0152
   },
   {
-   "name": "Living \u2013 Round table #18",
+   "name": "Living \u2013 Round table #15",
    "kind": "movable",
    "class": "free-standing",
    "actions": [
     {
+     "action": "clearance to Living \u2013 Armchair #13: 15.5 cm (3D mesh, sampled)"
+    },
+    {
+     "action": "clearance to Living \u2013 Armchair #14: 15.5 cm (3D mesh, sampled)"
+    },
+    {
      "action": "seated 1.5 mm into the pile of Living \u2013 Rug #11 (was 1.6 cm deep)",
      "dx": 0.0,
      "dy": 0.0,
-     "dz": 0.0141,
-     "dist": 0.0141
+     "dz": 0.0142,
+     "dist": 0.0142
     }
    ],
    "support": "Floor Living",
@@ -1282,12 +1396,12 @@
    "moved": [
     0.0,
     0.0,
-    0.0141
+    0.0142
    ],
-   "dist": 0.0141
+   "dist": 0.0142
   },
   {
-   "name": "Living \u2013 Round table #15",
+   "name": "Living \u2013 Round table #18",
    "kind": "movable",
    "class": "free-standing",
    "actions": [
@@ -1295,8 +1409,8 @@
      "action": "seated 1.5 mm into the pile of Living \u2013 Rug #11 (was 1.5 cm deep)",
      "dx": 0.0,
      "dy": 0.0,
-     "dz": 0.0137,
-     "dist": 0.0137
+     "dz": 0.014,
+     "dist": 0.014
     }
    ],
    "support": "Floor Living",
@@ -1305,9 +1419,55 @@
    "moved": [
     0.0,
     0.0,
-    0.0137
+    0.014
    ],
-   "dist": 0.0137
+   "dist": 0.014
+  },
+  {
+   "name": "Deck & Terrace Garden \u2013 Round table #157",
+   "kind": "movable",
+   "class": "free-standing",
+   "actions": [
+    {
+     "action": "seated 1.5 mm into the pile of Deck & Terrace Garden \u2013 Rug #153 (was 1.5 cm deep)",
+     "dx": 0.0,
+     "dy": 0.0,
+     "dz": 0.0139,
+     "dist": 0.0139
+    }
+   ],
+   "support": "Floor Deck & Terrace Garden",
+   "gap": 0.02,
+   "sink": 0.0,
+   "moved": [
+    0.0,
+    0.0,
+    0.0139
+   ],
+   "dist": 0.0139
+  },
+  {
+   "name": "Deck & Terrace Garden \u2013 Urli #158",
+   "kind": "movable",
+   "class": "free-standing",
+   "actions": [
+    {
+     "action": "carried (seated 1.5 mm into the pile of Deck & Terrace Garden \u2013 Rug #153 (was 1.5 cm deep) of Deck & Terrace Garden \u2013 Round table #157)",
+     "dx": 0.0,
+     "dy": 0.0,
+     "dz": 0.0139,
+     "dist": 0.0139
+    }
+   ],
+   "support": "Deck & Terrace Garden \u2013 Round table #157",
+   "gap": 0.0012,
+   "sink": 0.0,
+   "moved": [
+    0.0,
+    0.0,
+    0.0139
+   ],
+   "dist": 0.0139
   },
   {
    "name": "Dining \u2013 Candle #37",
@@ -1456,8 +1616,8 @@
      "action": "seated 1.5 mm into the pile of Living \u2013 Rug #11 (was 1.2 cm deep)",
      "dx": 0.0,
      "dy": 0.0,
-     "dz": 0.0101,
-     "dist": 0.0101
+     "dz": 0.0105,
+     "dist": 0.0105
     }
    ],
    "support": "Floor Living",
@@ -1466,9 +1626,55 @@
    "moved": [
     0.0,
     0.0,
-    0.0101
+    0.0105
    ],
-   "dist": 0.0101
+   "dist": 0.0105
+  },
+  {
+   "name": "Living \u2013 Armchair #13",
+   "kind": "movable",
+   "class": "free-standing",
+   "actions": [
+    {
+     "action": "seated 1.5 mm into the pile of Living \u2013 Rug #11 (was 1.1 cm deep)",
+     "dx": 0.0,
+     "dy": 0.0,
+     "dz": 0.0098,
+     "dist": 0.0098
+    }
+   ],
+   "support": "Floor Living",
+   "gap": 0.0,
+   "sink": -0.0,
+   "moved": [
+    0.0,
+    0.0,
+    0.0098
+   ],
+   "dist": 0.0098
+  },
+  {
+   "name": "Dining \u2013 Chair #29",
+   "kind": "movable",
+   "class": "free-standing",
+   "actions": [
+    {
+     "action": "seated 1.5 mm into the pile of Dining \u2013 Rug #27 (was 1.0 cm deep)",
+     "dx": 0.0,
+     "dy": 0.0,
+     "dz": 0.0082,
+     "dist": 0.0082
+    }
+   ],
+   "support": "Floor Dining",
+   "gap": 0.0,
+   "sink": -0.0,
+   "moved": [
+    0.0,
+    0.0,
+    0.0082
+   ],
+   "dist": 0.0082
   },
   {
    "name": "Dining \u2013 Chair #30",
@@ -1479,8 +1685,8 @@
      "action": "seated 1.5 mm into the pile of Dining \u2013 Rug #27 (was 1.0 cm deep)",
      "dx": 0.0,
      "dy": 0.0,
-     "dz": 0.0086,
-     "dist": 0.0086
+     "dz": 0.0082,
+     "dist": 0.0082
     }
    ],
    "support": "Floor Dining",
@@ -1489,9 +1695,9 @@
    "moved": [
     0.0,
     0.0,
-    0.0086
+    0.0082
    ],
-   "dist": 0.0086
+   "dist": 0.0082
   },
   {
    "name": "Deck & Terrace Garden \u2013 Armchair #156",
@@ -1499,45 +1705,22 @@
    "class": "free-standing",
    "actions": [
     {
-     "action": "dropped onto Deck & Terrace Garden \u2013 Rug #153 (0.8 cm gap)",
+     "action": "seated 1.5 mm into the pile of Deck & Terrace Garden \u2013 Rug #153 (was 0.9 cm deep)",
      "dx": 0.0,
      "dy": 0.0,
-     "dz": -0.008,
-     "dist": 0.008
-    }
-   ],
-   "support": "Deck & Terrace Garden \u2013 Rug #153",
-   "gap": 0.008,
-   "sink": 0.0,
-   "moved": [
-    0.0,
-    0.0,
-    -0.008
-   ],
-   "dist": 0.008
-  },
-  {
-   "name": "Deck & Terrace Garden \u2013 Lantern #165",
-   "kind": "movable",
-   "class": "free-standing",
-   "actions": [
-    {
-     "action": "dropped onto Floor Deck & Terrace Garden (0.8 cm gap)",
-     "dx": 0.0,
-     "dy": 0.0,
-     "dz": -0.0079,
-     "dist": 0.0079
+     "dz": 0.0078,
+     "dist": 0.0078
     }
    ],
    "support": "Floor Deck & Terrace Garden",
-   "gap": 0.0079,
+   "gap": 0.02,
    "sink": 0.0,
    "moved": [
     0.0,
     0.0,
-    -0.0079
+    0.0078
    ],
-   "dist": 0.0079
+   "dist": 0.0078
   },
   {
    "name": "Deck & Terrace Garden \u2013 Armchair #155",
@@ -1545,45 +1728,22 @@
    "class": "free-standing",
    "actions": [
     {
-     "action": "dropped onto Deck & Terrace Garden \u2013 Rug #153 (0.8 cm gap)",
+     "action": "seated 1.5 mm into the pile of Deck & Terrace Garden \u2013 Rug #153 (was 0.9 cm deep)",
      "dx": 0.0,
      "dy": 0.0,
-     "dz": -0.0078,
-     "dist": 0.0078
+     "dz": 0.0076,
+     "dist": 0.0076
     }
    ],
-   "support": "Deck & Terrace Garden \u2013 Rug #153",
-   "gap": 0.0078,
+   "support": "Floor Deck & Terrace Garden",
+   "gap": 0.02,
    "sink": 0.0,
    "moved": [
     0.0,
     0.0,
-    -0.0078
+    0.0076
    ],
-   "dist": 0.0078
-  },
-  {
-   "name": "Dining \u2013 Chair #29",
-   "kind": "movable",
-   "class": "free-standing",
-   "actions": [
-    {
-     "action": "seated 1.5 mm into the pile of Dining \u2013 Rug #27 (was 0.9 cm deep)",
-     "dx": 0.0,
-     "dy": 0.0,
-     "dz": 0.0078,
-     "dist": 0.0078
-    }
-   ],
-   "support": "Floor Dining",
-   "gap": 0.0,
-   "sink": -0.0,
-   "moved": [
-    0.0,
-    0.0,
-    0.0078
-   ],
-   "dist": 0.0078
+   "dist": 0.0076
   },
   {
    "name": "Dining \u2013 Chair #31",
@@ -1594,8 +1754,8 @@
      "action": "seated 1.5 mm into the pile of Dining \u2013 Rug #27 (was 0.9 cm deep)",
      "dx": 0.0,
      "dy": 0.0,
-     "dz": 0.0078,
-     "dist": 0.0078
+     "dz": 0.0075,
+     "dist": 0.0075
     }
    ],
    "support": "Floor Dining",
@@ -1604,9 +1764,9 @@
    "moved": [
     0.0,
     0.0,
-    0.0078
+    0.0075
    ],
-   "dist": 0.0078
+   "dist": 0.0075
   },
   {
    "name": "Deck & Terrace Garden \u2013 Pouf #159",
@@ -1614,94 +1774,22 @@
    "class": "free-standing",
    "actions": [
     {
-     "action": "dropped onto Deck & Terrace Garden \u2013 Rug #153 (0.7 cm gap)",
+     "action": "seated 1.5 mm into the pile of Deck & Terrace Garden \u2013 Rug #153 (was 0.7 cm deep)",
      "dx": 0.0,
      "dy": 0.0,
-     "dz": -0.0074,
-     "dist": 0.0074
+     "dz": 0.0054,
+     "dist": 0.0054
     }
    ],
-   "support": "Deck & Terrace Garden \u2013 Rug #153",
-   "gap": 0.0074,
+   "support": "Floor Deck & Terrace Garden",
+   "gap": 0.02,
    "sink": 0.0,
    "moved": [
     0.0,
     0.0,
-    -0.0074
+    0.0054
    ],
-   "dist": 0.0074
-  },
-  {
-   "name": "Deck & Terrace Garden \u2013 Round table #157",
-   "kind": "movable",
-   "class": "free-standing",
-   "actions": [
-    {
-     "action": "dropped onto Deck & Terrace Garden \u2013 Rug #153 (0.7 cm gap)",
-     "dx": 0.0,
-     "dy": 0.0,
-     "dz": -0.0073,
-     "dist": 0.0073
-    }
-   ],
-   "support": "Deck & Terrace Garden \u2013 Rug #153",
-   "gap": 0.0073,
-   "sink": 0.0,
-   "moved": [
-    0.0,
-    0.0,
-    -0.0073
-   ],
-   "dist": 0.0073
-  },
-  {
-   "name": "Deck & Terrace Garden \u2013 Urli #158",
-   "kind": "movable",
-   "class": "free-standing",
-   "actions": [
-    {
-     "action": "carried (dropped onto Deck & Terrace Garden \u2013 Rug #153 (0.7 cm gap) of Deck & Terrace Garden \u2013 Round table #157)",
-     "dx": 0.0,
-     "dy": 0.0,
-     "dz": -0.0073,
-     "dist": 0.0073
-    }
-   ],
-   "support": "Deck & Terrace Garden \u2013 Round table #157",
-   "gap": 0.0012,
-   "sink": 0.0,
-   "moved": [
-    0.0,
-    0.0,
-    -0.0073
-   ],
-   "dist": 0.0073
-  },
-  {
-   "name": "Maid's Room \u2013 Bed #61",
-   "kind": "movable",
-   "class": "free-standing",
-   "actions": [
-    {
-     "action": "made a 0.95 m single (was 1.10 m wide)"
-    },
-    {
-     "action": "quilt set 2.5 cm off the north wall",
-     "dx": 0.0,
-     "dy": 0.0058,
-     "dz": 0.0,
-     "dist": 0.0058
-    }
-   ],
-   "support": "Floor Maid's Room",
-   "gap": 0.0,
-   "sink": -0.0,
-   "moved": [
-    0.0,
-    0.0058,
-    0.0
-   ],
-   "dist": 0.0058
+   "dist": 0.0054
   },
   {
    "name": "Family Lounge \u2013 Pouf #134",
@@ -1735,8 +1823,8 @@
      "action": "seated 1.5 mm into the pile of Dining \u2013 Rug #27 (was 0.6 cm deep)",
      "dx": 0.0,
      "dy": 0.0,
-     "dz": 0.0048,
-     "dist": 0.0048
+     "dz": 0.0044,
+     "dist": 0.0044
     }
    ],
    "support": "Floor Dining",
@@ -1745,32 +1833,9 @@
    "moved": [
     0.0,
     0.0,
-    0.0048
+    0.0044
    ],
-   "dist": 0.0048
-  },
-  {
-   "name": "Living \u2013 Pouf #23",
-   "kind": "movable",
-   "class": "free-standing",
-   "actions": [
-    {
-     "action": "seated 1.5 mm into the pile of Living \u2013 Rug #11 (was 0.5 cm deep)",
-     "dx": 0.0,
-     "dy": 0.0,
-     "dz": 0.0036,
-     "dist": 0.0036
-    }
-   ],
-   "support": "Floor Living",
-   "gap": 0.0,
-   "sink": -0.0,
-   "moved": [
-    0.0,
-    0.0,
-    0.0036
-   ],
-   "dist": 0.0036
+   "dist": 0.0044
   },
   {
    "name": "Living \u2013 Round table #16",
@@ -1817,26 +1882,6 @@
     0.0034
    ],
    "dist": 0.0034
-  },
-  {
-   "name": "Dining \u2013 Rug #27",
-   "kind": "soft",
-   "class": "floor covering",
-   "actions": [
-    {
-     "action": "resized to run 0.65 m past the table on every side (x1.259, y1.262) and centred on it",
-     "dist": 0.0012
-    }
-   ],
-   "support": "Floor Dining",
-   "gap": 0.004,
-   "sink": 0.0,
-   "moved": [
-    -0.0003,
-    -0.0011,
-    0.0
-   ],
-   "dist": 0.0012
   },
   {
    "name": "Bathroom 1 \u2013 arched mirror",
@@ -2740,7 +2785,7 @@
    "class": "free-standing",
    "actions": [
     {
-     "action": "straddles a rug edge (some feet on the rug, some off), log only",
+     "action": "bed: rug runs under the lower 68% (foot legs on, head legs off by design)",
      "rug": "Bedroom 2 \u2013 Rug #94",
      "on": 32,
      "of": 64
@@ -2778,10 +2823,7 @@
    "class": "free-standing",
    "actions": [
     {
-     "action": "straddles a rug edge (some feet on the rug, some off), log only",
-     "rug": "Bedroom 2 \u2013 Rug #94",
-     "on": 120,
-     "of": 152
+     "action": "ok"
     }
    ],
    "support": "Floor Bedroom 2",
@@ -2811,23 +2853,16 @@
    "dist": 0.0
   },
   {
-   "name": "Bedroom 2 \u2013 Rug #94",
-   "kind": "soft",
-   "class": "floor covering",
+   "name": "Bedroom 2 \u2013 Pouf #102",
+   "kind": "movable",
+   "class": "free-standing",
    "actions": [
     {
-     "action": "ok"
+     "action": "hidden (kept in file): desk knee space beside the chair is 41 cm (pouf 41 cm); every other spot narrows the aisle or the wardrobe doors"
     }
    ],
-   "support": "Floor Bedroom 2",
-   "gap": 0.004,
-   "sink": 0.0,
-   "moved": [
-    0.0,
-    0.0,
-    0.0
-   ],
-   "dist": 0.0
+   "dist": 0,
+   "hidden": true
   },
   {
    "name": "Bedroom 2 \u2013 Table #99",
@@ -2835,10 +2870,7 @@
    "class": "free-standing",
    "actions": [
     {
-     "action": "straddles a rug edge (some feet on the rug, some off), log only",
-     "rug": "Bedroom 2 \u2013 Rug #94",
-     "on": 56,
-     "of": 112
+     "action": "ok"
     }
    ],
    "support": "Floor Bedroom 2",
@@ -2892,7 +2924,7 @@
    "class": "free-standing",
    "actions": [
     {
-     "action": "straddles a rug edge (some feet on the rug, some off), log only",
+     "action": "bed: rug runs under the lower 68% (foot legs on, head legs off by design)",
      "rug": "Bedroom 3 \u2013 Rug #139",
      "on": 96,
      "of": 128
@@ -2984,11 +3016,11 @@
    "class": "floor covering",
    "actions": [
     {
-     "action": "ok"
+     "action": "runs under the lower 2/3 of the bed (foot legs on, head legs and nightstands off): body 1.52 x 2.02 -> 1.90 x 2.02 m by moving vertices (not object scale); mirror-mapped about the centre at the image's real 1.50 x 2.02 m scale (x1.008/x0.988 to land the mirror on a symmetric row); fringe regenerated (313 tassels, 6-8 cm)"
     }
    ],
    "support": "Floor Bedroom 3",
-   "gap": 0.004,
+   "gap": 0.0012,
    "sink": 0.0,
    "moved": [
     0.0,
@@ -3076,6 +3108,25 @@
      "action": "checked (not movable)"
     }
    ],
+   "moved": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dist": 0.0
+  },
+  {
+   "name": "Deck & Terrace Garden \u2013 Rug #153",
+   "kind": "soft",
+   "class": "floor covering",
+   "actions": [
+    {
+     "action": "fringe regenerated (325 tassels: 6-8 cm, 3-4 mm, random length/angle/bend, drooping flat, warm ecru)"
+    }
+   ],
+   "support": "Floor Deck & Terrace Garden",
+   "gap": 0.0012,
+   "sink": 0.0,
    "moved": [
     0.0,
     0.0,
@@ -3370,6 +3421,25 @@
      "action": "checked (not movable)"
     }
    ],
+   "moved": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dist": 0.0
+  },
+  {
+   "name": "Dining \u2013 Rug #27",
+   "kind": "soft",
+   "class": "floor covering",
+   "actions": [
+    {
+     "action": "rebuilt at 2.6 x 3.4 m centred on the table: body 1.84 x 2.79 -> 2.60 x 3.40 m by moving vertices (not object scale); mirror-mapped about the centre at the image's real 1.83 x 2.78 m scale (x0.987/x1.012 to land the mirror on a symmetric row); fringe regenerated (431 tassels, 6-8 cm)"
+    }
+   ],
+   "support": "Floor Dining",
+   "gap": 0.0012,
+   "sink": 0.0,
    "moved": [
     0.0,
     0.0,
@@ -3706,11 +3776,11 @@
    "class": "floor covering",
    "actions": [
     {
-     "action": "ok"
+     "action": "fringe regenerated (257 tassels: 6-8 cm, 3-4 mm, random length/angle/bend, drooping flat, warm ecru)"
     }
    ],
    "support": "Floor Family Lounge",
-   "gap": 0.004,
+   "gap": 0.0012,
    "sink": 0.0,
    "moved": [
     0.0,
@@ -3935,11 +4005,11 @@
    "class": "floor covering",
    "actions": [
     {
-     "action": "ok"
+     "action": "fringe regenerated (163 tassels: 6-8 cm, 3-4 mm, random length/angle/bend, drooping flat, warm ecru)"
     }
    ],
    "support": "Floor Foyer",
-   "gap": 0.004,
+   "gap": 0.0012,
    "sink": 0.0,
    "moved": [
     0.0,
@@ -4358,28 +4428,6 @@
    ]
   },
   {
-   "name": "Living \u2013 Armchair #13",
-   "kind": "movable",
-   "class": "free-standing",
-   "actions": [
-    {
-     "action": "straddles a rug edge (some feet on the rug, some off), log only",
-     "rug": "Living \u2013 Rug #11",
-     "on": 143,
-     "of": 162
-    }
-   ],
-   "support": "Floor Living",
-   "gap": 0.0,
-   "sink": -0.0,
-   "moved": [
-    0.0,
-    0.0,
-    0.0
-   ],
-   "dist": 0.0
-  },
-  {
    "name": "Living \u2013 Ceiling pendant",
    "kind": "static",
    "class": "structure/door/beam/ceiling",
@@ -4436,51 +4484,11 @@
    "class": "free-standing",
    "actions": [
     {
-     "action": "wall push blocked (would collide), log only",
-     "tried": [
-      {
-       "dir": [
-        -1.0,
-        0.0,
-        0.0
-       ],
-       "depth": 0.1159,
-       "blocked_by": [
-        "Living \u2013 Round table #19"
-       ]
-      }
-     ]
-    },
-    {
-     "action": "wall push blocked (would collide), log only",
-     "tried": [
-      {
-       "dir": [
-        -1.0,
-        0.0,
-        0.0
-       ],
-       "depth": 0.1159,
-       "blocked_by": [
-        "Living \u2013 Round table #19"
-       ]
-      }
-     ]
-    },
-    {
-     "action": "overlaps opening/door (log only)",
-     "other": "Sliding door Living \u2013 Deck & Terrace Garden"
+     "action": "hidden (kept in file): in the living slider approach; the corner beside it holds side table #19 + lamp and the sofa, no spot 15 cm clear of the opening"
     }
    ],
-   "support": "Floor Living",
-   "gap": -0.0,
-   "sink": 0.0,
-   "moved": [
-    0.0,
-    0.0,
-    0.0
-   ],
-   "dist": 0.0
+   "dist": 0,
+   "hidden": true
   },
   {
    "name": "Living \u2013 Pouf #24",
@@ -4519,11 +4527,11 @@
    "class": "floor covering",
    "actions": [
     {
-     "action": "ok"
+     "action": "extended 10 cm past the lounge-chair back legs so all four legs stand on the jute: body 1.99 x 2.53 -> 2.15 x 2.53 m by moving vertices (not object scale); tiling texture, linear UVs at the original density; fringe regenerated (355 tassels, 6-8 cm)"
     }
    ],
    "support": "Floor Living",
-   "gap": 0.004,
+   "gap": 0.0012,
    "sink": 0.0,
    "moved": [
     0.0,
@@ -4764,6 +4772,25 @@
    "dist": 0.0
   },
   {
+   "name": "Maid's Room \u2013 Bedside table (v8_settle)",
+   "kind": "movable",
+   "class": "free-standing",
+   "actions": [
+    {
+     "action": "created: 45 cm bedside table (copy of the Bedroom 3 nightstand, no lamp) at the bed head, 4 cm off the bed, 1 cm off the wall"
+    }
+   ],
+   "support": "Floor Maid's Room",
+   "gap": 0.0,
+   "sink": -0.0,
+   "moved": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dist": 0.0
+  },
+  {
    "name": "Maid's Room \u2013 Decor",
    "kind": "static",
    "class": "built-in",
@@ -4801,11 +4828,11 @@
    "class": "floor covering",
    "actions": [
     {
-     "action": "ok"
+     "action": "fringe regenerated (89 tassels: 6-8 cm, 3-4 mm, random length/angle/bend, drooping flat, warm ecru)"
     }
    ],
    "support": "Floor Maid's Room",
-   "gap": 0.004,
+   "gap": 0.0012,
    "sink": 0.0,
    "moved": [
     0.0,
@@ -4813,6 +4840,18 @@
     0.0
    ],
    "dist": 0.0
+  },
+  {
+   "name": "Maid's Room \u2013 Table #62",
+   "kind": "movable",
+   "class": "free-standing",
+   "actions": [
+    {
+     "action": "hidden (kept in file): swapped for a 45 cm bedside table at the bed head (console was in the walkway between the two doors)"
+    }
+   ],
+   "dist": 0,
+   "hidden": true
   },
   {
    "name": "Master Bathroom \u2013 bench root",
@@ -5190,31 +5229,12 @@
    "dist": 0.0
   },
   {
-   "name": "Master Bedroom \u2013 Jaipur rug",
-   "kind": "soft",
-   "class": "floor covering",
-   "actions": [
-    {
-     "action": "ok"
-    }
-   ],
-   "support": "Floor Master Bedroom",
-   "gap": -0.0,
-   "sink": 0.0,
-   "moved": [
-    0.0,
-    0.0,
-    0.0
-   ],
-   "dist": 0.0
-  },
-  {
    "name": "Master Bedroom \u2013 King bed (antique teak)",
    "kind": "movable",
    "class": "free-standing",
    "actions": [
     {
-     "action": "straddles a rug edge (some feet on the rug, some off), log only",
+     "action": "bed: rug runs under the lower 68% (foot legs on, head legs off by design)",
      "rug": "Master Bedroom \u2013 Jaipur rug",
      "on": 32,
      "of": 64
@@ -5261,6 +5281,22 @@
    "support": "Floor Master Bedroom",
    "gap": -0.0,
    "sink": 0.0,
+   "moved": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dist": 0.0
+  },
+  {
+   "name": "Master Bedroom \u2013 Plant #122 saucer (v8_settle)",
+   "kind": "static",
+   "class": "saucer (created)",
+   "actions": [
+    {
+     "action": "checked (not movable)"
+    }
+   ],
    "moved": [
     0.0,
     0.0,
@@ -5434,7 +5470,7 @@
    "class": "floor covering",
    "actions": [
     {
-     "action": "ok"
+     "action": "fringe regenerated (90 tassels: 6-8 cm, 3-4 mm, random length/angle/bend, drooping flat, warm ecru)"
     }
    ],
    "support": "Floor Master Bedroom",
@@ -5593,7 +5629,7 @@
    "class": "floor covering",
    "actions": [
     {
-     "action": "ok"
+     "action": "fringe regenerated (100 tassels: 6-8 cm, 3-4 mm, random length/angle/bend, drooping flat, warm ecru)"
     }
    ],
    "support": "Floor Master Bedroom",
@@ -5788,11 +5824,11 @@
    "class": "floor covering",
    "actions": [
     {
-     "action": "ok"
+     "action": "fringe regenerated (159 tassels: 6-8 cm, 3-4 mm, random length/angle/bend, drooping flat, warm ecru)"
     }
    ],
    "support": "Floor Passage & Linen",
-   "gap": 0.004,
+   "gap": 0.0012,
    "sink": 0.0,
    "moved": [
     0.0,

@@ -202,7 +202,7 @@ class Scene:
                     if len(ci.t): self.doors.append(ci)
             else: self.items.append(it)
         self.by_name = {i.name: i for i in self.items}
-        self.log = {}; self.hidden = []; self.removed = []
+        self.log = {}; self.hidden = []; self.removed = []; self.created = []
 
     # --- helpers -------------------------------------------------------------------------------------------------------------------
     def rec(self, it, **kw):
@@ -410,7 +410,14 @@ class Scene:
                 if d > EPS_FLOAT and not it.vn:
                     self.move(it, Vector((0, 0, d)), f'seated {RUG_PILE * 1000:.1f} mm into the pile of {on[0][1]} (was {(d + RUG_PILE) * 100:.1f} cm deep)'); continue
             elif on and len(on) < len(sp) and max(x[0] for x in on) > EPS_FLOAT:
-                r['actions'].append({'action': 'straddles a rug edge (some feet on the rug, some off), log only', 'rug': on[0][1], 'on': len(on), 'of': len(sp)})
+                rg = self.by_name.get(on[0][1]); cov = None
+                if rg is not None and re.search(r'\bbed\b', it.name, re.I):
+                    rmn, rmx = _body_bb(rg)    # along the bed (the rug is wider than the bed across it): the smaller per-axis cover
+                    cov = min(max(0.0, min(it.mx[ax], rmx[ax]) - max(it.mn[ax], rmn[ax])) / (it.mx[ax] - it.mn[ax]) for ax in (0, 1))
+                if cov is not None and cov >= 0.66:
+                    r['actions'].append({'action': f'bed: rug runs under the lower {cov * 100:.0f}% (foot legs on, head legs off by design)', 'rug': on[0][1], 'on': len(on), 'of': len(sp)})
+                else:
+                    r['actions'].append({'action': 'straddles a rug edge (some feet on the rug, some off), log only' + (f' (rug under {cov * 100:.0f}% of the bed)' if cov is not None else ''), 'rug': on[0][1], 'on': len(on), 'of': len(sp)})
             g = s['gap']
             if g is not None and tol < g <= MAX_DROP:
                 self.move(it, Vector((0, 0, -g)), f'dropped onto {s["sup"]} ({g * 100:.1f} cm gap)')
@@ -520,18 +527,9 @@ def targeted(S):
             if abs(gap - 0.02) > 0.002: S.move(ns, Vector((side * (gap - 0.02), 0, 0)), f'set 2 cm off the bed (was {gap * 100:.1f} cm)')
     # 2. Dining rug: grow it so it runs 0.65 m past the table top on every side (chairs pulled out stay on the rug, no legs on the fringe)
     rug, tab = I('Dining – Rug #27'), I('Dining – Table #28')
-    if rug and tab:
-        top = tab.v[tab.v[:, 2] > tab.mx[2] - 0.03]; tmn, tmx = top.min(0), top.max(0)
-        body = [c for c in rug.root.children if 'body' in c.name.lower()]
-        bmn, bmx = rug.mn, rug.mx
-        if body:
-            bw = np.array([list(body[0].matrix_world @ Vector(b)) for b in body[0].bound_box]); bmn, bmx = bw.min(0), bw.max(0)
-        want = (tmx - tmn)[:2] + 2 * 0.65; have = (bmx - bmn)[:2]; f = want / have
-        if np.any(np.abs(f - 1) > 0.005):
-            _scale_item(S, rug, (float(f[0]), float(f[1])))
-            ctr = (tmn + tmx)[:2] / 2; rc = np.array(rug.root.location)[:2]; d = ctr - rc
-            rug.shift(Vector((d[0], d[1], 0)))
-            S.rec(rug, action=f'resized to run 0.65 m past the table on every side (x{f[0]:.3f}, y{f[1]:.3f}) and centred on it', dist=round(float(np.hypot(*d)), 4))
+    if rug and tab:   # round 4: rebuilt at true size (2.6 x 3.4 m, 0.79 m past the long sides, 0.59 m past the ends), never object-scaled
+        top = tab.v[tab.v[:, 2] > tab.mx[2] - 0.03]; tmn, tmx = top.min(0), top.max(0); c = (tmn + tmx) / 2
+        _rug_resize(S, 'Dining – Rug #27', (c[0] - 1.3, c[1] - 1.7), (c[0] + 1.3, c[1] + 1.7), 'rebuilt at 2.6 x 3.4 m centred on the table')
     # 3. Master bedroom plant: smaller pot (35 cm), on the window-wall side of the corner, 4 cm off the wall, 8 cm clear of the curtain stack
     pl, cu = I('Master Bedroom – Plant #122'), I('Master Bedroom – Curtains #123')
     if pl and cu:
@@ -552,6 +550,7 @@ def targeted(S):
     #    2.0 x 2.7 m rug, so the second (identical) pouf leaves the group: hidden (kept in the file), the rug front stays an open approach.
     if I('Living – Pouf #24'): _hide(S, 'Living – Pouf #24', 'no spot on the rug 15 cm off the chairs and 8-45 cm off the coffee table with Pouf #23 kept; declutters the seating group (twin of #23)')
     round3(S)
+    round4(S)
 
 
 def _wall_hit(S, p, d, maxd=3.0):
@@ -674,14 +673,344 @@ def round3(S):
     if p57 and kf and S._overlapping(p57, [kf], (0, 0, 0.004)):
         _remove(S, 'Kitchen – Pot plant #57', 'stood inside the base cabinets; the free worktop spot would sit against the fit-out terracotta herb pot')
     for nm, host, ztop, kw in (('Kitchen – Vase #58', 'Kitchen fitout', 1.2, {}),
-                               ('Powder Room – olive branches', 'Powder Room – marble vanity', 1.0, {'max_r': 0.5, 'step': 0.02}),
-                               ('Deck & Terrace Garden – Plant #161', 'Deck & Terrace Garden – Shrub #177', 0.6, {'clear_of': 'Deck & Terrace Garden – Shrub #177', 'max_r': 1.2, 'step': 0.05})):
+                               ('Powder Room – olive branches', 'Powder Room – marble vanity', 1.0, {'max_r': 0.5, 'step': 0.02})):
         it, ho = I(nm), I(host)
         if not (it and ho): continue
         co = I(kw.pop('clear_of')) if 'clear_of' in kw else None
         bad = bool(S._overlapping(it, [ho], (0, 0, 0.004))) if co is None else _xy_clear(it, co) < 0.10   # 4 mm lift: ignore resting contact
         if bad:
             _relocate(S, it, f'moved out of {host} to the nearest free flat spot', ztop, clear_of=co, **kw)
+
+# ----------------------------------------------------------------------------------------------------------------------------------
+# Round 4. Rugs are re-sized by moving mesh vertices (edge roll kept), never by object scale, and the UVs are rebuilt at the ORIGINAL
+# texel density: whole-rug images (EXTEND) are mirror-mapped about the rug centre so the end bands stay at true size on both ends;
+# tiling textures get linear UVs. Fringes are regenerated: 6-8 cm tassels, 3-4 mm wide, random length / angle / bend, drooping flat.
+FRINGE_PITCH, FRINGE_LEN, FRINGE_W = 0.012, (0.06, 0.08), (0.003, 0.004)
+
+
+def _refresh(S, it):
+    """re-read an item's geometry after its mesh data changed"""
+    bpy.context.view_layer.update(); dg = bpy.context.evaluated_depsgraph_get()
+    n = Item(it.root, it.kind, it.why, dg); it.v, it.t, it.fol = n.v, n.t, n.fol; it._tree = None; it._aabb()
+
+
+def _rug_parts(rug):
+    body = [c for c in rug.root.children if c.type == 'MESH' and c.name.endswith('_body')]
+    fr = [c for c in rug.root.children if c.type == 'MESH' and c.name.endswith('_fringe')]
+    return (body[0] if body else None), (fr[0] if fr else None)
+
+
+def _local_bbox(o):
+    co = np.empty(len(o.data.vertices) * 3); o.data.vertices.foreach_get('co', co); co = co.reshape(-1, 3)
+    return co, co.min(0), co.max(0)
+
+
+def _image_dims_m(mat):
+    m = re.search(r'(\d{2,3})x(\d{2,3})', mat.name if mat else '')
+    return (int(m.group(1)) / 100.0, int(m.group(2)) / 100.0) if m else None
+
+
+def _whole_image(mat):
+    if not (mat and mat.node_tree): return None
+    for n in mat.node_tree.nodes:
+        if n.type == 'TEX_IMAGE' and n.image and n.extension == 'EXTEND' and not n.image.name.endswith('_h.png'): return n.image
+    return None
+
+
+def _mirror_centre(img, axis, c0):
+    """pick a mirror line near c0 (fraction of the image, +-3%) where the pattern is most symmetric (rows for axis 1, columns for axis 0)"""
+    w, h = img.size
+    px = np.empty(w * h * 4, np.float32); img.pixels.foreach_get(px); px = px.reshape(h, w, 4)[:, :, :3].mean(2)
+    prof = px if axis == 1 else px.T           # prof[i] = row i (axis 1: along v) / column i (axis 0: along u)
+    n = prof.shape[0]; best = (9e9, c0)
+    for c in np.linspace(c0 * 0.97, min(c0 * 1.03, 0.99), 61):
+        i = int(round(c * (n - 1))); d = max(4, int(0.02 * n))
+        if i - d < 0 or i + d >= n: continue
+        err = float(np.mean([np.abs(prof[i - k] - prof[i + k]).mean() for k in range(1, d)]))
+        if err < best[0]: best = (err, c)
+    return best[1]
+
+
+def _rebuild_body(o, new_mn, new_mx, roll=0.03):
+    """move body verts to the new local extents (x, y), keeping a `roll` band at each edge rigid; rebuild UVs at the original density"""
+    me = o.data; co, mn, mx = _local_bbox(o)
+    uv = np.empty(len(me.loops) * 2); me.uv_layers.active.data.foreach_get('uv', uv); uv = uv.reshape(-1, 2)
+    lv = np.empty(len(me.loops), np.int32); me.loops.foreach_get('vertex_index', lv)
+    # current UV <-> local position fit (orientation and density of the original mapping)
+    A = np.c_[co[lv, 0], co[lv, 1], np.ones(len(lv))]
+    cu = np.linalg.lstsq(A, uv[:, 0], rcond=None)[0]; cv = np.linalg.lstsq(A, uv[:, 1], rcond=None)[0]
+    new = co.copy()
+    for a in (0, 1):
+        x = co[:, a]; lo, hi, nlo, nhi = mn[a], mx[a], new_mn[a], new_mx[a]
+        t = (x - (lo + roll)) / max(1e-6, (hi - roll) - (lo + roll))
+        mid = (nlo + roll) + t * ((nhi - roll) - (nlo + roll))
+        new[:, a] = np.where(x - lo < roll, nlo + (x - lo), np.where(hi - x < roll, nhi - (hi - x), mid))
+    me.vertices.foreach_set('co', new.ravel()); me.update()
+    mat = me.materials[0] if me.materials else None; img = _whole_image(mat); dims = _image_dims_m(mat)
+    p = new[lv]
+    if img is not None and dims:
+        # which local axis carries u: the larger |coefficient|
+        ua = 0 if abs(cu[0]) >= abs(cu[1]) else 1; va = 1 - ua
+        Wu, Wv = dims                      # image width carries u, image height carries v
+        span_u, span_v = new_mx[ua] - new_mn[ua], new_mx[va] - new_mn[va]
+        su = (_mirror_centre(img, 0, span_u / 2 / Wu) / (span_u / 2 / Wu)) if span_u / 2 / Wu < 0.98 else (2 * Wu * 0.98 / span_u)
+        sv = (_mirror_centre(img, 1, span_v / 2 / Wv) / (span_v / 2 / Wv)) if span_v / 2 / Wv < 0.98 else (2 * Wv * 0.98 / span_v)
+        U = su * np.minimum(p[:, ua] - new_mn[ua], new_mx[ua] - p[:, ua]) / Wu
+        Vv = sv * np.minimum(p[:, va] - new_mn[va], new_mx[va] - p[:, va]) / Wv
+        out = np.c_[U, Vv]; how = f'mirror-mapped about the centre at the image\'s real {dims[0]:.2f} x {dims[1]:.2f} m scale (x{su:.3f}/x{sv:.3f} to land the mirror on a symmetric row)'
+    else:   # tiling texture: same linear density
+        out = np.c_[cu[0] * p[:, 0] + cu[1] * p[:, 1] + cu[2], cv[0] * p[:, 0] + cv[1] * p[:, 1] + cv[2]]; how = 'tiling texture, linear UVs at the original density'
+    me.uv_layers.active.data.foreach_set('uv', out.ravel()); me.update()
+    return how
+
+
+def _fringe_ends(o, body):
+    """(axis along the end edge, outward axis, sign) for each fringed end: where the fringe reaches past the body"""
+    _, bmn, bmx = _local_bbox(body); _, fmn, fmx = _local_bbox(o); ends = []
+    for a in (0, 1):
+        if fmx[a] > bmx[a] + 0.02: ends.append((1 - a, a, +1))
+        if fmn[a] < bmn[a] - 0.02: ends.append((1 - a, a, -1))
+    return ends
+
+
+def _fringe_regen(o, body, floor_z, seed, ends=None):
+    """regenerate the fringe mesh of `o` (same material, same ends) in o's local space"""
+    rng = np.random.default_rng(seed)
+    _, bmn, bmx = _local_bbox(body)
+    Mb = o.matrix_local.inverted() @ body.matrix_local        # body local -> fringe local
+    ends = _fringe_ends(o, body) if ends is None else ends
+    if not ends: return 0
+    zl = (o.matrix_world.inverted() @ Vector((0, 0, floor_z))).z if False else None
+    inv = o.matrix_world.inverted()
+    verts, faces, uvs, cols = [], [], [], []
+    base = np.array([0.96, 0.92, 0.84])                        # warm ecru
+    for along, out, sg in ends:
+        p0 = Vector([0, 0, 0]); lo, hi = bmn[along] + 0.012, bmx[along] - 0.012
+        edge = bmx[out] if sg > 0 else bmn[out]
+        s = lo + rng.uniform(0, FRINGE_PITCH)
+        while s < hi:
+            L = rng.uniform(*FRINGE_LEN); w = rng.uniform(*FRINGE_W); ang = rng.normal(0, 0.10); bend = rng.normal(0, 0.004)
+            c = base * rng.uniform(0.92, 1.06) * (1 + rng.normal(0, 0.015, 3))
+            root = np.zeros(3); root[along] = s; root[out] = edge - sg * 0.004
+            wr = o.matrix_world @ (Mb @ Vector((root[0], root[1], (bmn[2] + bmx[2]) / 2)))
+            zr = (o.matrix_world.inverted() @ wr).z; ztip = (inv @ Vector((wr.x, wr.y, floor_z + 0.0012))).z
+            d = np.zeros(3); d[out] = sg; d[along] = math.sin(ang); d = d / np.linalg.norm(d); side = np.zeros(3); side[along] = 1.0
+            rootl = np.array(Mb @ Vector((root[0], root[1], 0)))[:2]
+            ring0 = len(verts); K = 5
+            for k in range(K):
+                t = k / (K - 1); q = np.zeros(3); q[:2] = rootl
+                q = q + d * (L * t) + side * bend * t * t
+                q[2] = ztip + (zr - ztip) * (1 - t) ** 3
+                for j, (sx, sz) in enumerate(((-0.5, 0.0), (0.5, 0.0), (0.0, 0.7))):     # triangular cross-section, flat side down
+                    verts.append((q[0] + side[0] * sx * w, q[1] + side[1] * sx * w, q[2] + sz * w * 0.6)); cols.append(c)
+            for k in range(K - 1):
+                for j in range(3):
+                    a0 = ring0 + k * 3 + j; a1 = ring0 + k * 3 + (j + 1) % 3
+                    faces.append((a0, a1, a1 + 3, a0 + 3)); uvs.append([((j) / 3, k * L / (K - 1)), ((j + 1) / 3, k * L / (K - 1)), ((j + 1) / 3, (k + 1) * L / (K - 1)), (j / 3, (k + 1) * L / (K - 1))])
+            s += FRINGE_PITCH * rng.uniform(0.8, 1.2)
+    old = o.data; me = bpy.data.meshes.new(old.name + '_v8')
+    me.from_pydata(verts, [], faces); me.update()
+    for m in old.materials: me.materials.append(m)
+    uv = me.uv_layers.new(name='UVMap'); uv.data.foreach_set('uv', np.array(uvs, np.float32).ravel())
+    ca = me.color_attributes.new('Col', 'FLOAT_COLOR', 'POINT'); ca.data.foreach_set('color', np.c_[np.array(cols), np.ones(len(cols))].astype(np.float32).ravel())
+    for p in me.polygons: p.use_smooth = True
+    o.data = me; me['v8_settle_fringe'] = 1
+    if old.users == 0: bpy.data.meshes.remove(old)
+    return len(faces) // 12
+
+
+def _rug_resize(S, name, mn_xy, mx_xy, why):
+    """resize a rug (world-axis-aligned, unrotated root) to the world plan extents of its BODY; regenerate its fringe"""
+    rug = S.by_name.get(name)
+    if not rug: return
+    body, fr = _rug_parts(rug)
+    if body is None: return
+    if abs(rug.root.matrix_world.to_euler().z) > 0.01: S.rec(rug, action='rotated rug, resize skipped (log only)'); return
+    bw = np.array([list(body.matrix_world @ Vector(b)) for b in body.bound_box]); cmn, cmx = bw.min(0), bw.max(0)
+    if np.all(np.abs(cmn[:2] - mn_xy) < 0.004) and np.all(np.abs(cmx[:2] - mx_xy) < 0.004): return
+    Mi = body.matrix_world.inverted(); ends = _fringe_ends(fr, body) if fr is not None else []
+    lmn = Mi @ Vector((mn_xy[0], mn_xy[1], 0)); lmx = Mi @ Vector((mx_xy[0], mx_xy[1], 0))
+    how = _rebuild_body(body, (min(lmn.x, lmx.x), min(lmn.y, lmx.y)), (max(lmn.x, lmx.x), max(lmn.y, lmx.y)))
+    n = _fringe_regen(fr, body, _floor_z(S, rug), _seed(name), ends) if fr is not None else 0
+    _refresh(S, rug)
+    S.rec(rug, action=f'{why}: body {cmx[0] - cmn[0]:.2f} x {cmx[1] - cmn[1]:.2f} -> {mx_xy[0] - mn_xy[0]:.2f} x {mx_xy[1] - mn_xy[1]:.2f} m by moving vertices '
+                      f'(not object scale); {how}; fringe regenerated ({n} tassels, 6-8 cm)')
+
+
+def _seed(name): return sum(ord(ch) * (i + 1) for i, ch in enumerate(name)) % 99991     # stable across runs (no hash randomisation)
+
+
+def _floor_z(S, it):
+    c = (it.mn + it.mx) / 2; best = None
+    for f in S.floors:
+        h = f.tree().ray_cast(Vector((c[0], c[1], it.mx[2] + 0.5)), Vector((0, 0, -1)), 3.0)
+        if h[0] is not None and (best is None or h[0].z > best): best = h[0].z
+    return best if best is not None else float(it.mn[2])
+
+
+def _fringes_all(S, skip=r'^Bedroom 1 '):
+    """same fringe on every rug (consistency), except rooms another package replaces"""
+    for it in list(S.items):
+        if it.kind != 'soft' or re.search(skip, it.name): continue
+        body, fr = _rug_parts(it)
+        if body is None or fr is None or fr.data.get('v8_settle_fringe'): continue
+        n = _fringe_regen(fr, body, _floor_z(S, it), _seed(it.name)); _refresh(S, it)
+        S.rec(it, action=f'fringe regenerated ({n} tassels: 6-8 cm, 3-4 mm, random length/angle/bend, drooping flat, warm ecru)')
+
+
+def _body_bb(rug):
+    body, _ = _rug_parts(rug)
+    if body is None: return rug.mn, rug.mx
+    bw = np.array([list(body.matrix_world @ Vector(b)) for b in body.bound_box]); return bw.min(0), bw.max(0)
+
+
+def _small_off_rug_edges(S, vol_max=0.03, skip=r'^Bedroom 1 |^Family Lounge – Armchair #133'):
+    """small loose decor (lanterns, pots) standing across a rug edge -> the shorter move fully off (3 cm past) or fully on (5 cm in)"""
+    rugs = [o for o in S.items if o.kind == 'soft' and _rug_parts(o)[0] is not None]
+    for it in list(S.items):
+        if it.kind != 'movable' or it.vol > vol_max or re.search(skip, it.name): continue
+        foot = it.v[it.v[:, 2] < it.mn[2] + 0.03][:, :2]
+        if not len(foot): continue
+        fmn, fmx = foot.min(0), foot.max(0)
+        for rg in rugs:
+            rmn, rmx = rg.mn[:2], rg.mx[:2]
+            if np.any(fmx <= rmn) or np.any(fmn >= rmx): continue          # no plan overlap
+            if np.all(fmn >= rmn + 0.05) and np.all(fmx <= rmx - 0.05): continue  # fully on
+            opts = []
+            for a in (0, 1):
+                opts += [(rmx[a] + 0.03 - fmn[a], a), (rmn[a] - 0.03 - fmx[a], a)]                 # fully off
+            d0 = min(opts, key=lambda t: abs(t[0])); d = Vector((0, 0, 0)); d[d0[1]] = d0[0]
+            if _try_move(S, it, d, f'moved fully off the edge of {rg.name} ({abs(d0[0]) * 100:.0f} cm), no foot on the fringe'): break
+
+
+def _set_pos(S, it, d, why):
+    d = Vector(d)
+    if d.length > 0.003: S.move(it, d, why)
+
+
+def round4(S):
+    I = S.by_name.get
+    # R4-5. rugs at true size (dining rebuilt in targeted step 2); straddles: every leg on or off, beds with the rug under >= 2/3
+    lr, ch13 = I('Living – Rug #11'), I('Living – Armchair #13')
+    if lr and ch13:
+        body, _ = _rug_parts(lr); bw = np.array([list(body.matrix_world @ Vector(b)) for b in body.bound_box]); bmn, bmx = bw.min(0), bw.max(0)
+        feet = min(I(n).mn[0] for n in ('Living – Armchair #13', 'Living – Armchair #14') if I(n))
+        if bmn[0] > feet - 0.10:
+            _rug_resize(S, 'Living – Rug #11', (feet - 0.10, bmn[1]), (bmx[0], bmx[1]), 'extended 10 cm past the lounge-chair back legs so all four legs stand on the jute')
+    r3, b3 = I('Bedroom 3 – Rug #139'), I('Bedroom 3 – Bed #140')
+    if r3 and b3:
+        body, _ = _rug_parts(r3); bw = np.array([list(body.matrix_world @ Vector(b)) for b in body.bound_box]); bmn, bmx = bw.min(0), bw.max(0)
+        L = b3.mx[0] - b3.mn[0]; want_lo = b3.mx[0] - L * 0.68; wall = min([o.mn[0] for o in S.items if o.name.startswith('Bedroom 3 – Wardrobe')] + [9.5])
+        hi = min(bmx[0], wall - 0.05)
+        if bmn[0] > want_lo + 0.005: _rug_resize(S, 'Bedroom 3 – Rug #139', (want_lo, bmn[1]), (hi, bmx[1]), 'runs under the lower 2/3 of the bed (foot legs on, head legs and nightstands off)')
+    r2, b2, c100 = I('Bedroom 2 – Rug #94'), I('Bedroom 2 – Bed #95'), I('Bedroom 2 – Chair #100')
+    if r2 and b2 and c100:
+        dy = (c100.mn[1] - 0.05) - _body_bb(r2)[1][1]
+        if dy < -0.003: _set_pos(S, r2, (0, dy, 0), 'slid toward the bed head: under the lower 2/3 of the bed, desk and chair fully off it')
+    rm, bm = I('Master Bedroom – Jaipur rug'), I('Master Bedroom – King bed (antique teak)')
+    if rm and bm:
+        L = bm.mx[1] - bm.mn[1]; need = bm.mn[1] + L * 0.68 - _body_bb(rm)[1][1]
+        if need > 0.003: _set_pos(S, rm, (0, need, 0), 'slid toward the bed head so it runs under the lower 2/3 of the king bed')
+    _fringes_all(S)
+    _small_off_rug_edges(S)
+    # R4-1. deck plant #161: on the grass against the parapet, 40 cm pot, >=15 cm off Shrub #177, clear of the family slider approach
+    pl, sh = I('Deck & Terrace Garden – Plant #161'), I('Deck & Terrace Garden – Shrub #177')
+    sl = _threshold('Sliding door Family Lounge – Deck & Terrace Garden')
+    if pl and sh and sl is not None:
+        sol = pl.solid(); u = np.unique(sol.t); pv = sol.v[u]; pw = max(np.ptp(pv[:, 0]), np.ptp(pv[:, 1]))
+        if pw > 0.42:
+            c = (pv.min(0) + pv.max(0)) / 2; f = 0.40 / pw
+            M = Matrix.Translation(Vector(c)) @ Matrix.Scale(f, 4) @ Matrix.Translation(Vector(-c)); pl.root.matrix_world = M @ pl.root.matrix_world
+            pl.v = c + (pl.v - c) * f; pl._tree = None; pl._aabb(); S.rec(pl, action=f'pot reduced to 40 cm (was {pw * 100:.0f} cm), plant scaled with it')
+        sol = pl.solid(); u = np.unique(sol.t); pv = sol.v[u]; pmn, pmx = pv.min(0), pv.max(0); c = (pmn + pmx) / 2
+        par = _wall_hit(S, (c[0], c[1], 0.6), (0, -1, 0))
+        if par is not None:
+            ty_max = min(sh.mn[1] - 0.15, sl[0][1] - 0.10)          # 15 cm off the shrub, south of the slider's end
+            ty_min = par.y + 0.045
+            tx_min = sl[1][0] + 0.12                               # clear of the slider frame
+            d = Vector((max(tx_min, pmn[0]) - pmn[0], ty_min - pmn[1], 0))
+            if pmx[1] + d.y > ty_max + 0.003: S.rec(pl, action='no spot on the grass between parapet and shrub (log only)')
+            elif d.length > 0.003: S.move(pl, d, 'back on the grass bed against the parapet (4.5 cm off), 15 cm+ off Shrub #177, outside the family slider approach')
+    # R4-2. Bedroom 2 pouf: the desk knee space beside the chair is 41 cm, the pouf 41 cm -> no tuck; every other spot is in a walkway
+    if I('Bedroom 2 – Pouf #102'): _hide(S, 'Bedroom 2 – Pouf #102', 'desk knee space beside the chair is 41 cm (pouf 41 cm); every other spot narrows the aisle or the wardrobe doors')
+    # R4-3. maid's room: bed to the far (west) wall, >= 0.6 m landing at the maid-bath door; Table #62 swapped for a 45 cm bedside table at the bed head
+    bed = I("Maid's Room – Bed #61"); th = _threshold("Door Maid's Room – Maid's Bath")
+    if bed and th is not None:
+        c = (bed.mn + bed.mx) / 2; h = _wall_hit(S, (c[0], c[1], 1.3), (-1, 0, 0))
+        if h is not None and bed.mn[0] - (h.x + 0.01) > 0.003: S.move(bed, Vector(((h.x + 0.01) - bed.mn[0], 0, 0)), 'pushed to the far (west) wall, 1 cm off')
+        S.rec(bed, action=f'landing in front of the maid-bath threshold: {th[0][0] - bed.mx[0]:.2f} m')
+    tab = I("Maid's Room – Table #62")
+    if tab and bed:
+        _hide(S, "Maid's Room – Table #62", 'swapped for a 45 cm bedside table at the bed head (console was in the walkway between the two doors)')
+    src = bpy.data.objects.get('Bedroom 3 – Nightstand #142'); nm = "Maid's Room – Bedside table (v8_settle)"
+    if bed and src and not bpy.data.objects.get(nm):
+        new = src.copy(); new.name = nm; bpy.context.scene.collection.objects.link(new)
+        for ch in src.children:
+            if 'lamp' in ch.name.lower(): continue
+            cc = ch.copy(); cc.parent = new; bpy.context.scene.collection.objects.link(cc); cc.matrix_parent_inverse = ch.matrix_parent_inverse.copy()
+        bpy.context.view_layer.update(); dg = bpy.context.evaluated_depsgraph_get()
+        it = Item(new, 'movable', 'free-standing', dg); S.items.append(it); S.by_name[nm] = it
+        h = _wall_hit(S, ((bed.mn[0] + bed.mx[0]) / 2, bed.mn[1] - 0.3, 0.3), (-1, 0, 0))
+        wx = h.x if h is not None else bed.mn[0] - 0.01
+        it.shift(Vector((wx + 0.01 - it.mn[0], (bed.mn[1] - 0.04) - it.mx[1], 0 - it.mn[2])))
+        it.moved = Vector((0, 0, 0)); S.created.append(nm); S.rec(it, action='created: 45 cm bedside table (copy of the Bedroom 3 nightstand, no lamp) at the bed head, 4 cm off the bed, 1 cm off the wall')
+    # R4-6. living side table #15 between the lounge chairs: sampled 3D clearance (log); nudge only if under 5 cm
+    t15 = I('Living – Round table #15')
+    if t15:
+        for cn in ('Living – Armchair #13', 'Living – Armchair #14'):
+            ch = I(cn)
+            if ch: S.rec(t15, action=f'clearance to {cn}: {_min3d(t15, ch) * 100:.1f} cm (3D mesh, sampled)')
+    # R4-7. lows
+    p23, tb, rg = I('Living – Pouf #23'), I('Living – Round table #16'), I('Living – Rug #11')
+    if p23 and tb:
+        tc = (tb.mn + tb.mx) / 2; c = (p23.mn + p23.mx) / 2; r = (p23.mx[1] - p23.mn[1]) / 2
+        target = Vector((tc[0], tb.mx[1] + 0.425, 0)); d = Vector((target.x - c[0], target.y - c[1], 0))
+        if d.length > 0.003: S.move(p23, d, 'centred on the coffee-table axis, centre 42.5 cm off the table edge (20 cm edge to edge)')
+    for nm, why in (('Living – Plant #22', 'in the living slider approach; the corner beside it holds side table #19 + lamp and the sofa, no spot 15 cm clear of the opening'),):
+        if I(nm): _hide(S, nm, why)
+    p160 = I('Deck & Terrace Garden – Plant #160'); sl2 = _threshold('Sliding door Living – Deck & Terrace Garden')
+    if p160 and sl2 is not None:
+        dy = (sl2[0][1] - 0.15) - p160.mx[1]
+        if dy < -0.003: _try_move(S, p160, Vector((0, dy, 0)), 'moved 15 cm clear of the living slider opening')
+    p122, cu = I('Master Bedroom – Plant #122'), I('Master Bedroom – Curtains #123')
+    if p122 and cu:
+        gap = cu.mn[0] - p122.mx[0]
+        if gap > 0.115: S.move(p122, Vector((gap - 0.11, 0, 0)), f'pulled back toward the corner: leaves 11 cm off the sheer (was {gap * 100:.0f} cm)')
+        _saucer(S, p122)
+
+
+def _min3d(a, b):
+    tb = b.tree(); d = 9.0
+    for p in a.v[::max(1, len(a.v) // 3000)]:
+        n = tb.find_nearest(Vector(p))
+        if n[0] is not None: d = min(d, n[3])
+    return d
+
+
+def _saucer(S, it, h=0.022, base=0.008):
+    """terracotta saucer under a pot (created once); the pot is lifted onto its base"""
+    nm = it.name + ' saucer (v8_settle)'
+    if bpy.data.objects.get(nm): return
+    sol = it.solid(); u = np.unique(sol.t); pv = sol.v[u]; foot = pv[pv[:, 2] < pv[:, 2].min() + 0.02]
+    c = (foot.min(0) + foot.max(0)) / 2; R = max(np.ptp(foot[:, 0]), np.ptp(foot[:, 1])) / 2 + 0.03
+    prof = [(0.0, 0.0), (R - 0.004, 0.0), (R, 0.004), (R + 0.004, h), (R - 0.002, h), (R - 0.006, base + 0.002), (R - 0.012, base), (0.0, base)]
+    N = 48; verts = []; faces = []
+    for i in range(N):
+        a = 2 * math.pi * i / N
+        for r, z in prof: verts.append((r * math.cos(a), r * math.sin(a), z))
+    P = len(prof)
+    for i in range(N):
+        j = (i + 1) % N
+        for k in range(P - 1): faces.append((i * P + k, j * P + k, j * P + k + 1, i * P + k + 1))
+    me = bpy.data.meshes.new(nm); me.from_pydata(verts, [], faces); me.update()
+    for p in me.polygons: p.use_smooth = True
+    pot = [o for o in _meshes(it.root) if 'pot' in o.name.lower() or any(m and re.search('terracotta|clay|pot', m.name, re.I) for m in o.data.materials)]
+    if pot and pot[0].data.materials: me.materials.append(pot[0].data.materials[0])
+    ob = bpy.data.objects.new(nm, me); bpy.context.scene.collection.objects.link(ob); ob.location = (c[0], c[1], float(pv[:, 2].min()))
+    bpy.context.view_layer.update(); si = Item(ob, 'static', 'saucer (created)', bpy.context.evaluated_depsgraph_get()); S.items.append(si); S.by_name[nm] = si
+    S.move(it, Vector((0, 0, base)), 'set into a 2 cm terracotta saucer (grounds the foot)')
+    S.created.append(nm); S.rec(it, action=f'created saucer {R * 200:.0f} cm dia under the pot')
+
 
 def apply(log=print, report_path=None):
     global LOG; LOG = log
@@ -702,7 +1031,7 @@ def apply(log=print, report_path=None):
         if not r['actions']: r['actions'].append({'action': 'ok' if it.kind in ('movable', 'soft') else 'checked (not movable)'})
     moved = sorted([r for r in S.log.values() if r.get('dist', 0) > 0 or any('carried' in a['action'] for a in r['actions'] if r['kind'] == 'light')],
                    key=lambda r: -r.get('dist', 0))
-    rep = {'pkg': 'v8_settle', 'objects_checked': len(S.items), 'moved': [r['name'] for r in moved], 'hidden': S.hidden, 'removed': S.removed,
+    rep = {'pkg': 'v8_settle', 'objects_checked': len(S.items), 'moved': [r['name'] for r in moved], 'hidden': S.hidden, 'removed': S.removed, 'created': S.created,
            'objects': sorted(S.log.values(), key=lambda r: (-r.get('dist', 0), r['name'])), 'overlap_pairs': S.pairs, 'doorway_blockers': S.doorways,
            'thresholds': {'float_gap': [EPS_FLOAT, MAX_DROP], 'sink': [EPS_FLOAT, MAX_SINK], 'wall': [WALL_MIN, WALL_MAX], 'clearance': CLEAR,
                           'overlap_min': OVL_MIN, 'nudge_max': NUDGE_MAX}}

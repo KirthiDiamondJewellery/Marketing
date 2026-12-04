@@ -1,7 +1,10 @@
 {
  "pkg": "v8_settle",
  "tested_on": "v5.blend",
- "created": [],
+ "created": [
+  "Maid's Room – Bedside table (v8_settle)",
+  "Master Bedroom – Plant #122 saucer (v8_settle)"
+ ],
  "removed": [
   "Family Lounge – Plant #137",
   "Kitchen – Pot plant #57"
@@ -9,36 +12,12 @@
  "hidden": [
   "Bedroom 1 – Armchair #84",
   "Living – Pouf #24",
-  "Bedroom 1 – Plant #85"
- ],
- "scaled": [
-  {
-   "name": "Master Bedroom – Plant #122",
-   "why": "pot reduced to 35 cm (was 38 cm)"
-  },
-  {
-   "name": "Maid's Room – Table #62",
-   "why": "narrowed to 0.65 m so it stays 3 cm outside the utility door opening"
-  },
-  {
-   "name": "Maid's Room – Bed #61",
-   "why": "made a 0.95 m single (was 1.10 m wide)"
-  },
-  {
-   "name": "Dining – Rug #27",
-   "why": "resized to run 0.65 m past the table on every side (x1.259, y1.262) and centred on it"
-  }
+  "Bedroom 1 – Plant #85",
+  "Bedroom 2 – Pouf #102",
+  "Maid's Room – Table #62",
+  "Living – Plant #22"
  ],
  "moved": [
-  {
-   "name": "Bedroom 2 – Pouf #102",
-   "delta": [
-    2.3806,
-    -0.346,
-    0.0054
-   ],
-   "why": "moved to the foot of the bed (5 cm off it), out of the Bath 2 door approach; seated 1.5 mm into the pile of Bedroom 2 – Rug #94 (was 0.7 cm deep)"
-  },
   {
    "name": "Maid's Bathroom – brass towel shelf",
    "delta": [
@@ -96,11 +75,20 @@
   {
    "name": "Deck & Terrace Garden – Plant #161",
    "delta": [
-    -0.25,
-    0.6,
-    -0.03
+    0.0,
+    -0.66,
+    -0.1306
    ],
-   "why": "moved out of Deck & Terrace Garden – Shrub #177 to the nearest free flat spot"
+   "why": "pot reduced to 40 cm (was 57 cm), plant scaled with it; back on the grass bed against the parapet (4.5 cm off), 15 cm+ off Shrub #177, outside the family slider approach; dropped onto Floor Deck & Terrace Garden (13.1 cm gap)"
+  },
+  {
+   "name": "Bedroom 2 – Rug #94",
+   "delta": [
+    0.0,
+    -0.6013,
+    0.0
+   ],
+   "why": "slid toward the bed head: under the lower 2/3 of the bed, desk and chair fully off it; fringe regenerated (266 tassels: 6-8 cm, 3-4 mm, random length/angle/bend, drooping flat, warm ecru)"
   },
   {
    "name": "West Balcony – Pot plant #195",
@@ -112,22 +100,58 @@
    "why": "moved along the balcony to make room for the chair; dropped onto Floor West Balcony (2.0 cm gap)"
   },
   {
-   "name": "Master Bedroom – Plant #122",
+   "name": "Living – Pouf #23",
    "delta": [
-    -0.1931,
-    0.2028,
-    0.0
+    -0.2451,
+    -0.1168,
+    0.0045
    ],
-   "why": "pot reduced to 35 cm (was 38 cm); placed on the window-wall side of the corner, 4 cm off the wall, leaves 18 cm clear of the curtain stack"
+   "why": "centred on the coffee-table axis, centre 42.5 cm off the table edge (20 cm edge to edge); seated 1.5 mm into the pile of Living – Rug #11 (was 0.6 cm deep)"
   },
   {
-   "name": "Maid's Room – Table #62",
+   "name": "Deck & Terrace Garden – Plant #160",
    "delta": [
-    -0.0813,
     0.0,
+    -0.2447,
+    -0.02
+   ],
+   "why": "moved 15 cm clear of the living slider opening; dropped onto Floor Deck & Terrace Garden (2.0 cm gap)"
+  },
+  {
+   "name": "Master Bedroom – Plant #122",
+   "delta": [
+    -0.1231,
+    0.2028,
+    0.008
+   ],
+   "why": "pot reduced to 35 cm (was 38 cm); placed on the window-wall side of the corner, 4 cm off the wall, leaves 18 cm clear of the curtain stack; pulled back toward the corner: leaves 11 cm off the sheer (was 18 cm); set into a 2 cm terracotta saucer (grounds the foot); created saucer 35 cm dia under the pot"
+  },
+  {
+   "name": "Deck & Terrace Garden – Lantern #165",
+   "delta": [
+    0.1283,
+    0.0,
+    -0.02
+   ],
+   "why": "moved fully off the edge of Deck & Terrace Garden – Rug #153 (13 cm), no foot on the fringe; dropped onto Floor Deck & Terrace Garden (2.0 cm gap)"
+  },
+  {
+   "name": "Maid's Room – Bed #61",
+   "delta": [
+    -0.1227,
+    0.0058,
     0.0
    ],
-   "why": "narrowed to 0.65 m so it stays 3 cm outside the utility door opening"
+   "why": "made a 0.95 m single (was 1.10 m wide); quilt set 2.5 cm off the north wall; pushed to the far (west) wall, 1 cm off; landing in front of the maid-bath threshold: 0.69 m"
+  },
+  {
+   "name": "Master Bedroom – Jaipur rug",
+   "delta": [
+    0.0,
+    0.1176,
+    0.0
+   ],
+   "why": "slid toward the bed head so it runs under the lower 2/3 of the king bed; fringe regenerated (387 tassels: 6-8 cm, 3-4 mm, random length/angle/bend, drooping flat, warm ecru)"
   },
   {
    "name": "Bedroom 1 – Nightstand #78",
@@ -310,15 +334,6 @@
    "why": "dropped onto Floor Deck & Terrace Garden (3.0 cm gap)"
   },
   {
-   "name": "Deck & Terrace Garden – Rug #153",
-   "delta": [
-    0.0,
-    0.0,
-    -0.024
-   ],
-   "why": "dropped onto Floor Deck & Terrace Garden (2.4 cm gap)"
-  },
-  {
    "name": "Deck & Terrace Garden – Pot plant #166",
    "delta": [
     0.0,
@@ -427,40 +442,49 @@
    "why": "dropped onto Floor West Balcony (2.0 cm gap)"
   },
   {
-   "name": "Deck & Terrace Garden – Plant #160",
-   "delta": [
-    0.0,
-    0.0,
-    -0.02
-   ],
-   "why": "dropped onto Floor Deck & Terrace Garden (2.0 cm gap); overlaps opening/door (log only)"
-  },
-  {
    "name": "Bedroom 1 – Bed #77",
    "delta": [
     0.0,
     -0.0152,
     0.0
    ],
-   "why": "pushed out of wall (0.5 cm deep, +1 cm clearance); straddles a rug edge (some feet on the rug, some off), log only"
-  },
-  {
-   "name": "Living – Round table #18",
-   "delta": [
-    0.0,
-    0.0,
-    0.0141
-   ],
-   "why": "seated 1.5 mm into the pile of Living – Rug #11 (was 1.6 cm deep)"
+   "why": "pushed out of wall (0.5 cm deep, +1 cm clearance); straddles a rug edge (some feet on the rug, some off), log only (rug under 44% of the bed)"
   },
   {
    "name": "Living – Round table #15",
    "delta": [
     0.0,
     0.0,
-    0.0137
+    0.0142
+   ],
+   "why": "clearance to Living – Armchair #13: 15.5 cm (3D mesh, sampled); clearance to Living – Armchair #14: 15.5 cm (3D mesh, sampled); seated 1.5 mm into the pile of Living – Rug #11 (was 1.6 cm deep)"
+  },
+  {
+   "name": "Living – Round table #18",
+   "delta": [
+    0.0,
+    0.0,
+    0.014
    ],
    "why": "seated 1.5 mm into the pile of Living – Rug #11 (was 1.5 cm deep)"
+  },
+  {
+   "name": "Deck & Terrace Garden – Round table #157",
+   "delta": [
+    0.0,
+    0.0,
+    0.0139
+   ],
+   "why": "seated 1.5 mm into the pile of Deck & Terrace Garden – Rug #153 (was 1.5 cm deep)"
+  },
+  {
+   "name": "Deck & Terrace Garden – Urli #158",
+   "delta": [
+    0.0,
+    0.0,
+    0.0139
+   ],
+   "why": "carried (seated 1.5 mm into the pile of Deck & Terrace Garden – Rug #153 (was 1.5 cm deep) of Deck & Terrace Garden – Round table #157)"
   },
   {
    "name": "Dining – Table #28",
@@ -521,16 +545,34 @@
    "delta": [
     0.0,
     0.0,
-    0.0101
+    0.0105
    ],
    "why": "seated 1.5 mm into the pile of Living – Rug #11 (was 1.2 cm deep)"
+  },
+  {
+   "name": "Living – Armchair #13",
+   "delta": [
+    0.0,
+    0.0,
+    0.0098
+   ],
+   "why": "seated 1.5 mm into the pile of Living – Rug #11 (was 1.1 cm deep)"
+  },
+  {
+   "name": "Dining – Chair #29",
+   "delta": [
+    0.0,
+    0.0,
+    0.0082
+   ],
+   "why": "seated 1.5 mm into the pile of Dining – Rug #27 (was 1.0 cm deep)"
   },
   {
    "name": "Dining – Chair #30",
    "delta": [
     0.0,
     0.0,
-    0.0086
+    0.0082
    ],
    "why": "seated 1.5 mm into the pile of Dining – Rug #27 (was 1.0 cm deep)"
   },
@@ -539,43 +581,25 @@
    "delta": [
     0.0,
     0.0,
-    -0.008
+    0.0078
    ],
-   "why": "dropped onto Deck & Terrace Garden – Rug #153 (0.8 cm gap)"
-  },
-  {
-   "name": "Deck & Terrace Garden – Lantern #165",
-   "delta": [
-    0.0,
-    0.0,
-    -0.0079
-   ],
-   "why": "dropped onto Floor Deck & Terrace Garden (0.8 cm gap)"
+   "why": "seated 1.5 mm into the pile of Deck & Terrace Garden – Rug #153 (was 0.9 cm deep)"
   },
   {
    "name": "Deck & Terrace Garden – Armchair #155",
    "delta": [
     0.0,
     0.0,
-    -0.0078
+    0.0076
    ],
-   "why": "dropped onto Deck & Terrace Garden – Rug #153 (0.8 cm gap)"
-  },
-  {
-   "name": "Dining – Chair #29",
-   "delta": [
-    0.0,
-    0.0,
-    0.0078
-   ],
-   "why": "seated 1.5 mm into the pile of Dining – Rug #27 (was 0.9 cm deep)"
+   "why": "seated 1.5 mm into the pile of Deck & Terrace Garden – Rug #153 (was 0.9 cm deep)"
   },
   {
    "name": "Dining – Chair #31",
    "delta": [
     0.0,
     0.0,
-    0.0078
+    0.0075
    ],
    "why": "seated 1.5 mm into the pile of Dining – Rug #27 (was 0.9 cm deep)"
   },
@@ -584,36 +608,9 @@
    "delta": [
     0.0,
     0.0,
-    -0.0074
+    0.0054
    ],
-   "why": "dropped onto Deck & Terrace Garden – Rug #153 (0.7 cm gap)"
-  },
-  {
-   "name": "Deck & Terrace Garden – Round table #157",
-   "delta": [
-    0.0,
-    0.0,
-    -0.0073
-   ],
-   "why": "dropped onto Deck & Terrace Garden – Rug #153 (0.7 cm gap)"
-  },
-  {
-   "name": "Deck & Terrace Garden – Urli #158",
-   "delta": [
-    0.0,
-    0.0,
-    -0.0073
-   ],
-   "why": "carried (dropped onto Deck & Terrace Garden – Rug #153 (0.7 cm gap) of Deck & Terrace Garden – Round table #157)"
-  },
-  {
-   "name": "Maid's Room – Bed #61",
-   "delta": [
-    0.0,
-    0.0058,
-    0.0
-   ],
-   "why": "made a 0.95 m single (was 1.10 m wide); quilt set 2.5 cm off the north wall"
+   "why": "seated 1.5 mm into the pile of Deck & Terrace Garden – Rug #153 (was 0.7 cm deep)"
   },
   {
    "name": "Family Lounge – Pouf #134",
@@ -629,18 +626,9 @@
    "delta": [
     0.0,
     0.0,
-    0.0048
+    0.0044
    ],
    "why": "seated 1.5 mm into the pile of Dining – Rug #27 (was 0.6 cm deep)"
-  },
-  {
-   "name": "Living – Pouf #23",
-   "delta": [
-    0.0,
-    0.0,
-    0.0036
-   ],
-   "why": "seated 1.5 mm into the pile of Living – Rug #11 (was 0.5 cm deep)"
   },
   {
    "name": "Living – Round table #16",
@@ -659,15 +647,6 @@
     0.0034
    ],
    "why": "carried (seated 1.5 mm into the pile of Living – Rug #11 (was 0.5 cm deep) of Living – Round table #16)"
-  },
-  {
-   "name": "Dining – Rug #27",
-   "delta": [
-    -0.0003,
-    -0.0011,
-    0.0
-   ],
-   "why": "resized to run 0.65 m past the table on every side (x1.259, y1.262) and centred on it"
   },
   {
    "name": "Lamp 14",
@@ -702,15 +681,9 @@
  ],
  "open_issues_logged": [
   {
-   "name": "Deck & Terrace Garden – Plant #160",
-   "actions": [
-    "overlaps opening/door (log only)"
-   ]
-  },
-  {
    "name": "Bedroom 1 – Bed #77",
    "actions": [
-    "straddles a rug edge (some feet on the rug, some off), log only"
+    "straddles a rug edge (some feet on the rug, some off), log only (rug under 44% of the bed)"
    ]
   },
   {
@@ -720,47 +693,9 @@
    ]
   },
   {
-   "name": "Bedroom 2 – Bed #95",
-   "actions": [
-    "straddles a rug edge (some feet on the rug, some off), log only"
-   ]
-  },
-  {
-   "name": "Bedroom 2 – Chair #100",
-   "actions": [
-    "straddles a rug edge (some feet on the rug, some off), log only"
-   ]
-  },
-  {
-   "name": "Bedroom 2 – Table #99",
-   "actions": [
-    "straddles a rug edge (some feet on the rug, some off), log only"
-   ]
-  },
-  {
-   "name": "Bedroom 3 – Bed #140",
-   "actions": [
-    "straddles a rug edge (some feet on the rug, some off), log only"
-   ]
-  },
-  {
    "name": "Family Lounge – Armchair #133",
    "actions": [
     "straddles a rug edge (some feet on the rug, some off), log only"
-   ]
-  },
-  {
-   "name": "Living – Armchair #13",
-   "actions": [
-    "straddles a rug edge (some feet on the rug, some off), log only"
-   ]
-  },
-  {
-   "name": "Living – Plant #22",
-   "actions": [
-    "wall push blocked (would collide), log only",
-    "wall push blocked (would collide), log only",
-    "overlaps opening/door (log only)"
    ]
   },
   {
@@ -773,12 +708,6 @@
    "name": "Master Bedroom – Decor",
    "actions": [
     "fixture/built-in in wall (log only, never moved)"
-   ]
-  },
-  {
-   "name": "Master Bedroom – King bed (antique teak)",
-   "actions": [
-    "straddles a rug edge (some feet on the rug, some off), log only"
    ]
   },
   {
@@ -810,6 +739,48 @@
   {
    "name": "Maid's Bathroom – brass towel shelf",
    "why": "turned 90 deg and re-hung on the maid bath east wall (between vanity and bidet spray), out of the door approach"
+  }
+ ],
+ "rebuilt_rugs": [
+  {
+   "name": "Bedroom 3 – Rug #139",
+   "why": "runs under the lower 2/3 of the bed (foot legs on, head legs and nightstands off): body 1.52 x 2.02 -> 1.90 x 2.02 m by moving vertices (not object scale); mirror-mapped about the centre at the image's real 1.50 x 2.02 m scale (x1.008/x0.988 to land the mirror on a symmetric row); fringe regenerated (313 tassels, 6-8 cm)"
+  },
+  {
+   "name": "Dining – Rug #27",
+   "why": "rebuilt at 2.6 x 3.4 m centred on the table: body 1.84 x 2.79 -> 2.60 x 3.40 m by moving vertices (not object scale); mirror-mapped about the centre at the image's real 1.83 x 2.78 m scale (x0.987/x1.012 to land the mirror on a symmetric row); fringe regenerated (431 tassels, 6-8 cm)"
+  },
+  {
+   "name": "Living – Rug #11",
+   "why": "extended 10 cm past the lounge-chair back legs so all four legs stand on the jute: body 1.99 x 2.53 -> 2.15 x 2.53 m by moving vertices (not object scale); tiling texture, linear UVs at the original density; fringe regenerated (355 tassels, 6-8 cm)"
+  }
+ ],
+ "fringes_regenerated": [
+  "Bedroom 2 – Rug #94",
+  "Master Bedroom – Jaipur rug",
+  "Bedroom 3 – Rug #139",
+  "Deck & Terrace Garden – Rug #153",
+  "Dining – Rug #27",
+  "Family Lounge – Rug #124",
+  "Foyer – Rug #8",
+  "Living – Rug #11",
+  "Maid's Room – Rug #63",
+  "Master Walk-in – aisle runner",
+  "Master Walk-in – dressing dhurrie",
+  "Passage & Linen – Rug #88"
+ ],
+ "scaled": [
+  {
+   "name": "Deck & Terrace Garden – Plant #161",
+   "why": "pot reduced to 40 cm (was 57 cm), plant scaled with it"
+  },
+  {
+   "name": "Master Bedroom – Plant #122",
+   "why": "pot reduced to 35 cm (was 38 cm)"
+  },
+  {
+   "name": "Maid's Room – Bed #61",
+   "why": "made a 0.95 m single (was 1.10 m wide)"
   }
  ]
 }
