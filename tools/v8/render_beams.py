@@ -23,12 +23,12 @@ CAMS = {   # name: (loc, target, lens, shift_y)
     'junction_arch_from_kitchen': ((-1.2, 6.75, 1.5), (-1.3, 2.2, 1.5), 24, 0.25),
     'wet_kitchen':    ((-4.0, 6.65, 1.5), (-6.0, 4.9, 1.5), 24, 0.22),
 }
-GRADE = {  # name: (white balance K, exposure EV). Lamp-lit: lowest ladder step (3000/3250/3500/3800/4200/5000) with whites R-B >= +4
-           # AND lit teak hue >= 14 (STYLE 5db0a49); teal fills < 15 % of every lamp-lit frame here, so warmth / teak win over teal hue.
-    'family_up': (5000, 0.5), 'wide_family_north': (5000, 0.5), 'wide_dining_to_living': (5000, 0.5), 'wide_living_to_dining': (5000, 0.5),
-    'living_up': (5000, 0.5), 'family_to_kitchen_arch': (5000, 0.5),
-    'dining_up_NE': (3500, 0.0), 'dining_up_SW': (3800, 0.0), 'junction_arch_from_dining': (3500, 0.0),
-    'corner_passage_arch': (4200, 0.0), 'junction_arch_from_kitchen': (3800, 0.3), 'wet_kitchen': (5000, 0.0), 'kitchen_up': (3500, 0.3),
+GRADE = {  # name: (white balance K, exposure EV) per STYLE RENDER GRADE (5db0a49 + ee9ea2a + 20a7bfd): ladder 3000/3250/3500/3800/
+           # 4200/5000; lowest step with lit plaster R-B >= +4 and lit teak >= h14; sage-kitchen views fixed at 3000 K; EV only on 4200/5000.
+    'family_up': (4200, 0.25), 'wide_family_north': (3800, 0.0), 'wide_dining_to_living': (3800, 0.0), 'wide_living_to_dining': (3500, 0.0),
+    'living_up': (3800, 0.0), 'family_to_kitchen_arch': (3500, 0.0), 'dining_up_NE': (3800, 0.0), 'dining_up_SW': (3800, 0.0),
+    'junction_arch_from_dining': (3800, 0.0), 'corner_passage_arch': (3800, 0.0),
+    'kitchen_up': (3000, 0.0), 'wet_kitchen': (3000, 0.0), 'junction_arch_from_kitchen': (3000, 0.0),
 }
 if __name__ == '__main__':
     args = sys.argv[sys.argv.index('--') + 1:] if '--' in sys.argv else sys.argv[1:]
