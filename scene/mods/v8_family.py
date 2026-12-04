@@ -39,7 +39,7 @@ PFX = 'v8_family '
 ROOM = 'Family Lounge'
 RP = ROOM + ' – '
 RECT = (-3.47, -5.36, 1.03, -0.41)
-RUG = dict(cx=-1.47, cy=-4.005, W=3.20, L=1.75, T=0.010)    # 3.2 x 1.75 m, long side along the sofa: every sofa front leg ~200 mm on it, back legs on the floor
+RUG = dict(cx=-1.47, cy=-3.65, W=3.20, L=2.44, T=0.010)     # 3.2 x 2.44 m, long side along the sofa, from the TV console to behind the sofa's back legs: every leg on it
 RUG_LIFT = RUG['T'] + 0.0015
 BRICK_Y = -5.338          # brick TV wall face
 WEST_X = -3.444           # west wall face (south part)
@@ -100,12 +100,12 @@ def m_velvet():
     L = nt.links.new; ob = decor._uvw(nt)
     crush = _noise(nt, ob, 6.0, 4.0, 0.62, 0.9, stretch=(1.0, 3.0, 1.0)); pile = _noise(nt, ob, 40.0, 3.0, 0.6, 0.5, stretch=(1.0, 6.0, 1.0)); fine = _noise(nt, ob, 220.0, 2.0)
     face = _N(nt, 'LayerWeight'); face.inputs['Blend'].default_value = 0.40
-    base = _ramp(nt, crush, [(0.25, col('#09504a')), (0.55, col('#0c5d55')), (0.85, col('#10685e'))])
-    base = _mixc(nt, _math(nt, 'MULTIPLY', pile, 0.25), base, col('#084842'))
-    c = _mixc(nt, _math(nt, 'MULTIPLY', face.outputs['Facing'], 0.30), base, col('#137266'))
+    base = _ramp(nt, crush, [(0.25, col('#044e5e')), (0.55, col('#055a6b')), (0.85, col('#076678'))])
+    base = _mixc(nt, _math(nt, 'MULTIPLY', pile, 0.25), base, col('#024555'))
+    c = _mixc(nt, _math(nt, 'MULTIPLY', face.outputs['Facing'], 0.30), base, col('#04707f'))
     L(c, p.inputs['Base Color'])
-    L(_math(nt, 'MULTIPLY_ADD', pile, 0.10, 0.66, clamp=True), p.inputs['Roughness']); p.inputs['Specular IOR Level'].default_value = 0.08
-    p.inputs['Sheen Weight'].default_value = 0.8; p.inputs['Sheen Roughness'].default_value = 0.40; p.inputs['Sheen Tint'].default_value = (*col('#3a8f86'), 1)
+    L(_math(nt, 'MULTIPLY_ADD', pile, 0.10, 0.66, clamp=True), p.inputs['Roughness']); p.inputs['Specular IOR Level'].default_value = 0.05
+    p.inputs['Sheen Weight'].default_value = 0.8; p.inputs['Sheen Roughness'].default_value = 0.40; p.inputs['Sheen Tint'].default_value = (*col('#05707f'), 1)
     L(_bump(nt, fine, 0.05, 0.0004, _bump(nt, pile, 0.06, 0.0012)), p.inputs['Normal']); return m
 def m_teak(along='X', pale=False):
     """old teak #6b4423-#8a5a30 satin: per-plank grain offset (Object-Info random), grime in recesses (AO), worn lighter arrises (Bevel normal).
@@ -119,7 +119,7 @@ def m_teak(along='X', pale=False):
     g1 = _noise(nt, ob, 1.3, 5.0, 0.62, 1.6, stretch=st); g2 = _noise(nt, ob, 10.0, 3.0, 0.5, 0.0, stretch=st)
     rays = _noise(nt, ob, 22.0, 2.0, 0.5, 0.0, stretch=tuple(v * 0.25 for v in st)); mot = _noise(nt, ob, 3.0, 3.0, 0.6, 0.0)
     if pale: k = [(0.22, col('#6e5a44')), (0.50, col('#7d6345')), (0.80, col('#94795c'))]; dark = '#4f3f2e'; edge = '#b8ad9c'
-    else: k = [(0.22, col('#7a5232')), (0.50, col('#8c5f39')), (0.80, col('#9c6c42'))]; dark = '#5a3a20'; edge = '#b48a5c'
+    else: k = [(0.22, col('#7a6246')), (0.50, col('#8c7252')), (0.80, col('#9e815e'))]; dark = '#5e4834'; edge = '#b89c76'     # partly pre-compensated for the 2700 K blackbody lighting
     c = _ramp(nt, g1, k)
     c = _mixc(nt, _math(nt, 'MULTIPLY', g2, 0.32), c, col(dark))
     c = _mixc(nt, _math(nt, 'MULTIPLY', _math(nt, 'SMOOTHSTEP', 0.62, 0.8, rays), 0.25), c, col(edge))
@@ -165,6 +165,7 @@ def prism(name, poly, plane, w0, w1, m):
     for i in range(n): j = (i + 1) % n; bm.faces.new((a[i], a[j], b[j], b[i]))
     bmesh.ops.recalc_face_normals(bm, faces=bm.faces[:])
     bmesh.ops.triangulate(bm, faces=caps, quad_method='BEAUTY', ngon_method='EAR_CLIP')     # concave caps: no shading / bevel artefacts
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces[:])
     o = obj_from_bm(name, bm, m); smooth(o, 35)
     bv = o.modifiers.new('micro bevel', 'BEVEL'); bv.width = 0.0025; bv.segments = 2; bv.limit_method = 'ANGLE'; bv.angle_limit = math.radians(40); bv.harden_normals = False
     return o
@@ -253,9 +254,10 @@ def sofa(log, rug_front=None):
     lo, hi = Vector((1e9,) * 3), Vector((-1e9,) * 3)
     for o in parts:
         if o.type == 'MESH': a, b = _bounds(o); lo = Vector(map(min, lo, a)); hi = Vector(map(max, hi, b))
-    if rug_front is not None:      # front legs on the rug, back legs on the floor
-        d = _tilt_onto_rug(root, 'X', (0, hi.y - 0.06, 0), RUG_LIFT, -1)
-        REPORT['moved'].append(f'{root.name} (tilted {d:.2f} deg about its back legs: front legs stand on the new rug)')
+    if rug_front is not None:      # all four legs stand on the rug: lift the whole sofa by its thickness (kept level)
+        root.location.z += RUG_LIFT; bpy.context.view_layer.update()
+        REPORT['moved'].append(f'{root.name} (+{RUG_LIFT * 1000:.1f} mm in z: all legs on the new rug, level)')
+        lo.z += RUG_LIFT; hi.z += RUG_LIFT
     bm = bmesh.new(); dg = bpy.context.evaluated_depsgraph_get()
     for o in up:
         me = o.evaluated_get(dg).to_mesh(); t = bmesh.new(); t.from_mesh(me); t.transform(o.matrix_world); tmp = bpy.data.meshes.new('_t'); t.to_mesh(tmp); t.free(); bm.from_mesh(tmp); bpy.data.meshes.remove(tmp); o.evaluated_get(dg).to_mesh_clear()
@@ -268,14 +270,14 @@ def sofa(log, rug_front=None):
     # hero colours against the emerald: rani pink, mustard, rust. A pair at each end, the large printed one in the corner
     specs = [('Cushion rani pink block print', dict(color='#b51f5c', pattern='block', accent='#e3a92f', fabric='cotton', piping='#8e1747'), 0.48, armL + 0.25, 14, 0.0),
              ('Cushion rust velvet L', dict(color='#9a3a1f', fabric='velvet'), 0.45, armL + 0.60, 6, 0.10),
-             ('Cushion mustard block print', dict(color='#c48f22', pattern='block', accent='#b51f5c', fabric='linen', piping='#9a6a1c'), 0.48, armR - 0.29, -14, 0.0),
-             ('Cushion rust velvet R', dict(color='#9a3a1f', fabric='velvet'), 0.45, armR - 0.64, -6, 0.10)]
+             ('Cushion mustard block print', dict(color='#c48f22', pattern='block', accent='#b51f5c', fabric='linen', piping='#8e3a20'), 0.48, armR - 0.29, -14, 0.0),
+             ('Cushion rust lumbar', dict(color='#9a3a1f', fabric='linen'), (0.50, 0.30), armR - 0.70, -4, 0.10)]
     th = throw(PFX + 'Striped throw', bvh, lo, hi, armR, zs); _created(th); [REPORT['created'].append(o.name) for o in _family(th)[1:]]
     placed = [th]
     for nm, kw, w, x, yaw, fwd in specs:
         hit = bvh.ray_cast(Vector((x, lo.y - 0.3, zs + 0.25)), Vector((0, 1, 0)))
         yb = hit[0].y if hit[0] else (lo.y + hi.y) / 2 + 0.2
-        c = soft.make_cushion(PFX + nm, w, w, lean=18.0 if fwd == 0 else 12.0, **kw); _chop(c); bpy.context.view_layer.update()
+        w, h_ = (w if isinstance(w, tuple) else (w, w)); c = soft.make_cushion(PFX + nm, w, h_, lean=18.0 if fwd == 0 else 12.0, **kw); _chop(c); bpy.context.view_layer.update()
         yc = yb - c['dims'][1] * 0.72 - fwd
         s = bvh.ray_cast(Vector((x, yc, 1.2)), Vector((0, 0, -1)))
         z = s[0].z if s[0] else zs
@@ -461,7 +463,10 @@ def bracket_shelf(name, cx, z_top, W=0.70, D=0.22):
         for i in range(1, 13):                       # curl at the foot
             a_ = math.pi * i / 12; pts.append((0.022 + 0.022 * math.cos(a_ + math.pi / 2) * -1 * 0 + 0.020 * math.sin(a_), -Hb - 0.020 + 0.020 * math.cos(a_)))
         poly = [(y0 + 0.001 + p[0] * (Db - 0.001) / Db, zb + p[1]) for p in pts]
-        br_ = prism(name + ' bracket', poly, 'YZ', x - th / 2, x + th / 2, tk); br_.modifiers.clear(); objs.append(br_)
+        br_ = prism(name + ' bracket', poly, 'YZ', x - th / 2, x + th / 2, tk); br_.modifiers.clear()
+        for pl_ in br_.data.polygons: pl_.use_smooth = abs(pl_.normal.x) < 0.5          # flat sides: no shading artefacts on the triangulated caps
+        br_.visible_shadow = False     # the TV-wall spot right above grazes the brick: the bracket's hard shadow read as a black hole in the wall
+        objs.append(br_)
         # rosette on the outer face of the bracket
         M0 = _T(x + sgn * th / 2, y0 + 0.07, zb - 0.085) @ Matrix.Rotation(math.radians(-90 * sgn), 4, 'Z') @ _T(0, 0, 0)
         rosette(b, (0, 0, 0), 0.030, tk, lobes=8, depth=0.006, M0=M0)
@@ -572,22 +577,25 @@ def tv_wall(log):
     log('v8 family: TV wall dressed (console x %.2f..%.2f, panel x %.2f..%.2f)' % (tvc - cw / 2, x_end, dx0, dx1))
 
 def m_stripe_throw():
-    """hand-woven cotton throw: warp stripes of mustard, rani pink and rust with cream pin stripes, repeat 30 cm, weave bump"""
-    m, nt, p = _new_mat(PFX + 'striped throw')
+    """handloom cotton throw: cream ground with narrow warp stripes (8-25 mm) of mustard, rani pink, rust and one emerald thread line,
+    repeat 16 cm across the width; plain-weave bump and slubs. UV: u along the length (warp), v across the width (m)"""
+    m, nt, p = _new_mat(PFX + 'warp stripe throw')
     if nt is None: return m
-    L = nt.links.new; uv = decor._uvw(nt, 'UV'); u = decor._sep(nt, uv, 'X')
-    f = _math(nt, 'FRACT', _math(nt, 'DIVIDE', u, 0.30))
-    st = [(0.0, '#c48f22'), (0.30, '#efe2c6'), (0.33, '#b51f5c'), (0.50, '#efe2c6'), (0.52, '#9a3a1f'), (0.64, '#c48f22'), (0.66, '#efe2c6'), (0.68, '#b51f5c'), (0.76, '#c48f22')]
+    L = nt.links.new; uv = decor._uvw(nt, 'UV'); u = decor._sep(nt, uv, 'X'); v = decor._sep(nt, uv, 'Y')
+    f = _math(nt, 'FRACT', _math(nt, 'DIVIDE', v, 0.16))
+    st = [(0.0, '#e8dcc2'), (0.10, '#c48f22'), (0.225, '#e8dcc2'), (0.26, '#b51f5c'), (0.32, '#e8dcc2'), (0.36, '#9a3a1f'), (0.455, '#e8dcc2'),
+          (0.56, '#1c6a55'), (0.61, '#e8dcc2'), (0.70, '#c48f22'), (0.75, '#e8dcc2'), (0.80, '#b51f5c'), (0.86, '#e8dcc2')]
     r = _N(nt, 'ValToRGB'); r.color_ramp.interpolation = 'CONSTANT'; el = r.color_ramp.elements
     el[0].position = st[0][0]; el[0].color = (*col(st[0][1]), 1); el[1].position = st[1][0]; el[1].color = (*col(st[1][1]), 1)
     for pos, c_ in st[2:]: e = el.new(pos); e.color = (*col(c_), 1)
     L(f, r.inputs[0])
-    weave = _math(nt, 'MULTIPLY', _math(nt, 'SINE', _math(nt, 'MULTIPLY', u, 2 * math.pi / 0.003)), _math(nt, 'SINE', _math(nt, 'MULTIPLY', decor._sep(nt, uv, 'Y'), 2 * math.pi / 0.003)))
-    c = _mixc(nt, _math(nt, 'MULTIPLY', _noise(nt, decor._uvw(nt), 40.0, 2.0), 0.15), r.outputs['Color'], col('#3a2a1c'))
-    L(c, p.inputs['Base Color']); p.inputs['Roughness'].default_value = 0.9; p.inputs['Sheen Weight'].default_value = 0.5; p.inputs['Sheen Roughness'].default_value = 0.5
-    L(_bump(nt, weave, 0.25, 0.0005), p.inputs['Normal']); return m
+    slub = _noise(nt, decor._uvw(nt), 60.0, 2.0, 0.5, 0.0, stretch=(8.0, 1.0, 1.0))
+    c = _mixc(nt, _math(nt, 'MULTIPLY', slub, 0.12), r.outputs['Color'], col('#5a4630'))
+    weave = _math(nt, 'MULTIPLY', _math(nt, 'SINE', _math(nt, 'MULTIPLY', u, 2 * math.pi / 0.0025)), _math(nt, 'SINE', _math(nt, 'MULTIPLY', v, 2 * math.pi / 0.0025)))
+    L(c, p.inputs['Base Color']); p.inputs['Roughness'].default_value = 0.92; p.inputs['Sheen Weight'].default_value = 0.5; p.inputs['Sheen Roughness'].default_value = 0.5
+    L(_bump(nt, weave, 0.3, 0.0005, _bump(nt, slub, 0.2, 0.0008)), p.inputs['Normal']); return m
 
-def throw(name, bvh, lo, hi, armR, zs, W=0.46):
+def throw(name, bvh, lo, hi, armR, zs, W=0.50):
     """striped throw folded over the right arm: every cross-section is traced on the arm by ray casts (13 mm off the upholstery), soft drape"""
     y0 = lo.y + 0.06; ny = 24
     c0 = bvh.ray_cast(Vector(((armR + hi.x) / 2, y0 + W / 2, 1.5)), Vector((0, 0, -1)))
@@ -615,8 +623,20 @@ def throw(name, bvh, lo, hi, armR, zs, W=0.46):
             for l, (a_, c_) in zip(f.loops, ((i, j), (i + 1, j), (i + 1, j + 1), (i, j + 1))): l[uvl].uv = (su[a_], W * c_ / ny)
     bmesh.ops.recalc_face_normals(bm, faces=bm.faces[:])
     o = obj_from_bm(name + ' cloth', bm, m_stripe_throw())
-    sol = o.modifiers.new('thick', 'SOLIDIFY'); sol.thickness = 0.004; sol.offset = 0.0
-    root = new_root(name); adopt(root, o); return root
+    sol = o.modifiers.new('thick', 'SOLIDIFY'); sol.thickness = 0.009; sol.offset = 0.0      # folded in thirds: three layers of cotton
+    # knotted fringe hanging from the outer end: pairs of twisted warp tassels, 70 mm, knotted 15 mm below the hem
+    fb = _B(); fm = m_stripe_throw(); end = [r_[-1] for r_ in rows_pts]
+    import random as _r
+    rng = _r.Random(5)
+    for j in range(0, len(end) - 1):
+        for k in range(3):
+            t = (k + 0.5) / 3; p = end[j].lerp(end[j + 1], t); ln = 0.07 * rng.uniform(0.85, 1.1)
+            pts = [p + Vector((0.0015 * math.sin(i * 1.3 + j), 0.0, -ln * i / 6)) for i in range(7)]
+            fb.tube(pts, 0.0022, fm, seg=5, caps=True)
+        if j % 2 == 0:
+            q = end[j].lerp(end[j + 1], 0.5) + Vector((0, 0, -0.015)); bead(fb, (q.x + 0.001, q.y, q.z), 0.0045, fm, axis='X', seg=8)
+    fo = fb.obj(name + ' fringe', angle=60)
+    root = new_root(name); adopt(root, o, fo); return root
 
 def _ikat_image():
     """tileable ikat (0.317 m repeat): madder ground, lozenges in cream / rani pink / mustard with the feathered, row-shifted edges of resist-dyed warp"""
@@ -714,7 +734,7 @@ def swaps(log):
     if po:
         loc = po.matrix_world.translation.copy(); _delete(_family(po)[::-1])
         ot = ikat_ottoman(PFX + 'Ikat ottoman'); ot.location = (loc.x - 0.04, loc.y, 0.0); _created(ot)
-    pink = soft._plain_cloth('#b51f5c', 'velvet')
+    pink = soft._plain_cloth('#cc3090', 'velvet')
     ac = _find(RP + 'Armchair #133')
     if ac:      # no cane: the woven cane seat and back are replaced by padded rani-pink velvet panels in the same planes
         for o in _family(ac):
@@ -734,15 +754,44 @@ def swaps(log):
                 xb = max(p.x for p in back if p.z < zb + 0.01); xt = min(p.x for p in back if p.z > zt - 0.01)
                 o = _pad(PFX + 'Armchair back panel', Vector((xb, y0, zb)), Vector((xb, y1, zb)), Vector((xt, y0, zt)), 0.022, 0.012, pink); adopt(ac, o); _created(o)
     cs = _find(RP + 'Console #127')
-    if cs:      # cane door panels -> old teak panels
+    if cs:      # no cane: old teak throughout, raised-and-fielded panels on the four doors, antique-brass knobs
         for o in _family(cs):
             if o.type != 'MESH': continue
+            bm = bmesh.new(); bm.from_mesh(o.data); bm.transform(o.matrix_world); panels = []
+            cane_idx = [i for i, sl in enumerate(o.material_slots) if sl.material and 'cane' in sl.material.name.lower()]
+            for mi in cane_idx:
+                fs = [f for f in bm.faces if f.material_index == mi]
+                vs = [v.co.copy() for f in fs for v in f.verts]
+                xs = sorted({round(v.x, 3) for v in vs}); groups = []
+                for f in fs:
+                    c_ = f.calc_center_median(); key = None
+                    for g in groups:
+                        if abs(g[0] - c_.x) < 0.2: key = g; break
+                    if key is None: groups.append([c_.x, f])
+                    else: key.append(f)
+                for g in groups:
+                    pv = [v.co for f in g[1:] for v in f.verts]
+                    panels.append((min(p.x for p in pv), max(p.x for p in pv), max(p.y for p in pv), min(p.z for p in pv), max(p.z for p in pv)))
+            bm.free()
             for i, sl in enumerate(o.material_slots):
-                if sl.material and 'cane' in sl.material.name.lower():
-                    o.material_slots[i].link = 'OBJECT'; o.material_slots[i].material = m_teak('Z'); REPORT['modified'].append(o.name + ' (cane panels -> old teak)')
+                if not sl.material: continue
+                nm_ = sl.material.name.lower()
+                if 'brass' in nm_: o.material_slots[i].link = 'OBJECT'; o.material_slots[i].material = m_brass()
+                elif 'shadow' not in nm_: o.material_slots[i].link = 'OBJECT'; o.material_slots[i].material = m_teak('Z' if 'cane' in nm_ else 'X')
+            REPORT['modified'].append(o.name + ' (old teak, antique-brass knobs; cane panels -> teak)')
+            tk = m_teak('Z')
+            for k, (px0, px1, py, pz0, pz1) in enumerate(panels):
+                fld = box(PFX + f'Sideboard door{k} field', (px1 - px0 - 0.05, 0.012, pz1 - pz0 - 0.05), ((px0 + px1) / 2, py + 0.006 + 0.0005, (pz0 + pz1) / 2), tk, bevel=0.008)
+                adopt(cs, fld); _created(fld)
+    tb = _find(RP + 'Table #131')
+    if tb:
+        for o in _family(tb):
+            if o.type == 'MESH':
+                for i, sl in enumerate(o.material_slots): o.material_slots[i].link = 'OBJECT'; o.material_slots[i].material = m_teak('X')
+                REPORT['modified'].append(o.name + ' (old teak)')
     pl = _find(RP + 'Plant #136')
     if pl:
-        pl.location.x += 0.03; REPORT['moved'].append(pl.name + ' (+30 mm x: clear of the new skirting)')
+        pl.location.x += 0.03; pl.location.y += 0.26; REPORT['moved'].append(pl.name + ' (+30 mm x, +260 mm y: clear of the skirting and of the rug corner)')
     log('v8 family: swaps done')
 
 def walls(log):
@@ -895,7 +944,7 @@ def wall_hanging(name, yc, z_top, W=1.00, Hc=1.40):
 
 def m_rug_abrash(Wc, Lc):
     """hand-knotted wool rug: abrashed indigo field (#2a3550-#34406a in weft bands), narrow madder border #a0482a between ivory guard lines,
-    a few sparse small motifs (mustard, emerald) on a 0.55 m lattice, wool pile from a strong fibre bump and a fuzzy sheen.
+    no field motif, wool pile from a strong fibre bump and a fuzzy sheen.
     UV of soft.make_rug: u across the short side (Wc), v along the long side (Lc)"""
     m, nt, p = _new_mat(PFX + 'rug abrash')
     if nt is None: return m
@@ -921,7 +970,6 @@ def m_rug_abrash(Wc, Lc):
     cell = _math(nt, 'FLOOR', _math(nt, 'DIVIDE', _math(nt, 'ADD', u, v), 0.55))
     alt = _math(nt, 'SUBTRACT', cell, _math(nt, 'MULTIPLY', _math(nt, 'FLOOR', _math(nt, 'DIVIDE', cell, 2.0)), 2.0))
     mc = _mixc(nt, alt, col('#c09030'), col('#1c6a55'))
-    c = _mixc(nt, _math(nt, 'MULTIPLY', mot, inside), c, mc)
     c = _mixc(nt, _math(nt, 'MULTIPLY', _noise(nt, ob, 160.0, 2.0), 0.18), c, col('#1a2032'))     # tip shading of the pile
     L(c, p.inputs['Base Color'])
     p.inputs['Roughness'].default_value = 0.95; p.inputs['Specular IOR Level'].default_value = 0.15
@@ -953,8 +1001,9 @@ def rug_and_hanging(log):
         lo, hi = Vector((1e9,) * 3), Vector((-1e9,) * 3)
         for p in _family(ac):
             if p.type == 'MESH': a, b = _bounds(p); lo = Vector(map(min, lo, a)); hi = Vector(map(max, hi, b))
-        if lo.x < x0 < hi.x:
-            d = _tilt_onto_rug(ac, 'Y', (lo.x + 0.05, 0, 0), RUG_LIFT, 1); REPORT['moved'].append(f'{ac.name} (tilted {d:.2f} deg about its back legs: front legs on the rug)')
+        dx = max(0.0, x0 + 0.04 - lo.x)
+        ac.location.x += dx; ac.location.z += RUG_LIFT; bpy.context.view_layer.update()
+        REPORT['moved'].append(f'{ac.name} (+{dx * 1000:.0f} mm in x and +{RUG_LIFT * 1000:.1f} mm in z: all four legs on the rug, level)')
     hg = wall_hanging(PFX + 'Kantha wall hanging', yc=-4.12, z_top=2.42, W=1.00, Hc=1.40)
     _created(hg); [REPORT['created'].append(o.name) for o in _family(hg)[1:]]
     log('v8 family: rug + wall hanging')

@@ -81,18 +81,19 @@
  ],
  "moved": [
   "Lamp 27 (into the new terracotta lamp shade, 26 W warm)",
-  "Family Lounge – Plant #136 (+30 mm x: clear of the new skirting)",
+  "Family Lounge – Plant #136 (+30 mm x, +260 mm y: clear of the skirting and of the rug corner)",
   "Family Lounge – Table #131 (+11.5 mm in z, stands on the new rug)",
   "Family Lounge – Urli #132 (+11.5 mm in z, stands on the new rug)",
   "v8_family Ikat ottoman (+11.5 mm in z, stands on the new rug)",
-  "Family Lounge – Armchair #133 (tilted 1.02 deg about its back legs: front legs on the rug)",
-  "Family Lounge – Sofa #126 (tilted 0.78 deg about its back legs: front legs stand on the new rug)"
+  "Family Lounge – Armchair #133 (+317 mm in x and +11.5 mm in z: all four legs on the rug, level)",
+  "Family Lounge – Sofa #126 (+11.5 mm in z: all legs on the new rug, level)"
  ],
  "modified": [
   "Walls: material slots \"Plaster Paint Family Lounge\" (2) -> \"Warm limewash\" (all lounge plaster faces)",
   "Family Lounge – brick TV wall (reclaimed brick: de-tiled colour, per-brick variation, a few sooty bricks, recessed dark mortar)",
   "Family Lounge – Armchair #133_cushion (rani pink velvet pad)",
-  "Family Lounge – Console #127 mesh (cane panels -> old teak)",
+  "Family Lounge – Console #127 mesh (old teak, antique-brass knobs; cane panels -> teak)",
+  "Family Lounge – Table #131 mesh (old teak)",
   "Family Lounge – Sofa #126_back (re-covered in emerald velvet, softened)",
   "Family Lounge – Sofa #126_upholstery (re-covered in emerald velvet, softened)"
  ],
@@ -107,6 +108,15 @@
   "v8_family Ikat ottoman",
   "v8_family Armchair seat panel",
   "v8_family Armchair back panel",
+  "v8_family Sideboard door0 field",
+  "v8_family Sideboard door1 field",
+  "v8_family Sideboard door2 field",
+  "v8_family Sideboard door3 field",
+  "v8_family Sideboard door4 field",
+  "v8_family Sideboard door5 field",
+  "v8_family Sideboard door6 field",
+  "v8_family Sideboard door7 field",
+  "v8_family Sideboard door8 field",
   "v8_family Rug indigo abrash",
   "v8_family Rug indigo abrash_body",
   "v8_family Rug indigo abrash_fringe",
@@ -115,6 +125,7 @@
   "v8_family Kantha wall hanging rod and rings",
   "v8_family Striped throw",
   "v8_family Striped throw cloth",
+  "v8_family Striped throw fringe",
   "v8_family Cushion rani pink block print",
   "v8_family Cushion rani pink block print_body",
   "v8_family Cushion rani pink block print_piping",
@@ -124,9 +135,9 @@
   "v8_family Cushion mustard block print",
   "v8_family Cushion mustard block print_body",
   "v8_family Cushion mustard block print_piping",
-  "v8_family Cushion rust velvet R",
-  "v8_family Cushion rust velvet R_body",
-  "v8_family Cushion rust velvet R_piping",
+  "v8_family Cushion rust lumbar",
+  "v8_family Cushion rust lumbar_body",
+  "v8_family Cushion rust lumbar_piping",
   "v8_family TV console",
   "v8_family TV console apron",
   "v8_family TV console base",
@@ -193,5 +204,8 @@
   "v8_family Carved teak panel stile L",
   "v8_family Carved teak panel stile R"
  ],
- "check_problems": []
+ "check_problems": [],
+ "applied_after": [
+  "v7_dining_ceiling"
+ ]
 }
