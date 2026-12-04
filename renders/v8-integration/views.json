@@ -470,5 +470,125 @@
     "pixels": 44
    }
   }
+ },
+ "09_family_lounge.jpg": {
+  "room": "Family Lounge",
+  "rect": [
+   -3.469,
+   -5.363,
+   1.031,
+   -0.413
+  ],
+  "cam": [
+   0.731,
+   -5.063,
+   1.5
+  ],
+  "yaw_deg": 132.1,
+  "lens": 20.0,
+  "wb": 3800.0,
+  "exposure_ev": 0.1,
+  "grade": {
+   "wb": 3800.0,
+   "ev": 0.0,
+   "test": "no step warm (tinted plaster) -> highest step with every hero hue in range",
+   "neutral_source": "plaster walls / ceilings",
+   "neutral_px": 658,
+   "teal_fraction": 0.147,
+   "candidates": {
+    "3000": {
+     "rb": -59.0,
+     "luma": 51.8,
+     "teal_hue": 188.3,
+     "teak_hue": 13.3,
+     "emerald_hue": 177.9,
+     "sage_hue": null
+    },
+    "3250": {
+     "rb": -52.0,
+     "luma": 51.1,
+     "teal_hue": 182.9,
+     "teak_hue": 16.4,
+     "emerald_hue": 171.4,
+     "sage_hue": null
+    },
+    "3500": {
+     "rb": -40.0,
+     "luma": 51.2,
+     "teal_hue": 177.6,
+     "teak_hue": 17.6,
+     "emerald_hue": 163.8,
+     "sage_hue": null
+    },
+    "3800": {
+     "rb": -33.0,
+     "luma": 51.4,
+     "teal_hue": 171.8,
+     "teak_hue": 19.7,
+     "emerald_hue": 158.2,
+     "sage_hue": null
+    },
+    "4200": {
+     "rb": -23.0,
+     "luma": 51.5,
+     "teal_hue": 164.2,
+     "teak_hue": 21.2,
+     "emerald_hue": 148.2,
+     "sage_hue": null
+    },
+    "5000": {
+     "rb": -10.0,
+     "luma": 51.6,
+     "teal_hue": 145.7,
+     "teak_hue": 22.4,
+     "emerald_hue": 128.0,
+     "sage_hue": null
+    }
+   }
+  },
+  "spp": 48,
+  "seconds": 303.8,
+  "samples": {
+   "Decor brass aged": {
+    "target_albedo": "#ad8649",
+    "sampled_render": "#5c3822",
+    "hue_deg": 22.8,
+    "pixels": 29
+   },
+   "Beam spot brass patina": {
+    "target_albedo": "#a88a55-#c2a46e (lit)",
+    "sampled_render": "#9e5e3a",
+    "hue_deg": 21.6,
+    "pixels": 5,
+    "brass_ok": false,
+    "brass_flag": "copper / red"
+   },
+   "Antique brass": {
+    "target_albedo": "#a88a55-#c2a46e (lit)",
+    "sampled_render": "#7e583a",
+    "hue_deg": 26.5,
+    "pixels": 46,
+    "brass_ok": false,
+    "brass_flag": "dark bronze"
+   },
+   "v8_diningwall old teak": {
+    "target_albedo": "#7a4f2c",
+    "sampled_render": "#6b3b25",
+    "hue_deg": 18.9,
+    "pixels": 136
+   },
+   "Door teak": {
+    "target_albedo": "#7a4f2c",
+    "sampled_render": "#a4765d",
+    "hue_deg": 21.1,
+    "pixels": 17
+   },
+   "v8_cane old teak oiled satin": {
+    "target_albedo": "#7a4f2c",
+    "sampled_render": "#946645",
+    "hue_deg": 25.1,
+    "pixels": 44
+   }
+  }
  }
 }

@@ -26,3 +26,9 @@ Sampled = median of the LIT half of the pixels showing that material (ray-cast g
 | v8_diningwall old teak | #7a4f2c | #804421 | 22.1 | 04_family_lounge.jpg | 5000 K +0.50 EV (no step warm -> top step) | 136 |
 | Door teak | #7a4f2c | #b88456 | 28.2 | 04_family_lounge.jpg | 5000 K +0.50 EV (no step warm -> top step) | 17 |
 | v8_cane old teak oiled satin | #7a4f2c | #ab713f | 27.8 | 04_family_lounge.jpg | 5000 K +0.50 EV (no step warm -> top step) | 44 |
+| Decor brass aged | #ad8649 | #5c3822 | 22.8 | 09_family_lounge.jpg | 3800 K +0.00 EV (no step warm (tinted plaster) -> highest step with every hero hue in range) | 29 |
+| Beam spot brass patina | #a88a55-#c2a46e (lit) | #9e5e3a FLAG copper / red | 21.6 | 09_family_lounge.jpg | 3800 K +0.00 EV (no step warm (tinted plaster) -> highest step with every hero hue in range) | 5 |
+| Antique brass | #a88a55-#c2a46e (lit) | #7e583a FLAG dark bronze | 26.5 | 09_family_lounge.jpg | 3800 K +0.00 EV (no step warm (tinted plaster) -> highest step with every hero hue in range) | 46 |
+| v8_diningwall old teak | #7a4f2c | #6b3b25 | 18.9 | 09_family_lounge.jpg | 3800 K +0.00 EV (no step warm (tinted plaster) -> highest step with every hero hue in range) | 136 |
+| Door teak | #7a4f2c | #a4765d | 21.1 | 09_family_lounge.jpg | 3800 K +0.00 EV (no step warm (tinted plaster) -> highest step with every hero hue in range) | 17 |
+| v8_cane old teak oiled satin | #7a4f2c | #946645 | 25.1 | 09_family_lounge.jpg | 3800 K +0.00 EV (no step warm (tinted plaster) -> highest step with every hero hue in range) | 44 |
