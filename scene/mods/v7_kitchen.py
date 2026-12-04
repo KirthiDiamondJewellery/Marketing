@@ -306,9 +306,9 @@ def m_old_teak():
     """old teak #6b4428-#8a5a30 (brown, not red): door leaf, lining, casing, arch skirting"""
     return K.wood_material('V7 old teak', 'wood_oak_dark', ['oak_veneer_03', 'oak_veneer_01'], '#735232', tile=0.9, rough_mul=0.95, rough_add=0.15)
 
-RAF_Y, RAF_SOFFIT = 5.274, 2.773       # wet-kitchen rafter 01 from v7_dining_ceiling (kitchen rafter lines, soffit 2.773): the cylinders hang on it
+CYL_Y = 5.60       # wet-kitchen cylinders: ceiling-mounted over the worktop front, in the rafter-free strip between the crown (5.18) and the first rafter
 def _brass_cylinder(nm, x, y, energy=18.0, spot=60, ztop=None):
-    """shared antique-brass surface cylinder (wet kitchen on the rafter soffit, passage on the ceiling): recessed black baffle, warm
+    """shared antique-brass surface cylinder (wet kitchen + passage; ztop = mounting surface, default the ceiling): recessed black baffle, warm
     lens set 40 mm up inside the body so no LED point reads, 2700 K blackbody spot (no white disc)"""
     zt = H if ztop is None else ztop
     ab = m_antique_brass(); blk = mat('V7 black enamel', '#151413', 0.38, Coat_Weight=0.3, Coat_Roughness=0.2)
@@ -509,8 +509,8 @@ def build_wet_kitchen():
     lathe('crock 31', b3 + bw / 2, zl[1], [(0.0, 0.0), (0.06, 0.0), (0.075, 0.05), (0.075, 0.17), (0.055, 0.21), (0.0, 0.21)], terra)
     # lights: copper bell pendant on the aisle centreline (bottom 2.10 m), two brass-trim downlights over the worktop, hood lights, soft pantry glow
     pend = _bell_pendant('Wet Kitchen – copper bell pendant', M, drop=0.80, R=0.13); pend.location = ((WX0 + WX1) / 2, (YT + PYF) / 2 - 0.05, H); parts.append(pend)
-    for i, (x, y) in enumerate(((-5.95, RAF_Y), (-4.12, RAF_Y))):
-        parts.append(_brass_cylinder(f'Wet Kitchen – brass ceiling cylinder {i}', x, y, ztop=RAF_SOFFIT))
+    for i, (x, y) in enumerate(((-5.95, CYL_Y), (-4.12, CYL_Y))):
+        parts.append(_brass_cylinder(f'Wet Kitchen – brass ceiling cylinder {i}', x, y))
     for k, sx in enumerate((HOOD_CX - 0.22, HOOD_CX + 0.22)):
         parts.append(VB._light(f'Wet Kitchen – hood light {k}', 'SPOT', (sx, 5.10, HB - 0.015), 7.0, aim=(sx, 5.10, 0.0), size=0.02, spot=80))
     for b in range(4):
@@ -539,6 +539,50 @@ def build_wet_kitchen():
     LOG('v7: wet kitchen built:', len(objs), 'batch objects +', len(parts), 'pieces; aisle %.2f m (worktop edge %.3f -> pantry %.3f)' % (PYF - YT, YT, PYF))
     return root
 
+UDOOR = 'Door Utility / Drying – Wet Kitchen'
+def restyle_utility_door(casing=True):
+    """utility door in the shared old teak with antique-brass hardware; the raised-panel leaf mesh is REPLACED IN PLACE by a simple shaker
+    leaf (same envelope, 110 mm stiles, 8 mm proud frame both faces) so whatever later moves / re-swings the leaf object carries it; the lever
+    roses are spread to sit on the new frame. casing=True adds an 80 x 20 mm teak casing on the wet-kitchen face (v7 opening only: the moved
+    v8 opening has a 36 mm nib to the sink apron, so v8 keeps a flush teak lining instead). Idempotent. -> the teak material"""
+    teak = m_old_teak(); ab = m_antique_brass(); d = bpy.data.objects.get(UDOOR)
+    if not d: LOG('v7: WARNING utility door missing'); return teak
+    for q in C.family(d):
+        if q.type != 'MESH': continue
+        for sl in q.material_slots:
+            m0 = sl.material
+            if m0 and m0.name in ('Door teak', 'Brass door hardware'):
+                sl.link = 'OBJECT'; sl.material = teak if m0.name == 'Door teak' else ab
+    lf = bpy.data.objects.get(UDOOR + ' leaf')
+    if lf and not lf.get('v8_shaker'):
+        lo, hi = C.bounds([lf]); sz = hi - lo; ax = 0 if sz.x > sz.y else 1                 # leaf width along x (open) or y (closed)
+        c = (lo + hi) / 2; t = min(sz.x, sz.y); w = max(sz.x, sz.y); z0, z1 = lo.z, hi.z; st = 0.11
+        boxes = [(lo.x, hi.x, lo.y, hi.y, z0, z1)]
+        for sgn in (-1, 1):
+            off = sgn * (t / 2 + 0.004)
+            for u0, u1, zz0, zz1 in ((0, st, z0, z1), (w - st, w, z0, z1), (st, w - st, z1 - st, z1), (st, w - st, z0, z0 + 0.2), (st, w - st, z0 + 0.74, z0 + 0.86)):
+                if ax == 0: boxes.append((lo.x + u0, lo.x + u1, c.y + off - 0.004, c.y + off + 0.004, zz0, zz1))
+                else: boxes.append((c.x + off - 0.004, c.x + off + 0.004, lo.y + u0, lo.y + u1, zz0, zz1))
+        bm = bmesh.new(); inv = lf.matrix_world.inverted()
+        for b in boxes:
+            bb = K._box(*b, bevel=0.003, seg=1); bb.transform(inv); me = bpy.data.meshes.new('tmp'); bb.to_mesh(me); bb.free(); bm.from_mesh(me); bpy.data.meshes.remove(me)
+        me = bpy.data.meshes.new(UDOOR + ' shaker leaf'); bm.to_mesh(me); bm.free()
+        for pl in me.polygons: pl.use_smooth = False
+        me.materials.append(teak); lf.data = me; lf['v8_shaker'] = 1
+        hd = bpy.data.objects.get(UDOOR + ' handle')
+        if hd:                                                       # spread the lever pair by 2 x 8 mm onto the new frame
+            hs = C.bounds([hd]); hw_ = (hs[1] - hs[0])[1 - ax]; f = (hw_ + 0.016) / hw_
+            if ax == 0: hd.scale.y *= f
+            else: hd.scale.x *= f
+    if casing and not bpy.data.objects.get('Utility door – teak casing'):
+        cx = WX0 + 0.010
+        cs = [C.box('Utility door – teak casing jamb S', (0.020, 0.080, 2.088), (cx, UD_Y0 - 0.030, 1.044), teak, bevel=0.003),
+              C.box('Utility door – teak casing jamb N', (0.020, 0.080, 2.088), (cx, UD_Y1 + 0.030, 1.044), teak, bevel=0.003),
+              C.box('Utility door – teak casing head', (0.022, UD_Y1 - UD_Y0 + 0.14, 0.080), (cx + 0.001, (UD_Y0 + UD_Y1) / 2, 2.13), teak, bevel=0.003)]
+        _link(VB._root('Utility door – teak casing', cs), _coll('Wet Kitchen'))
+    LOG('v7: utility door: shaker old-teak leaf, teak lining%s, antique-brass lever + hinges' % (' + 80 mm casing' if casing else ''))
+    return teak
+
 def tidy_neighbours():
     """wet-kitchen floor to warm terracotta tile, passage disc light -> antique-brass flush globe, mandir 0.3 m clear of the passage arch"""
     fl = bpy.data.objects.get('Floor Wet Kitchen'); terra = bpy.data.materials.get('PBR Floor terra')
@@ -557,41 +601,7 @@ def tidy_neighbours():
             clo, chi = C.bounds([q for q in C.family(con) if q.type == 'MESH']); room = min(0.3, clo.y - 0.02 - hi.y)
         md.location.y += max(0.0, room); LOG('v7: mandir moved north by %.3f (arch return at y -0.283, mandir was at %.3f)' % (room, lo.y))
     _wardrobe87()
-    teak = m_old_teak(); ab = m_antique_brass()
-    for q in C.family(bpy.data.objects.get('Door Utility / Drying – Wet Kitchen') or bpy.data.objects.new('x', None)):
-        if q.type != 'MESH': continue
-        for sl in q.material_slots:
-            m0 = sl.material
-            if m0 and m0.name in ('Door teak', 'Brass door hardware'):
-                sl.link = 'OBJECT'; sl.material = teak if m0.name == 'Door teak' else ab
-    lf = bpy.data.objects.get('Door Utility / Drying – Wet Kitchen leaf')
-    if lf:                                                           # raised-panel leaf -> simple shaker leaf (same envelope), old teak
-        lo, hi = C.bounds([lf]); sz = hi - lo; ax = 0 if sz.x > sz.y else 1                  # leaf width runs along x (open) or y (closed)
-        c = (lo + hi) / 2; t = min(sz.x, sz.y); w = max(sz.x, sz.y); z0, z1 = lo.z, hi.z; st = 0.11
-        par = lf.parent; lf.hide_render = True; lf.hide_viewport = True
-        pcs = [C.box('Utility door – shaker leaf core', (sz.x, sz.y, z1 - z0), (c.x, c.y, (z0 + z1) / 2), teak, bevel=0.003)]
-        for sgn in (-1, 1):                                          # 8 mm proud stiles + rails on both faces
-            off = sgn * (t / 2 + 0.004)
-            def bx(nm, u0, u1, zz0, zz1):
-                uc, us = (u0 + u1) / 2, u1 - u0
-                d = (us, 0.008, zz1 - zz0) if ax == 0 else (0.008, us, zz1 - zz0)
-                pos = (lo.x + uc, c.y + off, (zz0 + zz1) / 2) if ax == 0 else (c.x + off, lo.y + uc, (zz0 + zz1) / 2)
-                pcs.append(C.box('Utility door – shaker %s %d' % (nm, sgn), d, pos, teak, bevel=0.003))
-            bx('stile a', 0, st, z0, z1); bx('stile b', w - st, w, z0, z1)
-            bx('top rail', st, w - st, z1 - st, z1); bx('bottom rail', st, w - st, z0, z0 + 0.2); bx('lock rail', st, w - st, z0 + 0.74, z0 + 0.86)
-        r = VB._root('Utility door – shaker leaf', pcs); _link(r, _coll('Wet Kitchen'))
-        hd = bpy.data.objects.get('Door Utility / Drying – Wet Kitchen handle')
-        if hd:                                                       # the lever roses sit on the new 8 mm stile: spread the pair by 2 x 8 mm
-            hs = C.bounds([hd]); hw_ = (hs[1] - hs[0])[1 - ax]; f = (hw_ + 0.016) / hw_
-            if ax == 0: hd.scale.y *= f
-            else: hd.scale.x *= f
-        hd = bpy.data.objects.get('Door Utility / Drying – Wet Kitchen handle')
-    LOG('v7: utility door leaf (shaker) + lining + casing -> shared old teak, hardware -> Antique brass')
-    # 80 x 20 mm old-teak casing on the wet-kitchen face (lining y 5.844..6.678, head 2.10), mitred look via a 3 mm bevel; skirting stops on it
-    cx = WX0 + 0.010; cs = [C.box('Utility door – teak casing jamb S', (0.020, 0.080, 2.088), (cx, UD_Y0 - 0.030, 1.044), teak, bevel=0.003),
-                            C.box('Utility door – teak casing jamb N', (0.020, 0.080, 2.088), (cx, UD_Y1 + 0.030, 1.044), teak, bevel=0.003),
-                            C.box('Utility door – teak casing head', (0.022, UD_Y1 - UD_Y0 + 0.14, 0.080), (cx + 0.001, (UD_Y0 + UD_Y1) / 2, 2.13), teak, bevel=0.003)]
-    _link(VB._root('Utility door – teak casing', cs), _coll('Wet Kitchen'))
+    teak = restyle_utility_door(casing=True)
     sk = [C.box('Kitchen arch – teak skirting W', (0.68, 0.012, 0.10), (-3.18, 3.942, 0.05), teak, bevel=0.002),   # dining face, stops at the reveals
           C.box('Kitchen arch – teak skirting E', (0.536, 0.012, 0.10), (0.768, 3.942, 0.05), teak, bevel=0.002)]
     r = VB._root('Kitchen arch – teak skirting', sk); _link(r, _coll('Structure'))

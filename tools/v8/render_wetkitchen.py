@@ -1,18 +1,19 @@
 """render v8 wet-kitchen preview stills (adapted from tools/v7/render_previews.py; env PCT/SPP/OUTDIR/CAMS for quick tests): python3 render_previews.py [blend] name [name ...]"""
 import bpy, sys, os
 from mathutils import Vector
-S = os.environ.get('V8_WORK', os.path.expanduser('~/w'))   # work dir holding out/v7.blend
+S = os.environ.get('V8_WORK', os.path.expanduser('~/w'))   # work dir holding out/v8.blend
 CAMS = {   # (eye, target at the same height -> straight verticals, lens mm, lens shift_y)
     'wet_kitchen_a': ((-3.12, 6.22, 1.5), (-6.29, 5.95, 1.5), 24, -0.025),   # just behind the east opening: floor, skirting and rafters in frame
-    'wet_kitchen_b': ((-5.03, 6.76, 1.5), (-5.03, 4.80, 1.5), 24, 0.02),
-    'pantry':        ((-3.12, 6.00, 1.5), (-6.29, 6.85, 1.5), 24, -0.025),
+    'wet_kitchen_b': ((-5.03, 6.28, 1.5), (-5.03, 4.80, 1.5), 24, 0.02),
+    'pantry':        ((-3.95, 5.55, 1.5), (-5.75, 7.10, 1.5), 24, -0.02),    # the walk-in pantry partition + arch and the NE tall unit
+    'walkin_pantry': ((-5.479, 5.50, 1.5), (-5.479, 7.30, 1.5), 24, -0.02),   # from the sink run, through the pantry arch
     'kitchen_arch_from_dining': ((0.15, 0.35, 1.5), (-1.17, 4.0, 1.5), 24, 0.10),
     'passage_arch_from_lounge': ((-0.30, -1.55, 1.5), (-3.6, -1.12, 1.5), 24, 0.04),
 }
 OUT = {'wet_kitchen_a': '01_wet_kitchen', 'wet_kitchen_b': '02_wet_kitchen_b', 'pantry': '03_pantry',
-       'kitchen_arch_from_dining': '04_kitchen_arch_from_dining', 'passage_arch_from_lounge': '05_passage_arch'}
+    'kitchen_arch_from_dining': '04_kitchen_arch_from_dining', 'passage_arch_from_lounge': '05_passage_arch', 'walkin_pantry': '06_walkin_pantry'}
 args = sys.argv[sys.argv.index('--') + 1:] if '--' in sys.argv else sys.argv[1:]
-blend = args[0] if args[0].endswith('.blend') else os.path.join(S, 'out', 'v7.blend'); names = [a for a in args if not a.endswith('.blend')]
+blend = args[0] if args[0].endswith('.blend') else os.path.join(S, 'out', 'v8.blend'); names = [a for a in args if not a.endswith('.blend')]
 bpy.ops.wm.open_mainfile(filepath=blend)
 sc = bpy.context.scene; r = sc.render
 r.engine = 'CYCLES'; sc.cycles.device = 'CPU'; sc.cycles.samples = 64; sc.cycles.use_denoising = True; sc.cycles.denoiser = 'OPENIMAGEDENOISE'
@@ -21,7 +22,7 @@ if os.environ.get('SPP'): sc.cycles.samples = int(os.environ['SPP'])
 import json
 CAMS.update({k: tuple(v) for k, v in json.loads(os.environ.get('CAMS', '{}')).items()}); r.image_settings.file_format = 'JPEG'; r.image_settings.quality = 90
 vs = sc.view_settings
-WB = {'wet_kitchen_a': 4300.0, 'pantry': 4300.0}   # daylight-dominant views; lamp-lit / evening views 3500 K
+WB = {'wet_kitchen_a': 4300.0}   # 06 is lamp-lit (no window): 3500 K   # daylight-dominant views; lamp-lit / evening views 3500 K
 WB_K = 3500.0   # global preview grade (STYLE.md): lamps 2700 K, camera white balance 3500 K on every preview
 cd = bpy.data.cameras.new('v7cam'); cam = bpy.data.objects.new('v7cam', cd); sc.collection.objects.link(cam); sc.camera = cam
 cd.sensor_width = 36; cd.clip_start = 0.05

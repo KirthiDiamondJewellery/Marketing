@@ -62,7 +62,7 @@ TOP0, TOPZ = 0.87, 0.91
 DOOR = 'Door Utility / Drying – Wet Kitchen'; DY = -0.371
 RUNNER = 'Wet Kitchen – cream flatweave runner'; RUNNER_Y = (YT + PY0) / 2
 REMOVE = ['Wet kitchen pantry', 'Wet Kitchen – v7.skirt', 'Wet Kitchen – niche herb pot', 'Wet Kitchen – niche herb plant', 'Wet Kitchen – copper jug',
-          'Wet Kitchen – downlight 0', 'Wet Kitchen – downlight 1', 'Wet Kitchen – brass ceiling cylinder 0', 'Wet Kitchen – brass ceiling cylinder 1',
+          'Wet Kitchen – downlight 0', 'Wet Kitchen – downlight 1', 'Utility door – teak casing',      # v7 brass ceiling cylinders are kept (shared helper)
           'Wet Kitchen – cream flatweave runner', 'Wet Kitchen – linen tea towel']             # v7 towel overhangs the worktop edge (floats)
 PENDANT = 'Wet Kitchen – copper bell pendant'
 RAFTERS = ((5.19, 5.31), (6.04, 6.16)); RFZ = 2.74                 # same section / line as 'Kitchen – rafter' and '.001'
@@ -130,7 +130,10 @@ def _oak_mat(name, axis, tile=0.55, target='#b4936b', sat=0.85):
     face, `tile` metres per image repeat, mean colour pulled to `target`, roughness ~0.4-0.6 from the scan's roughness map"""
     m = bpy.data.materials.get(name)
     if m: return m
-    maps = K._maps('oak_veneer_01'); m, nt, p = K._new(name); L = nt.links.new
+    try: maps = K._maps('oak_veneer_01')
+    except (OSError, ValueError):                                     # scan not downloaded on this machine: procedural honey oak, grain on `axis`
+        return K.wood_material(name, 'wood_oak_light', [], target, tile=tile, rough_mul=0.95, rough_add=0.1, across=(axis == 'X'))
+    m, nt, p = K._new(name); L = nt.links.new
     tc = nt.nodes.new('ShaderNodeTexCoord'); sep = nt.nodes.new('ShaderNodeSeparateXYZ'); L(tc.outputs['Object'], sep.inputs[0])
     along, across = (sep.outputs['X'], sep.outputs['Y']) if axis == 'X' else (sep.outputs['Y'], sep.outputs['X'])
     add = nt.nodes.new('ShaderNodeMath'); add.operation = 'ADD'; L(across, add.inputs[0]); L(sep.outputs['Z'], add.inputs[1])
@@ -241,6 +244,7 @@ def _move_door():
     d = bpy.data.objects.get(DOOR)
     if not d: LOG('v8wp: WARNING door missing'); return
     mw = d.matrix_world.copy(); mw.translation.y += DY; d.matrix_world = mw
+    V7.restyle_utility_door(casing=False)                            # shaker old-teak leaf (in place), brass lever; no casing: 36 mm nib to the sink
     REP['moved'].append('%s (+ lining, leaf, hinges, handle, threshold) dy %.3f -> lining y 5.473..6.307, hinge still north, swings into the Utility' % (DOOR, DY))
 
 def _plaster_lining(M):
@@ -252,9 +256,10 @@ def _plaster_lining(M):
     for v in li.data.vertices:
         p = mw @ v.co
         if p.x > -6.289 or p.x < -6.389: p.x = min(-6.289, max(-6.389, p.x)); v.co = inv @ p; n += 1
+    teak = V7.m_old_teak()
     for i, m in enumerate(li.data.materials):
-        if m and m.name == 'Door teak': li.data.materials[i] = M['wk_paint']
-    REP['modified'].append('%s lining: %d vertices clamped flush to the wall faces, teak -> wall plaster (no architrave)' % (DOOR, n))
+        if m and m.name in ('Door teak', teak.name): li.material_slots[i].link = 'OBJECT'; li.material_slots[i].material = teak
+    REP['modified'].append('%s lining: %d vertices clamped flush to the wall faces, old-teak lining (no architrave: 36 mm nib to the sink apron)' % (DOOR, n))
 
 def _move_runner():
     r = bpy.data.objects.get(RUNNER)
@@ -356,7 +361,9 @@ def build_joinery(M, root):
     for R in (RW, RB, RE):
         a, b_ = R.uopen
         for z in (1.60 - 0.025, 1.90 - 0.025, TB0 - 0.02):
-            _strip(B, R, a + 0.03, b_ - 0.03, 0.026, z)
+            _strip(B, R, a + 0.03, b_ - 0.03, 0.024, z)                                                # channel tight behind the lip
+            fk = 'sage' if z > 2.0 else ('oakx' if R is RB else 'oak')                                   # 30 mm downstand hides the tape
+            _run_box(B, R, fk, a + 0.002, b_ - 0.002, 0.0, 0.014, z - 0.030, z + 0.0005, bevel=0.002, seg=1)   # from any eye height: glow only
             c = R.w((a + b_) / 2, 0.05, z - 0.012)
             li = VB._light(PFX + 'shelf LED %s %.2f' % (R.key, z), 'AREA', c, 1.55 if z < 2.0 else 1.95, sx=b_ - a - 0.08, sy=0.03)     # -30 % (review)
             li.rotation_euler = (0, 0, math.radians(R.yaw())); li.visible_camera = False; li.visible_glossy = False; led_lights.append(li)
@@ -403,12 +410,12 @@ def build_tall_unit(M, root):
     objs = B.flush(root, PFX + 'tall unit', M); REP['created'] += [o.name for o in objs]
 
 def build_skirting(M, root):
-    B = K._Batch(); t = 0.008; hh = 0.10
+    B = K._Batch(); t = 0.012; hh = 0.10                       # 100 x 12 honed tile skirting, 3 mm chamfer (same as v7)
     pieces = [(WX1 - t, WX1, 5.417, 5.792), (WX1 - t, WX1, 6.710, 6.797),                  # E wall either side of the kitchen opening
               (WX0, WX0 + t, 5.417, 5.473), (WX0, WX0 + t, 6.307, PY0 - t),                # W wall either side of the moved Utility door
               (WX0 + t, AR0, PY0 - t, PY0), (AR1, PEX1 + t, PY0 - t, PY0),                 # new partition (stops at the arch)
               (PEX1, PEX1 + t, PY0, 6.797)]                                                # partition return beside the tall unit
-    for x0, x1, y0, y1 in pieces: B.add('skirt', K._box(x0, x1, y0, y1, 0.0, hh, bevel=0.002, seg=1))
+    for x0, x1, y0, y1 in pieces: B.add('skirt', K._box(x0, x1, y0, y1, 0.0, hh, bevel=0.003, seg=1))
     objs = B.flush(root, PFX + 'skirting', M); REP['created'] += [o.name for o in objs]
 
 # ================================================================================================ wet-kitchen cooking wall uppers + ceiling
@@ -433,6 +440,29 @@ def _strip_v7_uppers():
     LOG('v8wp: stripped %d v7 faces (uppers, hood, splash)' % n)
 
 _ROT_YZX = Matrix(((0, 0, 1, 0), (1, 0, 0, 0), (0, 1, 0, 0), (0, 0, 0, 1)))      # local (a, b, c) -> world (x = c, y = a, z = b)
+
+def _integrate_beams():
+    """the v7 beam ceiling (run before this module) puts teak rafters + wall plates in the wet kitchen, sized to the v7 dresser. With the
+    walk-in pantry: drop any rafter over the partition / pantry / NE nook (y > PY0 - 0.06), stop the west plate on the partition face and land
+    the east plate on the NE tall unit. The copper pendant stays on its rafter; the v7 brass cylinders (ceiling, y 5.60) stay.
+    -> True when the beam rafters exist (then this module adds no rafters / spots of its own)"""
+    raf = [o for o in bpy.data.objects if o.type == 'MESH' and o.name.startswith('Wet Kitchen – ceiling rafter')]
+    if not raf: return False
+    for o in raf:
+        lo, hi = C.bounds([o])
+        if (lo.y + hi.y) / 2 > PY0 - 0.06:
+            REP['removed'].append(o.name + ' (over the pantry partition)'); bpy.data.objects.remove(o, do_unlink=True)
+    for nm, ymax in (('Wet Kitchen – ceiling plate west', PY0), ('Wet Kitchen – ceiling plate east', 6.797)):
+        o = bpy.data.objects.get(nm)
+        if not o: continue
+        if o.data.users > 1: o.data = o.data.copy()
+        mw = o.matrix_world; inv = mw.inverted(); lo, hi = C.bounds([o]); n = 0
+        for v in o.data.vertices:
+            p = mw @ v.co
+            if p.y > (lo.y + hi.y) / 2: p.y = ymax - 0.001; v.co = inv @ p; n += 1
+        o.data.update(); REP['modified'].append('%s: north end moved to y %.3f' % (nm, ymax - 0.001))
+    LOG('v8wp: beam ceiling integrated: %d wet-kitchen rafters kept' % len([o for o in bpy.data.objects if o.name.startswith('Wet Kitchen – ceiling rafter')]))
+    return True
 
 def build_wet_uppers(M, root):
     """identical sage wall units both sides of a hood that fills the gap between them, continuous crown, one-piece splash, teak rafters with
@@ -468,9 +498,10 @@ def build_wet_uppers(M, root):
     sp = [(WX0, 0.908), (WX1, 0.908), (WX1, WU0 + 0.01), (HX1, WU0 + 0.01), (HX1, zb0 + 0.01), (HX0, zb0 + 0.01), (HX0, WU0 + 0.01), (WX0, WU0 + 0.01)]
     B.add('terrazzo', K._prism(sp, -(WY0 + 0.015), -(WY0 - 0.002)), _RX(90))
     # teak rafters wall to wall (same section and line as the main Kitchen rafters) + brass cylinder spots on the south one
-    for y0, y1 in RAFTERS: B.add('teak', K._box(WX0, WX1, y0, y1, RFZ, H, bevel=0.004, seg=2))
+    beams = _integrate_beams()                                       # v7_dining_ceiling already framed the wet kitchen: use its rafters
+    for y0, y1 in ([] if beams else RAFTERS): B.add('teak', K._box(WX0, WX1, y0, y1, RFZ, H, bevel=0.004, seg=2))
     lights = []
-    for i, (x, y) in enumerate(SPOTS):
+    for i, (x, y) in enumerate([] if beams else SPOTS):
         B.add('bronze', K._lathe([(0.0, 0.0), (0.042, 0.0), (0.042, 0.10), (0.0, 0.10)], 40), _T(x, y, RFZ - 0.10))          # body
         B.add('bronze', K._box(x - 0.03, x + 0.03, y - 0.03, y + 0.03, RFZ - 0.004, RFZ, bevel=0.001, seg=1))               # mounting plate
         B.add('graphite', K._lathe([(0.0, 0.0), (0.034, 0.0), (0.034, 0.002), (0.0, 0.002)], 32), _T(x, y, RFZ - 0.097))     # dark baffle
@@ -478,7 +509,7 @@ def build_wet_uppers(M, root):
         li = VB._light(PFX + 'rafter spot %d' % i, 'SPOT', (x, y, RFZ - 0.102), 18.0, aim=(x, y, 0.0), size=0.02, spot=55); lights.append(li)
     objs = B.flush(root, PFX + 'wet uppers', M); adopt(root, *lights)
     pd = bpy.data.objects.get(PENDANT)
-    if pd:
+    if pd and not beams:
         dy = RUNNER_Y - pd.matrix_world.translation.y; pd.location.y += dy
         REP['moved'].append('%s to the aisle centre y %.3f (dy %.3f), between the rafters' % (PENDANT, RUNNER_Y, dy))
     REP['created'] += [o.name for o in objs] + [l.name for l in lights]
@@ -493,10 +524,28 @@ def _label(parts, M, R, p, r, z, name):
     c = p + R.face * (r + 0.0026); o = obj_from_bm(name, K._box(-0.019, 0.019, -0.0007, 0.0007, -0.011, 0.011, bevel=0.0005, seg=1), M['bronze'])
     o.matrix_world = _T(c.x, c.y, z) @ _RZ(R.yaw()); parts.append(o)
 
+JAR_N = [0]
 def jar(parts, M, R, u, z, r, h, fill_m, name, label=True, v=None):
-    p = R.w(u, R.d / 2 if v is None else v, 0)
-    V7._jar(parts, PFX + name, p.x, p.y, z, r, h, 0.72, fill_m, M['oak']); PLACED.append((PFX + name, p.x, p.y, z))
-    if label: _label(parts, M, R, Vector((p.x, p.y, 0)), r, z + h * 0.55, PFX + name + ' label')
+    """storage jar, cycling four families so no form repeats in a row (QUALITY_BAR 2): 0 glass + oak lid, 1 glass + antique-brass lid,
+    2 faceted glass + oak lid, 3 cream stoneware canister (opaque, no label); radius / height jittered +-8 %"""
+    p = R.w(u, R.d / 2 if v is None else v, 0); k = JAR_N[0] % 4; JAR_N[0] += 1
+    rnd = random.Random(name); r *= 1 + rnd.uniform(-0.08, 0.04); h *= 1 + rnd.uniform(-0.08, 0.08); nm = PFX + name
+    if k in (0, 1):
+        V7._jar(parts, nm, p.x, p.y, z, r, h, 0.72, fill_m, M['oak'] if k == 0 else M['bronze'])
+    elif k == 2:
+        g = VB.m_clear_glass('V7 jar glass', '#eef3ef', 0.03)
+        o = V7._lathe_obj(nm + ' glass', [(0.0, 0.0), (r, 0.0), (r + 0.002, 0.004), (r + 0.002, h), (r - 0.002, h), (r - 0.002, 0.006), (0.0, 0.006)], g, 10)
+        for pl in o.data.polygons: pl.use_smooth = False
+        o.location = (p.x, p.y, z); parts.append(o)
+        parts.append(C.cyl(nm + ' contents', r - 0.006, h * 0.66, (p.x, p.y, z + 0.006 + h * 0.33), fill_m, segments=10))
+        parts.append(C.cyl(nm + ' lid', r * 0.62, 0.03, (p.x, p.y, z + h + 0.015), M['oak'], segments=24, bevel=0.005))
+    else:
+        cm = decor._m_ceramic('#e6dccb')
+        o = V7._lathe_obj(nm + ' canister', [(0.0, 0.0), (r * 0.92, 0.0), (r, 0.015), (r, h * 0.9), (r * 0.94, h), (r * 0.5, h), (r * 0.5, h + 0.012),
+                                             (r * 0.2, h + 0.02), (r * 0.16, h + 0.035), (0.0, h + 0.037)], cm, 40)
+        o.location = (p.x, p.y, z); parts.append(o); label = False
+    PLACED.append((nm, p.x, p.y, z))
+    if label: _label(parts, M, R, Vector((p.x, p.y, 0)), r + 0.002, z + h * 0.55, nm + ' label')
 
 def bottle(parts, M, R, u, z, r, h, name):
     p = R.w(u, R.d / 2, 0); g = VB.m_clear_glass('V7 jar glass', '#eef3ef', 0.03)
@@ -742,7 +791,7 @@ def check(tol=0.006):
 # ================================================================================================ entry
 def apply(log=print):
     global LOG; LOG = log
-    sc = bpy.context.scene; PLACED.clear()
+    sc = bpy.context.scene; PLACED.clear(); JAR_N[0] = 0
     for k in ('removed', 'moved', 'modified', 'created'): REP[k] = []
     for o in [o for o in bpy.data.objects if o.name.startswith(PFX)]: bpy.data.objects.remove(o, do_unlink=True)
     if not sc.get('v8_walkin_pantry_moved'):
