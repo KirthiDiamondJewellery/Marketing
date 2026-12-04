@@ -505,7 +505,7 @@ def build_wet_uppers(M, root):
     B.add('sage', K._box(WX0, WX1, WY0, yu + 0.02, zc, H + 0.002, bevel=0.004, seg=2))
     B.add('sage', K._box(WX0, WX1, WY0, yu + 0.032, zc + 0.012, zc + 0.04, bevel=0.008, seg=3))
     # hood: profile in (y, z) extruded between the unit ends; flat sides die into the units, front curves back to the door plane at 2.30
-    yb, yf0, zb0 = WY0 + 0.016, WY0 + 0.47, HB + 0.05                # r4: shallower bell (0.47) so it does not lap the uppers in 01
+    yb, yf0, zb0 = WY0 + 0.016, WY0 + 0.42, HB + 0.05                # r5: bell 0.42 deep (70 mm proud of the doors) so it does not lap the uppers in 01
     prof = [(yb, zb0), (yf0, zb0)]
     for i in range(1, 13):
         t = i / 12; e = 0.5 - 0.5 * math.cos(math.pi * t); prof.append((yf0 - (yf0 - yu) * e, zb0 + (2.30 - zb0) * t))
@@ -530,8 +530,8 @@ def build_wet_uppers(M, root):
         B.add('graphite', K._lathe([(0.0, 0.0), (0.034, 0.0), (0.034, 0.002), (0.0, 0.002)], 32), _T(x, y, RFZ - 0.097))     # dark baffle
         B.add('spot', K._lathe([(0.0, 0.0), (0.014, 0.0), (0.014, 0.002), (0.0, 0.002)], 24), _T(x, y, RFZ - 0.096))
         li = VB._light(PFX + 'rafter spot %d' % i, 'SPOT', (x, y, RFZ - 0.102), 18.0, aim=(x, y, 0.0), size=0.02, spot=55); li.visible_camera = False; lights.append(li)
-    for nm, loc, aim, e, sx_, sy_ in (('fill tall-unit wall', (-4.20, 6.10, 2.75), (-4.0, 6.75, 1.2), 22.0, 0.6, 0.3),       # low 2700 K fills (hidden), 30 x 60
-                                       ('fill hood alcove', (-5.03, 5.75, 2.45), (-5.03, 4.90, 1.8), 16.0, 0.6, 0.3)):
+    for nm, loc, aim, e, sx_, sy_ in (('fill tall-unit wall', (-4.20, 6.10, 2.75), (-4.0, 6.75, 1.2), 13.0, 0.6, 0.3),       # low 2700 K fills (hidden), 30 x 60
+                                       ('fill hood alcove', (-5.03, 5.75, 2.45), (-5.03, 4.90, 1.8), 10.0, 0.6, 0.3)):
         li = VB._light(PFX + nm, 'AREA', loc, e, aim=aim, sx=sx_, sy=sy_); li.visible_camera = False; li.visible_glossy = False; lights.append(li)
     objs = B.flush(root, PFX + 'wet uppers', M); adopt(root, *lights)
     pd = bpy.data.objects.get(PENDANT)
@@ -568,12 +568,21 @@ def jar(parts, M, R, u, z, r, h, fill_m, name, label=True, v=None):
     if k == 3:                                                       # labelled enamel tin, indigo / saffron
         tin(parts, M, R, u, z, r, h, M['indigo_en'] if rnd.random() < 0.5 else M['saffron_en'], name)
         _label(parts, M, R, Vector((p.x, p.y, 0)), r + 0.003, z + h * 0.5, nm + ' label'); return
+    if k == 6:                                                       # achar barni: wide-mouth stoneware jar, cloth cap + string tie
+        gl = (M['cream'], decor._m_ceramic('#c48a3c'), decor._m_ceramic('#7a4a3a'))[int(rnd.random() * 3)]
+        o = V7._lathe_obj(nm + ' achar barni', [(0.0, 0.0), (r * 0.75, 0.0), (r, h * 0.35), (r * 0.95, h * 0.8), (r * 0.8, h * 0.92), (r * 0.82, h), (0.0, h)], gl, 40)
+        o.location = (p.x, p.y, z); parts.append(o)
+        cap = V7._lathe_obj(nm + ' cloth cap', [(0.0, 0.0), (r * 0.98, 0.0), (r * 0.96, -0.03), (r * 0.9, -0.035), (r * 0.86, -0.012), (r * 0.6, 0.012), (0.0, 0.018)],
+                            M['print_s'] if rnd.random() < 0.5 else M['print_i'], 32)
+        cap.location = (p.x, p.y, z + h); parts.append(cap)
+        parts.append(C.cyl(nm + ' tie', r * 0.84, 0.004, (p.x, p.y, z + h - 0.018), M['cork'], segments=32))
+        PLACED.append((nm, p.x, p.y, z)); return
     if k == 1 and rnd.random() < 0.6:                                # brass dabba, each its own proportions
         lr = rnd.uniform(0.35, 0.55)
         o = V7._lathe_obj(nm + ' brass dabba', [(0.0, 0.0), (r * 0.95, 0.0), (r, 0.006), (r * rnd.uniform(0.96, 1.04), h * 0.5), (r, h * 0.86), (r * 1.03, h * 0.87),
                                                 (r * 1.03, h), (r * lr, h + 0.006), (r * lr, h + 0.016), (0.0, h + 0.018)], M['bronze'], 48)
     else:                                                            # one-off stoneware: seeded profile (belly, shoulder, neck, lid) + glaze
-        b, sh, nk = rnd.uniform(0.25, 0.6), rnd.uniform(0.7, 0.9), rnd.uniform(0.45, 0.8)
+        b, sh, nk = rnd.uniform(0.3, 0.55), rnd.uniform(0.72, 0.9), rnd.uniform(0.62, 0.88)          # r5: fuller necks, no teardrops
         glz = [M['cream'], M['indigo_glaze'], M['terra'], decor._m_ceramic('#8a8f72'), decor._m_ceramic('#c48a3c'), decor._m_ceramic('#3b2f2a'),
                decor._m_ceramic('#b7c4a8'), M['white'], decor._m_ceramic('#7a4a3a'), decor._m_ceramic('#d9cdb4')]
         gl = glz[int(rnd.random() * len(glz))]
@@ -617,6 +626,16 @@ def teak_crate(parts, M, R, u, z, w, d, h, fill, name, rng):
         for cy in (-d / 2, d / 2): B.add('teak', K._box(cx - 0.012, cx + 0.012, cy - 0.012, cy + 0.012, 0.0, h, bevel=0.002, seg=1))
     for o in B.flush(None, PFX + name, {'teak': teak}):
         o.matrix_world = _T(p.x, p.y, z) @ _RZ(R.yaw()) @ o.matrix_world; parts.append(o)
+    PB = bmesh.new(); rr = 0.034 if fill == 'onion' else 0.032; n = 0                     # produce heaped inside (onions / potatoes)
+    for i in range(int((w - 0.04) / (2 * rr))):
+        for j in range(int((d - 0.04) / (2 * rr))):
+            for layer in range(2):
+                if layer and rng.random() < 0.5: continue
+                q = bmesh.new(); bmesh.ops.create_uvsphere(q, u_segments=12, v_segments=8, radius=rr * rng.uniform(0.85, 1.05))
+                bmesh.ops.scale(q, vec=(1, 1, 0.85 if fill == 'onion' else 0.7), verts=q.verts)
+                bmesh.ops.translate(q, vec=(-w / 2 + 0.02 + rr + i * 2 * rr + layer * rr * 0.6, -d / 2 + 0.02 + rr + j * 2 * rr + layer * rr * 0.5, h - 0.07 + layer * rr * 1.3 + rr), verts=q.verts)
+                me = bpy.data.meshes.new('_t'); q.to_mesh(me); q.free(); PB.from_mesh(me); bpy.data.meshes.remove(me); n += 1
+    po = obj_from_bm(PFX + name + ' ' + fill, PB, M[fill]); smooth(po, 80); po.matrix_world = _T(p.x, p.y, z) @ _RZ(R.yaw()); parts.append(po)
     PLACED.append((PFX + name, p.x, p.y, z))
 
 BOT_N = [0]
@@ -779,7 +798,7 @@ def build_styling(M, root):
     linen(parts, M, RB, -5.28, 1.90, 'B linen', n=3)
     # ---------------- E run (faces west): appliance ledge + spice shelf
     toaster(parts, M, RE, -6.62, TOPZ, 'E toaster')
-    bread_bin(parts, M, RE, -7.24, TOPZ, 'E bread bin')
+    teak_crate(parts, M, RE, -7.20, TOPZ, 0.30, 0.24, 0.16, 'onion', 'E teak crate onions', rng)      # r5: replaces the blank bread bin
     for k, (u, f) in enumerate(((-7.30, 'turmeric'), (-7.20, 'chilli'), (-7.10, 'cumin'), (-6.90, 'tea'), (-6.80, 'masoor'), (-6.70, 'moong'))):
         jar(parts, M, RE, u, 1.41, 0.038, 0.10, g[f], 'E spice jar %d' % k)
     for k, (u, f) in enumerate(((-7.25, 'rice'), (-7.12, 'poha'), (-6.99, 'sugar'))): jar(parts, M, RE, u, 1.60, 0.05, 0.16, g[f], 'E jar 160 %d' % k)
@@ -795,13 +814,13 @@ def build_styling(M, root):
                         colors=['#efe5d0', INDIGO, SAFFRON, '#f3ead6', '#1e2a52', '#c8812a'], seed=23)
     rug.location = ((WX0 + WX1) / 2, RUNNER_Y, 0.0); parts.append(rug)
     # ---------------- wet kitchen side: brass hook rail + linen towels on the partition, east of the arch
-    xr0, xr1, zr = -4.96, -4.69, 1.50; yr = PY0 - 0.035
+    xr0, xr1, zr = -4.92, -4.66, 1.50; yr = PY0 - 0.035                 # r5: >= 150 mm off the pantry arch reveal (x -5.079)
     B = K._Batch(); B.add('bronze', K._sweep([Vector((xr0, yr, zr)), Vector((xr1, yr, zr))], 0.007, 12))
     for x in (xr0 + 0.02, xr1 - 0.02):
         B.add('bronze', K._sweep([Vector((x, PY0 - 0.001, zr)), Vector((x, yr, zr))], 0.005, 10))
         B.add('bronze', K._lathe([(0.0, 0.0), (0.018, 0.0), (0.018, 0.004), (0.0, 0.006)], 20), _T(x, PY0, zr) @ _RX(90))
     tw = B.flush(root, PFX + 'towel rail', M)
-    for k, (xc, m) in enumerate(((-4.885, M['print_s']), (-4.765, M['print_i']))):        # hand-block print tea towels (hero colours)
+    for k, (xc, m) in enumerate(((-4.85, M['print_s']), (-4.73, M['print_i']))):        # hand-block print tea towels (hero colours)
         tb = bmesh.new(); w_, L_ = 0.11, 0.40
         for side, dy in ((1, -0.009), (-1, 0.009)):                                     # folded over the rail: two leaves
             q = K._box(-w_ / 2, w_ / 2, dy - 0.003, dy + 0.003, -L_ * (0.95 if side > 0 else 0.75), -0.004, bevel=0.002, seg=1)

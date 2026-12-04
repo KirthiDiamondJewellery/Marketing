@@ -3,12 +3,12 @@ import bpy, sys, os
 from mathutils import Vector
 S = os.environ.get('V8_WORK', os.path.expanduser('~/w'))   # work dir holding out/v8.blend
 CAMS = {   # (eye, target at the same height -> straight verticals, lens mm, lens shift_y)
-    'wet_kitchen_a': ((-3.12, 6.26, 1.48), (-6.29, 6.12, 1.48), 24, -0.03),   # r3: a touch right + lower, cuts the dark return   # just behind the east opening: floor, skirting and rafters in frame
+    'wet_kitchen_a': ((-3.12, 6.26, 1.48), (-6.29, 6.12, 1.48), 24, 0.0),   # r3: a touch right + lower, cuts the dark return   # just behind the east opening: floor, skirting and rafters in frame
     'wet_kitchen_b': ((-5.03, 6.28, 1.5), (-5.03, 4.80, 1.5), 24, -0.05),
     'pantry':        ((-3.95, 5.55, 1.5), (-5.75, 7.10, 1.5), 24, -0.02),    # the walk-in pantry partition + arch and the NE tall unit
-    'walkin_pantry': ((-5.479, 5.50, 1.5), (-5.479, 7.30, 1.5), 24, 0.045),   # r3: shift up ~5 deg: ceiling scribe + brass globe   # from the sink run, through the pantry arch
+    'walkin_pantry': ((-5.479, 5.50, 1.5), (-5.479, 7.30, 1.5), 24, 0.09),   # r3: shift up ~5 deg: ceiling scribe + brass globe   # from the sink run, through the pantry arch
     'kitchen_arch_from_dining': ((0.15, 0.35, 1.5), (-1.17, 4.0, 1.5), 24, 0.10),
-    'passage_arch_from_lounge': ((-0.80, -1.90, 1.45), (-3.6, -2.15, 1.45), 24, 0.04),   # r4: mandir + sideboard out of frame   # r4: tighter on the arch, mandir + sideboard out
+    'passage_arch_from_lounge': ((0.20, -1.90, 1.45), (-3.6, -2.45, 1.45), 24, 0.02),   # r5: back + south: lamp table + pot whole, mandir out   # r4: mandir + sideboard out of frame   # r4: tighter on the arch, mandir + sideboard out
 }
 OUT = {'wet_kitchen_a': '01_wet_kitchen', 'wet_kitchen_b': '02_wet_kitchen_b', 'pantry': '03_pantry',
     'kitchen_arch_from_dining': '04_kitchen_arch_from_dining', 'passage_arch_from_lounge': '05_passage_arch', 'walkin_pantry': '06_walkin_pantry'}
@@ -24,7 +24,7 @@ CAMS.update({k: tuple(v) for k, v in json.loads(os.environ.get('CAMS', '{}')).it
 vs = sc.view_settings
 WB = {'kitchen_arch_from_dining': 5000.0, 'passage_arch_from_lounge': 5000.0,   # STYLE @380a094: daylight views 5000 K
       'wet_kitchen_a': 3000.0, 'wet_kitchen_b': 3000.0, 'pantry': 3000.0, 'walkin_pantry': 3000.0}   # STYLE @8aff4d0: lamp-lit sage kitchens 3000 K (lower = cooler)
-EXP = {'wet_kitchen_a': 0.4, 'kitchen_arch_from_dining': 0.3, 'passage_arch_from_lounge': 0.3}   # r3: whites to cream (daylight views: STYLE allows up to +0.5 EV)
+EXP = {'kitchen_arch_from_dining': 0.3, 'passage_arch_from_lounge': 0.3}   # r5: 01 back to 0 EV (sage was overexposed)   # r3: whites to cream (daylight views: STYLE allows up to +0.5 EV)
 WB_K = 3500.0   # global preview grade (STYLE.md): lamps 2700 K, camera white balance 3500 K on every preview
 EXP0 = vs.exposure
 cd = bpy.data.cameras.new('v7cam'); cam = bpy.data.objects.new('v7cam', cd); sc.collection.objects.link(cam); sc.camera = cam
@@ -34,7 +34,7 @@ os.makedirs(os.path.join(S, os.environ.get('OUTDIR', 'prev')), exist_ok=True)
 LADDER = [3000.0, 3250.0, 3500.0, 3800.0, 4200.0, 5000.0]
 NEUTRAL = {'wet_kitchen_a': (820, 300), 'wet_kitchen_b': (640, 480), 'pantry': (750, 250), 'walkin_pantry': (640, 320),
            'kitchen_arch_from_dining': (900, 110), 'passage_arch_from_lounge': (300, 400)}
-SAGEPT = {'wet_kitchen_a': (300, 700), 'wet_kitchen_b': (640, 120), 'pantry': (1150, 400), 'walkin_pantry': (418, 500),
+SAGEPT = {'wet_kitchen_a': (300, 740), 'wet_kitchen_b': (640, 120), 'pantry': (1150, 400), 'walkin_pantry': (410, 600),
           'kitchen_arch_from_dining': (1120, 450), 'passage_arch_from_lounge': (640, 500)}
 WORLDPT = {'kitchen_arch_from_dining': ((0.76, 3.946, 2.25), (0.76, 3.946, 1.25)),        # lime arch face (E pier, dining side): upper = neutral, lower = feature
            'passage_arch_from_lounge': ((-3.50, -0.385, 1.30), (-3.50, -1.15, 2.64))}     # N jamb reveal (lime) = neutral, soffit = feature
@@ -43,7 +43,7 @@ def _proj(xyz):
     v = world_to_camera_view(sc, cam, Vector(xyz)); return (int(v.x * r.resolution_x * r.resolution_percentage / 100), int((1 - v.y) * r.resolution_y * r.resolution_percentage / 100))
 import numpy as np, colorsys
 TEAKPT = {'wet_kitchen_a': (550, 420), 'pantry': (60, 300), 'kitchen_arch_from_dining': (700, 240), 'passage_arch_from_lounge': (900, 400)}   # lit teak (STYLE 5db0a49: hue >= 14)
-TEAKMIN = {'wet_kitchen_a': 12.0, 'wet_kitchen_b': 12.0, 'pantry': 12.0, 'walkin_pantry': 12.0}   # STYLE ee9ea2a: sage kitchens, sage band first, teak floor h12
+TEAKMIN = {'wet_kitchen_b': 12.0, 'walkin_pantry': 12.0}   # r5 review: lit utility leaf h >= 14 in 01 / 03   # STYLE ee9ea2a: sage kitchens, sage band first, teak floor h12
 def _hue(px): return colorsys.rgb_to_hsv(*(v / 255 for v in px))[0] * 360
 from PIL import Image
 def _px(path, xy, rx=7):

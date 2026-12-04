@@ -137,7 +137,7 @@ def _mats():
     M['glass'] = mat('V7 black enamel', '#151413', 0.38, Coat_Weight=0.3, Coat_Roughness=0.2)
     M['led'] = mat('V7 LED diffuser 2700K', '#fff1dc', 0.4, Emission_Color='#ffb46b', Emission_Strength=6.0)
     M['skirt'] = bpy.data.materials.get('PBR Floor terra') or mat('V7 terracotta skirting', '#b5653f', 0.7)
-    M['spot'] = mat('V7 hood light lens 2700K', '#f6e6cc', 0.5, Emission_Color='#ffa654', Emission_Strength=1.6)   # warm opal, glows not glares
+    M['spot'] = mat('V7 hood light lens 2700K', '#f6e6cc', 0.5, Emission_Color='#ffa654', Emission_Strength=0.7)   # warm opal, glows not glares
     return M
 
 
@@ -194,11 +194,11 @@ def m_lime():
     m = bpy.data.materials.get('Lime plaster')
     if m: return m
     m, nt, p = VB._new('Lime plaster'); L = nt.links.new; vec = VB._wpos(nt); base = col('#efe9df')
-    cl = _noise(nt, vec, 2.5, 4.0, 0.62, 0.4)                                  # visible trowel clouds, 0.3-0.6 m
-    c = _ramp(nt, cl, [(0.3, tuple(v * 0.96 for v in base)), (0.5, base), (0.7, tuple(min(1, v * 1.04) for v in base))])   # +-4 % albedo
+    cl = _noise(nt, vec, 1.8, 4.0, 0.62, 0.4)                                  # visible trowel clouds, 0.4-0.8 m
+    c = _ramp(nt, cl, [(0.3, tuple(v * 0.955 for v in base)), (0.5, base), (0.7, tuple(min(1, v * 1.045) for v in base))])   # +-4.5 % albedo
     L(c, p.inputs['Base Color'])
     L(_math(nt, 'MULTIPLY_ADD', cl, 0.10, 0.85, clamp=True), p.inputs['Roughness'])            # 0.85-0.95
-    L(_bump(nt, cl, 0.03, 0.004, _bump(nt, _noise(nt, vec, 420.0, 2.0), 0.05, 0.0002)), p.inputs['Normal']); return m
+    L(_bump(nt, cl, 0.035, 0.004, _bump(nt, _noise(nt, vec, 420.0, 2.0), 0.05, 0.0002)), p.inputs['Normal']); return m
 def _trim_stubs(A, Bx, y0, y1, inset=0.004):
     """v8_wallfix (run first) leaves kitchen/dining wall stubs inside the arch wall that poke into the opening (E stub x 0.181..0.781, W stub
     ..-2.769): clamp their vertices back to the jamb lines, 4 mm inside the reveal (clear of the 12 mm arris); the stubs stay, hidden in the wall"""
@@ -226,6 +226,9 @@ def build_kitchen_arch():
     for f in r.data.polygons: f.material_index = 1 if f.normal.x > 0.5 else 0
     for q in (o, r): _link(q, st)
     _trim_stubs(A, Bx, 3.948, 4.128)
+    wash = VB._light('Kitchen arch – dining wash', 'AREA', ((A + Bx) / 2, 3.25, 2.50), 40.0, aim=((A + Bx) / 2, 3.95, 1.7), sx=1.4, sy=0.4)
+    wash.data.use_temperature = True; wash.data.temperature = 2700; wash.data.color = (1, 1, 1)                     # soft 2700 K bounce: warm cream arch face
+    wash.visible_camera = False; wash.visible_glossy = False; _link(wash, st)
     LOG('v7: kitchen arch: opening x', A, '..', Bx, '(%.2f m), spring %.2f, crown %.2f, wall y 3.948..4.128' % (Bx - A, SPR, SPR + RISE))
     return o
 
@@ -606,12 +609,17 @@ def restyle_utility_door(casing=True):
             for u0, u1, zz0, zz1 in ((0, st, z0, z1), (w - st, w, z0, z1), (st, w - st, z1 - st, z1), (st, w - st, z0, z0 + 0.2), (st, w - st, z0 + 0.74, z0 + 0.86)):
                 if ax == 0: boxes.append((lo.x + u0, lo.x + u1, c.y + off - 0.004, c.y + off + 0.004, zz0, zz1))
                 else: boxes.append((c.x + off - 0.004, c.x + off + 0.004, lo.y + u0, lo.y + u1, zz0, zz1))
+        teak_x = K.wood_material('V7 old teak across', 'wood_oak_dark', ['oak_veneer_03', 'oak_veneer_01'], '#735232', tile=0.9, rough_mul=0.95, rough_add=0.15, across=True)
         bm = bmesh.new(); inv = lf.matrix_world.inverted()
-        for b in boxes:
-            bb = K._box(*b, bevel=0.003, seg=1); bb.transform(inv); me = bpy.data.meshes.new('tmp'); bb.to_mesh(me); bb.free(); bm.from_mesh(me); bpy.data.meshes.remove(me)
+        for bi, b in enumerate(boxes):                               # rails (|z| short, long in plan) take the across-grain teak (index 1)
+            rail = (b[5] - b[4]) < 0.25 and bi > 0
+            bb = K._box(*b, bevel=0.003, seg=1); bb.transform(inv)
+            for f in bb.faces: f.material_index = 1 if rail else 0
+            me = bpy.data.meshes.new('tmp'); bb.to_mesh(me); bb.free(); bm.from_mesh(me); bpy.data.meshes.remove(me)
         me = bpy.data.meshes.new(UDOOR + ' shaker leaf'); bm.to_mesh(me); bm.free()
         for pl in me.polygons: pl.use_smooth = False
-        me.materials.append(teak); lf.data = me; lf['v8_shaker'] = 1
+        me.materials.append(teak); me.materials.append(teak_x); lf.data = me; lf['v8_shaker'] = 1
+        for sl in lf.material_slots: sl.link = 'DATA'
         hd = bpy.data.objects.get(un + ' handle')
         if hd:                                                       # spread the lever pair by 2 x 8 mm onto the new frame
             hs = C.bounds([hd]); hw_ = (hs[1] - hs[0])[1 - ax]; f = (hw_ + 0.016) / hw_
@@ -648,6 +656,7 @@ def tidy_neighbours():
         md.location.y += max(0.0, room); LOG('v7: mandir moved north by %.3f (arch return at y -0.283, mandir was at %.3f)' % (room, lo.y))
     _wardrobe87()
     teak = restyle_utility_door(casing=True)
+    _lounge_vignette(teak)
     sk = [C.box('Kitchen arch – teak skirting W', (0.68, 0.012, 0.10), (-3.18, 3.942, 0.05), teak, bevel=0.002),   # dining face, stops at the reveals
           C.box('Kitchen arch – teak skirting E', (0.536, 0.012, 0.10), (0.768, 3.942, 0.05), teak, bevel=0.002)]
     r = VB._root('Kitchen arch – teak skirting', sk); _link(r, _coll('Structure'))
@@ -667,6 +676,27 @@ def tidy_neighbours():
             if m0 and swap.get(m0.name):
                 sl.link = 'OBJECT'; sl.material = swap[m0.name]
         LOG('v7: Utility decor (object-level slots): steel + Fabric white (washer) -> V7 appliance enamel, cab -> Sage paint, stone -> Terrazzo worktop')
+
+def _lounge_vignette(teak):
+    """05 frames the passage arch from the family lounge: the table lamp stands on a ~600 mm old-teak side table with the potted plant on the
+    floor beside it; the passage wall sconce (no 150 mm clearance between the bedroom-1 casing and the arch) is removed - the passage keeps its
+    antique-brass ceiling cylinder"""
+    lamp = bpy.data.objects.get('Family Lounge – Table lamp #128'); pl = bpy.data.objects.get('Family Lounge – Plant #136')
+    tx, ty = -2.88, -2.40                                            # clear of the sofa-back console (x >= -2.64) by 20 mm
+    if lamp:
+        top = 0.60; B = K._Batch()
+        B.add('teak', K._box(tx - 0.22, tx + 0.22, ty - 0.20, ty + 0.20, top - 0.03, top, bevel=0.004, seg=2))
+        B.add('teak', K._box(tx - 0.19, tx + 0.19, ty - 0.17, ty + 0.17, 0.12, 0.14, bevel=0.003, seg=1))            # low shelf
+        for sx in (-1, 1):
+            for sy in (-1, 1): B.add('teak', K._box(tx + sx * 0.19 - 0.02, tx + sx * 0.19 + 0.02, ty + sy * 0.17 - 0.02, ty + sy * 0.17 + 0.02, 0.0, top - 0.03, bevel=0.003, seg=1))
+        r = new_root('Family Lounge – teak side table'); B.flush(r, 'Family Lounge – teak side table', {'teak': teak}); _link(r, _coll('Family Lounge'))
+        mw = lamp.matrix_world.copy(); lo, hi = C.bounds([q for q in C.family(lamp) if q.type == 'MESH'])
+        mw.translation += Vector((tx - (lo.x + hi.x) / 2, ty - (lo.y + hi.y) / 2, top - lo.z)); lamp.matrix_world = mw
+    if pl:
+        mw = pl.matrix_world.copy(); mw.translation.x, mw.translation.y = tx - 0.42, ty + 0.30; pl.matrix_world = mw
+    for n in ('Passage & Linen – Wall sconce #89', 'Lamp 17'):
+        if bpy.data.objects.get(n): _kill(n)
+    LOG('v7: lounge vignette: lamp on a 600 mm teak side table at (%.2f, %.2f), plant on the floor beside it; passage sconce removed' % (tx, ty))
 
 def _wardrobe87():
     """the passage wardrobe the new arch frames: teak inset-shaker door frames, a scribed teak filler + crown to the ceiling, timber plinth"""

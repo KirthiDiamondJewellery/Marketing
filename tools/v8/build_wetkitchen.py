@@ -1,4 +1,4 @@
-"""build the preview chain as it ships: v5 -> v8_wallfix -> v7_kitchen -> v7_dining_ceiling -> v8_walkin_pantry -> v7_main_kitchen (helper Y)
+"""build the preview chain as it ships: v5 -> v8_wallfix -> v7_kitchen -> v7_dining_ceiling -> v8_walkin_pantry -> v7_main_kitchen (helper Y) [v8_diningwall (helper P) after v8_walkin_pantry]
    (python3 build.py v7  = v5 -> v7_kitchen -> v7_dining_ceiling only)
    PREVIEW-ONLY stand-ins for other packages (not in any module; coordinator r2): palm wall -> peacock-teal limewash #0f5a60 (Option B,
    dining + family-lounge west wall and the passage-arch face, lime reveals), cane dining chairs, tan leather lounge sofa + cane lounge armchair hidden."""
@@ -13,35 +13,22 @@ import v7_kitchen, v7_dining_ceiling
 v7_kitchen.apply(); v7_dining_ceiling.apply()
 
 def preview_standins():
-    import common as C
-    teal = C.mat('PREVIEW teal limewash', '#0f5a60', 0.88); C.add_bump(teal, scale=40.0, strength=0.06)
-    w = bpy.data.objects['Walls']; me = w.data
-    for i, m in enumerate(me.materials):
-        if m and m.name == 'Wallpaper palm_dark': me.materials[i] = teal
-    if teal.name not in [m.name for m in me.materials if m]: me.materials.append(teal)
-    ti = [m.name if m else None for m in me.materials].index(teal.name); mw = w.matrix_world; n = 0
-    for p in me.polygons:                                   # dining + family-lounge west wall face (x -3.469, facing +x), one continuous field
-        c = mw @ p.center
-        if p.normal.x > 0.9 and abs(c.x + 3.469) < 0.03 and -5.37 < c.y < 3.95: p.material_index = ti; n += 1
-    for o in bpy.data.objects:
-        if o.type == 'MESH' and o.name.startswith('v8_wallfix') and o.material_slots:
-            for sl in o.material_slots:
-                if sl.material and sl.material.name == 'Wallpaper palm_dark': sl.link = 'OBJECT'; sl.material = teal
-    pa = bpy.data.objects.get('Passage arch wall')
-    if pa:                                                  # arch face on the lounge side teal, reveals + soffit stay lime
-        pa.data.materials.append(teal); k = len(pa.data.materials) - 1
-        for p in pa.data.polygons:
-            if p.normal.x > 0.9: p.material_index = k
+    """PREVIEW ONLY (other packages): hide the cane dining chairs, the tan leather lounge sofa (+ its sofa-back console, books, vase) and the cane lounge armchair; a low 2700 K
+    fill inside the main kitchen so its sage run seen through the arch in 04 lifts out of olive (reported to helper Y)"""
+    import common as C, v5_baths as VB
     hid = []
     for o in bpy.data.objects:
-        if o.parent is None and (o.name.startswith('Dining – Chair') or o.name in ('Family Lounge – Sofa #126', 'Family Lounge – Armchair #133')):
+        if o.parent is None and (o.name.startswith('Dining – Chair') or o.name in ('Family Lounge – Sofa #126', 'Family Lounge – Armchair #133', 'Family Lounge – Console #127', 'Family Lounge – Books #130', 'Family Lounge – Vase #129')):
             for q in C.family(o): q.hide_render = True
             hid.append(o.name)
-    print('PREVIEW stand-ins: teal on %d wall faces + passage-arch face; hidden %s' % (n, hid))
+    li = VB._light('PREVIEW main kitchen fill', 'AREA', (-1.2, 5.6, 2.55), 35.0, aim=(-1.5, 7.2, 1.2), sx=1.2, sy=0.5)
+    li.data.use_temperature = True; li.data.temperature = 2700; li.data.color = (1, 1, 1); li.visible_camera = False; li.visible_glossy = False
+    print('PREVIEW stand-ins: hidden %s; main-kitchen 2700 K fill' % hid)
 
 if full:
     import v8_walkin_pantry; v8_walkin_pantry.apply()
-    import v7_main_kitchen; v7_main_kitchen.apply()          # helper Y (apartment-13c-helper-y f450f79): the main kitchen seen through the arch in 04
+    import v8_diningwall; v8_diningwall.apply()               # helper P (apartment-13c-helper-p a242fa4): teal limewash + reeded teak pilasters (needs the v7 arches)
+    import v7_main_kitchen; v7_main_kitchen.apply()          # helper Y (apartment-13c-helper-y c88109f): the main kitchen seen through the arch in 04
     if os.environ.get('PREVIEW_STANDINS', '1') == '1': preview_standins()
 dst = os.path.join(W, 'out', 'v8.blend' if full else 'v7.blend')
 bpy.ops.wm.save_as_mainfile(filepath=dst, copy=True); print('SAVED', dst)
