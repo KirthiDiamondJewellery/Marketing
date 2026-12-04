@@ -1705,11 +1705,15 @@ def ph_objects(asset):
     if have: return have
     path = os.path.join(PH_DIR, asset, f'{asset}_1k.blend')
     if not os.path.exists(path):
-        import urllib.request
-        info = json.loads(urllib.request.urlopen(f'https://api.polyhaven.com/files/{asset}', timeout=60).read())['blend']['1k']['blend']
-        os.makedirs(os.path.dirname(path), exist_ok=True); urllib.request.urlretrieve(info['url'], path)
-        for rel, inc in info.get('include', {}).items():
-            p = os.path.join(PH_DIR, asset, rel); os.makedirs(os.path.dirname(p), exist_ok=True); urllib.request.urlretrieve(inc['url'], p)
+        import urllib.request                                   # fallback only: the cache ships in scene/mods/ph_cache/
+        def get(url, dst=None):
+            req = urllib.request.Request(url, headers={'User-Agent': 'Mozilla/5.0 (blender-scene-build)'})   # Poly Haven 403s the default UA
+            data = urllib.request.urlopen(req, timeout=60).read()
+            if dst is None: return data
+            os.makedirs(os.path.dirname(dst), exist_ok=True); open(dst, 'wb').write(data)
+        info = json.loads(get(f'https://api.polyhaven.com/files/{asset}'))['blend']['1k']['blend']
+        get(info['url'], path)
+        for rel, inc in info.get('include', {}).items(): get(inc['url'], os.path.join(PH_DIR, asset, rel))
     with bpy.data.libraries.load(path, link=False) as (src, dst): dst.objects = list(src.objects)
     objs = [o for o in dst.objects if o]
     for o in objs:
