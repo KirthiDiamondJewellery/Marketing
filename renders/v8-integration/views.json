@@ -78,5 +78,85 @@
     "pixels": 960
    }
   }
+ },
+ "02_bathroom_2.jpg": {
+  "room": "Bathroom 2",
+  "rect": [
+   -7.869,
+   -1.913,
+   -5.439,
+   -0.383
+  ],
+  "cam": [
+   -7.569,
+   -1.613,
+   1.5
+  ],
+  "yaw_deg": 30.0,
+  "lens": 16.0,
+  "wb": 3000.0,
+  "exposure_ev": 0.1,
+  "grade": {
+   "wb": 3000.0,
+   "ev": 0.0,
+   "test": "lowest warm step",
+   "neutral_source": "plaster walls / ceilings",
+   "neutral_px": 920,
+   "teal_fraction": 0.0,
+   "candidates": {
+    "3000": {
+     "rb": 49.0,
+     "luma": 111.8,
+     "teal_hue": null,
+     "teak_hue": 15.0,
+     "emerald_hue": null
+    },
+    "3250": {
+     "rb": 62.0,
+     "luma": 111.0,
+     "teal_hue": null,
+     "teak_hue": 16.7,
+     "emerald_hue": null
+    },
+    "3500": {
+     "rb": 72.0,
+     "luma": 110.2,
+     "teal_hue": null,
+     "teak_hue": 18.0,
+     "emerald_hue": null
+    },
+    "3800": {
+     "rb": 82.0,
+     "luma": 109.5,
+     "teal_hue": null,
+     "teak_hue": 19.5,
+     "emerald_hue": null
+    },
+    "4200": {
+     "rb": 92.0,
+     "luma": 108.7,
+     "teal_hue": null,
+     "teak_hue": 20.4,
+     "emerald_hue": null
+    },
+    "5000": {
+     "rb": 108.0,
+     "luma": 107.6,
+     "teal_hue": null,
+     "teak_hue": 21.1,
+     "emerald_hue": null
+    }
+   }
+  },
+  "spp": 48,
+  "seconds": 388.8,
+  "samples": {
+   "Door teak": {
+    "target_albedo": "#7a4f2c",
+    "sampled_render": "#734533",
+    "hue_deg": 16.9,
+    "pixels": 960
+   }
+  }
  }
 }
