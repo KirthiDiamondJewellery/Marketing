@@ -70,7 +70,10 @@ def _mean_lum(path):
     px = px.reshape(-1, 4); return float((px[:, :3] @ np.array([0.2126, 0.7152, 0.0722])).mean())
 
 
-def probe_wb(sc, tmp, spp=8, res=(160, 100)):
+SAGE_ROOMS = ('Kitchen', 'Wet Kitchen')       # sage kitchens (the walk-in pantry is inside the Wet Kitchen)
+
+
+def probe_wb(sc, tmp, room='', spp=8, res=(160, 100)):
     """RENDER GRADE (STYLE.md @380a094): which source lights the view? Two tiny renders, daylight only (lamps hidden) and lamps only
     (world strength 0, sun hidden). Daylight-dominant -> WB 5000 K (+ up to 0.5 EV if dim); lamp-dominant -> 3500 K."""
     r = sc.render; c = sc.cycles; keep = (r.resolution_x, r.resolution_y, c.samples, c.use_denoising, r.filepath, r.image_settings.file_format)
@@ -95,7 +98,7 @@ def probe_wb(sc, tmp, spp=8, res=(160, 100)):
     tot = out['day'] + out['lamp']; frac = out['day'] / tot if tot > 0 else 0.0
     if frac >= 0.5:
         wb = 5000.0; ev = round(min(0.5, max(0.0, math.log2(DIM_LUM / max(tot, 1e-6)))), 2)
-    else: wb, ev = 3500.0, 0.0
+    else: wb, ev = (4000.0 if room in SAGE_ROOMS else 3500.0), 0.0       # STYLE @a5ce06d: sage reads olive at 3500 K
     return dict(wb=wb, ev=ev, daylight_fraction=round(frac, 3), lum_day=round(out['day'], 4), lum_lamp=round(out['lamp'], 4))
 
 
@@ -171,7 +174,7 @@ def main():
         cam.location = p; cam.rotation_euler = Euler((math.pi / 2, 0, yaw - math.pi / 2))
         if os.path.exists(os.path.join(a.out, '%02d_%s.jpg' % (i, name.lower().replace(' & ', '_').replace(' / ', '_').replace("'", '').replace(' ', '_')))) and not a.force:
             print(f'[render] {name}: exists, skipped', flush=True); continue
-        g = probe_wb(sc, tempfile.gettempdir()) if a.grade == 'auto' else dict(wb=float(a.grade), ev=0.0)
+        g = probe_wb(sc, tempfile.gettempdir(), room=name) if a.grade == 'auto' else dict(wb=float(a.grade), ev=0.0)
         sc.view_settings.white_balance_temperature = g['wb']; sc.view_settings.exposure = ev0 + g['ev']
         fn = '%02d_%s.jpg' % (i, name.lower().replace(' & ', '_').replace(' / ', '_').replace("'", '').replace(' ', '_'))
         sc.render.filepath = os.path.join(a.out, fn); t = time.time()
