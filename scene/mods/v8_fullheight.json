@@ -1,0 +1,550 @@
+{
+ "module": "v8_fullheight",
+ "rule": "All fittings such as cupboards, wall fittings and kitchen cupboards should be extended to the ceiling",
+ "source": "v5.blend",
+ "removed": [],
+ "moved": [],
+ "created": [
+  {
+   "name": "v8_fullheight Bedroom 2 \u2013 Wardrobe #98 loft carcass",
+   "unit": "Bedroom 2 \u2013 Wardrobe #98"
+  },
+  {
+   "name": "v8_fullheight Bedroom 2 \u2013 Wardrobe #98 loft frieze",
+   "unit": "Bedroom 2 \u2013 Wardrobe #98"
+  },
+  {
+   "name": "v8_fullheight Bedroom 2 \u2013 Wardrobe #98 loft cornice",
+   "unit": "Bedroom 2 \u2013 Wardrobe #98"
+  },
+  {
+   "name": "v8_fullheight Bedroom 2 \u2013 Wardrobe #98 loft door0",
+   "unit": "Bedroom 2 \u2013 Wardrobe #98"
+  },
+  {
+   "name": "v8_fullheight Bedroom 2 \u2013 Wardrobe #98 loft door0 panel",
+   "unit": "Bedroom 2 \u2013 Wardrobe #98"
+  },
+  {
+   "name": "v8_fullheight Bedroom 2 \u2013 Wardrobe #98 loft knob0",
+   "unit": "Bedroom 2 \u2013 Wardrobe #98"
+  },
+  {
+   "name": "v8_fullheight Bedroom 2 \u2013 Wardrobe #98 loft door1",
+   "unit": "Bedroom 2 \u2013 Wardrobe #98"
+  },
+  {
+   "name": "v8_fullheight Bedroom 2 \u2013 Wardrobe #98 loft door1 panel",
+   "unit": "Bedroom 2 \u2013 Wardrobe #98"
+  },
+  {
+   "name": "v8_fullheight Bedroom 2 \u2013 Wardrobe #98 loft knob1",
+   "unit": "Bedroom 2 \u2013 Wardrobe #98"
+  },
+  {
+   "name": "v8_fullheight Bedroom 2 \u2013 Wardrobe #98 loft door2",
+   "unit": "Bedroom 2 \u2013 Wardrobe #98"
+  },
+  {
+   "name": "v8_fullheight Bedroom 2 \u2013 Wardrobe #98 loft door2 panel",
+   "unit": "Bedroom 2 \u2013 Wardrobe #98"
+  },
+  {
+   "name": "v8_fullheight Bedroom 2 \u2013 Wardrobe #98 loft knob2",
+   "unit": "Bedroom 2 \u2013 Wardrobe #98"
+  },
+  {
+   "name": "v8_fullheight Bedroom 2 \u2013 Wardrobe #98 loft door3",
+   "unit": "Bedroom 2 \u2013 Wardrobe #98"
+  },
+  {
+   "name": "v8_fullheight Bedroom 2 \u2013 Wardrobe #98 loft door3 panel",
+   "unit": "Bedroom 2 \u2013 Wardrobe #98"
+  },
+  {
+   "name": "v8_fullheight Bedroom 2 \u2013 Wardrobe #98 loft knob3",
+   "unit": "Bedroom 2 \u2013 Wardrobe #98"
+  },
+  {
+   "name": "v8_fullheight Bedroom 3 \u2013 Wardrobe #143 loft carcass",
+   "unit": "Bedroom 3 \u2013 Wardrobe #143"
+  },
+  {
+   "name": "v8_fullheight Bedroom 3 \u2013 Wardrobe #143 loft frieze",
+   "unit": "Bedroom 3 \u2013 Wardrobe #143"
+  },
+  {
+   "name": "v8_fullheight Bedroom 3 \u2013 Wardrobe #143 loft cornice",
+   "unit": "Bedroom 3 \u2013 Wardrobe #143"
+  },
+  {
+   "name": "v8_fullheight Bedroom 3 \u2013 Wardrobe #143 loft door0",
+   "unit": "Bedroom 3 \u2013 Wardrobe #143"
+  },
+  {
+   "name": "v8_fullheight Bedroom 3 \u2013 Wardrobe #143 loft door0 panel",
+   "unit": "Bedroom 3 \u2013 Wardrobe #143"
+  },
+  {
+   "name": "v8_fullheight Bedroom 3 \u2013 Wardrobe #143 loft knob0",
+   "unit": "Bedroom 3 \u2013 Wardrobe #143"
+  },
+  {
+   "name": "v8_fullheight Bedroom 3 \u2013 Wardrobe #143 loft door1",
+   "unit": "Bedroom 3 \u2013 Wardrobe #143"
+  },
+  {
+   "name": "v8_fullheight Bedroom 3 \u2013 Wardrobe #143 loft door1 panel",
+   "unit": "Bedroom 3 \u2013 Wardrobe #143"
+  },
+  {
+   "name": "v8_fullheight Bedroom 3 \u2013 Wardrobe #143 loft knob1",
+   "unit": "Bedroom 3 \u2013 Wardrobe #143"
+  },
+  {
+   "name": "v8_fullheight Bedroom 3 \u2013 Wardrobe #143 loft door2",
+   "unit": "Bedroom 3 \u2013 Wardrobe #143"
+  },
+  {
+   "name": "v8_fullheight Bedroom 3 \u2013 Wardrobe #143 loft door2 panel",
+   "unit": "Bedroom 3 \u2013 Wardrobe #143"
+  },
+  {
+   "name": "v8_fullheight Bedroom 3 \u2013 Wardrobe #143 loft knob2",
+   "unit": "Bedroom 3 \u2013 Wardrobe #143"
+  },
+  {
+   "name": "v8_fullheight Bedroom 3 \u2013 Wardrobe #143 loft door3",
+   "unit": "Bedroom 3 \u2013 Wardrobe #143"
+  },
+  {
+   "name": "v8_fullheight Bedroom 3 \u2013 Wardrobe #143 loft door3 panel",
+   "unit": "Bedroom 3 \u2013 Wardrobe #143"
+  },
+  {
+   "name": "v8_fullheight Bedroom 3 \u2013 Wardrobe #143 loft knob3",
+   "unit": "Bedroom 3 \u2013 Wardrobe #143"
+  },
+  {
+   "name": "v8_fullheight Master Walk-in \u2013 hanging rails loft side0",
+   "unit": "Master Walk-in \u2013 hanging rails"
+  },
+  {
+   "name": "v8_fullheight Master Walk-in \u2013 hanging rails loft side1",
+   "unit": "Master Walk-in \u2013 hanging rails"
+  },
+  {
+   "name": "v8_fullheight Master Walk-in \u2013 hanging rails loft side2",
+   "unit": "Master Walk-in \u2013 hanging rails"
+  },
+  {
+   "name": "v8_fullheight Master Walk-in \u2013 hanging rails loft top",
+   "unit": "Master Walk-in \u2013 hanging rails"
+  },
+  {
+   "name": "v8_fullheight Master Walk-in \u2013 hanging rails loft door0",
+   "unit": "Master Walk-in \u2013 hanging rails"
+  },
+  {
+   "name": "v8_fullheight Master Walk-in \u2013 hanging rails loft knob0",
+   "unit": "Master Walk-in \u2013 hanging rails"
+  },
+  {
+   "name": "v8_fullheight Master Walk-in \u2013 hanging rails loft door1",
+   "unit": "Master Walk-in \u2013 hanging rails"
+  },
+  {
+   "name": "v8_fullheight Master Walk-in \u2013 hanging rails loft knob1",
+   "unit": "Master Walk-in \u2013 hanging rails"
+  },
+  {
+   "name": "v8_fullheight Master Walk-in \u2013 hanging rails loft door2",
+   "unit": "Master Walk-in \u2013 hanging rails"
+  },
+  {
+   "name": "v8_fullheight Master Walk-in \u2013 hanging rails loft knob2",
+   "unit": "Master Walk-in \u2013 hanging rails"
+  },
+  {
+   "name": "v8_fullheight Master Walk-in \u2013 hanging rails loft door3",
+   "unit": "Master Walk-in \u2013 hanging rails"
+  },
+  {
+   "name": "v8_fullheight Master Walk-in \u2013 hanging rails loft knob3",
+   "unit": "Master Walk-in \u2013 hanging rails"
+  },
+  {
+   "name": "v8_fullheight Master Walk-in \u2013 hanging rails loft scribe",
+   "unit": "Master Walk-in \u2013 hanging rails"
+  },
+  {
+   "name": "v8_fullheight Master Walk-in \u2013 shelves and drawers loft side0",
+   "unit": "Master Walk-in \u2013 shelves and drawers"
+  },
+  {
+   "name": "v8_fullheight Master Walk-in \u2013 shelves and drawers loft side1",
+   "unit": "Master Walk-in \u2013 shelves and drawers"
+  },
+  {
+   "name": "v8_fullheight Master Walk-in \u2013 shelves and drawers loft side2",
+   "unit": "Master Walk-in \u2013 shelves and drawers"
+  },
+  {
+   "name": "v8_fullheight Master Walk-in \u2013 shelves and drawers loft top",
+   "unit": "Master Walk-in \u2013 shelves and drawers"
+  },
+  {
+   "name": "v8_fullheight Master Walk-in \u2013 shelves and drawers loft door0",
+   "unit": "Master Walk-in \u2013 shelves and drawers"
+  },
+  {
+   "name": "v8_fullheight Master Walk-in \u2013 shelves and drawers loft knob0",
+   "unit": "Master Walk-in \u2013 shelves and drawers"
+  },
+  {
+   "name": "v8_fullheight Master Walk-in \u2013 shelves and drawers loft door1",
+   "unit": "Master Walk-in \u2013 shelves and drawers"
+  },
+  {
+   "name": "v8_fullheight Master Walk-in \u2013 shelves and drawers loft knob1",
+   "unit": "Master Walk-in \u2013 shelves and drawers"
+  },
+  {
+   "name": "v8_fullheight Master Walk-in \u2013 shelves and drawers loft door2",
+   "unit": "Master Walk-in \u2013 shelves and drawers"
+  },
+  {
+   "name": "v8_fullheight Master Walk-in \u2013 shelves and drawers loft knob2",
+   "unit": "Master Walk-in \u2013 shelves and drawers"
+  },
+  {
+   "name": "v8_fullheight Master Walk-in \u2013 shelves and drawers loft door3",
+   "unit": "Master Walk-in \u2013 shelves and drawers"
+  },
+  {
+   "name": "v8_fullheight Master Walk-in \u2013 shelves and drawers loft knob3",
+   "unit": "Master Walk-in \u2013 shelves and drawers"
+  },
+  {
+   "name": "v8_fullheight Master Walk-in \u2013 shelves and drawers loft scribe",
+   "unit": "Master Walk-in \u2013 shelves and drawers"
+  },
+  {
+   "name": "v8_fullheight Maid's Room almirah loft",
+   "unit": "Maid's Room almirah"
+  },
+  {
+   "name": "v8_fullheight Maid's Room almirah loft scribe",
+   "unit": "Maid's Room almirah"
+  },
+  {
+   "name": "v8_fullheight Maid's Room almirah loft split0",
+   "unit": "Maid's Room almirah"
+  },
+  {
+   "name": "v8_fullheight Maid's Room almirah loft joint reveal",
+   "unit": "Maid's Room almirah"
+  },
+  {
+   "name": "v8_fullheight Utility / Drying tall unit loft",
+   "unit": "Utility / Drying tall unit"
+  },
+  {
+   "name": "v8_fullheight Utility / Drying tall unit loft scribe",
+   "unit": "Utility / Drying tall unit"
+  }
+ ],
+ "units": [
+  {
+   "unit": "Bedroom 2 \u2013 Wardrobe #98",
+   "kind": "wardrobe/cupboard",
+   "rooms": [
+    "Bedroom 2"
+   ],
+   "old_top": 2.35,
+   "ceiling": 2.903,
+   "ceiling_by": [
+    "Ceilings"
+   ],
+   "beam": false,
+   "new_top": 2.902,
+   "doors": 4,
+   "walls": {
+    "L": null,
+    "R": null,
+    "B": null
+   },
+   "obstructions": [],
+   "created": [
+    "v8_fullheight Bedroom 2 \u2013 Wardrobe #98 loft carcass",
+    "v8_fullheight Bedroom 2 \u2013 Wardrobe #98 loft frieze",
+    "v8_fullheight Bedroom 2 \u2013 Wardrobe #98 loft cornice",
+    "v8_fullheight Bedroom 2 \u2013 Wardrobe #98 loft door0",
+    "v8_fullheight Bedroom 2 \u2013 Wardrobe #98 loft door0 panel",
+    "v8_fullheight Bedroom 2 \u2013 Wardrobe #98 loft knob0",
+    "v8_fullheight Bedroom 2 \u2013 Wardrobe #98 loft door1",
+    "v8_fullheight Bedroom 2 \u2013 Wardrobe #98 loft door1 panel",
+    "v8_fullheight Bedroom 2 \u2013 Wardrobe #98 loft knob1",
+    "v8_fullheight Bedroom 2 \u2013 Wardrobe #98 loft door2",
+    "v8_fullheight Bedroom 2 \u2013 Wardrobe #98 loft door2 panel",
+    "v8_fullheight Bedroom 2 \u2013 Wardrobe #98 loft knob2",
+    "v8_fullheight Bedroom 2 \u2013 Wardrobe #98 loft door3",
+    "v8_fullheight Bedroom 2 \u2013 Wardrobe #98 loft door3 panel",
+    "v8_fullheight Bedroom 2 \u2013 Wardrobe #98 loft knob3"
+   ]
+  },
+  {
+   "unit": "Bedroom 3 \u2013 Wardrobe #143",
+   "kind": "wardrobe/cupboard",
+   "rooms": [
+    "Bedroom 3"
+   ],
+   "old_top": 2.35,
+   "ceiling": 2.909,
+   "ceiling_by": [
+    "Ceilings"
+   ],
+   "beam": false,
+   "new_top": 2.908,
+   "doors": 4,
+   "walls": {
+    "L": null,
+    "R": null,
+    "B": 0.04006203460693217
+   },
+   "obstructions": [],
+   "created": [
+    "v8_fullheight Bedroom 3 \u2013 Wardrobe #143 loft carcass",
+    "v8_fullheight Bedroom 3 \u2013 Wardrobe #143 loft frieze",
+    "v8_fullheight Bedroom 3 \u2013 Wardrobe #143 loft cornice",
+    "v8_fullheight Bedroom 3 \u2013 Wardrobe #143 loft door0",
+    "v8_fullheight Bedroom 3 \u2013 Wardrobe #143 loft door0 panel",
+    "v8_fullheight Bedroom 3 \u2013 Wardrobe #143 loft knob0",
+    "v8_fullheight Bedroom 3 \u2013 Wardrobe #143 loft door1",
+    "v8_fullheight Bedroom 3 \u2013 Wardrobe #143 loft door1 panel",
+    "v8_fullheight Bedroom 3 \u2013 Wardrobe #143 loft knob1",
+    "v8_fullheight Bedroom 3 \u2013 Wardrobe #143 loft door2",
+    "v8_fullheight Bedroom 3 \u2013 Wardrobe #143 loft door2 panel",
+    "v8_fullheight Bedroom 3 \u2013 Wardrobe #143 loft knob2",
+    "v8_fullheight Bedroom 3 \u2013 Wardrobe #143 loft door3",
+    "v8_fullheight Bedroom 3 \u2013 Wardrobe #143 loft door3 panel",
+    "v8_fullheight Bedroom 3 \u2013 Wardrobe #143 loft knob3"
+   ]
+  },
+  {
+   "unit": "Master Walk-in \u2013 hanging rails",
+   "kind": "walk-in open unit",
+   "rooms": [
+    "Master Bedroom"
+   ],
+   "old_top": 2.262,
+   "contents_top": 2.486,
+   "ceiling": 2.903,
+   "ceiling_by": [
+    "Ceilings"
+   ],
+   "beam": false,
+   "new_top": 2.902,
+   "doors": 4,
+   "bays": 2,
+   "walls": {
+    "L": 0.004469955444335937,
+    "R": -0.004000579833984375,
+    "B": -0.0010000820159912112
+   },
+   "obstructions": [],
+   "created": [
+    "v8_fullheight Master Walk-in \u2013 hanging rails loft side0",
+    "v8_fullheight Master Walk-in \u2013 hanging rails loft side1",
+    "v8_fullheight Master Walk-in \u2013 hanging rails loft side2",
+    "v8_fullheight Master Walk-in \u2013 hanging rails loft top",
+    "v8_fullheight Master Walk-in \u2013 hanging rails loft door0",
+    "v8_fullheight Master Walk-in \u2013 hanging rails loft knob0",
+    "v8_fullheight Master Walk-in \u2013 hanging rails loft door1",
+    "v8_fullheight Master Walk-in \u2013 hanging rails loft knob1",
+    "v8_fullheight Master Walk-in \u2013 hanging rails loft door2",
+    "v8_fullheight Master Walk-in \u2013 hanging rails loft knob2",
+    "v8_fullheight Master Walk-in \u2013 hanging rails loft door3",
+    "v8_fullheight Master Walk-in \u2013 hanging rails loft knob3",
+    "v8_fullheight Master Walk-in \u2013 hanging rails loft scribe"
+   ]
+  },
+  {
+   "unit": "Master Walk-in \u2013 shelves and drawers",
+   "kind": "walk-in open unit",
+   "rooms": [
+    "Master Bedroom"
+   ],
+   "old_top": 2.3,
+   "contents_top": 2.3822,
+   "ceiling": 2.903,
+   "ceiling_by": [
+    "Ceilings"
+   ],
+   "beam": false,
+   "new_top": 2.902,
+   "doors": 4,
+   "bays": 2,
+   "walls": {
+    "L": null,
+    "R": null,
+    "B": 0.0009742622375488279
+   },
+   "obstructions": [],
+   "created": [
+    "v8_fullheight Master Walk-in \u2013 shelves and drawers loft side0",
+    "v8_fullheight Master Walk-in \u2013 shelves and drawers loft side1",
+    "v8_fullheight Master Walk-in \u2013 shelves and drawers loft side2",
+    "v8_fullheight Master Walk-in \u2013 shelves and drawers loft top",
+    "v8_fullheight Master Walk-in \u2013 shelves and drawers loft door0",
+    "v8_fullheight Master Walk-in \u2013 shelves and drawers loft knob0",
+    "v8_fullheight Master Walk-in \u2013 shelves and drawers loft door1",
+    "v8_fullheight Master Walk-in \u2013 shelves and drawers loft knob1",
+    "v8_fullheight Master Walk-in \u2013 shelves and drawers loft door2",
+    "v8_fullheight Master Walk-in \u2013 shelves and drawers loft knob2",
+    "v8_fullheight Master Walk-in \u2013 shelves and drawers loft door3",
+    "v8_fullheight Master Walk-in \u2013 shelves and drawers loft knob3",
+    "v8_fullheight Master Walk-in \u2013 shelves and drawers loft scribe"
+   ]
+  },
+  {
+   "unit": "Maid's Room almirah",
+   "source": "Maid's Room \u2013 Decor (loose part, Wood oak light, 0.75 x 0.51 x 2.00 m)",
+   "kind": "slab almirah",
+   "rooms": [
+    "Maid's Room"
+   ],
+   "old_top": 2.0,
+   "ceiling": 2.9,
+   "ceiling_by": [
+    "Ceilings"
+   ],
+   "beam": false,
+   "new_top": 2.899,
+   "doors": 2,
+   "walls": {
+    "L": 0.04129227447509766,
+    "R": null,
+    "B": 0.020000064849811827
+   },
+   "obstructions": [],
+   "created": [
+    "v8_fullheight Maid's Room almirah loft",
+    "v8_fullheight Maid's Room almirah loft scribe",
+    "v8_fullheight Maid's Room almirah loft split0",
+    "v8_fullheight Maid's Room almirah loft joint reveal"
+   ]
+  },
+  {
+   "unit": "Utility / Drying tall unit",
+   "source": "Utility / Drying \u2013 Decor (loose part, Plaster neutral, 0.97 x 0.37 x 2.20 m)",
+   "kind": "tall plain unit",
+   "rooms": [
+    "Utility / Drying"
+   ],
+   "old_top": 2.2,
+   "ceiling": 2.903,
+   "ceiling_by": [
+    "Ceilings"
+   ],
+   "beam": false,
+   "new_top": 2.902,
+   "doors": 0,
+   "walls": {
+    "L": null,
+    "R": 0.020413959503173828,
+    "B": null
+   },
+   "obstructions": [],
+   "created": [
+    "v8_fullheight Utility / Drying tall unit loft",
+    "v8_fullheight Utility / Drying tall unit loft scribe"
+   ]
+  }
+ ],
+ "not_extended": [
+  {
+   "unit": "Bedroom 1 \u2013 Wardrobe #80",
+   "reason": "excluded package / room",
+   "top": 2.35
+  },
+  {
+   "unit": "Floor Passage & Linen",
+   "reason": "excluded package / room",
+   "top": 0.0
+  },
+  {
+   "unit": "Master Walk-in \u2013 shoes",
+   "reason": "low furniture by design",
+   "top": 0.161
+  },
+  {
+   "unit": "Passage & Linen \u2013 Light fixture",
+   "reason": "excluded package / room",
+   "top": 2.895
+  },
+  {
+   "unit": "Passage & Linen \u2013 Rug #88",
+   "reason": "excluded package / room",
+   "top": 0.018
+  },
+  {
+   "unit": "Passage & Linen \u2013 Wall sconce #89",
+   "reason": "excluded package / room",
+   "top": 1.971
+  },
+  {
+   "unit": "Passage & Linen \u2013 Wardrobe #87",
+   "reason": "excluded package / room",
+   "top": 2.6
+  }
+ ],
+ "check": {
+  "all_ok": true,
+  "units": [
+   {
+    "host": "Bedroom 2 \u2013 Wardrobe #98",
+    "top": 2.902,
+    "max_gap_to_ceiling": 0.001,
+    "min_gap": 0.001,
+    "ok": true
+   },
+   {
+    "host": "Bedroom 3 \u2013 Wardrobe #143",
+    "top": 2.908,
+    "max_gap_to_ceiling": 0.001,
+    "min_gap": 0.001,
+    "ok": true
+   },
+   {
+    "host": "Maid's Room \u2013 Decor",
+    "top": 2.899,
+    "max_gap_to_ceiling": 0.001,
+    "min_gap": 0.001,
+    "ok": true
+   },
+   {
+    "host": "Master Walk-in \u2013 hanging rails",
+    "top": 2.902,
+    "max_gap_to_ceiling": 0.001,
+    "min_gap": 0.001,
+    "ok": true
+   },
+   {
+    "host": "Master Walk-in \u2013 shelves and drawers",
+    "top": 2.902,
+    "max_gap_to_ceiling": 0.001,
+    "min_gap": 0.001,
+    "ok": true
+   },
+   {
+    "host": "Utility / Drying \u2013 Decor",
+    "top": 2.902,
+    "max_gap_to_ceiling": 0.001,
+    "min_gap": 0.001,
+    "ok": true
+   }
+  ],
+  "clashes": []
+ }
+}
