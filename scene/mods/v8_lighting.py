@@ -489,14 +489,15 @@ def fix_sconce(log=print, report=None):
 
 
 def fix_fans(log=print, report=None):
-    """ceiling-fan light kits: antique-brass trim ring around the opal, opal glow at 40 %"""
+    """ceiling-fan light kits: antique-brass trim ring around the opal, opal glow at 60 %; the room light that hung just under
+    the glass (and blew it out) now sits inside the opal, which does not cast shadows, so the glass shows only its glow"""
     out = []
     m = bpy.data.materials.get('Fan opal')
     if m is not None and not m.get(TAG + '_dim'):
         for n in m.node_tree.nodes:
-            if n.type == 'BSDF_PRINCIPLED': n.inputs['Emission Strength'].default_value *= 0.4
-            if n.type == 'EMISSION': n.inputs['Strength'].default_value *= 0.4
-        m[TAG + '_dim'] = 1; out.append('Fan opal emission x0.4')
+            if n.type == 'BSDF_PRINCIPLED': n.inputs['Emission Strength'].default_value *= 0.6
+            if n.type == 'EMISSION': n.inputs['Strength'].default_value *= 0.6
+        m[TAG + '_dim'] = 1; out.append('Fan opal emission x0.6')
     bpy.context.view_layer.update()
     for opal in [o for o in bpy.data.objects if o.name.endswith(' – Ceiling fan opal')]:
         name = PREFIX + opal.name.replace(' opal', ' brass trim')
@@ -504,6 +505,11 @@ def fix_fans(log=print, report=None):
         lo, hi = _wbounds([opal]); c = (lo + hi) / 2; r = max(hi.x - lo.x, hi.y - lo.y) / 2
         prof = [(r + 0.0008, hi.z - c.z), (r + 0.007, hi.z - c.z), (r + 0.009, -0.004), (r + 0.006, -0.012), (r + 0.0008, -0.011)]   # bezel just outside the glass
         ring = _lathe(name, prof, antique_brass(), segs=64); ring.location = c
+        room = opal.name.split(' – ')[0]; li = bpy.data.objects.get(f'{room} – Light')
+        if li is not None and li.type == 'LIGHT' and (li.matrix_world.translation - c).length < 0.6:
+            old = tuple(round(v, 3) for v in li.matrix_world.translation); li.parent = None; li.location = c
+            li.data.shadow_soft_size = min(float(li.data.shadow_soft_size), 0.04); opal.visible_shadow = False
+            out.append(dict(name=li.name, old=old, new=tuple(round(v, 3) for v in c), why='inside the fan light-kit opal'))
         (opal.users_collection[0] if opal.users_collection else bpy.context.scene.collection).objects.link(ring)
         out.append(ring.name)
     if out: log('v8_lighting: fan light kits:', out)
