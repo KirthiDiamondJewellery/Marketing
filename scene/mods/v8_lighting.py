@@ -25,7 +25,7 @@ other mods add later are picked up by simply running apply() again):
 Sun and sky (daylight) are untouched; the view transform and white balance (WB 6600) are untouched.
 """
 import bpy, os, re, sys, json, math
-from mathutils import Vector
+from mathutils import Vector, Matrix, Euler
 
 WARM_K = 2700.0
 FLAME_K = 2000.0
@@ -76,7 +76,8 @@ def room_of(p):
 # Per-light overrides (take precedence). 'Foyer – Light' now sits at the lantern bulb with the lantern's cap / canopy
 # not casting shadows, so more of it reaches the walls and ceiling than when it sat above the pendant: 0.8 matches the
 # old room level. (Gains were re-measured after the 3500 K view white balance, which by itself lifts lamp-lit Y.)
-LIGHT_GAIN = {'Foyer – Light': 0.8,
+LIGHT_GAIN = {'Foyer – Light': 0.8, 'Passage & Linen – Light': 1.0 * 1.3,   # + the removed passage sconce's share
+             
               # Bedroom 2: pendant -30 %, bedside + table lamps +30 % (relative to the room gain 0.95) -> layered, not one hot dome
               'Bedroom 2 – Light': 0.665,
               # fan light-kit lights moved inside the opal lose output to the fan housing: x1.5 restores the room level
@@ -264,13 +265,25 @@ def fix_foyer(log=print, report=None):
 BEAM_ROOMS = ('Dining', 'Living', 'Family Lounge', 'Kitchen')     # their fittings belong to the beam package
 # semi-flush profile (radius, z below the ceiling), metres: 100 mm canopy, short neck, shallow spun dish to a 320 mm
 # diameter with a thin 7 mm rolled rim; open underneath, closed by a shallow opal dome -> 75 mm overall drop
-BODY_PROFILE = [(0.0, 0.0), (0.050, 0.0), (0.050, -0.009), (0.046, -0.013), (0.024, -0.015), (0.024, -0.020),
-                (0.060, -0.026), (0.105, -0.038), (0.140, -0.049), (0.157, -0.055), (0.160, -0.059), (0.157, -0.062),
-                (0.148, -0.0615), (0.110, -0.0595), (0.105, -0.0575)]          # 7 mm rolled rim + 45 mm brass gallery ring
-# small opal dome (210 mm) seated in the gallery: from below the fitting reads brass-with-glass, not a white disc
-OPAL_PROFILE = [(0.1065, -0.0590), (0.104, -0.065), (0.092, -0.073), (0.065, -0.079), (0.0, -0.082)]
-FITTING_DROP = 0.082
-LIGHT_IN_FITTING = 0.061      # point light sits inside the opal dome, under the brass gallery -> ceiling lit by bounce, no shadow disc
+# semi-flush (radius, z below the ceiling), metres: 100 mm canopy, short stem, shallow spun brass dish to a 320 mm
+# rolled rim (7 mm thick, 14 mm proud of the glass, 2 mm bevel), then a deep 75 mm opal dome -> 141 mm overall drop
+BODY_PROFILE = [(0.0, 0.0), (0.050, 0.0), (0.050, -0.010), (0.046, -0.014), (0.013, -0.016), (0.012, -0.030),
+                (0.040, -0.034), (0.090, -0.045), (0.135, -0.056), (0.152, -0.061), (0.160, -0.064), (0.160, -0.070),
+                (0.155, -0.073), (0.148, -0.071), (0.146, -0.066)]
+OPAL_PROFILE = [(0.1455, -0.0665), (0.145, -0.085), (0.136, -0.104), (0.116, -0.121), (0.082, -0.134), (0.042, -0.140),
+                (0.0, -0.141)]
+FITTING_DROP = 0.141
+LIGHT_IN_FITTING = 0.100      # sphere light (r 50 mm) in the middle of the opal dome; linked so it does not light the glass
+FITTING_DIMS_MM = dict(diameter=320, overall_drop=141, opal_dome_depth=75, opal_diameter=291, rim_thickness=7, rim_proud_of_glass=14, bevel=2)
+
+
+def _light_exclude(li, objs, cname):
+    """light linking: li does not illuminate objs (they glow from their own emission instead -> no hot core)"""
+    coll = bpy.data.collections.get(cname) or bpy.data.collections.new(cname)
+    for o in objs:
+        if coll.objects.get(o.name) is None: coll.objects.link(o)
+    li.light_linking.receiver_collection = coll
+    for it in coll.collection_objects: it.light_linking.link_state = 'EXCLUDE'
 
 
 def _lathe(name, prof, mat, segs=48):
@@ -299,7 +312,7 @@ def _opal_mat():
     p.inputs['Base Color'].default_value = (0.92, 0.84, 0.70, 1); p.inputs['Roughness'].default_value = 0.5
     for k, v in (('Transmission Weight', 0.08), ('Subsurface Weight', 0.3)):
         if k in p.inputs: p.inputs[k].default_value = v
-    p.inputs['Emission Strength'].default_value = 0.8
+    p.inputs['Emission Strength'].default_value = 1.5
     _blackbody_into(nt, p.inputs['Emission Color'], WARM_K, (1.0, 1.0, 1.0), p.location.x, p.location.y - 300)
     m[TAG] = 'created'
     return m
@@ -336,7 +349,16 @@ def fix_fittings(log=print, report=None):
         if li is not None and li.type == 'LIGHT':
             old = tuple(round(v, 3) for v in li.matrix_world.translation)
             li.parent = None; li.location = (cx, cy, cz - LIGHT_IN_FITTING)
-            li.data.shadow_soft_size = 0.012
+            li.data.shadow_soft_size = 0.05
+            _light_exclude(li, [opal], f'{PREFIX}{room} – not lit by own lamp')
+        up_name = f'{PREFIX}{room} – semi-flush up-glow'
+        if bpy.data.objects.get(up_name) is None:      # soft glow onto the ceiling round the canopy, no shadow crescent
+            ld = bpy.data.lights.new(up_name, 'POINT'); ld.energy = 0.6; ld.shadow_soft_size = 0.14
+            ld.use_temperature = True; ld.temperature = WARM_K; ld.color = (1, 1, 1); ld[TAG] = 'created'
+            up = bpy.data.objects.new(up_name, ld); up.location = (cx, cy, cz - 0.05); coll.objects.link(up)
+            try: up.visible_glossy = False
+            except AttributeError: pass
+            rep['created'].append(up_name)
             try: li.visible_glossy = False
             except AttributeError: pass
             rep['moved'].append(dict(name=li.name, old=old, new=tuple(round(v, 3) for v in li.location), why='inside the new semi-flush fitting'))
@@ -352,39 +374,24 @@ def fix_fittings(log=print, report=None):
 
 
 def antique_brass():
-    """shared 'v8_lighting antique brass': dark, brown, satin brass with noise patina, darker recesses and edge variation"""
+    """shared 'v8_lighting antique brass': metallic 1, satin #957442 base, large low-contrast patina (+-10 % value,
+    roughness 0.32-0.48), no bump and no fine speckle, so it reads as metal with a soft highlight"""
     m = bpy.data.materials.get(PREFIX + 'antique brass')
     if m: return m
     m = bpy.data.materials.new(PREFIX + 'antique brass'); m.use_nodes = True; m[TAG] = 'created'
     nt = m.node_tree; N = nt.nodes; L = nt.links
     p = next(n for n in N if n.type == 'BSDF_PRINCIPLED'); p.inputs['Metallic'].default_value = 1.0
-    tc = N.new('ShaderNodeTexCoord'); tc.location = (-1100, 0)
-    nz = N.new('ShaderNodeTexNoise'); nz.location = (-900, 150); nz.inputs['Scale'].default_value = 160; nz.inputs['Detail'].default_value = 4
+    tc = N.new('ShaderNodeTexCoord'); tc.location = (-1000, 0)
+    nz = N.new('ShaderNodeTexNoise'); nz.location = (-800, 100); nz.inputs['Scale'].default_value = 7.0
+    nz.inputs['Detail'].default_value = 2.0; nz.inputs['Roughness'].default_value = 0.4
     L.new(tc.outputs['Object'], nz.inputs['Vector'])
-    ramp = N.new('ShaderNodeValToRGB'); ramp.location = (-680, 200)
-    e = ramp.color_ramp.elements
-    e[0].position = 0.25; e[0].color = (0.230, 0.145, 0.050, 1)      # light patina   (~#84693e)
-    e[1].position = 0.50; e[1].color = (0.330, 0.205, 0.066, 1)      # satin brass    (~#9c7c48)
-    el = e.new(0.75); el.color = (0.360, 0.228, 0.076, 1)            # worn high spots (~#a2824c)
-    L.new(nz.outputs['Fac'], ramp.inputs['Fac'])
-    ao = N.new('ShaderNodeAmbientOcclusion'); ao.location = (-680, -60); ao.inputs['Distance'].default_value = 0.02; ao.only_local = True
-    mix = N.new('ShaderNodeMix'); mix.data_type = 'RGBA'; mix.blend_type = 'MULTIPLY'; mix.location = (-420, 120)
-    mix.inputs['Factor'].default_value = 1.0
-    L.new(ramp.outputs['Color'], mix.inputs['A'])
-    aor = N.new('ShaderNodeMapRange'); aor.location = (-500, -80)
-    aor.inputs['From Min'].default_value = 0.0; aor.inputs['From Max'].default_value = 1.0
-    aor.inputs['To Min'].default_value = 0.35; aor.inputs['To Max'].default_value = 1.0
-    L.new(ao.outputs['AO'], aor.inputs['Value'])
-    cmb = N.new('ShaderNodeCombineColor'); cmb.location = (-420, -80)
-    for i in range(3): L.new(aor.outputs['Result'], cmb.inputs[i])
-    L.new(cmb.outputs['Color'], mix.inputs['B'])
-    L.new(mix.outputs['Result'], p.inputs['Base Color'])
-    rr = N.new('ShaderNodeMapRange'); rr.location = (-420, -260)
-    rr.inputs['To Min'].default_value = 0.50; rr.inputs['To Max'].default_value = 0.34   # patina rougher, high spots smoother
+    ramp = N.new('ShaderNodeValToRGB'); ramp.location = (-560, 200); e = ramp.color_ramp.elements
+    e[0].position = 0.30; e[0].color = (0.268, 0.160, 0.048, 1)      # #8e6f3e  slightly darker / browner
+    e[1].position = 0.70; e[1].color = (0.330, 0.200, 0.062, 1)      # #9c7b46  satin brass
+    L.new(nz.outputs['Fac'], ramp.inputs['Fac']); L.new(ramp.outputs['Color'], p.inputs['Base Color'])
+    rr = N.new('ShaderNodeMapRange'); rr.location = (-560, -150)
+    rr.inputs['To Min'].default_value = 0.32; rr.inputs['To Max'].default_value = 0.48
     L.new(nz.outputs['Fac'], rr.inputs['Value']); L.new(rr.outputs['Result'], p.inputs['Roughness'])
-    bump = N.new('ShaderNodeBump'); bump.location = (-300, -420); bump.inputs['Strength'].default_value = 0.04
-    bump.inputs['Distance'].default_value = 0.0005
-    L.new(nz.outputs['Fac'], bump.inputs['Height']); L.new(bump.outputs['Normal'], p.inputs['Normal'])
     return m
 
 
@@ -396,39 +403,151 @@ def _box(name, lo, hi, mat):
     return o
 
 
+def _cove_diffuser_mat():
+    m = bpy.data.materials.get(PREFIX + 'cove diffuser')
+    if m: return m
+    m = bpy.data.materials.new(PREFIX + 'cove diffuser'); m.use_nodes = True; m[TAG] = 'created'
+    p = next(n for n in m.node_tree.nodes if n.type == 'BSDF_PRINCIPLED')
+    p.inputs['Base Color'].default_value = (0.90, 0.85, 0.76, 1); p.inputs['Roughness'].default_value = 0.6
+    if 'Transmission Weight' in p.inputs: p.inputs['Transmission Weight'].default_value = 0.6
+    return m
+
+
 def fix_coves(log=print, report=None):
-    """Bath 2 / Bath 3 ceiling wall-washer: the bare LED strip is hidden behind a 90 mm plaster lip and the slot is closed
-    with an opal diffuser, so the wall gets the wash and the eye sees a soft glowing slot, not a hot line"""
+    """Bath 2 / Bath 3 ceiling wall-washer -> a plaster bulkhead: the linear area light runs the full length of the
+    slot (Bath 2's was turned 90 deg, 1.43 m across the room and 30 mm along the wall = a point cone), tilted 15 deg
+    to the wall; an opaque 76 mm lip with a 20 mm return in the ceiling paint hides it; the bare LED strip is hidden
+    from the camera; a translucent (non-emissive) diffuser closes the slot -> soft graze down the brick, no cone"""
     out = []
-    plaster = bpy.data.materials.get('Baths sand plaster') or bpy.data.materials.get('Walls')
+    ceil = bpy.data.materials.get('Ceiling flat white') or bpy.data.materials.get('Baths sand plaster')
     for room in ('Bathroom 2', 'Bathroom 3'):
         led = bpy.data.objects.get(f'{room} – wall washer LED')
         name = f'{PREFIX}{room} – cove lip'
-        if led is None or bpy.data.objects.get(name) is not None or plaster is None: continue
+        if led is None or bpy.data.objects.get(name) is not None or ceil is None: continue
         bpy.context.view_layer.update()
         lo, hi = _wbounds([led]); c = (lo + hi) / 2
         rect = dict(ROOMS)[room]; top = _ceiling_z(c.x, c.y, hi.z)
+        dg = bpy.context.evaluated_depsgraph_get(); sc = bpy.context.scene
         along_y = (hi.y - lo.y) > (hi.x - lo.x)
-        if along_y:          # strip runs along y: wall is the nearer x edge of the room
-            wall = rect[2] if abs(rect[2] - c.x) < abs(rect[0] - c.x) else rect[0]; sgn = 1 if wall > c.x else -1
-            lipx = c.x - sgn * 0.05
-            h, loc, *_ = bpy.context.scene.ray_cast(bpy.context.evaluated_depsgraph_get(), Vector((lipx, c.y, 2.839)), Vector((sgn, 0, 0)), distance=0.3)
-            if h: wall = loc.x - sgn * 0.001                 # stop at the brick / plaster face
-            lip = _box(name, (lipx - 0.006, lo.y - 0.02, 2.81), (lipx + 0.006, hi.y + 0.02, top), plaster)
-            dif = _box(PREFIX + room + ' – cove diffuser', (min(lipx, wall), lo.y - 0.02, 2.836), (max(lipx, wall), hi.y + 0.02, 2.842), _opal_mat())
-        else:
-            wall = rect[3] if abs(rect[3] - c.y) < abs(rect[1] - c.y) else rect[1]; sgn = 1 if wall > c.y else -1
-            lipy = c.y - sgn * 0.05
-            h, loc, *_ = bpy.context.scene.ray_cast(bpy.context.evaluated_depsgraph_get(), Vector((c.x, lipy, 2.839)), Vector((0, sgn, 0)), distance=0.3)
-            if h: wall = loc.y - sgn * 0.001
-            lip = _box(name, (lo.x - 0.02, lipy - 0.006, 2.81), (hi.x + 0.02, lipy + 0.006, top), plaster)
-            dif = _box(PREFIX + room + ' – cove diffuser', (lo.x - 0.02, min(lipy, wall), 2.836), (hi.x + 0.02, max(lipy, wall), 2.842), _opal_mat())
+        ax = 0 if along_y else 1                         # axis across the slot (towards the wall)
+        cc = c[ax]
+        wall = rect[2 + ax] if abs(rect[2 + ax] - cc) < abs(rect[ax] - cc) else rect[ax]; sgn = 1 if wall > cc else -1
+        lipc = cc - sgn * 0.05
+        d = Vector((0, 0, 0)); d[ax] = sgn
+        o0 = Vector((c.x, c.y, 2.839)); o0[ax] = lipc
+        h, loc, *_ = sc.ray_cast(dg, o0, d, distance=0.3)
+        if h: wall = loc[ax] - sgn * 0.001
+        L0, L1 = (lo.y - 0.02, hi.y + 0.02) if along_y else (lo.x - 0.02, hi.x + 0.02)
+        def bx(n, a0, a1, z0, z1, mat):                  # a = across-slot coordinate range
+            if along_y: return _box(n, (a0, L0, z0), (a1, L1, z1), mat)
+            return _box(n, (L0, a0, z0), (L1, a1, z1), mat)
+        lip = bx(name, lipc - 0.006, lipc + 0.006, top - 0.076, top, ceil)
+        ret0, ret1 = sorted((lipc - sgn * 0.006, lipc - sgn * 0.026))
+        ret = bx(PREFIX + room + ' – cove lip return', ret0, ret1, top - 0.076, top - 0.064, ceil)
+        dif = bx(PREFIX + room + ' – cove diffuser', min(lipc, wall), max(lipc, wall), top - 0.064, top - 0.060, _cove_diffuser_mat())
         dif.visible_shadow = False
-        coll = led.users_collection[0] if led.users_collection else bpy.context.scene.collection
-        for o in (lip, dif): coll.objects.link(o); out.append(o.name)
-    if out: log('v8_lighting: bath cove lips + diffusers:', out)
+        try: led.visible_camera = False
+        except AttributeError: pass
+        coll = led.users_collection[0] if led.users_collection else sc.collection
+        for o in (lip, ret, dif): coll.objects.link(o); out.append(o.name)
+        ww = bpy.data.objects.get(f'{room} – wall washer')
+        if ww is not None and ww.type == 'LIGHT' and ww.data.type == 'AREA':
+            ld = ww.data; ld.shape = 'RECTANGLE'; length = (hi - lo)[1 - ax] if True else 0
+            ww.matrix_world = Matrix.Identity(4)
+            # local X along the slot, Y across it; tilt the emitting -Z normal 15 deg towards the wall
+            yaw = math.pi / 2 if along_y else 0.0
+            best = None
+            for tilt in (math.radians(15), -math.radians(15)):
+                R = Euler((tilt, 0, yaw)).to_matrix()
+                nrm = R @ Vector((0, 0, -1))
+                if best is None or nrm[ax] * sgn > best[1]: best = (tilt, nrm[ax] * sgn)
+            pos = Vector((c.x, c.y, top - 0.03)); pos[ax] = (lipc + wall) / 2
+            ww.matrix_world = Matrix.Translation(pos) @ Euler((best[0], 0, yaw)).to_matrix().to_4x4()
+            ld.size = float(length); ld.size_y = 0.02
+            out.append(f'{ww.name}: linear {length:.2f} m x 0.02 m, tilted 15 deg to the wall')
+    if out: log('v8_lighting: bath coves:', out)
     if report is not None: report['coves'] = out
     return out
+
+
+def _linen_mat():
+    m = bpy.data.materials.get(PREFIX + 'pleated linen')
+    if m: return m
+    m = bpy.data.materials.new(PREFIX + 'pleated linen'); m.use_nodes = True; m[TAG] = 'created'
+    nt = m.node_tree; N = nt.nodes; L = nt.links
+    out = next(n for n in N if n.type == 'OUTPUT_MATERIAL'); p = next(n for n in N if n.type == 'BSDF_PRINCIPLED')
+    p.inputs['Base Color'].default_value = (0.80, 0.70, 0.55, 1); p.inputs['Roughness'].default_value = 0.85
+    tr = N.new('ShaderNodeBsdfTranslucent'); tr.inputs['Color'].default_value = (0.85, 0.72, 0.52, 1)
+    mx = N.new('ShaderNodeMixShader'); mx.inputs['Fac'].default_value = 0.45
+    L.new(p.outputs['BSDF'], mx.inputs[1]); L.new(tr.outputs['BSDF'], mx.inputs[2]); L.new(mx.outputs['Shader'], out.inputs['Surface'])
+    return m
+
+
+def fix_lamps(log=print, report=None):
+    """one brass family for every lamp: 'Lamp brass' and the black pendant canopies/cords -> shared antique brass;
+    foyer lantern: lightly frosted glass + a clean 25 mm frosted globe instead of the distorted bulb;
+    Bedroom 2: the cane dome (same piece as the living room) -> a pleated linen drum with an opal bottom disc;
+    bath downlight lenses glow at half strength (read warm, not white)"""
+    rep = dict(recoloured=0, removed=[], created=[])
+    brass = antique_brass()
+    for o in bpy.data.objects:
+        if o.type != 'MESH': continue
+        for sl in o.material_slots:
+            if sl.material and (sl.material.name == 'Lamp brass' or (sl.material.name == 'Lamp black metal' and re.search(r' (canopy|cord)$', o.name))):
+                sl.material = brass; rep['recoloured'] += 1
+    lg = bpy.data.objects.get('Foyer – Pendant lamp #10 glass')
+    if lg is not None and lg.material_slots and lg.material_slots[0].material and not lg.material_slots[0].material.name.startswith(PREFIX):
+        fm = lg.material_slots[0].material.copy(); fm.name = PREFIX + 'lantern frosted glass'; fm[TAG] = 'created'
+        for n in fm.node_tree.nodes:
+            if n.type == 'BSDF_PRINCIPLED': n.inputs['Roughness'].default_value = max(0.22, n.inputs['Roughness'].default_value)
+        lg.material_slots[0].material = fm; rep['created'].append(fm.name)
+    lb = bpy.data.objects.get('Foyer – Pendant lamp #10 bulb'); gname = PREFIX + 'Foyer – lantern globe bulb'
+    if lb is not None and bpy.data.objects.get(gname) is None:
+        blo, bhi = _wbounds([lb]); bc = (blo + bhi) / 2
+        lb.hide_render = True; lb.hide_viewport = True; rep['removed'].append(lb.name + ' (hidden)')
+        gm = bpy.data.materials.get(PREFIX + 'frosted globe') or bpy.data.materials.new(PREFIX + 'frosted globe')
+        gm.use_nodes = True; gm[TAG] = 'created'; p = next(n for n in gm.node_tree.nodes if n.type == 'BSDF_PRINCIPLED')
+        p.inputs['Base Color'].default_value = (0.95, 0.88, 0.75, 1); p.inputs['Roughness'].default_value = 0.6
+        p.inputs['Emission Strength'].default_value = 6.0
+        _blackbody_into(gm.node_tree, p.inputs['Emission Color'], 2400, (1, 1, 1), p.location.x, p.location.y - 300)
+        prof = [(0.0, -0.0125)] + [(0.0125 * math.sin(math.pi * k / 12), -0.0125 * math.cos(math.pi * k / 12)) for k in range(1, 12)] + [(0.0, 0.0125)]
+        g = _lathe(gname, prof, gm, segs=24); g.modifiers.clear(); g.location = bc; g.visible_shadow = False
+        (lb.users_collection[0] if lb.users_collection else bpy.context.scene.collection).objects.link(g)
+        li = bpy.data.objects.get('Foyer – Light')
+        if li is not None and li.type == 'LIGHT': _light_exclude(li, [g], PREFIX + 'lantern globe not lit by own lamp')
+        rep['created'].append(gname)
+    dome = bpy.data.objects.get('Bedroom 2 – Ceiling pendant dome'); dname = PREFIX + 'Bedroom 2 – pleated linen drum'
+    if dome is not None and bpy.data.objects.get(dname) is None:
+        dlo, dhi = _wbounds([dome]); dc = (dlo + dhi) / 2
+        for n in ('Bedroom 2 – Ceiling pendant dome', 'Bedroom 2 – Ceiling pendant rim', 'Bedroom 2 – Ceiling pendant bulb'):
+            o = bpy.data.objects.get(n)
+            if o is not None: o.hide_render = True; o.hide_viewport = True; rep['removed'].append(n + ' (hidden)')
+        R, H, z0 = 0.21, 0.23, dhi.z - 0.005
+        prof = [(R, 0.0), (R, -H)]
+        drum = _lathe(dname, prof, _linen_mat(), segs=144); drum.modifiers.clear()
+        for v in drum.data.vertices:
+            a = math.atan2(v.co.y, v.co.x); k = 1 + 0.025 * math.cos(40 * a); v.co.x *= k; v.co.y *= k
+        sol = drum.modifiers.new('thickness', 'SOLIDIFY'); sol.thickness = 0.002
+        drum.location = Vector((dc.x, dc.y, z0))
+        ringp = [(R + 0.004, 0.002), (R + 0.006, -0.004), (R + 0.004, -0.010), (R - 0.004, -0.010), (R - 0.004, 0.002)]
+        top = _lathe(PREFIX + 'Bedroom 2 – drum top ring', ringp, brass, segs=96); top.location = drum.location
+        bot = _lathe(PREFIX + 'Bedroom 2 – drum bottom ring', ringp, brass, segs=96); bot.location = drum.location - Vector((0, 0, H - 0.008))
+        disc = _lathe(PREFIX + 'Bedroom 2 – drum opal disc', [(R - 0.006, 0.0), (R * 0.6, -0.006), (0.0, -0.008)], _opal_mat(), segs=96)
+        disc.modifiers.clear(); disc.location = drum.location - Vector((0, 0, H - 0.030)); disc.visible_shadow = False
+        coll = dome.users_collection[0] if dome.users_collection else bpy.context.scene.collection
+        for o in (drum, top, bot, disc): coll.objects.link(o); rep['created'].append(o.name)
+        li = bpy.data.objects.get('Bedroom 2 – Light')
+        if li is not None and li.type == 'LIGHT':
+            li.parent = None; li.location = Vector((dc.x, dc.y, z0 - H * 0.45)); li.data.shadow_soft_size = 0.06
+            _light_exclude(li, [disc], PREFIX + 'Bedroom 2 drum disc not lit by own lamp')
+    lens = bpy.data.materials.get('Baths downlight lens')
+    if lens is not None and not lens.get(TAG + '_dim'):
+        for n in lens.node_tree.nodes:
+            if n.type == 'BSDF_PRINCIPLED': n.inputs['Emission Strength'].default_value *= 0.5
+        lens[TAG + '_dim'] = 1
+    log(f'v8_lighting: lamps: {rep["recoloured"]} brass slots, created {rep["created"]}')
+    if report is not None: report['lamps'] = rep
+    return rep
 
 
 def fix_tracks(log=print, report=None):
@@ -459,39 +578,22 @@ def _fluted_shade(name, mat, flutes=16, depth=0.05, segs=96):
 
 
 def fix_sconce(log=print, report=None):
-    """passage wall sconce: faceted white globe -> smooth fluted opal tulip shade, light centred inside it"""
+    """passage wall sconce: it sits 0.22 m from the Bed 1 door opening with its shade in front of the architrave, and the
+    passage has no wall position clear of both bedroom doors and the linen wardrobe (the east end is open) -> the sconce
+    is removed (hidden) with its lamp; the passage semi-flush takes over its share (+30 %)"""
     rep = dict(removed=[], moved=[], created=[])
     root = bpy.data.objects.get('Passage & Linen – Wall sconce #89')
-    glob_ = bpy.data.objects.get('Passage & Linen – Wall sconce #89 globe')
-    name = PREFIX + 'Passage & Linen – sconce shade'
-    if root is None or bpy.data.objects.get(name) is not None or glob_ is None:
-        if report is not None: report['sconce'] = rep
-        return rep
-    bpy.context.view_layer.update()
-    lo, hi = _wbounds([glob_]); c = (lo + hi) / 2
-    cup = bpy.data.objects.get('Passage & Linen – Wall sconce #89 cup')
-    if cup is not None:
-        clo, chi = _wbounds([cup]); c = Vector(((clo.x + chi.x) / 2, (clo.y + chi.y) / 2, chi.z + 0.068))
-    me = glob_.data; rep['removed'].append(glob_.name); bpy.data.objects.remove(glob_, do_unlink=True)
-    if me.users == 0: bpy.data.meshes.remove(me)
-    shade = _fluted_shade(name, _opal_mat()); shade.location = c; shade.visible_shadow = False
-    (root.users_collection[0] if root.users_collection else bpy.context.scene.collection).objects.link(shade)
-    rep['created'].append(shade.name)
-    li = min((o for o in bpy.data.objects if o.type == 'LIGHT' and (o.matrix_world.translation - c).length < 0.35),
-             key=lambda o: (o.matrix_world.translation - c).length, default=None)      # the sconce's own lamp, by position
-    if li is not None and li.type == 'LIGHT':
-        old = tuple(round(v, 3) for v in li.matrix_world.translation)
-        li.parent = None; li.location = c + Vector((0, 0, 0.005)); li.data.shadow_soft_size = 0.02
-        try: li.visible_glossy = False
-        except AttributeError: pass
-        rep['moved'].append(dict(name=li.name, old=old, new=tuple(round(v, 3) for v in li.location), why='centred in the new sconce shade'))
-    bulb = bpy.data.objects.get('Passage & Linen – Wall sconce #89 bulb')     # was sitting on the backplate, glowing
-    if bulb is not None:
-        blo, bhi = _wbounds([bulb]); old = tuple(round(v, 3) for v in (blo + bhi) / 2)
-        mw = bulb.matrix_world.copy(); bulb.parent = None; mw.translation += c - (blo + bhi) / 2 + Vector((0, 0, 0.005)); bulb.matrix_world = mw
-        bulb.visible_shadow = False
-        rep['moved'].append(dict(name=bulb.name, old=old, new=tuple(round(v, 3) for v in c + Vector((0, 0, 0.005))), why='bulb into the shade (was on the backplate)'))
-    log('v8_lighting: passage sconce globe -> fluted opal shade')
+    if root is not None and not root.get(TAG + '_removed'):
+        bpy.context.view_layer.update()
+        fam = _family(root); lo, hi = _wbounds(fam) or (None, None)
+        for o in fam:
+            o.hide_render = True; o.hide_viewport = True; rep['removed'].append(o.name + ' (hidden)')
+        if lo is not None:
+            c = (lo + hi) / 2
+            for o in [o for o in bpy.data.objects if o.type == 'LIGHT' and (o.matrix_world.translation - c).length < 0.35]:
+                rep['removed'].append(o.name); bpy.data.objects.remove(o, do_unlink=True)
+        root[TAG + '_removed'] = 1
+        log('v8_lighting: passage sconce removed (no wall position clear of the doors)')
     if report is not None: report['sconce'] = rep
     return rep
 
@@ -506,6 +608,13 @@ def fix_fans(log=print, report=None):
             if n.type == 'BSDF_PRINCIPLED': n.inputs['Emission Strength'].default_value *= 0.6
             if n.type == 'EMISSION': n.inputs['Strength'].default_value *= 0.6
         m[TAG + '_dim'] = 1; out.append('Fan opal emission x0.6')
+    brass = antique_brass(); teak = bpy.data.materials.get('Beam teak aged') or bpy.data.materials.get('Door teak')
+    for o in bpy.data.objects:
+        mm = re.match(r'.* – Ceiling fan (canopy|downrod|motor|blade\d+)$', o.name)
+        if o.type != 'MESH' or not mm: continue
+        for sl in o.material_slots:
+            if sl.material and sl.material.name == 'Fan matte black':
+                sl.material = teak if (mm.group(1).startswith('blade') and teak) else brass; out.append(o.name)
     bpy.context.view_layer.update()
     for opal in [o for o in bpy.data.objects if o.name.endswith(' – Ceiling fan opal')]:
         name = PREFIX + opal.name.replace(' opal', ' brass trim')
@@ -520,6 +629,14 @@ def fix_fans(log=print, report=None):
             out.append(dict(name=li.name, old=old, new=tuple(round(v, 3) for v in c), why='inside the fan light-kit opal'))
         (opal.users_collection[0] if opal.users_collection else bpy.context.scene.collection).objects.link(ring)
         out.append(ring.name)
+        dome = _lathe(PREFIX + opal.name.replace(' opal', ' opal dome'),
+                      [(r - 0.002, 0.0), (r - 0.006, -0.005), (r * 0.7, -0.012), (r * 0.35, -0.0155), (0.0, -0.016)],
+                      opal.material_slots[0].material, segs=64)
+        dome.modifiers.clear(); dome.location = Vector((c.x, c.y, lo.z)); dome.visible_shadow = False
+        (opal.users_collection[0] if opal.users_collection else bpy.context.scene.collection).objects.link(dome)
+        out.append(dome.name)
+        if li is not None and li.type == 'LIGHT':
+            _light_exclude(li, [opal, dome], PREFIX + room + ' fan glass not lit by own lamp')
     if out: log('v8_lighting: fan light kits:', out)
     if report is not None: report['fans'] = out
     return out
@@ -543,7 +660,7 @@ def fix_grade(log=print, report=None):
 def apply(log=print):
     """runs every step independently: a failure in one step is logged in report['errors'] and never stops the chain"""
     report = {'errors': []}
-    for step in (fix_kitchen, fix_foyer, fix_fittings, fix_sconce, fix_tracks, fix_coves, fix_fans, fix_lights,
+    for step in (fix_kitchen, fix_foyer, fix_fittings, fix_sconce, fix_tracks, fix_coves, fix_fans, fix_lamps, fix_lights,
                  fix_emissives, fix_grade):
         try:
             step(log, report)
