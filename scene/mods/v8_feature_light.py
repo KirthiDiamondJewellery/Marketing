@@ -37,7 +37,7 @@ SPOTS = {
     # Shade >= 0.25 m off the brick, over the sofa end / plant zone (not the slider walkway), roots trailing toward the brick, hung
     # from a beam/rafter if one is over the point at apply time, else from an antique-brass ceiling canopy. Floor lamp #21 stays.
     # The gallery art directly behind the lantern is removed so the brick is plain behind it.
-    'brick':  dict(xy=(3.94, 0.72), face_deg=235.0, z_bot=1.62, snap_rafter=False, fallback='canopy', remove_floor_lamp=False,
+    'brick':  dict(xy=(3.94, 0.80), face_deg=215.0, z_bot=1.62, snap_rafter=False, fallback='canopy', remove_floor_lamp=False,
                    wall_x=BRICK_X, clear_art=True, dome=dict(name='Living – Ceiling pendant', xy=(2.80, 2.15), cord_left=0.06),
                    plant=dict(xy=(4.10, 0.70), top=1.10, replaces='Living – Plant #22'),
                    dim=dict(spots=(), spot_factor=1.0, dome_light='Living – Light', dome_watts=6.0)),

@@ -106,20 +106,20 @@
   "note": "the hang point lies between rafters; the noggin keeps the verified placement and lands both ends on rafters"
  },
  "root_fork_world": [
-  3.847,
-  0.675,
+  3.837,
+  0.79,
   1.55
  ],
  "lantern": {
   "hang_xy": [
    3.94,
-   0.72
+   0.8
   ],
   "plan_px": [
    1445,
-   985
+   977
   ],
-  "face_azimuth_deg": 235.0,
+  "face_azimuth_deg": 215.0,
   "hook_underside_z": 2.769,
   "shade": {
    "width": 0.516,
@@ -127,17 +127,17 @@
    "top_z": 2.36,
    "tip_z": 1.616
   },
-  "lowest_point_z": 1.356,
+  "lowest_point_z": 1.357,
   "highest_point_z": 2.433,
   "overall_bbox": [
    [
-    3.502,
-    0.451,
-    1.356
+    3.569,
+    0.473,
+    1.357
    ],
    [
-    4.207,
-    0.973,
+    4.2,
+    1.063,
     2.433
    ]
   ],
@@ -201,7 +201,7 @@
    [
     "v8_feature_light driftwood branch",
     "v8_feature_light twisted cord",
-    0.21
+    0.37
    ],
    [
     "v8_feature_light shade paper",
@@ -237,32 +237,32 @@
   "clearances": [
    {
     "what": "curtains",
-    "min_m": 0.845,
+    "min_m": 0.871,
     "nearest": "Living – Curtains #26_cloth0"
    },
    {
     "what": "chairs",
-    "min_m": 1.809,
+    "min_m": 1.787,
     "nearest": "v8_cane Lounge chair B (petrol velvet barrel) shell"
    },
    {
     "what": "other lamps / pendants / spots",
-    "min_m": 0.444,
+    "min_m": 0.385,
     "nearest": "Living – gallery spot 1"
    },
    {
     "what": "walls (incl. the brick face)",
-    "min_m": 0.26,
+    "min_m": 0.267,
     "nearest": "Walls"
    },
    {
     "what": "plants",
-    "min_m": 0.444,
+    "min_m": 0.385,
     "nearest": "Living – gallery spot 1"
    },
    {
     "what": "sofa",
-    "min_m": 0.539,
+    "min_m": 0.51,
     "nearest": "v8_living Sofa_cushion0"
    },
    {
@@ -272,45 +272,45 @@
    },
    {
     "what": "beams / ceiling",
-    "min_m": 0.188,
-    "nearest": "Dining – ceiling rafter 09"
+    "min_m": 0.204,
+    "nearest": "Ceilings"
    }
   ],
   "plan_clearances": {
-   "to_brick_wall_x4.467_m": 0.26,
-   "shade_to_brick_m": 0.26,
-   "branch_or_roots_to_brick_m": 0.279,
-   "to Bedroom 1 – Ceiling pendant": 8.915,
-   "to Bedroom 2 – Ceiling pendant": 9.391,
-   "to Bedroom 3 – Ceiling pendant": 3.601,
-   "to Dining – Pendant lamp #38": 4.663,
-   "to Dining – Pendant lamp #39": 4.593,
-   "to Dining – Pendant lamp #40": 4.588,
-   "to Family Lounge – Ceiling fan": 4.95,
-   "to Family Lounge – fan beam block": 5.855,
-   "to Foyer – Pendant lamp #10": 3.856,
-   "to Kitchen – globe pendant": 6.113,
-   "to Kitchen – globe pendant.001": 5.4,
-   "to Living – Ceiling pendant": 1.399,
-   "to Living – gallery fancy_picture_frame_02": 0.56,
-   "to Master Bedroom – Ceiling fan": 8.289,
-   "to Powder Room – glass pendant 0": 8.845,
-   "to Powder Room – glass pendant 1": 8.716,
-   "to v8_wallfix Master Walk-in – brass globe pendant": 10.92
+   "to_brick_wall_x4.467_m": 0.267,
+   "shade_to_brick_m": 0.267,
+   "branch_or_roots_to_brick_m": 0.353,
+   "to Bedroom 1 – Ceiling pendant": 8.982,
+   "to Bedroom 2 – Ceiling pendant": 9.461,
+   "to Bedroom 3 – Ceiling pendant": 3.608,
+   "to Dining – Pendant lamp #38": 4.714,
+   "to Dining – Pendant lamp #39": 4.657,
+   "to Dining – Pendant lamp #40": 4.655,
+   "to Family Lounge – Ceiling fan": 5.017,
+   "to Family Lounge – fan beam block": 5.921,
+   "to Foyer – Pendant lamp #10": 3.791,
+   "to Kitchen – globe pendant": 6.116,
+   "to Kitchen – globe pendant.001": 5.392,
+   "to Living – Ceiling pendant": 1.336,
+   "to Living – gallery fancy_picture_frame_02": 0.481,
+   "to Master Bedroom – Ceiling fan": 8.339,
+   "to Powder Room – glass pendant 0": 8.872,
+   "to Powder Room – glass pendant 1": 8.744,
+   "to v8_wallfix Master Walk-in – brass globe pendant": 10.981
   },
   "lowest_point_over_walkways": {
-   "slider_strip": 2.025,
+   "slider_strip": "nothing over it",
    "dining_living_route": "nothing over it"
   },
   "lantern_bbox": [
    [
-    3.502,
-    0.451,
-    1.356
+    3.569,
+    0.473,
+    1.357
    ],
    [
-    4.207,
-    0.973,
+    4.2,
+    1.063,
     2.705
    ]
   ]

@@ -15,7 +15,7 @@ Plan px → m: x = (px − 1051)/100, y = −(py − 1057)/100.
 | | value |
 |---|---|
 | Corner | SE corner of the living room: the south end of O's 2.2 m cream sofa (it now ends at y 0.712), in front of the exposed-brick east wall (brick face x 4.467) |
-| Hang point | **x 3.940, y 0.720** (plan px 1445, 985). Round 5: 0.08 m south, away from O's gallery. |
+| Hang point | **x 3.940, y 0.800** (plan px 1445, 977). Unchanged in round 5; see Pose for why. |
 | Below it | The sofa's south arm and first seat (0.53 m clear). This is furniture, not a walkway. |
 | To the brick | **Paper 0.27 m off the brick** (rule ≥ 0.25). The roots drape toward it and end **0.12 m** off it. |
 
@@ -51,10 +51,14 @@ The beam ceiling runs E–W rafters (0.10 × 0.14) at about 0.656 m c/c. The han
 ## Pose (round 5)
 
 - **Round 5 changes (review r4 MEDIUMs):**
-  - **Hang point 0.08 m south (y 0.72).** At face 215° that put the shoulder over the slider strip (lowest 1.88 m). The lantern is turned to **azimuth 235°** so the roots splay toward the brick and the strip is clear again (lowest point over it 2.025 m). Further south binds at any rotation (y 0.68 → 1.94 m, y 0.64 → 1.86 m).
+  - **Hang point: tried 0.08 m south, kept at y 0.80.**
+    - **At face 215°:** y 0.72 puts the shoulder over the slider strip (lowest 1.88 m).
+    - **Turned to 235° instead:** the strip is clear (2.025 m), but the driftwood then sits behind the shade from every hero position, and the lantern reads as a plain shade.
+    - **Further south:** binds at any rotation (y 0.68 → 1.94 m, y 0.64 → 1.86 m).
+    - **What I did instead:** the ≥ 60 px gap to the frames comes from the hero camera, now 1.0 m closer and 0.9 m north-west. 01/02 show **69 px** of plain brick between the lantern (shade, branch, roots) and the nearest frame (O's kantha panel). The hang, face 215° and walkway clearance stay as in r4.
   - **Upper limb tip:** the two pale knot discs are gone (no knot bulges on the upper limb). The rounded head is replaced by a splintered end of three irregular prongs. The limb tapers to **≈17 mm** at the tip (radius 8.5 mm) and is turned **≈20° down**.
   - **Roots:** root A has a **7 cm S-curve** with its kink at 72 % (the lower, visible half), plus a small vertical wave so no run is straight. Root B is turned **15° toward the foyer** (splay −10°), so the two separate in 04. Both darken toward the ends (to ×0.62 over the lowest 40 %).
-- **Face (r4, superseded by 235° above):** azimuth 215° (turned 15° from r3), so the upper hook angles toward the room.
+- **Face:** azimuth 215° (turned 15° from r3), so the upper hook angles toward the room.
 - **Upper arm:** the tip is lowered about 0.13 m and brought about 0.15 m toward the room, so it hooks over the collar and shows its length rather than its end. It ends in a split, knobbly tip.
 - **Height:** the whole lantern hangs 0.15 m lower than in r3 (shade tip 1.62 m). Seen from eye height, a branch passing over the shade top otherwise always reads against the wall plate. The geometry leaves no other way to get ≥ 25 px of brick under the plate.
 - **Shoulder:** the branch's south shoulder is pulled in about 0.04 m. It is also turned toward the wall, so nothing hangs over the slider approach.

@@ -14,8 +14,8 @@ os.makedirs(out, exist_ok=True); bpy.ops.wm.open_mainfile(filepath=os.path.abspa
 EYE = 1.5
 EV_STEP = {4200: 0.25, 5000: 0.5}   # STYLE: +EV only on the 4200/5000 steps, only when the view is dim
 V = {   # name: (camera xyz, look-at xy, lens mm, shift_y, mood). Level cameras (straight verticals), framing by lens shift.
-    '01_hero':    ((1.90, 1.25, 1.85), (6.736, -0.020), 28, 0.0, 'evening'),  # r5: closer and left: >= 60 px of brick to every frame, plate gap 31 px   # frontal from the dining edge: shade on plain brick, >=25 px under the wall plate
-    '02_day':     ((1.90, 1.25, 1.85), (6.736, -0.020), 28, 0.0, 'day'),
+    '01_hero':    ((1.90, 1.65, 1.85), (6.509, -0.288), 28, 0.0, 'evening'),  # r5: closer and left: 69 px of brick to the nearest frame, plate gap 38 px   # frontal from the dining edge: shade on plain brick, >=25 px under the wall plate
+    '02_day':     ((1.90, 1.65, 1.85), (6.509, -0.288), 28, 0.0, 'day'),
     '03_detail':  ((0.60, 0.75, 1.62), (5.60, 0.75), 45, 0.15, 'evening'),   # frontal: plain brick behind, >=25 px under the wall plate, no art overlap
     '04_context': ((0.90, 3.00, EYE), (4.550, -0.417), 35, 0.05, 'evening'),   # r5: the whole shade against brick (curtain 44 px right), dome cut by the top edge (0.77x shade, 285 px clear)
 }
