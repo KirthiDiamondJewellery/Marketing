@@ -76,11 +76,13 @@ def room_of(p):
 # Per-light overrides (take precedence). 'Foyer – Light' now sits at the lantern bulb with the lantern's cap / canopy
 # not casting shadows, so more of it reaches the walls and ceiling than when it sat above the pendant: 0.8 matches the
 # old room level. (Gains were re-measured after the 3500 K view white balance, which by itself lifts lamp-lit Y.)
-LIGHT_GAIN = {'Foyer – Light': 0.8,
+LIGHT_GAIN = {'Foyer – Light': 0.55,
               # Bedroom 2: pendant -30 %, bedside + table lamps +30 % (relative to the room gain 0.95) -> layered, not one hot dome
               'Bedroom 2 – Light': 0.665,
               # fan light-kit lights moved inside the opal lose output to the fan housing: x1.5 restores the room level
-              'Master Bedroom – Light': 1.5, 'Family Lounge – Light': 0.84 * 1.5}
+              # the master fan light-kit lamp is moved inside the fan housing by this module and loses ~18 % to it: x1.6
+              # (applied even when another package already set its colour, because the move is ours; logged)
+              'Master Bedroom – Light': 1.6}
 
 
 # lamp layer (every non-ceiling light in the room, found by position, not by build-order name): Bedroom 2 +30 %
@@ -123,8 +125,11 @@ def fix_lights(log=print, report=None):
         g = gain_for(room, o.name)
         pre = bool(getattr(ld, 'use_temperature', False)) and 1800 <= float(getattr(ld, 'temperature', 0)) <= 3000
         if pre:        # another package (e.g. v8_linen) already set a warm blackbody: keep its colour and energy, log it
-            k = float(ld.temperature); g = 1.0
-            log(f'v8_lighting: {o.name}: already {k:.0f} K blackbody (set upstream) -> colour and energy kept')
+            k = float(ld.temperature)
+            if o.name in LIGHT_GAIN:
+                log(f'v8_lighting: {o.name}: already {k:.0f} K upstream; colour kept, energy x{g} (this module moved it)')
+            else:
+                g = 1.0; log(f'v8_lighting: {o.name}: already {k:.0f} K blackbody (set upstream) -> colour and energy kept')
         old = dict(energy=float(ld.energy), color=[round(float(c), 4) for c in ld.color],
                    use_temperature=bool(getattr(ld, 'use_temperature', False)), temperature=float(getattr(ld, 'temperature', 6500.0)))
         ld['v8_lighting_orig'] = json.dumps(old)
