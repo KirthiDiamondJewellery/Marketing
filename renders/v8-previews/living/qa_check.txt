@@ -1,19 +1,19 @@
 ### v5 + v7_dining_ceiling + v8_living
 == bounds / support
-v8_living Sofa                                       x 3.442..4.440  y 0.718..2.959  z 0.0000..0.929
-v8_living Antique sandook (carved teak chest)        x 2.480..3.083  y 1.330..2.370  z 0.0009..0.422
+v8_living Sofa                                       x 3.442..4.440  y 0.732..2.959  z 0.0000..0.928
+v8_living Antique sandook (carved teak chest)        x 2.480..3.083  y 1.330..2.370  z 0.0009..0.426
 v8_living Lounge chair (teak + cane)                 x 1.340..2.577  y 0.530..1.787  z 0.0000..1.029
 v8_living Pouf drum madder velvet                    x 2.544..3.056  y 2.384..2.896  z 0.0040..0.406
-v8_living Pouf round teal velvet                     x 2.632..3.088  y 0.752..1.208  z 0.0000..0.375
-v8_living Art kalamkari tree of life                 x 4.431..4.461  y 1.300..1.660  z 1.1200..1.620
-v8_living Art block-print kantha panel               x 4.431..4.460  y 1.300..1.660  z 1.6850..2.004
-v8_living Arched antique mirror                      x 4.425..4.459  y 2.548..3.008  z 1.1200..1.860
+v8_living Pouf round teal velvet                     x 2.631..3.089  y 0.751..1.209  z 0.0000..0.356
+v8_living Art kalamkari tree of life                 x 4.429..4.461  y 1.180..1.540  z 1.1200..1.620
+v8_living Art block-print kantha panel               x 4.431..4.460  y 1.180..1.540  z 1.6850..2.004
+v8_living Arched antique mirror                      x 4.425..4.459  y 2.428..2.888  z 1.1200..2.005
 Living – Urli #17                                    x 2.629..2.931  y 1.699..2.001  z 0.4205..0.507
 Living – Round table #19                             x 1.097..1.522  y 1.388..1.812  z 0.0000..0.550
 Living – Table lamp #20                              x 1.132..1.488  y 1.422..1.778  z 0.5505..1.071
 Living – Rug #11                                     x 1.843..3.837  y 0.525..3.215  z 0.0040..0.018
 Living – Armchair #13                                x 1.440..2.379  y 2.051..2.962  z 0.0000..0.758
-Living – Ceiling pendant                             x 2.416..3.094  y 1.023..1.701  z 2.0131..2.632
+Living – Ceiling pendant                             x 2.416..3.094  y 1.511..2.189  z 2.0131..2.632
 Foyer – Plant #9                                     x 2.901..3.199  y 4.010..4.330  z 0.0000..0.683
 == intersections (mine vs walls/openings/other furniture/mine)
 == floating (bottom vs floor 0 or the surface directly below)
@@ -48,18 +48,18 @@ RESULT PASS
 
 ### + v8_cane (helper V, chained for the previews)
 == bounds / support
-v8_living Sofa                                       x 3.442..4.440  y 0.718..2.959  z 0.0000..0.929
-v8_living Antique sandook (carved teak chest)        x 2.480..3.083  y 1.330..2.370  z 0.0009..0.422
+v8_living Sofa                                       x 3.442..4.440  y 0.732..2.959  z 0.0000..0.928
+v8_living Antique sandook (carved teak chest)        x 2.480..3.083  y 1.330..2.370  z 0.0009..0.426
 v8_living Pouf drum madder velvet                    x 2.544..3.056  y 2.384..2.896  z 0.0040..0.406
-v8_living Pouf round teal velvet                     x 2.632..3.088  y 0.752..1.208  z 0.0000..0.375
-v8_living Art kalamkari tree of life                 x 4.431..4.461  y 1.300..1.660  z 1.1200..1.620
-v8_living Art block-print kantha panel               x 4.431..4.460  y 1.300..1.660  z 1.6850..2.004
-v8_living Arched antique mirror                      x 4.425..4.459  y 2.548..3.008  z 1.1200..1.860
+v8_living Pouf round teal velvet                     x 2.631..3.089  y 0.751..1.209  z 0.0000..0.356
+v8_living Art kalamkari tree of life                 x 4.429..4.461  y 1.180..1.540  z 1.1200..1.620
+v8_living Art block-print kantha panel               x 4.431..4.460  y 1.180..1.540  z 1.6850..2.004
+v8_living Arched antique mirror                      x 4.425..4.459  y 2.428..2.888  z 1.1200..2.005
 Living – Urli #17                                    x 2.629..2.931  y 1.699..2.001  z 0.4205..0.507
 Living – Round table #19                             x 1.097..1.522  y 1.388..1.812  z 0.0000..0.550
 Living – Table lamp #20                              x 1.132..1.488  y 1.422..1.778  z 0.5505..1.071
 Living – Rug #11                                     x 1.843..3.837  y 0.525..3.215  z 0.0040..0.018
-Living – Ceiling pendant                             x 2.416..3.094  y 1.023..1.701  z 2.0131..2.632
+Living – Ceiling pendant                             x 2.416..3.094  y 1.511..2.189  z 2.0131..2.632
 Foyer – Plant #9                                     x 2.901..3.199  y 4.010..4.330  z 0.0000..0.683
 == intersections (mine vs walls/openings/other furniture/mine)
 == floating (bottom vs floor 0 or the surface directly below)

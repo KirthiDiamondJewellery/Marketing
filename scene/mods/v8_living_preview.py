@@ -6,13 +6,13 @@ a = sys.argv[1:]; blend, out = a[0], a[1]; spp = int(a[2]) if len(a) > 2 else 64
 os.makedirs(out, exist_ok=True); bpy.ops.wm.open_mainfile(filepath=os.path.abspath(blend)); sc = bpy.context.scene
 V = {   # name: (camera xy, look-at xy, lens mm, shift_y). Eye height 1.5 m, level camera (straight verticals), framing by lens shift.
     'top':          ((2.76, 1.76), (2.76, 1.7601), 'ORTHO', 0.0),
-    'from_foyer':   ((2.25, 4.75), (3.20, 1.20), 24, -0.16),
-    'from_dining':  ((-0.45, 3.80), (4.00, 1.95), 28, 0.0),
+    'from_foyer':   ((2.30, 5.25), (3.25, 1.20), 24, -0.12),
+    'from_dining':  ((-1.00, 3.35), (4.00, 1.70), 24, -0.14),
     'sofa':         ((1.45, 1.55), (4.30, 1.85), 26, -0.10),
     'antique_chest':((1.55, 3.80), (3.00, 1.70), 28, -0.30),
-    'lounge_chair': ((3.25, 2.80), (1.45, 1.15), 26, -0.10),
+    'lounge_chair': ((3.38, 3.30), (1.50, 1.05), 20, -0.10),
     'slider_plant': ((2.15, 3.75), (3.80, -0.40), 24, 0.02),
-    'door_lamp':    ((1.45, 1.35), (4.45, 3.45), 26, -0.12),
+    'door_lamp':    ((1.45, 1.35), (4.45, 3.45), 24, -0.24),
 }
 EYE = 1.5
 c = sc.cycles; sc.render.engine = 'CYCLES'; c.device = 'CPU'; c.samples = spp; c.use_adaptive_sampling = True; c.adaptive_threshold = 0.02
@@ -21,6 +21,9 @@ try: c.denoiser = 'OPENIMAGEDENOISE'
 except Exception: pass
 c.max_bounces = 8; c.diffuse_bounces = 4; c.glossy_bounces = 4; c.transparent_max_bounces = 12; c.sample_clamp_indirect = 0; c.sample_clamp_direct = 0
 sc.render.resolution_x, sc.render.resolution_y, sc.render.resolution_percentage = 1280, 800, 100
+# global render grade (STYLE.md @0db415c): camera white balance 3500 K, lamps stay 2700 K blackbody
+sc.view_settings.use_white_balance = True
+sc.view_settings.white_balance_temperature = 3500
 sc.render.image_settings.file_format = 'JPEG'; sc.render.image_settings.quality = 90; sc.render.use_persistent_data = True
 ceil = bpy.data.objects.get('Ceilings')
 if ceil: ceil.hide_render = False

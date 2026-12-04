@@ -234,19 +234,20 @@ def _mat_teak_antique():
     nt = m.node_tree; p = _principled(m); N = nt.nodes.new; L = nt.links.new
     tc = N('ShaderNodeTexCoord')
     src = p.inputs['Base Color'].links[0].from_socket if p.inputs['Base Color'].links else None
-    g = N('ShaderNodeMapRange'); g.inputs['From Min'].default_value = 0.15; g.inputs['From Max'].default_value = 0.65; g.inputs['To Min'].default_value = 0.72; g.inputs['To Max'].default_value = 1.18
+    g = N('ShaderNodeMapRange'); g.inputs['From Min'].default_value = 0.15; g.inputs['From Max'].default_value = 0.65; g.inputs['To Min'].default_value = 0.62; g.inputs['To Max'].default_value = 1.30
     if src is not None:
         bw = N('ShaderNodeRGBToBW'); L(src, bw.inputs['Color']); L(bw.outputs[0], g.inputs['Value'])
     else: g.inputs['Value'].default_value = 0.4
     at = N('ShaderNodeAttribute'); at.attribute_name = 'v8_board'; ab = N('ShaderNodeMapRange'); ab.inputs['To Min'].default_value = 0.95; ab.inputs['To Max'].default_value = 1.05; L(at.outputs['Fac'], ab.inputs['Value'])
     ao = N('ShaderNodeAmbientOcclusion'); ao.inputs['Distance'].default_value = 0.03; ao.samples = 8
-    ag = N('ShaderNodeMapRange'); ag.inputs['To Min'].default_value = 0.38; ag.inputs['To Max'].default_value = 1.0; L(ao.outputs['AO'], ag.inputs['Value'])
+    ag = N('ShaderNodeMapRange'); ag.inputs['To Min'].default_value = 0.6; ag.inputs['To Max'].default_value = 1.0; L(ao.outputs['AO'], ag.inputs['Value'])
+    gm_ = N('ShaderNodeNewGeometry'); ew = N('ShaderNodeMapRange'); ew.inputs['From Min'].default_value = 0.5; ew.inputs['From Max'].default_value = 0.6; ew.inputs['To Min'].default_value = 1.0; ew.inputs['To Max'].default_value = 1.25; L(gm_.outputs['Pointiness'], ew.inputs['Value'])
     nz = N('ShaderNodeTexNoise'); nz.inputs['Scale'].default_value = 6.0; nz.inputs['Detail'].default_value = 3.0; L(tc.outputs['Object'], nz.inputs['Vector'])
     pt = N('ShaderNodeMapRange'); pt.inputs['To Min'].default_value = 0.88; pt.inputs['To Max'].default_value = 1.06; L(nz.outputs['Fac'], pt.inputs['Value'])
     f = g.outputs[0]
-    for s in (ab.outputs[0], ag.outputs[0], pt.outputs[0]):
+    for s in (ab.outputs[0], ag.outputs[0], pt.outputs[0], ew.outputs[0]):
         mm = N('ShaderNodeMath'); mm.operation = 'MULTIPLY'; L(f, mm.inputs[0]); L(s, mm.inputs[1]); f = mm.outputs[0]
-    vm = N('ShaderNodeVectorMath'); vm.operation = 'SCALE'; vm.inputs[0].default_value = _srgb2lin('#57453a'); L(f, vm.inputs['Scale']); L(vm.outputs['Vector'], p.inputs['Base Color'])
+    vm = N('ShaderNodeVectorMath'); vm.operation = 'SCALE'; vm.inputs[0].default_value = _srgb2lin('#74492a'); L(f, vm.inputs['Scale']); L(vm.outputs['Vector'], p.inputs['Base Color'])
     rn = N('ShaderNodeTexNoise'); rn.inputs['Scale'].default_value = 11.0; rn.inputs['Detail'].default_value = 4.0; L(tc.outputs['Object'], rn.inputs['Vector'])
     rr = N('ShaderNodeMapRange'); rr.inputs['To Min'].default_value = 0.52; rr.inputs['To Max'].default_value = 0.64; L(rn.outputs['Fac'], rr.inputs['Value']); L(rr.outputs[0], p.inputs['Roughness'])
     try: p.inputs['Coat Weight'].default_value = 0.0; p.inputs['Specular IOR Level'].default_value = 0.28
@@ -492,14 +493,17 @@ def build_sofa(center, rotz, width=2.35, depth=1.0, arm_k=0.74):
     backs = [c for c in root.children if c.type == 'MESH' and not c.name.endswith('_plinth')]
     bvh = _bvh_local(backs); z_seat = deck + seat_t + dz
     kantha = _mat_print(PFX + 'kantha rust hand-stitched', '#a4462a', '#efe4d0', 'kantha', repeat=0.20, stitch_bump=1.0)
-    teal = _mat_print(PFX + 'dabu resist peacock teal', '#0e6b72', '#e0ab2a', 'jaal', repeat=0.06, ink2_hex='#a4462a', crackle=0.55)
+    teal = _mat_print(PFX + 'dabu resist peacock teal buti', '#0e6b72', '#e0ab2a', 'buti', repeat=0.08, ink2_hex='#a4462a', crackle=0.55)
     must = _mat_print(PFX + 'bagru sprig mustard', '#d6a31c', '#8f3a20', 'sprig', repeat=0.07, ink2_hex='#3d2a1c')
     specs = [((0.55, 0.55, 0.18), IW / 2 - 0.31, 26, -12, 0.0, 0.016, kantha),
              ((0.50, 0.50, 0.18), IW / 2 - 0.62, 23, -4, 0.0035, 0.012, teal),
              ((0.55, 0.35, 0.16), -IW / 2 + 0.36, 13, 6, 0.0, 0.0, must)]
     placed = []
     for k, (sz, x, tilt, yaw, pipe, chop, m) in enumerate(specs):
-        p = seating._pillow(sz[0], sz[1], sz[2], 9100 + k, n=18, pinch=0.07, plump=0.36, piping=pipe, chop=chop)
+        p = seating._pillow(sz[0], sz[1], sz[2], 9100 + k, n=(56 if m is kantha else 18), pinch=0.07, plump=0.36, piping=pipe, chop=chop)
+        if m is kantha:                                                         # quilting pucker: 1.2 mm ridges between the stitch rows (2.5 cm), both faces
+            V = p.v; f = np.sign(V[:, 2]) * (np.abs(V[:, 2]) > 0.004)
+            V[:, 2] += f * 0.0012 * np.cos(2 * np.pi * V[:, 1] / 0.025) * (0.7 + 0.3 * np.sin(V[:, 0] * 37.0))
         seating._lean_pillow(bvh, p, x, z_seat + 0.004, sz, tilt=tilt, yaw=yaw, roll=(2, -3, 1)[k], sink=0.025, press=0.035 if k < 2 else 0.02)
         ob = seating._obj(f'{PFX}Sofa_cushion{k}', [p], m); _parent(root, ob); placed.append(ob)
         bvh = _bvh_local(backs + placed)
@@ -573,8 +577,13 @@ def build_trunk(center, rotz, L=1.0, Wd=0.55, H=0.42):
             for k in range(4):
                 z = body0 + 0.04 + k * (body1 - body0 - 0.08) / 3
                 _add_uvsphere(met, 0.006, (sx * (L / 2 - 0.028), sy * (Wd / 2 + 0.006), z), scale=(1, 0.6, 1), segs=8, rings=6)
-            _add_box(met, (0.09, 0.09, 0.003), (sx * (L / 2 + 0.017 - 0.045), sy * (Wd / 2 + 0.017 - 0.045), H + 0.0005), bevel=0.0012)
-            _add_box(met, (0.09, 0.004, lid_t - 0.006), (sx * (L / 2 + 0.017 - 0.045), sy * (Wd / 2 + 0.023), body1 + lid_t / 2), bevel=0.0012)
+            cxp, cyp = sx * (L / 2 + 0.017 - 0.045), sy * (Wd / 2 + 0.017 - 0.045)
+            _add_box(met, (0.09, 0.09, 0.005), (cxp, cyp, H + 0.0015), bevel=0.0018)
+            _add_box(met, (0.09, 0.005, lid_t - 0.006), (sx * (L / 2 + 0.017 - 0.045), sy * (Wd / 2 + 0.023), body1 + lid_t / 2), bevel=0.0018)
+            for nx_ in (-0.03, 0.0, 0.03):                                       # hand-forged nail heads on the cap plates
+                for ny_ in (-0.03, 0.03):
+                    if nx_ == 0.0 and ny_ < 0: continue
+                    _add_uvsphere(met, 0.0042, (cxp + nx_, cyp + ny_, H + 0.004), scale=(1, 1, 0.55), segs=8, rings=6)
     _add_box(met, (0.11, 0.004, 0.13), (0, -(Wd / 2 + 0.012), body1 - 0.055), bevel=0.0025)
     _add_cyl(met, 0.016, 0.016, 0.006, (0, -(Wd / 2 + 0.016), body1 - 0.07), segs=20, rot=Matrix.Rotation(math.pi / 2, 3, 'X'))
     _add_box(met, (0.035, 0.008, 0.075), (0, -(Wd / 2 + 0.024), body1 + 0.005), bevel=0.003)
@@ -726,7 +735,7 @@ def _tinted_copy(src, new, mul_hex=None, img=None, mapping=None):
         L(mxn.outputs[2], p.inputs['Base Color'])
     return m
 
-def fix_gallery(sofa_cy=1.85, base_z=1.12, gap=0.065, south_edge=1.30, north_limit=3.01):
+def fix_gallery(sofa_cy=1.85, base_z=1.12, gap=0.065, south_edge=1.18, north_limit=3.01):
     """re-hang the brick gallery as one tight group, south edge at y >= 1.30 so the brick behind the driftwood lantern (v8_feature_light,
     shade y 0.54-1.06) stays plain, north edge short of the Bed 3 door lining (3.057).  Bottom line 1.12 m = 17-19 cm clear above the cushion tops.
     south -> north: column [kalamkari tree of life (teak) under a block-print/kantha panel (teak)] | Pichwai in the single gilt frame | arched antique mirror"""
@@ -749,19 +758,26 @@ def fix_gallery(sofa_cy=1.85, base_z=1.12, gap=0.065, south_edge=1.30, north_lim
     # --- centre: Pichwai in the gilt frame, scaled 0.85, 50 mm deep, 7 mm off the brick
     f2 = _find('Living – gallery fancy_picture_frame_02', None)
     if f2 is not None:
-        img = bpy.data.images.get('art_miniature_s4_a068_v1.png')
-        cm = _tinted_copy('fancy_picture_frame_02_canvas', PFX + 'canvas Indian miniature', img=img, mapping=((1.4104, 0.958), (-0.2045, 0.0239))) if img else None
+        # Pichwai with cows (asymmetric composition, border band, gold) painted for the canvas aspect 0.785; packed below
+        try:
+            ip = decor._art_image('miniature', 0.529 / 0.674, 0); img = bpy.data.images.load(ip, check_existing=True)
+            mapping = ((1 / 0.709, 1 / 0.904), (-0.145 / 0.709, -0.045 / 0.904))
+        except Exception as e:
+            LOG['notes'].append(f'pichwai generator unavailable ({e!r}); using art_miniature_s4'); img = bpy.data.images.get('art_miniature_s4_a068_v1.png'); mapping = ((1.4104, 0.958), (-0.2045, 0.0239))
+        cm = _tinted_copy('fancy_picture_frame_02_canvas', PFX + 'canvas Pichwai with cows', img=img, mapping=mapping) if img else None
+        gf = _gilt_umber()
         for c in _family(f2):
             if c.type == 'MESH' and cm and 'canvas' in c.name: c.data.materials[0] = cm
+            elif c.type == 'MESH' and gf is not None: c.data.materials[0] = gf
         f2.scale = f2.scale * 0.85; bpy.context.view_layer.update()
         mn0, mx0 = _hbounds(f2); f2.scale.y *= 0.05 / max(mx0.x - mn0.x, 1e-3); bpy.context.view_layer.update()
         mn, mx = _hbounds(f2); w2 = mx.y - mn.y
         f2.location += Vector(((BX - 0.007) - mx.x, (py1 + gap + w2 / 2) - (mn.y + mx.y) / 2, base_z - mn.z)); bpy.context.view_layer.update()
         mn, mx = _hbounds(f2); py1 = mx.y
-        LOG['moved'].append(dict(name=f2.name, why='Pichwai (art_miniature_s4) in the one gilt frame, scaled 0.85, 50 mm deep, 7 mm off the brick, regrouped north of the lantern'))
+        LOG['moved'].append(dict(name=f2.name, why='Pichwai with cows (asymmetric, border band) in the one gilt frame (umber in the recesses), scaled 0.85, 50 mm deep, 7 mm off the brick'))
     # --- north: arched antique mirror (60 mm antique-brass frame)
     _remove(_find('Living – gallery ornate_mirror_01', None), 'thin dark frame read weak and milky (review r2): replaced by an arched antique mirror in a 60 mm antique-brass frame')
-    fw = 0.06; gw = min(0.34, north_limit - (py1 + gap) - 2 * fw); gh = 0.62
+    fw = 0.06; gw = min(0.34, north_limit - (py1 + gap) - 2 * fw); top_line = (_hbounds(f2)[1].z if f2 is not None else base_z + 0.885); gh = top_line - base_z - 2 * fw     # crown level with the Pichwai top
     mr = build_arched_mirror(PFX + 'Arched antique mirror', (py1 + gap + fw + gw / 2, base_z + fw), gw, gh, fw); _created(mr)
     for im in bpy.data.images:
         if im.filepath and not im.packed_file and ('gen' in im.filepath.replace('\\', '/').split('/')):
@@ -864,7 +880,7 @@ def build_pouf(name, kind, center, color):
     """'drum': 50 x 40 cm cylinder pouf, softly rounded edges, self piping top and bottom.  'bun': low round 45 x 38 cm pouf, domed top,
     one piped seam at the waist and a covered button.  Velvet in `color`."""
     import seating
-    vel = seating._fabric('velvet', color); parts = []
+    vel = _mat_velvet(PFX + 'velvet ' + color.lstrip('#'), color); parts = []
     root = _root(name)
     if kind == 'drum':
         R, H, e = 0.25, 0.40, 0.03
@@ -877,73 +893,132 @@ def build_pouf(name, kind, center, color):
             _add_torus(pip, R - e * 0.25, 0.0055, (0, 0, z), segs=64, rsegs=8)
         pp = _mesh_obj(name + '_piping', _merge(pip), vel, 60); _parent(root, body, pp)
     else:
-        R, H = 0.225, 0.38
-        prof = [(0.0, 0.0), (R - 0.04, 0.0), (R - 0.012, 0.01), (R - 0.002, 0.05), (R, 0.12), (R - 0.004, H * 0.5)]
-        prof += [(R - 0.004 - (R * 0.55) * (1 - math.cos(math.pi / 2 * t)) ** 1.2, H * 0.5 + (H * 0.5 - 0.012) * math.sin(math.pi / 2 * t)) for t in (0.2, 0.4, 0.6, 0.8, 0.95)]
-        prof += [(0.03, H - 0.006), (0.012, H - 0.016), (0.0, H - 0.018)]                               # button dimple
+        R, H, e = 0.225, 0.34, 0.035
+        prof = [(0.0, 0.0), (R - 0.03, 0.0), (R - 0.01, 0.008), (R - 0.002, 0.035), (R + 0.004, H * 0.45), (R, H - e)]
+        prof += [(R - e + e * math.cos(math.pi / 2 * i / 6), H - e + e * math.sin(math.pi / 2 * i / 6)) for i in range(1, 7)]
+        prof += [(R * 0.7, H + 0.010), (R * 0.4, H + 0.016), (R * 0.15, H + 0.012), (0.03, H + 0.002), (0.0, H - 0.008)]       # soft crown, button dimple
         body = _lathe_obj(name + '_body', prof, vel)
-        pip = []; _add_torus(pip, R - 0.002, 0.005, (0, 0, H * 0.5), segs=64, rsegs=8)
-        _add_uvsphere(pip, 0.016, (0, 0, H - 0.014), scale=(1, 1, 0.55), segs=16, rings=8)
+        pip = []; _add_torus(pip, R - e * 0.3, 0.0055, (0, 0, H - e * 0.3), segs=64, rsegs=8)
+        _add_uvsphere(pip, 0.016, (0, 0, H - 0.004), scale=(1, 1, 0.5), segs=16, rings=8)
         pp = _mesh_obj(name + '_seam', _merge(pip), vel, 60); _parent(root, body, pp)
     root.location = (center[0], center[1], 0.0)
     return root
 
-def _kalamkari_image(name, W=480, H=640):
-    """hand-painted kalamkari tree of life on a madder-rust cotton ground: black kalam outlines, teal / mustard / cream fills, a printed border"""
+def _mat_velvet(name, hexcol):
+    """cotton velvet: sheen 0.7, roughness 0.55, no coat, crushed-pile normal (anisotropic-looking noise) and slight tonal shading"""
+    m = bpy.data.materials.get(name)
+    if m: return m
+    m = bpy.data.materials.new(name); m.use_nodes = True; nt = m.node_tree; N = nt.nodes.new; L = nt.links.new; p = _principled(m)
+    tc = N('ShaderNodeTexCoord'); mp = N('ShaderNodeMapping'); mp.inputs['Scale'].default_value = (1.0, 1.0, 6.0); L(tc.outputs['Object'], mp.inputs['Vector'])
+    nz = N('ShaderNodeTexNoise'); nz.inputs['Scale'].default_value = 9.0; nz.inputs['Detail'].default_value = 3.0; L(mp.outputs['Vector'], nz.inputs['Vector'])
+    fz = N('ShaderNodeTexNoise'); fz.inputs['Scale'].default_value = 700.0; fz.inputs['Detail'].default_value = 1.0; L(tc.outputs['Object'], fz.inputs['Vector'])
+    mr = N('ShaderNodeMapRange'); mr.inputs['To Min'].default_value = 0.85; mr.inputs['To Max'].default_value = 1.08; L(nz.outputs['Fac'], mr.inputs['Value'])
+    vm = N('ShaderNodeVectorMath'); vm.operation = 'SCALE'; vm.inputs[0].default_value = _srgb2lin(hexcol); L(mr.outputs[0], vm.inputs['Scale']); L(vm.outputs['Vector'], p.inputs['Base Color'])
+    h = N('ShaderNodeMath'); h.operation = 'MULTIPLY_ADD'; h.inputs[1].default_value = 0.3; L(fz.outputs['Fac'], h.inputs[0]); L(nz.outputs['Fac'], h.inputs[2])
+    b = N('ShaderNodeBump'); b.inputs['Strength'].default_value = 0.35; b.inputs['Distance'].default_value = 0.001; L(h.outputs[0], b.inputs['Height']); L(b.outputs['Normal'], p.inputs['Normal'])
+    p.inputs['Roughness'].default_value = 0.55; p.inputs['Specular IOR Level'].default_value = 0.2
+    p.inputs['Sheen Weight'].default_value = 0.7; p.inputs['Sheen Roughness'].default_value = 0.35; p.inputs['Sheen Tint'].default_value = (*[min(1.0, 0.5 + 0.8 * v) for v in _srgb2lin(hexcol)], 1)
+    try: p.inputs['Coat Weight'].default_value = 0.0
+    except Exception: pass
+    return m
+
+def _gilt_umber():
+    """the Pichwai's gilt frame with dark umber settled in the recesses (AO) so the carved high points catch the light"""
+    m = bpy.data.materials.get(PFX + 'gilt frame umber recesses')
+    if m: return m
+    s0 = bpy.data.materials.get('fancy_picture_frame_02')
+    if s0 is None: return None
+    m = s0.copy(); m.name = PFX + 'gilt frame umber recesses'; nt = m.node_tree; N = nt.nodes.new; L = nt.links.new; p = _principled(m)
+    ao = N('ShaderNodeAmbientOcclusion'); ao.inputs['Distance'].default_value = 0.012; ao.samples = 8
+    f = N('ShaderNodeMapRange'); f.inputs['From Min'].default_value = 0.35; f.inputs['From Max'].default_value = 0.9; f.inputs['To Min'].default_value = 1.0; f.inputs['To Max'].default_value = 0.0; L(ao.outputs['AO'], f.inputs['Value'])
+    mx = N('ShaderNodeMix'); mx.data_type = 'RGBA'; L(f.outputs[0], mx.inputs[0]); mx.inputs[7].default_value = (*_srgb2lin('#2e2114'), 1)
+    if p.inputs['Base Color'].links: L(p.inputs['Base Color'].links[0].from_socket, mx.inputs[6])
+    else: mx.inputs[6].default_value = p.inputs['Base Color'].default_value
+    L(mx.outputs[2], p.inputs['Base Color'])
+    return m
+
+def _kalamkari_image(name, W=600, H=820):
+    """Srikalahasti-style kalamkari on unbleached cotton (#e8dcc4): fine black kalam outlines, madder / indigo / ochre fills with dye bleed,
+    a tree of life with paisley flowers and two birds, a printed border; weave texture"""
     im = bpy.data.images.get(name)
     if im: return im
-    from PIL import Image, ImageDraw, ImageFilter
-    rng = np.random.default_rng(31)
-    g = np.zeros((H, W, 3), np.float32); base = np.array((154, 58, 34), np.float32)
-    mott = rng.normal(0, 1, (H // 16 + 1, W // 16 + 1)); mott = np.kron(mott, np.ones((16, 16)))[:H, :W]
-    g[:] = base * (1 + 0.05 * mott[..., None]); img = Image.fromarray(np.clip(g, 0, 255).astype(np.uint8)); d = ImageDraw.Draw(img)
-    ink = (34, 24, 20); teal = (22, 104, 108); mus = (214, 160, 40); cream = (236, 224, 196)
-    bw = 34; d.rectangle((0, 0, W - 1, H - 1), outline=ink, width=bw)
-    for x in range(bw // 2, W, 22):
-        for y in (bw // 2, H - bw // 2): d.ellipse((x - 5, y - 5, x + 5, y + 5), fill=mus)
-    for y in range(bw // 2, H, 22):
-        for x in (bw // 2, W - bw // 2): d.ellipse((x - 5, y - 5, x + 5, y + 5), fill=mus)
-    d.rectangle((bw + 6, bw + 6, W - bw - 7, H - bw - 7), outline=cream, width=3)
-    cx = W // 2; d.polygon([(cx - 70, H - 70), (cx + 70, H - 70), (cx + 40, H - 110), (cx - 40, H - 110)], fill=teal, outline=ink)      # mound
-    pts = [(cx + 10 * math.sin(t / 30.0), H - 110 - t) for t in range(0, 380, 4)]
-    for w_, c_ in ((16, ink), (11, (120, 70, 40))): d.line(pts, fill=c_, width=w_)
-    for k in range(9):                                                                                         # branches with leaves and flowers
-        y0 = H - 160 - k * 40; sd = -1 if k % 2 else 1; L_ = 110 - 6 * k + rng.uniform(-8, 8)
-        br = [(cx + sd * L_ * t, y0 - 55 * t * t) for t in np.linspace(0, 1, 12)]; d.line(br, fill=ink, width=5)
-        for t in (0.35, 0.65):
-            x, y = cx + sd * L_ * t, y0 - 55 * t * t
-            for s2 in (-1, 1):
-                lx, ly = x + 14 * s2, y - 16; d.ellipse((lx - 9, ly - 16, lx + 9, ly + 16), fill=teal if (k + s2) % 2 else mus, outline=ink, width=2)
-        fx, fy = br[-1]; r_ = 16 + 3 * (k % 3)
-        d.ellipse((fx - r_, fy - r_, fx + r_, fy + r_), fill=cream, outline=ink, width=3); d.ellipse((fx - r_ * 0.45, fy - r_ * 0.45, fx + r_ * 0.45, fy + r_ * 0.45), fill=(170, 50, 30), outline=ink, width=2)
-    top = pts[-1]; d.ellipse((top[0] - 34, top[1] - 34, top[0] + 34, top[1] + 34), fill=mus, outline=ink, width=4)
-    for a in range(12):
-        ang = a * math.pi / 6; d.line([(top[0] + 34 * math.cos(ang), top[1] + 34 * math.sin(ang)), (top[0] + 50 * math.cos(ang), top[1] + 50 * math.sin(ang))], fill=ink, width=3)
-    img = img.filter(ImageFilter.GaussianBlur(0.7)); a = np.asarray(img).astype(np.float32) / 255.0
-    a *= (0.94 + 0.06 * rng.random((H, W, 1))).astype(np.float32)                                     # cotton slub
+    from PIL import Image, ImageDraw, ImageFilter, ImageChops
+    rng = np.random.default_rng(31); S = 2; w, h = W * S, H * S
+    ground = (232, 220, 196); ink = (28, 22, 18); mad = (158, 44, 30); ind = (38, 52, 92); och = (200, 142, 40); grn = (70, 96, 60)
+    fill = Image.new('RGB', (w, h), ground); line = Image.new('L', (w, h), 0); fd = ImageDraw.Draw(fill); ld = ImageDraw.Draw(line)
+    def shape(pts, col, lw=3):
+        fd.polygon(pts, fill=col); ld.line(pts + [pts[0]], fill=255, width=lw * S)
+    def ell(cx, cy, rx, ry, col, lw=3, ang=0.0):
+        pts = [(cx + rx * math.cos(t) * math.cos(ang) - ry * math.sin(t) * math.sin(ang), cy + rx * math.cos(t) * math.sin(ang) + ry * math.sin(t) * math.cos(ang)) for t in np.linspace(0, 2 * math.pi, 40)]
+        shape(pts, col, lw)
+    def paisley(cx, cy, r, ang, col):
+        pts = []
+        for t in np.linspace(0, 2 * math.pi, 60):
+            rr = r * (0.55 + 0.45 * math.cos(t / 2) ** 2); x = rr * math.cos(t); y = rr * math.sin(t) * 0.75
+            if t > math.pi * 1.4: x += r * 0.6 * (t - math.pi * 1.4); y -= r * 0.3 * (t - math.pi * 1.4)
+            pts.append((cx + x * math.cos(ang) - y * math.sin(ang), cy + x * math.sin(ang) + y * math.cos(ang)))
+        shape(pts, col, 3); ell(cx + 0.15 * r * math.cos(ang), cy + 0.15 * r * math.sin(ang), r * 0.3, r * 0.22, ground, 2, ang)
+    # border: madder band with ochre lozenges between two fine rules
+    b = 46 * S; fd.rectangle((0, 0, w, h), outline=mad, width=b); ld.rectangle((b, b, w - b, h - b), outline=255, width=2 * S); ld.rectangle((6 * S, 6 * S, w - 6 * S, h - 6 * S), outline=255, width=2 * S)
+    for x in list(range(b, w - b, 40 * S)):
+        for y in (b // 2, h - b // 2): shape([(x, y - 12 * S), (x + 12 * S, y), (x, y + 12 * S), (x - 12 * S, y)], och, 2)
+    for y in list(range(b, h - b, 40 * S)):
+        for x in (b // 2, w - b // 2): shape([(x, y - 12 * S), (x + 12 * S, y), (x, y + 12 * S), (x - 12 * S, y)], och, 2)
+    cx = w * 0.52
+    shape([(cx - 150 * S, h - b - 20 * S), (cx + 150 * S, h - b - 20 * S), (cx + 90 * S, h - b - 70 * S), (cx - 90 * S, h - b - 70 * S)], ind)          # mound
+    trunk = [(cx + 14 * S * math.sin(t / 60.0) - 10 * S, h - b - 70 * S - t * S) for t in range(0, 560, 6)]
+    for i in range(len(trunk) - 1):
+        (x0, y0), (x1, y1) = trunk[i], trunk[i + 1]; wd = (16 - i * 0.12) * S
+        fd.line([(x0, y0), (x1, y1)], fill=(120, 70, 40), width=int(wd)); ld.line([(x0 - wd / 2, y0), (x1 - wd / 2, y1)], fill=255, width=2 * S); ld.line([(x0 + wd / 2, y0), (x1 + wd / 2, y1)], fill=255, width=2 * S)
+    cols = [mad, ind, och, grn]
+    for k in range(8):
+        t0 = 0.12 + k * 0.1; tx, ty = trunk[int(t0 * (len(trunk) - 1))]; sd = -1 if k % 2 else 1; L_ = (190 - 10 * k + rng.uniform(-15, 15)) * S
+        br = [(tx + sd * L_ * t, ty - 90 * S * t * t + 20 * S * t) for t in np.linspace(0, 1, 20)]; ld.line(br, fill=255, width=3 * S)
+        for t in (0.3, 0.55, 0.8):
+            x, y = tx + sd * L_ * t, ty - 90 * S * t * t + 20 * S * t
+            for s2 in (-1, 1): ell(x + s2 * 4 * S, y - 22 * S * s2, 9 * S, 20 * S, cols[(k + (s2 > 0)) % 4], 2, 0.5 * sd * s2)
+        fx, fy = br[-1]; paisley(fx, fy, 30 * S, (0.3 if sd > 0 else math.pi - 0.3) + rng.uniform(-0.3, 0.3), cols[k % 3])
+    tx, ty = trunk[-1]
+    for r_, c_ in ((52, mad), (36, och), (18, ind)): ell(tx, ty, r_ * S, r_ * S, c_, 3)
+    for k in range(14):
+        a_ = k * math.pi / 7; ell(tx + 66 * S * math.cos(a_), ty + 66 * S * math.sin(a_), 14 * S, 7 * S, mad if k % 2 else och, 2, a_)
+    for bx, by, sd in ((cx - 170 * S, h * 0.42, 1), (cx + 170 * S, h * 0.30, -1)):                     # two birds (parakeets) facing the tree
+        ell(bx, by, 34 * S, 20 * S, grn, 3); ell(bx + sd * 30 * S, by - 14 * S, 14 * S, 13 * S, grn, 3)
+        shape([(bx + sd * 42 * S, by - 16 * S), (bx + sd * 56 * S, by - 10 * S), (bx + sd * 42 * S, by - 6 * S)], mad, 2)
+        shape([(bx - sd * 30 * S, by), (bx - sd * 80 * S, by + 26 * S), (bx - sd * 74 * S, by + 34 * S), (bx - sd * 26 * S, by + 10 * S)], ind, 2)
+        ell(bx + sd * 33 * S, by - 17 * S, 3 * S, 3 * S, ink, 1)
+    # dye bleed: blur the fills a little beyond the kalam line, then draw the line on top with uneven ink
+    fill = fill.filter(ImageFilter.GaussianBlur(1.6 * S)); line = line.filter(ImageFilter.GaussianBlur(0.5 * S))
+    a = np.asarray(fill).astype(np.float32) / 255.0; lm = np.asarray(line).astype(np.float32)[..., None] / 255.0
+    inkv = (0.75 + 0.25 * rng.random((h, w, 1))).astype(np.float32); a = a * (1 - lm * inkv) + np.array(ink, np.float32) / 255.0 * lm * inkv
+    yy, xx = np.mgrid[0:h, 0:w]; weave = 0.93 + 0.035 * (np.sin(xx * 0.9) + np.sin(yy * 0.9)); a *= weave[..., None].astype(np.float32)
+    a *= (0.95 + 0.05 * rng.random((h // 8 + 1, w // 8 + 1))).repeat(8, 0).repeat(8, 1)[:h, :w, None].astype(np.float32)
+    img = Image.fromarray((np.clip(a, 0, 1) * 255).astype(np.uint8)).resize((W, H), Image.LANCZOS); a = np.asarray(img).astype(np.float32) / 255.0
     lin = np.where(a <= 0.04045, a / 12.92, ((a + 0.055) / 1.055) ** 2.4)
     im = bpy.data.images.new(name, W, H, alpha=False); px = np.ones((H, W, 4), np.float32); px[..., :3] = lin[::-1]
     im.pixels.foreach_set(px.ravel()); im.pack(); return im
-
-def build_panel(name, img, w, h, frame_w=0.025, depth=0.03):
-    """textile panel stretched in a slim teak frame; origin at the wall plane centre, facing -X with the wall at +X"""
+def build_panel(name, img, w, h, frame_w=0.018, depth=0.032, gap=0.012):
+    """textile panel in a slim teak FLOAT frame: the cloth sits on a dark backing board with a 12 mm shadow gap to the frame; facing -X, wall at +X"""
     m = bpy.data.materials.get(PFX + 'kalamkari cotton')
     if m is None:
         m = bpy.data.materials.new(PFX + 'kalamkari cotton'); m.use_nodes = True; nt = m.node_tree; N = nt.nodes.new; L = nt.links.new; p = _principled(m)
-        t = N('ShaderNodeTexImage'); t.image = img; L(t.outputs['Color'], p.inputs['Base Color']); p.inputs['Roughness'].default_value = 0.88
-        w_ = N('ShaderNodeTexNoise'); w_.inputs['Scale'].default_value = 900.0; tc = N('ShaderNodeTexCoord'); L(tc.outputs['Object'], w_.inputs['Vector'])
-        b = N('ShaderNodeBump'); b.inputs['Strength'].default_value = 0.3; b.inputs['Distance'].default_value = 0.0008; L(w_.outputs['Fac'], b.inputs['Height']); L(b.outputs['Normal'], p.inputs['Normal'])
-    bm = bmesh.new(); hw, hh = w / 2 - frame_w * 0.6, h / 2 - frame_w * 0.6
-    vs = [bm.verts.new((-0.012, y, z)) for y, z in ((hw, -hh), (-hw, -hh), (-hw, hh), (hw, hh))]; f = bm.faces.new(vs)
+        t = N('ShaderNodeTexImage'); t.image = img; L(t.outputs['Color'], p.inputs['Base Color']); p.inputs['Roughness'].default_value = 0.9
+        bw = N('ShaderNodeRGBToBW'); L(t.outputs['Color'], bw.inputs['Color'])
+        w_ = N('ShaderNodeTexNoise'); w_.inputs['Scale'].default_value = 1200.0; tc = N('ShaderNodeTexCoord'); L(tc.outputs['Object'], w_.inputs['Vector'])
+        hh = N('ShaderNodeMath'); hh.operation = 'MULTIPLY_ADD'; hh.inputs[1].default_value = 0.4; L(bw.outputs[0], hh.inputs[0]); L(w_.outputs['Fac'], hh.inputs[2])
+        b = N('ShaderNodeBump'); b.inputs['Strength'].default_value = 0.35; b.inputs['Distance'].default_value = 0.0006; L(hh.outputs[0], b.inputs['Height']); L(b.outputs['Normal'], p.inputs['Normal'])
+    back = bpy.data.materials.get(PFX + 'float frame backing') or _mat_copy([], PFX + 'float frame backing', fallback=('#2a1d14', 0.8, 0.0))
+    iw, ih = w - 2 * frame_w, h - 2 * frame_w; pw, ph = iw - 2 * gap, ih - 2 * gap
+    bm = bmesh.new(); vs = [bm.verts.new((-0.014, y, z)) for y, z in ((pw / 2, -ph / 2), (-pw / 2, -ph / 2), (-pw / 2, ph / 2), (pw / 2, ph / 2))]; f = bm.faces.new(vs)
     uv = bm.loops.layers.uv.new('UVMap')
     for l, c in zip(f.loops, ((0, 0), (1, 0), (1, 1), (0, 1))): l[uv].uv = c
     po = _mesh_obj(name + '_textile', bm, m, 5)
+    bb = []; _add_box(bb, (0.006, iw, ih), (-0.004, 0, 0), bevel=0.001); bo = _mesh_obj(name + '_backing', _merge(bb), back, 30)
     fr = []
     for y, z, sy, sz in ((0, h / 2 - frame_w / 2, w, frame_w), (0, -h / 2 + frame_w / 2, w, frame_w), (w / 2 - frame_w / 2, 0, frame_w, h - 2 * frame_w), (-w / 2 + frame_w / 2, 0, frame_w, h - 2 * frame_w)):
         _add_box(fr, (depth, sy, sz), (-depth / 2, y, z), bevel=0.0025)
     fo = _mesh_obj(name + '_frame', _merge(fr), _mat_teak_antique(), 35)
-    root = _root(name); _parent(root, po, fo); return root
-
+    root = _root(name); _parent(root, po, bo, fo); return root
 def _arm_round(up, sides_islands, r=0.04, R0=0.12):
     """re-profile the lower edge of each arm: the builder rounds it with ~0.1 m; bring the upholstery down near-vertical with a ~40 mm radius"""
     for sd, isl in sides_islands.items():
@@ -1029,7 +1104,7 @@ def apply(layout=None):
     a13 = _find('Living – Armchair #13', None)
     if a13 is not None: _move_xy(a13, lay['arm13'][0], lay['arm13'][1], 'moved north and turned toward the chest: >= 25 cm from the lounge chair', rot=lay['arm13'][2])
     for nm, kind, col_, key, why in (('Living – Pouf #23', 'drum', '#8a3b22', 'pouf23', 'pumpkin mesh x3 in one sightline (review r3): solid madder-rust velvet drum pouf 50 x 40 with self piping'),
-                                     ('Living – Pouf #24', 'bun', '#0f6f74', 'pouf24', 'pumpkin mesh x3 in one sightline (review r3): low round peacock-teal velvet pouf 45 x 38, piped waist seam + covered button')):
+                                     ('Living – Pouf #24', 'bun', '#0e5f6a', 'pouf24', 'pumpkin mesh x3 in one sightline (review r3): low round peacock-teal velvet pouf 45 x 34, piped top seam, soft crown, covered button')):
         _remove(_find(nm, None), why)
         po_ = build_pouf(PFX + ('Pouf drum madder velvet' if kind == 'drum' else 'Pouf round teal velvet'), kind, lay[key], col_); _created(po_)
     # the living dome pendant (re-hung on the living beam by v7_dining_ceiling): canopy, rod and cord in antique brass instead of black
@@ -1039,7 +1114,11 @@ def apply(layout=None):
         for c in _family(pd):
             for ms in getattr(c, 'material_slots', []):
                 if ms.material and 'black' in ms.material.name.lower(): ms.link = 'OBJECT'; ms.material = br; nb += 1
-        LOG['moved'].append(dict(name=pd.name, why=f'canopy / rod / cord re-finished in antique brass ({nb} slots, object-level), shape and position untouched'))
+        mn, mx = _hbounds(pd); dy = lay['trunk'][1] - (mn.y + mx.y) / 2; Lp = _near_light(((mn.x + mx.x) / 2, (mn.y + mx.y) / 2, 2.13), 0.5)
+        pd.location.y += dy
+        if Lp is not None and Lp.parent is None: Lp.location.y += dy
+        bpy.context.view_layer.update(); mn2, mx2 = _hbounds(pd)
+        LOG['moved'].append(dict(name=pd.name, why=f'canopy / rod / cord in antique brass ({nb} slots, object-level); slid {dy:+.2f} m along the living beam to hang centred over the sandook (y {lay["trunk"][1]:.2f}), bottom {mn2.z:.2f} m', lights=[Lp.name] if Lp else []))
     # living slider glass: weaker reflection so the pendant and lamp do not float in the sky as bright discs
     gm = None; ng = 0
     for o in bpy.data.objects:
@@ -1050,10 +1129,18 @@ def apply(layout=None):
                         gm = ms.material.copy(); gm.name = PFX + 'slider glass low-reflect'
                         pg = next((n for n in gm.node_tree.nodes if n.type == 'BSDF_PRINCIPLED'), None)
                         if pg is not None:
-                            if 'IOR' in pg.inputs: pg.inputs['IOR'].default_value = 1.12
-                            if 'Specular IOR Level' in pg.inputs: pg.inputs['Specular IOR Level'].default_value = 0.25
+                            if 'IOR' in pg.inputs: pg.inputs['IOR'].default_value = 1.06
+                            if 'Specular IOR Level' in pg.inputs: pg.inputs['Specular IOR Level'].default_value = 0.12
                     ms.link = 'OBJECT'; ms.material = gm; ng += 1
-    if ng: LOG['notes'].append(f'living slider panes: object-level glass copy with IOR 1.12 / specular 0.25 ({ng} slots) to soften reflections of the lights')
+    if ng: LOG['notes'].append(f'living slider panes: object-level glass copy with IOR 1.06 / specular 0.12 ({ng} slots) to soften reflections of the lights')
+    # point-lamp spheres read as white 'moons' in the slider glass and mirror: hide these emitters from glossy rays (diffuse light unchanged)
+    hid = []
+    for nm in ('Foyer – Light', 'Lamp 1', 'Living – Light'):
+        o = bpy.data.objects.get(nm)
+        if o is not None and o.type == 'LIGHT':
+            try: o.visible_glossy = False; hid.append(nm)
+            except Exception: pass
+    if hid: LOG['notes'].append(f'glossy visibility off for point lamps {hid} (their spheres showed as moons in the living slider glass)')
     fp = _find('Foyer – Plant #9', None)
     if fp is not None:
         fx, fy, fs = lay['foyer_plant']; fp.scale = fp.scale * fs; bpy.context.view_layer.update()

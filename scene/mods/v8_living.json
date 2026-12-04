@@ -40,7 +40,7 @@
   },
   {
    "name": "Living – Pouf #24",
-   "why": "pumpkin mesh x3 in one sightline (review r3): low round peacock-teal velvet pouf 45 x 38, piped waist seam + covered button"
+   "why": "pumpkin mesh x3 in one sightline (review r3): low round peacock-teal velvet pouf 45 x 34, piped top seam, soft crown, covered button"
   },
   {
    "name": "Living – gallery fancy_picture_frame_01",
@@ -139,7 +139,10 @@
   },
   {
    "name": "Living – Ceiling pendant",
-   "why": "canopy / rod / cord re-finished in antique brass (2 slots, object-level), shape and position untouched"
+   "why": "canopy / rod / cord in antique brass (2 slots, object-level); slid +0.49 m along the living beam to hang centred over the sandook (y 1.85), bottom 2.01 m",
+   "lights": [
+    "Living – Light"
+   ]
   },
   {
    "name": "Foyer – Plant #9",
@@ -158,7 +161,7 @@
   },
   {
    "name": "Living – gallery fancy_picture_frame_02",
-   "why": "Pichwai (art_miniature_s4) in the one gilt frame, scaled 0.85, 50 mm deep, 7 mm off the brick, regrouped north of the lantern"
+   "why": "Pichwai with cows (asymmetric, border band) in the one gilt frame (umber in the recesses), scaled 0.85, 50 mm deep, 7 mm off the brick"
   }
  ],
  "created": [
@@ -186,6 +189,7 @@
   "v8_living Pouf round teal velvet_body",
   "v8_living Pouf round teal velvet_seam",
   "v8_living Art kalamkari tree of life",
+  "v8_living Art kalamkari tree of life_backing",
   "v8_living Art kalamkari tree of life_frame",
   "v8_living Art kalamkari tree of life_textile",
   "v8_living Art block-print kantha panel",
@@ -198,7 +202,8 @@
   "old sofa Living – Sofa #12 bounds [3.53, 0.4, 0.0]..[4.46, 2.73, 0.88]",
   "sofa: 590 arm pieces slimmed x0.74; overall length 2.204 m",
   "sofa plinth 2.127 x 0.908 x 0.070 m, 45 mm inside the outer upholstery faces, ebonised teak #3a2414; arm lower edge radius 40 mm",
-  "living slider panes: object-level glass copy with IOR 1.12 / specular 0.25 (2 slots) to soften reflections of the lights",
+  "living slider panes: object-level glass copy with IOR 1.06 / specular 0.12 (2 slots) to soften reflections of the lights",
+  "glossy visibility off for point lamps ['Foyer – Light', 'Lamp 1', 'Living – Light'] (their spheres showed as moons in the living slider glass)",
   "COLOUR (client: colour and clash of colours): hero colours rust #a4462a, peacock teal #0f6f74, mustard #d6a31c on the warm base (cream sofa, brick, teak, brass). Rust: kantha cushion, velvet drum pouf, kalamkari ground, rug border, lumbar ink. Teal: dabu cushion, throw, round velvet pouf, rug band. Mustard: lumbar, throw stripes, rug pin-stripe, block-print panel, kalamkari flowers. Walls, ceiling and floor are left calm; the miniature brings rani pink and leaf green.",
   "PRINTS: the sofa and both poufs are solid (velvet). The living room's one patterned hero is the ikat lumbar on v8_cane's barrel lounge chairs (coordinator decision). Accents: 55 cm rust kantha with 1.5 mm raised running stitch, thread sheen and quilting pucker; 50 cm teal dabu with mud-resist crackle and a misregistered rust impression, about 30 mm motif; 35x55 mustard bagru lumbar with small sprigs; teal handloom throw; kalamkari tree of life on the wall.",
   "COORDINATION v8_feature_light (applied after this package): the floor lamp is removed; the only lamp left in the chair corner is the small table lamp #20. This package adds no pendant, sconce or art and nothing taller than 1.5 m in the living corners (the bird of paradise is 1.27 m); the ceiling above the corners is untouched.",
@@ -207,12 +212,12 @@
  "gallery_bboxes": {
   "v8_living Art kalamkari tree of life": {
    "x": [
-    4.431,
+    4.429,
     4.461
    ],
    "y": [
-    1.3,
-    1.66
+    1.18,
+    1.54
    ],
    "z": [
     1.12,
@@ -225,8 +230,8 @@
     4.46
    ],
    "y": [
-    1.3,
-    1.66
+    1.18,
+    1.54
    ],
    "z": [
     1.685,
@@ -239,8 +244,8 @@
     4.46
    ],
    "y": [
-    1.725,
-    2.483
+    1.605,
+    2.363
    ],
    "z": [
     1.12,
@@ -253,12 +258,12 @@
     4.459
    ],
    "y": [
-    2.548,
-    3.008
+    2.428,
+    2.888
    ],
    "z": [
     1.12,
-    1.86
+    2.005
    ]
   }
  }
