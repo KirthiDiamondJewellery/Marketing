@@ -110,7 +110,7 @@ def terrain(X, Y):
     alb = alb * (1 - pth * 0.8) + _col('#8e7a5e') * pth * 0.8
     alb = alb * (0.78 + 0.32 * n2) * (0.9 + 0.2 * n3)
     # silt / mud: a 2-4 m wet strip at the water line (dark), a paler dried-silt band above it
-    wet = np.clip(sstep(3.5 + 1.5 * n1[:, 0], 0.0, d), 0, 1) * (d > -6)
+    wet = np.clip(sstep(4.5 + 1.5 * n1[:, 0], 0.5, d), 0, 1) * (d > -6)
     silt = (sstep(-0.5, 2.0, d) * sstep(8.0 + 4 * n1[:, 0], 3.5, d))[:, None]
     alb = alb * (1 - silt * 0.7) + _col('#8b7a5c') * (0.85 + 0.3 * n3) * silt * 0.7
     alb = alb * (1 - wet[:, None]) + _col('#4a3d2c') * (0.8 + 0.3 * n3) * (1 - 0.25 * sstep(1.5, 0.0, d))[:, None] * wet[:, None]
@@ -131,13 +131,13 @@ def terrain(X, Y):
     # ---------------------------------------------------------------- vegetation densities (clustered, with open glades)
     clump = fbm(X / 45.0, Y / 45.0, 3, 12); clump2 = fbm(X / 110.0, Y / 110.0, 4, 14)
     # far bank: a riparian belt broken into groves with gaps, so the skyline steps up and down
-    gap = sstep(0.36, 0.52, fbm(X / 160.0, Y / 160.0, 3, 27))
+    gap = sstep(0.40, 0.50, fbm(X / 120.0, Y / 120.0, 3, 27))
     rip = sstep(4.0, 10.0, d) * sstep(90.0, 40.0, d) * np.where(near, 0.0, 1.0) * gap
     # near bank: groves on the land, a broken tree line on the top of the slope, singles in the grass
-    grove_n = near * (d > 10) * (r > 34) * (sstep(0.50, 0.66, clump2) * 0.9 + sstep(0.55, 0.7, clump) * 0.5)
+    grove_n = near * (d > 10) * (r > 34) * sstep(0.52, 0.60, clump2) * (0.8 + 0.6 * clump)          # dense groves only (no lone lollipop trees)
     single = near * (d > 6) * (r > 34) * 0.0                               # no isolated lollipop trees
     far_grove = (~near) * grove * sstep(60, 120, d)
-    td = 0.020 * (rip * (0.4 + clump)) + 0.011 * grove_n + 0.002 * single + 0.016 * far_grove + 0.0005 * fields + 0.012 * sstep(1800, 3000, r) * (d > 200)
+    td = 0.020 * (rip * (0.4 + clump)) + 0.028 * grove_n + 0.002 * single + 0.016 * far_grove + 0.0005 * fields + 0.012 * sstep(1800, 3000, r) * (d > 200)
     td = td * sstep(3600, 3000, r) * (d > 4)
     pd = 0.004 * sstep(3.0, 7.0, d) * sstep(35.0, 20.0, d) * (~near) * gap
     pd = pd + 0.006 * near * sstep(2.0, 6.0, d) * sstep(45.0, 25.0, d) * sstep(0.55, 0.68, fbm(X / 35.0, Y / 35.0, 3, 28))
@@ -145,7 +145,7 @@ def terrain(X, Y):
     pd = pd * sstep(2500, 2000, r)
     alb = alb * (1.0 - 0.22 * np.clip(grove_n, 0, 1))[:, None]                 # leaf litter / shade-dark ground under the groves
     # reeds / elephant grass in clumps at the water line; scrub over the slope and in the grass
-    rd = 0.22 * sstep(-3.0, 0.0, d) * sstep(8.0, 3.5, d) * sstep(0.36, 0.46, fbm(X / 30.0, Y / 30.0, 3, 16)) * sstep(3000, 2000, r)   # ~60 % of the shore, open landings between
+    rd = 0.40 * sstep(-3.0, 0.0, d) * sstep(9.0, 4.5, d) * sstep(0.36, 0.46, fbm(X / 30.0, Y / 30.0, 3, 16)) * sstep(3000, 2000, r)   # ~60 % of the shore, open landings between
     sd = 0.045 * near * (d > 5) * (d < 50) * sstep(0.30, 0.55, fbm(X / 12.0, Y / 12.0, 3, 17)) * (r > 25)
     sd = sd + 0.022 * near * (d > 45) * (r > 30) * sstep(0.45, 0.62, fbm(X / 20.0, Y / 20.0, 3, 20))
     sd = sd + 0.006 * (~near) * sstep(2, 6, d) * sstep(40, 20, d) * (r < 3000)
@@ -207,7 +207,7 @@ def _M(nt, op, a, b=None, clamp=False):
 
 SKY = {}
 LIGHTS = bool(os.environ.get('RV_LIGHTS'))   # lights-only pass: only the village / ghat lamps (and their reflections) render
-def haze(m, surf, k=5500.0, amax=0.85, warm=1.0):
+def haze(m, surf, k=5500.0, amax=0.85, warm=1.0, sunboost=1.6):
     """surface shader -> mix towards a smooth horizon haze colour (mean horizon colour of the scene sky, brightened towards the sun)"""
     nt = m.node_tree; L = nt.links.new
     if LIGHTS:                                   # no haze glow and no surface colour: the landscape is black, only emitters + water glossy remain
@@ -222,7 +222,7 @@ def haze(m, surf, k=5500.0, amax=0.85, warm=1.0):
     geo = _N(nt, 'NewGeometry'); dt = _N(nt, 'VectorMath', _operation='DOT_PRODUCT'); L(geo.outputs['Incoming'], dt.inputs[0]); dt.inputs[1].default_value = tuple(-c for c in SKY['sun'])
     g = _M(nt, 'POWER', _M(nt, 'MAXIMUM', dt.outputs['Value'], 0.0), 6.0)
     em = _N(nt, 'Emission'); em.inputs['Color'].default_value = (*SKY['hcol'], 1)
-    L(_M(nt, 'MULTIPLY', _M(nt, 'ADD', 1.0, _M(nt, 'MULTIPLY', g, 1.6)), SKY['strength'] * warm), em.inputs['Strength'])
+    L(_M(nt, 'MULTIPLY', _M(nt, 'ADD', 1.0, _M(nt, 'MULTIPLY', g, sunboost)), SKY['strength'] * warm), em.inputs['Strength'])
     cam = _N(nt, 'CameraData')
     f = _M(nt, 'MULTIPLY', _M(nt, 'SUBTRACT', 1.0, _M(nt, 'EXPONENT', _M(nt, 'DIVIDE', cam.outputs['View Distance'], -k))), amax)
     mx = _N(nt, 'MixShader'); L(f, mx.inputs[0]); L(surf, mx.inputs[1]); L(em.outputs[0], mx.inputs[2])
@@ -268,10 +268,13 @@ def m_water():
     wf = _N(nt, 'MapRange'); L(wind.outputs[0], wf.inputs[0]); wf.inputs[1].default_value = 0.35; wf.inputs[2].default_value = 0.65; wf.inputs[3].default_value = 0.35; wf.inputs[4].default_value = 1.0
     small = _M(nt, 'MULTIPLY', _M(nt, 'ADD', _M(nt, 'MULTIPLY', w2.outputs[0], 0.35), _M(nt, 'MULTIPLY', w3.outputs[0], 0.12)), wf.outputs[0])
     h = _M(nt, 'ADD', _M(nt, 'ADD', _M(nt, 'MULTIPLY', sw.outputs[0], 3.0), _M(nt, 'MULTIPLY', w1.outputs[0], 1.0)), small)
-    b = _N(nt, 'Bump', Strength=0.2, Distance=0.6); L(h, b.inputs['Height']); L(b.outputs[0], p.inputs['Normal'])
+    w4 = _N(nt, 'TexNoise', Scale=14.0, Detail=2.0); L(mp.outputs[0], w4.inputs['Vector'])
+    near_f = _N(nt, 'MapRange'); L(cam.outputs['View Distance'], near_f.inputs[0]); near_f.inputs[1].default_value = 150.0; near_f.inputs[2].default_value = 900.0; near_f.inputs[3].default_value = 1.0; near_f.inputs[4].default_value = 0.0
+    h = _M(nt, 'ADD', h, _M(nt, 'MULTIPLY', _M(nt, 'MULTIPLY', w4.outputs[0], 0.25), near_f.outputs[0]))   # ~0.1 near-field ripple (breaks the sun glint)
+    b = _N(nt, 'Bump', Strength=0.28, Distance=0.6); L(h, b.inputs['Height']); L(b.outputs[0], p.inputs['Normal'])
     # roughness 0.05-0.10: calm patches slightly glossier than wind patches
     L(_M(nt, 'ADD', 0.045, _M(nt, 'MULTIPLY', wf.outputs[0], 0.055)), p.inputs['Roughness'])
-    haze(m, p.outputs[0], k=8000.0, amax=0.75); return m
+    haze(m, p.outputs[0], k=8000.0, amax=0.75, sunboost=0.25); return m        # no milky sun bloom on the water
 
 def m_leaves():
     m, nt, p = _newmat('RV leaves'); L = nt.links.new
@@ -419,12 +422,12 @@ def make_tree(name, kind, seed, mats, bark, coll):
             base = Vector((x, y, -0.3)); top = base + Vector((0, 0, h)) + lean
             v0 = bmL.verts.new(base - side); v1 = bmL.verts.new(base + side); v2 = bmL.verts.new(top); bmL.faces.new((v0, v1, v2))
     elif kind == 'palm':
-        H = rng.uniform(14, 22); lean = Vector((rng.uniform(-1, 1), rng.uniform(-1, 1), 0)).normalized() * rng.uniform(0.6, 2.4)
+        H = rng.uniform(12, 22); lean = Vector((rng.uniform(-1, 1), rng.uniform(-1, 1), 0)).normalized() * rng.uniform(1.2, 4.5)
         pts = [Vector((0, 0, -0.5)) + lean * (t * t) + Vector((0, 0, H * t)) for t in np.linspace(0, 1, 8)]
         for a, b in zip(pts[:-1], pts[1:]): _trunk(bmT, a, b, 0.19, 0.16, 6)
         top = pts[-1]
-        for k in range(rng.randint(14, 19)):
-            az = 2 * math.pi * k / 16 + rng.uniform(-0.25, 0.25); el = rng.uniform(-0.35, 0.7); Lf = rng.uniform(3.4, 4.8)
+        for k in range(rng.randint(22, 28)):
+            az = 2 * math.pi * k / 24 + rng.uniform(-0.2, 0.2); el = rng.uniform(-0.45, 0.8); Lf = rng.uniform(4.0, 5.6)
             dirv = Vector((math.cos(az) * math.cos(el), math.sin(az) * math.cos(el), math.sin(el))); side = Vector((-math.sin(az), math.cos(az), 0))
             droop = rng.uniform(1.4, 2.4)
             for i in range(1, 26):
@@ -495,7 +498,7 @@ def make_house(name, seed, walls, roof, coll):
     o = bpy.data.objects.new(name, me); coll.objects.link(o); return o
 
 # ------------------------------------------------------------------------------------------------ scatter (geometry nodes)
-SCALES = {'tdens': (0.6, 1.6), 'pdens': (0.75, 1.3), 'rdens': (0.7, 1.4), 'sdens': (0.5, 1.5), 'gdens': (0.5, 1.9), 'vdens': (0.8, 1.2)}
+SCALES = {'tdens': (0.6, 1.6), 'pdens': (0.65, 1.35), 'rdens': (0.9, 1.6), 'sdens': (0.5, 1.5), 'gdens': (0.5, 1.9), 'vdens': (0.8, 1.2)}
 def add_scatter(terr, cols):
     ng = bpy.data.node_groups.new('RV scatter', 'GeometryNodeTree')
     ng.interface.new_socket('Geometry', in_out='INPUT', socket_type='NodeSocketGeometry'); ng.interface.new_socket('Geometry', in_out='OUTPUT', socket_type='NodeSocketGeometry')
@@ -538,43 +541,61 @@ def build_boats(coll):
             me = bpy.data.meshes.new(f'RV boat cover {i}'); bm.to_mesh(me); bm.free(); me.materials.append(canopy)
             c = bpy.data.objects.new(f'RV boat cover {i}', me); coll.objects.link(c); c.parent = o; c.location = (-L_ * 0.1, 0, 0.2)
 
+def _m_clear(name, hexc, rough=0.8):
+    """landmark material with ~30 % less aerial haze, so the ghat / temple read at 1 km"""
+    m, nt, p = _newmat(name); p.inputs['Base Color'].default_value = (*_col(hexc), 1); p.inputs['Roughness'].default_value = rough
+    haze(m, p.outputs[0], k=7900.0, amax=0.6); return m
+
 def build_ghat(coll, az_deg=-82.0):
-    """a stone ghat (stepped landing) and a small temple with a shikhara on the far bank, where the azimuth az_deg meets it"""
+    """a 50 m sandstone ghat (10 steps of 0.45 m, #b89a72) with three chhatris and moored boats, and a 22 m ochre / white shikhara temple
+    behind it, on the far bank where the azimuth az_deg meets it (centre of the lounge / railing views)"""
     a = math.radians(az_deg); rr = np.linspace(250, 3000, 2800); X = rr * math.cos(a); Y = rr * math.sin(a)
     z, *_ = terrain(X, Y); _, _, side = river_dist(X, Y)
     idx = np.where((side < 0) & (z > ZW + 0.3))[0]
     if not len(idx): return
-    i = idx[0]; r0 = rr[i]; ux, uy = math.cos(a), math.sin(a)          # outward (away from the building) = up the far bank
-    stone = m_simple('RV ghat stone', '#b9a888', 0.85); white = m_simple('RV temple lime', '#e6dcc4', 0.8); ochre = m_simple('RV temple ochre', '#c8955a', 0.8)
-    bm = bmesh.new(); zl = float(terrain(np.array([X[i] + ux * 22]), np.array([Y[i] + uy * 22]))[0][0])
-    nst = max(4, int((zl - ZW + 0.8) / 0.4))
-    for k in range(nst):                         # steps from below the water line up the bank, 34 m wide
-        d0 = -6.0 + k * 1.1; g = bmesh.ops.create_cube(bm, size=1.0)
+    i = idx[0]; r0 = rr[i] - 6.0; ux, uy = math.cos(a), math.sin(a); px, py = -uy, ux        # u: away from us (up the bank), p: along the bank
+    stone = _m_clear('RV ghat sandstone', '#c9ab80', 0.85); tread = _m_clear('RV ghat tread', '#d6bd94', 0.8)
+    white = _m_clear('RV temple lime', '#f2ead8', 0.75); ochre = _m_clear('RV temple ochre', '#d99a4e', 0.75); wood = _m_clear('RV boat timber', '#5a3a22', 0.7)
+    mats = [stone, tread, white, ochre, wood, m_lamp()]
+    bm = bmesh.new()
+    def box(cx, cy, z0, lx, ly, h, mi, ang=0.0):
+        g = bmesh.ops.create_cube(bm, size=1.0); ca, sa = math.cos(ang), math.sin(ang)
         for v in g['verts']:
-            t = v.co.x + 0.5; w_ = v.co.y * 34.0; zz = ZW - 0.8 + (v.co.z + 0.5) * (0.4 * (k + 1))
-            dd = r0 + d0 + t * (40.0 - d0)
-            v.co = Vector((ux * dd - uy * w_, uy * dd + ux * w_, zz - (0.0 if v.co.z > 0 else 2.0)))
-    me = bpy.data.meshes.new('RV ghat'); bm.to_mesh(me); bm.free(); me.materials.append(stone)
-    o = bpy.data.objects.new('RV ghat', me); coll.objects.link(o)
-    cx, cy = (r0 + 52) * ux + uy * 9, (r0 + 52) * uy - ux * 9; zb = float(terrain(np.array([cx]), np.array([cy]))[0][0])
-    parts = [(12, 12, 1.6, 0, white), (7, 7, 5.5, 1.6, white)]
-    h = 7.1
-    for k in range(9):                           # shikhara: curvilinear stack of tapering courses
-        f = 1 - k / 9.5; parts.append((6.2 * f ** 0.7, 6.2 * f ** 0.7, 1.3, h, ochre if k % 3 == 2 else white)); h += 1.3
-    parts.append((0.9, 0.9, 1.4, h, ochre))
-    bm = bmesh.new(); mats = [white, ochre]
-    for sx, sy, sz, z0, m in parts:
-        g = bmesh.ops.create_cube(bm, size=1.0)
-        for v in g['verts']: v.co = Vector((cx + v.co.x * sx, cy + v.co.y * sy, zb - 0.5 + z0 + (v.co.z + 0.5) * sz))
-        for fc in {fc for v in g['verts'] for fc in v.link_faces}: fc.material_index = mats.index(m)
-    for k in range(10):                          # lamps (diyas) along the top step and at the shrine door
-        g = bmesh.ops.create_uvsphere(bm, u_segments=6, v_segments=4, radius=0.5)
-        dd = r0 + 30 + (k % 2) * 3.0; w_ = -15 + k * 3.3
-        for v in g['verts']: v.co += Vector((ux * dd - uy * w_, uy * dd + ux * w_, zl + 0.8))
-        for fc in {fc for v in g['verts'] for fc in v.link_faces}: fc.material_index = 2
-    me = bpy.data.meshes.new('RV temple'); bm.to_mesh(me); bm.free(); me.materials.append(white); me.materials.append(ochre); me.materials.append(m_lamp())
-    o = bpy.data.objects.new('RV temple', me); coll.objects.link(o)
-    print('ghat + temple at r %.0f m, az %.0f deg' % (r0, az_deg), flush=True)
+            lx_, ly_ = v.co.x * lx, v.co.y * ly
+            x_, y_ = lx_ * ca - ly_ * sa, lx_ * sa + ly_ * ca
+            v.co = Vector((cx + ux * x_ + px * y_, cy + uy * x_ + py * y_, z0 + (v.co.z + 0.5) * h))
+        for f in {f for v in g['verts'] for f in v.link_faces}: f.material_index = mi
+    def at(du, dp): return ux * (r0 + du) + px * dp, uy * (r0 + du) + py * dp
+    nst, rise, run, W = 10, 0.45, 1.6, 50.0
+    for k in range(nst):                         # each step: a block from the water up to its tread
+        cx, cy = at(k * run + run / 2, 0.0); top = ZW - 0.6 + rise * (k + 1)
+        box(cx, cy, ZW - 3.0, run, W, top - (ZW - 3.0) - 0.08, 0); box(cx, cy, top - 0.08, run, W, 0.08, 1)
+    du_top = nst * run; ztop = ZW - 0.6 + rise * nst
+    cx, cy = at(du_top + 6.0, 0.0); box(cx, cy, ZW - 2.0, 12.0, W + 6, ztop - (ZW - 2.0), 0)      # landing behind the steps
+    for dp in (-18.0, 0.0, 18.0):                # chhatris: plinth, 4 pillars, dome stack
+        cx, cy = at(du_top + 4.0, dp); box(cx, cy, ztop, 4.2, 4.2, 0.6, 0)
+        for sx_ in (-1.6, 1.6):
+            for sy_ in (-1.6, 1.6):
+                qx, qy = at(du_top + 4.0 + sx_, dp + sy_); box(qx, qy, ztop + 0.6, 0.35, 0.35, 2.6, 2)
+        box(cx, cy, ztop + 3.2, 4.2, 4.2, 0.4, 2)
+        for k in range(4): box(cx, cy, ztop + 3.6 + k * 0.45, 3.2 * (1 - k / 4.5), 3.2 * (1 - k / 4.5), 0.45, 3 if k == 3 else 2)
+    for k in range(10):                          # diyas along the top step (lit in the lights pass)
+        qx, qy = at(du_top - 0.6, -20 + k * 4.4); box(qx, qy, ztop, 0.5, 0.5, 0.5, 5)
+    for k, (du, dp, ang) in enumerate(((-9.0, -12.0, 0.3), (-11.0, 8.0, -0.2), (-14.0, 20.0, 0.5), (-8.0, 26.0, 0.1))):   # moored boats
+        cx, cy = at(du, dp); box(cx, cy, ZW - 0.4, 2.2, 8.0, 0.8, 4, ang)
+    # temple: plinth, sanctum, a 22 m curvilinear shikhara in white courses with ochre bands, finial
+    tu = du_top + 30.0; tx, ty = at(tu, 9.0); zb = ztop + 0.5
+    box(tx, ty, zb - 1.0, 16.0, 16.0, 2.5, 0); box(tx, ty, zb + 1.5, 9.0, 9.0, 6.5, 2)
+    h = zb + 8.0
+    for k in range(12):
+        f = 1 - k / 12.5; box(tx, ty, h, 8.0 * f ** 0.65, 8.0 * f ** 0.65, 1.15, 3 if k % 3 == 2 else 2); h += 1.15
+    box(tx, ty, h, 1.2, 1.2, 1.8, 3)
+    for k in range(4):                           # temple lamps for the lights pass
+        qx, qy = at(tu - 8.5, 9.0 - 3 + k * 2.0); box(qx, qy, zb + 1.6, 0.6, 0.6, 0.6, 5)
+    me = bpy.data.meshes.new('RV ghat temple'); bm.to_mesh(me); bm.free()
+    for m in mats: me.materials.append(m)
+    o = bpy.data.objects.new('RV ghat temple', me); coll.objects.link(o)
+    print('ghat + temple at r %.0f m, az %.0f deg, temple top %.1f m above the ghat' % (r0, az_deg, h + 1.8 - zb), flush=True)
 
 def build_water(coll):
     bm = bmesh.new(); bmesh.ops.create_circle(bm, cap_ends=True, segments=256, radius=R_MAX * 1.02)
