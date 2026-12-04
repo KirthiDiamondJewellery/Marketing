@@ -6,3 +6,4 @@ Sampled = median of the LIT half of the pixels showing that material (ray-cast g
 |---|---|---|---|---|---|---|
 | Door teak | #7a4f2c | #502f24 | 15.0 | 01_bathroom_1.jpg | 3000 K +0.00 EV (lowest warm step) | 960 |
 | Door teak | #7a4f2c | #734533 | 16.9 | 02_bathroom_2.jpg | 3000 K +0.00 EV (lowest warm step) | 960 |
+| Door teak | #7a4f2c | #4f2a1e | 14.7 | 03_bathroom_3.jpg | 3000 K +0.00 EV (lowest warm step) | 180 |

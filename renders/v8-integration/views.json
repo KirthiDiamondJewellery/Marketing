@@ -134,5 +134,73 @@
     "pixels": 960
    }
   }
+ },
+ "03_bathroom_3.jpg": {
+  "room": "Bathroom 3",
+  "rect": [
+   4.591,
+   -0.493,
+   6.121,
+   2.755
+  ],
+  "cam": [
+   5.821,
+   2.455,
+   1.5
+  ],
+  "yaw_deg": -112.7,
+  "lens": 16.0,
+  "wb": 3000.0,
+  "exposure_ev": 0.1,
+  "grade": {
+   "wb": 3000.0,
+   "ev": 0.0,
+   "test": "lowest warm step",
+   "neutral_source": "plaster walls / ceilings",
+   "neutral_px": 920,
+   "teal_fraction": 0.0,
+   "candidates": {
+    "3000": {
+     "rb": 47.0,
+     "luma": 72.5,
+     "teal_hue": null
+    },
+    "3250": {
+     "rb": 56.0,
+     "luma": 71.9,
+     "teal_hue": null
+    },
+    "3500": {
+     "rb": 64.0,
+     "luma": 71.4,
+     "teal_hue": null
+    },
+    "3800": {
+     "rb": 71.0,
+     "luma": 70.9,
+     "teal_hue": null
+    },
+    "4200": {
+     "rb": 79.0,
+     "luma": 70.4,
+     "teal_hue": null
+    },
+    "5000": {
+     "rb": 91.0,
+     "luma": 69.8,
+     "teal_hue": null
+    }
+   }
+  },
+  "spp": 48,
+  "seconds": 414.1,
+  "samples": {
+   "Door teak": {
+    "target_albedo": "#7a4f2c",
+    "sampled_render": "#4f2a1e",
+    "hue_deg": 14.7,
+    "pixels": 180
+   }
+  }
  }
 }
