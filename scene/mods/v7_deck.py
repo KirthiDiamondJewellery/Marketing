@@ -11,19 +11,20 @@ Deck & Terrace Garden (Blender metres): timber deck x 1.231..6.341, y -4.303..-0
   The only blank building wall on the deck is the north wall x 4.44..6.22 -> the bar goes there.
 
 1. BUILT-IN WALL BAR ('Deck & Terrace Garden – Bar', L-shaped, anchored to the north wall, plinth to the deck, no gaps):
-   - backbar x 4.60..6.00 against the north wall: reclaimed-teak carcass on a recessed plinth, teak-framed glass-door wine cooler (lit,
-     bottles racked), two fluted (reeded) teak doors with brass knobs, 4 cm cream terrazzo top; vertical teak slat panel to z 1.80 (stays under
-     the vent); two chunky floating teak shelves on brass brackets (z 1.30 / 1.62) with a few bottles, glasses, a trailing pothos; warm LED
-     under the shelves; two aged-brass opal-globe sconces at z 2.0 either side of the vent;
-   - bar counter returning along the deck's EAST edge x 6.00..6.34, y -0.69..-2.98: fluted teak front, terrazzo bar top at 1.06 with a 0.28 m
-     knee overhang, brass foot rail; THREE cane-seat teak bar stools on its west side face EAST across the garden to the river bend, so people
-     at the bar look out (a ledge on the railing was rejected: it would have to stand on the lawn 1.7-3.2 m past the deck edge);
-   - brass tray with a decanter and tumblers, a snake plant in terracotta on the counter.
-2. RE-ORIENTED LOUNGE (all seats face the open SOUTH edge / river): jhoola moved west (centre x 3.55, posts y -2.12; faces S), the two
-   armchairs turned from W to S (toed in 15 deg) flanking a coffee table centred in front of the jhoola (0.44 m swing clearance), dhurrie
-   re-centred under the group, pouf beside the east chair, lanterns regrouped at the SW corner / bar end; the 2.5 m tree planter that stood
-   dead-centre in the south view moved to the SW lawn corner, the tall plant to the SE lawn; the east-lawn tree moved south out of the bar's
-   sight line.  Walkways: north strip living slider -> bar 0.98 m, family slider entry 1.16 m.
+   - backbar x 4.60..6.00 against the north wall: old-teak ('V7 teak joinery') carcass on a recessed plinth, under-counter wine cooler with a
+     teak-framed smoked-glass door + antique-brass bar pull (lit 2700 K, 6 different bottles racked), two fluted teak doors, 4 cm
+     'Terrazzo worktop' top; full-height teak slat wall from the worktop to the 2.9 m wall head with end trims + top trim (the bath vent sits
+     behind the slats); two floating teak shelves (hidden 2700 K LED channel behind a teak lip) - 3 bottles + a carafe / 2 wine glasses +
+     an antique-brass bowl; two antique-brass globe sconces on the slat wall at 1.9 m;
+   - counter return along the old deck's EAST edge x 6.00..6.34, y -0.69..-3.60 (fluted on all three faces), terrazzo top at 1.06 with a
+     0.28 m knee overhang, antique-brass foot rail on three brackets; THREE teak stools with saffron cotton pads face EAST to the river bend
+     (a ledge on the railing was rejected: guests would stand on the planter bed / turn their backs to the bar);
+   - antique-brass tray with a decanter and two different glasses, a sansevieria in a teal-dyed jute basket.
+2. RE-ORIENTED LOUNGE (all seats face the open SOUTH edge / river), the whole terrace decked: the soil ring round the deck becomes the same
+   decking; a 0.42 m teak planter bed runs along the south balustrade (ferns, fountain grass, mondo grass, sansevieria in drifts, all
+   < 0.6 m so the view stays open); jhoola 0.6 m nearer the view, armchairs face south in a shallow V, table + urli in front, dhurrie
+   re-centred, pouf by the bar; hero colours teal / saffron / rani pink (swing cushions, armchair seats, pouf, stool pads, a pink glazed
+   pot), one print (the dhurrie); swing chains rebuilt with 3.2 cm antique-brass links; max 2 of any pot / lantern.
 3. BALUSTRADE: the 1.1 m solid plaster parapet hid the river from anyone seated (eye 1.15 m) -> cut to a 0.30 m upstand carrying clear glass
    panels between slim black steel posts with a teak handrail at 1.10 m (same height, same line).
 4. RIVER VIEW: the camera-ray world (what windows show) = the scene's own sky + a float panorama band (lat -60..+10 deg) of a procedural 3D
@@ -38,6 +39,8 @@ if _HERE not in sys.path: sys.path.insert(0, _HERE)
 import common as C
 from common import mat, col, P, obj_from_bm, smooth, new_root, adopt, box, cyl
 import decor, lamps, seating
+import kitchen as K
+import v7_main_kitchen as MK
 import v5_baths as VB
 from decor import _N, _math, _mixc, _ramp, _noise, _bump
 
@@ -48,7 +51,7 @@ PFX = ROOM + ' – '
 WALL_Y = -0.6925; WALL_Y2 = -0.5125; WALL_STEP_X = 6.221
 FLOOR_Z = -0.02
 DECK = (1.231, -4.303, 6.341, -0.7125)
-PANO_DIR = os.path.join(S, 'assets', 'river'); PANO = os.path.join(PANO_DIR, 'river_pano_v1.exr')
+PANO_DIR = os.path.join(S, 'assets', 'river'); PANO = os.path.join(PANO_DIR, 'river_pano_v4.exr')
 LAT0, LAT1 = -60.0, 10.0
 WARM = (1.0, 0.76, 0.54)
 
@@ -84,23 +87,28 @@ def _place(name, cx, cy, rot=None):
         o.location.x, o.location.y = cx, cy
     bpy.context.view_layer.update(); return o
 
-LAYOUT = [  # name, bbox centre x, y, rotation (deg, None = keep)
-    ('Jhoola swing #154', 3.55, -2.12, None),            # faces S already; posts on y -2.12, seat y -1.80..-2.45
-    ('Round table #157', 3.55, -3.27, None),
-    ('Urli #158', 3.55, -3.27, None),
-    ('Armchair #155', 2.30, -3.50, 15.0),                # front (-Y) toed in towards the S-SE
-    ('Armchair #156', 4.76, -3.50, -15.0),
-    ('Rug #153', 3.55, -3.02, None),
-    ('Pouf #159', 4.10, -3.97, None),
-    ('Lantern #162', 1.45, -4.08, None), ('Lantern #163', 1.70, -4.16, None), ('Lantern #164', 1.96, -4.10, None),
-    ('Lantern #165', 6.17, -3.24, None),
-    ('Tree #170 planter', 1.90, -5.36, None),            # was dead centre of the south view
-    ('Shrub #177', 3.71, -5.30, None),
-    ('Plant #161', 6.00, -5.52, None),
-    ('Tree #169 planter', 8.28, -4.58, None),            # out of the bar's east sight line
+LAYOUT = [  # name, bbox centre x, y, rotation (deg, None = keep)  -- the whole terrace is decked now (see deck_garden())
+    ('Jhoola swing #154', 3.55, -2.70, None),            # faces S; moved 0.6 m nearer the balustrade
+    ('Round table #157', 3.55, -3.85, None),
+    ('Urli #158', 3.55, -3.85, None),
+    ('Armchair #155', 2.35, -4.25, 10.0),                # front (-Y) faces the river, a shallow V either side of the table
+    ('Armchair #156', 4.75, -4.25, -10.0),
+    ('Rug #153', 3.55, -3.50, None),
+    ('Pouf #159', 5.55, -4.55, None),
+    ('Lantern #162', 1.52, -5.12, None),
+    ('Lantern #165', 6.80, -0.78, None),
+    ('Tree #170 planter', 7.20, -4.74, None),            # the two big tree pots stand south of the bar's sight line east to the river bend
+    ('Tree #169 planter', 8.85, -4.40, None),
 ]
 
+DROP = ['Lantern #163', 'Lantern #164', 'Pot plant #168', 'Pot plant #183', 'Pot plant #184', 'Pot plant #185', 'Plant #161']   # max 2 of any decor piece
+
 def relayout():
+    for n in DROP:
+        o = bpy.data.objects.get(PFX + n)
+        if o:
+            for q in C.family(o)[::-1]: bpy.data.objects.remove(q, do_unlink=True)
+            LOG('v7 deck: removed', n)
     moved = []
     for name, x, y, r in LAYOUT:
         o = _place(name, x, y, r)
@@ -110,34 +118,22 @@ def relayout():
 
 # ================================================================================================ materials
 def m_teak():
-    m = bpy.data.materials.get('V7 deck reclaimed teak')
-    if m: return m
-    base = VB.m_wood('teak'); m = base.copy(); m.name = 'V7 deck reclaimed teak'
-    p = P(m)
-    # deeper, oiled, slightly uneven reclaimed tone
-    nt = m.node_tree; L = nt.links.new
-    src = p.inputs['Base Color'].links[0].from_socket if p.inputs['Base Color'].is_linked else None
-    if src:
-        hsv = nt.nodes.new('ShaderNodeHueSaturation'); hsv.inputs['Saturation'].default_value = 1.05; hsv.inputs['Value'].default_value = 0.72
-        L(src, hsv.inputs['Color']); L(hsv.outputs[0], p.inputs['Base Color'])
-    p.inputs['Coat Weight'].default_value = 0.08
-    return m
+    """the flat's old-teak joinery family (shared name with the kitchens / wardrobes)"""
+    return K.wood_material('V7 teak joinery', 'wood_oak_mid', ['oak_veneer_01', 'oak_veneer_03'], '#7e5230', tile=0.9, rough_mul=0.95, rough_add=0.14)
 
-def m_terrazzo():
-    m = bpy.data.materials.get('V7 deck terrazzo')
+def m_terrazzo(): return MK.terrazzo()                 # shared 'Terrazzo worktop'
+def m_brass(): return MK.antique_brass()               # shared 'Antique brass'
+
+def m_fabric(name, hexc, sheen=0.35):
+    m = bpy.data.materials.get(name)
     if m: return m
-    m, nt, p = VB._new('V7 deck terrazzo'); L = nt.links.new; vec = VB._wpos(nt)
-    c = (*col('#e6dfd2'),)
-    c = _mixc(nt, _math(nt, 'MULTIPLY', _noise(nt, vec, 4.0, 3.0), 0.25), c, col('#d9cfbf'))
-    for sc, thr, pal, seed in ((95.0, 0.20, ['#8c8a86', '#a5603e', '#a89580', '#4f4a46'], 1.7), (330.0, 0.17, ['#9a948c', '#7a6552', '#c2b6a4', '#b8764e'], 4.3)):
-        vo = _N(nt, 'TexVoronoi', Scale=sc, Randomness=1.0); L(VB._vadd(nt, vec, (seed, seed * 0.7, seed * 1.3)), vo.inputs['Vector'])
-        wn = _N(nt, 'TexWhiteNoise', _noise_dimensions='3D'); L(vo.outputs['Position'], wn.inputs['Vector'])
-        chip = _math(nt, 'MULTIPLY', _math(nt, 'SMOOTHSTEP', thr, thr - 0.04, vo.outputs['Distance']), _math(nt, 'GREATER_THAN', wn.outputs['Value'], 0.45))
-        cc = _ramp(nt, _math(nt, 'FRACT', _math(nt, 'MULTIPLY', wn.outputs['Value'], 7.0)), [(0.0, col(pal[0])), (0.33, col(pal[1])), (0.66, col(pal[2])), (1.0, col(pal[3]))], 'CONSTANT')
-        c = _mixc(nt, chip, c, cc)
-    L(c, p.inputs['Base Color']); L(_math(nt, 'MULTIPLY_ADD', _noise(nt, vec, 30.0, 2.0), 0.08, 0.34), p.inputs['Roughness'])
-    p.inputs['Coat Weight'].default_value = 0.08; p.inputs['Coat Roughness'].default_value = 0.3
-    L(_bump(nt, _noise(nt, vec, 300.0, 2.0), 0.03, 0.0003), p.inputs['Normal']); return m
+    m, nt, p = VB._new(name); L = nt.links.new; vec = VB._wpos(nt)
+    c = col(hexc); L(_mixc(nt, _math(nt, 'MULTIPLY', _noise(nt, vec, 9.0, 3.0), 0.5), c, tuple(v * 0.82 for v in c)), p.inputs['Base Color'])
+    p.inputs['Roughness'].default_value = 0.88; p.inputs['Sheen Weight'].default_value = sheen; p.inputs['Sheen Tint'].default_value = (*c, 1)
+    L(_bump(nt, _noise(nt, vec, 900.0, 1.0), 0.12, 0.0004), p.inputs['Normal']); return m
+
+HERO = {'teal': '#1d6b68', 'saffron': '#e2962a', 'pink': '#c7346f'}     # deck hero colours, each used 3+ times
+def m_hero(k): return m_fabric('V7 deck cotton ' + k, HERO[k])
 
 def m_bottle(name, tint, dens=1.0):
     m = bpy.data.materials.get(name)
@@ -150,7 +146,8 @@ def m_bottle(name, tint, dens=1.0):
     nt.links.new(mx.outputs[0], out.inputs['Surface']); return m
 
 def m_black_steel(): return mat('V7 deck black steel', '#141312', 0.42, 0.85)
-def m_cooler_glow(): return mat('V7 deck cooler glow', '#ffe2b8', 0.5, 0.0, Emission_Color='#ffc98c', Emission_Strength=3.0)
+def m_smoked_glass(): return mat('V7 deck smoked glass', '#3a3127', 0.03, 0.0, Transmission_Weight=0.85, IOR=1.5)
+def m_cooler_glow(): return mat('V7 deck cooler glow', '#ffe2b8', 0.5, 0.0, Emission_Color='#ffc98c', Emission_Strength=6.0)
 def m_led(): return mat('V7 deck LED', '#fff0dc', 0.4, 0.0, Emission_Color='#ffc68a', Emission_Strength=10.0)
 
 # ================================================================================================ geometry helpers
@@ -188,11 +185,19 @@ def _bottle(name, kind, m, cap):
         prof = [(0, 0), (0.037, 0), (0.038, 0.01), (0.038, 0.2), (0.033, 0.23), (0.016, 0.26), (0.014, 0.31), (0, 0.31)]
     elif kind == 'spirit':
         prof = [(0, 0), (0.042, 0), (0.044, 0.01), (0.044, 0.17), (0.038, 0.19), (0.018, 0.205), (0.016, 0.24), (0, 0.24)]
+    elif kind == 'gin':
+        prof = [(0, 0), (0.034, 0), (0.036, 0.01), (0.036, 0.25), (0.03, 0.27), (0.014, 0.29), (0.013, 0.33), (0, 0.33)]
+    elif kind == 'flask':
+        prof = [(0, 0), (0.05, 0), (0.052, 0.012), (0.05, 0.12), (0.03, 0.15), (0.017, 0.16), (0.017, 0.19), (0, 0.19)]
     else:  # squat decanter
         prof = [(0, 0), (0.05, 0), (0.07, 0.04), (0.07, 0.12), (0.045, 0.17), (0.02, 0.19), (0.02, 0.22), (0, 0.22)]
     o = _lathe(name, prof, m, 36); top = prof[-2][1]
     c = cyl(name + ' cap', prof[-2][0] + 0.002, 0.03, (0, 0, top - 0.012), cap, segments=16, bevel=0.002); c.parent = o
     return o
+
+def _wineglass(name, m):
+    return _lathe(name, [(0, 0), (0.035, 0), (0.035, 0.003), (0.005, 0.006), (0.004, 0.09), (0.03, 0.12), (0.042, 0.17), (0.036, 0.21), (0.034, 0.21),
+                         (0.04, 0.17), (0.028, 0.124), (0, 0.105)], m, 36)
 
 def _tumbler(name, m, h=0.095, r=0.036):
     return _lathe(name, [(0, 0), (r * 0.92, 0), (r, h), (r - 0.003, h), (r * 0.92 - 0.003, 0.008), (0, 0.008)], m, 32)
@@ -200,109 +205,303 @@ def _tumbler(name, m, h=0.095, r=0.036):
 # ================================================================================================ 1. bar
 XB0, XB1 = 4.60, 6.00          # backbar
 YF = WALL_Y - 0.42             # backbar carcass face -1.1125
-XP0, XP1 = 6.00, 6.341         # counter body (east edge of the deck)
-YP1 = -2.98                    # counter south end
-TOP_B = (0.88, 0.92); TOP_P = (1.01, 1.06); PL = 0.10
-STOOLS_Y = (-1.52, -2.12, -2.72); STOOL_X = 5.47
+XP0, XP1 = 6.00, 6.341         # counter body (east edge of the old deck)
+YP1 = -3.60                    # counter south end
+TOP_B = (0.88, 0.92); TOP_P = (1.02, 1.06); PL = 0.10
+STOOLS_Y = (-2.20, -2.78, -3.36); STOOL_X = 5.47
+SLAT_TOP = 2.86                # under the 2.9 m wall head / coping
+SH0, SH1 = 4.92, 5.68          # floating shelves (between the sconces)
+SCONCE_X = (4.78, 5.82); SCONCE_Z = 1.90
+VENT = (5.10, 5.67, 1.83, 2.32)
 
 def build_bar():
-    coll = _coll(ROOM); teak = m_teak(); tz = m_terrazzo(); brass = VB.m_brass(); steel = m_black_steel()
+    coll = _coll(ROOM); teak = m_teak(); tz = m_terrazzo(); brass = m_brass(); steel = m_black_steel()
     dark = mat('V7 deck plinth', '#2b2119', 0.7); parts = []; rng = random.Random(7)
     A = parts.append
     # ---------------------------------------------------------------- backbar carcass
     A(_box('Bar backbar plinth', XB0 + 0.02, XB1, WALL_Y - 0.37, WALL_Y, FLOOR_Z, PL, dark, 0.003))
-    A(_box('Bar backbar carcass', XB0, XB1, YF + 0.02, WALL_Y, PL, TOP_B[0], teak, 0.004))
-    A(_box('Bar backbar top', XB0 - 0.015, XB1, YF - 0.03, WALL_Y, TOP_B[0], TOP_B[1], tz, 0.006))
-    # wine cooler bay x 4.62..5.22: teak frame + glass + lit interior with racked bottles (ends showing)
+    A(_box('Bar backbar top', XB0 - 0.015, XB1, YF - 0.03, WALL_Y, TOP_B[0], TOP_B[1], tz, 0.003))
     cx0, cx1, cz0, cz1 = XB0 + 0.02, XB0 + 0.62, PL + 0.02, TOP_B[0] - 0.02
     fr = 0.045
-    for nm, (a0, a1, b0, b1) in {'l': (cx0, cx0 + fr, cz0, cz1), 'r': (cx1 - fr, cx1, cz0, cz1), 'b': (cx0, cx1, cz0, cz0 + fr), 't': (cx0, cx1, cz1 - fr, cz1)}.items():
-        A(_box('Bar cooler frame ' + nm, a0, a1, YF - 0.002, YF + 0.02, b0, b1, teak, 0.004))
-    gl = decor._m_glass(); A(_box('Bar cooler glass', cx0 + fr, cx1 - fr, YF + 0.006, YF + 0.012, cz0 + fr, cz1 - fr, gl, 0.0))
-    A(_box('Bar cooler interior back', cx0 + fr, cx1 - fr, WALL_Y - 0.04, WALL_Y - 0.02, cz0 + fr, cz1 - fr, mat('V7 deck cooler interior', '#2a1d14', 0.6), 0.0))
-    A(_box('Bar cooler light', cx0 + fr + 0.01, cx1 - fr - 0.01, YF + 0.05, YF + 0.07, cz1 - fr - 0.012, cz1 - fr - 0.004, m_cooler_glow(), 0.0))
-    # cooler side walls + interior floor so it reads as a lit box
-    A(_box('Bar cooler cavity', cx0 + fr - 0.01, cx1 - fr + 0.01, WALL_Y - 0.36, WALL_Y - 0.02, cz0 + fr - 0.01, cz0 + fr, mat('V7 deck cooler interior', '#2a1d14', 0.6), 0.0))
-    bot_m = [m_bottle('V7 deck bottle green', '#2f4a2a', 2.0), m_bottle('V7 deck bottle amber', '#6b3a12', 2.0), m_bottle('V7 deck bottle smoke', '#3a3530', 2.2)]
-    for row in range(4):
-        z = cz0 + fr + 0.055 + row * 0.13
-        A(_box(f'Bar cooler rack {row}', cx0 + fr, cx1 - fr, WALL_Y - 0.36, YF + 0.03, z - 0.044, z - 0.036, brass, 0.0))
-        for k in range(5):
-            b = cyl(f'Bar cooler bottle {row}{k}', 0.036, 0.30, (cx0 + fr + 0.055 + k * 0.094, YF + 0.20, z), rng.choice(bot_m), segments=20, axis='Y')
-            A(b)
-            A(cyl(f'Bar cooler bottle neck {row}{k}', 0.015, 0.06, (cx0 + fr + 0.055 + k * 0.094, YF + 0.03, z), b.data.materials[0], segments=12, axis='Y'))
-    # two fluted doors x 5.22..6.00 (reeds on a door panel), brass knobs
-    d0 = XB0 + 0.62 + 0.003
+    A(_box('Bar backbar carcass', cx1, XB1, YF + 0.02, WALL_Y, PL, TOP_B[0], teak, 0.004))
+    A(_box('Bar backbar end panel', XB0, cx0 + 0.01, YF - 0.02, WALL_Y, PL, TOP_B[0], teak, 0.004))
+    A(_box('Bar cooler top panel', cx0, cx1, YF + 0.02, WALL_Y, cz1, TOP_B[0], teak, 0.003))
+    A(_box('Bar cooler floor', cx0, cx1, YF + 0.02, WALL_Y, PL, cz0, teak, 0.003))
+    A(_box('Bar cooler side', cx1 - 0.012, cx1, YF + 0.02, WALL_Y, PL, TOP_B[0], teak, 0.003))
+    A(_box('Bar cooler interior back', cx0, cx1, WALL_Y - 0.04, WALL_Y - 0.02, cz0, cz1, teak, 0.0))
+    # glass door: teak frame proud of the carcass with a 3 mm shadow reveal, smoked glass, antique-brass bar pull
+    dx0, dx1, dz0, dz1 = cx0 + 0.003, cx1 - 0.003, cz0 + 0.003, cz1 - 0.003; yd0, yd1 = YF - 0.022, YF + 0.0
+    for nm, (a0, a1, b0, b1) in {'l': (dx0, dx0 + fr, dz0, dz1), 'r': (dx1 - fr, dx1, dz0, dz1), 'b': (dx0 + fr, dx1 - fr, dz0, dz0 + fr), 't': (dx0 + fr, dx1 - fr, dz1 - fr, dz1)}.items():
+        A(_box('Bar cooler door frame ' + nm, a0, a1, yd0, yd1, b0, b1, teak, 0.003))
+    A(_box('Bar cooler door glass', dx0 + fr - 0.004, dx1 - fr + 0.004, yd0 + 0.008, yd0 + 0.014, dz0 + fr - 0.004, dz1 - fr + 0.004, m_smoked_glass(), 0.0))
+    px = dx1 - fr / 2
+    A(cyl('Bar cooler door pull', 0.007, 0.30, (px, yd0 - 0.032, (dz0 + dz1) / 2), brass, segments=16, bevel=0.002))
+    for dz in (-0.12, 0.12):
+        A(cyl(f'Bar cooler door pull post {dz:+.2f}', 0.005, 0.032, (px, yd0 - 0.016, (dz0 + dz1) / 2 + dz), brass, segments=12, axis='Y'))
+    A(_box('Bar cooler light', cx0 + 0.03, cx1 - 0.03, YF + 0.05, YF + 0.07, cz1 - 0.02, cz1 - 0.008, m_cooler_glow(), 0.0))
+    A(_box('Bar cooler lip', cx0 + 0.01, cx1 - 0.01, YF + 0.02, YF + 0.035, cz1 - 0.045, cz1, teak, 0.002))
+    bot_m = [m_bottle('V7 deck bottle green', '#2f4a2a', 2.0), m_bottle('V7 deck bottle amber', '#6b3a12', 2.0), m_bottle('V7 deck bottle smoke', '#3a3530', 2.2),
+             m_bottle('V7 deck bottle olive', '#4a4a22', 2.0), m_bottle('V7 deck bottle ruby', '#4a1418', 2.2), m_bottle('V7 deck bottle flint', '#c9d2c4', 0.8)]
+    foil = [mat('V7 deck foil burgundy', '#5a1a1e', 0.35, 0.6), mat('V7 deck foil gold', '#9a7a3a', 0.3, 0.9), mat('V7 deck foil cream', '#e6dcc6', 0.5), mat('V7 deck foil black', '#1a1816', 0.4, 0.5), mat('V7 deck cork', '#a8845a', 0.8)]
+    for row in range(2):
+        z = cz0 + 0.09 + row * 0.22
+        A(_box(f'Bar cooler rack {row}', cx0 + 0.01, cx1 - 0.02, WALL_Y - 0.36, YF + 0.06, z - 0.05, z - 0.042, teak, 0.002))
+        for k in range(3):
+            rad = rng.uniform(0.034, 0.042); ln = rng.uniform(0.25, 0.30); x = cx0 + 0.13 + k * 0.155 + rng.uniform(-0.012, 0.012)
+            A(cyl(f'Bar cooler bottle {row}{k}', rad, ln, (x, YF + 0.11 + ln / 2, z - 0.042 + rad), bot_m[row * 3 + k], segments=24, axis='Y', bevel=0.006))
+            A(cyl(f'Bar cooler bottle neck {row}{k}', 0.0145, 0.06, (x, YF + 0.082, z - 0.042 + rad), foil[(row * 2 + k) % 5], segments=14, axis='Y', bevel=0.003))
+    d0 = cx1 + 0.003
     for i in range(2):
         a0 = d0 + i * (XB1 - d0) / 2 + 0.002; a1 = d0 + (i + 1) * (XB1 - d0) / 2 - 0.002
         A(_box(f'Bar door {i}', a0, a1, YF - 0.006, YF + 0.012, PL + 0.004, TOP_B[0] - 0.004, teak, 0.003))
         A(_reeds(f'Bar door flutes {i}', 'x', a0 + 0.012, a1 - 0.012, YF - 0.006, PL + 0.03, TOP_B[0] - 0.03, teak, -1))
         kx = a1 - 0.04 if i == 0 else a0 + 0.04
         A(cyl(f'Bar door knob {i}', 0.013, 0.024, (kx, YF - 0.026, TOP_B[0] - 0.12), brass, segments=20, axis='Y', bevel=0.003))
-    # ---------------------------------------------------------------- slat panel + shelves + sconces
+    # ---------------------------------------------------------------- full-height slat wall: counter -> wall head, end trims, vent behind the slats
     sx0, sx1 = XB0, WALL_STEP_X; n = int((sx1 - sx0) / 0.05)
-    A(_box('Bar slat backing', sx0, sx1, WALL_Y - 0.008, WALL_Y, TOP_B[1], 1.80, dark, 0.0))
+    vx0, vx1, vz0, vz1 = VENT
+    for nm, (a0, a1, b0, b1) in {'w': (sx0, vx0, TOP_B[1], SLAT_TOP), 'e': (vx1, sx1, TOP_B[1], SLAT_TOP), 'lo': (vx0, vx1, TOP_B[1], vz0), 'hi': (vx0, vx1, vz1, SLAT_TOP)}.items():
+        A(_box(f'Bar slat backing {nm}', a0, a1, WALL_Y - 0.008, WALL_Y, b0, b1, dark, 0.0))
     for i in range(n):
-        x = sx0 + (i + 0.5) * (sx1 - sx0) / n
-        A(_box(f'Bar slat {i}', x - 0.019, x + 0.019, WALL_Y - 0.028, WALL_Y - 0.008, TOP_B[1], 1.80, teak, 0.004))
+        x = sx0 + (i + 0.5) * (sx1 - sx0) / n; z0 = TOP_P[1] if x > XP0 - 0.025 else TOP_B[1]
+        A(_box(f'Bar slat {i}', x - 0.019, x + 0.019, WALL_Y - 0.028, WALL_Y - 0.008, z0, SLAT_TOP, teak, 0.003))
+    A(_box('Bar slat trim w', sx0 - 0.032, sx0, WALL_Y - 0.045, WALL_Y, TOP_B[1], SLAT_TOP + 0.02, teak, 0.004))
+    A(_box('Bar slat trim e', sx1 - 0.002, sx1 + 0.03, WALL_Y - 0.045, WALL_Y, TOP_P[1], SLAT_TOP + 0.02, teak, 0.004))
+    A(_box('Bar slat trim top', sx0 - 0.032, sx1 + 0.03, WALL_Y - 0.05, WALL_Y, SLAT_TOP, SLAT_TOP + 0.04, teak, 0.004))
     for k, z in enumerate((1.30, 1.62)):
-        A(_box(f'Bar shelf {k}', XB0 + 0.08, XB1 - 0.06, WALL_Y - 0.27, WALL_Y - 0.028, z, z + 0.05, teak, 0.008))
-        for bx in (XB0 + 0.22, XB1 - 0.22):
-            A(_box(f'Bar shelf bracket {k}{bx:.1f}', bx - 0.012, bx + 0.012, WALL_Y - 0.22, WALL_Y - 0.028, z - 0.012, z, brass, 0.002))
-            A(_box(f'Bar shelf bracket upright {k}{bx:.1f}', bx - 0.012, bx + 0.012, WALL_Y - 0.036, WALL_Y - 0.028, z - 0.14, z, brass, 0.002))
-        A(_box(f'Bar shelf LED {k}', XB0 + 0.12, XB1 - 0.10, WALL_Y - 0.25, WALL_Y - 0.235, z - 0.004, z - 0.001, m_led(), 0.0))
-    # shelf styling: lower shelf -> 4 bottles + pothos; upper -> 5 glasses + small brass bowl
-    z1 = 1.35; xs = [XB0 + 0.30, XB0 + 0.40, XB0 + 0.49, XB0 + 0.60]
-    for k, (x, kind, mm) in enumerate(zip(xs, ('wine', 'spirit', 'wine', 'spirit'), (bot_m[0], m_bottle('V7 deck bottle clear', '#e8efe8', 0.6), bot_m[1], bot_m[2]))):
-        o = _bottle(f'Bar bottle {k}', kind, mm, brass if k % 2 else dark); o.location = (x, WALL_Y - 0.15, z1); A(o)
-    pot = decor.make_planter(PFX + 'Bar shelf pothos pot', radius=0.075, height=0.12, style='terracotta')
-    pot.location = (XB1 - 0.32, WALL_Y - 0.15, z1); A(pot)
-    pth = VB._pothos(PFX + 'Bar shelf pothos', (XB1 - 0.32, WALL_Y - 0.15, z1 + 0.11), random.Random(3), vines=((-0.3, 0.30), (0.15, 0.42), (0.45, 0.22)), edge_y=WALL_Y - 0.27, edge_z=1.35)
-    A(pth)
+        A(_box(f'Bar shelf {k}', SH0, SH1, WALL_Y - 0.27, WALL_Y - 0.028, z, z + 0.05, teak, 0.006))
+        for bx in (SH0 + 0.12, SH1 - 0.12):
+            A(_box(f'Bar shelf bracket {k}{bx:.2f}', bx - 0.012, bx + 0.012, WALL_Y - 0.22, WALL_Y - 0.028, z - 0.012, z, brass, 0.002))
+            A(_box(f'Bar shelf bracket upright {k}{bx:.2f}', bx - 0.012, bx + 0.012, WALL_Y - 0.036, WALL_Y - 0.028, z - 0.14, z, brass, 0.002))
+        A(_box(f'Bar shelf lip {k}', SH0, SH1, WALL_Y - 0.27, WALL_Y - 0.255, z - 0.028, z + 0.002, teak, 0.002))
+        A(_box(f'Bar shelf LED {k}', SH0 + 0.04, SH1 - 0.04, WALL_Y - 0.25, WALL_Y - 0.238, z - 0.006, z - 0.002, m_led(), 0.0))
+    # lower shelf: 3 bottles + a carafe; upper shelf: 2 wine glasses + a small antique-brass bowl
+    z1 = 1.35
     clear = VB.m_clear_glass('V7 deck glassware', '#f3f7f4', 0.01, 1.5)
-    for k in range(5):
-        o = _tumbler(f'Bar shelf glass {k}', clear); o.location = (XB0 + 0.25 + k * 0.085, WALL_Y - 0.14, 1.67); A(o)
-    bowl = _lathe('Bar shelf brass bowl', [(0, 0), (0.05, 0), (0.09, 0.04), (0.095, 0.05), (0.088, 0.05), (0.045, 0.006), (0, 0.006)], brass, 40); bowl.location = (XB1 - 0.30, WALL_Y - 0.14, 1.67); A(bowl)
-    for k, x in enumerate((XB0 + 0.18, 5.92)):
-        sc = VB.make_globe_sconce(PFX + f'Bar sconce {k}', brass); sc.matrix_world = _T(x, WALL_Y, 2.00) @ _RZ(0); A(sc)
-    # ---------------------------------------------------------------- counter return along the east edge
-    A(_box('Bar counter plinth', XP0 + 0.05, XP1, YP1 + 0.05, WALL_Y, FLOOR_Z, PL, dark, 0.003))
-    A(_box('Bar counter plinth recess', XP0 + 0.05, XP1, YP1, YP1 + 0.05, FLOOR_Z, PL, dark, 0.003))
+    for k, (x, kind, mm, cap) in enumerate(((SH0 + 0.10, 'wine', bot_m[0], foil[0]), (SH0 + 0.21, 'gin', bot_m[5], brass), (SH0 + 0.33, 'spirit', bot_m[1], dark))):
+        o = _bottle(f'Bar bottle {k}', kind, mm, cap); o.location = (x, WALL_Y - 0.15, z1); A(o)
+    car = _lathe('Bar carafe', [(0, 0), (0.045, 0), (0.05, 0.02), (0.052, 0.11), (0.03, 0.17), (0.026, 0.23), (0.031, 0.25), (0.027, 0.25), (0.022, 0.23), (0.026, 0.17), (0.047, 0.11), (0.045, 0.024), (0, 0.006)], clear, 40)
+    car.location = (SH1 - 0.16, WALL_Y - 0.15, z1); A(car)
+    for k, x in enumerate((SH0 + 0.12, SH0 + 0.23)):
+        o = _wineglass(f'Bar shelf wine glass {k}', clear); o.location = (x, WALL_Y - 0.14, 1.67); A(o)
+    bowl = _lathe('Bar shelf brass bowl', [(0, 0), (0.05, 0), (0.09, 0.04), (0.095, 0.05), (0.088, 0.05), (0.045, 0.006), (0, 0.006)], brass, 40); bowl.location = (SH1 - 0.17, WALL_Y - 0.14, 1.67); A(bowl)
+    for k, x in enumerate(SCONCE_X):
+        sc = VB.make_globe_sconce(PFX + f'Bar sconce {k}', brass); sc.matrix_world = _T(x, WALL_Y - 0.028, SCONCE_Z) @ _RZ(0); A(sc)
+    # ---------------------------------------------------------------- counter return along the east edge (fluted west, south and east faces)
+    A(_box('Bar counter plinth', XP0 + 0.05, XP1 - 0.05, YP1 + 0.05, WALL_Y, FLOOR_Z, PL, dark, 0.003))
     A(_box('Bar counter body', XP0, XP1, YP1, WALL_Y, PL, TOP_P[0], teak, 0.004))
     A(_box('Bar counter recess filler', WALL_STEP_X - 0.01, XP1, WALL_Y - 0.01, WALL_Y2, FLOOR_Z, TOP_P[1], teak, 0.003))
     A(_reeds('Bar counter flutes', 'y', YP1 + 0.02, YF - 0.05, XP0, PL + 0.02, TOP_P[0] - 0.02, teak, -1))
-    A(_box('Bar counter top', XP0 - 0.28, XP1 + 0.025, YP1 - 0.03, WALL_Y, TOP_P[0], TOP_P[1], tz, 0.008))
-    # brass foot rail on stand-offs along the guest side
-    rail = VB._tube(PFX + 'Bar foot rail', [(XP0 - 0.09, YF - 0.08, 0.22), (XP0 - 0.09, YP1 + 0.08, 0.22)], 0.019, brass, 16); A(rail)
-    for y in (YF - 0.12, (YF + YP1) / 2, YP1 + 0.12):
-        A(cyl(f'Bar foot rail post {y:.2f}', 0.012, 0.09, (XP0 - 0.045, y, 0.22), brass, segments=12, axis='X'))
-    # counter styling: brass tray + decanter + 2 tumblers, snake plant at the south end
+    A(_reeds('Bar counter end flutes', 'x', XP0 + 0.015, XP1 - 0.015, YP1, PL + 0.02, TOP_P[0] - 0.02, teak, -1))
+    A(_reeds('Bar counter east flutes', 'y', YP1 + 0.02, WALL_Y - 0.02, XP1, PL + 0.02, TOP_P[0] - 0.02, teak, 1))
+    A(_box('Bar counter top', XP0 - 0.28, XP1 + 0.03, YP1 - 0.03, WALL_Y, TOP_P[0], TOP_P[1], tz, 0.003))
+    # antique-brass foot rail lifted on three brackets, 0.22 m out from the fluted face
+    rx, rz = XP0 - 0.22, 0.21
+    A(VB._tube(PFX + 'Bar foot rail', [(rx, YF - 0.10, rz), (rx, YP1 + 0.10, rz)], 0.019, brass, 16))
+    for y in (YF - 0.14, (YF + YP1) / 2, YP1 + 0.14):
+        A(_box(f'Bar foot rail bracket {y:.2f}', rx, XP0 - 0.02, y - 0.012, y + 0.012, rz - 0.008, rz + 0.008, brass, 0.002))
+        A(_box(f'Bar foot rail plate {y:.2f}', XP0 - 0.022, XP0 + 0.004, y - 0.03, y + 0.03, rz - 0.04, rz + 0.04, brass, 0.002))
+    for y in (YF - 0.10, YP1 + 0.10):
+        A(VB._tube(PFX + f'Bar foot rail end {y:.2f}', [(rx, y, rz), (rx, y, FLOOR_Z + 0.02)], 0.012, brass, 12))
+    # counter styling: antique-brass tray + decanter + 2 different glasses; a sansevieria in a jute basket at the south end
     tray = _lathe('Bar tray', [(0, 0), (0.17, 0), (0.18, 0.02), (0.175, 0.02), (0.165, 0.004), (0, 0.004)], brass, 48); tray.location = (XP0 - 0.02, -1.62, TOP_P[1]); A(tray)
     dec = _bottle('Bar decanter', 'decanter', m_bottle('V7 deck decanter', '#d8b37a', 0.8), brass); dec.location = (XP0 - 0.05, -1.58, TOP_P[1] + 0.004); A(dec)
-    for k, (dx, dy) in enumerate(((0.06, -0.05), (0.04, 0.07))):
-        o = _tumbler(f'Bar tumbler {k}', clear); o.location = (XP0 - 0.02 + dx, -1.62 + dy, TOP_P[1] + 0.004); A(o)
-    sp = decor.make_planter(PFX + 'Bar snake plant', radius=0.09, height=0.16, style='terracotta'); sp.location = (XP0 + 0.17, YP1 + 0.16, TOP_P[1]); A(sp)
+    o = _tumbler('Bar tumbler', clear); o.location = (XP0 + 0.04, -1.67, TOP_P[1] + 0.004); A(o)
+    o = _tumbler('Bar rocks glass', clear, h=0.075, r=0.043); o.location = (XP0 + 0.02, -1.55, TOP_P[1] + 0.004); A(o)
+    sp = decor.make_planter(PFX + 'Bar snake plant', radius=0.10, height=0.17, style='basket', color='#1d6b68'); sp.location = (XP0 + 0.17, YP1 + 0.17, TOP_P[1]); A(sp)
     leafm = mat('V7 deck sansevieria', '#3f5a2c', 0.45); b = decor._B()
     for k in range(9):
-        a = 2 * math.pi * k / 9 + rng.uniform(-0.2, 0.2); h = rng.uniform(0.28, 0.42); base = Vector((XP0 + 0.17 + 0.03 * math.cos(a), YP1 + 0.16 + 0.03 * math.sin(a), TOP_P[1] + 0.14))
+        a = 2 * math.pi * k / 9 + rng.uniform(-0.2, 0.2); h = rng.uniform(0.28, 0.42); base = Vector((XP0 + 0.17 + 0.03 * math.cos(a), YP1 + 0.17 + 0.03 * math.sin(a), TOP_P[1] + 0.15))
         ax = Vector((0.18 * math.cos(a), 0.18 * math.sin(a), 1)).normalized(); b.leaf(base, ax, Vector((math.cos(a), math.sin(a), 0)), h, 0.045, leafm, fold=0.3, bend=0.05)
     A(b.obj(PFX + 'Bar snake plant leaves', angle=60))
-    # ---------------------------------------------------------------- lights
-    for k, x in enumerate((XB0 + 0.6, XB1 - 0.45)):
-        A(VB._light(PFX + f'Bar shelf glow {k}', 'AREA', (x, WALL_Y - 0.2, 1.29), 6.0, aim=(x, WALL_Y - 0.2, 0.0), shape='RECTANGLE', sx=0.5, sy=0.05))
-    A(VB._light(PFX + 'Bar cooler lamp', 'POINT', ((cx0 + cx1) / 2, YF + 0.12, cz1 - 0.08), 3.0, size=0.04, color=(1.0, 0.8, 0.6)))
+    # ---------------------------------------------------------------- lights (all 2700 K, hidden from the camera)
+    for k, z in enumerate((1.285, 1.605)):
+        A(VB._light(PFX + f'Bar shelf glow {k}', 'AREA', ((SH0 + SH1) / 2, WALL_Y - 0.2, z), 5.0, aim=((SH0 + SH1) / 2, WALL_Y - 0.2, 0.0), shape='RECTANGLE', sx=SH1 - SH0 - 0.1, sy=0.03))
+    A(VB._light(PFX + 'Bar cooler lamp', 'POINT', ((cx0 + cx1) / 2, YF + 0.14, cz1 - 0.08), 8.0, size=0.04, color=WARM))
     for p_ in parts:
         if p_.name.startswith('Bar '): p_.name = PFX + p_.name
+    for q in parts:
+        for o in C.family(q):
+            if o.type == 'LIGHT':
+                o.data.color = WARM
+                try: o.visible_camera = False
+                except Exception: pass
     root = new_root(PFX + 'Bar'); adopt(root, *[q for q in parts if q.parent is None]); root['dims'] = (XP1 - XB0, WALL_Y - YP1, TOP_P[1])
     _link(root, coll)
-    # ---------------------------------------------------------------- stools
+    # ---------------------------------------------------------------- stools: saffron cotton upholstered pads (no cane, no leather), antique-brass foot rings
     stools = []
     for k, y in enumerate(STOOLS_Y):
-        s = seating.make_stool(PFX + f'Bar stool {k + 1}', height=0.76, wood='#6a4326', seat_color='cane')
+        s = seating.make_stool(PFX + f'Bar stool {k + 1}', height=0.76, wood='#6a4326', seat_color=HERO['saffron'])
         s.location = (STOOL_X, y, FLOOR_Z + 0.02); s.rotation_euler = (0, 0, math.radians(90 + 45)); _link(s, coll); stools.append(s)
+        for o in C.family(s):
+            if o.type == 'MESH':
+                for sl in o.material_slots:
+                    if sl.material and 'brass' in sl.material.name.lower(): sl.material = brass
+                    elif sl.material and 'leather' in sl.material.name.lower(): sl.material = m_hero('saffron')     # cotton pad, no leather
     LOG('v7 deck: bar built: backbar x %.2f..%.2f (face y %.3f), counter x %.2f..%.2f y %.2f..%.2f top %.2f, %d stools facing east'
         % (XB0, XB1, YF, XP0, XP1, WALL_Y, YP1, TOP_P[1], len(stools)))
     return root, stools
+
+# ================================================================================================ 2b. decked terrace, planter bed, soft furnishings
+BED = [(1.25, -5.96), (8.50, -5.96), (9.02, -5.81), (9.39, -5.46), (9.55, -5.00), (9.55, -4.85), (8.70, -5.40), (1.25, -5.40)]
+BED_H = 0.42
+
+def deck_floor():
+    """the soil/turf ring round the timber deck becomes the same timber decking (one level), so the lounge and the bar stand on deck"""
+    o = bpy.data.objects['Floor Deck & Terrace Garden']; me = o.data; M = o.matrix_world; Mi = M.inverted()
+    deck_loops = [(li, me.vertices[me.loops[li].vertex_index].co) for p in me.polygons if p.material_index == 0 for li in p.loop_indices]
+    uvl = me.uv_layers.active
+    if uvl and len(deck_loops) >= 3:
+        import numpy as np
+        X = np.array([[(M @ co).x, (M @ co).y, 1.0] for _, co in deck_loops]); U = np.array([tuple(uvl.data[li].uv) for li, _ in deck_loops])
+        A_, *_ = np.linalg.lstsq(X, U, rcond=None)
+    for p in me.polygons: p.material_index = 0
+    for v in me.vertices:
+        w = M @ v.co; w.z = FLOOR_Z; v.co = Mi @ w
+    if uvl and len(deck_loops) >= 3:
+        for li in range(len(me.loops)):
+            w = M @ me.vertices[me.loops[li].vertex_index].co; uvl.data[li].uv = tuple(np.array([w.x, w.y, 1.0]) @ A_)
+    me.update(); LOG('v7 deck: terrace soil ring re-surfaced as timber decking')
+
+def _blades(b, base, n, h, spread, m, rng, w=0.012, arch=0.25):
+    """a clump of grass blades (thin curved strips) standing at base"""
+    for k in range(n):
+        a = rng.uniform(0, 2 * math.pi); r0 = rng.uniform(0, spread * 0.35); hh = h * rng.uniform(0.6, 1.1); lean = rng.uniform(0.15, 0.6) * spread
+        d = Vector((math.cos(a), math.sin(a), 0)); side = Vector((-d.y, d.x, 0)) * w * rng.uniform(0.7, 1.2)
+        p0 = Vector(base) + d * r0; prev = None
+        for i in range(5):
+            t = i / 4; p = p0 + Vector((0, 0, hh * t)) + d * (lean * t * t) - Vector((0, 0, arch * hh * t ** 3)); ww = side * (1 - t * 0.9)
+            row = (b.v(tuple(p - ww)), b.v(tuple(p + ww)))
+            if prev: b.face((prev[0], prev[1], row[1], row[0]), m)
+            prev = row
+
+def build_beds():
+    coll = _coll(ROOM); teak = m_teak(); parts = []
+    mulch = mat('V7 deck bed mulch', '#3a2e24', 0.95)
+    bm = bmesh.new(); vs = [bm.verts.new((x, y, FLOOR_Z)) for x, y in BED]; f = bm.faces.new(vs)
+    if f.normal.z < 0: f.normal_flip()
+    ex = bmesh.ops.extrude_face_region(bm, geom=[f]); top = [g for g in ex['geom'] if isinstance(g, bmesh.types.BMFace)][0]
+    bmesh.ops.translate(bm, vec=(0, 0, BED_H), verts=top.verts)
+    ins = bmesh.ops.inset_region(bm, faces=[top], thickness=0.045, depth=0.0)
+    bmesh.ops.translate(bm, vec=(0, 0, -0.03), verts=top.verts)
+    me = bpy.data.meshes.new(PFX + 'Planter bed'); bm.to_mesh(me); bm.free(); me.materials.append(teak); me.materials.append(mulch)
+    for p in me.polygons: p.material_index = 1 if (p.normal.z > 0.9 and p.center.z < FLOOR_Z + BED_H - 0.01) else 0
+    bed = bpy.data.objects.new(PFX + 'Planter bed', me); coll.objects.link(bed); parts.append(bed)
+    bev = bed.modifiers.new('bevel', 'BEVEL'); bev.width = 0.004; bev.segments = 2; bev.limit_method = 'ANGLE'
+    # planting: irregular drifts of 4 species (ferns re-used from the old lawn, fountain grass, mondo grass, sansevieria), all < 0.6 m
+    zs = FLOOR_Z + BED_H - 0.03; rng = random.Random(11)
+    ferns = [bpy.data.objects.get(PFX + f'Shrub #{n}') for n in range(172, 183)]; ferns = [q for q in ferns if q]
+    grass_m = mat('V7 deck fountain grass', '#8f8a52', 0.6); mondo_m = mat('V7 deck mondo grass', '#24331c', 0.5); sans_m = mat('V7 deck sansevieria', '#3f5a2c', 0.45)
+    gb = decor._B(); lb = decor._B()
+    path = [(x, -5.68) for x in [1.45 + 0.0 * i for i in range(1)]]
+    x = 1.45; spots = []
+    while x < 8.55:
+        spots.append((x, -5.67 + rng.uniform(-0.05, 0.05))); x += rng.uniform(0.30, 0.48)
+    for c in ((8.85, -5.62), (9.08, -5.42), (9.22, -5.20)): spots.append(c)
+    kinds = []; order = ['fern', 'grass', 'mondo', 'sans', 'grass', 'fern', 'mondo']; oi = 0
+    while len(kinds) < len(spots):
+        kinds += [order[oi % len(order)]] * rng.randint(2, 4); oi += 1
+    nf = 0
+    for (x, y), kd in zip(spots, kinds):
+        if kd == 'fern' and nf < len(ferns):
+            o = ferns[nf]; nf += 1; bb = _bbox(o); w0 = max(bb[1].x - bb[0].x, bb[1].y - bb[0].y)
+            s = rng.uniform(0.48, 0.6) / w0                                   # fern footprint 0.45..0.58 m -> fits the 0.56 m bed
+            o.rotation_euler = (0, 0, o.rotation_euler.z + rng.uniform(0, 2 * math.pi)); o.scale = tuple(v * s for v in o.scale); bpy.context.view_layer.update()
+            bb = _bbox(o); c = (bb[0] + bb[1]) / 2; o.location.x += x - c.x; o.location.y += y - c.y; o.location.z += zs - bb[0].z + 0.01
+        elif kd in ('grass', 'fern'):
+            _blades(gb, (x, y, zs), rng.randint(40, 60), rng.uniform(0.42, 0.58), 0.30, grass_m, rng, w=0.006, arch=0.35)
+        elif kd == 'mondo':
+            _blades(gb, (x, y, zs), rng.randint(45, 65), rng.uniform(0.17, 0.24), 0.26, mondo_m, rng, w=0.004, arch=0.5)
+        else:
+            for k in range(rng.randint(5, 8)):
+                a = rng.uniform(0, 2 * math.pi); h = rng.uniform(0.32, 0.5); base = Vector((x + 0.05 * math.cos(a), y + 0.05 * math.sin(a), zs))
+                ax = Vector((0.2 * math.cos(a), 0.2 * math.sin(a), 1)).normalized(); lb.leaf(base, ax, Vector((math.cos(a), math.sin(a), 0)), h, 0.05, sans_m, fold=0.3, bend=0.06)
+    for i in range(nf, len(ferns)):                                  # spare ferns: delete (never more than the bed needs)
+        for q in C.family(ferns[i])[::-1]: bpy.data.objects.remove(q, do_unlink=True)
+    g = gb.obj(PFX + 'Planter bed grasses', angle=70); l = lb.obj(PFX + 'Planter bed sansevieria', angle=60)
+    for q in (g, l):
+        for pl in q.data.polygons: pl.use_smooth = True
+        _link(q, coll)
+    LOG('v7 deck: planter bed along the balustrade, %d planting spots (%d ferns re-used)' % (len(spots), nf))
+    return bed
+
+GP = (6.86, -1.78)
+def glazed_planter():
+    """replaces the 3rd identical white pot (removed by the living slider): beside the bar return, a tall rani-pink glazed pot with a bird-of-paradise style plant"""
+    coll = _coll(ROOM); rng = random.Random(5)
+    pot = decor.make_planter(PFX + 'Glazed planter', radius=0.17, height=0.42, style='ceramic', color=HERO['pink']); pot.location = (GP[0], GP[1], FLOOR_Z + 0.02); _link(pot, coll)
+    leafm = mat('V7 deck strelitzia leaf', '#3d5f34', 0.42); stem = mat('V7 deck strelitzia stem', '#5d6e3a', 0.6); lb = decor._B(); zs = FLOOR_Z + 0.02 + 0.39
+    tubes = []
+    for k in range(8):
+        a = 2 * math.pi * k / 8 + rng.uniform(-0.3, 0.3); tilt = rng.uniform(0.08, 0.26); L_ = rng.uniform(0.45, 0.85)
+        d = Vector((math.cos(a) * tilt, math.sin(a) * tilt, 1)).normalized(); b0 = Vector((GP[0] + 0.03 * math.cos(a), GP[1] + 0.03 * math.sin(a), zs)); b1 = b0 + d * L_
+        tubes.append(VB._tube(PFX + f'Glazed planter stem {k}', [tuple(b0), tuple(b1)], 0.007, stem, 8))
+        lb.leaf(b1, (d + Vector((math.cos(a), math.sin(a), 0)) * 0.25).normalized(), Vector((math.cos(a + 1.57), math.sin(a + 1.57), 0)), rng.uniform(0.36, 0.48), 0.13, leafm, fold=0.15, bend=0.12)
+    lv = lb.obj(PFX + 'Glazed planter leaves', angle=60)
+    for pl in lv.data.polygons: pl.use_smooth = True
+    root = new_root(PFX + 'Glazed planter plant'); adopt(root, lv, *tubes); _link(root, coll)
+
+def soft_furnishing():
+    """hero colours teal / saffron / rani pink (each 3+ times), one print only (the dhurrie), antique brass on the swing chains + table"""
+    teal, saff, pink = m_hero('teal'), m_hero('saffron'), m_hero('pink'); brass = m_brass(); teak = m_teak()
+    J = PFX + 'Jhoola swing #154'
+    for part, m in (('mattress', saff), ('cushion0', pink), ('cushion1', teal), ('cushion2', pink)):
+        o = bpy.data.objects.get(J + ' ' + part)
+        if o:
+            o.data = o.data.copy()
+            for sl in o.material_slots: sl.material = m
+    for o in C.family(bpy.data.objects[J]) if bpy.data.objects.get(J) else []:
+        if o.type == 'MESH':
+            for sl in o.material_slots:
+                if sl.material and sl.material.name == 'Pergola teak': sl.material = teak
+                elif sl.material and sl.material.name == 'Swing chain': sl.material = brass
+    for nm in ('Armchair #155', 'Armchair #156'):
+        for o in C.family(bpy.data.objects[PFX + nm]):
+            if o.type == 'MESH':
+                for sl in o.material_slots:
+                    if sl.material and sl.material.name.startswith('seat_canvas'): sl.material = teal
+    for o in C.family(bpy.data.objects[PFX + 'Pouf #159']):
+        if o.type == 'MESH':
+            for sl in o.material_slots: sl.material = saff
+    for o in C.family(bpy.data.objects[PFX + 'Round table #157']):
+        if o.type == 'MESH':
+            for sl in o.material_slots:
+                if sl.material and 'brass' in sl.material.name: sl.material = brass
+    rebuild_chains()
+
+def rebuild_chains(a=0.0135, b=0.0072, r=0.0026, pitch=0.0205):
+    """the swing's chains with 3.2 cm antique-brass links (were 4.7 cm, chunky): four strands hook -> seat corners"""
+    import numpy as np
+    o = bpy.data.objects.get(PFX + 'Jhoola swing #154 chains')
+    if not o: return
+    M = o.matrix_world; P_ = np.array([tuple(M @ v.co) for v in o.data.vertices]); xm = P_[:, 0].mean(); strands = []
+    for side in (P_[:, 0] < xm, P_[:, 0] >= xm):
+        Q = P_[side]; zt, zb = Q[:, 2].max(), Q[:, 2].min(); T = Q[Q[:, 2] > zt - 0.03]; B = Q[Q[:, 2] < zb + 0.03]
+        top = Vector((T[:, 0].mean(), T[:, 1].mean(), zt - 0.012)); ym = B[:, 1].mean()
+        for sel in (B[:, 1] < ym, B[:, 1] >= ym):
+            strands.append((top, Vector((B[sel, 0].mean(), B[sel, 1].mean(), zb + 0.012))))
+    bm = bmesh.new(); nu, nv = 14, 6
+    for p0, p1 in strands:
+        d = p1 - p0; Ln = d.length; t = d.normalized(); u0 = t.cross(Vector((0, 0, 1)) if abs(t.z) < 0.9 else Vector((1, 0, 0))).normalized(); w0 = t.cross(u0)
+        nl = int(Ln / pitch)
+        for k in range(nl):
+            c = p0 + t * (pitch * (k + 0.5) * Ln / (nl * pitch)); u = u0 if k % 2 == 0 else w0; w = t.cross(u)
+            ring = []
+            for i in range(nu):
+                th = 2 * math.pi * i / nu; cc = c + t * (a * math.cos(th)) + u * (b * math.sin(th))
+                tg = (t * (-a * math.sin(th)) + u * (b * math.cos(th))).normalized(); nn = tg.cross(w).normalized()
+                ring.append([bm.verts.new(cc + (nn * math.cos(2 * math.pi * j / nv) + w * math.sin(2 * math.pi * j / nv)) * r) for j in range(nv)])
+            for i in range(nu):
+                for j in range(nv):
+                    bm.faces.new((ring[i][j], ring[(i + 1) % nu][j], ring[(i + 1) % nu][(j + 1) % nv], ring[i][(j + 1) % nv]))
+    Mi = M.inverted()
+    for v in bm.verts: v.co = Mi @ v.co
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    me = bpy.data.meshes.new(o.data.name + ' fine'); bm.to_mesh(me); bm.free(); me.materials.append(m_brass())
+    for pl in me.polygons: pl.use_smooth = True
+    old = o.data; o.data = me
+    if old.users == 0: bpy.data.meshes.remove(old)
+    LOG('v7 deck: swing chains rebuilt (%d strands, %.1f cm antique-brass links)' % (len(strands), 2 * (a + r) * 100))
 
 # ================================================================================================ 3. balustrade
 RAIL = [(1.231, -6.02), (8.52, -6.02), (9.07, -5.858), (9.45, -5.497), (9.61, -5.035), (9.61, -0.5125)]
@@ -325,8 +524,8 @@ def build_balustrade():
             p = a + t * (pw * (k + 0.5)); g = box(f'Balustrade glass {i}.{k}', (pw - 0.06, 0.012, RAIL_H - UPSTAND - 0.10), (0, 0, 0), glass, bevel=0.002)
             g.location = (p.x, p.y, UPSTAND + 0.04 + (RAIL_H - UPSTAND - 0.10) / 2); g.rotation_euler = (0, 0, math.radians(ang)); parts.append(g)
         sh = box(f'Balustrade shoe {i}', (L + 0.02, 0.05, 0.04), (0, 0, 0), steel, bevel=0.004); sh.location = ((a + b) / 2 + Vector((0, 0, UPSTAND + 0.02))); sh.rotation_euler = (0, 0, math.radians(ang)); parts.append(sh)
-        hr = box(f'Balustrade teak handrail {i}', (L + 0.07, 0.085, 0.045), (0, 0, 0), teak, bevel=0.012); hr.location = ((a + b) / 2 + Vector((0, 0, RAIL_H - 0.0225))); hr.rotation_euler = (0, 0, math.radians(ang)); parts.append(hr)
-        cap = box(f'Balustrade rail channel {i}', (L + 0.02, 0.03, 0.03), (0, 0, 0), steel, bevel=0.003); cap.location = ((a + b) / 2 + Vector((0, 0, RAIL_H - 0.06))); cap.rotation_euler = (0, 0, math.radians(ang)); parts.append(cap)
+        hr = box(f'Balustrade teak handrail {i}', (L + 0.05, 0.05, 0.04), (0, 0, 0), teak, bevel=0.008); hr.location = ((a + b) / 2 + Vector((0, 0, RAIL_H - 0.02))); hr.rotation_euler = (0, 0, math.radians(ang)); parts.append(hr)
+        cap = box(f'Balustrade rail channel {i}', (L + 0.02, 0.026, 0.024), (0, 0, 0), steel, bevel=0.003); cap.location = ((a + b) / 2 + Vector((0, 0, RAIL_H - 0.052))); cap.rotation_euler = (0, 0, math.radians(ang)); parts.append(cap)
     for p_ in parts: p_.name = PFX + p_.name
     root = new_root(PFX + 'Glass balustrade'); adopt(root, *parts); _link(root, coll)
     LOG('v7 deck: glass balustrade', len(parts), 'parts along', len(RAIL) - 1, 'runs')
@@ -353,7 +552,7 @@ def river_world(log=print):
     target = tint.inputs[6] if tint else view_in
     envs = [n for n in nt.nodes if n.type == 'TEX_ENVIRONMENT']
     sky = next(n for n in envs if n.image and n.image.name.startswith('sky')); view = next((n for n in envs if n.image and n.image.name.startswith('view')), None)
-    img = bpy.data.images.get('river_pano_v1') or bpy.data.images.load(path); img.name = 'river_pano_v1'; img.alpha_mode = 'CHANNEL_PACKED'
+    img = bpy.data.images.get(os.path.basename(path)) or bpy.data.images.load(path); img.name = os.path.basename(path); img.alpha_mode = 'CHANNEL_PACKED'
     try: img.colorspace_settings.name = 'Linear Rec.709'
     except Exception: pass
     if not img.packed_file: img.pack()
@@ -395,7 +594,7 @@ def apply(log=print):
     global LOG; LOG = log
     sc = bpy.context.scene
     if sc.get('v7_deck_applied'): log('v7 deck: already applied'); return
-    relayout(); build_balustrade(); build_bar(); river_world(log)
+    deck_floor(); relayout(); soft_furnishing(); glazed_planter(); build_balustrade(); build_beds(); build_bar(); river_world(log)
     bpy.context.view_layer.update(); sc['v7_deck_applied'] = 1
 
 if __name__ == '__main__':

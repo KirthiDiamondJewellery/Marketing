@@ -24,7 +24,7 @@ ZW = Z0 - 3.0       # water surface
 LAT0, LAT1 = -60.0, 10.0
 EYE = (3.8, -2.4, 1.5)   # deck eye point in apartment coordinates (the pano centre)
 # river centre line (x, y, half width) in metres relative to the pano centre
-RIVER = np.array([(-14000, -3400, 560), (-9000, -2300, 520), (-5000, -1450, 480), (-2500, -950, 450), (-900, -660, 430), (0, -590, 430),
+RIVER = np.array([(-9000, 9500, 480), (-4800, 4600, 450), (-2200, 1900, 420), (-1050, 700, 400), (-700, 60, 400), (-560, -330, 410), (-330, -560, 420), (0, -600, 430),
                   (520, -470, 410), (840, -170, 390), (960, 260, 380), (1020, 900, 380), (1250, 1900, 390), (1900, 3300, 400),
                   (3100, 5200, 420), (5200, 8200, 450), (8000, 12500, 480)], dtype=np.float64)
 R_MIN, R_MAX, N_A, N_R = 18.0, 16500.0, 1536, 640
@@ -82,7 +82,7 @@ def terrain(X, Y):
     land = Z0 + undul * sstep(60, 400, r) + hills + ridge
     land = np.where(near & (r < 400), Z0 + undul * sstep(60, 400, r) * 0.4, land)
     # banks: a 1.6 m embankment on the near side, a 25-70 m soft bank on the far side
-    bank_w = np.where(near, 6.0, 25.0 + 45.0 * fbm(X / 300.0, Y / 300.0, 3, 5))
+    bank_w = np.where(near, 16.0 + 8.0 * fbm(X / 120.0, Y / 120.0, 3, 15), 25.0 + 45.0 * fbm(X / 300.0, Y / 300.0, 3, 5))
     z = ZW + (land - ZW) * sstep(0.0, bank_w, d)
     bed = ZW - 1.5 - 3.0 * sstep(0, 60, -d)
     z = np.where(d < 0, bed, z)
@@ -97,7 +97,7 @@ def terrain(X, Y):
     wet = sstep(ZW + 1.4, ZW + 0.2, z)[:, None]
     alb = alb * (1 - wet) + (sand * 0.8 + mud * 0.2) * wet
     # near-bank promenade (pale stone) + embankment top
-    prom = (near & (d > 7.5) & (d < 12.0)).astype(float)[:, None]
+    prom = (near & (d > 26.0) & (d < 30.5)).astype(float)[:, None]
     alb = alb * (1 - prom) + _col('#c4bba8') * (0.9 + 0.2 * n2) * prom
     # far side: field patchwork between 60 m and 2.6 km from the bank, groves
     ca, sa = math.cos(0.35), math.sin(0.35); u = (X * ca + Y * sa); v = (-X * sa + Y * ca)
@@ -115,15 +115,23 @@ def terrain(X, Y):
     alb = alb * (1 - rock[:, None] * 0.6) + _col('#8a7d60') * rock[:, None] * 0.6
     # ---------------------------------------------------------------- trees
     clump = fbm(X / 60.0, Y / 60.0, 3, 12)
-    rip = sstep(4.0, 10.0, d) * sstep(70.0, 40.0, d) * np.where(near, 0.6, 1.0)
+    rip = sstep(4.0, 10.0, d) * sstep(70.0, 40.0, d) * np.where(near, 0.0, 1.0)
     clump2 = fbm(X / 140.0, Y / 140.0, 4, 14)
-    park = (near & (d > 14) & (r > 32)) * (sstep(0.38, 0.52, clump2) * 1.4 + 0.15)
+    park = (near & (d > 34) & (r > 32)) * (sstep(0.42, 0.58, clump2) * 1.0 + 0.12)
     far_grove = (~near) * grove * sstep(60, 120, d)
     td = 0.022 * (rip * (0.5 + clump)) + 0.012 * park + 0.016 * far_grove + 0.0005 * fields + 0.012 * sstep(1800, 3000, r) * (d > 200)
     td = td * sstep(3600, 3000, r) * (d > 3) * (sb < 0)
-    pd = 0.009 * sstep(3.0, 7.0, d) * sstep(35.0, 20.0, d) + 0.0003 * (near & (d > 14) & (r > 30) & (r < 400)) * clump
+    pd = 0.004 * sstep(3.0, 7.0, d) * sstep(35.0, 20.0, d) * (~near) + 0.0016 * (near & (d > 31) & (d < 40)) * (clump > 0.5) + 0.0004 * (near & (d > 40) & (r > 30) & (r < 400)) * clump
     pd = pd * (sb < 0) * sstep(2500, 2000, r)
-    return z, alb, td, pd
+    alb = alb * (1.0 - 0.30 * np.clip(park, 0, 1))[:, None]
+    mott = (0.62 + 0.5 * fbm(X / 5.0, Y / 5.0, 3, 18) + 0.15 * fbm(X / 1.6, Y / 1.6, 2, 19))
+    alb = np.where((near & (d > 31))[:, None], alb * mott[:, None] * 0.85, alb)
+    # reed beds at the water line, low scrub on the near bank slope
+    rd = 0.05 * sstep(-3.0, 0.5, d) * sstep(9.0, 4.0, d) * sstep(0.35, 0.6, fbm(X / 25.0, Y / 25.0, 3, 16)) * (sb < 0) * sstep(3000, 2000, r)
+    sd = 0.010 * (near & (d > 5) & (d < 25)) * sstep(0.3, 0.55, fbm(X / 18.0, Y / 18.0, 3, 17)) + 0.006 * (near & (d > 34) & (r > 30)) * sstep(0.45, 0.62, fbm(X / 30.0, Y / 30.0, 3, 20))
+    mud = sstep(1.5, -0.5, d)[:, None] * (d > -4)[:, None]
+    alb = alb * (1 - 0.5 * mud) + _col('#4a3f2e') * 0.5 * mud
+    return z, alb, td, pd, rd, sd
 
 def build_terrain(coll):
     _side_of_origin()
@@ -131,7 +139,7 @@ def build_terrain(coll):
     A, Rr = np.meshgrid(aa, rr); X = (Rr * np.cos(A)).ravel(); Y = (Rr * np.sin(A)).ravel()
     # centre cap
     X = np.concatenate([[0.0], X]); Y = np.concatenate([[0.0], Y])
-    z, alb, td, pd = terrain(X, Y)
+    z, alb, td, pd, rd, sd = terrain(X, Y)
     nv = len(X); co = np.column_stack([X, Y, z]).astype(np.float32)
     faces = []
     idx = lambda i, j: 1 + i * N_A + (j % N_A)
@@ -146,7 +154,7 @@ def build_terrain(coll):
     me.loops.add(len(loops)); me.loops.foreach_set('vertex_index', loops)
     me.polygons.add(len(sizes)); me.polygons.foreach_set('loop_start', starts)
     me.update(calc_edges=True); me.validate()
-    for nm, val in (('tdens', td), ('pdens', pd)):
+    for nm, val in (('tdens', td), ('pdens', pd), ('rdens', rd), ('sdens', sd)):
         at = me.attributes.new(nm, 'FLOAT', 'POINT'); at.data.foreach_set('value', val.astype(np.float32))
     ca = me.color_attributes.new('alb', 'FLOAT_COLOR', 'POINT')
     ca.data.foreach_set('color', np.column_stack([alb, np.ones(nv)]).astype(np.float32).ravel())
@@ -206,21 +214,25 @@ def m_terrain():
 
 def m_water():
     m, nt, p = _newmat('RV water'); L = nt.links.new
-    p.inputs['Base Color'].default_value = (0.018, 0.026, 0.020, 1); p.inputs['Roughness'].default_value = 0.045; p.inputs['IOR'].default_value = 1.333
+    p.inputs['Roughness'].default_value = 0.045; p.inputs['IOR'].default_value = 1.333
+    cam = _N(nt, 'CameraData'); gm = _M(nt, 'MINIMUM', _M(nt, 'DIVIDE', cam.outputs['View Distance'], 1400.0), 1.0)
+    bc = _N(nt, 'Mix', _data_type='RGBA'); L(gm, bc.inputs[0]); bc.inputs[6].default_value = (0.060, 0.064, 0.040, 1); bc.inputs[7].default_value = (0.016, 0.034, 0.038, 1)
+    L(bc.outputs[2], p.inputs['Base Color'])
     tc = _N(nt, 'TexCoord'); mp = _N(nt, 'Mapping'); mp.inputs['Scale'].default_value = (1.0, 3.2, 1.0); L(tc.outputs['Object'], mp.inputs['Vector'])
     n1 = _N(nt, 'TexNoise', Scale=0.18, Detail=4.0, Roughness=0.55); L(mp.outputs[0], n1.inputs['Vector'])
     n2 = _N(nt, 'TexNoise', Scale=1.6, Detail=2.0); L(mp.outputs[0], n2.inputs['Vector'])
-    h = _M(nt, 'ADD', n1.outputs[0], _M(nt, 'MULTIPLY', n2.outputs[0], 0.35))
-    b = _N(nt, 'Bump', Strength=0.22, Distance=0.25); L(h, b.inputs['Height']); L(b.outputs[0], p.inputs['Normal'])
+    n4 = _N(nt, 'TexNoise', Scale=0.035, Detail=2.0); L(mp.outputs[0], n4.inputs['Vector'])
+    h = _M(nt, 'ADD', _M(nt, 'MULTIPLY', n1.outputs[0], _M(nt, 'ADD', 0.4, n4.outputs[0])), _M(nt, 'MULTIPLY', n2.outputs[0], 0.3))
+    b = _N(nt, 'Bump', Strength=1.0, Distance=1.1); L(h, b.inputs['Height']); L(b.outputs[0], p.inputs['Normal'])
     # slow broad current streaks: slightly rougher bands
     n3 = _N(nt, 'TexNoise', Scale=0.004, Detail=2.0); L(mp.outputs[0], n3.inputs['Vector'])
-    L(_M(nt, 'ADD', 0.03, _M(nt, 'MULTIPLY', n3.outputs[0], 0.06)), p.inputs['Roughness'])
+    L(_M(nt, 'ADD', 0.025, _M(nt, 'MULTIPLY', _M(nt, 'POWER', n3.outputs[0], 1.6), 0.16)), p.inputs['Roughness'])
     haze(m, p.outputs[0], k=11000.0, amax=0.7); return m
 
 def m_leaves():
     m, nt, p = _newmat('RV leaves'); L = nt.links.new
     oi = _N(nt, 'ObjectInfo'); rp = _N(nt, 'ValToRGB'); el = rp.color_ramp.elements
-    stops = [(0.0, '#1f2d17'), (0.3, '#2a3c1f'), (0.55, '#344824'), (0.8, '#425229'), (1.0, '#5b6232')]
+    stops = [(0.0, '#2b3d1c'), (0.3, '#3a5124'), (0.55, '#476129'), (0.8, '#58702e'), (1.0, '#76803a')]
     for i, (pos, h) in enumerate(stops):
         e = el[i] if i < 2 else el.new(pos); e.position = pos; e.color = (*_col(h), 1)
     L(oi.outputs['Random'], rp.inputs[0])
@@ -229,94 +241,152 @@ def m_leaves():
     mul = _N(nt, 'Mix', _data_type='RGBA', _blend_type='MULTIPLY'); mul.inputs[0].default_value = 1.0; L(rp.outputs[0], mul.inputs[6])
     cm = _N(nt, 'CombineColor'); [L(mr.outputs[0], cm.inputs[i]) for i in range(3)]; L(cm.outputs[0], mul.inputs[7])
     L(mul.outputs[2], p.inputs['Base Color']); p.inputs['Roughness'].default_value = 0.7
-    vo = _N(nt, 'TexVoronoi', Scale=2.6); L(tc.outputs['Object'], vo.inputs['Vector'])
-    hh = _M(nt, 'ADD', _M(nt, 'MULTIPLY', vo.outputs['Distance'], -1.0), _M(nt, 'MULTIPLY', n.outputs[0], 0.5))
+    vo = _N(nt, 'TexVoronoi', Scale=4.5); L(tc.outputs['Object'], vo.inputs['Vector'])
+    hh = _M(nt, 'ADD', _M(nt, 'MULTIPLY', vo.outputs['Distance'], -0.6), n.outputs[0])
     b = _N(nt, 'Bump', Strength=1.0, Distance=0.35); L(hh, b.inputs['Height']); L(b.outputs[0], p.inputs['Normal'])
-    dk = _N(nt, 'MapRange'); L(vo.outputs['Distance'], dk.inputs[0]); dk.inputs[1].default_value = 0.0; dk.inputs[2].default_value = 0.6; dk.inputs[3].default_value = 1.0; dk.inputs[4].default_value = 0.55
+    dk = _N(nt, 'MapRange'); L(vo.outputs['Distance'], dk.inputs[0]); dk.inputs[1].default_value = 0.0; dk.inputs[2].default_value = 0.6; dk.inputs[3].default_value = 1.0; dk.inputs[4].default_value = 0.72
     cm2 = _N(nt, 'CombineColor'); [L(dk.outputs[0], cm2.inputs[i]) for i in range(3)]
     mul2 = _N(nt, 'Mix', _data_type='RGBA', _blend_type='MULTIPLY'); mul2.inputs[0].default_value = 1.0; L(mul.outputs[2], mul2.inputs[6]); L(cm2.outputs[0], mul2.inputs[7])
     L(mul2.outputs[2], p.inputs['Base Color'])
     tr = _N(nt, 'BsdfTranslucent'); L(mul.outputs[2], tr.inputs['Color'])
-    mx = _N(nt, 'MixShader'); mx.inputs[0].default_value = 0.18; L(p.outputs[0], mx.inputs[1]); L(tr.outputs[0], mx.inputs[2])
+    mx = _N(nt, 'MixShader'); mx.inputs[0].default_value = 0.3; L(p.outputs[0], mx.inputs[1]); L(tr.outputs[0], mx.inputs[2])
     haze(m, mx.outputs[0]); return m
 
 def m_simple(name, hexc, rough=0.8):
     m, nt, p = _newmat(name); p.inputs['Base Color'].default_value = (*_col(hexc), 1); p.inputs['Roughness'].default_value = rough
     haze(m, p.outputs[0]); return m
 
-# ------------------------------------------------------------------------------------------------ prototypes
-def _blob(bm, c, r, seed, squash=0.85, sub=2):
-    g = bmesh.ops.create_icosphere(bm, subdivisions=sub, radius=1.0)
-    for v in g['verts']:
-        p = v.co.copy(); k = 1.0 + 0.32 * mnoise.noise(p * 1.7 + Vector((seed, seed * 0.3, 0))) + 0.18 * mnoise.noise(p * 4.1 + Vector((seed, 2, 1)))
-        v.co = Vector((c[0] + p.x * r * k, c[1] + p.y * r * k, c[2] + p.z * r * k * squash))
+# ------------------------------------------------------------------------------------------------ prototypes (leaf-card foliage)
+SPECIES = {  # leaf colour stops (dark -> light) per species
+    'mango': ['#1f3318', '#2a4220', '#34502a', '#40602e'],
+    'neem': ['#3a5424', '#4d6a2c', '#5f7c34', '#728c3e'],
+    'rain': ['#2f4a22', '#3d5a28', '#4b6a2f', '#5d7a36'],
+    'ashoka': ['#22381a', '#2e4820', '#3a5726', '#47662d'],
+    'palm': ['#4a5e2a', '#5c7032', '#6e823a', '#849244'],
+    'scrub': ['#46552a', '#5a6a32', '#6f7a3c', '#878a4a'],
+    'reed': ['#6f7440', '#868a4c', '#9c9558', '#b0a468'],
+}
+def m_leafcard(name, stops, trans=0.35):
+    m, nt, p = _newmat(name); L = nt.links.new
+    oi = _N(nt, 'ObjectInfo'); tc = _N(nt, 'TexCoord')
+    n = _N(nt, 'TexNoise', Scale=0.35, Detail=2.0); L(tc.outputs['Object'], n.inputs['Vector'])
+    vo = _N(nt, 'TexVoronoi', Scale=3.0); L(tc.outputs['Object'], vo.inputs['Vector'])
+    t = _M(nt, 'ADD', _M(nt, 'MULTIPLY', oi.outputs['Random'], 0.45), _M(nt, 'ADD', _M(nt, 'MULTIPLY', n.outputs[0], 0.35), _M(nt, 'MULTIPLY', vo.outputs['Color'] if False else vo.outputs['Distance'], 0.3)))
+    rp = _N(nt, 'ValToRGB'); el = rp.color_ramp.elements
+    for i, h in enumerate(stops):
+        pos = 0.1 + 0.8 * i / (len(stops) - 1); e = el[i] if i < 2 else el.new(pos); e.position = pos; e.color = (*_col(h), 1)
+    L(t, rp.inputs[0]); L(rp.outputs[0], p.inputs['Base Color']); p.inputs['Roughness'].default_value = 0.55
+    tr = _N(nt, 'BsdfTranslucent'); L(rp.outputs[0], tr.inputs['Color'])
+    mx = _N(nt, 'MixShader'); mx.inputs[0].default_value = trans; L(p.outputs[0], mx.inputs[1]); L(tr.outputs[0], mx.inputs[2])
+    haze(m, mx.outputs[0]); return m
 
 def _trunk(bm, base, top, r0, r1, seg=6):
     d = Vector(top) - Vector(base); q = d.to_track_quat('Z', 'Y').to_matrix().to_4x4()
     g = bmesh.ops.create_cone(bm, cap_ends=False, segments=seg, radius1=r0, radius2=r1, depth=d.length)
     bmesh.ops.transform(bm, matrix=Matrix.Translation((Vector(base) + Vector(top)) / 2) @ q, verts=g['verts'])
 
-def make_tree(name, kind, seed, leaves, bark, coll):
+def _cards(bm, rng, c, r, n, size, squash=0.8, shell=0.55):
+    """n random leaf-cluster triangles filling a sphere clump (centre c, radius r), denser towards its surface"""
+    for k in range(n):
+        while True:
+            q = Vector((rng.uniform(-1, 1), rng.uniform(-1, 1), rng.uniform(-1, 1)))
+            if q.length <= 1: break
+        q = q.normalized() * (shell + (1 - shell) * rng.random() ** 0.5) * q.length ** 0.2
+        p = Vector((c[0] + q.x * r, c[1] + q.y * r, c[2] + q.z * r * squash))
+        s = size * rng.uniform(0.6, 1.3)
+        a = Vector((rng.uniform(-1, 1), rng.uniform(-1, 1), rng.uniform(-0.6, 0.6))).normalized()
+        b = a.cross(Vector((rng.uniform(-1, 1), rng.uniform(-1, 1), rng.uniform(-1, 1)))).normalized()
+        v0 = bm.verts.new(p + a * s); v1 = bm.verts.new(p - a * s * 0.5 + b * s * 0.85); v2 = bm.verts.new(p - a * s * 0.5 - b * s * 0.85)
+        bm.faces.new((v0, v1, v2))
+
+def _crown(bm, rng, rxy, rz, zc, nclump, cards, size, flat=False, squash=0.8):
+    """irregular crown: nclump sub-clumps on an ellipsoid (a flat layer for umbrella trees), filled with leaf-cluster cards; gaps stay open"""
+    cs = []
+    for k in range(nclump):
+        while True:
+            q = Vector((rng.uniform(-1, 1), rng.uniform(-1, 1), rng.uniform(-0.2 if flat else -0.7, 1)))
+            if q.length <= 1: break
+        cs.append((q.x * rxy * 0.8, q.y * rxy * 0.8, zc + q.z * rz * 0.7))
+    for c in cs:
+        _cards(bm, rng, c, rxy * rng.uniform(0.28, 0.42), cards // nclump, size, squash)
+    return cs
+
+def _branches(bmT, rng, H0, cs, r0):
+    for c in cs[:6]:
+        _trunk(bmT, (0, 0, H0), (c[0] * 0.8, c[1] * 0.8, c[2] - 0.6), r0, r0 * 0.4, 5)
+
+def make_tree(name, kind, seed, mats, bark, coll):
     rng = random.Random(seed); bmL = bmesh.new(); bmT = bmesh.new()
-    if kind == 'broad':
-        H = rng.uniform(9, 14); cr = rng.uniform(3.8, 5.8); zc = H * 0.66
-        _trunk(bmT, (0, 0, -0.5), (0, 0, H * 0.5), 0.36, 0.24, 7)
-        for k in range(4):
-            a = rng.uniform(0, 2 * math.pi); _trunk(bmT, (0, 0, H * 0.42), (math.cos(a) * cr * 0.5, math.sin(a) * cr * 0.5, zc), 0.16, 0.08, 5)
-        for k in range(rng.randint(16, 24)):
-            while True:
-                q = Vector((rng.uniform(-1, 1), rng.uniform(-1, 1), rng.uniform(-1, 1)))
-                if q.length <= 1: break
-            c = (q.x * cr * 0.72, q.y * cr * 0.72, zc + q.z * cr * 0.42); r = cr * rng.uniform(0.26, 0.42)
-            _blob(bmL, c, r, seed * 10 + k, 0.78)
-    elif kind == 'tall':
-        H = rng.uniform(14, 20); cr = rng.uniform(2.2, 3.2)
-        _trunk(bmT, (0, 0, -0.5), (0.3, 0.2, H * 0.75), 0.22, 0.1)
-        for k in range(14):
-            c = (rng.uniform(-1.3, 1.3) + 0.3, rng.uniform(-1.3, 1.3) + 0.2, H * rng.uniform(0.5, 0.95)); _blob(bmL, c, cr * rng.uniform(0.3, 0.5), seed * 10 + k, 1.1)
-    elif kind == 'bush':
-        H = rng.uniform(2.5, 4.5)
-        for k in range(4):
-            c = (rng.uniform(-1.5, 1.5), rng.uniform(-1.5, 1.5), H * 0.45); _blob(bmL, c, H * rng.uniform(0.35, 0.55), seed * 10 + k, 0.75)
+    if kind == 'mango':
+        H = rng.uniform(8, 12); cr = rng.uniform(4.0, 5.5); zc = H * 0.62
+        _trunk(bmT, (0, 0, -0.5), (0, 0, H * 0.38), 0.34, 0.26, 7)
+        cs = _crown(bmL, rng, cr, cr * 0.7, zc, 10, 2600, 0.42); _branches(bmT, rng, H * 0.36, cs, 0.15)
+    elif kind == 'neem':
+        H = rng.uniform(10, 15); cr = rng.uniform(3.5, 5.0); zc = H * 0.66
+        _trunk(bmT, (0, 0, -0.5), (0.2, 0.1, H * 0.5), 0.3, 0.18, 7)
+        cs = _crown(bmL, rng, cr, cr * 0.85, zc, 14, 1700, 0.34); _branches(bmT, rng, H * 0.45, cs, 0.12)
+    elif kind == 'rain':
+        H = rng.uniform(10, 14); cr = rng.uniform(7.0, 9.0); zc = H * 0.8
+        _trunk(bmT, (0, 0, -0.5), (0, 0, H * 0.45), 0.5, 0.36, 7)
+        cs = _crown(bmL, rng, cr, cr * 0.25, zc, 16, 3200, 0.45, flat=True); _branches(bmT, rng, H * 0.42, cs, 0.2)
+    elif kind == 'ashoka':
+        H = rng.uniform(12, 18); cr = rng.uniform(1.6, 2.3)
+        _trunk(bmT, (0, 0, -0.5), (0, 0, H * 0.9), 0.2, 0.08, 6)
+        for k in range(9):
+            t = k / 8; c = (rng.uniform(-0.3, 0.3), rng.uniform(-0.3, 0.3), H * (0.25 + 0.68 * t))
+            _cards(bmL, rng, c, cr * (1.0 - 0.6 * t) * rng.uniform(0.8, 1.1), 160, 0.32, 0.9)
+    elif kind == 'scrub':
+        H = rng.uniform(1.5, 3.2)
+        for k in range(rng.randint(3, 5)):
+            c = (rng.uniform(-1.4, 1.4), rng.uniform(-1.4, 1.4), H * 0.5); _cards(bmL, rng, c, H * rng.uniform(0.4, 0.6), 260, 0.26, 0.75)
+    elif kind == 'reed':
+        for k in range(110):
+            a = rng.uniform(0, 2 * math.pi); rr = rng.uniform(0, 1.3) ** 0.7; x, y = math.cos(a) * rr, math.sin(a) * rr; h = rng.uniform(1.2, 2.6)
+            lean = Vector((rng.uniform(-0.35, 0.35), rng.uniform(-0.35, 0.35), 0)); w = rng.uniform(0.015, 0.03); side = Vector((-math.sin(a), math.cos(a), 0)) * w
+            base = Vector((x, y, -0.3)); top = base + Vector((0, 0, h)) + lean
+            v0 = bmL.verts.new(base - side); v1 = bmL.verts.new(base + side); v2 = bmL.verts.new(top); bmL.faces.new((v0, v1, v2))
     elif kind == 'palm':
-        H = rng.uniform(10, 16); lean = Vector((rng.uniform(-1, 1), rng.uniform(-1, 1), 0)).normalized() * rng.uniform(0.8, 2.0)
-        pts = [Vector((0, 0, -0.5)) + lean * (t * t) + Vector((0, 0, H * t)) for t in np.linspace(0, 1, 7)]
-        for a, b in zip(pts[:-1], pts[1:]): _trunk(bmT, a, b, 0.2, 0.17, 6)
+        H = rng.uniform(9, 17); lean = Vector((rng.uniform(-1, 1), rng.uniform(-1, 1), 0)).normalized() * rng.uniform(0.6, 2.4)
+        pts = [Vector((0, 0, -0.5)) + lean * (t * t) + Vector((0, 0, H * t)) for t in np.linspace(0, 1, 8)]
+        for a, b in zip(pts[:-1], pts[1:]): _trunk(bmT, a, b, 0.19, 0.16, 6)
         top = pts[-1]
-        for k in range(14):
-            az = 2 * math.pi * k / 14 + rng.uniform(-0.2, 0.2); el = rng.uniform(-0.1, 0.75); Lf = rng.uniform(3.2, 4.6)
+        for k in range(rng.randint(14, 19)):
+            az = 2 * math.pi * k / 16 + rng.uniform(-0.25, 0.25); el = rng.uniform(-0.35, 0.7); Lf = rng.uniform(3.4, 4.8)
             dirv = Vector((math.cos(az) * math.cos(el), math.sin(az) * math.cos(el), math.sin(el))); side = Vector((-math.sin(az), math.cos(az), 0))
-            prev = None
-            for i in range(7):
-                t = i / 6; p = top + dirv * (Lf * t) - Vector((0, 0, 1.6 * t * t * Lf / 4.0)); w = 0.75 * math.sin(math.pi * min(1, t * 1.15)) + 0.05
-                row = [bmL.verts.new(p - side * w + Vector((0, 0, -0.15 * w))), bmL.verts.new(p + Vector((0, 0, 0.05))), bmL.verts.new(p + side * w + Vector((0, 0, -0.15 * w)))]
-                if prev:
-                    bmL.faces.new((prev[0], prev[1], row[1], row[0])); bmL.faces.new((prev[1], prev[2], row[2], row[1]))
-                prev = row
-    # one mesh object per prototype (leaves = slot 0, wood = slot 1) so 'Separate Children' instances whole trees
+            droop = rng.uniform(1.4, 2.4)
+            for i in range(1, 26):
+                t = i / 25; p = top + dirv * (Lf * t) - Vector((0, 0, droop * t * t))
+                ll = 0.85 * math.sin(math.pi * min(1.0, 0.15 + t)) + 0.15
+                for sg in (-1, 1):
+                    tip = p + side * sg * ll * 0.8 + Vector((0, 0, -ll * 0.55)) + dirv * 0.12
+                    v0 = bmL.verts.new(p); v1 = bmL.verts.new(p + dirv * 0.06); v2 = bmL.verts.new(tip); bmL.faces.new((v0, v1, v2))
     for f in bmT.faces: f.material_index = 1
     me_t = bpy.data.meshes.new('tmp'); bmT.to_mesh(me_t); bmT.free(); bmL.from_mesh(me_t); bpy.data.meshes.remove(me_t)
-    me = bpy.data.meshes.new(name); bmL.to_mesh(me); bmL.free(); me.materials.append(leaves); me.materials.append(bark)
-    for pl in me.polygons: pl.use_smooth = True
+    me = bpy.data.meshes.new(name); bmL.to_mesh(me); bmL.free(); me.materials.append(mats[kind]); me.materials.append(bark)
     o = bpy.data.objects.new(name, me); coll.objects.link(o)
     return o
 
 def build_prototypes():
-    leaves = m_leaves(); bark = m_simple('RV bark', '#4a3b2e', 0.85); palmleaf = leaves
-    ct = bpy.data.collections.new('RV tree protos'); cp = bpy.data.collections.new('RV palm protos')
+    bark = m_simple('RV bark', '#3b342c', 0.85)
+    mats = {k: m_leafcard('RV leaves ' + k, v, 0.25 if k == 'reed' else 0.35) for k, v in SPECIES.items()}
+    cols = {}
+    plan = {'tdens': (('mango', 4), ('neem', 4), ('rain', 2), ('ashoka', 2)), 'pdens': (('palm', 4),), 'rdens': (('reed', 3),), 'sdens': (('scrub', 3),)}
     k = 0
-    for kind, n in (('broad', 6), ('tall', 2), ('bush', 2)):
-        for i in range(n): make_tree(f'RV tree {kind} {i}', kind, 100 + k, leaves, bark, ct); k += 1
-    for i in range(3): make_tree(f'RV palm {i}', 'palm', 500 + i, palmleaf, bark, cp)
-    return ct, cp
+    for att, kinds in plan.items():
+        c = bpy.data.collections.new('RV protos ' + att); cols[att] = c
+        for kind, n in kinds:
+            for i in range(n): make_tree(f'RV {kind} {i}', kind, 100 + k, mats, bark, c); k += 1
+    return cols
 
 # ------------------------------------------------------------------------------------------------ scatter (geometry nodes)
-def add_scatter(terr, ct, cp):
+SCALES = {'tdens': (0.6, 1.5), 'pdens': (0.8, 1.25), 'rdens': (0.7, 1.3), 'sdens': (0.6, 1.4)}
+def add_scatter(terr, cols):
     ng = bpy.data.node_groups.new('RV scatter', 'GeometryNodeTree')
     ng.interface.new_socket('Geometry', in_out='INPUT', socket_type='NodeSocketGeometry'); ng.interface.new_socket('Geometry', in_out='OUTPUT', socket_type='NodeSocketGeometry')
     N = ng.nodes; L = ng.links.new; gi = N.new('NodeGroupInput'); go = N.new('NodeGroupOutput'); join = N.new('GeometryNodeJoinGeometry')
     L(gi.outputs[0], join.inputs[0])
-    for att, coll, seed, smin, smax in (('tdens', ct, 3, 0.75, 1.3), ('pdens', cp, 9, 0.85, 1.2)):
+    for si, (att, coll) in enumerate(cols.items()):
+        seed = 3 + 6 * si; smin, smax = SCALES[att]
         na = N.new('GeometryNodeInputNamedAttribute'); na.data_type = 'FLOAT'; na.inputs['Name'].default_value = att
         dp = N.new('GeometryNodeDistributePointsOnFaces'); dp.distribute_method = 'RANDOM'; dp.inputs['Seed'].default_value = seed
         L(gi.outputs[0], dp.inputs['Mesh']); L(na.outputs[0] if na.outputs[0].enabled else [s for s in na.outputs if s.enabled][0], dp.inputs['Density'])
@@ -335,6 +405,7 @@ def add_scatter(terr, ct, cp):
         L(ip.outputs[0], join.inputs[0])
     L(join.outputs[0], go.inputs[0])
     md = terr.modifiers.new('RV scatter', 'NODES'); md.node_group = ng
+
 
 def build_boats(coll):
     wood = m_simple('RV boat wood', '#5a3a22', 0.7); canopy = m_simple('RV boat canopy', '#6d5a3c', 0.9); paint = m_simple('RV boat paint', '#2d5d6a', 0.6)
@@ -381,8 +452,8 @@ def setup(src):
     for me in list(bpy.data.meshes): bpy.data.meshes.remove(me)
     coll = bpy.data.collections.new('RV landscape'); sc.collection.children.link(coll)
     ter = build_terrain(coll); ter.data.materials.append(m_terrain())
-    ct, cp = build_prototypes(); add_scatter(ter, ct, cp)
-    build_water(coll); build_boats(coll)
+    add_scatter(ter, build_prototypes())
+    build_water(coll)
     c = sc.cycles; c.device = 'CPU'; c.use_adaptive_sampling = True; c.adaptive_threshold = 0.02; c.use_denoising = True
     try: c.denoiser = 'OPENIMAGEDENOISE'
     except Exception: pass
@@ -399,7 +470,7 @@ def pano_camera(sc, width):
     sc.render.resolution_x = width; sc.render.resolution_y = int(round(width * (LAT1 - LAT0) / 360.0)); sc.render.resolution_percentage = 100
     return cam
 
-def persp_camera(sc, az, pitch, lens, res=(1280, 800)):
+def persp_camera(sc, az, pitch, lens, res=tuple(int(v) for v in os.environ.get('RV_RES', '1280x800').split('x'))):
     cd = bpy.data.cameras.new('RV persp'); cd.lens = lens; cd.clip_start = 0.5; cd.clip_end = 60000
     cam = bpy.data.objects.new('RV persp', cd); sc.collection.objects.link(cam); sc.camera = cam
     cam.rotation_euler = (math.radians(90 + pitch), 0, math.radians(az - 90)); sc.render.resolution_x, sc.render.resolution_y = res
