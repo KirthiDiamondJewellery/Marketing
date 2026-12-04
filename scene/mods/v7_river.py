@@ -544,7 +544,7 @@ def build_boats(coll):
 def _m_clear(name, hexc, rough=0.8):
     """landmark material with ~30 % less aerial haze, so the ghat / temple read at 1 km"""
     m, nt, p = _newmat(name); p.inputs['Base Color'].default_value = (*_col(hexc), 1); p.inputs['Roughness'].default_value = rough
-    haze(m, p.outputs[0], k=7900.0, amax=0.6); return m
+    haze(m, p.outputs[0], k=9500.0, amax=0.5); return m
 
 def build_ghat(coll, az_deg=-82.0):
     """a 50 m sandstone ghat (10 steps of 0.45 m, #b89a72) with three chhatris and moored boats, and a 22 m ochre / white shikhara temple
@@ -566,26 +566,26 @@ def build_ghat(coll, az_deg=-82.0):
             v.co = Vector((cx + ux * x_ + px * y_, cy + uy * x_ + py * y_, z0 + (v.co.z + 0.5) * h))
         for f in {f for v in g['verts'] for f in v.link_faces}: f.material_index = mi
     def at(du, dp): return ux * (r0 + du) + px * dp, uy * (r0 + du) + py * dp
-    nst, rise, run, W = 10, 0.45, 1.6, 50.0
+    nst, rise, run, W = 12, 0.45, 1.7, 72.0
     for k in range(nst):                         # each step: a block from the water up to its tread
         cx, cy = at(k * run + run / 2, 0.0); top = ZW - 0.6 + rise * (k + 1)
         box(cx, cy, ZW - 3.0, run, W, top - (ZW - 3.0) - 0.08, 0); box(cx, cy, top - 0.08, run, W, 0.08, 1)
     du_top = nst * run; ztop = ZW - 0.6 + rise * nst
     cx, cy = at(du_top + 6.0, 0.0); box(cx, cy, ZW - 2.0, 12.0, W + 6, ztop - (ZW - 2.0), 0)      # landing behind the steps
-    for dp in (-18.0, 0.0, 18.0):                # chhatris: plinth, 4 pillars, dome stack
+    for dp in (-28.0, -9.0, 10.0, 29.0):           # chhatris: plinth, 4 pillars, dome stack
         cx, cy = at(du_top + 4.0, dp); box(cx, cy, ztop, 4.2, 4.2, 0.6, 0)
         for sx_ in (-1.6, 1.6):
             for sy_ in (-1.6, 1.6):
                 qx, qy = at(du_top + 4.0 + sx_, dp + sy_); box(qx, qy, ztop + 0.6, 0.35, 0.35, 2.6, 2)
         box(cx, cy, ztop + 3.2, 4.2, 4.2, 0.4, 2)
         for k in range(4): box(cx, cy, ztop + 3.6 + k * 0.45, 3.2 * (1 - k / 4.5), 3.2 * (1 - k / 4.5), 0.45, 3 if k == 3 else 2)
-    for k in range(10):                          # diyas along the top step (lit in the lights pass)
-        qx, qy = at(du_top - 0.6, -20 + k * 4.4); box(qx, qy, ztop, 0.5, 0.5, 0.5, 5)
+    for k in range(48):                          # diyas: 48 small points along the steps, landing and shrine (lit in the lights pass)
+        qx, qy = at(du_top - 0.6 - 1.7 * (k % 3), -33 + (k // 3) * 4.4 + (k % 2) * 1.3); box(qx, qy, ztop - 0.45 * (k % 3), 0.22, 0.22, 0.22, 5)
     for k, (du, dp, ang) in enumerate(((-9.0, -12.0, 0.3), (-11.0, 8.0, -0.2), (-14.0, 20.0, 0.5), (-8.0, 26.0, 0.1))):   # moored boats
         cx, cy = at(du, dp); box(cx, cy, ZW - 0.4, 2.2, 8.0, 0.8, 4, ang)
     # temple: plinth, sanctum, a 22 m curvilinear shikhara in white courses with ochre bands, finial
     tu = du_top + 30.0; tx, ty = at(tu, 9.0); zb = ztop + 0.5
-    box(tx, ty, zb - 1.0, 16.0, 16.0, 2.5, 0); box(tx, ty, zb + 1.5, 9.0, 9.0, 6.5, 2)
+    box(tx, ty, zb - 1.0, 18.0, 18.0, 2.5, 0); box(tx, ty, zb + 1.5, 10.0, 10.0, 6.5, 2)
     h = zb + 8.0
     for k in range(12):
         f = 1 - k / 12.5; box(tx, ty, h, 8.0 * f ** 0.65, 8.0 * f ** 0.65, 1.15, 3 if k % 3 == 2 else 2); h += 1.15

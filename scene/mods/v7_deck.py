@@ -226,7 +226,7 @@ def m_teak():
     except Exception: pass
     return m
 
-TZ_BASE = '#e4dccb'
+TZ_BASE = '#e8dfcc'
 TZ_CHIPS = [(0.00, '#8f877c'), (0.22, '#b98a4a'), (0.40, '#a35a3a'), (0.56, '#6e4e36'), (0.70, '#c8b89a'), (0.84, '#9b958d'), (0.95, '#2f3a30')]
 TZ_LAYERS = ((300.0, 0.30, 0.80), (120.0, 0.30, 0.70), (60.0, 0.28, 0.60), (30.0, 0.22, 0.45))   # (voronoi scale /m, radius, keep) -> 2, 5, 9, 15 mm chips
 def m_terrazzo():
@@ -248,7 +248,7 @@ def m_terrazzo():
         chip = _ramp(nt, sep.outputs[0], [(pos, col(h)) for pos, h in TZ_CHIPS], interp='CONSTANT')
         base = _mixc(nt, mk, base, chip)
     L(base, p.inputs['Base Color'])
-    rr = _N(nt, 'MapRange'); L(_noise(nt, vec, 6.0, 2.0), rr.inputs[0]); rr.inputs[3].default_value = 0.43; rr.inputs[4].default_value = 0.47; L(rr.outputs[0], p.inputs['Roughness'])
+    rr = _N(nt, 'MapRange'); L(_noise(nt, vec, 6.0, 2.0), rr.inputs[0]); rr.inputs[3].default_value = 0.48; rr.inputs[4].default_value = 0.52; L(rr.outputs[0], p.inputs['Roughness'])
     p.inputs['Specular IOR Level'].default_value = 0.20
     L(_bump(nt, _noise(nt, vec, 900.0, 1.0), 0.03, 0.0002), p.inputs['Normal'])
     m['deck_r4'] = 1
@@ -296,7 +296,7 @@ def m_deck_opal():
     lv = _N(nt, 'Value'); lv.name = lv.label = 'sconce level'; lv.outputs[0].default_value = 1.0
     lw = _N(nt, 'LayerWeight', Blend=0.6)
     fall = _math(nt, 'POWER', _math(nt, 'SUBTRACT', 1.0, lw.outputs['Facing']), 1.6)                  # 1 at the centre -> 0 at the rim
-    L(_math(nt, 'MULTIPLY', _math(nt, 'MULTIPLY_ADD', fall, 1.25, 0.18), lv.outputs[0]), p.inputs['Emission Strength'])
+    L(_math(nt, 'MULTIPLY', _math(nt, 'MULTIPLY_ADD', fall, 0.75, 0.11), lv.outputs[0]), p.inputs['Emission Strength'])   # -40 % (r6)
     return m
 def m_black_steel(): return mat('V7 deck black steel', '#141312', 0.42, 0.85)
 def m_smoked_glass(): return mat('V7 deck smoked glass', '#6a5a48', 0.03, 0.0, Transmission_Weight=0.92, IOR=1.5)
@@ -484,9 +484,10 @@ def build_bar():
     # globe sconces: a scallop up and down the slats from each (narrow spots grazing the slat face) + the globe's own glow
     for k, x in enumerate(SCONCE_X):
         for dz, nm in ((1, 'up'), (-1, 'down')):
-            A(VB._light(PFX + f'Bar sconce {k} scallop {nm}', 'SPOT', (x, WALL_Y - 0.075, SCONCE_Z + 0.08 * dz), 4.9, aim=(x, WALL_Y - 0.03, SCONCE_Z + 1.0 * dz), size=0.02, spot=58, blend=0.35))
+            A(VB._light(PFX + f'Bar sconce {k} scallop {nm}', 'SPOT', (x, WALL_Y - 0.075, SCONCE_Z + 0.08 * dz), 2.9, aim=(x, WALL_Y - 0.03, SCONCE_Z + 1.0 * dz), size=0.02, spot=58, blend=0.35))
     A(VB._light(PFX + 'Bar cooler lamp', 'AREA', ((cx0 + cx1) / 2, YF + 0.12, cz1 - 0.012), 14.0, aim=((cx0 + cx1) / 2, YF + 0.16, cz0), shape='RECTANGLE', sx=cx1 - cx0 - 0.08, sy=0.02, spread=150))
     # worktop-lip LED channels (2700 K, ~9 W/m): under the return's knee overhang and under the backbar worktop front -> warm pools on deck + fluting
+    A(VB._light(PFX + 'Bar return warm fill', 'AREA', ((XP0 + XP1) / 2 - 0.1, (YP1 + YF) / 2, 2.6), 30.0, aim=((XP0 + XP1) / 2 - 0.1, (YP1 + YF) / 2, 0.0), shape='RECTANGLE', sx=0.6, sy=YF - YP1, spread=90))
     A(VB._light(PFX + 'Bar return lip LED', 'AREA', (XP0 - 0.25, (YP1 + YF) / 2, TOP_P[0] - 0.004), 9.0 * (YF - YP1), aim=(XP0 - 0.25, (YP1 + YF) / 2, 0.0), shape='RECTANGLE', sx=0.02, sy=YF - YP1 - 0.1, spread=140))
     A(VB._light(PFX + 'Bar backbar lip LED', 'AREA', ((XB0 + XB1) / 2, YF - 0.012, TOP_B[0] - 0.004), 9.0 * (XB1 - XB0), aim=((XB0 + XB1) / 2, YF - 0.012, 0.0), shape='RECTANGLE', sx=XB1 - XB0 - 0.1, sy=0.02, spread=140))
     for p_ in parts:
@@ -499,7 +500,19 @@ def build_bar():
                 except Exception: o.data.color = WARM
                 try: o.visible_camera = False
                 except Exception: pass
-                if 'sconce' in o.name and o.data.type == 'POINT': o.data.energy = 4.2      # the globe lamp (-30 % vs r3)
+                if 'sconce' in o.name and o.data.type == 'POINT': o.data.energy = 2.5      # the globe lamp (-30 % vs r3)
+    for q in parts:                               # one teak: per-part saturation trim so lit flutes / doors / slats all sample ~#8a5a30-#94613a
+        if q.type != 'MESH': continue
+        f = 0.75 if ('flutes' in q.name or 'Bar door' in q.name or 'counter body' in q.name) else (1.15 if 'Bar slat ' in q.name else None)
+        if f is None: continue
+        for sl in q.material_slots:
+            if sl.material and sl.material.name == 'V7 deck old teak':
+                nm = 'V7 deck old teak sat %.2f' % f; mm = bpy.data.materials.get(nm)
+                if not mm:
+                    mm = sl.material.copy(); mm.name = nm
+                    for nd in mm.node_tree.nodes:
+                        if nd.type == 'HUE_SAT': nd.inputs['Saturation'].default_value = f
+                sl.material = mm
     root = new_root(PFX + 'Bar'); adopt(root, *[q for q in parts if q.parent is None]); root['dims'] = (XP1 - XB0, WALL_Y - YP1, TOP_P[1])
     _link(root, coll)
     # ---------------------------------------------------------------- stools: saffron cotton upholstered pads (no cane, no leather), antique-brass foot rings
@@ -827,11 +840,11 @@ def m_lime_plaster():
     m = bpy.data.materials.get('V7 deck lime plaster')
     if m: return m
     m = bpy.data.materials.new('V7 deck lime plaster'); m.use_nodes = True; nt = m.node_tree; p = P(m); L = nt.links.new
-    vec = _N(nt, 'TexCoord').outputs['Object']; c = col('#ece3d3')
+    vec = _N(nt, 'TexCoord').outputs['Object']; c = col('#e6dccb')
     L(_ramp(nt, _noise(nt, vec, 1.6, 4.0), [(0.3, tuple(v * 0.93 for v in c)), (0.7, c)]), p.inputs['Base Color'])
     p.inputs['Roughness'].default_value = 0.85
-    trowel = _noise(nt, vec, 3.5, 3.0, 0.55, 2.5, stretch=(1.0, 1.0, 2.2))
-    L(_bump(nt, _noise(nt, vec, 260.0, 2.0), 0.08, 0.0006, _bump(nt, trowel, 0.35, 0.004)), p.inputs['Normal'])
+    trowel = _noise(nt, vec, 2.0, 3.0, 0.55, 2.5, stretch=(1.0, 1.0, 1.6))                  # 0.3-0.8 m trowel sweeps
+    L(_bump(nt, _noise(nt, vec, 260.0, 2.0), 0.06, 0.0006, _bump(nt, trowel, 0.07, 0.03)), p.inputs['Normal'])
     return m
 
 def column_jasmine():
@@ -844,7 +857,7 @@ def column_jasmine():
     for o in cols:
         o.data.materials.clear(); o.data.materials.append(lime)
     lo, hi = C.bounds(cols)
-    coll = _coll(ROOM); teak = m_teak(); brass = m_brass(); rng = random.Random(23); parts = []
+    coll = _coll(ROOM); teak = m_teak(); brass = mat('V7 deck trellis brass', '#9a7440', 0.35, 1.0); rng = random.Random(23); parts = []
     leaf = mat('V7 deck jasmine leaf', '#24401f', 0.38); stem = mat('V7 deck jasmine stem', '#4a5a2c', 0.7); flower = mat('V7 deck jasmine flower', '#f6f3ea', 0.5)
     lb = decor._B(); fb = decor._B()
     tz1 = FLOOR_Z + 0.001 + 0.40
@@ -867,14 +880,14 @@ def column_jasmine():
             for a in (a0, (a0 + a1) / 2, a1):
                 parts.append(VB._tube(PFX + f'Column trellis standoff {nm} {a:.2f} {z:.2f}', [tuple(P_(fc, a, 0.001, z)), tuple(P_(fc, a, 0.034, z))], 0.006, brass, 10))
         for i, a in enumerate(cab):
-            parts.append(VB._tube(PFX + f'Column trellis cable {nm} {i}', [tuple(P_(fc, a, 0.04, zr0)), tuple(P_(fc, a, 0.04, zr1))], 0.001, brass, 6))
+            parts.append(VB._tube(PFX + f'Column trellis cable {nm} {i}', [tuple(P_(fc, a, 0.04, zr0)), tuple(P_(fc, a, 0.04, zr1))], 0.0015, brass, 8))
         # jasmine: a vine up most cables, wandering, denser low, flowers in the upper half
         for i, a in enumerate(cab):
             if rng.random() < 0.15 or (nm == 'west' and a > -5.42): continue      # west vines root in the bed only
-            top = rng.uniform(1.5, 2.55); pts = []; z = zg + 0.01; aa = a
+            top = zg + rng.uniform(0.6, 1.8) + 0.3; pts = []; z = zg + 0.01; aa = a; drift = rng.choice((-1, 1)) * rng.uniform(0.01, 0.025)
             while z < top:
                 pts.append(tuple(P_(fc, aa, 0.045 + 0.008 * math.sin(z * 9), z))); z += 0.06
-                aa = min(a1, max(a0, aa + rng.uniform(-0.03, 0.03)))
+                aa = min(a1, max(a0, aa + drift + rng.uniform(-0.015, 0.015)))      # trained diagonally
             if len(pts) < 2: continue
             parts.append(VB._tube(PFX + f'Column jasmine stem {nm} {i}', pts, 0.0028, stem, 6))
             side = Vector((1, 0, 0)) if ax == 'x' else Vector((0, 1, 0))
@@ -883,12 +896,12 @@ def column_jasmine():
                 for sg in (-1, 1, -1, 1):                  # two leaf pairs per node: a full, glossy climber
                     if rng.random() > dens + 0.35: continue
                     axv = (side * sg * rng.uniform(0.5, 1.0) + n * rng.uniform(0.35, 0.7) + Vector((0, 0, rng.uniform(-0.4, 0.6)))).normalized()
-                    lb.leaf(p + n * 0.004 + Vector((0, 0, rng.uniform(-0.02, 0.02))), axv, n, rng.uniform(0.05, 0.08), 0.03, leaf, fold=0.2, bend=0.05)
-                if p.z > 1.0 and rng.random() < 0.3:
+                    ls_ = rng.uniform(0.7, 1.3); lb.leaf(p + n * 0.004 + Vector((0, 0, rng.uniform(-0.02, 0.02))), axv, n, 0.06 * ls_, 0.028 * ls_, leaf, fold=0.2, bend=0.05)
+                if p.z > 0.7 and rng.random() < 0.55:
                     c = p + n * 0.03 + side * rng.uniform(-0.03, 0.03)
                     for q in range(5):
                         ang = 2 * math.pi * q / 5; d = (side * math.cos(ang) + Vector((0, 0, math.sin(ang))) + n * 0.25).normalized()
-                        fb.leaf(c, d, n, 0.011, 0.006, flower, fold=0.0, bend=0.0)
+                        fb.leaf(c, d, n, 0.016, 0.008, flower, fold=0.0, bend=0.0)
     lv = lb.obj(PFX + 'Column jasmine leaves', angle=60); fl = fb.obj(PFX + 'Column jasmine flowers', angle=60)
     for q in (lv, fl):
         for pl in q.data.polygons: pl.use_smooth = True

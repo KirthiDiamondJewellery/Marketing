@@ -20,7 +20,7 @@ VIEWS = {   # name: (eye, target, lens[, shift_y])  - eye 1.45-1.6 m, 24-28 mm, 
     'deck_bar_seat': ((5.40, -2.60, 1.45), (12.0, -3.0, 1.50), 24),          # counter <= ~10 % of the frame
     'deck_from_living': ((3.45, 2.05, 1.50), (3.45, -4.5, 1.10), 24),
     'deck_outward': ((6.15, -4.65, 1.55), (1.70, -4.10, 0.70), 24),           # from the column side: the whole group (jhoola, both chairs, table) with the planter + river on the left
-    'deck_column': ((4.25, -3.70, 1.50), (6.10, -5.75, 1.20), 26),            # the WD-04 column as a feature: lime render, brass cable trellis, jasmine, planter, river
+    'deck_column': ((4.05, -2.05, 1.50), (5.95, -5.60, 1.50), 28),            # the WD-04 column as a feature: lime render, brass cable trellis, jasmine, planter, river
     'river_from_railing': ((4.4, -5.35, 1.60), (6.0, -12.0, 1.05), 24),          # west of the WD-04 terrace column
     'master_window': ((-2.2, -6.0, 1.50), (2.6, -12.5, 1.10), 24),
     'bed1_window': ((-4.4, 1.56, 1.50), (-12.0, 1.4, 1.30), 24),
@@ -104,7 +104,7 @@ for name, v in VIEWS.items():
     if only and name not in only: continue
     eye, tgt, lens = v[:3]
     is_dusk = name.endswith('_dusk')
-    dusk(is_dusk); sconces(1.0 if is_dusk else 0.1)
+    dusk(is_dusk); sconces(1.0 if is_dusk else 0.0)           # day: sconces off
     cd.lens = lens; cd.shift_y = v[3] if len(v) > 3 else 0.0
     cam.location = eye; cam.rotation_euler = (Vector(tgt) - Vector(eye)).to_track_quat('-Z', 'Y').to_euler()
     vs.use_white_balance = True
