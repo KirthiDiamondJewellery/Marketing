@@ -15,7 +15,7 @@ EV_EXP = 0.45
 V = {   # name: (camera xyz, look-at xy, lens mm, shift_y, mood). Level cameras (straight verticals), framing by lens shift.
     '01_hero':    ((1.20, 0.20, 1.60), (6.20, 0.37), 28, 0.06, 'evening'),   # east along the brick from the slider side; dome out of frame
     '02_day':     ((1.20, 0.20, 1.60), (6.20, 0.37), 28, 0.06, 'day'),
-    '03_detail':  ((1.75, -0.05, 1.62), (6.67, 0.82), 35, 0.22, 'evening'),
+    '03_detail':  ((3.20, 3.15, 1.62), (5.19, -1.44), 35, 0.20, 'evening'),   # from the sofa's north end, the shade projects onto plain brick
     '04_context': ((2.30, 4.85, EYE), (3.70, 1.00), 24, 0.04, 'evening'),   # foyer route (walkthrough)
 }
 c = sc.cycles; sc.render.engine = 'CYCLES'; c.device = 'CPU'; c.samples = spp; c.use_adaptive_sampling = True; c.adaptive_threshold = 0.015

@@ -95,7 +95,7 @@ Plant #22 is removed by O, and the decor package removes it too. My rubber plant
 | Brick: paper / roots | 0.27 / 0.29 | ✔ |
 | Nearest timber (rafter 10, wall plate further) | 0.159 | ✔ |
 | Gallery spot 1 (rafter 10) / spot 0 | 0.36 / 0.41 | ✔ (dimming routed to the beams owner) |
-| O's gallery (round 6: kalamkari tree of life y 1.07–1.43, z 1.12–1.62, nearest) | **0.198** (3D) | ✔ ≥ 0.12; the shade (y 0.54–1.06) has plain brick behind it. **Image check:** in every camera, 0 lantern vertices project onto the kalamkari frame; the shade is ≥ 74 px clear of it in the hero |
+| O's gallery (round 6: kalamkari y 1.07–1.43, z 1.12–1.62; kantha panel same column, z 1.68–2.00; Pichwai; arched mirror) | kalamkari **0.198** (3D) | ✔ ≥ 0.12; the shade (y 0.54–1.06) has plain brick behind it. **Image check:** in every camera, 0 lantern vertices project onto any gallery piece (kalamkari, kantha panel, Pichwai, mirror) |
 | Sofa | 0.63 | ✔ |
 | Curtains | 0.84 | ✔ |
 | Dome pendant, in plan | 0.80 | ✔ |
@@ -116,9 +116,9 @@ The mod deletes art only when all three hold:
 
 | file | camera | content |
 |---|---|---|
-| `01_hero.jpg` (dusk) / `02_day.jpg` | (1.20, 0.20), eye height 1.6 m, 28 mm, level, looking east (az +2°), shift 0.06, from the slider side | the lantern on the left thirds line against plain brick, the noggin and rose in frame, O's gallery to the left, the sofa end below; **the dome is out of frame**: O round 5 hangs it at bottom 2.01 m beside the lantern, and every dining-side frame showed two pendants side by side (checked by projection); 01 has a dusk sky |
-| `03_detail.jpg` | (1.75, −0.05), 1.62 m, 35 mm | the shade, fibres, ribs, split tip, hanging roots, noggin, cord and grip against the brick |
-| `04_context.jpg` | (2.30, 4.85), 1.5 m, 24 mm, foyer route | the whole room: lantern against the brick, the dome softened and dimmed over the seating |
+| `01_hero.jpg` (dusk, WB 3500 K) / `02_day.jpg` (daylight, WB 5000 K) | (1.20, 0.20), eye height 1.6 m, 28 mm, level, looking east (az +2°), shift 0.06, from the slider side | the lantern on the left thirds line against plain brick, the noggin and rose in frame, O's gallery to the left, the sofa end below; **the dome is out of frame**: O round 5 hangs it at bottom 2.01 m beside the lantern, and every dining-side frame showed two pendants side by side (checked by projection); 01 has a dusk sky |
+| `03_detail.jpg` | (3.20, 3.15), 1.62 m, 35 mm, shift 0.20, from the sofa's north end looking SSE (az −66.5°), WB 3500 K | the shade, fibres, ribs, split tip, draped roots, cord, grip and rose against plain brick. Chosen by projection so that no lantern vertex falls on any gallery piece and the dome is out of frame |
+| `04_context.jpg` | (2.30, 4.85), 1.5 m, 24 mm, foyer route, WB 3500 K | the whole room: lantern against the brick, the dome softened and dimmed over the seating |
 
 ## Note for the client
 
@@ -126,7 +126,7 @@ Your driftwood lantern hangs in the brick corner at the end of the sofa. It is f
 
 ## Open points
 
-1. **O's art vs plain brick:** resolved. O round 6 keeps the gallery north of y 1.07, so the lantern hangs against plain brick, with the nearest art 0.198 m away and no on-screen overlap in any view. The cane curl's loop was lifted about 0.1 m so it no longer crosses the kalamkari's top edge in the hero and detail views. The mod deletes nothing on O rounds 3–6.
+1. **O's art vs plain brick:** resolved. O round 6 keeps the gallery north of y 1.07, so the lantern hangs against plain brick, with the nearest art 0.198 m away and no on-screen overlap in any view. The cane curl is a tighter loop close to the fork, lifted about 0.1 m, so it crosses neither the kalamkari nor the kantha panel on screen. The detail camera moved to the sofa's north end, because from the south-west the lower shade projected onto the kantha panel. The mod deletes nothing on O rounds 3–6.
 2. **Plant:** it is skipped while the 2.2 m sofa occupies the corner (accepted by the coordinator; the sofa end anchors the corner). No rubber plant and no petrol pot are added.
 3. **Skirting:** the brick/floor junction behind the sofa end is not in any preview frame. Skirting belongs to the skirting package.
 4. **Previews:** the renders set every interior light, and every plain emissive bulb, lens or LED, to about 2700 K for preview only (a stand-in for v8_lighting). The global render grade is on: camera white balance 3500 K (STYLE.md @0db415c). All albedos are at their true colours, with no pre-compensation.

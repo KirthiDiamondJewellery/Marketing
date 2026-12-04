@@ -170,6 +170,11 @@
     0.0
    ],
    [
+    "v8_feature_light cane tendril",
+    "v8_feature_light shade ribs",
+    0.15
+   ],
+   [
     "v8_feature_light dome opal diffuser",
     "Living – Ceiling pendant dome",
     0.54
@@ -228,7 +233,7 @@
    },
    {
     "what": "chairs",
-    "min_m": 1.844,
+    "min_m": 1.872,
     "nearest": "v8_cane Lounge chair B (petrol velvet barrel) shell"
    },
    {
