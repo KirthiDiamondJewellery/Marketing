@@ -523,6 +523,7 @@ def build_beds():
         me = bpy.data.meshes.new(nm); bm.to_mesh(me); bm.free(); me.materials.append(teak); me.materials.append(mulch)
         for p in me.polygons: p.material_index = 1 if (p.normal.z > 0.9 and p.center.z < FLOOR_Z + BED_H - 0.01) else 0
         bed = bpy.data.objects.new(nm, me); coll.objects.link(bed); parts.append(bed)
+        if bi == 0: bed0 = bed
         bev = bed.modifiers.new('bevel', 'BEVEL'); bev.width = 0.004; bev.segments = 2; bev.limit_method = 'ANGLE'
     gaps = [(c[0] - 0.28, c[1] + 0.28) for c in cols]
     # planting: irregular drifts of 4 species (ferns re-used from the old lawn, fountain grass, mondo grass, sansevieria), all < 0.6 m
@@ -530,36 +531,55 @@ def build_beds():
     ferns = [bpy.data.objects.get(PFX + f'Shrub #{n}') for n in range(172, 183)]; ferns = [q for q in ferns if q]
     grass_m = mat('V7 deck fountain grass', '#8f8a52', 0.6); mondo_m = mat('V7 deck mondo grass', '#24331c', 0.5); sans_m = mat('V7 deck sansevieria', '#3f5a2c', 0.45)
     gb = decor._B(); lb = decor._B()
-    path = [(x, -5.68) for x in [1.45 + 0.0 * i for i in range(1)]]
-    x = 1.56; spots = []
-    while x < 8.55:
-        if not any(g0 < x < g1 for g0, g1 in gaps): spots.append((x, -5.66 + rng.uniform(-0.04, 0.04)))
-        x += rng.uniform(0.30, 0.48)
-    for c in ((8.85, -5.62), (9.08, -5.42), (9.22, -5.20)): spots.append(c)
-    kinds = []; order = ['fern', 'grass', 'mondo', 'sans', 'grass', 'fern', 'mondo']; oi = 0
-    while len(kinds) < len(spots):
-        kinds += [order[oi % len(order)]] * rng.randint(2, 4); oi += 1
+    # dense drifts in two staggered rows: a taller back row (fountain grass / sansevieria) against the glass, a low front row (mondo, ferns,
+    # creeping jenny trailing over the deck-side lip); species change in drifts of 3-6 plants, nothing over ~0.6 m
+    trail_m = mat('V7 deck creeping jenny', '#6f8a3a', 0.5)
+    def drift(seq_kinds, n):
+        out = []; i = 0
+        while len(out) < n: out += [seq_kinds[i % len(seq_kinds)]] * rng.randint(3, 6); i += 1
+        return out[:n]
+    rows = []
+    for row, y0, step in (('back', -5.74, (0.20, 0.28)), ('front', -5.585, (0.18, 0.26))):
+        x = 1.50 + (0.0 if row == 'back' else 0.11); pts = []
+        while x < 8.45:
+            if not any(g0 < x < g1 for g0, g1 in gaps): pts.append((x, y0 + rng.uniform(-0.035, 0.035)))
+            x += rng.uniform(*step)
+        rows.append((row, pts))
+    rows[0][1].extend([(8.82, -5.66), (9.02, -5.50), (9.20, -5.30)]); rows[1][1].extend([(8.80, -5.46), (9.05, -5.27)])
+    spots = rows[0][1] + rows[1][1]
+    kinds = drift(['grass', 'sans', 'grass', 'grass', 'sans'], len(rows[0][1])) + drift(['mondo', 'fern', 'trail', 'mondo', 'trail', 'fern'], len(rows[1][1]))
     nf = 0
     for (x, y), kd in zip(spots, kinds):
-        if kd == 'fern' and nf < len(ferns):
+        if kd == 'fern' and nf < min(7, len(ferns)):
             o = ferns[nf]; nf += 1; bb = _bbox(o); w0 = max(bb[1].x - bb[0].x, bb[1].y - bb[0].y)
-            s = rng.uniform(0.42, 0.50) / w0                                   # fern footprint 0.42..0.50 m -> clear of the glass
-            o.rotation_euler = (0, 0, o.rotation_euler.z + rng.uniform(0, 2 * math.pi)); o.scale = tuple(v * s for v in o.scale); bpy.context.view_layer.update()
+            s_ = rng.uniform(0.34, 0.42) / w0                                  # front-row fern 0.34..0.42 m
+            o.rotation_euler = (0, 0, o.rotation_euler.z + rng.uniform(0, 2 * math.pi)); o.scale = tuple(v * s_ for v in o.scale); bpy.context.view_layer.update()
             bb = _bbox(o); c = (bb[0] + bb[1]) / 2; o.location.x += x - c.x; o.location.y += y - c.y; o.location.z += zs - bb[0].z + 0.01
-        elif kd in ('grass', 'fern'):
-            _blades(gb, (x, y, zs), rng.randint(40, 60), rng.uniform(0.42, 0.58), 0.30, grass_m, rng, w=0.006, arch=0.35)
-        elif kd == 'mondo':
-            _blades(gb, (x, y, zs), rng.randint(45, 65), rng.uniform(0.17, 0.24), 0.26, mondo_m, rng, w=0.004, arch=0.5)
+        elif kd == 'grass':
+            _blades(gb, (x, y, zs), rng.randint(55, 80), rng.uniform(0.42, 0.60), 0.15, grass_m, rng, w=0.006, arch=0.30)
+        elif kd in ('mondo', 'fern'):
+            _blades(gb, (x, y, zs), rng.randint(60, 80), rng.uniform(0.16, 0.24), 0.14, mondo_m, rng, w=0.004, arch=0.4)
+        elif kd == 'trail':
+            _blades(gb, (x, y, zs), rng.randint(25, 35), rng.uniform(0.10, 0.15), 0.12, mondo_m, rng, w=0.004, arch=0.4)
+            for k in range(rng.randint(4, 7)):                         # strands over the lip and down the bed face (11 mm off it)
+                xs = x + rng.uniform(-0.09, 0.09); drop = rng.uniform(0.12, 0.30); pts_ = []
+                for t in [i / 10 for i in range(11)]:
+                    if t < 0.4: pts_.append(Vector((xs, y + (-5.384 - y) * t / 0.4, zs + 0.03 + 0.012 * t)))
+                    else: pts_.append(Vector((xs + 0.02 * (t - 0.4), -5.384 + 0.006 * (t - 0.4), FLOOR_Z + BED_H + 0.008 - drop * (t - 0.4) / 0.6)))
+                for p0, p1 in zip(pts_[:-1], pts_[1:]):
+                    d = (p1 - p0).normalized(); side = Vector((1, 0, 0)) if abs(d.x) < 0.9 else Vector((0, 1, 0))
+                    for sg in (-1, 1):
+                        lb.leaf(p0, (d + side * sg * 0.9 + Vector((0, -0.4, 0))).normalized(), side, rng.uniform(0.022, 0.03), 0.018, trail_m, fold=0.1, bend=0.02)
         else:
-            for k in range(rng.randint(5, 8)):
-                a = rng.uniform(0, 2 * math.pi); h = rng.uniform(0.32, 0.5); base = Vector((x + 0.05 * math.cos(a), y + 0.05 * math.sin(a), zs))
+            for k in range(rng.randint(6, 9)):
+                a = rng.uniform(0, 2 * math.pi); h = rng.uniform(0.34, 0.52); base = Vector((x + 0.045 * math.cos(a), y + 0.045 * math.sin(a), zs))
                 ax = Vector((0.2 * math.cos(a), 0.2 * math.sin(a), 1)).normalized(); lb.leaf(base, ax, Vector((math.cos(a), math.sin(a), 0)), h, 0.05, sans_m, fold=0.3, bend=0.06)
     for i in range(nf, len(ferns)):                                  # spare ferns: delete (never more than the bed needs)
         for q in C.family(ferns[i])[::-1]: bpy.data.objects.remove(q, do_unlink=True)
     g = gb.obj(PFX + 'Planter bed grasses', angle=70); l = lb.obj(PFX + 'Planter bed sansevieria', angle=60)
     for q in (g, l):
         for pl in q.data.polygons: pl.use_smooth = True
-        _link(q, coll)
+    adopt(bed0, g, l); _link(bed0, coll)                              # the planting (incl. the trailing strands) belongs to the bed
     LOG('v7 deck: planter bed along the balustrade, %d planting spots (%d ferns re-used)' % (len(spots), nf))
     return bed
 

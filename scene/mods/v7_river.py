@@ -353,17 +353,17 @@ def make_tree(name, kind, seed, mats, bark, coll):
     if kind == 'mango':                       # dense dark dome, low-branching, crown nearly to the ground
         H = rng.uniform(8, 12); cr = rng.uniform(4.2, 5.8); zc = H * 0.58
         _trunk(bmT, (0, 0, -0.5), (0, 0, H * 0.25), 0.36, 0.28, 7)
-        cs = _crown(bmL, rng, cr, cr * 0.75, zc, 12, 3000, 0.42); _branches(bmT, rng, H * 0.22, cs, 0.16)
+        cs = _crown(bmL, rng, cr, cr * 0.75, zc, 12, 8000, 0.24); _branches(bmT, rng, H * 0.22, cs, 0.16)
     elif kind == 'neem':                      # taller, airy, finer leaves, an open irregular crown
         H = rng.uniform(10, 15); cr = rng.uniform(3.6, 5.0); zc = H * 0.64
         _trunk(bmT, (0, 0, -0.5), (rng.uniform(-0.6, 0.6), rng.uniform(-0.6, 0.6), H * 0.48), 0.3, 0.17, 7)
-        cs = _crown(bmL, rng, cr, cr * 0.9, zc, 16, 1500, 0.30); _branches(bmT, rng, H * 0.42, cs, 0.12)
+        cs = _crown(bmL, rng, cr, cr * 0.9, zc, 16, 4200, 0.18); _branches(bmT, rng, H * 0.42, cs, 0.12)
     elif kind == 'banyan':                    # very wide low dome on several trunks, aerial roots hanging from the limbs
         H = rng.uniform(11, 15); cr = rng.uniform(9.0, 12.0); zc = H * 0.66
         for k in range(4):
             a_ = rng.uniform(0, 2 * math.pi); rr = rng.uniform(0.0, 1.4)
             _trunk(bmT, (math.cos(a_) * rr, math.sin(a_) * rr, -0.5), (math.cos(a_) * rr * 1.5, math.sin(a_) * rr * 1.5, H * 0.42), 0.55 if k == 0 else 0.3, 0.3, 8)
-        cs = _crown(bmL, rng, cr, cr * 0.38, zc, 22, 5200, 0.46, flat=True, squash=0.65); _branches(bmT, rng, H * 0.4, cs, 0.22)
+        cs = _crown(bmL, rng, cr, cr * 0.38, zc, 22, 13000, 0.27, flat=True, squash=0.65); _branches(bmT, rng, H * 0.4, cs, 0.22)
         for k in range(26):
             a_ = rng.uniform(0, 2 * math.pi); rr = cr * rng.uniform(0.25, 0.8); x, y = math.cos(a_) * rr, math.sin(a_) * rr
             ztop = zc - cr * 0.38 * 0.5; zb = rng.uniform(-0.3, ztop * 0.6)
@@ -371,7 +371,7 @@ def make_tree(name, kind, seed, mats, bark, coll):
     elif kind == 'scrub':
         H = rng.uniform(1.5, 3.2)
         for k in range(rng.randint(3, 5)):
-            c = (rng.uniform(-1.4, 1.4), rng.uniform(-1.4, 1.4), H * 0.5); _cards(bmL, rng, c, H * rng.uniform(0.4, 0.6), 260, 0.26, 0.75)
+            c = (rng.uniform(-1.4, 1.4), rng.uniform(-1.4, 1.4), H * 0.5); _cards(bmL, rng, c, H * rng.uniform(0.4, 0.6), 520, 0.17, 0.75)
     elif kind == 'tuft':
         for k in range(rng.randint(40, 70)):
             a = rng.uniform(0, 2 * math.pi); rr = rng.uniform(0, 0.5); x, y = math.cos(a) * rr, math.sin(a) * rr; h = rng.uniform(0.5, 1.3)

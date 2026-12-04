@@ -19,7 +19,7 @@ VIEWS = {   # name: (eye, target, lens[, shift_y])  - eye 1.45-1.6 m, 24-28 mm, 
     'deck_bar_seat': ((5.10, -2.60, 1.45), (12.0, -3.0, 1.42), 24),
     'deck_from_living': ((3.45, 2.05, 1.50), (3.45, -4.5, 1.10), 24),
     'deck_outward': ((1.70, -3.00, 1.50), (4.80, -6.60, 0.95), 24),           # beside the jhoola's west end (not behind it), towards the river
-    'river_from_railing': ((4.6, -5.30, 1.60), (5.6, -12.0, 1.05), 24),          # west of the WD-04 terrace column
+    'river_from_railing': ((4.4, -5.35, 1.60), (5.0, -12.0, 1.05), 24),          # west of the WD-04 terrace column
     'master_window': ((-2.2, -6.0, 1.50), (2.6, -12.5, 1.10), 24),
     'bed1_window': ((-4.4, 1.56, 1.50), (-12.0, 1.4, 1.30), 24),
 }
