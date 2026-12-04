@@ -1678,20 +1678,20 @@ def mat_teak_carved():
         w = nt.nodes.new('ShaderNodeTexWave'); w.inputs['Scale'].default_value = 6.0; w.inputs['Distortion'].default_value = 6.0
         nt.links.new(mp.outputs['Vector'], w.inputs['Vector']); lum = w.outputs['Fac']
     r = nt.nodes.new('ShaderNodeValToRGB'); e = r.color_ramp.elements
-    e[0].position = 0.15; e[0].color = (*col('#4a2c16'), 1); e[1].position = 0.8; e[1].color = (*col('#8a5a30'), 1)
-    for pos_, cc in ((0.35, '#5e3a1e'), (0.55, '#6b4423'), (0.7, '#7a4e2a')): el = e.new(pos_); el.color = (*col(cc), 1)
+    e[0].position = 0.15; e[0].color = (*col('#6b4428'), 1); e[1].position = 0.85; e[1].color = (*col('#8a5a30'), 1)   # r5b: shared old-teak albedo, mean ~#7a4e2c
+    for pos_, cc in ((0.4, '#74492a'), (0.6, '#7a4e2c')): el = e.new(pos_); el.color = (*col(cc), 1)
     nt.links.new(lum, r.inputs['Fac'])
     oi = nt.nodes.new('ShaderNodeObjectInfo'); bn = nt.nodes.new('ShaderNodeTexNoise'); bn.inputs['Scale'].default_value = 2.5; bn.inputs['Detail'].default_value = 0.0
     nt.links.new(tc.outputs['Object'], bn.inputs['Vector'])
     vr = nt.nodes.new('ShaderNodeMath'); vr.operation = 'MULTIPLY_ADD'; vr.inputs[1].default_value = 0.5; nt.links.new(oi.outputs['Random'], vr.inputs[0])
     nt.links.new(bn.outputs[0], vr.inputs[2])
     br = nt.nodes.new('ShaderNodeMapRange'); br.inputs['From Min'].default_value = 0.4; br.inputs['From Max'].default_value = 1.1
-    br.inputs['To Min'].default_value = 0.8; br.inputs['To Max'].default_value = 1.0; nt.links.new(vr.outputs[0], br.inputs['Value'])
+    br.inputs['To Min'].default_value = 0.92; br.inputs['To Max'].default_value = 1.05; nt.links.new(vr.outputs[0], br.inputs['Value'])
     cr = nt.nodes.new('ShaderNodeCombineColor')
     for k in range(3): nt.links.new(br.outputs['Result'], cr.inputs[k])
     mu = nt.nodes.new('ShaderNodeMix'); mu.data_type = 'RGBA'; mu.blend_type = 'MULTIPLY'; mu.inputs['Factor'].default_value = 1.0
     nt.links.new(r.outputs['Color'], mu.inputs['A']); nt.links.new(cr.outputs[0], mu.inputs['B'])
-    ao = nt.nodes.new('ShaderNodeAmbientOcclusion'); ao.inputs['Distance'].default_value = 0.015; ao.only_local = True
+    ao = nt.nodes.new('ShaderNodeAmbientOcclusion'); ao.inputs['Distance'].default_value = 0.008; ao.only_local = True   # dirt only deep in the recesses
     inv = nt.nodes.new('ShaderNodeMath'); inv.operation = 'SUBTRACT'; inv.inputs[0].default_value = 1.0; nt.links.new(ao.outputs['AO'], inv.inputs[1])
     dirt = nt.nodes.new('ShaderNodeMix'); dirt.data_type = 'RGBA'; dirt.inputs['B'].default_value = (*col('#2a1e14'), 1)
     nt.links.new(inv.outputs[0], dirt.inputs['Factor']); nt.links.new(mu.outputs['Result'], dirt.inputs['A'])
