@@ -19,6 +19,16 @@ Lighting (all 2700 K blackbody, antique brass): cylinder downlights on the main 
 rafters (living gallery, family TV wall, kitchen worktops + dresser, wet-kitchen sink / worktop); family fan re-hung from the main beam
 (teak blades, brass motor + downrod, amber glass), living pendant canopy / cord in brass.
 
+v8 (beams review r2): ONE clamped old-teak material ('Beam teak aged', albedo #6f4729..#85572e, mean #7a4f2c, +-5 % per object, box
+mapping with a random roll / offset per object, end grain in the same shader, roughness 0.45..0.65, 3 mm 2-segment bevel + weighted
+normals); family fan WITHOUT light kit (opal disc + its lamp deleted), brass motor / downrod from an 80 mm brass block, teak blades,
+bay nearest y -2.46, blades 0.30 below the rafter soffits; kitchen rafters 600 mm c/c, first 350 mm clear of the arch plate; wet kitchen
+100x150 wall plates at rafter-soffit height with the rafters bearing on them, a rafter on the copper pendant's line, 80 mm brass block
+canopy, lamp raised inside the shade over an opal diffuser; dining cones: lamp + bulb raised 35 mm, opal 2700 K diffuser disc in the
+mouth; beam cylinders are up/down (soft 2700 K up-wash); gallery spots on the living beam every second bay (30 deg) aimed at the brick
+gallery, sideboard spots on the dining beam's west face; header / main-beam ends run 10 mm into the wall over teak bearing blocks.
+Every step is guarded (_step: logged, never raises into the chain); re-running is idempotent.
+
     python3 mods/v7_dining_ceiling.py <in.blend> <out.blend>
     import v7_dining_ceiling; v7_dining_ceiling.apply(log=print)      # on whatever blend is open; returns a report dict
 """
@@ -34,6 +44,7 @@ ARCH_YK = 4.128                                                     # kitchen fa
 MAIN_X = -1.22                                                      # dining pendants' line
 LIV_X = 2.755                                                       # living pendant's line
 FAN_Y = -2.46                                                       # family fan: rafter bay nearest this line
+UP_W = 9.0                                                          # up-component of each beam cylinder (W)
 WET_PX = -5.70                                                      # wet-kitchen pendant x on its rafter: over the aisle in front of the sink
 GIRDER_XO = 1.031                                                   # east face line of the dining / family = family east wall face
 ARCH_Y = 3.948                                                      # dining face of the v7 kitchen-arch wall
@@ -726,7 +737,13 @@ def _apply():
     fits = []
     def side(room, label, x, y, sgn, aim, energy, deg, blend=0.35):
         n = Vector((sgn, 0, 0)); m = Vector((x + sgn * HDR_W / 2, y, TOP - HDR_D * 0.42))
-        f = _fitting('%s – %s' % (room, label), m, n, aim, energy, deg, coll[room], 'side'); f[1].data.spot_blend = blend; fits.append(f); return f
+        f = _fitting('%s – %s' % (room, label), m, n, aim, energy, deg, coll[room], 'side'); f[1].data.spot_blend = blend; fits.append(f)
+        # up/down cylinder: a soft 2700 K up-component washes the ceiling bay and the beam / rafter sides (no beam reads black)
+        ud = bpy.data.lights.new(f[0].name + ' up', 'SPOT'); ud.energy = UP_W; ud.use_temperature = True; ud.temperature = TEMP; ud.color = (1, 1, 1)
+        ud.spot_size = math.radians(160); ud.spot_blend = 1.0; ud.shadow_soft_size = 0.15
+        uo = _tag(bpy.data.objects.new(ud.name, ud)); coll[room].objects.link(uo)
+        uo.location = m + n * 0.07 + Vector((0, 0, 0.03)); uo.rotation_euler = Vector((0, 0, 1)).to_track_quat('-Z', 'Y').to_euler()
+        return f
     def down(sgn, tilt=12): return Vector((sgn * math.sin(math.radians(tilt)), 0, -math.cos(math.radians(tilt))))
     def toward(x, y, sgn, tgt):                                     # aim from the lamp position on that beam face to a target point
         return Vector(tgt) - Vector((x + sgn * (HDR_W / 2 + 0.062), y, TOP - HDR_D * 0.42))
@@ -747,7 +764,7 @@ def _apply():
             side('Living', 'beam downlight %s W' % lab, LIV_X, y, -1, down(-1), 35, 40)
         liv = [m for m in mids if m - 0.3 > y_deck]
         for k, y in enumerate(liv[0::2]):
-            side('Living', 'gallery spot %d' % k, LIV_X, y, 1, toward(LIV_X, y, 1, (x_e - 0.02, y, 1.45)), 230, 34, 0.45)
+            side('Living', 'gallery spot %d' % k, LIV_X, y, 1, toward(LIV_X, y, 1, (x_e - 0.02, y, 1.55)), 350, 30, 0.3)
         # family lounge TV / brick wall (south): 4 adjustable spots under the rafter nearest the wall
         yr = min(raf_y, key=lambda y: abs(y + 4.19))
         for k, x in enumerate((-2.735, -1.996, -1.25, -0.51)):
