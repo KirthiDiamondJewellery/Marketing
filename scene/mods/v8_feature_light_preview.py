@@ -13,8 +13,8 @@ os.makedirs(out, exist_ok=True); bpy.ops.wm.open_mainfile(filepath=os.path.abspa
 EYE = 1.5
 EV_EXP = 0.1
 V = {   # name: (camera xyz, look-at xy, lens mm, shift_y, mood). Level cameras (straight verticals), framing by lens shift.
-    '01_hero':    ((0.30, 2.00, 1.60), (5.25, 1.30), 28, 0.0, 'evening'),     # ESE into the brick corner from the dining edge
-    '02_day':     ((0.30, 2.00, 1.60), (5.25, 1.30), 28, 0.0, 'day'),
+    '01_hero':    ((0.90, 2.00, 1.60), (5.82, 1.13), 28, 0.03, 'evening'),     # ESE into the brick corner from the dining edge
+    '02_day':     ((0.90, 2.00, 1.60), (5.82, 1.13), 28, 0.03, 'day'),
     '03_detail':  ((1.75, -0.05, 1.62), (6.67, 0.82), 35, 0.22, 'evening'),
     '04_context': ((2.30, 4.85, EYE), (3.70, 1.00), 24, 0.04, 'evening'),
 }

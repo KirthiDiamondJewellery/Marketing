@@ -34,7 +34,8 @@ SPOTS = {
     # from a beam/rafter if one is over the point at apply time, else from an antique-brass ceiling canopy. Floor lamp #21 stays.
     # The gallery art directly behind the lantern is removed so the brick is plain behind it.
     'brick':  dict(xy=(3.94, 0.77), face_deg=190.0, z_bot=1.85, snap_rafter=False, fallback='canopy', remove_floor_lamp=False,
-                   wall_x=BRICK_X, clear_art=True, dome=dict(name='Living – Ceiling pendant', xy=(2.80, 2.00), raise_m=0.55)),
+                   wall_x=BRICK_X, clear_art=True, dome=dict(name='Living – Ceiling pendant', xy=(2.80, 2.00), raise_m=0.55),
+                   plant=dict(xy=(4.10, 0.70), top=1.18, replaces='Living – Plant #22')),
     # first proposal (superseded): lounge-chair corner, stub on the dining rafter 02 line, replaces floor lamp #21
     'lounge': dict(xy=(1.27, 0.80), face_deg=66.0, z_bot=1.80, snap_rafter=True, fallback='stub', remove_floor_lamp=True,
                    wall_x=None, clear_art=False),
@@ -636,6 +637,126 @@ def find_floor_lamp(xy, maxd=0.9):
     return o, light
 
 
+# ---------------------------------------------------------------------------------------------------------------- corner plant
+def mat_glaze():
+    """glazed stoneware pot in the living room's petrol / teal hero colour: deep glaze pooling darker, paler where it breaks over edges"""
+    m = bpy.data.materials.new(PFX + 'glazed pot petrol'); nt, N, L, out = _nodes(m)
+    p = N('ShaderNodeBsdfPrincipled'); L(p.outputs[0], out.inputs['Surface'])
+    tc = N('ShaderNodeTexCoord'); sx = N('ShaderNodeSeparateXYZ'); L(tc.outputs['Object'], sx.inputs[0])
+    nz = N('ShaderNodeTexNoise'); nz.inputs['Scale'].default_value = 14.0; nz.inputs['Detail'].default_value = 6.0; L(tc.outputs['Object'], nz.inputs['Vector'])
+    drip = N('ShaderNodeMath'); drip.operation = 'MULTIPLY_ADD'; drip.inputs[1].default_value = 1.6
+    L(sx.outputs['Z'], drip.inputs[0]); L(nz.outputs['Fac'], drip.inputs[2])
+    cr = N('ShaderNodeValToRGB'); el = cr.color_ramp.elements
+    el[0].position = 0.35; el[0].color = _srgb('#0a3a48'); el[1].position = 1.05; el[1].color = _srgb('#2c8a8c')
+    mid = el.new(0.7); mid.color = _srgb('#0f6f74')
+    L(drip.outputs[0], cr.inputs['Fac']); L(cr.outputs['Color'], p.inputs['Base Color'])
+    p.inputs['Roughness'].default_value = 0.12; p.inputs['Coat Weight'].default_value = 0.6; p.inputs['Coat Roughness'].default_value = 0.05
+    bump = N('ShaderNodeBump'); bump.inputs['Strength'].default_value = 0.08; L(nz.outputs['Fac'], bump.inputs['Height']); L(bump.outputs[0], p.inputs['Normal'])
+    return m
+
+
+def mat_soil():
+    m = bpy.data.materials.new(PFX + 'bark mulch'); nt, N, L, out = _nodes(m)
+    p = N('ShaderNodeBsdfPrincipled'); L(p.outputs[0], out.inputs['Surface'])
+    tc = N('ShaderNodeTexCoord'); vo = N('ShaderNodeTexVoronoi'); vo.inputs['Scale'].default_value = 70.0; L(tc.outputs['Object'], vo.inputs['Vector'])
+    cr = N('ShaderNodeValToRGB'); cr.color_ramp.elements[0].color = _srgb('#2a1d14'); cr.color_ramp.elements[1].color = _srgb('#5a3f2a')
+    L(vo.outputs['Distance'], cr.inputs['Fac']); L(cr.outputs['Color'], p.inputs['Base Color']); p.inputs['Roughness'].default_value = 0.95
+    bump = N('ShaderNodeBump'); bump.inputs['Strength'].default_value = 0.8; L(vo.outputs['Distance'], bump.inputs['Height']); L(bump.outputs[0], p.inputs['Normal'])
+    return m
+
+
+def mat_leaf():
+    """rubber-plant leaf: deep glossy green, paler midrib and margin (UV u across the leaf, v along it), slight translucency"""
+    m = bpy.data.materials.new(PFX + 'rubber plant leaf'); nt, N, L, out = _nodes(m)
+    p = N('ShaderNodeBsdfPrincipled')
+    uv = N('ShaderNodeUVMap'); sx = N('ShaderNodeSeparateXYZ'); L(uv.outputs[0], sx.inputs[0])
+    rib = N('ShaderNodeMapRange'); rib.inputs['From Min'].default_value = 0.0; rib.inputs['From Max'].default_value = 0.06
+    rib.inputs['To Min'].default_value = 1.0; rib.inputs['To Max'].default_value = 0.0
+    ab = N('ShaderNodeMath'); ab.operation = 'ABSOLUTE'; L(sx.outputs['X'], ab.inputs[0]); L(ab.outputs[0], rib.inputs['Value'])
+    tc = N('ShaderNodeTexCoord'); nz = N('ShaderNodeTexNoise'); nz.inputs['Scale'].default_value = 6.0; L(tc.outputs['Object'], nz.inputs['Vector'])
+    base = N('ShaderNodeValToRGB'); base.color_ramp.elements[0].color = _srgb('#1d3a1f'); base.color_ramp.elements[1].color = _srgb('#3b5e2c')
+    L(nz.outputs['Fac'], base.inputs['Fac'])
+    mx = N('ShaderNodeMix'); mx.data_type = 'RGBA'; L(base.outputs['Color'], _si(mx, 'A')); _si(mx, 'B').default_value = _srgb('#9aa86a')
+    L(rib.outputs[0], mx.inputs[0]); L(_so(mx), p.inputs['Base Color'])
+    p.inputs['Roughness'].default_value = 0.32; p.inputs['Coat Weight'].default_value = 0.35
+    tr = N('ShaderNodeBsdfTranslucent'); tr.inputs['Color'].default_value = _srgb('#4f7a2c')
+    ms = N('ShaderNodeMixShader'); ms.inputs[0].default_value = 0.12
+    L(p.outputs[0], ms.inputs[1]); L(tr.outputs[0], ms.inputs[2]); L(ms.outputs[0], out.inputs['Surface'])
+    return m
+
+
+def mat_stem():
+    m = bpy.data.materials.new(PFX + 'rubber plant stem'); nt, N, L, out = _nodes(m)
+    p = N('ShaderNodeBsdfPrincipled'); L(p.outputs[0], out.inputs['Surface'])
+    p.inputs['Base Color'].default_value = _srgb('#5b5a3a'); p.inputs['Roughness'].default_value = 0.6
+    return m
+
+
+def _leaf(bm, base, d_out, length, width, droop, roll, uvl):
+    """one leaf: elliptic blade folded along the midrib, arching, from `base` along `d_out` (unit, roughly horizontal-up)"""
+    up = Vector((0, 0, 1)); side = d_out.cross(up)
+    if side.length < 1e-4: side = Vector((1, 0, 0))
+    side.normalize(); nrm = side.cross(d_out).normalized()
+    rot = Matrix.Rotation(roll, 3, d_out); side = rot @ side; nrm = rot @ nrm
+    nu, nv = 6, 9; grid = []
+    for j in range(nv + 1):
+        v = j / nv; half = width / 2 * (math.sin(math.pi * min(v * 1.08, 1.0)) ** 0.75) * (1 - 0.15 * v)
+        row = []
+        for i in range(nu + 1):
+            u = (i / nu) * 2 - 1
+            p = base + d_out * (length * v) + side * (half * u) + nrm * (0.012 * abs(u) ** 1.6 * (1 - v) + 0.004 * abs(u)) - up * (droop * v * v)
+            row.append(bm.verts.new(p))
+        grid.append(row)
+    uv = bm.loops.layers.uv.verify()
+    for j in range(nv):
+        for i in range(nu):
+            f = bm.faces.new((grid[j][i], grid[j][i + 1], grid[j + 1][i + 1], grid[j + 1][i]))
+            for lp, (ii, jj) in zip(f.loops, ((i, j), (i + 1, j), (i + 1, j + 1), (i, j + 1))):
+                lp[uv].uv = ((ii / nu) * 2 - 1, jj / nv)
+
+
+def build_plant(P):
+    """a Ficus elastica (rubber plant) in a glazed petrol stoneware pot: three canes of glossy leaves, total height P['top'] (<1.3 m,
+    clear of the lantern's root tendrils)"""
+    x, y = P['xy']; rnd = random.Random(23); objs = []
+    # pot: tapered, rolled rim, 0.36 m diameter, 0.34 m tall, foot ring; standing 0.5 mm off the floor
+    bm = bmesh.new(); prof = [(0.0, 0.0), (0.13, 0.0), (0.145, 0.02), (0.17, 0.18), (0.18, 0.31), (0.186, 0.335), (0.178, 0.345),
+                              (0.165, 0.335), (0.162, 0.30)]
+    ring = []
+    for r_, z_ in prof:
+        ring.append([bm.verts.new((x + r_ * math.cos(2 * math.pi * k / 48), y + r_ * math.sin(2 * math.pi * k / 48), 0.0005 + z_)) for k in range(48)])
+    c0 = bm.verts.new((x, y, 0.0005))
+    for k in range(48):
+        k2 = (k + 1) % 48; bm.faces.new((c0, ring[1][k], ring[1][k2]))
+        for j in range(1, len(ring) - 1): bm.faces.new((ring[j][k], ring[j + 1][k], ring[j + 1][k2], ring[j][k2]))
+    objs.append(_obj('corner plant pot (glazed petrol stoneware)', bm, mat_glaze()))
+    # mulch top (closes the pot, slightly domed)
+    bm = bmesh.new(); bmesh.ops.create_circle(bm, cap_ends=True, segments=48, radius=0.1622, matrix=Matrix.Translation((x, y, 0.0005 + 0.299)))
+    objs.append(_obj('corner plant mulch', bm, mat_soil()))
+    # canes + leaves
+    bmS = bmesh.new(); bmL = bmesh.new(); zsoil = 0.2955; top = P['top']
+    canes = [((-0.03, 0.02), top - 0.06, (-0.07, 0.04)), ((0.04, -0.02), top - 0.16, (0.08, -0.06)), ((0.0, 0.05), top - 0.36, (0.02, 0.10)),
+             ((-0.05, -0.04), top - 0.48, (-0.10, -0.06)), ((0.05, 0.04), top - 0.58, (0.10, 0.07))]
+    for (ox, oy), h, (lx, ly) in canes:
+        b = Vector((x + ox, y + oy, zsoil - 0.04)); t = Vector((x + ox + lx, y + oy + ly, h))
+        pts = [(b.lerp(t, k / 6) + Vector((0.01 * math.sin(k * 1.7), 0.01 * math.cos(k * 1.3), 0)), 0.011 - 0.005 * k / 6) for k in range(7)]
+        sm = _catmull(pts, 0.02); _tube(bmS, sm, 8, 1.0, tipk=0.5)
+        n = 9 + rnd.randint(0, 3); a0 = rnd.uniform(0, 6.28)
+        for i in range(n):
+            f = 0.18 + 0.82 * i / (n - 1); idx = min(int(f * (len(sm) - 1)), len(sm) - 1); bp = sm[idx][0]
+            ang = a0 + i * math.radians(137.5)
+            up_t = 0.25 + 0.55 * f                                 # younger leaves stand more upright
+            d = Vector((math.cos(ang) * (1 - up_t), math.sin(ang) * (1 - up_t), up_t)).normalized()
+            L = (0.20 + 0.11 * math.sin(math.pi * min(f * 1.15, 1))) * rnd.uniform(0.85, 1.1) * (0.7 if f > 0.93 else 1.0); W = L * 0.48
+            _leaf(bmL, bp, d, L, W, droop=0.04 * (1 - f) + 0.01, roll=rnd.uniform(-0.25, 0.25), uvl=1.0)
+    objs.append(_obj('corner plant canes', bmS, mat_stem()))
+    objs.append(_obj('corner plant leaves', bmL, mat_leaf()))
+    bpy.context.view_layer.update()
+    mn, mx = _vbounds(objs)
+    return objs, dict(name='rubber plant (Ficus elastica) in a glazed petrol stoneware pot', xy=[x, y], pot='dia 0.37 x 0.345 m',
+                      bounds=[[round(v, 3) for v in mn], [round(v, 3) for v in mx]])
+
+
 # ---------------------------------------------------------------------------------------------------------------- living dome pendant
 def move_dome(D):
     """The living room's perforated paper dome pendant competed with the lantern (review r1). It moves over the sandook / seating group
@@ -729,6 +850,15 @@ def apply(log=print, spot=None):
                 rep['removed'].append(dict(name=L.name, why='sconce light on the brick behind the lantern')); bpy.data.objects.remove(L, do_unlink=True)
         bpy.context.view_layer.update(); dg = bpy.context.evaluated_depsgraph_get()
     if S.get('dome'): rep['moved'] = move_dome(S['dome'])
+    if S.get('plant'):                     # the decor package removes Plant #22; if it is still here, it goes (it stands on our spot)
+        P = S['plant']; old = bpy.data.objects.get(P['replaces'])
+        if old is not None and old.parent is None:
+            mn_, mx_ = _wbounds(_fam(old))
+            rep['removed'].append(dict(name=old.name, bounds=[[round(v, 3) for v in mn_], [round(v, 3) for v in mx_]],
+                                       why='decor package S removes it; the lantern package owns the floor under the lantern and adds its own plant'))
+            for c in reversed(_fam(old)): bpy.data.objects.remove(c, do_unlink=True)
+        pobjs, pinfo = build_plant(P); rep['plant'] = pinfo; rep['created'] += [o.name for o in pobjs]
+        bpy.context.view_layer.update(); dg = bpy.context.evaluated_depsgraph_get()
     kind, under_z, a, hdr = find_support(sc, dg, (x, y), S['fallback'])
     teak = bpy.data.materials.get('Beam teak aged')
     canopy = False
@@ -841,7 +971,7 @@ def check(rep=None):
             if t and ot and t.overlap(ot): clashes.append((n, on))
     # connectivity
     sup = rep.get('support', {})
-    anchors = [n for n in OT if n == sup.get('from_header') or n == sup.get('name') or n.startswith('Ceilings')]
+    anchors = [n for n in OT if n == sup.get('from_header') or n == sup.get('name') or n.startswith('Ceilings') or n.startswith('Floor')]
     nodes = list(T) + anchors; adj = {n: set() for n in nodes}; contacts = []
     allT = dict(T); allT.update({n: OT[n] for n in anchors})
     for i, a in enumerate(nodes):
@@ -860,7 +990,8 @@ def check(rep=None):
             if m not in seen: seen.add(m); stack.append(m)
     floating = [n for n in T if n not in seen]
     # clearances from the lantern itself (not the stub / rose)
-    lant = [o for o in mine if not any(k in o.name for k in ('teak stub', 'brass rose', 'brass canopy'))]
+    lant = [o for o in mine if not any(k in o.name for k in ('teak stub', 'brass rose', 'brass canopy', 'corner plant'))]
+    plant = [o for o in mine if 'corner plant' in o.name]
     lt = {o.name: T[o.name] for o in lant}
     def clear_to(pred, label):
         best = (9.0, None)
@@ -904,6 +1035,13 @@ def check(rep=None):
             for p in v:
                 if z['x'][0] <= p.x <= z['x'][1] and z['y'][0] <= p.y <= z['y'][1]: zmin = min(zmin, p.z)
         low[wn] = round(zmin, 3) if zmin < 9 else 'nothing over it'
+    if plant:
+        pt = [T[o.name] for o in plant]; best = 9.0
+        for n, (t, v) in lt.items():
+            for (ptt, pv) in pt:
+                if t and ptt: best = min(best, _min_dist(t, v, ptt, pv, step=1))
+        far['lantern_to_own_corner_plant_m'] = round(best, 3)
+        far['corner_plant_top_z'] = round(_vbounds(plant)[1].z, 3)
     res = dict(intersections=clashes, floating=floating, contacts=contacts, clearances=clear, plan_clearances=far,
                lowest_point_over_walkways=low, lantern_bbox=[[round(v, 3) for v in lmn], [round(v, 3) for v in lmx]])
     LOG('v8 feature light CHECK: intersections %s; floating %s' % (clashes or 'none', floating or 'none'))

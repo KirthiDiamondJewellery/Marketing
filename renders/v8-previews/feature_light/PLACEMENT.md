@@ -12,7 +12,7 @@ All numbers below were measured in the blend after running `v7_dining_ceiling` �
 |---|---|
 | Corner | SE corner of the living room: the south end of the cream sofa, in front of the exposed-brick east wall (brick face x 4.467) |
 | Hang point | **x 3.940, y 0.770** (plan px 1445, 980) |
-| Below it | Plant #22 (top 1.27 m) and the sofa's south end (y 0.94). This is furniture, not a walkway. |
+| Below it | The package's own corner plant (top 1.25 m; Plant #22 goes, see below) and the sofa's south end (y 0.94). This is furniture, not a walkway. |
 | To the brick | Shade centre 0.53 m from the brick face; **paper 0.27 m off the brick** (rule ≥ 0.25) |
 
 ## Support
@@ -32,8 +32,8 @@ The mod decides the support **each time it runs**. If any beam or rafter is dire
 | Cord: two-ply twisted cotton, brass cord grip at the top | 0.26 m visible |
 | Canopy underside | 2.870 |
 | Shade top (cane collar) | 2.590 |
-| **Shade tip (lantern bottom)** | **1.846**, over the plant / sofa end (target 1.6–1.9 over furniture) |
-| Lowest root tendril | 1.431, near the brick, 0.30 m above the plant's leaves |
+| **Shade tip (lantern bottom)** | **1.846**, over the corner plant / sofa end (target 1.6–1.9 over furniture) |
+| Lowest root tendril | 1.431, near the brick; **0.34 m of clear air** above the corner plant's top leaves (1.247) |
 | Highest point (upper branch tip) | 2.811 |
 | Light (point, inside) | 2.324, 0.36 of the shade height down from the top |
 | Nearest beam | none: the teak beams stop at the dining header (x ≤ 1.03), 2.9 m west, so nothing touches the branch |
@@ -65,7 +65,7 @@ The mod decides the support **each time it runs**. If any beam or rafter is dire
 | to | m | |
 |---|---|---|
 | Exposed brick: paper / roots | 0.27 / 0.04 | ≥ 0.25 for the shade ✔; roots trail along it by design |
-| Plant #22 leaves | 0.30 | ✔ |
+| Own corner plant (mesh to mesh) | 0.34 | ✔ clear air, no visual tangle |
 | Sofa (v8_living) | 0.75 | ✔ |
 | Curtains (east stack, cloth0) | 0.79 | ✔ |
 | Living dome fitting (moved, see below) | 1.02 | ✔ |
@@ -85,12 +85,21 @@ The mod decides the support **each time it runs**. If any beam or rafter is dire
 | `Living – gallery fancy_picture_frame_01` | brick, y 0.24–0.93, z 1.83–2.37 | directly behind the shade |
 | `Living – gallery fancy_picture_frame_01.001` | brick, y 0.28–0.89, z 1.19–1.65 | directly behind the shade and roots |
 | `Living – gallery fancy_picture_frame_02` (large gilt frame) | brick, y 1.12–2.01, z 1.26–2.30 | its edge was 9 cm from the shade's north edge and 0.17 m from the branch, so it read as behind the lantern in every view |
+| `Living – Plant #22` | floor, (4.13, 0.70) | removed by the decor package anyway; replaced by this package's corner plant |
 
 **Kept:**
 - the botanical print (y −0.27 … 0.15, 0.49 m away);
 - the arched mirror (y 2.18–2.67);
 - floor lamp #21 and its light (the lounge-chair corner is out of scope);
 - no sconces exist on this wall section.
+
+## Corner plant (new, owned by this package)
+
+The decor package removes `Living – Plant #22`, so this package owns the floor under the lantern. If #22 is still present, the mod removes it (logged), then adds:
+
+- **Plant:** a **rubber plant (Ficus elastica)** with five canes of glossy dark-green leaves, paler midribs and new leaves standing upright. Total height **1.25 m**, under the 1.3 m limit.
+- **Pot:** a **glazed petrol-teal stoneware pot**, Ø 0.37 × 0.345 m, with a rolled rim and bark mulch. The petrol picks up the living room's petrol velvet chairs (v8_cane) and clashes with the rust cushions.
+- **Position:** (4.10, 0.70), between the sofa's south end and the brick. In plan it spans x 3.82–4.38 and y 0.45–0.96. It sits on the floor (0.5 mm), with no intersections, 0.75 m from the sofa upholstery and 0.34 m below the roots.
 
 ## Moved: the living dome pendant (review r1)
 
@@ -102,7 +111,7 @@ The move is idempotent: the original place is stored on the fitting and never st
 
 ## Note for the client
 
-Your driftwood lantern now hangs in the brick corner at the end of the sofa, against plain exposed brick, so the brick is the backdrop just as in your photo. It hangs from a small antique-brass ceiling canopy on a twisted cotton cord. When the teak ceiling beams are extended into the living room, it will hang from the beam above instead. The bottom of the paper shade is at about 1.85 m, above the plant and the sofa end, so nobody walks under it, and the branch's roots trail back toward the brick. We took down the framed pictures right behind it so the lantern has the wall to itself. The botanical print and the arched mirror stay either side. The big paper dome light has moved over the coffee chest and up close to the ceiling, so the lantern is the one hanging light in the living room. Your floor lamp by the lounge chair stays where it is.
+Your driftwood lantern now hangs in the brick corner at the end of the sofa, against plain exposed brick, so the brick is the backdrop just as in your photo. It hangs from a small antique-brass ceiling canopy on a twisted cotton cord. When the teak ceiling beams are extended into the living room, it will hang from the beam above instead. The bottom of the paper shade is at about 1.85 m, above the plant and the sofa end, so nobody walks under it, and the branch's roots trail back toward the brick. We took down the framed pictures right behind it so the lantern has the wall to itself, and below it a rubber plant in a glazed petrol-blue pot anchors the corner. The botanical print and the arched mirror stay either side. The big paper dome light has moved over the coffee chest and up close to the ceiling, so the lantern is the one hanging light in the living room. Your floor lamp by the lounge chair stays where it is.
 
 ## Open points
 
@@ -110,4 +119,4 @@ Your driftwood lantern now hangs in the brick corner at the end of the sofa, aga
 2. **Gallery art:** three frames were removed, including the large gilt painting (frame_02). If the client wants it back, it could go on another wall, for example the north wall of the living room. That is for the decor package.
 3. **Dome fitting:** done in this package (see *Moved*). If the beams package later brings rafters over the sandook, the dome could become beam-mounted spots instead.
 4. **Previews:** the renders set every interior light, and every plain emissive bulb, lens or LED, to about 2700 K for preview only (a stand-in for v8_lighting). The mod only sets its own lantern light.
-5. **Views:** 01/02 look ESE into the corner from the dining edge (eye height 1.6 m, 28 mm, level). 03 looks ENE from the slider side (35 mm). 04 is the foyer route. Floor lamp #21 stays and sits just outside the hero frame.
+5. **Views:** 01/02 look ESE into the corner from (0.90, 2.00), at eye height 1.6 m, 28 mm, level. They show plain brick behind the shade, the arched mirror left, the botanical print right, and the corner plant and sofa end below. The dome fitting is overhead and out of frame. 03 looks ENE from the slider side (35 mm). 04 is the foyer route. Floor lamp #21 stays, just outside the hero frame.

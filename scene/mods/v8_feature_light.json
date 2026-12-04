@@ -49,9 +49,29 @@
     ]
    ],
    "why": "on the brick directly behind the lantern: brick left plain behind it (client)"
+  },
+  {
+   "name": "Living – Plant #22",
+   "bounds": [
+    [
+     3.842,
+     0.424,
+     0.0
+    ],
+    [
+     4.438,
+     0.976,
+     1.27
+    ]
+   ],
+   "why": "decor package S removes it; the lantern package owns the floor under the lantern and adds its own plant"
   }
  ],
  "created": [
+  "v8_feature_light corner plant pot (glazed petrol stoneware)",
+  "v8_feature_light corner plant mulch",
+  "v8_feature_light corner plant canes",
+  "v8_feature_light corner plant leaves",
   "v8_feature_light Driftwood lantern",
   "v8_feature_light shade paper",
   "v8_feature_light shade ribs",
@@ -99,6 +119,26 @@
    "why": "the dome pendant's light, moved with it"
   }
  ],
+ "plant": {
+  "name": "rubber plant (Ficus elastica) in a glazed petrol stoneware pot",
+  "xy": [
+   4.1,
+   0.7
+  ],
+  "pot": "dia 0.37 x 0.345 m",
+  "bounds": [
+   [
+    3.818,
+    0.45,
+    0.001
+   ],
+   [
+    4.376,
+    0.955,
+    1.247
+   ]
+  ]
+ },
  "support": {
   "kind": "antique-brass ceiling canopy (no beam or rafter over the hang point at apply time)",
   "ceiling_z": 2.909,
@@ -169,6 +209,31 @@
     0.0
    ],
    [
+    "v8_feature_light corner plant canes",
+    "v8_feature_light corner plant leaves",
+    0.0
+   ],
+   [
+    "v8_feature_light corner plant canes",
+    "v8_feature_light corner plant mulch",
+    0.0
+   ],
+   [
+    "v8_feature_light corner plant leaves",
+    "v8_feature_light corner plant mulch",
+    0.0
+   ],
+   [
+    "v8_feature_light corner plant mulch",
+    "v8_feature_light corner plant pot (glazed petrol stoneware)",
+    1.0
+   ],
+   [
+    "v8_feature_light corner plant pot (glazed petrol stoneware)",
+    "Floor Living",
+    0.5
+   ],
+   [
     "v8_feature_light driftwood branch",
     "v8_feature_light shade paper",
     1.38
@@ -222,8 +287,8 @@
    },
    {
     "what": "plants",
-    "min_m": 0.297,
-    "nearest": "potted_plant_01_leaves.002"
+    "min_m": "> 1.0 (nothing within 1 m)",
+    "nearest": null
    },
    {
     "what": "sofa",
@@ -259,7 +324,9 @@
    "to Master Bedroom – Ceiling fan": 8.507,
    "to Master Walk-in – cane pendant": 10.129,
    "to Powder Room – glass pendant 0": 8.91,
-   "to Powder Room – glass pendant 1": 8.782
+   "to Powder Room – glass pendant 1": 8.782,
+   "lantern_to_own_corner_plant_m": 0.338,
+   "corner_plant_top_z": 1.247
   },
   "lowest_point_over_walkways": {
    "slider_strip": 2.066,
