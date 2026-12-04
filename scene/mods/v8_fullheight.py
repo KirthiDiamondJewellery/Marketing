@@ -606,7 +606,7 @@ def build_almirah(u, sc, dg, log, removed, modified):
     wood = teak(); br = brass()
     # 1. originals the new design replaces: fronts, old cornice / frieze (mid band), hardware, (Bed 2) square feet
     kill = [o for o in kids if re.search(r' (door|drawer)\d+( panel)?$| (knob|dknob|pull)\d+$| cornice$| frieze$', o.name)
-            or (style == 'fielded' and re.search(r' foot(\.\d+)?$', o.name))]
+            or re.search(r' foot(\.\d+)?$', o.name)]
     for o in kill:
         removed.append(o.name); me = o.data; bpy.data.objects.remove(o, do_unlink=True)
         if me.users == 0: bpy.data.meshes.remove(me)
@@ -745,7 +745,11 @@ def build_almirah(u, sc, dg, log, removed, modified):
             for hz in ((g['z0'] + 0.12, g['z1'] - 0.12) if tier != 'loft' else ((g['z0'] + g['z1']) / 2,)):
                 B.butterfly(f'{tier} leaf{k} hinge{hz:.2f}', hx, yf, hz, br, s=min(0.85, (g['sw'] - 0.004) / 0.068))
         hp.append((tier, k, round(zz, 3)))
-    # 6. Bed 2: bracket feet in place of the square feet
+    # 6. a 90 mm recessed teak plinth tight to the floor under the skirt (no floor gap: reads built-in); Bed 2 adds bracket feet
+    #    at the corners in front of it
+    fz0 = 0.0005; fzt = (min(f[1][2] for f in spec['feet']) if spec['feet'] else 0.14) - 0.0505
+    inset = 0.027 if style == 'fielded' else 0.0
+    B.box('plinth', (clo.x + inset + 0.001, chi.x - inset - 0.001), (clo.y + 0.03, yb - 0.002), (fz0, fzt), wood, bevel=0.002, rot=ROT90)
     if style == 'fielded':
         fz = min(f[0][2] for f in spec['feet']) if spec['feet'] else 0.0
         fh = (max(f[1][2] for f in spec['feet']) if spec['feet'] else 0.14) - 0.0505                 # just under the skirt

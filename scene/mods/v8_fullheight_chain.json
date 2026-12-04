@@ -2,7 +2,7 @@
  "module": "v8_fullheight",
  "round": 2,
  "rule": "All fittings such as cupboards, wall fittings and kitchen cupboards should be extended to the ceiling",
- "source": "c_wf_r.blend",
+ "source": "x_kp_r.blend",
  "removed": [
   "Bedroom 2 \u2013 Wardrobe #98 cornice",
   "Bedroom 2 \u2013 Wardrobe #98 dknob0",
@@ -55,6 +55,10 @@
   "Bedroom 3 \u2013 Wardrobe #143 drawer2 panel",
   "Bedroom 3 \u2013 Wardrobe #143 drawer3",
   "Bedroom 3 \u2013 Wardrobe #143 drawer3 panel",
+  "Bedroom 3 \u2013 Wardrobe #143 foot",
+  "Bedroom 3 \u2013 Wardrobe #143 foot.001",
+  "Bedroom 3 \u2013 Wardrobe #143 foot.002",
+  "Bedroom 3 \u2013 Wardrobe #143 foot.003",
   "Bedroom 3 \u2013 Wardrobe #143 frieze",
   "Bedroom 3 \u2013 Wardrobe #143 knob0",
   "Bedroom 3 \u2013 Wardrobe #143 knob1",
@@ -66,10 +70,6 @@
   "Bedroom 2 \u2013 Wardrobe #98 carcass: material Wood #8a5a33 -> v8 old teak",
   "Bedroom 2 \u2013 Wardrobe #98 skirt: material Wood #8a5a33 -> v8 old teak",
   "Bedroom 3 \u2013 Wardrobe #143 carcass: material Wood #8a5a33 -> v8 old teak",
-  "Bedroom 3 \u2013 Wardrobe #143 foot: material Wood #8a5a33 -> v8 old teak",
-  "Bedroom 3 \u2013 Wardrobe #143 foot.001: material Wood #8a5a33 -> v8 old teak",
-  "Bedroom 3 \u2013 Wardrobe #143 foot.002: material Wood #8a5a33 -> v8 old teak",
-  "Bedroom 3 \u2013 Wardrobe #143 foot.003: material Wood #8a5a33 -> v8 old teak",
   "Bedroom 3 \u2013 Wardrobe #143 skirt: material Wood #8a5a33 -> v8 old teak",
   "Maid's Room \u2013 Decor: loose part(s) removed - Maid's Room \u2013 Decor: loose part (Wood oak light, 0.75 x 0.51 x 2.00 m) + dark grip line",
   "Utility / Drying \u2013 Decor: loose part(s) removed - Utility / Drying \u2013 Decor: loose part (Plaster neutral, 0.97 x 0.37 x 2.20 m)",
@@ -745,6 +745,10 @@
    "unit": "Bedroom 2 \u2013 Wardrobe #98"
   },
   {
+   "name": "v8_fullheight Bedroom 2 \u2013 Wardrobe #98 plinth",
+   "unit": "Bedroom 2 \u2013 Wardrobe #98"
+  },
+  {
    "name": "v8_fullheight Bedroom 2 \u2013 Wardrobe #98 bracket foot front-1",
    "unit": "Bedroom 2 \u2013 Wardrobe #98"
   },
@@ -1334,6 +1338,10 @@
   },
   {
    "name": "v8_fullheight Bedroom 3 \u2013 Wardrobe #143 loft leaf3 hinge2.57",
+   "unit": "Bedroom 3 \u2013 Wardrobe #143"
+  },
+  {
+   "name": "v8_fullheight Bedroom 3 \u2013 Wardrobe #143 plinth",
    "unit": "Bedroom 3 \u2013 Wardrobe #143"
   },
   {
@@ -1940,6 +1948,7 @@
     "v8_fullheight Bedroom 2 \u2013 Wardrobe #98 loft pull2 ring",
     "v8_fullheight Bedroom 2 \u2013 Wardrobe #98 loft pull3 rosette",
     "v8_fullheight Bedroom 2 \u2013 Wardrobe #98 loft pull3 ring",
+    "v8_fullheight Bedroom 2 \u2013 Wardrobe #98 plinth",
     "v8_fullheight Bedroom 2 \u2013 Wardrobe #98 bracket foot front-1",
     "v8_fullheight Bedroom 2 \u2013 Wardrobe #98 bracket foot side-1",
     "v8_fullheight Bedroom 2 \u2013 Wardrobe #98 bracket foot back-1",
@@ -2184,7 +2193,8 @@
     "v8_fullheight Bedroom 3 \u2013 Wardrobe #143 loft leaf2 hinge2.57",
     "v8_fullheight Bedroom 3 \u2013 Wardrobe #143 loft pull3 plate",
     "v8_fullheight Bedroom 3 \u2013 Wardrobe #143 loft pull3 ring",
-    "v8_fullheight Bedroom 3 \u2013 Wardrobe #143 loft leaf3 hinge2.57"
+    "v8_fullheight Bedroom 3 \u2013 Wardrobe #143 loft leaf3 hinge2.57",
+    "v8_fullheight Bedroom 3 \u2013 Wardrobe #143 plinth"
    ]
   },
   {
@@ -2237,6 +2247,10 @@
    },
    "filler_blocked_by_furniture": {},
    "door_swing_blocked_by": [],
+   "rehinged_for_room_door": [
+    "v8_wallfix Door Maid's Room \u2013 Maid's Bath lining",
+    "v8_wallfix Door Maid's Room \u2013 Utility / Drying lining"
+   ],
    "narrowed_for_swing": null,
    "width": 0.754,
    "obstructions": [],
@@ -2315,18 +2329,21 @@
     ]
    ],
    "walls": {
-    "L": 0.020413959503173828,
+    "L": 0.020387733459472656,
     "R": null,
     "B": 0.019347274780273437
    },
    "fillers": {
-    "L": 0.020413959503173828,
+    "L": 0.020387733459472656,
     "L_part": null,
     "R": 0.24388846206665038,
     "R_part": null
    },
    "filler_blocked_by_furniture": {},
    "door_swing_blocked_by": [],
+   "rehinged_for_room_door": [
+    "Door Utility / Drying \u2013 Wet Kitchen lining"
+   ],
    "narrowed_for_swing": [
     "R",
     0.251
@@ -2396,9 +2413,9 @@
    "top": 0.0
   },
   {
-   "unit": "Passage & Linen \u2013 Light fixture",
+   "unit": "Passage & Linen \u2013 brass ceiling cylinder",
    "reason": "excluded package / room",
-   "top": 2.895
+   "top": 2.9
   },
   {
    "unit": "Passage & Linen \u2013 Rug #88",
@@ -2413,7 +2430,7 @@
   {
    "unit": "Passage & Linen \u2013 Wardrobe #87",
    "reason": "excluded package / room",
-   "top": 2.6
+   "top": 2.902
   },
   {
    "unit": "v8_rooms Master balcony shoe channel 0",
