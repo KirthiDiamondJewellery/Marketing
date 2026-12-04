@@ -64,7 +64,6 @@
   "v8_linen carcass",
   "v8_linen cupboard puck M shelf",
   "v8_linen cupboard puck M top",
-  "v8_linen cupboard puck N top",
   "v8_linen cupboard pucks",
   "v8_linen door M",
   "v8_linen door S",
@@ -80,8 +79,6 @@
   "v8_linen shelf LED 0-1",
   "v8_linen shelf LED 2-0",
   "v8_linen shelf LED 2-1",
-  "v8_linen shelf LED 4-0",
-  "v8_linen shelf LED 4-1",
   "v8_linen shelf decor"
  ],
  "warnings": [
@@ -120,11 +117,11 @@
   "intersections": [],
   "floating": [],
   "supports": {
-   "v8_linen carcass": 90,
-   "v8_linen folded linens": 35,
-   "v8_linen books": 9,
+   "v8_linen carcass": 92,
+   "v8_linen folded linens": 18,
+   "v8_linen books": 6,
    "Floor Passage & Linen": 6
   },
-  "placed_items": 140
+  "placed_items": 122
  }
 }
