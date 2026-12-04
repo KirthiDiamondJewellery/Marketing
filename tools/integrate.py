@@ -369,6 +369,12 @@ def step_finish_family_retune(log):
     teak = [m for m in bpy.data.materials if m.users and m.use_nodes and 'teak' in m.name.lower() and not any(k.lower() in m.name.lower() for k in TEAK_SKIP)]
     brass = [m for m in bpy.data.materials if m.users and m.use_nodes and 'brass' in m.name.lower()
              and not any(k in m.name.lower() for k in ('glow', 'emit', 'bulb', 'light'))]
+    for m in teak + brass:                     # idempotent re-run (--global-only): measure WITHOUT an earlier retune node
+        nt = m.node_tree; old = nt.nodes.get('integration finish retune'); bsdf = next((n for n in nt.nodes if n.type == 'BSDF_PRINCIPLED'), None)
+        if old is not None and bsdf is not None:
+            src = old.inputs[6].links[0].from_socket if old.inputs[6].is_linked else None
+            nt.nodes.remove(old)
+            if src is not None: nt.links.new(src, bsdf.inputs['Base Color'])
     # helper Z (18:9x): teak materials still on the OAK veneer scan render mauve / red -> re-point to the flat's teak_veneer scan, then grade
     rep['repointed'] = []; swapped = set()
     tmaps = os.path.join(WORKDIR, 'assets', 'tex', 'teak_veneer', 'maps.json')
