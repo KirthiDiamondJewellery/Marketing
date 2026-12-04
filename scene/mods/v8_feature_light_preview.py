@@ -1,5 +1,5 @@
 """Preview stills for v8_feature_light:  python3 v8_feature_light_preview.py in.blend outdir [spp] [scale%] [view ...]
-Cycles CPU, 1280x800, OIDN denoise, the blend's view transform (Filmic) with the global grade: camera white balance 3500 K.
+Cycles CPU, 1280x800, OIDN denoise, the blend's view transform (Filmic) with the global grade: camera WB 3500 K (evening, lamp-lit) / 5000 K (day).
 Preview-only light setup (not saved anywhere): every interior light is set to 2700 K blackbody and every plain emissive material
 to a ~2700 K colour, as v8_lighting does flat-wide.
   evening: dusk (sun off, sky x0.04), interior lamps on, exposure +0.45
@@ -45,7 +45,7 @@ for m in bpy.data.materials:
         elif n.type == 'BSDF_PRINCIPLED' and not n.inputs['Emission Color'].is_linked and n.inputs['Emission Strength'].default_value > 0:
             n.inputs['Emission Color'].default_value = WARM
 bg = next((n for n in sc.world.node_tree.nodes if n.type == 'BACKGROUND'), None); bg_s = bg.inputs['Strength'].default_value if bg else 1.0
-# global render grade (STYLE.md @0db415c): camera white balance 3500 K on every preview; lamps stay 2700 K, albedos at true colour
+# global render grade (STYLE.md @380a094): camera WB 3500 K for lamp-lit (evening) views, 5000 K for daylight views; lamps 2700 K, albedos true
 sc.view_settings.use_white_balance = True
 sc.view_settings.white_balance_temperature = 3500
 exp0 = sc.view_settings.exposure
@@ -57,6 +57,7 @@ for name, (loc, txy, lens, shift, mood) in V.items():
     for o in sun: o.data.energy = sun_e[o.name] * (0.0 if ev else 1.0)          # dusk: sun below the horizon
     if bg: bg.inputs['Strength'].default_value = bg_s * (0.04 if ev else 1.0)
     sc.view_settings.exposure = exp0 + (EV_EXP if ev else 0.0)
+    sc.view_settings.white_balance_temperature = 3500 if ev else 5000   # STYLE.md @380a094: lamp-lit views 3500 K, daylight views 5000 K
     cam.data.lens = lens; cam.data.shift_y = shift
     cam.location = loc; tgt = Vector((txy[0], txy[1], loc[2]))
     cam.rotation_euler = (tgt - Vector(loc)).to_track_quat('-Z', 'Y').to_euler()
