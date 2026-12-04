@@ -1,0 +1,36 @@
+"""render v8_baths previews: python3 v8_baths_preview.py in.blend outdir [view ...] (Cycles CPU, 1280x800, 64 spp, OIDN)"""
+import bpy, sys, os, math
+from mathutils import Vector
+VIEWS = {   # name: (camera xyz, look-at xy, lens mm, vertical shift) - eye height 1.5 m, level camera (straight verticals)
+    'bath1_shower':      ((-7.55, 3.45, 1.5), (-5.44, 4.25), 24, 0.05),
+    'bath1_corner':      ((-6.95, 3.35, 1.5), (-5.44, 3.80), 24, -0.04),
+    'bath2_vanity':      ((-7.55, -1.62, 1.5), (-6.35, -0.38), 24, -0.02),
+    'bath2_sconce':      ((-6.80, -1.50, 1.5), (-6.45, -0.38), 28, 0.04),
+    'bath2_vent':        ((-5.75, -1.62, 1.5), (-7.87, -1.10), 24, 0.10),
+    'bath3_shower':      ((5.62, 2.40, 1.5), (5.10, -0.49), 24, 0.08),
+    'bath3_brick':       ((5.72, 1.00, 1.5), (5.05, -0.49), 24, 0.10),
+    'bath3_vanity':      ((6.00, 2.62, 1.5), (4.59, 1.85), 24, -0.22),
+    'powder_door':       ((-5.20, 4.45, 1.5), (-3.57, 3.50), 24, -0.30),
+    'powder_pier':       ((-5.05, 3.65, 1.5), (-3.60, 4.69), 24, 0.0),
+    'powder_shelf':      ((-3.75, 4.50, 1.5), (-4.85, 3.17), 24, -0.06),
+    'master_vanity':     ((-5.35, -6.55, 1.5), (-7.87, -6.15), 24, 0.0),
+    'master_shower':     ((-6.05, -5.75, 1.5), (-6.40, -7.81), 24, 0.02),
+    'master_wide':       ((-7.20, -6.90, 1.5), (-5.20, -5.60), 24, 0.04),
+}
+def main(a):
+    src, outd = a[0], a[1]; names = a[2:] or list(VIEWS)
+    bpy.ops.wm.open_mainfile(filepath=src)
+    sc = bpy.context.scene; cy = sc.cycles
+    sc.render.engine = 'CYCLES'; cy.device = 'CPU'; cy.samples = 64; cy.use_adaptive_sampling = True; cy.use_denoising = True
+    try: cy.denoiser = 'OPENIMAGEDENOISE'
+    except Exception: pass
+    sc.render.resolution_x, sc.render.resolution_y, sc.render.resolution_percentage = 1280, 800, 100
+    sc.render.image_settings.file_format = 'JPEG'; sc.render.image_settings.quality = 90
+    cd = bpy.data.cameras.new('v8 preview cam'); cam = bpy.data.objects.new('v8 preview cam', cd); sc.collection.objects.link(cam); sc.camera = cam
+    cd.sensor_width = 36; cd.clip_start = 0.05
+    os.makedirs(outd, exist_ok=True)
+    for n in names:
+        loc, look, lens, sh = VIEWS[n]; cam.location = loc; cd.lens = lens; cd.shift_y = sh; cd.shift_x = 0.0
+        cam.rotation_euler = (math.pi / 2, 0.0, math.atan2(look[1] - loc[1], look[0] - loc[0]) - math.pi / 2)
+        sc.render.filepath = os.path.join(outd, n + '.jpg'); bpy.ops.render.render(write_still=True); print('WROTE', n, flush=True)
+if __name__ == '__main__': main(sys.argv[1:])

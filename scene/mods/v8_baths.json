@@ -1,0 +1,236 @@
+{
+ "package": "baths",
+ "module": "scene/mods/v8_baths.py",
+ "audit_items": [
+  "#5",
+  "#8",
+  "#10",
+  "#11",
+  "#14",
+  "#15",
+  "#26",
+  "#33",
+  "#34",
+  "#35",
+  "#37"
+ ],
+ "removed": [
+  "Bathroom 2 – brick accent 0",
+  "Bathroom 3 – brick accent",
+  "Powder Room – skirting E",
+  "Powder Room – skirting E root"
+ ],
+ "moved": [
+  {
+   "name": "Bathroom 1 – rain shower",
+   "from": [
+    -5.439,
+    3.9325,
+    0.0
+   ],
+   "to": [
+    -5.451,
+    3.9325,
+    0.0
+   ],
+   "note": "#15 onto the new zellige face"
+  },
+  {
+   "name": "Bathroom 1 – drain root",
+   "from": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "to": [
+    -0.012,
+    0.0,
+    0.0
+   ],
+   "note": "#15 onto the new zellige face"
+  },
+  {
+   "name": "Bathroom 2 – round timber mirror",
+   "from": [
+    -6.66,
+    -0.3825,
+    1.58
+   ],
+   "to": [
+    -6.76,
+    -0.3825,
+    1.58
+   ],
+   "note": "#8 clear of the shower glass"
+  },
+  {
+   "name": "Bathroom 2 – sconce 0",
+   "from": [
+    -7.06,
+    -0.3825,
+    1.56
+   ],
+   "to": [
+    -7.16,
+    -0.3825,
+    1.56
+   ],
+   "note": "#8 clear of the shower glass"
+  },
+  {
+   "name": "Bathroom 2 – sconce 1",
+   "from": [
+    -6.26,
+    -0.3825,
+    1.56
+   ],
+   "to": [
+    -6.36,
+    -0.3825,
+    1.56
+   ],
+   "note": "#8 clear of the shower glass"
+  },
+  {
+   "name": "Bathroom 2 – oval vessel",
+   "from": [
+    -6.66,
+    -0.6325,
+    0.84
+   ],
+   "to": [
+    -6.76,
+    -0.6325,
+    0.84
+   ],
+   "note": "#8 clear of the shower glass"
+  },
+  {
+   "name": "Bathroom 2 – brass mixer",
+   "from": [
+    -6.66,
+    -0.4325,
+    0.84
+   ],
+   "to": [
+    -6.76,
+    -0.4325,
+    0.84
+   ],
+   "note": "#8 clear of the shower glass"
+  },
+  {
+   "name": "Vent West Balcony – Bath 2",
+   "from": [
+    -7.969,
+    -1.1875,
+    1.85
+   ],
+   "to": [
+    -7.969,
+    -1.1875,
+    2.15
+   ],
+   "note": "#34 vent raised with its opening"
+  },
+  {
+   "name": "Bathroom 3 – rain shower",
+   "from": [
+    5.36,
+    -0.4725,
+    0.0
+   ],
+   "to": [
+    4.86,
+    -0.4725,
+    0.0
+   ],
+   "note": "#5 off the louvred vent (x 5.13..5.64)"
+  },
+  {
+   "name": "Powder Room – brass towel shelf",
+   "from": [
+    -3.569,
+    4.33,
+    0.98
+   ],
+   "to": [
+    -4.85,
+    3.1675,
+    0.98
+   ],
+   "note": "#33 south wall west of the door swing"
+  },
+  {
+   "name": "Master Bathroom – bronze mirror",
+   "from": [
+    -7.869,
+    -6.2,
+    1.68
+   ],
+   "to": [
+    -7.869,
+    -6.2,
+    1.75
+   ],
+   "note": "#37 bottom rail 1.23 -> 1.30, clear of the spout lever"
+  },
+  {
+   "name": "Master Bathroom – mirror wash",
+   "from": [
+    -7.809,
+    -6.2,
+    2.2
+   ],
+   "to": [
+    -7.809,
+    -6.2,
+    2.27
+   ],
+   "note": "#37 above the raised mirror"
+  }
+ ],
+ "created": [
+  "v8_baths Bathroom 1 – shower zellige",
+  "v8_baths Bathroom 1 – shower zellige E 0",
+  "v8_baths Bathroom 1 – shower zellige N 0",
+  "v8_baths Bathroom 1 – shower zellige S 0",
+  "v8_baths Bathroom 2 – brick accent",
+  "v8_baths Bathroom 3 – brick accent",
+  "v8_baths Powder Room – skirting E root",
+  "v8_baths Powder Room – skirting E",
+  "v8_baths Master Bathroom – cove and wall lighting",
+  "v8_baths Master Bathroom – bench glow",
+  "v8_baths Master Bathroom – bench LED",
+  "v8_baths Master Bathroom – cove LED E",
+  "v8_baths Master Bathroom – cove LED S",
+  "v8_baths Master Bathroom – cove LED W",
+  "v8_baths Master Bathroom – cove ledge E",
+  "v8_baths Master Bathroom – cove ledge S",
+  "v8_baths Master Bathroom – cove ledge W",
+  "v8_baths Master Bathroom – cove lip S",
+  "v8_baths Master Bathroom – cove uplight E",
+  "v8_baths Master Bathroom – cove uplight S",
+  "v8_baths Master Bathroom – cove uplight W",
+  "v8_baths Master Bathroom – mosaic ledge lip",
+  "v8_baths Master Bathroom – shower wall wash",
+  "v8_baths Master Bathroom – shower wash LED",
+  "v8_baths Bathroom 2 – wall washer lip",
+  "v8_baths Bathroom 3 – wall washer lip"
+ ],
+ "changed": [
+  "Bathroom 1 – downlight 1 spot: 24 -> 40 W (shower bay exposure)",
+  "#15 Bathroom 1 wet bay clad in zellige (N, S, E), 12 mm",
+  "Walls: vent y -1.463..-0.913 raised 0.3 m (24 verts): sill 1.85->2.15, head 2.3->2.5999999999999996",
+  "Bathroom 2 brick: kept Bathroom 2 – brick accent wall (LED / wall washer), slips replaced by v8_baths Bathroom 2 – brick accent",
+  "Bathroom 3 brick: kept Bathroom 3 – brick accent wall (LED / wall washer), slips replaced by v8_baths Bathroom 3 – brick accent",
+  "#35 Bathroom 3 vanity reeds -> v8_baths teak vertical (36 slots)",
+  "#11 Walls: 2 powder north-wall face(s) bisected at x -3.569 and given Baths palm panorama",
+  "#26 verde marble lightened (walls +20 %, slab +20 %, floor +15 %, rough 0.12 -> 0.2): 6 slots",
+  "Master Bathroom – downlight 0 spot: 60.0 W",
+  "Master Bathroom – downlight 1 spot: 40.0 W",
+  "Master Bathroom – downlight 2 spot: 70.0 W, 75.0 deg",
+  "downlight trims Bathroom 2 / 3 -> antique brass (4 slots)"
+ ],
+ "skipped": []
+}
