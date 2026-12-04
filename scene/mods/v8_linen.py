@@ -41,6 +41,7 @@ LININGS = ['Door Bed 1 – Passage & Linen lining', 'Door Passage & Linen – Be
 OPENING_KEEP = 0.15                                      # keep the first 0.15 m from the opening (x = PX1) free
 WALKWAY = 0.90
 STRIP_W = 1.0                                            # W per concealed cupboard strip (2700 K)
+STRIP_LOW = 0.25                                         # lower-compartment strip scale (terry towels sit right under it)
 FACE_FILL_W = 3.5                                        # W, light-linked fill on the folded linens only (passage bounce through the open door)
 
 # ================================================================ materials
@@ -797,7 +798,7 @@ def _apply(seed=30):
     # concealed 2700 K strips behind the 20 mm lips, aimed down and back at the stacks (emitters invisible to camera / glossy)
     for bi, (b0, b1) in enumerate(bays[:2]):
         for tag, zs in (('shelf', 0.478), ('top', TOP[0] - 0.022)):
-            ls_ = _light(PFX + 'cupboard strip %s %d' % (tag, bi), 'AREA', (XL - 0.058, (b0 + b1) / 2, zs), STRIP_W,
+            ls_ = _light(PFX + 'cupboard strip %s %d' % (tag, bi), 'AREA', (XL - 0.058, (b0 + b1) / 2, zs), STRIP_W * (STRIP_LOW if tag == 'shelf' else 1.0),
                          size=0.012, size_y=b1 - b0 - 0.04, rot=(0, math.radians(35), 0), parent=root)
             try: ls_.data.spread = math.radians(100)
             except Exception: pass
@@ -813,7 +814,7 @@ def _apply(seed=30):
         pucks.append(_light(PFX + 'cupboard puck %s' % tag, 'POINT', (XB + 0.30, yy, zt_ - 0.014), 0.45, size=0.02, parent=root))
     Pk.build(PFX + 'cupboard pucks', smooth_angle=50, parent=root)
     def terry(name, hexc): return mat_cotton(name, hexc)
-    terry_sand = mat_cotton('terry towel sand', '#d2bc93', terry=True); terry_white = mat_cotton('terry towel white', '#efe9de', terry=True)
+    terry_sand = mat_cotton('terry towel sand', '#d2bc93', terry=True); terry_white = mat_cotton('terry towel white', '#e2dccf', terry=True)
     white = terry('linen white', '#f1ece2'); cream = terry('linen cream', '#e6dac0')
     indigo = mat_cotton('waffle indigo', '#2d3f6b')
     saffron = mat_cotton('waffle saffron', '#d9a03a')
@@ -824,10 +825,11 @@ def _apply(seed=30):
     sand = mat_cotton('cotton sand', '#d2bc93')
     ribbon = mat_plain('ribbon ochre', '#b07a2a', 0.55, bump=0.1, bump_scale=2000)
     jute = mat_rope('seagrass rope coil', '#b89a6a')
-    Ln = Acc()
-    def stack(sy0, sy1, zbase, mats, xc=XB + 0.30, tie=False, tmin=0.015, tmax=0.035, depth=0.33, tie_mat=None, fan=0.0, edge=None, soft=False):
+    Ln = Acc(); Tw = Acc()          # Tw: terry towels, kept out of the linen face fill
+    def stack(sy0, sy1, zbase, mats, xc=XB + 0.30, tie=False, tmin=0.015, tmax=0.035, depth=0.33, tie_mat=None, fan=0.0, edge=None, soft=False, acc=None):
         """folded cloth stack: tight 3-5 mm fold radius facing out, 1-2 mm sag, per-layer offsets 3-8 mm and 1-2 deg rotation;
         fan > 0 pushes each higher layer that much further forward; tie='band' adds one loose cotton band over the top and down front/back"""
+        A_ = acc or Ln
         z = zbase + (0.0022 if tie else 0.0005); w = sy1 - sy0 - 0.010; fronts, backs = [], []
         for k, m in enumerate(mats):
             t = rnd.uniform(tmin, tmax); dy = rnd.uniform(-0.008, 0.008); dx = rnd.choice([-1, 1]) * rnd.uniform(0.004, 0.010) + fan * k
@@ -837,22 +839,22 @@ def _apply(seed=30):
             sag = 0.0015 if (tie and k == len(mats) - 1) else rnd.uniform(0.002, 0.004)
             comp = 1.0 - 0.15 * (1 - k / max(1, len(mats) - 1)); t = t * comp                       # lower items compressed ~15%
             if soft:     # soft folded waffle item: all top edges rounded 9 mm, top sags, two separated cloth layers at the open back edge
-                Ln.rounded(m, wk, dk - 0.012, t, rad=min(0.009, t * 0.45), M=_T(cx + 0.006, cy, z) @ _Rz(rz), sag=sag, cuts=8)
+                A_.rounded(m, wk, dk - 0.012, t, rad=min(0.009, t * 0.45), M=_T(cx + 0.006, cy, z) @ _Rz(rz), sag=sag, cuts=8)
                 for j, (zz, th) in enumerate(((0.0, t * 0.46), (t * 0.54, t * 0.44))):
-                    Ln.rounded(m, wk - 0.004 - 0.004 * j, 0.03, th, rad=th * 0.45, M=_T(cx - dk / 2 + 0.012 - 0.003 * j, cy, z + zz) @ _Rz(rz), cuts=4)
+                    A_.rounded(m, wk - 0.004 - 0.004 * j, 0.03, th, rad=th * 0.45, M=_T(cx - dk / 2 + 0.012 - 0.003 * j, cy, z + zz) @ _Rz(rz), cuts=4)
             else:
-                Ln.fold(m, wk, dk, t, M=_T(cx, cy, z) @ _Rz(rz), sag=sag, m_edge=edge)
-                Ln.fold(m, wk - 0.006, 0.05, t * 0.42, M=_T(cx - dk / 2 + 0.024, cy, z + t * 0.29) @ _Rz(rz), sag=0.0)   # open double edge at the back
+                A_.fold(m, wk, dk, t, M=_T(cx, cy, z) @ _Rz(rz), sag=sag, m_edge=edge)
+                A_.fold(m, wk - 0.006, 0.05, t * 0.42, M=_T(cx - dk / 2 + 0.024, cy, z + t * 0.29) @ _Rz(rz), sag=0.0)   # open double edge at the back
             PLACED.append(('linen', cx - dk * 0.3, cy, z)); z += t + 0.0006
             fronts.append(cx + dk / 2 + abs(math.sin(rz)) * wk / 2); backs.append(cx - dk / 2 - abs(math.sin(rz)) * wk / 2)
         if tie:   # one saffron cotton band as a closed loop, tight to the stack (top, front, bottom, back), slightly askew
             cy = (sy0 + sy1) / 2 + 0.02; zt_ = z - 0.0006; xf, xb_ = max(fronts[:-1]) + 0.0004, min(backs) - 0.0004; tb = 0.0015
             cxm = (xf + xb_) / 2; Mb = _T(cxm, cy, 0) @ _Rz(math.radians(3)) @ _T(-cxm, -cy, 0)
             tm = tie_mat or ribbon
-            Ln.box(tm, xb_ - tb, xf + tb, cy - 0.010, cy + 0.010, zt_ + 0.0002, zt_ + 0.0002 + tb, grain='x', M=Mb, bevel=0.0007)
-            Ln.box(tm, xb_ - tb, xf + tb, cy - 0.010, cy + 0.010, zbase + 0.0005, zbase + 0.0005 + tb, grain='x', M=Mb, bevel=0.0007)   # under the stack
-            Ln.box(tm, xf, xf + tb, cy - 0.010, cy + 0.010, zbase + 0.0005, zt_ + 0.0002 + tb, grain='z', M=Mb, bevel=0.0007)
-            Ln.box(tm, xb_ - tb, xb_, cy - 0.010, cy + 0.010, zbase + 0.0005, zt_ + 0.0002 + tb, grain='z', M=Mb, bevel=0.0007)
+            A_.box(tm, xb_ - tb, xf + tb, cy - 0.010, cy + 0.010, zt_ + 0.0002, zt_ + 0.0002 + tb, grain='x', M=Mb, bevel=0.0007)
+            A_.box(tm, xb_ - tb, xf + tb, cy - 0.010, cy + 0.010, zbase + 0.0005, zbase + 0.0005 + tb, grain='x', M=Mb, bevel=0.0007)   # under the stack
+            A_.box(tm, xf, xf + tb, cy - 0.010, cy + 0.010, zbase + 0.0005, zt_ + 0.0002 + tb, grain='z', M=Mb, bevel=0.0007)
+            A_.box(tm, xb_ - tb, xb_, cy - 0.010, cy + 0.010, zbase + 0.0005, zt_ + 0.0002 + tb, grain='z', M=Mb, bevel=0.0007)
         return z
     sw = 0.205
     # bay M (behind the ajar door): sand-stripe + white towels below; ribbon-tied cream/white set + indigo set above
@@ -877,17 +879,18 @@ def _apply(seed=30):
         Ln.tube(jute, [(xh + sx * 0.010 * math.sin(math.pi * k / 12), ycb + 0.048 * math.cos(math.pi * k / 12), ztop - 0.004 - 0.026 * math.sin(math.pi * k / 12)) for k in range(13)],
                 0.0045, seg=8, twist=1.3)
     PLACED.append(('basket', bcx, (bx0 + bx1) / 2, z0b))
-    rr = (bx1 - bx0 - 2 * wt) / 6 - 0.001
+    rr = (bx1 - bx0 - 2 * wt) / 6 - 0.002     # rolls clear the coils
     for k in range(3):
-        yc = bx0 + wt + rr + 0.0005 + k * (2 * rr + 0.001)
-        Ln.lathe([terry_white, terry_sand, terry_white][k], [(0.0, -0.14), (rr * 0.75, -0.14), (rr * 0.97, -0.125), (rr, -0.10), (rr, 0.10), (rr * 0.97, 0.125), (rr * 0.75, 0.14), (0.0, 0.14)],
+        yc = bx0 + wt + rr + 0.004 + k * (2 * rr + 0.001)
+        Tw.lathe([terry_white, terry_sand, terry_white][k], [(0.0, -0.14), (rr * 0.75, -0.14), (rr * 0.97, -0.125), (rr, -0.10), (rr, 0.10), (rr * 0.97, 0.125), (rr * 0.75, 0.14), (0.0, 0.14)],
                  M=_T(bcx, yc, z0b + wt + rr * 1.06 + 0.0005) @ _Ry(math.pi / 2) @ _Rz(rnd.uniform(0, 3)), seg=36, ribs=14, rib_amp=0.06)   # fluffy rolled towel
         PLACED.append(('rolled towel', bcx, yc, z0b + wt + 0.0005))
-    stack(b0 + 0.012, b0 + 0.012 + sw, BOT[1], [terry_sand, terry_white, terry_sand, terry_white, terry_sand], tmin=0.034, tmax=0.042, fan=0.003)
+    stack(b0 + 0.012, b0 + 0.012 + sw - 0.012, BOT[1], [terry_sand, terry_white, terry_sand, terry_white, terry_sand], tmin=0.034, tmax=0.042, fan=0.003, acc=Tw)
     stack(b1 - 0.014 - 0.20, b1 - 0.014, 0.520, [bagru] * 4, tie=True, tmin=0.016, tmax=0.019, depth=0.22, xc=XB + 0.40, tie_mat=saffron_rib,
           fan=0.0, edge=bagru_edge)
     stack(b0 + 0.012, b0 + 0.012 + sw, 0.520, [oat, indigo, oat, saffron], tmin=0.032, tmax=0.040, soft=True)   # waffle cotton in linen tones
     Ln.build(PFX + 'folded linens', smooth_angle=50, parent=root)
+    Tw.build(PFX + 'terry towels', smooth_angle=50, parent=root)
     # the folded fronts face the open door, 45 mm from the door plane, so the cupboard strips only graze them: a soft area fill in front
     # of the open bay stands in for passage light through the door; light-linked to the folded linens only, invisible to camera/glossy
     try:

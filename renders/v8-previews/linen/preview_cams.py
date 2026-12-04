@@ -20,7 +20,9 @@ r.resolution_x, r.resolution_y, r.resolution_percentage = 1280, 800, 100
 r.image_settings.file_format = 'JPEG'; r.image_settings.quality = 90
 r.use_motion_blur = False
 sc.view_settings.use_white_balance = True
-WBS = [int(x) for x in os.environ.get('WBS', '3000,3250,3500').split(',')]   # candidate WBs (STYLE.md 6b23080: lowest that keeps whites warm)
+WBS = [int(x) for x in os.environ.get('WBS', '3000,3250,3500,3800,4200,5000').split(',')]   # STYLE ladder c3ca23e: every step saved
+EVS = [float(x) for x in os.environ.get('EVS', '0,0.25,0.5').split(',')]   # exposure offsets saved per step (grade only)
+EV0 = sc.view_settings.exposure
 print('tint', sc.view_settings.white_balance_tint)
 if 'TINT' in os.environ: sc.view_settings.white_balance_tint = float(os.environ['TINT'])
 print('view', sc.view_settings.view_transform, sc.view_settings.look, sc.view_settings.exposure, 'threads', r.threads_mode)
@@ -41,6 +43,9 @@ for n, (p, t, lens, sh, shx) in CAMS.items():
         if o_.parent and o_.parent.name == 'Family Lounge – Plant #136': o_.hide_render = (n == 'a_from_family')
     sc.camera = co; t0 = time.time()
     bpy.ops.render.render(write_still=False); print('rendered', n, round(time.time() - t0), 's', flush=True)
-    for wb in WBS:      # one render, saved under each candidate white balance (grade only)
-        sc.view_settings.white_balance_temperature = wb; d_ = os.path.join(outdir, 'wb%d' % wb); os.makedirs(d_, exist_ok=True)
-        bpy.data.images['Render Result'].save_render(os.path.join(d_, n + '.jpg'), scene=sc)
+    for wb in WBS:      # one render, saved at every ladder step and exposure offset (grade only)
+        for ev in EVS:
+            sc.view_settings.white_balance_temperature = wb; sc.view_settings.exposure = EV0 + ev
+            d_ = os.path.join(outdir, 'wb%d' % wb + ('' if ev == 0 else '_ev%+.2f' % ev)); os.makedirs(d_, exist_ok=True)
+            bpy.data.images['Render Result'].save_render(os.path.join(d_, n + '.jpg'), scene=sc)
+    sc.view_settings.exposure = EV0

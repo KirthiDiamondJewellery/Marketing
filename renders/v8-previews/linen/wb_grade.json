@@ -1,0 +1,242 @@
+{
+ "a_from_family": {
+  "steps": [
+   {
+    "wb": 3000,
+    "plaster_RB": 13.0,
+    "plaster_V": 0.61,
+    "petrol_h": 196.8,
+    "teak_h": 6.4
+   },
+   {
+    "wb": 3250,
+    "plaster_RB": 26.0,
+    "plaster_V": 0.63,
+    "petrol_h": 193.6,
+    "teak_h": 11.2
+   },
+   {
+    "wb": 3500,
+    "plaster_RB": 37.0,
+    "plaster_V": 0.64,
+    "petrol_h": 188.1,
+    "teak_h": 14.2
+   },
+   {
+    "wb": 3800,
+    "plaster_RB": 49.0,
+    "plaster_V": 0.65,
+    "petrol_h": 180.5,
+    "teak_h": 16.5
+   },
+   {
+    "wb": 4200,
+    "plaster_RB": 60.0,
+    "plaster_V": 0.66,
+    "petrol_h": 163.9,
+    "teak_h": 18.1
+   },
+   {
+    "wb": 5000,
+    "plaster_RB": 79.0,
+    "plaster_V": 0.68,
+    "petrol_h": 123.1,
+    "teak_h": 20.0
+   }
+  ],
+  "chosen": 3800,
+  "note": "lowest step with plaster R-B >= +4, teak h>=14 and petrol h165-185"
+ },
+ "b_oblique": {
+  "steps": [
+   {
+    "wb": 3000,
+    "plaster_RB": -12.0,
+    "plaster_V": 0.46,
+    "petrol_h": 191.1,
+    "teak_h": 20.1
+   },
+   {
+    "wb": 3250,
+    "plaster_RB": 1.0,
+    "plaster_V": 0.43,
+    "petrol_h": 187.0,
+    "teak_h": 21.7
+   },
+   {
+    "wb": 3500,
+    "plaster_RB": 12.0,
+    "plaster_V": 0.44,
+    "petrol_h": 181.5,
+    "teak_h": 22.4
+   },
+   {
+    "wb": 3800,
+    "plaster_RB": 22.0,
+    "plaster_V": 0.46,
+    "petrol_h": 175.1,
+    "teak_h": 23.1
+   },
+   {
+    "wb": 4200,
+    "plaster_RB": 33.0,
+    "plaster_V": 0.47,
+    "petrol_h": 164.3,
+    "teak_h": 23.7
+   },
+   {
+    "wb": 5000,
+    "plaster_RB": 51.0,
+    "plaster_V": 0.49,
+    "petrol_h": 141.2,
+    "teak_h": 24.3
+   }
+  ],
+  "chosen": 3500,
+  "note": "lowest step with plaster R-B >= +4, teak h>=14 and petrol h165-185"
+ },
+ "c_linen_ajar": {
+  "steps": [
+   {
+    "wb": 3000,
+    "plaster_RB": -17.0,
+    "plaster_V": 0.51,
+    "petrol_h": 191.6,
+    "teak_h": 3.3
+   },
+   {
+    "wb": 3250,
+    "plaster_RB": -5.0,
+    "plaster_V": 0.48,
+    "petrol_h": 187.5,
+    "teak_h": 9.3
+   },
+   {
+    "wb": 3500,
+    "plaster_RB": 6.0,
+    "plaster_V": 0.48,
+    "petrol_h": 181.9,
+    "teak_h": 13.5
+   },
+   {
+    "wb": 3800,
+    "plaster_RB": 18.0,
+    "plaster_V": 0.49,
+    "petrol_h": 173.7,
+    "teak_h": 15.9
+   },
+   {
+    "wb": 4200,
+    "plaster_RB": 31.0,
+    "plaster_V": 0.51,
+    "petrol_h": 161.6,
+    "teak_h": 17.8
+   },
+   {
+    "wb": 5000,
+    "plaster_RB": 47.0,
+    "plaster_V": 0.53,
+    "petrol_h": 134.9,
+    "teak_h": 19.8
+   }
+  ],
+  "chosen": 3800,
+  "note": "lowest step with plaster R-B >= +4, teak h>=14 and petrol h165-185"
+ },
+ "d_library_up": {
+  "steps": [
+   {
+    "wb": 3000,
+    "plaster_RB": 2.0,
+    "plaster_V": 0.54,
+    "petrol_h": 192.9,
+    "teak_h": 1.1
+   },
+   {
+    "wb": 3250,
+    "plaster_RB": 13.0,
+    "plaster_V": 0.54,
+    "petrol_h": 187.4,
+    "teak_h": 10.9
+   },
+   {
+    "wb": 3500,
+    "plaster_RB": 24.0,
+    "plaster_V": 0.54,
+    "petrol_h": 177.9,
+    "teak_h": 15.6
+   },
+   {
+    "wb": 3800,
+    "plaster_RB": 34.0,
+    "plaster_V": 0.55,
+    "petrol_h": 159.5,
+    "teak_h": 18.5
+   },
+   {
+    "wb": 4200,
+    "plaster_RB": 45.0,
+    "plaster_V": 0.56,
+    "petrol_h": 124.3,
+    "teak_h": 20.7
+   },
+   {
+    "wb": 5000,
+    "plaster_RB": 63.0,
+    "plaster_V": 0.58,
+    "petrol_h": 75.5,
+    "teak_h": 22.8
+   }
+  ],
+  "chosen": 3500,
+  "note": "lowest step with plaster R-B >= +4, teak h>=14 and petrol h165-185"
+ },
+ "e_low": {
+  "steps": [
+   {
+    "wb": 3000,
+    "plaster_RB": -10.0,
+    "plaster_V": 0.4,
+    "petrol_h": null,
+    "teak_h": 8.9
+   },
+   {
+    "wb": 3250,
+    "plaster_RB": 3.0,
+    "plaster_V": 0.38,
+    "petrol_h": null,
+    "teak_h": 12.9
+   },
+   {
+    "wb": 3500,
+    "plaster_RB": 15.0,
+    "plaster_V": 0.39,
+    "petrol_h": null,
+    "teak_h": 15.9
+   },
+   {
+    "wb": 3800,
+    "plaster_RB": 25.0,
+    "plaster_V": 0.41,
+    "petrol_h": null,
+    "teak_h": 17.6
+   },
+   {
+    "wb": 4200,
+    "plaster_RB": 36.0,
+    "plaster_V": 0.42,
+    "petrol_h": null,
+    "teak_h": 19.1
+   },
+   {
+    "wb": 5000,
+    "plaster_RB": 51.0,
+    "plaster_V": 0.44,
+    "petrol_h": null,
+    "teak_h": 20.6
+   }
+  ],
+  "chosen": 3500,
+  "note": "lowest step with plaster R-B >= +4, teak h>=14 and petrol h165-185"
+ }
+}
