@@ -92,15 +92,14 @@ def _grade_stats(path, grid):
     teal_h = med([_hue(*c)[0] for c in P['teal']]); pl_h = med([_hue(*c)[0] for c in P['plaster']])
     return dict(frame_luma=round(frame_luma, 1), plaster_rb=rb, plaster_hue=None if pl_h is None else round(pl_h, 1), n_plaster=len(P['plaster']), teak_hue=None if teak_h is None else round(teak_h, 1), n_teak=len(P['teak']),
                 teal_hue=None if teal_h is None else round(teal_h, 1), n_teal=len(P['teal']))
-def choose_wb(daylight=False):
-    """STYLE 5db0a49 + ee9ea2a + cea2fe1: every ladder step tested; lowest with lit plaster R-B >= +4, lit teak hue >= 14, teal limewash hue 165-185;
-    daylight views start at 5000 K"""
-    keep = (sc.render.resolution_percentage, c.samples, sc.render.filepath, sc.render.image_settings.file_format)
-    sc.render.resolution_percentage = 25; c.samples = 12; sc.render.image_settings.file_format = 'PNG'
-    grid = _classify_grid(); tried = []
-    for k in ((5000,) if daylight else LADDER):                     # STYLE cea2fe1: test EVERY step
-        sc.view_settings.white_balance_temperature = k
-        tmp = os.path.join(out, '_wbtest.png'); sc.render.filepath = tmp; bpy.ops.render.render(write_still=True)
+def choose_wb(final_path, daylight=False):
+    """STYLE 5db0a49 + ee9ea2a + cea2fe1. The view is rendered ONCE at full quality; white balance is a view transform, so the render
+    result is re-saved (same JPEG settings) at EVERY ladder step and measured on those exact pixels (160 x 100 ray-classified grid):
+    lit plaster median R-B >= +4, lit teak median hue >= 14, teal limewash h165-185. Lowest passing step, else smallest total miss."""
+    grid = _classify_grid(160, 100); tried = []; rr = bpy.data.images['Render Result']
+    for k in ((5000,) if daylight else LADDER):
+        sc.view_settings.white_balance_temperature = k; sc.view_settings.exposure = exp0
+        tmp = os.path.join(out, '_wbtest.jpg'); rr.save_render(tmp, scene=sc)
         st = _grade_stats(tmp, grid); st['wb'] = k
         miss = 0.0                                                   # total miss over all checks (0 = passes everything)
         if st['plaster_rb'] is not None: miss += max(0, 4 - st['plaster_rb'])
@@ -108,11 +107,13 @@ def choose_wb(daylight=False):
         if st['teal_hue'] is not None: miss += max(0, 165 - st['teal_hue'], st['teal_hue'] - 185)
         st['miss'] = round(miss, 2); st['pass'] = miss == 0; tried.append(st)
     passing = [t['wb'] for t in tried if t['pass']]
-    chosen = min(passing) if passing else min(tried, key=lambda t: (t['miss'], t['wb']))['wb']   # lowest pass, else smallest total miss
-    sc.render.resolution_percentage, c.samples, sc.render.filepath, sc.render.image_settings.file_format = keep
-    try: os.remove(os.path.join(out, '_wbtest.png'))
+    chosen = min(passing) if passing else min(tried, key=lambda t: (t['miss'], t['wb']))['wb']
+    ch = next(t for t in tried if t['wb'] == chosen); ev_add = EV_STEP.get(chosen, 0.0) if ch['frame_luma'] < 70 else 0.0
+    sc.view_settings.white_balance_temperature = chosen; sc.view_settings.exposure = exp0 + ev_add
+    rr.save_render(final_path, scene=sc)
+    try: os.remove(os.path.join(out, '_wbtest.jpg'))
     except Exception: pass
-    return chosen, dict(chosen=chosen, tried=tried)
+    return chosen, ev_add, dict(chosen=chosen, tried=tried)
 cam = bpy.data.objects.new('v8fl_preview_cam', bpy.data.cameras.new('v8fl_preview_cam')); sc.collection.objects.link(cam); sc.camera = cam
 cam.data.sensor_width = 36; cam.data.sensor_fit = 'HORIZONTAL'; cam.data.clip_start = 0.05
 for name, (loc, txy, lens, shift, mood) in V.items():
@@ -125,11 +126,8 @@ for name, (loc, txy, lens, shift, mood) in V.items():
     cam.data.lens = lens; cam.data.shift_y = shift
     cam.location = loc; tgt = Vector((txy[0], txy[1], loc[2]))
     cam.rotation_euler = (tgt - Vector(loc)).to_track_quat('-Z', 'Y').to_euler()
-    sc.view_settings.white_balance_temperature, rb = choose_wb(daylight=not ev)   # STYLE 5db0a49 + ee9ea2a ladder and hue checks
-    k = sc.view_settings.white_balance_temperature; ev_add = 0.0
-    if k in EV_STEP and rb['tried'][-1]['frame_luma'] < 70: ev_add = EV_STEP[k]           # dim view on the 4200/5000 step
-    sc.view_settings.exposure = exp0 + ev_add
-    GRADE[name] = dict(wb_k=k, ev=ev_add, ladder_test=rb)
-    sc.render.filepath = os.path.join(out, f'{name}.jpg')
-    if not os.environ.get('FL_GRADE_ONLY'): bpy.ops.render.render(write_still=True); print('wrote', sc.render.filepath, GRADE[name], flush=True)
+    sc.view_settings.white_balance_temperature = 3500; sc.view_settings.exposure = exp0
+    fp = os.path.join(out, f'{name}.jpg'); bpy.ops.render.render(write_still=False)
+    k, ev_add, rb = choose_wb(fp, daylight=not ev)                  # grade on the final pixels, then save
+    GRADE[name] = dict(wb_k=k, ev=ev_add, ladder_test=rb); print('wrote', fp, GRADE[name], flush=True)
     import json as _json; _json.dump(GRADE, open(os.path.join(out, 'grade.json'), 'w'), indent=1)
