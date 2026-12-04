@@ -1,114 +1,116 @@
 {
  "package": "feature_light",
- "spot": "lounge",
+ "spot": "brick",
  "removed": [
   {
-   "name": "Living – Floor lamp #21",
+   "name": "Living – gallery fancy_picture_frame_01",
    "bounds": [
     [
-     1.038,
-     0.568,
-     0.0
+     4.44,
+     0.237,
+     1.833
     ],
     [
-     1.502,
-     1.032,
-     1.62
+     4.463,
+     0.931,
+     2.367
     ]
    ],
-   "why": "the lantern replaces it as the corner light"
+   "why": "on the brick directly behind the lantern: brick left plain behind it (client)"
   },
   {
-   "name": "Lamp 3",
-   "at": [
-    1.27,
-    0.8,
-    1.43
+   "name": "Living – gallery fancy_picture_frame_01.001",
+   "bounds": [
+    [
+     4.443,
+     0.282,
+     1.188
+    ],
+    [
+     4.463,
+     0.886,
+     1.652
+    ]
    ],
-   "why": "floor lamp #21's point light"
+   "why": "on the brick directly behind the lantern: brick left plain behind it (client)"
+  },
+  {
+   "name": "Living – gallery fancy_picture_frame_02",
+   "bounds": [
+    [
+     4.342,
+     1.118,
+     1.26
+    ],
+    [
+     4.463,
+     2.01,
+     2.3
+    ]
+   ],
+   "why": "on the brick directly behind the lantern: brick left plain behind it (client)"
   }
  ],
  "created": [
-  "v8_feature_light teak stub (rafter 02 line)",
   "v8_feature_light Driftwood lantern",
   "v8_feature_light shade paper",
   "v8_feature_light shade ribs",
   "v8_feature_light driftwood branch",
   "v8_feature_light cane tendril",
   "v8_feature_light glow",
-  "v8_feature_light brass rose and grip",
+  "v8_feature_light brass canopy and grip",
   "v8_feature_light twisted cord"
  ],
- "notes": [
-  "hang line snapped to Dining – ceiling rafter 02 (y 0.800)"
- ],
+ "notes": [],
  "cleared_previous_run": [],
  "support": {
-  "kind": "teak stub, rafter section 0.10 x 0.14, carries the dining rafter 02 line",
-  "from_header": "Dining – ceiling header east",
-  "header_face_x": 1.0313,
-  "stub_x": [
-   1.0313,
-   1.49
-  ],
-  "y": 0.8003,
-  "top_runs": [
-   [
-    1.0313,
-    1.2357,
-    2.9027
-   ],
-   [
-    1.2357,
-    1.49,
-    2.9087
-   ]
-  ],
-  "underside_z": 2.767,
-  "note": "underside level with dining rafter 02; top follows the soffit (6 mm step at the dining/living line), 0.3 mm off it"
+  "kind": "antique-brass ceiling canopy (no beam or rafter over the hang point at apply time)",
+  "ceiling_z": 2.909,
+  "canopy": "dia 0.12 m x 0.032 m, domed, on the ceiling 0.3 mm off the soffit",
+  "note": "re-run the mod after the living beam package: it then hangs from the beam/rafter over this point"
  },
  "lantern": {
   "hang_xy": [
-   1.27,
-   0.8
+   3.94,
+   0.77
   ],
   "plan_px": [
-   1178,
-   977
+   1445,
+   980
   ],
-  "face_azimuth_deg": 66.0,
-  "hook_underside_z": 2.767,
+  "face_azimuth_deg": 190.0,
+  "hook_underside_z": 2.909,
   "shade": {
    "width": 0.516,
    "height": 0.744,
-   "top_z": 2.54,
-   "tip_z": 1.796
+   "top_z": 2.59,
+   "tip_z": 1.846
   },
-  "lowest_point_z": 1.382,
-  "highest_point_z": 2.761,
+  "lowest_point_z": 1.431,
+  "highest_point_z": 2.811,
   "overall_bbox": [
    [
-    0.939,
-    0.548,
-    1.382
+    3.677,
+    0.391,
+    1.431
    ],
    [
-    1.673,
-    1.066,
-    2.761
+    4.43,
+    1.228,
+    2.811
    ]
   ],
-  "branch_extent_tip_to_root_m": 1.379,
+  "branch_extent_tip_to_root_m": 1.38,
   "branch_path_length_main_limb_m": 1.76,
   "branch_path_length_with_long_root_m": 2.16,
-  "cord_visible_length_m": 0.164,
+  "cord_visible_length_m": 0.264,
   "ribs": 9,
   "light": {
    "type": "point inside shade",
    "watts_blender": 5.0,
    "kelvin": 2700.0,
    "radius": 0.035,
-   "z": 2.274
+   "z": 2.324
   }
  },
  "check": {
@@ -116,14 +118,14 @@
   "floating": [],
   "contacts": [
    [
-    "v8_feature_light brass rose and grip",
-    "v8_feature_light teak stub (rafter 02 line)",
+    "v8_feature_light brass canopy and grip",
+    "v8_feature_light twisted cord",
     0.0
    ],
    [
-    "v8_feature_light brass rose and grip",
-    "v8_feature_light twisted cord",
-    0.0
+    "v8_feature_light brass canopy and grip",
+    "Ceilings",
+    0.3
    ],
    [
     "v8_feature_light cane tendril",
@@ -138,7 +140,7 @@
    [
     "v8_feature_light driftwood branch",
     "v8_feature_light twisted cord",
-    0.75
+    0.79
    ],
    [
     "v8_feature_light shade paper",
@@ -154,80 +156,84 @@
     "v8_feature_light shade ribs",
     "v8_feature_light twisted cord",
     0.0
-   ],
-   [
-    "v8_feature_light teak stub (rafter 02 line)",
-    "Ceilings",
-    0.3
-   ],
-   [
-    "v8_feature_light teak stub (rafter 02 line)",
-    "Dining – ceiling header east",
-    0.3
    ]
   ],
   "clearances": [
    {
     "what": "curtains",
-    "min_m": 0.943,
-    "nearest": "Living – Curtains #26_cloth1"
+    "min_m": 0.794,
+    "nearest": "Living – Curtains #26_cloth0"
    },
    {
     "what": "chairs",
-    "min_m": 0.356,
-    "nearest": "v8_living Lounge chair (teak + cane)_wood"
+    "min_m": "> 1.0 (nothing within 1 m)",
+    "nearest": null
    },
    {
     "what": "other lamps / pendants",
-    "min_m": 0.681,
-    "nearest": "Living – Table lamp #20 shade"
+    "min_m": 0.778,
+    "nearest": "Living – Ceiling pendant dome"
    },
    {
-    "what": "walls",
-    "min_m": 1.041,
+    "what": "walls (incl. the brick face)",
+    "min_m": 0.04,
     "nearest": "Walls"
    },
    {
+    "what": "plants",
+    "min_m": 0.297,
+    "nearest": "potted_plant_01_leaves.002"
+   },
+   {
+    "what": "sofa",
+    "min_m": 0.747,
+    "nearest": "v8_living Sofa_upholstery"
+   },
+   {
+    "what": "track spots",
+    "min_m": 0.43,
+    "nearest": "Living – track lens1"
+   },
+   {
     "what": "beams / ceiling",
-    "min_m": 0.045,
-    "nearest": "Dining – ceiling header east"
+    "min_m": 0.055,
+    "nearest": "Ceilings"
    }
   ],
   "plan_clearances": {
-   "to_brick_wall_x4.467_m": 2.794,
-   "to Bedroom 1 – Ceiling pendant": 6.352,
-   "to Bedroom 2 – Ceiling pendant": 7.046,
-   "to Bedroom 3 – Ceiling pendant": 6.135,
-   "to Dining – Pendant lamp #38": 2.156,
-   "to Dining – Pendant lamp #39": 2.028,
-   "to Dining – Pendant lamp #40": 2.025,
-   "to Family Lounge – Ceiling fan": 3.518,
-   "to Foyer – Pendant lamp #10": 3.614,
-   "to Kitchen – globe pendant": 4.23,
-   "to Kitchen – globe pendant.001": 3.789,
-   "to Living – Ceiling pendant": 0.743,
-   "to Living – gallery fancy_picture_frame_01": 2.767,
-   "to Living – gallery fancy_picture_frame_01.001": 2.77,
-   "to Living – gallery fancy_picture_frame_02": 2.67,
-   "to Master Bedroom – Ceiling fan": 7.565,
-   "to Master Walk-in – cane pendant": 8.414,
-   "to Powder Room – glass pendant 0": 6.517,
-   "to Powder Room – glass pendant 1": 6.387
+   "to_brick_wall_x4.467_m": 0.037,
+   "shade_to_brick_m": 0.273,
+   "branch_or_roots_to_brick_m": 0.037,
+   "to Bedroom 1 – Ceiling pendant": 9.09,
+   "to Bedroom 2 – Ceiling pendant": 9.539,
+   "to Bedroom 3 – Ceiling pendant": 3.378,
+   "to Dining – Pendant lamp #38": 4.798,
+   "to Dining – Pendant lamp #39": 4.763,
+   "to Dining – Pendant lamp #40": 4.763,
+   "to Family Lounge – Ceiling fan": 5.298,
+   "to Foyer – Pendant lamp #10": 3.671,
+   "to Kitchen – globe pendant": 6.113,
+   "to Kitchen – globe pendant.001": 5.37,
+   "to Living – Ceiling pendant": 0.583,
+   "to Master Bedroom – Ceiling fan": 8.507,
+   "to Master Walk-in – cane pendant": 10.129,
+   "to Powder Room – glass pendant 0": 8.91,
+   "to Powder Room – glass pendant 1": 8.782
   },
   "lowest_point_over_walkways": {
-   "slider_strip": "nothing over it",
-   "dining_living_route": 2.103
+   "slider_strip": 2.074,
+   "dining_living_route": "nothing over it"
   },
   "lantern_bbox": [
    [
-    0.939,
-    0.548,
-    1.382
+    3.677,
+    0.391,
+    1.431
    ],
    [
-    1.673,
-    1.066,
-    2.761
+    4.43,
+    1.228,
+    2.854
    ]
   ]
  }

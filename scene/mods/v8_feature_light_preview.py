@@ -12,10 +12,10 @@ os.makedirs(out, exist_ok=True); bpy.ops.wm.open_mainfile(filepath=os.path.abspa
 EYE = 1.5
 EV_EXP = 0.1
 V = {   # name: (camera xyz, look-at xy, lens mm, shift_y, mood). Level cameras (straight verticals), framing by lens shift.
-    '01_hero':    ((2.95, 3.90, EYE), (1.45, 0.85), 24, -0.03, 'evening'),
-    '02_day':     ((2.95, 3.90, EYE), (1.45, 0.85), 24, -0.03, 'day'),
-    '03_detail':  ((2.15, 3.55, 1.62), (1.27, 0.80), 40, 0.17, 'evening'),
-    '04_context': ((2.30, 4.85, EYE), (1.25, 0.70), 24, 0.04, 'evening'),
+    '01_hero':    ((1.15, -0.20, EYE), (5.85, 1.51), 24, 0.03, 'evening'),
+    '02_day':     ((1.15, -0.20, EYE), (5.85, 1.51), 24, 0.03, 'day'),
+    '03_detail':  ((1.75, -0.05, 1.62), (6.67, 0.82), 35, 0.22, 'evening'),
+    '04_context': ((2.30, 4.85, EYE), (3.70, 1.00), 24, 0.04, 'evening'),
 }
 c = sc.cycles; sc.render.engine = 'CYCLES'; c.device = 'CPU'; c.samples = spp; c.use_adaptive_sampling = True; c.adaptive_threshold = 0.015
 c.use_denoising = True
