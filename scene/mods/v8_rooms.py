@@ -1166,15 +1166,28 @@ def r4_fixes():
                 mx = next((n for n in nm.node_tree.nodes if n.type == 'MIX' and n.blend_type == 'MULTIPLY' and not n.inputs['B'].links), None)
                 if mx: mx.inputs['B'].default_value = (*[v * 1.82 for v in _lin('#efe8da')], 1)
                 swap_mat(bed, src, nm, 'review r3: ivory linen bedding (#efe8da), not stark white')
-    # Bed 2 mural: hero colours into the print (blush -> terracotta/ochre, sage -> teal-green), same low contrast
+    # Bed 2 mural: hue-keyed remap baked into a packed copy (sage -> teal, olive -> ochre, blush -> terracotta, cream ground kept)
     wp = bpy.data.materials.get('Wallpaper leaf_light')
     if wp and not wp.get('v8_recol'):
         nt = wp.node_tree; img = next((n for n in nt.nodes if n.type == 'TEX_IMAGE' and n.image and 'paper_grain' not in n.image.name), None)
-        if img and img.outputs['Color'].links:
-            hs = nt.nodes.new('ShaderNodeHueSaturation'); hs.inputs['Hue'].default_value = 0.6; hs.inputs['Saturation'].default_value = 1.45; hs.inputs['Value'].default_value = 0.97
-            for l in list(img.outputs['Color'].links): nt.links.new(hs.outputs['Color'], l.to_socket)
-            nt.links.new(img.outputs['Color'], hs.inputs['Color']); wp['v8_recol'] = 1
-            R['modified'].append({'name': wp.name, 'change': 'leaf print hue-shifted: blush leaves -> terracotta/ochre, sage -> teal-green, sat x1.45', 'why': 'review r3: the one print shares the hero colours'})
+        if img:
+            import numpy as np
+            src = img.image; Wd, Ht = src.size; px = np.empty(Wd * Ht * 4, np.float32); src.pixels.foreach_get(px); px = px.reshape(-1, 4)
+            rgb = np.clip(px[:, :3], 0, 1); mx = rgb.max(1); mn = rgb.min(1); d = mx - mn; V = mx; S = np.where(mx > 0, d / np.maximum(mx, 1e-6), 0)
+            r, g, b = rgb.T; dd = np.maximum(d, 1e-6)
+            H = np.where(mx == r, ((g - b) / dd) % 6, np.where(mx == g, (b - r) / dd + 2, (r - g) / dd + 4)) / 6; H = np.where(d == 0, 0, H)
+            pw = lambda x, c: np.interp(x, *zip(*c))
+            H = pw(H, [(0, 0.035), (0.06, 0.045), (0.10, 0.075), (0.13, 0.10), (0.150, 0.11), (0.158, 0.45), (0.40, 0.49), (0.85, 0.50), (0.92, 0.03), (1, 0.035)])
+            S = pw(S, [(0, 0), (0.125, 0.125), (0.16, 0.32), (0.22, 0.52), (0.35, 0.72), (1, 1)])
+            V = pw(V, [(0, 0), (0.80, 0.62), (0.90, 0.82), (0.93, 0.93), (1, 1)])
+            i = np.floor(H * 6).astype(int) % 6; f = H * 6 - np.floor(H * 6); p_ = V * (1 - S); q = V * (1 - f * S); t = V * (1 - (1 - f) * S)
+            out = np.select([(i == k)[:, None] for k in range(6)], [np.stack(c, 1) for c in ((V, t, p_), (q, V, p_), (p_, V, t), (p_, q, V), (t, p_, V), (V, p_, q))])
+            ni = bpy.data.images.new('leaf_light_hero', Wd, Ht); ni.colorspace_settings.name = src.colorspace_settings.name
+            ni.pixels.foreach_set(np.concatenate([out, px[:, 3:]], 1).astype(np.float32).ravel()); ni.pack()
+            img.image = ni; wp['v8_recol'] = 1
+            hs = next((n for n in nt.nodes if n.type == 'HUE_SAT'), None)
+            if hs: hs.inputs['Hue'].default_value = 0.5; hs.inputs['Saturation'].default_value = 1.0; hs.inputs['Value'].default_value = 1.0
+            R['modified'].append({'name': wp.name, 'change': 'print recoloured (baked, packed leaf_light_hero): sage -> teal, olive -> ochre, blush -> terracotta on the cream ground', 'why': 'review r3: the one print shares the hero colours'})
     # Bed 2 bedsides: a matched pair of wall-hung teak ledge-drawers under the paired sconces
     if not get(P + 'Bedroom 2 bedside drawer E'):
         for n in (P + 'Bedroom 2 bedside ledge E', P + 'Bedroom 2 ledge ceramic', 'Bedroom 2 – Nightstand #96', P + 'Bedroom 2 nightstand books'):
@@ -1216,7 +1229,7 @@ def r4_fixes():
     m = bpy.data.materials.get('Bedroom 2 – Bed #95 runner')
     if m:
         mx = next((n for n in m.node_tree.nodes if n.type == 'MIX' and n.blend_type == 'MULTIPLY'), None); pr = next((n for n in m.node_tree.nodes if n.type == 'BSDF_PRINCIPLED'), None)
-        if mx and not mx.inputs['B'].links: mx.inputs['B'].default_value = (*[v * 1.23 for v in _lin('#b5562f')], 1)
+        if mx and not mx.inputs['B'].links: mx.inputs['B'].default_value = (*[v * 1.0 for v in _lin('#a9461c')], 1)
         if pr: pr.inputs['Sheen Weight'].default_value = 0.05
     # Bed 3: ONE paisley plane, corner to corner, flush with the pier face (build-out over the recess)
     w = get('Walls'); wpb = bpy.data.materials.get('Wallpaper buta_teal'); pn = get(P + 'Bedroom 3 headboard panel')

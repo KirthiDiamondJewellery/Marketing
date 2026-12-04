@@ -1160,7 +1160,7 @@
   },
   {
    "name": "Wallpaper leaf_light",
-   "change": "leaf print hue-shifted: blush leaves -> terracotta/ochre, sage -> teal-green, sat x1.45",
+   "change": "print recoloured (baked, packed leaf_light_hero): sage -> teal, olive -> ochre, blush -> terracotta on the cream ground",
    "why": "review r3: the one print shares the hero colours"
   }
  ],
