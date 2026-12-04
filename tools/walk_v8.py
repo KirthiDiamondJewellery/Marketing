@@ -3,6 +3,7 @@
     python3.13 tools/walk_v8.py info                         # path length, duration, frame count at FPS
     python3.13 tools/walk_v8.py split N                      # N balanced contiguous frame ranges (one per session), as F0 F1 lines
     python3.13 tools/walk_v8.py pathcheck                    # camera clearance against tall furniture / curtains in the v8 blend
+    python3.13 tools/walk_v8.py wbplan [views.json]                # per-frame WB/EV: room WB from the overview probes, 1 s blends -> OUT/wb_plan.json
     python3.13 tools/walk_v8.py frames F0 F1 [STEP]          # render frames [F0, F1) -> OUT/f_#####.exr (existing frames skipped)
     python3.13 tools/walk_v8.py synth F0 F1                  # accumulate + OIDN + grade -> OUT/out/o_#####.png (needs RADIUS frames
                                                              #   either side of the range: give each session its range +- 6 frames)
@@ -12,7 +13,7 @@ Runs the unchanged scene/walk3.py renderer (multilayer EXR: colour + depth + alb
 (temporal accumulation, one OIDN pass) with v8 defaults; only the environment and the white balance differ:
   BLEND ~/w/out/v8.blend   OUT ~/w/walk8   FPS 12   RES 1280   SPP 6   CLAMP_IND 4   GUIDING 1
   DOORS6 0   (v6_doors' bedroom 1 / 2 furniture nudges target v5 pieces the nursery / rooms packages replaced; set 1 to apply anyway)
-  WB 3500    (RENDER GRADE: camera white balance for the lamp-lit walkthrough; written to meta.json and applied in synth)
+  WB 3500    (fallback camera WB; with OUT/wb_plan.json synth keyframes WB / EV per room segment with 1 s blends, STYLE.md @380a094)
 Frames are deterministic per index (seed = frame), so sessions can render disjoint ranges of the same OUT layout and the EXRs are merged
 by copying them into one directory before synth. Every session must use the SAME v8.blend (same build_log sha list).
 """
@@ -58,6 +59,29 @@ def main():
         for i in range(n): print(b[i], b[i + 1])
     elif mode == 'pathcheck':
         run_script(os.path.join(SCENE, 'pathcheck2.py'), [])
+    elif mode == 'wbplan':
+        # RENDER GRADE (STYLE.md @380a094): WB keyframed per room segment, 1 s blend at room changes. Room WB / EV = the probe decision of
+        # that room's overview (renders/v8-integration/views.json, tools/integration_render.py); a 1 s moving average makes each change a
+        # linear 1 s blend centred on the doorway.
+        nf, cp = nframes(); fps = float(os.environ['FPS'])
+        views = json.load(open(a[1] if len(a) > 1 else os.path.join(REPO, 'renders', 'v8-integration', 'views.json')))
+        rooms = [(v['room'], v['rect'], v['wb'], v.get('grade', {}).get('ev', 0.0)) for v in views.values() if 'rect' in v]
+        cur = None; tgt = []; names = []
+        for f in range(nf):
+            loc, _ = cp.pose(f / fps)
+            inside = [(abs((r[2] - r[0]) * (r[3] - r[1])), n, wb, ev) for n, r, wb, ev in rooms if r[0] <= loc.x <= r[2] and r[1] <= loc.y <= r[3]]
+            if inside: cur = min(inside)[1:]
+            k = cur or (None, 3500.0, 0.0); tgt.append((k[1], k[2])); names.append(k[0])
+        h = int(round(fps / 2)); plan = {}
+        for f in range(nf):
+            w = tgt[max(0, f - h): min(nf, f + h + 1)]
+            plan[f] = [round(sum(x[0] for x in w) / len(w), 1), round(sum(x[1] for x in w) / len(w), 3), names[f]]
+        os.makedirs(os.environ['OUT'], exist_ok=True); pp = os.path.join(os.environ['OUT'], 'wb_plan.json'); json.dump(plan, open(pp, 'w'))
+        seg = []; 
+        for f in range(nf):
+            if not seg or seg[-1][1] != names[f]: seg.append([f, names[f], tgt[f][0], tgt[f][1]])
+        for f0, n, wb, ev in seg: print(f'frame {f0:5d}  {n}: {wb:.0f} K {ev:+.2f} EV')
+        print('wrote', pp)
     elif mode == 'frames':
         os.makedirs(os.environ['OUT'], exist_ok=True)
         run_script(os.path.join(SCENE, 'walk3.py'), ['frames'] + a[1:],
@@ -67,7 +91,15 @@ def main():
                    patch=[("vs.exposure = float(E('EXP', meta.get('exposure', 0.0)))",
                            "vs.exposure = float(E('EXP', meta.get('exposure', 0.0)))\n"
                            "vs.use_white_balance = True; vs.white_balance_temperature = float(E('WB', meta.get('white_balance', 3500)))\n"
-                           "print('grade: white balance', vs.white_balance_temperature, 'K', flush=True)")])
+                           "print('grade: white balance', vs.white_balance_temperature, 'K', flush=True)\n"
+                           "_WBP = json.load(open(os.path.join(D, 'wb_plan.json'))) if os.path.exists(os.path.join(D, 'wb_plan.json')) else None\n"
+                           "_EV0 = vs.exposure\n"
+                           "print('grade: per-frame WB plan', 'ON' if _WBP else 'OFF (constant WB)', flush=True)"),
+                          ("    scene.render.filepath = path[:-4] + '.part'; bpy.ops.render.render(write_still=True)",
+                           "    if _WBP:\n"
+                           "        _k = _WBP.get(str(int(os.path.basename(path)[2:7])))\n"
+                           "        if _k: vs.white_balance_temperature = _k[0]; vs.exposure = _EV0 + _k[1]\n"
+                           "    scene.render.filepath = path[:-4] + '.part'; bpy.ops.render.render(write_still=True)")])
     elif mode == 'assemble':
         out = a[1] if len(a) > 1 else os.path.join(REPO, 'renders', 'v8', 'Walkthrough-v8.mp4'); os.makedirs(os.path.dirname(out), exist_ok=True)
         d = os.path.join(os.environ['OUT'], 'out'); n = len([f for f in os.listdir(d) if f.startswith('o_') and f.endswith('.png')])

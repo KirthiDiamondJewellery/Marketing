@@ -6,9 +6,11 @@
 Rooms = every 'Floor <Room>' object (20). Camera: 1.50 m eye height, verticals straight (pitch 0, lens shift -0.08), placed 0.30 m in from
 one of the room's four corners and aimed at the opposite corner; the corner is picked by a ray fan (largest median free distance inside the
 camera's field of view, camera not inside any object). Lens 16-20 mm by room size. Cycles CPU + OIDN, 2700 K lamps as built; camera grade
-use_white_balance on, 3500 K for lamp-lit rooms, 4250 K for the daylight-dominated outdoor views (Deck, West Balcony).
+use_white_balance on, chosen PER VIEW (STYLE.md @380a094): two tiny probe renders (daylight only / lamps only) decide; lamp-dominant -> 3500 K,
+daylight-dominant -> 5000 K (+ up to 0.5 EV if dim). Every retuned material is sampled in the render -> SAMPLES.md (target vs rendered, per-camera WB).
 """
-import bpy, os, sys, math, json, time, argparse
+import bpy, os, sys, math, json, time, argparse, tempfile
+import numpy as np
 from mathutils import Vector, Euler
 
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -21,6 +23,7 @@ def args():
     ap.add_argument('--res', default='1280x800'); ap.add_argument('--rooms', default=''); ap.add_argument('--list', action='store_true')
     ap.add_argument('--threads', type=int, default=0); ap.add_argument('--force', action='store_true')
     ap.add_argument('--build-log', default='~/w/out/integration/build_log.json')
+    ap.add_argument('--grade', default='auto', help="'auto' (daylight vs lamp probe) or a fixed WB in K")
     return ap.parse_args(sys.argv[sys.argv.index('--') + 1:] if '--' in sys.argv else sys.argv[1:])
 
 
@@ -57,6 +60,46 @@ def pick_camera(name, r, dg, lens):
         if best is None or score > best[0]: best = (score, p, yaw)
     if best is None: p = Vector(((x0 + x1) / 2, (y0 + y1) / 2, z)); best = (0, p, 0.0)
     return best[1], best[2]
+
+
+DAY_WORDS = ('sun', 'window', 'daylight', 'sky')
+
+
+def _mean_lum(path):
+    im = bpy.data.images.load(path); px = np.empty(im.size[0] * im.size[1] * 4, np.float32); im.pixels.foreach_get(px); bpy.data.images.remove(im)
+    px = px.reshape(-1, 4); return float((px[:, :3] @ np.array([0.2126, 0.7152, 0.0722])).mean())
+
+
+def probe_wb(sc, tmp, spp=8, res=(160, 100)):
+    """RENDER GRADE (STYLE.md @380a094): which source lights the view? Two tiny renders, daylight only (lamps hidden) and lamps only
+    (world strength 0, sun hidden). Daylight-dominant -> WB 5000 K (+ up to 0.5 EV if dim); lamp-dominant -> 3500 K."""
+    r = sc.render; c = sc.cycles; keep = (r.resolution_x, r.resolution_y, c.samples, c.use_denoising, r.filepath, r.image_settings.file_format)
+    r.resolution_x, r.resolution_y = res; c.samples = spp; c.use_denoising = False; r.image_settings.file_format = 'OPEN_EXR'
+    lights = [o for o in bpy.data.objects if o.type == 'LIGHT' and not o.hide_render]
+    day = [o for o in lights if o.data.type == 'SUN' or any(w in o.name.lower() for w in DAY_WORDS)]
+    lamps = [o for o in lights if o not in day]
+    bgs = [n for n in sc.world.node_tree.nodes if n.type == 'BACKGROUND'] if sc.world and sc.world.node_tree else []
+    bg0 = [n.inputs['Strength'].default_value for n in bgs]
+    out = {}
+    try:
+        for o in lamps: o.hide_render = True
+        r.filepath = os.path.join(tmp, '_probe_day'); bpy.ops.render.render(write_still=True); out['day'] = _mean_lum(r.filepath + '.exr')
+        for o in lamps: o.hide_render = False
+        for o in day: o.hide_render = True
+        for n in bgs: n.inputs['Strength'].default_value = 0.0
+        r.filepath = os.path.join(tmp, '_probe_lamp'); bpy.ops.render.render(write_still=True); out['lamp'] = _mean_lum(r.filepath + '.exr')
+    finally:
+        for o in lights: o.hide_render = False
+        for n, v in zip(bgs, bg0): n.inputs['Strength'].default_value = v
+        r.resolution_x, r.resolution_y, c.samples, c.use_denoising, r.filepath, r.image_settings.file_format = keep
+    tot = out['day'] + out['lamp']; frac = out['day'] / tot if tot > 0 else 0.0
+    if frac >= 0.5:
+        wb = 5000.0; ev = round(min(0.5, max(0.0, math.log2(DIM_LUM / max(tot, 1e-6)))), 2)
+    else: wb, ev = 3500.0, 0.0
+    return dict(wb=wb, ev=ev, daylight_fraction=round(frac, 3), lum_day=round(out['day'], 4), lum_lamp=round(out['lamp'], 4))
+
+
+DIM_LUM = 0.12      # mean linear luminance below which a daylight view gets up to +0.5 EV
 
 
 def watchlist(build_log):
@@ -117,7 +160,7 @@ def main():
     sc.render.image_settings.file_format = 'JPEG'; sc.render.image_settings.quality = 90
     sc.view_settings.use_white_balance = True
     cd = bpy.data.cameras.new('integration cam'); cam = bpy.data.objects.new('integration cam', cd); sc.collection.objects.link(cam); sc.camera = cam
-    cd.sensor_width = 36; cd.clip_start = 0.05; cd.shift_y = -0.08
+    cd.sensor_width = 36; cd.clip_start = 0.05; cd.shift_y = -0.08; ev0 = sc.view_settings.exposure
     dg = bpy.context.evaluated_depsgraph_get()
     W = watchlist(os.path.expanduser(a.build_log))
     vp = os.path.join(a.out, 'views.json'); meta = json.load(open(vp)) if os.path.exists(vp) else {}
@@ -125,22 +168,26 @@ def main():
         area = (r[2] - r[0]) * (r[3] - r[1]); cd.lens = 16 if min(r[2] - r[0], r[3] - r[1]) < 2.6 else 18 if area < 14 else 20
         p, yaw = pick_camera(name, r, dg, cd.lens)
         cam.location = p; cam.rotation_euler = Euler((math.pi / 2, 0, yaw - math.pi / 2))
-        sc.view_settings.white_balance_temperature = 4250 if name in OUTDOOR else 3500
+        if os.path.exists(os.path.join(a.out, '%02d_%s.jpg' % (i, name.lower().replace(' & ', '_').replace(' / ', '_').replace("'", '').replace(' ', '_')))) and not a.force:
+            print(f'[render] {name}: exists, skipped', flush=True); continue
+        g = probe_wb(sc, tempfile.gettempdir()) if a.grade == 'auto' else dict(wb=float(a.grade), ev=0.0)
+        sc.view_settings.white_balance_temperature = g['wb']; sc.view_settings.exposure = ev0 + g['ev']
         fn = '%02d_%s.jpg' % (i, name.lower().replace(' & ', '_').replace(' / ', '_').replace("'", '').replace(' ', '_'))
         sc.render.filepath = os.path.join(a.out, fn); t = time.time()
         if os.path.exists(sc.render.filepath) and not a.force: print(f'[render] {fn} exists, skipped', flush=True); continue
         bpy.ops.render.render(write_still=True)
-        meta[fn] = dict(room=name, cam=[round(v, 3) for v in p], yaw_deg=round(math.degrees(yaw), 1), lens=cd.lens, wb=sc.view_settings.white_balance_temperature,
+        meta[fn] = dict(room=name, rect=[round(v, 3) for v in r[:4]], cam=[round(v, 3) for v in p], yaw_deg=round(math.degrees(yaw), 1), lens=cd.lens, wb=sc.view_settings.white_balance_temperature,
+                        exposure_ev=round(sc.view_settings.exposure, 2), grade=g,
                         spp=a.spp, seconds=round(time.time() - t, 1))
         try: meta[fn]['samples'] = sample_materials(sc, cam, dg, sc.render.filepath, W)
         except Exception as e: meta[fn]['samples_error'] = repr(e)
         print(f'[render] {fn} {meta[fn]}', flush=True)
         json.dump(meta, open(os.path.join(a.out, 'views.json'), 'w'), indent=1)
-        rows = [(m, d['target_albedo'], d['sampled_render'], f, d['pixels']) for f, v in sorted(meta.items()) for m, d in v.get('samples', {}).items()]
+        rows = [(m, d['target_albedo'], d['sampled_render'], f, '%d K %+.1f EV' % (v['wb'], v.get('grade', {}).get('ev', 0)), d['pixels']) for f, v in sorted(meta.items()) for m, d in v.get('samples', {}).items()]
         with open(os.path.join(a.out, 'SAMPLES.md'), 'w') as fh:
             fh.write('# Integration colour changes: target albedo -> sampled render (median sRGB of the pixels showing that material, 3500 K grade)\n\n'
-                     '| material | target albedo | sampled render | view | pixels |\n|---|---|---|---|---|\n')
-            for r in rows: fh.write('| %s | %s | %s | %s | %d |\n' % r)
+                     '| material | target albedo | sampled render | view | camera WB | pixels |\n|---|---|---|---|---|---|\n')
+            for r_ in rows: fh.write('| %s | %s | %s | %s | %s | %d |\n' % r_)
 
 
 if __name__ == '__main__':
