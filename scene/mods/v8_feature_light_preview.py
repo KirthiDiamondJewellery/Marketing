@@ -56,6 +56,28 @@ if _dome is not None and _dome.matrix_world.translation.y < 2.4:
     if _dl is not None and _dl.parent is None: _dl.location.y += 0.8
 lantern_glow = bpy.data.objects.get('v8_feature_light glow'); glow_e = lantern_glow.data.energy if lantern_glow else None
 exp0 = sc.view_settings.exposure
+GRADE = {}
+def _rb_of(path):
+    from PIL import Image
+    im = Image.open(path).convert('RGB'); px = list(im.getdata()); vals = []
+    for r, g, b in px:
+        mx, mn = max(r, g, b), min(r, g, b)
+        if (0.2126 * r + 0.7152 * g + 0.0722 * b) >= 150 and (mx - mn) <= 0.25 * mx: vals.append(r - b)
+    vals.sort(); return (vals[len(vals) // 2] if vals else None), len(vals)
+def choose_wb():
+    """neutral test: median R-B of bright, low-saturation pixels must stay >= +4 (8-bit); take the lowest K that passes"""
+    keep = (sc.render.resolution_percentage, c.samples, sc.render.filepath)
+    sc.render.resolution_percentage = 25; c.samples = 12; tried = []
+    for k in (3000, 3250, 3500):
+        sc.view_settings.white_balance_temperature = k
+        tmp = os.path.join(out, '_wbtest.png'); sc.render.filepath = tmp; sc.render.image_settings.file_format = 'PNG'
+        bpy.ops.render.render(write_still=True); rb, n = _rb_of(tmp); tried.append((k, rb, n))
+        if rb is not None and rb >= 4: break
+    sc.render.image_settings.file_format = 'JPEG'
+    sc.render.resolution_percentage, c.samples, sc.render.filepath = keep
+    try: os.remove(os.path.join(out, '_wbtest.png'))
+    except Exception: pass
+    k, rb, n = tried[-1]; return k, dict(chosen=k, tried=tried)
 cam = bpy.data.objects.new('v8fl_preview_cam', bpy.data.cameras.new('v8fl_preview_cam')); sc.collection.objects.link(cam); sc.camera = cam
 cam.data.sensor_width = 36; cam.data.sensor_fit = 'HORIZONTAL'; cam.data.clip_start = 0.05
 for name, (loc, txy, lens, shift, mood) in V.items():
@@ -64,9 +86,15 @@ for name, (loc, txy, lens, shift, mood) in V.items():
     for o in sun: o.data.energy = sun_e[o.name] * (0.0 if ev else 1.0)          # dusk: sun below the horizon
     if bg: bg.inputs['Strength'].default_value = bg_s * (0.04 if ev else 1.0)
     sc.view_settings.exposure = exp0 + (EV_EXP if ev else 0.0)
-    sc.view_settings.white_balance_temperature = 3500 if ev else 5000   # STYLE.md @380a094: lamp-lit views 3500 K, daylight views 5000 K
     if lantern_glow is not None: lantern_glow.data.energy = glow_e * (1.0 if ev else 0.4)   # review r3: lantern at 40 % by day
     cam.data.lens = lens; cam.data.shift_y = shift
     cam.location = loc; tgt = Vector((txy[0], txy[1], loc[2]))
     cam.rotation_euler = (tgt - Vector(loc)).to_track_quat('-Z', 'Y').to_euler()
-    sc.render.filepath = os.path.join(out, f'{name}.jpg'); bpy.ops.render.render(write_still=True); print('wrote', sc.render.filepath, flush=True)
+    sc.view_settings.white_balance_temperature = 5000                     # daylight views: 5000 K (STYLE.md @380a094)
+    if ev:                                                                # lamp-lit: lowest of 3000/3250/3500 K that keeps whites warm (STYLE.md 6b23080)
+        sc.view_settings.white_balance_temperature, rb = choose_wb()
+    else:
+        rb = None
+    GRADE[name] = dict(wb_k=sc.view_settings.white_balance_temperature, neutral_test=rb)
+    sc.render.filepath = os.path.join(out, f'{name}.jpg'); bpy.ops.render.render(write_still=True); print('wrote', sc.render.filepath, GRADE[name], flush=True)
+    import json as _json; _json.dump(GRADE, open(os.path.join(out, 'grade.json'), 'w'), indent=1)
