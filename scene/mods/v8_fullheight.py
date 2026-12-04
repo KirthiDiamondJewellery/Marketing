@@ -709,8 +709,8 @@ def build_almirah(u, sc, dg, log, removed, modified):
         if pt:
             a0, a1 = (xl - pt[0] + GAP, xl - 0.0005 - (SP if (side == 'L' and sideL) else 0)) if side == 'L' else (xh + 0.0005 + (SP if sideR else 0), xh + pt[0] - GAP)
             if a1 - a0 > 0.003:
-                B.box(f'scribe strip {side}', (a0, a1), (max(yf, pt[1]), yb), (0.0005, ct), wood, bevel=0.002)
-                B.box(f'loft scribe strip {side}', (a0, a1), (max(yf, pt[1]), yb), (ct + bead_h + 0.0005, top - crown_h), wood, bevel=0.002)
+                B.box(f'scribe strip {side}', (a0, a1), (yf, yb), (0.0005, ct), wood, bevel=0.002)          # r9: full depth, no wedge
+                B.box(f'loft scribe strip {side}', (a0, a1), (yf, yb), (ct + bead_h + 0.0005, top - crown_h), wood, bevel=0.002)
     # exposed ends: applied frame-and-panel, split at the waist bead (same panel profile as the front)
     for side, on in (('L', sideL), ('R', sideR)):
         if not on: continue
@@ -859,7 +859,8 @@ def build_decor(u, sc, dg, log, removed, modified):
              ('cavetto 3', 0.012, 0.026, 0.034)]
     FIL = 0.005
     crown_h = sum(c_[1] for c_ in crown) + FIL; bead_h = 0.035 if maid else 0.034
-    B.box('plinth', (xl + 0.03, xh - 0.03), (yf + 0.03, yb - 0.002), (0.0005, plinth), mat, bevel=0.002, rot=ROT90)
+    if spec['style'] == 'maid': B.box('plinth', (xl + 0.03, xh - 0.03), (yf + 0.03, yb - 0.002), (0.0005, plinth), mat, bevel=0.002, rot=ROT90)
+    else: B.box('plinth', (xL + 0.0005, xR - 0.0005), (yf + 0.065, yb - 0.002), (0.0005, plinth), mat, bevel=0.002, rot=ROT90)   # r9: one run, 65 mm recess
     B.box('carcass', (xl, xh), (cy0, yb), (plinth, top - crown_h), mat, bevel=0.003)
     mid = (xl + xh) / 2; rv = 0.0015                                       # 3 mm reveal on the split
     split_z = old_top
@@ -872,11 +873,12 @@ def build_decor(u, sc, dg, log, removed, modified):
     for side, (a0, a1) in (('L', (xL, xl - 0.0005)), ('R', (xh + 0.0005, xR))):
         if fill[side] and a1 - a0 > 0.12:                              # wide gap: a fixed shaker bay (frames, field, recessed plinth)
             B.box(f'fixed bay {side} carcass', (a0, a1), (cy0, yb), (plinth, top - crown_h), mat, bevel=0.003)
-            B.box(f'fixed bay {side} plinth', (a0 + (0.03 if side == 'R' else 0.0), a1 - (0.03 if side == 'L' else 0.0)) if False else (a0, a1), (yf + 0.03, yb - 0.002), (0.0005, plinth), mat, bevel=0.002, rot=ROT90)
-            for tier, z0, z1 in tiers:
-                leaf(B, f'fixed bay {side} {tier}', a0 + 0.0015, a1 - 0.0015, z0, z1, yf, cy0, 'shaker', mat)
+            for tier, z0, z1 in tiers:                                   # r9: matching (dummy) knobs on the stile beside the main leaves
+                g = leaf(B, f'fixed bay {side} {tier}', a0 + 0.0015, a1 - 0.0015, z0, z1, yf, cy0, 'shaker', mat)
+                kx = (a0 + 0.0015 + g['sw'] / 2) if side == 'R' else (a1 - 0.0015 - g['sw'] / 2)
+                B.knob(f'fixed bay {side} {tier} knob', kx, yf, 1.05 if tier == 'body' else z0 + g['br'] / 2, br)
         elif fill[side] and a1 - a0 > 0.003:
-            B.box(f'filler {side}', (a0, a1), (yf, yb), (0.0005, top - crown_h), mat, bevel=0.002)
+            B.box(f'filler {side}', (a0, a1), (yf, yb), (plinth if not maid else 0.0005, top - crown_h), mat, bevel=0.002)
     for side in 'LR':
         pt = fill.get(side + '_part')
         if pt:
@@ -894,6 +896,14 @@ def build_decor(u, sc, dg, log, removed, modified):
         if fy1 > yf - 1.2 and fy0 < yb + 0.3:
             if fx1 > xh - 0.05 and fx0 < xh + 0.6: flip.add(1); near_doors.append(dl.name)
             if fx0 < xl + 0.05 and fx1 > xl - 0.6: flip.add(0); near_doors.append(dl.name)
+    wall_filler = []
+    for k in sorted(flip):                                              # r9: knob on the outer stile beside a wall -> 45 mm scribed
+        sd = 'R' if k == 1 else 'L'                                     # filler so the knob has >= 25 mm finger clearance
+        if fill.get(sd) and fill[sd] < 0.03:
+            if sd == 'R': B.box('wall filler R', (xh - 0.045 + 0.0005, xh), (yf, cy0), (plinth, top - crown_h), mat, bevel=0.002); xh -= 0.045
+            else: B.box('wall filler L', (xl, xl + 0.045 - 0.0005), (yf, cy0), (plinth, top - crown_h), mat, bevel=0.002); xl += 0.045
+            wall_filler.append(sd)
+    mid = (xl + xh) / 2
     for tier, z0, z1 in tiers:
         for k, (x0, x1) in enumerate(((xl + 0.0015, mid - rv), (mid + rv, xh - 0.0015))):
             g = leaf(B, f'{tier} leaf{k}', x0, x1, z0, z1, yf, cy0, 'shaker', mat)
@@ -912,7 +922,7 @@ def build_decor(u, sc, dg, log, removed, modified):
     swing = _vol_hits(F, (xl, xh), (yf - min(0.45, (xh - xl) / 2), yf - 0.03), (plinth + 0.02, 2.0), set())   # the Decor mesh's other parts are real furniture
     return dict(unit=spec['unit'], kind='peacock-teal painted shaker almirah (re-made, same footprint)' if maid else "'Sage paint' shaker tall cupboard (re-made, same footprint)",
                 source=spec['source'], rooms=_rooms_of(o), old_top=round(old_top, 4), ceiling=round(zc, 4), ceiling_by=cn,
-                beam=(zmax - zc) > 0.005, new_top=round(top, 4), leaves=4, hardware_heights=hp, walls=walls, fillers=fill, filler_blocked_by_furniture=blocked, door_swing_blocked_by=swing, rehinged_for_room_door=sorted(set(near_doors)) if flip else [], narrowed_for_swing=narrowed, door_end_filler=door_filler, width=round(fhi.x - flo.x, 3), obstructions=obs,
+                beam=(zmax - zc) > 0.005, new_top=round(top, 4), leaves=4, hardware_heights=hp, walls=walls, fillers=fill, filler_blocked_by_furniture=blocked, door_swing_blocked_by=swing, rehinged_for_room_door=sorted(set(near_doors)) if flip else [], narrowed_for_swing=narrowed, door_end_filler=door_filler, knob_side_wall_filler=wall_filler, width=round(fhi.x - flo.x, 3), obstructions=obs,
                 created=[root.name] + [x.name for x in B.objs]), None
 
 

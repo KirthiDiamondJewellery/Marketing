@@ -1498,6 +1498,10 @@
    "unit": "Maid's Room almirah"
   },
   {
+   "name": "v8_fullheight Maid's Room almirah wall filler R",
+   "unit": "Maid's Room almirah"
+  },
+  {
    "name": "v8_fullheight Maid's Room almirah body leaf0 stile L",
    "unit": "Maid's Room almirah"
   },
@@ -1642,10 +1646,6 @@
    "unit": "Utility / Drying tall cupboard"
   },
   {
-   "name": "v8_fullheight Utility / Drying tall cupboard fixed bay R plinth",
-   "unit": "Utility / Drying tall cupboard"
-  },
-  {
    "name": "v8_fullheight Utility / Drying tall cupboard fixed bay R body stile L",
    "unit": "Utility / Drying tall cupboard"
   },
@@ -1666,6 +1666,10 @@
    "unit": "Utility / Drying tall cupboard"
   },
   {
+   "name": "v8_fullheight Utility / Drying tall cupboard fixed bay R body knob",
+   "unit": "Utility / Drying tall cupboard"
+  },
+  {
    "name": "v8_fullheight Utility / Drying tall cupboard fixed bay R loft stile L",
    "unit": "Utility / Drying tall cupboard"
   },
@@ -1683,6 +1687,10 @@
   },
   {
    "name": "v8_fullheight Utility / Drying tall cupboard fixed bay R loft panel",
+   "unit": "Utility / Drying tall cupboard"
+  },
+  {
+   "name": "v8_fullheight Utility / Drying tall cupboard fixed bay R loft knob",
    "unit": "Utility / Drying tall cupboard"
   },
   {
@@ -2419,6 +2427,9 @@
    ],
    "narrowed_for_swing": null,
    "door_end_filler": null,
+   "knob_side_wall_filler": [
+    "R"
+   ],
    "width": 0.754,
    "obstructions": [],
    "created": [
@@ -2427,6 +2438,7 @@
     "v8_fullheight Maid's Room almirah carcass",
     "v8_fullheight Maid's Room almirah waist bead",
     "v8_fullheight Maid's Room almirah filler R",
+    "v8_fullheight Maid's Room almirah wall filler R",
     "v8_fullheight Maid's Room almirah body leaf0 stile L",
     "v8_fullheight Maid's Room almirah body leaf0 stile R",
     "v8_fullheight Maid's Room almirah body leaf0 rail T",
@@ -2520,6 +2532,7 @@
     0.07,
     "Door Utility / Drying \u2013 Wet Kitchen lining"
    ],
+   "knob_side_wall_filler": [],
    "width": 0.666,
    "obstructions": [],
    "created": [
@@ -2530,17 +2543,18 @@
     "v8_fullheight Utility / Drying tall cupboard waist bead",
     "v8_fullheight Utility / Drying tall cupboard filler L",
     "v8_fullheight Utility / Drying tall cupboard fixed bay R carcass",
-    "v8_fullheight Utility / Drying tall cupboard fixed bay R plinth",
     "v8_fullheight Utility / Drying tall cupboard fixed bay R body stile L",
     "v8_fullheight Utility / Drying tall cupboard fixed bay R body stile R",
     "v8_fullheight Utility / Drying tall cupboard fixed bay R body rail T",
     "v8_fullheight Utility / Drying tall cupboard fixed bay R body rail B",
     "v8_fullheight Utility / Drying tall cupboard fixed bay R body panel",
+    "v8_fullheight Utility / Drying tall cupboard fixed bay R body knob",
     "v8_fullheight Utility / Drying tall cupboard fixed bay R loft stile L",
     "v8_fullheight Utility / Drying tall cupboard fixed bay R loft stile R",
     "v8_fullheight Utility / Drying tall cupboard fixed bay R loft rail T",
     "v8_fullheight Utility / Drying tall cupboard fixed bay R loft rail B",
     "v8_fullheight Utility / Drying tall cupboard fixed bay R loft panel",
+    "v8_fullheight Utility / Drying tall cupboard fixed bay R loft knob",
     "v8_fullheight Utility / Drying tall cupboard body leaf0 stile L",
     "v8_fullheight Utility / Drying tall cupboard body leaf0 stile R",
     "v8_fullheight Utility / Drying tall cupboard body leaf0 rail T",
