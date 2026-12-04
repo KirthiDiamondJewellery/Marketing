@@ -48,7 +48,7 @@ IS_Y0 = IS_Y1 = TOP_IS = SINK_C = None
 def _place_island(cy):
     """island centred on cy: 0.94 m deep terrazzo top, 0.65 m deep cabinet body, 0.27 m seating overhang to the south"""
     global IS_Y0, IS_Y1, TOP_IS, SINK_C
-    TOP_IS = (IS_X0 - 0.02, IS_X1 + 0.02, cy - 0.47, cy + 0.47); IS_Y1 = cy + 0.47 - 0.02; IS_Y0 = IS_Y1 - 0.65
+    TOP_IS = (IS_X0 - 0.02, IS_X1 + 0.02, cy - 0.50, cy + 0.47); IS_Y1 = cy + 0.47 - 0.02; IS_Y0 = IS_Y1 - 0.65   # 300 mm knee overhang
     SINK_C = ((IS_X0 + IS_X1) / 2, IS_Y1 - 0.06 - SINK_WD[1] / 2)
 TALL_Y0, TALL_Y1, TALL_D = 4.22, 5.72, 0.64            # west tall bank
 TALL_TOP = 2.70
@@ -170,7 +170,8 @@ def _materials():
     M['win'] = mat('Kitchen v7 window paint', '#ece8de', 0.45)
     M['mustard'] = add_bump(mat('Kitchen v7 mustard velvet', '#b3821f', 0.8, 0.0, Sheen_Weight=0.25, Sheen_Roughness=0.4, Sheen_Tint=(*col('#d9a441'), 1.0)), scale=1100.0, strength=0.2, distance=0.0006)
     M['glaze_indigo'] = K.glaze_material('Kitchen glaze indigo', '#2c3f73')
-    M['teak'] = K.wood_material('V7 old teak', 'wood_oak_dark', ['oak_veneer_03', 'oak_veneer_01'], '#7a5232', tile=0.9, rough_mul=0.95, rough_add=0.15)
+    M['teak'] = K.wood_material('Kitchen v7 old teak', 'wood_oak_dark', ['oak_veneer_03', 'oak_veneer_01'], '#8a5a30', tile=0.9, rough_mul=0.95, rough_add=0.15)
+    M['mustard'] = _ajrakh_print()                                                                  # patterned hero: hand-block print stool seats
     return M
 
 # ------------------------------------------------------------------------------------------------ cabinet runs
@@ -232,16 +233,14 @@ def _hood(B):
     zs = zt + 0.07; cw, cd = 0.62, 0.36; cx = (x0 + x1) / 2
     lo = [(x0 + 0.01, y0 + 0.01, zs), (x1 - 0.01, y0 + 0.01, zs), (x1 - 0.01, yb, zs), (x0 + 0.01, yb, zs)]
     hi = [(cx - cw / 2, yb - cd, 2.24), (cx + cw / 2, yb - cd, 2.24), (cx + cw / 2, yb, 2.24), (cx - cw / 2, yb, 2.24)]
-    sh = _loft([lo, hi], cap_first=True, cap_last=True); bmesh.ops.recalc_face_normals(sh, faces=sh.faces)
-    bmesh.ops.bevel(sh, geom=list(sh.edges), offset=0.004, segments=2, profile=0.5, affect='EDGES', clamp_overlap=True); B.add('sage', sh)
-    B.add('sage', _box(cx - cw / 2, cx + cw / 2, yb - cd, yb, 2.235, CEIL - 0.001, bevel=0.003))
-    B.add('sage', _box(cx - cw / 2 - 0.02, cx + cw / 2 + 0.02, yb - cd - 0.02, yb, CEIL - 0.05, CEIL - 0.001, bevel=0.004))   # small crown
+    # full-width chimney breast set back on the cornice ledge, to the ceiling, crown running into the wall cabinets' crowns
+    B.add('sage', _box(x0, x1, yb - cd, yb, zs, CEIL - 0.001, bevel=0.003))
+    B.add('sage', _box(x0 - 0.012, x1 + 0.012, yb - cd - 0.012, yb, CEIL - 0.041, CEIL - 0.001, bevel=0.004))
     # underside: steel liner, baffle slats and two spots
     B.add('hood_in', _box(x0 + 0.03, x1 - 0.03, y0 + 0.03, yb - 0.03, zb - 0.002, zb + 0.004))
     for i in range(10):
         sx = x0 + 0.08 + (x1 - x0 - 0.16) * i / 9; B.add('hood_in', _box(sx - 0.012, sx + 0.012, y0 + 0.13, yb - 0.08, zb - 0.0045, zb - 0.0015))
-    for sx in (x0 + 0.16, x1 - 0.16):
-        B.add('spot', _lathe([(0.024, 0.001), (0.024, -0.003), (0.0, -0.003)], 20), _T(sx, y0 + 0.07, zb))
+    B.add('spot', _box(x0 + 0.08, x1 - 0.08, y0 + 0.055, y0 + 0.07, zb - 0.004, zb - 0.001))           # low 2700 K linear strip behind the front lip
 
 def _corner_shelf(B, M, rng):
     """two oak shelves in the NE corner beside the hood, antique-brass brackets, a few pots"""
@@ -289,8 +288,7 @@ def _corner_tall(B, x0=WX0, x1=-3.045, depth=0.60):
     B.add('sage', _box(x0 + 0.002, x1 - 0.002, yf + 0.05, yc, 0.0, PLINTH), F)
     B.add('sage', _box(x0 + 0.002, x1 + 0.006, yf - 0.012, 0, zt - 0.04, zt, bevel=0.004), F)
     B.add('sage', _box(x1 - 0.002, x1 + 0.016, yf, 0, PLINTH, zt - 0.04, bevel=0.003), F)                     # exposed end panel
-    _front(B, F, x0 + 0.002, x1, F0, 1.45, yf, 'sage', hw='knob', hinge='L', knob_z=1.45 - F0 - 0.07)
-    _front(B, F, x0 + 0.002, x1, 1.453, zt - 0.043, yf, 'sage', hw='knob', hinge='L', knob_z=0.07)
+    _front(B, F, x0 + 0.002, x1, F0, zt - 0.043, yf, 'sage', hw='knob', hinge='L', knob_z=1.05 - F0, rails=(1.25,))   # one tall door, knob at 1.05 m
     return zt
 
 # ------------------------------------------------------------------------------------------------ plants
@@ -410,8 +408,7 @@ def _tall_bank(B, rng):
     a, b = mid + 0.009, L - e
     B.add('sage', _box(a, b, yc, 0, PLINTH, TALL_TOP), FW)
     _front(B, FW, a, b, F0, 0.78, yf, 'sage', hw='cup')
-    _front(B, FW, a, b, 0.783, 2.10, yf, 'sage', hw=None)
-    B.add('brass', K._cup_pull(), FW @ _T(a + 0.13, yf, 1.10)); B.add('brass', K._cup_pull(), FW @ _T(a + 0.13, yf, 0.85 - 0.016 - 0.029))
+    _front(B, FW, a, b, 0.783, 2.10, yf, 'sage', hw='knob', hinge='R', knob_z=1.05 - 0.783)       # one knob on the opening stile at 1.05 m
     _front(B, FW, a, b, 2.103, TALL_TOP - 0.003, yf, 'sage', hw='knob', hinge='R', knob_z=0.07)
     if ZCAP:                                                                                    # crown up to the plate line, 10 mm shadow gap
         for z0, z1, pr in ((TALL_TOP, TALL_TOP + 0.03, 0.012), (TALL_TOP + 0.03, ZCAP, 0.03)):
@@ -440,7 +437,14 @@ def _island(B, rng):
     u = (L - 2 * e); w1 = 0.36; w2 = u - 2 * w1
     K._base_units(B, F, e, [('dl', w1, 1, 1, False, 'R'), ('dl', w2, 1, 2, True), ('dl', w1, 1, 1, False, 'L')], yf, key='sage')
     xs = e
-    for w in (w1, w2, w1): B.add('sage', _door(w - GAP, F1 - F0), F @ _T(xs + w / 2, 0, F0) @ _RZ(180)); xs += w
+    B.add('sage', _box(e, L - e, -0.004, 0.0, PLINTH, WT0 - 0.001, bevel=0.002), F)                 # seating side: plain sage knee panel (no doors)
+    B.add('sage', _box(e, L - e, -0.012, 0.0, 0.0, PLINTH, bevel=0.002), F)
+    for cxr in (0.16, L / 2, L - 0.16):                                                         # old-teak corbels under the 300 mm overhang
+        bm = bmesh.new(); prof = [(0.0, WT0 - 0.30), (0.0, WT0 - 0.001), (0.27, WT0 - 0.001), (0.27, WT0 - 0.035), (0.16, WT0 - 0.07), (0.07, WT0 - 0.15), (0.03, WT0 - 0.24)]
+        vs0 = [bm.verts.new((cxr - 0.022, yy, zz)) for yy, zz in prof]; vs1 = [bm.verts.new((cxr + 0.022, yy, zz)) for yy, zz in prof]   # local +y = seating side
+        bm.faces.new(vs0[::-1]); bm.faces.new(vs1)
+        for i in range(len(prof)): j = (i + 1) % len(prof); bm.faces.new((vs0[i], vs0[j], vs1[j], vs1[i]))
+        bmesh.ops.recalc_face_normals(bm, faces=bm.faces); B.add('teak', bm, F)
     g = 0.0015; yc0, yc1 = yf + DT + g, -DT - g
     sx = IS_X1 - SINK_C[0]; sy = -(SINK_C[1] - IS_Y0); hw, hd = SINK_WD[0] / 2 + 0.012, SINK_WD[1] / 2 + 0.012
     for a, b, c, d in ((e + g, sx - hw, yc0, yc1), (sx - hw, sx + hw, yc0, sy - hd), (sx - hw, sx + hw, sy + hd, yc1), (sx + hw, L - e - g, yc0, yc1)):
@@ -480,6 +484,27 @@ def _bloom(B, T, r, rng):
             a = off + 360.0 * k / n + rng.uniform(-6, 6)
             B.add('flower', K._leaf(r * L * rng.uniform(0.9, 1.08), r * 0.36 * L, droop=0.08 + 0.1 * (ring == 0), cup=0.5, nu=5, nv=1),
                   T @ _T(0, 0, r * 0.06 * ring) @ _RZ(a) @ _RY(-tilt - rng.uniform(-6, 6)) @ _T(r * 0.08, 0, 0))
+
+def _ajrakh_print(name='Kitchen v7 mustard Ajrakh print'):
+    """hand-block (Ajrakh / Bagru) print on mustard cotton velvet: indigo lattice, rust lozenges, cream dots (object space)"""
+    m = _get(name)
+    if m: return m
+    m, nt, p = K._new(name); L = nt.links; vec = K._obj_coords(nt)
+    def vor(scale, feat='F1'):
+        v = nt.nodes.new('ShaderNodeTexVoronoi'); v.inputs['Scale'].default_value = scale; v.inputs['Randomness'].default_value = 0.0; v.feature = feat; L.new(vec, v.inputs['Vector']); return v
+    lat = vor(32.0, 'DISTANCE_TO_EDGE'); ln = nt.nodes.new('ShaderNodeMath'); ln.operation = 'LESS_THAN'; ln.inputs[1].default_value = 0.06; L.new(lat.outputs['Distance'], ln.inputs[0])
+    loz = vor(32.0); lz = nt.nodes.new('ShaderNodeMath'); lz.operation = 'LESS_THAN'; lz.inputs[1].default_value = 0.22; L.new(loz.outputs['Distance'], lz.inputs[0])
+    dot = vor(96.0); dt = nt.nodes.new('ShaderNodeMath'); dt.operation = 'LESS_THAN'; dt.inputs[1].default_value = 0.12; L.new(dot.outputs['Distance'], dt.inputs[0])
+    c = nt.nodes.new('ShaderNodeMix'); c.data_type = 'RGBA'; c.inputs[6].default_value = (*col('#b3821f'), 1); c.inputs[7].default_value = (*col('#a3462a'), 1); L.new(lz.outputs[0], c.inputs[0])
+    c2 = nt.nodes.new('ShaderNodeMix'); c2.data_type = 'RGBA'; c2.inputs[7].default_value = (*col('#efe2c4'), 1); L.new(c.outputs[2], c2.inputs[6]); L.new(dt.outputs[0], c2.inputs[0])
+    c3 = nt.nodes.new('ShaderNodeMix'); c3.data_type = 'RGBA'; c3.inputs[7].default_value = (*col('#273a6b'), 1); L.new(c2.outputs[2], c3.inputs[6]); L.new(ln.outputs[0], c3.inputs[0])
+    L.new(c3.outputs[2], p.inputs['Base Color']); p.inputs['Roughness'].default_value = 0.85; p.inputs['Sheen Weight'].default_value = 0.2
+    K._bump(nt, p, K._noise(nt, vec, 900.0, 1.0), 0.2, 0.0006)
+    return m
+
+def _mustard_towel(name='Kitchen v7 mustard linen towel'):
+    """solid mustard linen tea towel (the solid mustard repeat; the stools carry the only print)"""
+    return add_bump(mat(name, '#b3821f', 0.9, 0.0, Sheen_Weight=0.3), scale=1200.0, strength=0.2, distance=0.0005)
 
 def _ochre_towel(name='Kitchen v7 ochre block-print towel'):
     """ochre cotton tea towel, hand-block print: cream lozenge motifs + two border stripes (UV space)"""
@@ -583,7 +608,7 @@ def _skirting(root, M):
 # ------------------------------------------------------------------------------------------------ stools, pendants, sconce
 def _stool(B, x, y, rot=0.0):
     T = _T(x, y, 0) @ _RZ(rot); zs = 0.60
-    rr = lambda z: 0.205 - (0.205 - 0.135) * (z / zs)
+    rr = lambda z: 0.17 - (0.17 - 0.13) * (z / zs)                                                # tighter splay: tucks under the overhang
     for k in range(4):
         a = math.radians(45 + 90 * k); p = lambda z: (rr(z) * math.cos(a), rr(z) * math.sin(a), z)
         B.add('oak', _sweep([p(0.0), p(zs * 0.5), p(zs - 0.005)], [0.016, 0.017, 0.019], 12), T)
@@ -657,11 +682,11 @@ def _print_image():
     im.resize((W, H), Image.LANCZOS).save(path); return path
 
 def _rug_image():
-    path = os.path.join(GEN, 'runner_flatweave_mustard.png')
+    path = os.path.join(GEN, 'runner_flatweave_mustard_700x2000.png')
     if os.path.exists(path): return path
     import numpy as np
     from PIL import Image
-    os.makedirs(GEN, exist_ok=True); W, H = 1800, 570; rng = np.random.default_rng(3)
+    os.makedirs(GEN, exist_ok=True); W, H = 1800, 630; rng = np.random.default_rng(3)
     y, x = np.mgrid[0:H, 0:W].astype(np.float32)
     base = np.array([236, 229, 213], np.float32)
     rib = 0.035 * np.sin(x * 2 * np.pi / 3.2) + 0.02 * np.sin(y * 2 * np.pi / 2.4)
@@ -669,7 +694,7 @@ def _rug_image():
     img = base[None, None, :] * (1 + rib + slub)[..., None]
     # woven border: two taupe lines with a row of small dashes between, ~7 cm in from the edge
     dx = np.minimum(x, W - 1 - x); dy = np.minimum(y, H - 1 - y); dd = np.minimum(dx, dy)
-    taupe = np.array([178, 128, 36], np.float32); dark = np.array([120, 84, 24], np.float32)          # mustard woven border (repeats the mustard stools)
+    taupe = np.array([179, 130, 31], np.float32); dark = np.array([150, 106, 22], np.float32)          # true mustard #b3821f woven border (solid)
     for lo, hi, c in ((40, 46, taupe), (74, 80, taupe)):
         m = (dd >= lo) & (dd < hi); img[m] = c * (1 + slub[m][:, None] * 0.5)
     band = (dd >= 52) & (dd < 68)
@@ -705,7 +730,8 @@ def _print(root, B):
     adopt(root, o); return o
 
 def _rug(root):
-    y1 = 7.043 - 0.30; x1, y0, t = 0.10, y1 - 0.80, 0.007; x0 = x1 - 3.0
+    # 0.7 x 2.0 m in the work aisle only: clear of the island (y 5.72) and the north-run plinths (y ~7.04) by >= 0.3 m
+    t = 0.007; x0, x1 = -2.10, -0.10; yc = (IS_Y1 + 7.043) / 2; y0, y1 = yc - 0.35, yc + 0.35
     m = _image_material('Kitchen v7 runner rug', _rug_image(), 0.95, bump=0.25)
     bm = bmesh.new(); uvl = bm.loops.layers.uv.new('UVMap')
     top = [bm.verts.new(c) for c in ((x0, y0, t), (x1, y0, t), (x1, y1, t), (x0, y1, t))]
@@ -822,7 +848,7 @@ def _sun_patch(root):
 
 # beam-mounted antique-brass spots (STYLE: beam-mounted lights over the kitchen), (beam y, x, target) - lights the worktops now the ceiling disc is gone
 # beam: 'north' = the northernmost beam spanning x, else the beam nearest that y (read from the scene's actual rafters, v5 fallback)
-SPOT_PLAN = (('north', -2.55, (-2.55, 7.33, WT1)), ('north', -1.75, (-1.75, 7.33, WT1)), ('north', -0.98, (-1.05, 7.33, WT1)),   # north worktop
+SPOT_PLAN = (('north', -2.55, (-2.55, 7.33, WT1)), ('north', -1.75, (-1.75, 7.33, WT1)),                                         # north worktop
              ('north', 0.40, (0.48, 6.95, WT1)),                                                                                 # east return
              (5.90, -2.15, (-2.86, 5.35, 1.20)),                                                                                  # fridge (>= 0.6 m off the bank face)
              (4.60, -2.15, (-2.86, 4.55, 1.30)),                                                                                  # dresser
@@ -849,16 +875,22 @@ def apply(verbose=True):
         bm_ = min(beams, key=lambda b: abs((b[2] + b[3]) / 2 - 5.30)) if beams else None
         py, ptop = ((bm_[2] + bm_[3]) / 2, bm_[4]) if bm_ else (5.35, CEIL)
         _place_island(min(5.45, max(5.22, py)))
-        _north_run(B); pan_z = _range(B); _hood(B); _corner_shelf(B, M, rng); _tall_bank(B, rng); _island(B, rng)
+        _north_run(B); pan_z = _range(B); _hood(B); _tall_bank(B, rng); _island(B, rng)
         # storage to the ceiling on the range / window wall (r2 review): wall cabinets either side of the hood, a tall unit beside the window
-        wtops = [_wall_cabinet(B, WIN_X[1] + 0.075, HOOD_X0 - 0.047, 1.50, hinge=('L',)), _wall_cabinet(B, HOOD_X1 + 0.048, WX1, 1.95, hinge=('R',)),
-                 _corner_tall(B)]
+        # symmetric about the hood: 480 mm each, one bottom line 530 mm above the worktop, sage fillers close the gaps to hood and wall
+        cw_, zb_ = 0.48, WT1 + 0.53; hl, hr = HOOD_X0 - 0.038, HOOD_X1 + 0.038
+        wtops = [_wall_cabinet(B, hl - cw_, hl, zb_, hinge=('L',)), _wall_cabinet(B, hr, hr + cw_, zb_, hinge=('R',)), _corner_tall(B)]
+        Fn = _frame(0.0, WY, 0); dpt = 0.33 + DT
+        for xa, xb_ in ((hl, HOOD_X0), (HOOD_X1, hr)):                                          # fillers cabinet <-> hood (clear of the cornice band)
+            for za, zb2 in ((1.655, 1.86), (1.93, wtops[0] - 0.001)):
+                B.add('sage', _box(min(xa, xb_), max(xa, xb_), -dpt, 0.0, za, zb2, bevel=0.002), Fn)
+        if WX1 - (hr + cw_) > 0.01: B.add('sage', _box(hr + cw_, WX1, -dpt, 0.0, zb_ - 0.018, wtops[1], bevel=0.002), Fn)   # scribe filler to the east wall
         K._kettle(B, (RANGE_X0 + RANGE_X1) / 2 - 0.20, 7.399, pan_z, face=-120)
         _crock(B, RANGE_X0 - 0.16, 7.44, WT1)                                                                                 # utensils by the range
         _lota(B, -2.25, 7.42, WT1)                                                                                             # antique brass lota (the room's antique accent)
         _lemon_bowl(B, IS_X0 + 0.26, TOP_IS[2] + 0.24, WT1, rng); _plate_rail(B, rng)
         _plant(B, _T(0.47, 6.68, WT1), rng, pot_r=0.11, pot_h=0.19, stems=15, hmin=0.18, hmax=0.40, leaf=0.09)                 # terracotta pot on the return
-        sy = TOP_IS[2] - 0.22
+        sy = TOP_IS[2] + 0.12                                                                   # seat tucked under the 300 mm overhang
         for x in (-1.42, -0.78): _stool(B, x, sy, rot=0.0)
         cx_is = (IS_X0 + IS_X1) / 2
         # the beam-ceiling module may already have put antique-brass block canopies on the island rafter: hang the bells from those
@@ -874,7 +906,7 @@ def apply(verbose=True):
         else:
             for o in [o for o in bpy.data.objects if o.name.startswith('Kitchen – pendant block canopy')]: bpy.data.objects.remove(o)
             blk = []; pts = [_pendant(B, cx_is + dx, py, z_top=ptop) for dx in PENDANT_DX]
-        scs = [_sconce(B, PRINT_Y + dy) for dy in (-0.42, 0.42)]
+        scs = [_sconce(B, PRINT_Y - 0.43)]                                                    # one sconce, ~180 mm clear of the frame
         allb = _beams(); spots = []
         for by, sx, tgt in SPOT_PLAN:
             cand = [b for b in allb if b[0] + 0.06 < sx < b[1] - 0.06]
@@ -886,7 +918,7 @@ def apply(verbose=True):
     finally:
         K.F1, K.TOP0 = saved
     try:
-        tm = _ochre_towel(); cx = (RANGE_X0 + RANGE_X1) / 2
+        tm = _mustard_towel(); cx = (RANGE_X0 + RANGE_X1) / 2
         extra.append(K._towel(root, 'Kitchen v7', Matrix.Identity(4), dict(yf=7.017 - 0.045 + 0.032, zs=0.705 + 0.036, xc=cx - 0.27), tm, width=0.22))
     except Exception as ex: print('v7_main_kitchen: towel skipped', ex)
     objs = B.flush(root, 'Kitchen v7', M) + extra
