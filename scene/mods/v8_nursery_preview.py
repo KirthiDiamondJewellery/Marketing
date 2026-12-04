@@ -85,7 +85,8 @@ for k, (loc, tgt, lens, sh) in VIEWS.items():
         ok = rb >= 4 and (th is None or th >= 14) and (gh is None or 85 <= gh <= 110)
         rows.append((K, round(rb, 1), None if th is None else round(th, 1), None if gh is None else round(gh, 1), ok))
         if ok and pick is None: pick = K
-    pick = pick or 5000; sc.view_settings.white_balance_temperature = pick; rr_.save_render(sc.render.filepath, scene=sc)
+    pick = 5000   # coordinator r11: ONE step for the whole room (5000 K); ladder rows still logged
+    sc.view_settings.white_balance_temperature = pick; rr_.save_render(sc.render.filepath, scene=sc)
     try: os.remove(tmpf)
     except OSError: pass
     with open(os.path.join(out, 'grade.jsonl'), 'a') as gf: gf.write(_js.dumps({'view': k, 'wb': pick, 'ladder': rows}) + '\n')

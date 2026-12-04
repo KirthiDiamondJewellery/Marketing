@@ -1045,7 +1045,14 @@ def make_crib(loc, yaw):
     pts = [(x_, y_, 0.355 + 0.075) for x_, y_ in rrect2(W - ps - 0.03 + 0.007, D - ps - 0.03 + 0.007, 0.038, 6)]
     tube('Crib sheet pocket seam', pts + [pts[0]], 0.0014, sheet, R, m=6)
     # folded indigo block-print quilt at the foot: 3 layers folded in thirds (350 x 250 x 40), rounded folds, kantha running stitch
-    qm = blockprint_mat(0.18); thread = mat('kantha thread cream', '#efe4cc', rough=0.9)
+    qm = bpy.data.materials.get(PFX + 'kantha patchwork')            # its own cloth: saffron / indigo patchwork (not the Bagru print)
+    if not qm:
+        qm = linen_weave('kantha patchwork', '#d39a35', 400, 0.3); nt = qm.node_tree; p_ = _P(qm)
+        tc = next(n for n in nt.nodes if n.type == 'TEX_COORD'); ck = nt.nodes.new('ShaderNodeTexChecker'); ck.inputs['Scale'].default_value = 16.0
+        ck.inputs['Color1'].default_value = (*srgb('#d39a35'), 1); ck.inputs['Color2'].default_value = (*srgb('#34477a'), 1)
+        nt.links.new(tc.outputs['Object'], ck.inputs['Vector']); nt.links.new(ck.outputs['Color'], p_.inputs['Base Color'])
+        if 'Sheen Weight' in p_.inputs: p_.inputs['Sheen Weight'].default_value = 0.0
+    thread = mat('kantha thread cream', '#efe4cc', rough=0.9)
     qx, qy, qz = (W - ps) / 2 - 0.24, 0.02, 0.355 + 0.13 - 0.008
     for k in range(3):
         cushion(f'Crib quilt layer {k}', 0.35, 0.25, 0.0125, qm, R, M=Matrix.Translation((qx + 0.004 * (k % 2), qy, qz + k * 0.0128)),
@@ -1064,7 +1071,7 @@ def make_crib(loc, yaw):
     # peacock muslin hung over the near (room-side) rail: cloth sim over the arched rail and slats
     try:
         cols = [o for o in R.children if o.name.endswith('Crib arched rail -1') or ('Crib slat' in o.name and o.name.endswith('-1')) or o is msh]
-        mus = mat('peacock muslin gauze', PEACOCK, rough=0.85, bump=(90, 0.45)); mp_ = _P(mus)
+        mus = mat('peacock muslin gauze r12', '#3f8f92', rough=0.85, bump=(90, 0.45)); mp_ = _P(mus)
         if 'Sheen Weight' in mp_.inputs: mp_.inputs['Sheen Weight'].default_value = 0.2
         if 'Transmission Weight' in mp_.inputs: mp_.inputs['Transmission Weight'].default_value = 0.3
         mo, _ = cloth_drape('Crib peacock muslin', R, -0.34, 0.06, -0.58, -0.16, 1.13, cols, mus, res=0.010, frames=80, stiff=0.12)
@@ -1284,7 +1291,7 @@ def make_glider(loc, yaw):
         arms.append(loft(f'Glider arm {sx:+d}', rings, B, R))
         pts = prof(rn * 0.18, yf + 0.006); tube(f'Glider arm front piping {sx:+d}', pts + [pts[0]], 0.0042, B, R, m=8)
     # tight back, raked 15 deg, between the arms
-    Mb = Matrix.Translation((0, D / 2 - 0.13, zb + 0.13)) @ Matrix.Rotation(math.radians(-20), 4, 'X')
+    Mb = Matrix.Translation((0, D / 2 - 0.14, zb + 0.13)) @ Matrix.Rotation(math.radians(-14), 4, 'X')
     cushion('Glider tight back', W - 2 * aw + 0.03, 0.17, 0.66, B, R, M=Mb, r_plan=0.05, r_edge=0.07, bulge=0.012, crown=0.0,
             piping=B, pipe_where=('top',))
     # separate seat cushion: crushed 18 mm, self welts top and bottom
@@ -1733,7 +1740,7 @@ def make_drapes():
         else: tr.inputs['Color'].default_value = p_.inputs['Base Color'].default_value
         ms = nt.nodes.new('ShaderNodeMixShader'); ms.inputs['Fac'].default_value = 0.0    # opaque (review r9)
         nt.links.new(p_.outputs['BSDF'], ms.inputs[1]); nt.links.new(tr.outputs['BSDF'], ms.inputs[2]); nt.links.new(ms.outputs['Shader'], out.inputs['Surface'])
-    lining = mat('drape lining cotton', '#ece4d3', rough=0.9)        # opaque lining on the window side
+    lining = mat('drape lining cotton r12', '#ece4d2', rough=0.9)        # opaque lining on the window side
     floor = None
     bmf = bmesh.new(); bmesh.ops.create_grid(bmf, x_segments=1, y_segments=1, size=2.0)
     bmesh.ops.translate(bmf, vec=(rx, 1.5, FZ + 0.001), verts=bmf.verts); floor = obj_from_bm('Drape floor collider (temp)', bmf, None, None, smooth=False)
@@ -1777,9 +1784,9 @@ def make_drapes():
         if sum(pl.normal.x * pl.area for pl in me_.polygons) < 0:        # face normals toward the room (+x)
             bmn = bmesh.new(); bmn.from_mesh(me_); bmesh.ops.reverse_faces(bmn, faces=bmn.faces); bmn.to_mesh(me_); bmn.free()
         # lining: a separate layer stitched inside, 35 mm narrower than the face, 4 mm behind it, stopping above the hem
-        bml = bmesh.new(); bml.from_mesh(me_); yc_ = (y0 + y1) / 2; ksh = ((y1 - y0) - 0.035) / (y1 - y0)
+        bml = bmesh.new(); bml.from_mesh(me_); yc_ = (y0 + y1) / 2; ksh = ((y1 - y0) - 0.120) / (y1 - y0)
         for v in bml.verts:
-            n_ = v.normal.copy(); v.co.y = yc_ + (v.co.y - yc_) * ksh; v.co -= n_ * 0.004
+            n_ = v.normal.copy(); v.co.y = yc_ + (v.co.y - yc_) * ksh; v.co -= n_ * 0.007; v.co.x -= 0.004
         bmesh.ops.delete(bml, geom=[v for v in bml.verts if v.co.z < FZ + 0.085], context='VERTS')
         lo_ = obj_from_bm(f'Drape {k} lining', bml, lining, R); solidify_apply(lo_, 0.0012, 0.0)
         # weighted 100 mm double hem: the bottom band doubled on the room side
@@ -2068,9 +2075,20 @@ REVIEW_R11 = {
 }
 
 
+REVIEW_R12 = {
+    'bpy check': 'In the r11 build the lining object/material existed (Drape k lining, own cream material) but was only 56 mm narrower '
+                 'in total and followed every fold 4 mm behind, so it showed at the pulled-forward leading edge; the rug image held the '
+                 'new albedos (field ~#e9e1cf, borders #2f3c7a), the cool look is the daylight grade; the muslin had transmission 0.3, '
+                 'sheen capped 0.15 by tame_sheen.',
+    'fixes': 'Lining 120 mm narrower (60 mm each side), 7 mm behind the face plus 4 mm toward the wall, tint #ece4d2; muslin dusty '
+             'peacock #3f8f92; quilt in its own kantha patchwork cloth (saffron / indigo) with cream running stitch; glider back rake 14 '
+             'deg; every preview graded at 5000 K (one step for the room), ladder rows still logged.',
+}
+
+
 def write_json(path):
     roots = [n for n in LOG['created'] if bpy.data.objects.get(n) and bpy.data.objects[n].parent is None]
-    json.dump({**LOG, 'created_roots': roots, 'review_round1': REVIEW_NOTES, 'review_round2': REVIEW_R2, 'review_round5': REVIEW_R5, 'review_round7': REVIEW_R7, 'review_round8': REVIEW_R8, 'review_round9': REVIEW_R9, 'review_round10': REVIEW_R10, 'review_round11': REVIEW_R11}, open(path, 'w'), indent=1, ensure_ascii=False)
+    json.dump({**LOG, 'created_roots': roots, 'review_round1': REVIEW_NOTES, 'review_round2': REVIEW_R2, 'review_round5': REVIEW_R5, 'review_round7': REVIEW_R7, 'review_round8': REVIEW_R8, 'review_round9': REVIEW_R9, 'review_round10': REVIEW_R10, 'review_round11': REVIEW_R11, 'review_round12': REVIEW_R12}, open(path, 'w'), indent=1, ensure_ascii=False)
 
 
 if __name__ == '__main__':
