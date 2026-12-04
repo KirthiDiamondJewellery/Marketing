@@ -127,4 +127,4 @@ Your driftwood lantern hangs in the brick corner at the end of the sofa. It is f
 1. **O's art vs plain brick:** resolved. O round 4 moved the gallery north (nothing below y 1.30 on the brick), so the lantern hangs against plain brick. The mod still deletes nothing on O round 4.
 2. **Plant:** it is skipped while the 2.2 m sofa occupies the corner (accepted by the coordinator; the sofa end anchors the corner). No rubber plant and no petrol pot are added.
 3. **Skirting:** the brick/floor junction behind the sofa end is not in any preview frame. Skirting belongs to the skirting package.
-4. **Previews:** the renders set every interior light, and every plain emissive bulb, lens or LED, to about 2700 K for preview only (a stand-in for v8_lighting).
+4. **Previews:** the renders set every interior light, and every plain emissive bulb, lens or LED, to about 2700 K for preview only (a stand-in for v8_lighting). The global render grade is on: camera white balance 3500 K (STYLE.md @0db415c). All albedos are at their true colours, with no pre-compensation.

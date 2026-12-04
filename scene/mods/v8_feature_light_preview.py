@@ -1,8 +1,8 @@
 """Preview stills for v8_feature_light:  python3 v8_feature_light_preview.py in.blend outdir [spp] [scale%] [view ...]
-Cycles CPU, 1280x800, OIDN denoise, the blend's own colour management (Filmic, WB 6600).
+Cycles CPU, 1280x800, OIDN denoise, the blend's view transform (Filmic) with the global grade: camera white balance 3500 K.
 Preview-only light setup (not saved anywhere): every interior light is set to 2700 K blackbody and every plain emissive material
 to a ~2700 K colour, as v8_lighting does flat-wide.
-  evening: dusk (sun off, sky x0.04), interior lamps on, exposure +0.1
+  evening: dusk (sun off, sky x0.04), interior lamps on, exposure +0.45
   day:     daylight exactly as in the blend; the lantern and the other lamps are on."""
 import bpy, sys, os, math
 from mathutils import Vector
@@ -11,7 +11,7 @@ a = sys.argv[sys.argv.index('--') + 1:] if '--' in sys.argv else sys.argv[1:]
 blend, out = a[0], a[1]; spp = int(a[2]) if len(a) > 2 else 96; pct = int(a[3]) if len(a) > 3 else 100; want = a[4:]
 os.makedirs(out, exist_ok=True); bpy.ops.wm.open_mainfile(filepath=os.path.abspath(blend)); sc = bpy.context.scene
 EYE = 1.5
-EV_EXP = 0.1
+EV_EXP = 0.45
 V = {   # name: (camera xyz, look-at xy, lens mm, shift_y, mood). Level cameras (straight verticals), framing by lens shift.
     '01_hero':    ((0.60, 1.85, 1.60), (5.58, 1.41), 24, 0.03, 'evening'),   # ESE into the brick corner from the dining edge
     '02_day':     ((0.60, 1.85, 1.60), (5.58, 1.41), 24, 0.03, 'day'),
@@ -45,6 +45,9 @@ for m in bpy.data.materials:
         elif n.type == 'BSDF_PRINCIPLED' and not n.inputs['Emission Color'].is_linked and n.inputs['Emission Strength'].default_value > 0:
             n.inputs['Emission Color'].default_value = WARM
 bg = next((n for n in sc.world.node_tree.nodes if n.type == 'BACKGROUND'), None); bg_s = bg.inputs['Strength'].default_value if bg else 1.0
+# global render grade (STYLE.md @0db415c): camera white balance 3500 K on every preview; lamps stay 2700 K, albedos at true colour
+sc.view_settings.use_white_balance = True
+sc.view_settings.white_balance_temperature = 3500
 exp0 = sc.view_settings.exposure
 cam = bpy.data.objects.new('v8fl_preview_cam', bpy.data.cameras.new('v8fl_preview_cam')); sc.collection.objects.link(cam); sc.camera = cam
 cam.data.sensor_width = 36; cam.data.sensor_fit = 'HORIZONTAL'; cam.data.clip_start = 0.05
