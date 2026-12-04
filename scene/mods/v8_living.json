@@ -55,6 +55,10 @@
    "why": "stray banana-leaf print hanging alone by the curtain (review r3); plain brick behind the lantern (coordinator)"
   },
   {
+   "name": "fancy_picture_frame_02.003",
+   "why": "rococo gesso frame read European (review r7): hidden, replaced by a flat Indian frame"
+  },
+  {
    "name": "Living – gallery ornate_mirror_01",
    "why": "thin dark frame read weak and milky (review r2): replaced by an arched antique mirror in a 60 mm antique-brass frame"
   }
@@ -183,6 +187,7 @@
   "v8_living Sofa_upholstery",
   "v8_living Antique sandook (carved teak chest)",
   "v8_living Antique sandook_brass",
+  "v8_living Antique sandook_iron",
   "v8_living Antique sandook_teak",
   "v8_living Lounge chair (teak + cane)",
   "v8_living Lounge chair (teak + cane)_cane",
@@ -214,9 +219,12 @@
   "old sofa Living – Sofa #12 bounds [3.53, 0.4, 0.0]..[4.46, 2.73, 0.88]",
   "sofa: 590 arm pieces slimmed x0.74; overall length 2.204 m",
   "sofa plinth 2.127 x 0.908 x 0.070 m, 45 mm inside the outer upholstery faces, ebonised teak #3a2414; arm lower edge radius 40 mm",
+  "throw (r8): hand-modelled folded throw on the +X arm; arm inner/outer x 0.908/1.101, crown z 0.636, front edge y -0.425, front face y -0.497, seat z 0.457; corner flap peak 0.26 m past the inner face at y -0.27; fringe hangs 0.30 m below the arm front; 1207 verts nudged for clearance; nearest cushion 2 mm",
+  "drum pouf: 473 verts in 4 base creases; madder velvet v3 true albedo #7e2818, sheen 0.9 tint 0.5, roughness 0.65, pile normal 0.2",
   "living slider panes: object-level thin-glass copy (IOR 1.2 mixed 0.85 with transparent, 2 slots): reflections of the lights fall to a faint ghost",
-  "glossy visibility off for ['Foyer – Light', 'Lamp 1', 'Living – Light', 'Foyer – Pendant lamp #10 bulb', 'Kitchen – globe pendant bulb', 'Kitchen – globe pendant bulb.001', 'Kitchen – globe pendant canopy', 'Kitchen – globe pendant canopy.001', 'Kitchen – globe pendant gallery', 'Kitchen – globe pendant gallery.001', 'Kitchen – globe pendant globe', 'Kitchen – globe pendant globe.001', 'Kitchen – globe pendant rod', 'Kitchen – globe pendant rod.001', 'Living – Ceiling pendant dome'] (they showed as moons in the living slider glass / mirror)",
+  "glossy visibility off for ['Foyer – Light', 'Lamp 1', 'Living – Light', 'Lamp 0', 'Lamp 4', 'Lamp 5', 'Lamp 6', 'Lamp 9', 'Lamp 10', 'Kitchen – beam spot 0 lamp', 'Kitchen – beam spot 1 lamp', 'Kitchen – beam spot 2 lamp', 'Kitchen – beam spot 3 lamp', 'Living – beam downlight N E lamp', 'Living – beam downlight N W lamp', 'Living – beam downlight S E lamp', 'Living – beam downlight S W lamp', 'Dining – Pendant lamp #38 bulb', 'Dining – Pendant lamp #39 bulb', 'Dining – Pendant lamp #40 bulb', 'Foyer – Pendant lamp #10 bulb', 'Foyer – Table lamp #3 bulb', 'Kitchen – beam spot 0', 'Kitchen – beam spot 1', 'Kitchen – beam spot 2', 'Kitchen – beam spot 3', 'Kitchen – globe pendant bulb', 'Kitchen – globe pendant bulb.001', 'Kitchen – globe pendant canopy', 'Kitchen – globe pendant canopy.001', 'Kitchen – globe pendant gallery', 'Kitchen – globe pendant gallery.001', 'Kitchen – globe pendant globe', 'Kitchen – globe pendant globe.001', 'Kitchen – globe pendant rod', 'Kitchen – globe pendant rod.001', 'Living – beam downlight N E', 'Living – beam downlight N W', 'Living – beam downlight S E', 'Living – beam downlight S W', 'Living – Ceiling pendant dome'] (they showed as moons in the living slider glass / mirror)",
   "kitchen opal globe (reflected in the living mirror) warmed to 2700 K emission and dimmed 40 % via an object-level copy (2 slots)",
+  "Pichwai re-framed: flat old-teak moulding 82 mm with rosette border + 12 mm antique-gilt slip, 34 mm deep, 7 mm off the brick",
   "COLOUR (client: colour and clash of colours): hero colours rust #a4462a, peacock teal #0f6f74, mustard #d6a31c on the warm base (cream sofa, brick, teak, brass). Rust: kantha cushion, velvet drum pouf, kalamkari madder, rug border, lumbar ink. Teal: dabu cushion, throw, round velvet pouf, rug band. Mustard: lumbar, throw stripes, rug pin-stripe, block-print panel, kalamkari ochre.",
   "PRINTS: the sofa and both poufs are solid velvet. The living room's one patterned hero is the ikat lumbar on v8_cane's barrel lounge chairs (coordinator decision). Accents: 55 cm rust kantha (geometric quilting ridges + raised running stitch), 50 cm teal dabu buti with resist crackle, 35x55 mustard bagru sprig lumbar, teal handloom throw; kalamkari tree of life on the wall.",
   "COORDINATION v8_feature_light (applied after this package): floor lamp removed, the chair corner keeps only table lamp #20; no plant, art or sconce south of y 1.18 on the brick; nothing above 1.5 m in the lantern corner.",
@@ -254,16 +262,16 @@
   },
   "Living – gallery fancy_picture_frame_02": {
    "x": [
-    4.41,
+    4.419,
     4.46
    ],
    "y": [
-    1.495,
-    2.253
+    1.565,
+    2.179
    ],
    "z": [
-    1.12,
-    2.005
+    1.195,
+    1.933
    ]
   },
   "v8_living Arched antique mirror": {
@@ -277,7 +285,7 @@
    ],
    "z": [
     1.12,
-    2.005
+    1.933
    ]
   }
  },
