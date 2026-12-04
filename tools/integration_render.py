@@ -119,7 +119,7 @@ WARM_RB = 4.0       # neutrals count as warm when the median R-B of bright neutr
 DIM_LUMA = 105.0    # mean display luma (0-255) under which a 5000 K view gets +0.25 EV (+0.5 under DIM_LUMA - 25)
 
 
-def probe_wb2(sc, tmp, room='', spp=16, res=(320, 200)):
+def probe_wb2(sc, tmp, room='', spp=16, res=(320, 200), cam=None, dg=None):
     """RENDER GRADE (coordinator 18:49, helper T's classify2 test): render one small denoised probe, grade it at 3500 K (3000 K for the
     lamp-lit sage kitchens) and at 5000 K, and judge the median R-B of bright low-saturation pixels: neutrals still warm at the lamp
     WB -> keep it; else 5000 K (+0.25 / +0.5 EV if dim). Daylit skylight share turns neutrals blue at 3500 K even when lamps carry more energy."""
@@ -136,15 +136,40 @@ def probe_wb2(sc, tmp, room='', spp=16, res=(320, 200)):
     finally:
         r.resolution_x, r.resolution_y, c.samples, r.filepath, vs.white_balance_temperature, vs.exposure = keep
     rb_l, luma_l = out[lamp_wb]; rb_d, luma_d = out[5000.0]
+    teal = material_fraction(sc, cam, dg, TEAL_KEYS) if cam is not None else 0.0
+    rule = 'neutral R-B'
     if rb_l >= WARM_RB: wb, ev = lamp_wb, 0.0
     else:
         wb = 5000.0; ev = 0.5 if luma_d < DIM_LUMA - 25 else 0.25 if luma_d < DIM_LUMA else 0.0
-    return dict(wb=wb, ev=ev, test='neutral R-B', rb_at_lamp_wb=round(rb_l, 1), lamp_wb=lamp_wb, rb_at_5000=round(rb_d, 1), luma_5000=round(luma_d, 1))
+    if wb == 5000.0 and teal > 0.15:          # STYLE 5ca94fa: 5000 K turns the peacock-teal limewash forest green
+        wb = 3500.0; ev = 0.5 if luma_l < DIM_LUMA - 25 else 0.25 if luma_l < DIM_LUMA else 0.0; rule = 'teal wall > 15 % of frame -> 3500 K'
+    return dict(wb=wb, ev=ev, test=rule, rb_at_lamp_wb=round(rb_l, 1), lamp_wb=lamp_wb, rb_at_5000=round(rb_d, 1), luma_5000=round(luma_d, 1),
+                teal_fraction=round(teal, 3))
+
+
+TEAL_KEYS = ('peacock-teal', 'peacock teal')       # v8_diningwall option B limewash (dining run + family west wall)
+TEAL_HUE = (165.0, 185.0)
+
+
+def material_fraction(sc, cam, dg, keys, nx=64, ny=40):
+    """share of the frame whose first hit uses a material named with any of keys (ray cast through the camera frame)"""
+    frame = cam.data.view_frame(scene=sc); mw = cam.matrix_world; o = mw.translation
+    tr, br, bl, tl = [mw @ v for v in frame]; n = k = 0
+    for j in range(ny):
+        for i in range(nx):
+            p = tl + (tr - tl) * ((i + 0.5) / nx) + (bl - tl) * ((j + 0.5) / ny); n += 1
+            ok, loc, nrm, fi, ob, _ = sc.ray_cast(dg, o, (p - o).normalized())
+            if not ok or ob is None or ob.type != 'MESH' or not ob.material_slots: continue
+            ev = ob.evaluated_get(dg).data
+            mi = ev.polygons[fi].material_index if fi < len(ev.polygons) else 0
+            m = ob.material_slots[min(mi, len(ob.material_slots) - 1)].material
+            if m is not None and any(t in m.name.lower() for t in keys): k += 1
+    return k / max(n, 1)
 
 
 def watchlist(build_log):
     """materials whose colour the integration changed (global retunes), with their target albedo"""
-    W = {}
+    W = {'v8_diningwall peacock-teal limewash': 'hue 165-185'}
     try: G = json.load(open(build_log)).get('global', {})
     except Exception: return W
     if G.get('door_teak_retune', {}).get('after'): W['Door teak'] = G['door_teak_retune'].get('target')
@@ -168,16 +193,21 @@ def sample_materials(sc, cam, dg, path, W, nx=96, ny=60):
             p = tl + (tr - tl) * u + (bl - tl) * v
             ok, loc, nrm, fi, ob, _ = sc.ray_cast(dg, o, (p - o).normalized())
             if not ok or ob is None or ob.type != 'MESH' or not ob.material_slots: continue
-            try: mi = ob.data.polygons[fi].material_index if fi < len(ob.data.polygons) else 0
-            except Exception: mi = 0
+            ev_ = ob.evaluated_get(dg).data                       # ray_cast face index refers to the EVALUATED mesh (modifiers)
+            mi = ev_.polygons[fi].material_index if fi < len(ev_.polygons) else 0
             m = ob.material_slots[min(mi, len(ob.material_slots) - 1)].material
             if m is None or m.name not in W: continue
             hits.setdefault(m.name, []).append(px[min(w - 1, int(u * w)), min(h - 1, int(v * h))])
     out = {}
     for n, cols in hits.items():
         if len(cols) < 3: continue
-        med = [sorted(c[k] for c in cols)[len(cols) // 2] for k in range(3)]
-        out[n] = dict(target_albedo=W[n], sampled_render='#%02x%02x%02x' % tuple(med), pixels=len(cols))
+        lum = sorted(0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2] for c in cols); cut = lum[len(lum) // 2]
+        lit = [c for c in cols if 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2] >= cut] or cols      # lit half (coordinator: sample lit areas)
+        med = [sorted(c[k] for c in lit)[len(lit) // 2] for k in range(3)]
+        import colorsys
+        hue = round(colorsys.rgb_to_hsv(*(v / 255 for v in med))[0] * 360, 1)
+        out[n] = dict(target_albedo=W[n], sampled_render='#%02x%02x%02x' % tuple(med), hue_deg=hue, pixels=len(cols))
+        if any(t in n.lower() for t in TEAL_KEYS): out[n]['teal_hue_ok'] = TEAL_HUE[0] <= hue <= TEAL_HUE[1]
     return out
 
 
@@ -211,7 +241,7 @@ def main():
         cam.location = p; cam.rotation_euler = Euler((math.pi / 2, 0, yaw - math.pi / 2))
         if os.path.exists(os.path.join(a.out, '%02d_%s.jpg' % (i, name.lower().replace(' & ', '_').replace(' / ', '_').replace("'", '').replace(' ', '_')))) and not a.force:
             print(f'[render] {name}: exists, skipped', flush=True); continue
-        if a.grade == 'auto': g = probe_wb2(sc, tempfile.gettempdir(), room=name)
+        if a.grade == 'auto': g = probe_wb2(sc, tempfile.gettempdir(), room=name, cam=cam, dg=dg)
         elif a.grade == 'energy': g = probe_wb(sc, tempfile.gettempdir(), room=name)
         else: g = dict(wb=float(a.grade), ev=0.0)
         sc.view_settings.white_balance_temperature = g['wb']; sc.view_settings.exposure = ev0 + g['ev']
@@ -226,11 +256,11 @@ def main():
         except Exception as e: meta[fn]['samples_error'] = repr(e)
         print(f'[render] {fn} {meta[fn]}', flush=True)
         json.dump(meta, open(os.path.join(a.out, 'views.json'), 'w'), indent=1)
-        rows = [(m, d['target_albedo'], d['sampled_render'], f, '%d K %+.1f EV' % (v['wb'], v.get('grade', {}).get('ev', 0)), d['pixels']) for f, v in sorted(meta.items()) for m, d in v.get('samples', {}).items()]
+        rows = [(m, d['target_albedo'], d['sampled_render'], d.get('hue_deg', ''), f, '%d K %+.2f EV (%s)' % (v['wb'], v.get('grade', {}).get('ev', 0), v.get('grade', {}).get('test', '')), d['pixels']) for f, v in sorted(meta.items()) for m, d in v.get('samples', {}).items()]
         with open(os.path.join(a.out, 'SAMPLES.md'), 'w') as fh:
             fh.write('# Integration colour changes: target albedo -> sampled render (median sRGB of the pixels showing that material, 3500 K grade)\n\n'
-                     '| material | target albedo | sampled render | view | camera WB | pixels |\n|---|---|---|---|---|---|\n')
-            for r_ in rows: fh.write('| %s | %s | %s | %s | %s | %d |\n' % r_)
+                     'Sampled = median of the LIT half of the pixels showing that material (ray-cast grid). Teal limewash must sit at hue 165-185.\n\n| material | target | sampled render | hue | view | camera WB (rule) | pixels |\n|---|---|---|---|---|---|---|\n')
+            for r_ in rows: fh.write('| %s | %s | %s | %s | %s | %s | %d |\n' % r_)
 
 
 if __name__ == '__main__':
