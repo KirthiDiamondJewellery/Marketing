@@ -3,11 +3,12 @@ from mathutils import Vector
 args = sys.argv[sys.argv.index('--')+1:] if '--' in sys.argv else sys.argv[1:]
 blend, outdir = args[0], args[1]; only = args[2].split(',') if len(args) > 2 else None
 spp = int(os.environ.get('SPP', '64'))
-CAMS = {   # name: (position, look-at xy, lens mm, shift_y) -- level cameras, verticals straight
- 'a_from_family':   ((-1.65, -1.15, 1.50), (-5.0, -1.15), 24, 0.045),
- 'b_oblique':       ((-3.60, -1.84, 1.50), (-5.25, -0.95), 24, 0.03),
- 'c_linen_ajar':    ((-3.65, -1.85, 1.40), (-5.00, -1.00), 26, -0.34),
- 'd_library_up':    ((-3.62, -0.52, 1.55), (-5.20, -1.40), 24, 0.27),
+CAMS = {   # name: (position, look-at xy, lens mm, shift_y, shift_x) -- level cameras, verticals straight
+ 'a_from_family':   ((-1.75, -1.15, 1.40), (-5.0, -1.15), 24, 0.005, -0.20),
+ 'b_oblique':       ((-3.60, -1.84, 1.50), (-5.25, -0.95), 24, 0.03, 0.0),
+ 'c_linen_ajar':    ((-3.65, -1.85, 1.40), (-5.00, -1.00), 26, -0.34, 0.0),
+ 'd_library_up':    ((-3.62, -0.52, 1.55), (-5.20, -1.40), 24, 0.27, 0.0),
+ 'e_low':           ((-3.66, -0.92, 1.00), (-4.95, -1.92), 26, -0.30, 0.0),
 }
 bpy.ops.wm.open_mainfile(filepath=blend)
 sc = bpy.context.scene; r = sc.render
@@ -22,9 +23,9 @@ print('view', sc.view_settings.view_transform, sc.view_settings.look, sc.view_se
 os.makedirs(outdir, exist_ok=True)
 cd = bpy.data.cameras.new('qcam'); co = bpy.data.objects.new('qcam', cd); sc.collection.objects.link(co)
 cd.sensor_width = 36; cd.clip_start = 0.05
-for n, (p, t, lens, sh) in CAMS.items():
+for n, (p, t, lens, sh, shx) in CAMS.items():
     if only and n not in only: continue
     co.location = p; dx, dy = t[0] - p[0], t[1] - p[1]
-    co.rotation_euler = (math.pi / 2, 0, math.atan2(-dx, dy)); cd.lens = lens; cd.shift_x = 0; cd.shift_y = sh
+    co.rotation_euler = (math.pi / 2, 0, math.atan2(-dx, dy)); cd.lens = lens; cd.shift_x = shx; cd.shift_y = sh
     sc.camera = co; r.filepath = os.path.join(outdir, n + '.jpg'); t0 = time.time()
     bpy.ops.render.render(write_still=True); print('rendered', n, round(time.time() - t0), 's', flush=True)

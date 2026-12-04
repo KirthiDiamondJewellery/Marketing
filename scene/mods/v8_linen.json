@@ -29,9 +29,9 @@
    "to": [
     -4.269,
     -1.143,
-    2.758
+    2.753
    ],
-   "note": "into the new semi-flush, 2700 K"
+   "note": "into the new semi-flush, 2700 K, energy 30 -> 18 W"
   },
   {
    "name": "Lamp 17",
@@ -41,9 +41,9 @@
     1.89
    ],
    "to": [
-    -3.7,
-    -0.642,
-    1.849
+    -3.687,
+    -0.505,
+    1.985
    ],
    "note": "into the new library arm, 2700 K"
   }
@@ -63,20 +63,20 @@
   "v8_linen Linen library (root)",
   "v8_linen books",
   "v8_linen carcass",
-  "v8_linen cupboard puck shelf",
-  "v8_linen cupboard puck top",
+  "v8_linen cupboard puck M shelf",
+  "v8_linen cupboard puck M top",
+  "v8_linen cupboard puck N top",
   "v8_linen cupboard pucks",
   "v8_linen door M",
-  "v8_linen door N",
   "v8_linen door S",
   "v8_linen folded linens",
   "v8_linen hinges M",
-  "v8_linen hinges N",
   "v8_linen hinges S",
   "v8_linen library arm sconce",
   "v8_linen library ladder",
   "v8_linen library rail",
   "v8_linen passage semi-flush",
+  "v8_linen passage skirting",
   "v8_linen shelf LED 0-0",
   "v8_linen shelf LED 0-1",
   "v8_linen shelf LED 0-2",
@@ -118,18 +118,23 @@
  "ladder_lean_deg": 8.0,
  "walkway_m": 1.01,
  "ladder_y": [
-  -0.892,
-  -0.458
+  -0.847,
+  -0.413
  ],
+ "sconce": {
+  "x": -3.647,
+  "z": 2.02,
+  "plate_to_architrave_m": 0.1
+ },
  "check": {
   "intersections": [],
   "floating": [],
   "supports": {
-   "v8_linen carcass": 138,
-   "v8_linen folded linens": 16,
-   "v8_linen books": 9,
-   "Floor Passage & Linen": 2
+   "v8_linen carcass": 116,
+   "v8_linen folded linens": 30,
+   "v8_linen books": 11,
+   "Floor Passage & Linen": 6
   },
-  "placed_items": 165
+  "placed_items": 163
  }
 }
