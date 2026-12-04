@@ -542,23 +542,36 @@ def targeted(S):
             if abs(dx) > 0.003 or abs(dy) > 0.003: S.move(pl, Vector((dx, dy, 0)), 'placed on the window-wall side of the corner, 4 cm off the wall, 8 cm clear of the curtains')
     # 4. Family lounge plant wedged between the TV unit, the brick return and the lounge chair: removed, the corner stays calm
     if I('Family Lounge – Plant #137'): _remove(S, 'Family Lounge – Plant #137', 'wedged between TV unit #125, the brick return and the lounge chair (review: leave the corner empty)')
-    # 5. Living pouf tight against the lounge chair: nearest spot on the rug 12 cm clear of the chair and 5 cm clear of everything else
-    pf, ch, rg = I('Living – Pouf #24'), I('Living – Armchair #13'), I('Living – Rug #11')
-    if pf and ch and rg and _xy_clear(pf, ch) < 0.115:
-        others = [o for o in S.items if o is not pf and o.kind != 'soft' and not o.flat and _aabb_hit(o, pf, 0.8) and o.mn[2] < 0.5]
-        best = None
-        cands = sorted(((dx, dy) for dx in np.arange(-0.4, 0.401, 0.02) for dy in np.arange(-0.4, 0.401, 0.02)), key=lambda t: np.hypot(*t))
-        for dx, dy in cands:
-            d = np.array([dx, dy, 0.0]); mn, mx = pf.mn + d, pf.mx + d
-            if mn[0] < rg.mn[0] + 0.15 or mn[1] < rg.mn[1] + 0.15 or mx[0] > rg.mx[0] - 0.15 or mx[1] > rg.mx[1] - 0.15: continue
-            pf.v = pf.v + d
-            ok = _xy_clear(pf, ch) >= 0.12 and all(_xy_clear(pf, o) >= 0.05 for o in others if o is not ch)
-            pf.v = pf.v - d
-            if ok: best = (np.hypot(dx, dy), d); break
-        if best is not None:
-            S.move(pf, Vector(best[1]), 'moved 12 cm clear of the lounge chair, onto the rug')
-        else:
-            S.rec(pf, action='no spot 12 cm clear of the lounge chair found on the rug, log only')
+    # 5. Living pouf tight against the lounge chair: best spot on the rug 12-16 cm clear of the chair (toward the coffee table / rug centre),
+    #    then the twin pouf #23 is eased off it so the pair sits 15 cm apart (it stays on the rug, 10 cm+ off the sofa and tables).
+    pf, ch, rg, p2 = I('Living – Pouf #24'), I('Living – Armchair #13'), I('Living – Rug #11'), I('Living – Pouf #23')
+    if pf and ch and rg:
+        others = [o for o in S.items if o is not pf and o is not ch and o.kind != 'soft' and not o.flat and _aabb_hit(o, pf, 1.2) and o.mn[2] < 0.5]
+        fixed = [o for o in others if o is not p2]
+        good = lambda: 0.115 <= _xy_clear(pf, ch) <= 0.165 and all(_xy_clear(pf, o) >= 0.10 for o in fixed)
+        if not good():
+            best = None
+            for dx in np.arange(-0.6, 0.601, 0.04):
+                for dy in np.arange(-0.6, 0.601, 0.04):
+                    d = np.array([dx, dy, 0.0]); mn, mx = pf.mn + d, pf.mx + d
+                    if mn[0] < rg.mn[0] + 0.1 or mn[1] < rg.mn[1] + 0.1 or mx[0] > rg.mx[0] - 0.1 or mx[1] > rg.mx[1] - 0.1: continue
+                    pf.v = pf.v + d; c = _xy_clear(pf, ch); oc = min([_xy_clear(pf, o) for o in others] + [9.0]); fc = min([_xy_clear(pf, o) for o in fixed] + [9.0]); pf.v = pf.v - d
+                    if 0.12 <= c <= 0.16 and fc >= 0.10:
+                        key = (round(oc, 2), -np.hypot(dx, dy))
+                        if best is None or key > best[0]: best = (key, d)
+            if best is not None: S.move(pf, Vector(best[1]), 'moved 12-16 cm clear of the lounge chair, toward the coffee table, on the rug')
+            else: S.rec(pf, action='no spot 12-16 cm clear of the lounge chair found on the rug, log only')
+        if p2:
+            gap = _xy_clear(pf, p2)
+            if gap < 0.145:
+                c1 = (pf.mn + pf.mx) / 2; c2 = (p2.mn + p2.mx) / 2; u = (c2 - c1)[:2]; u = u / (np.linalg.norm(u) + 1e-9)
+                d = np.array([u[0], u[1], 0.0]) * (0.15 - gap + 0.005)
+                p2.v = p2.v + d
+                ok = (p2.mn[0] >= rg.mn[0] + 0.08 and p2.mx[0] <= rg.mx[0] - 0.08 and p2.mn[1] >= rg.mn[1] + 0.08 and p2.mx[1] <= rg.mx[1] - 0.08
+                      and all(_xy_clear(p2, o) >= 0.10 for o in S.items if o not in (p2, pf) and o.kind != 'soft' and not o.flat and _aabb_hit(o, p2, 0.5) and o.mn[2] < 0.5))
+                p2.v = p2.v - d
+                if ok: S.move(p2, Vector(d), f'eased off Pouf #24 so the pair sits 15 cm apart (was {gap * 100:.1f} cm)')
+                else: S.rec(p2, action=f'Pouf #24 only {gap * 100:.1f} cm away, no room to ease off (log only)')
 
 def apply(log=print, report_path=None):
     global LOG; LOG = log

@@ -4,6 +4,7 @@
  "moved": [
   "Living \u2013 Pouf #24",
   "Master Bedroom \u2013 Plant #122",
+  "Living \u2013 Pouf #23",
   "Maid's Room \u2013 Bed #61",
   "Bedroom 1 \u2013 Nightstand #78",
   "Bedroom 1 \u2013 Nightstand #78 lamp",
@@ -66,7 +67,6 @@
   "Deck & Terrace Garden \u2013 Urli #158",
   "Family Lounge \u2013 Pouf #134",
   "Dining \u2013 Bench #32",
-  "Living \u2013 Pouf #23",
   "Living \u2013 Round table #16",
   "Living \u2013 Urli #17",
   "Dining \u2013 Rug #27",
@@ -90,18 +90,18 @@
    "class": "free-standing",
    "actions": [
     {
-     "action": "moved 12 cm clear of the lounge chair, onto the rug",
+     "action": "moved 12-16 cm clear of the lounge chair, toward the coffee table, on the rug",
      "dx": 0.36,
-     "dy": -0.32,
+     "dy": -0.36,
      "dz": 0.0,
-     "dist": 0.4817
+     "dist": 0.5091
     },
     {
      "action": "seated 1.5 mm into the pile of Living \u2013 Rug #11 (was 0.6 cm deep)",
      "dx": 0.0,
      "dy": 0.0,
-     "dz": 0.0042,
-     "dist": 0.0042
+     "dz": 0.0041,
+     "dist": 0.0041
     }
    ],
    "support": "Floor Living",
@@ -109,10 +109,10 @@
    "sink": -0.0,
    "moved": [
     0.36,
-    -0.32,
-    0.0042
+    -0.36,
+    0.0041
    ],
-   "dist": 0.4817
+   "dist": 0.5091
   },
   {
    "name": "Master Bedroom \u2013 Plant #122",
@@ -139,6 +139,36 @@
     0.0
    ],
    "dist": 0.2232
+  },
+  {
+   "name": "Living \u2013 Pouf #23",
+   "kind": "movable",
+   "class": "free-standing",
+   "actions": [
+    {
+     "action": "eased off Pouf #24 so the pair sits 15 cm apart (was 8.9 cm)",
+     "dx": 0.0571,
+     "dy": 0.0338,
+     "dz": 0.0,
+     "dist": 0.0664
+    },
+    {
+     "action": "seated 1.5 mm into the pile of Living \u2013 Rug #11 (was 0.5 cm deep)",
+     "dx": 0.0,
+     "dy": 0.0,
+     "dz": 0.0033,
+     "dist": 0.0033
+    }
+   ],
+   "support": "Floor Living",
+   "gap": 0.0,
+   "sink": -0.0,
+   "moved": [
+    0.0571,
+    0.0338,
+    0.0033
+   ],
+   "dist": 0.0664
   },
   {
    "name": "Maid's Room \u2013 Bed #61",
@@ -1659,29 +1689,6 @@
     0.0048
    ],
    "dist": 0.0048
-  },
-  {
-   "name": "Living \u2013 Pouf #23",
-   "kind": "movable",
-   "class": "free-standing",
-   "actions": [
-    {
-     "action": "seated 1.5 mm into the pile of Living \u2013 Rug #11 (was 0.5 cm deep)",
-     "dx": 0.0,
-     "dy": 0.0,
-     "dz": 0.0036,
-     "dist": 0.0036
-    }
-   ],
-   "support": "Floor Living",
-   "gap": 0.0,
-   "sink": -0.0,
-   "moved": [
-    0.0,
-    0.0,
-    0.0036
-   ],
-   "dist": 0.0036
   },
   {
    "name": "Living \u2013 Round table #16",
