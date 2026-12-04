@@ -100,7 +100,7 @@ def m_velvet():
     L = nt.links.new; ob = decor._uvw(nt)
     crush = _noise(nt, ob, 6.0, 4.0, 0.62, 0.9, stretch=(1.0, 3.0, 1.0)); pile = _noise(nt, ob, 40.0, 3.0, 0.6, 0.5, stretch=(1.0, 6.0, 1.0)); fine = _noise(nt, ob, 220.0, 2.0)
     face = _N(nt, 'LayerWeight'); face.inputs['Blend'].default_value = 0.40
-    base = _ramp(nt, crush, [(0.25, col('#3a6438')), (0.55, col('#3d6a3c')), (0.85, col('#447242'))])     # warm emerald (~h134 albedo, R >= 0x2b): lit pile renders h150-163 under the lamp grade     # yellow-green end of emerald (~h148), 5-8 % red: dusty, not electric
+    base = _ramp(nt, crush, [(0.25, col('#2b6036')), (0.55, col('#2e663a')), (0.85, col('#356e40'))])     # r12 test with R ~0.05 linear went olive (h137-147) in lamp-lit views: kept at the r10 values     # warm emerald (~h134 albedo, R >= 0x2b): lit pile renders h150-163 under the lamp grade     # yellow-green end of emerald (~h148), 5-8 % red: dusty, not electric
     base = _mixc(nt, _math(nt, 'MULTIPLY', pile, 0.25), base, col('#244e2e'))
     c = base     # no facing tint (no rim on the arms/sides)
     L(c, p.inputs['Base Color'])
