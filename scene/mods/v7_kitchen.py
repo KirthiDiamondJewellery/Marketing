@@ -545,15 +545,17 @@ def restyle_utility_door(casing=True):
     leaf (same envelope, 110 mm stiles, 8 mm proud frame both faces) so whatever later moves / re-swings the leaf object carries it; the lever
     roses are spread to sit on the new frame. casing=True adds an 80 x 20 mm teak casing on the wet-kitchen face (v7 opening only: the moved
     v8 opening has a 36 mm nib to the sink apron, so v8 keeps a flush teak lining instead). Idempotent. -> the teak material"""
-    teak = m_old_teak(); ab = m_antique_brass(); d = bpy.data.objects.get(UDOOR)
+    teak = m_old_teak(); ab = m_antique_brass()
+    d = bpy.data.objects.get(UDOOR) or bpy.data.objects.get('v8_wallfix ' + UDOOR)       # v8_wallfix (run first) renames the door
     if not d: LOG('v7: WARNING utility door missing'); return teak
+    un = d.name
     for q in C.family(d):
         if q.type != 'MESH': continue
         for sl in q.material_slots:
             m0 = sl.material
             if m0 and m0.name in ('Door teak', 'Brass door hardware'):
                 sl.link = 'OBJECT'; sl.material = teak if m0.name == 'Door teak' else ab
-    lf = bpy.data.objects.get(UDOOR + ' leaf')
+    lf = bpy.data.objects.get(un + ' leaf')
     if lf and not lf.get('v8_shaker'):
         lo, hi = C.bounds([lf]); sz = hi - lo; ax = 0 if sz.x > sz.y else 1                 # leaf width along x (open) or y (closed)
         c = (lo + hi) / 2; t = min(sz.x, sz.y); w = max(sz.x, sz.y); z0, z1 = lo.z, hi.z; st = 0.11
@@ -569,13 +571,13 @@ def restyle_utility_door(casing=True):
         me = bpy.data.meshes.new(UDOOR + ' shaker leaf'); bm.to_mesh(me); bm.free()
         for pl in me.polygons: pl.use_smooth = False
         me.materials.append(teak); lf.data = me; lf['v8_shaker'] = 1
-        hd = bpy.data.objects.get(UDOOR + ' handle')
+        hd = bpy.data.objects.get(un + ' handle')
         if hd:                                                       # spread the lever pair by 2 x 8 mm onto the new frame
             hs = C.bounds([hd]); hw_ = (hs[1] - hs[0])[1 - ax]; f = (hw_ + 0.016) / hw_
             if ax == 0: hd.scale.y *= f
             else: hd.scale.x *= f
     if casing and not bpy.data.objects.get('Utility door – teak casing'):
-        li = bpy.data.objects.get(UDOOR + ' lining'); cx = WX0 + 0.010
+        li = bpy.data.objects.get(un + ' lining'); cx = WX0 + 0.010
         if li: lo_, hi_ = C.bounds([li]); y0_, y1_ = lo_.y, hi_.y
         else: y0_, y1_ = UD_Y0, UD_Y1
         UD = (y0_, y1_)
