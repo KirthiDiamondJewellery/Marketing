@@ -1136,9 +1136,20 @@ def no_cane_r4():
         b = pd.get('bulb'); lt = get(f'{room} – Light')
         if lt and b is not None: lt.matrix_world = Matrix.Translation(top + Vector(b)); upd()
         created(pd, f'{style} pendant in Antique brass (drop 0.65 m), the room light moved to its bulb')
-    for n in ('West Balcony – Chair #186', 'West Balcony – Chair #187', 'West Balcony – Chair #188', 'West Balcony – Chair #189', 'Master Balcony – Chair #215'):
-        o = get(n); wm = bpy.data.materials.get('seat_wood_5a3620')
-        if o and wm: swap_mat(o, 'seat_cane', wm, 'STYLE: no cane - solid walnut back panel')
+    # West Balcony chairs #186-189 are owned by helper V (v8_cane, runs after this package) - not touched here
+    o = get('Master Balcony – Chair #215'); tk = _old_teak()
+    if o:
+        for src in ('seat_cane', 'seat_wood_5a3620'):
+            swap_mat(o, src, tk, 'STYLE: no cane; frame in the same oiled old teak as helper V\'s West Balcony chairs (#7A4F2C, oiled satin)')
+
+
+def _old_teak():
+    m = bpy.data.materials.get(P + 'old teak oiled')
+    if m: return m
+    m = bpy.data.materials.new(P + 'old teak oiled'); m.use_nodes = True
+    pr = next(n for n in m.node_tree.nodes if n.type == 'BSDF_PRINCIPLED')
+    pr.inputs['Base Color'].default_value = (*_lin('#7a4f2c'), 1); pr.inputs['Roughness'].default_value = 0.45
+    return m
 
 
 # ---------------------------------------------------------------- round 4 (review r3)
@@ -1257,8 +1268,8 @@ def r4_fixes():
             lo_ = link(bpy.data.objects.new(P + n + ' light', ld)); lo_.location = ((lo.x + hi.x) / 2, (lo.y + hi.y) / 2, lo.z + (hi.z - lo.z) * 0.72)
             lo_.parent = lp; lo_.matrix_parent_inverse = lp.matrix_world.inverted(); created(lo_, 'review r3: lamp lit (2700 K) so the pink linen shade glows')
     # balcony chairs: slatted old-teak backs (4 horizontal slats) in place of the cane panel
-    oak = bpy.data.materials.get('seat_wood_5a3620')
-    for n in ('West Balcony – Chair #186', 'West Balcony – Chair #187', 'West Balcony – Chair #188', 'West Balcony – Chair #189', 'Master Balcony – Chair #215'):
+    oak = _old_teak()
+    for n in ('Master Balcony – Chair #215',):                 # West Balcony #186-189: helper V (v8_cane)
         ch = get(n)
         if not ch or get(P + n + ' slat 0'): continue
         cane = next((q for q in meshes(ch) if q.name.endswith('_cane')), None)
@@ -1268,7 +1279,7 @@ def r4_fixes():
         for k in range(4):
             z0 = lo.z + k * (sh + g)
             s = _box(P + n + f' slat {k}', (lo.x, lo.y, z0), (hi.x, hi.y, z0 + sh), oak); s.parent = ch; s.matrix_parent_inverse = ch.matrix_world.inverted()
-        R['created'].append({'name': P + n + ' slat 0..3', 'why': 'STYLE CANE: 4 horizontal oiled-teak slats, 12 mm gaps'})
+        R['created'].append({'name': P + n + ' slat 0..3', 'why': 'STYLE CANE: 4 horizontal slats in oiled old teak #7A4F2C (matches helper V), 12 mm gaps'})
 
 
 # ---------------------------------------------------------------- West Balcony tree  (#13)

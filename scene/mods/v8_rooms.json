@@ -181,26 +181,6 @@
    "why": "review r3: replaced by one paisley build-out plane (no seam)"
   },
   {
-   "name": "West Balcony – Chair #186_cane",
-   "parts": [],
-   "why": "STYLE CANE: balcony chair back -> slatted old teak"
-  },
-  {
-   "name": "West Balcony – Chair #187_cane",
-   "parts": [],
-   "why": "STYLE CANE: balcony chair back -> slatted old teak"
-  },
-  {
-   "name": "West Balcony – Chair #188_cane",
-   "parts": [],
-   "why": "STYLE CANE: balcony chair back -> slatted old teak"
-  },
-  {
-   "name": "West Balcony – Chair #189_cane",
-   "parts": [],
-   "why": "STYLE CANE: balcony chair back -> slatted old teak"
-  },
-  {
    "name": "Master Balcony – Chair #215_cane",
    "parts": [],
    "why": "STYLE CANE: balcony chair back -> slatted old teak"
@@ -887,24 +867,8 @@
    "why": "review r3: lamp lit (2700 K) so the pink linen shade glows"
   },
   {
-   "name": "v8_rooms West Balcony – Chair #186 slat 0..3",
-   "why": "STYLE CANE: 4 horizontal oiled-teak slats, 12 mm gaps"
-  },
-  {
-   "name": "v8_rooms West Balcony – Chair #187 slat 0..3",
-   "why": "STYLE CANE: 4 horizontal oiled-teak slats, 12 mm gaps"
-  },
-  {
-   "name": "v8_rooms West Balcony – Chair #188 slat 0..3",
-   "why": "STYLE CANE: 4 horizontal oiled-teak slats, 12 mm gaps"
-  },
-  {
-   "name": "v8_rooms West Balcony – Chair #189 slat 0..3",
-   "why": "STYLE CANE: 4 horizontal oiled-teak slats, 12 mm gaps"
-  },
-  {
    "name": "v8_rooms Master Balcony – Chair #215 slat 0..3",
-   "why": "STYLE CANE: 4 horizontal oiled-teak slats, 12 mm gaps"
+   "why": "STYLE CANE: 4 horizontal slats in oiled old teak #7A4F2C (matches helper V), 12 mm gaps"
   }
  ],
  "modified": [
@@ -1104,29 +1068,14 @@
    "why": "review r2: neutral low-tint glass edge (no cyan line)"
   },
   {
-   "name": "West Balcony – Chair #186",
-   "change": "material seat_cane -> seat_wood_5a3620",
-   "why": "STYLE: no cane - solid walnut back panel"
-  },
-  {
-   "name": "West Balcony – Chair #187",
-   "change": "material seat_cane -> seat_wood_5a3620",
-   "why": "STYLE: no cane - solid walnut back panel"
-  },
-  {
-   "name": "West Balcony – Chair #188",
-   "change": "material seat_cane -> seat_wood_5a3620",
-   "why": "STYLE: no cane - solid walnut back panel"
-  },
-  {
-   "name": "West Balcony – Chair #189",
-   "change": "material seat_cane -> seat_wood_5a3620",
-   "why": "STYLE: no cane - solid walnut back panel"
+   "name": "Master Balcony – Chair #215",
+   "change": "material seat_cane -> v8_rooms old teak oiled",
+   "why": "STYLE: no cane; frame in the same oiled old teak as helper V's West Balcony chairs (#7A4F2C, oiled satin)"
   },
   {
    "name": "Master Balcony – Chair #215",
-   "change": "material seat_cane -> seat_wood_5a3620",
-   "why": "STYLE: no cane - solid walnut back panel"
+   "change": "material seat_wood_5a3620 -> v8_rooms old teak oiled",
+   "why": "STYLE: no cane; frame in the same oiled old teak as helper V's West Balcony chairs (#7A4F2C, oiled satin)"
   },
   {
    "name": "Plaster Paint Bedroom 2",
