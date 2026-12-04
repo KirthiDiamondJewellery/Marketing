@@ -38,24 +38,30 @@ The beam ceiling runs E–W rafters (0.10 × 0.14) at about 0.656 m c/c. The han
 |---|---|
 | Noggin underside / rose | 2.769 |
 | Cord: two-ply twisted cream (#e8dcc4) cotton, about 6.5 mm | 0.20 m visible |
-| Shade top (cane collar) | 2.510 |
-| **Shade tip (lantern bottom)** | **1.766**, over the sofa end (target 1.6–1.9 over furniture) |
-| Lowest root tip | **1.402** (≥ 1.35) |
-| Highest point (upper branch) | 2.618; **0.159 m** below the nearest timber (rafter 10; the east wall plate is further away) |
-| Light (point, inside) | 2.244 |
+| Shade top (collar) | 2.360 |
+| **Shade tip (lantern bottom)** | **1.616**, over the sofa end (target 1.6–1.9 over furniture; lowered in r4 so the branch clears the wall plate on screen) |
+| Lowest root tip | **1.357** (≥ 1.35) |
+| Highest point (upper branch) | 2.432; 0.204 m below the nearest timber |
+| Light (point, inside) | 2.094 |
 
 **Walkways:**
-- **Slider walkway:** the 0.9 m strip along the glazing (y −0.38 … 0.52) leads to the open slider half (x 3.0–4.44). Only the upper shoulder reaches over it, and its lowest point there is **2.04 m** (rule ≥ 2.0).
+- **Slider walkway:** the 0.9 m strip along the glazing (y −0.38 … 0.52) leads to the open slider half (x 3.0–4.44). **Nothing hangs over it** (r4). The walkway line is y 0.46, the living package's measured slider approach.
 - **Dining/living route:** nothing hangs over it.
 
-## Pose (review r2)
+## Pose (round 4)
 
-- **Face:** the branch's photo face looks to **azimuth 200°** (west-south-west, into the room and toward the hero camera).
-- **Upper limb:** it now rises only about 6 cm over the shade top, so it reads as a hook, not a stick pointing at the ceiling. It ends in a **split, knobbly tip** (two short diverging stubs), with extra knots along the upper arm.
-- **Roots (review r2 + coordinator):** they **drape under gravity**. Each leaves the fork fairly flat toward the brick and steepens to its tip, with a gentle S-curve and a taper from 25 mm to 15 mm, ±15 % rough.
-  - **Root A:** 0.54 m, 12° → 42° below horizontal, splayed +12°.
-  - **Root B:** 0.60 m, 14° → 44°, splayed −12°.
-  - **Tips:** they end **0.12 m off the brick** (0.10–0.15 asked) and the lowest is at 1.40 m. They are longer than the photo's 0.30 / 0.42 m because the fork sits 0.63 m in front of the brick.
+- **Face:** the branch's photo face looks to **azimuth 215°** (turned 15° from r3), so the upper hook angles toward the room.
+- **Upper arm:** the tip is lowered about 0.13 m and brought about 0.15 m toward the room, so it hooks over the collar and shows its length rather than its end. It ends in a split, knobbly tip.
+- **Height:** the whole lantern hangs 0.15 m lower than in r3 (shade tip 1.62 m). Seen from eye height, a branch passing over the shade top otherwise always reads against the wall plate. The geometry leaves no other way to get ≥ 25 px of brick under the plate.
+- **Shoulder:** the branch's south shoulder is pulled in about 0.04 m. It is also turned toward the wall, so nothing hangs over the slider approach.
+- **Roots:** each leaves the fork fairly flat, then falls at **52–54°** over its last 60 %, with one kink each.
+  - **Root A:** 0.38 m, splayed **+25°**.
+  - **Root B:** 0.34 m, splayed **−25°**.
+  - **Material and tips:** they use a lighter driftwood (×1.12, same checks and curvature mask). The tips end 0.35 m off the brick, and the lowest is at 1.36 m.
+- **Cane tendril:** a tight curl at the fork, darker split cane (#7a5a3a–#9a7444) with fine striations, bound to the fork by **5 tight cane wraps**. The ribs and collar are now named *dark-stained bamboo splines*, so cane is only the small binding and curl (STYLE).
+- **Ribs:** width varies ±20 % and spacing ±8 %, with a slight wobble along each rib.
+- **Cord:** a real two-ply helix, 8 mm pitch, about 6.5 mm across. The antique-brass grip is Ø 10 × 28 mm.
+- **Paper:** a wider peach-to-amber gradient (upper 25 % and lower 30 % thicken), stronger kozo fibre contrast, and a soft radial falloff (Layer Weight facing).
 
 ## The lantern as built (photo-faithful)
 
@@ -70,17 +76,16 @@ The beam ceiling runs E–W rafters (0.10 × 0.14) at about 0.656 m c/c. The han
 
 | light | from | to | why |
 |---|---|---|---|
-| `Living – Light` (the dome's lamp) | 70 W | **28 W** (40 %) | the dome is ambient fill now, not a second statement light |
+| `Living – Light` (the dome's lamp) | 70 W | **6 W** | review r3: the dome's underside sits about 2 stops under the lantern |
 
 The original energy is stored on the light, so a re-run never compounds the factor. **Gallery spots 0 / 1** (on rafters 09 / 10, washing the brick behind the lantern) are routed by the coordinator to the beams owner, so this mod does not change them.
 
 ## Living dome pendant
 
-- **Position:** from O round 5 the pendant's place belongs to the living package. O slides it along the living beam to **(2.755, 1.85)**, over the sandook, bottom 2.01 m. Because `v8_living.json` lists it as moved, this mod leaves its position and height alone (logged).
-- **What this mod still does:**
-  - adds a warm **opal diffuser disc** (Ø 0.65 m, `v8_feature_light dome opal diffuser`) across the open underside, 1.5 mm inside the rim, so it no longer reads as a white disc (review r2);
-  - dims its light `Living – Light` to 40 % (70 → 28 W). The original is stored, so a re-run never compounds the factor.
-- **Framing:** it is kept out of the hero (01/02). In the context view (04) it sits whole over the seating.
+- **Position:** the living package places it (O r6: (2.755, 1.85), bottom 2.01 m), and this mod does not move it.
+- **What this mod does:** it dims its lamp to **6 W** and closes its underside with a dense warm opal diffuser (diffuse #c9b08a, transmission #4a3a26). The diffuser is parented to the dome, so it follows any re-hang.
+- **Previews only:** the dome and its lamp are slid **0.8 m further along the beam**, as the coordinator asked O to do. Nothing is saved; this stands in until O's move lands.
+- **Result:** in 04 its underside samples about 2 stops under the lantern's hot zone, and it is out of 01, 02 and 03.
 
 ## Corner plant
 
@@ -112,33 +117,55 @@ The mod deletes art only when all three hold:
 
 **On O rounds 3, 4 and 5 the mod deletes nothing.** Frame_01, frame_01.001, the old ornate mirror, Plant #22 and floor lamp #21 are all removed by O. Everything O placed or moved is protected and untouched: the Pichwai (frame_02), the kantha panel, the Company School botanical, the arched mirror, and all v8_living objects.
 
-## Views
+## Views (round 4; every camera chosen by projection)
 
-| file | camera | content |
+Each camera passes four projection checks:
+- 0 lantern vertices over any gallery piece;
+- 0 dome vertices in frame (except 04);
+- at least 25 px of brick between the wall plate's underside and the nearest driftwood (01 and 03);
+- the mirror whole or fully out.
+
+The preview-only dome shift (+0.8 m along its beam, see below) is included.
+
+| file | camera | WB | result |
+|---|---|---|---|
+| `01_hero.jpg` (dusk) / `02_day.jpg` (lantern at 40 %) | (0.90, 0.75), 1.60 m, 28 mm, level, az +4°, shift 0.03, frontal from the dining edge | 3000 K / 5000 K | lantern centred against plain brick, plate gap **32 px**, O's gallery and mirror whole to the left, curtain 19 % |
+| `03_detail.jpg` | (0.60, 0.75), 1.62 m, 45 mm, az 0°, shift 0.15 | 3000 K | the shade, fibres, ribs, branch hook, kinked roots, cord and rose against plain brick, plate gap **57 px** |
+| `04_context.jpg` | (2.60, 4.85), 1.5 m, 24 mm, az −84°, foyer route | 3000 K | the lantern on the left thirds line against the brick; the dome whole and about 2 stops under the lantern |
+
+## Render samples (round 4: target albedo → sampled render hex)
+
+All four previews come from **one build**: v5 → v8_wallfix @c56cdeb → v7 → v8_living O r6 @6ee4f79 → v8_cane → this mod (commit 38a0ad4). The stale images were overwritten.
+
+**How sampled:** a 3 × 3 average at a face-on, ray-checked vertex. Raw data: `hex_samples.json`.
+
+**White balance (STYLE 6b23080 neutral test, `grade.json`):**
+
+| view | WB | median R−B of bright, low-saturation pixels (n) |
 |---|---|---|
-| `01_hero.jpg` (dusk, WB 3500 K) / `02_day.jpg` (daylight, WB 5000 K) | (1.20, 0.20), eye height 1.6 m, 28 mm, level, looking east (az +2°), shift 0.06, from the slider side | the lantern on the left thirds line against plain brick, the noggin and rose in frame, O's gallery to the left, the sofa end below; **the dome is out of frame**: O round 5 hangs it at bottom 2.01 m beside the lantern, and every dining-side frame showed two pendants side by side (checked by projection); 01 has a dusk sky |
-| `03_detail.jpg` | (1.40, 0.30), 1.62 m, 40 mm, shift 0.20, along the hero sightline (az +8.1°), WB 3500 K | the shade, fibres, ribs, branch hook, draped roots, cord and rose against plain brick. Chosen by projection so that no lantern vertex falls on any gallery piece and the dome is out of frame |
-| `04_context.jpg` | (2.30, 4.85), 1.5 m, 24 mm, foyer route, WB 3500 K | the whole room: lantern against the brick, the dome softened and dimmed over the seating |
+| 01_hero | 3000 K | +34 (1437) |
+| 02_day | 5000 K | daylight view |
+| 03_detail | 3000 K | +34 (2955) |
+| 04_context | 3000 K | +44 (1250) |
 
-## Render samples (coordinator rule: target albedo → sampled render hex)
+| object | target | 01 (3000 K) | 02 (5000 K) | 03 (3000 K) | 04 (3000 K) |
+|---|---|---|---|---|---|
+| paper hot zone (bulb height) | #f6d2a8 thin, peach | #f6e8d8 | #e6be73 | #f5e8da | #f3e6d6 |
+| paper toward tip | #e09a55 thick, amber | #d9ad8c | #ba6f2b | #dbaf8c | #d8aa88 |
+| cane rib | #5e4630–#7a5a3a (stained bamboo splines) | #967868 | #865621 | #704d3c | #bea08b |
+| driftwood (upper limb, lit top) | #b9b1a3 (ridges #cfc8bb) | #5e2d1e | #4c210d | #572d1d | — |
+| driftwood (descending limb) | #b9b1a3 | #8c5d45 | #703e1a | #95684e | hidden/out |
+| cord | #e8dcc4 (2-ply, 6.5 mm) | #684439 | #603924 | #7b5643 | #4f3128 |
+| noggin underside | Beam teak aged (shared) | #3e150f | #280d03 | #3c140d | #3a140d |
+| dome opal diffuser (underside) | #c9b08a, translucent #4a3a26; dome lamp 6 W | hidden/out | hidden/out | hidden/out | #92694d |
+| brick beside shade | (not mine) lantern pool | #5c3929 | #482614 | #5e382b | #572b1f |
+| brick far (y 0.2, z 1.0) | (not mine) reference | #482a20 | #482714 | hidden/out | #3f271d |
 
-All four previews come from **one build**: v5 → v8_wallfix @c56cdeb → v7 → v8_living O r6 @6ee4f79 → v8_cane → this mod (commit af595a1). The stale images were replaced.
-
-**How sampled:** a 3 × 3 pixel average at a face-on, camera-visible vertex (ray-checked), at 1280 × 800. Raw data: `hex_samples.json`.
-
-**Per-camera WB:** 01_hero 3500 K, 02_day 5000 K, 03_detail 3500 K, 04_context 3500 K.
-
-| object (material) | target albedo / colour | 01_hero (3500 K) | 02_day (5000 K) | 03_detail (3500 K) | 04_context (3500 K) | note |
-|---|---|---|---|---|---|---|
-| paper, hot zone at bulb height | thin transmission #f6d2a8 | #f8e9d0 | #f6de9f | #f8ead0 | #f8e7cb | glowing; bright peach-cream |
-| paper toward the tip | thick transmission #e09a55 | #cc9767 | #c78238 | #dca46c | #daa26f | ✔ falls off about 1–1.5 stops to amber |
-| cane rib | #5e4630–#7a5a3a | #5e3d22 | #683c0e | #623217 | #c7a582 | ✔ dark spirals. In 04 the sample sits where the rib is lit from inside / seen against the glow |
-| driftwood, upper limb (lit top) | #b9b1a3 (ridges #cfc8bb, recesses #8d8273) | #743e24 | #6d3414 | #763e21 (peak #af673f on the lit band) | #563023 | lit only by the lantern's own 2700 K glow from a few cm away and seen under WB 3500 K, so it reads warm tan; the albedo is the true silver-beige, not compensated (STYLE rule) |
-| driftwood, descending limb (side facing away from the lantern) | same | #7a4428 | #733b17 | #6d3f21 | — | shadow side |
-| twisted cotton cord (6.5 mm) | #e8dcc4 | #9c5d3a | #905126 | #97613e | — | only 3–4 px wide; the 3 × 3 sample mixes in the teak beam behind it |
-| teak noggin underside (`Beam teak aged`, shared) | the rafters' material | #541e10 | #421303 | #4e1b0e | #572210 | matches the rafters (same shared material, grain along the length) |
-| dome opal diffuser | #d8c6a6 (translucent, lamp at 40 %) | out of frame | out of frame | out of frame | #f7e4c3 | lit from inside; a soft warm glow, not a white disc |
-| brick beside the shade vs brick far (not mine; shows the lantern's pool) | — | #663b26 vs #462412 | #653316 vs #49230f | #6e4229 | #662e1a vs #412216 | ✔ the warm pool on the brick round the lantern is visible |
+**Notes on the samples:**
+- **Dome vs lantern (04):** the dome underside reads #92694d against the lantern hot zone #f3e6d6, about 2 stops lower (target ≥ 1.5).
+- **02 daylight:** the lantern runs at 40 %.
+- **Driftwood:** it reads warm tan because only the lantern lights it; the albedo is true (accepted by review r3).
+- **Cord:** it is only a few pixels wide, so the sample mixes in the dark beam behind it.
 
 ## Note for the client
 

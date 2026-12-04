@@ -1,0 +1,45 @@
+{
+ "01_hero": {
+  "wb_k": 3000.0,
+  "neutral_test": {
+   "chosen": 3000,
+   "tried": [
+    [
+     3000,
+     34,
+     1437
+    ]
+   ]
+  }
+ },
+ "02_day": {
+  "wb_k": 5000.0,
+  "neutral_test": null
+ },
+ "03_detail": {
+  "wb_k": 3000.0,
+  "neutral_test": {
+   "chosen": 3000,
+   "tried": [
+    [
+     3000,
+     34,
+     2955
+    ]
+   ]
+  }
+ },
+ "04_context": {
+  "wb_k": 3000.0,
+  "neutral_test": {
+   "chosen": 3000,
+   "tried": [
+    [
+     3000,
+     44,
+     1250
+    ]
+   ]
+  }
+ }
+}

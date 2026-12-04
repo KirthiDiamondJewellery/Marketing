@@ -1,384 +1,377 @@
 [
  [
   "01_hero",
-  3500,
+  3000.0,
   "paper hot zone (bulb height)",
-  "#f8e9d0",
+  "#f6e8d8",
   [
-   464,
-   235
+   693,
+   267
   ]
  ],
  [
   "01_hero",
-  3500,
+  3000.0,
   "paper toward tip",
-  "#cc9767",
+  "#d9ad8c",
   [
-   462,
-   370
+   696,
+   392
   ]
  ],
  [
   "01_hero",
-  3500,
+  3000.0,
   "cane rib",
-  "#5e3d22",
+  "#967868",
   [
-   448,
-   254
+   709,
+   261
   ]
  ],
  [
   "01_hero",
-  3500,
-  "driftwood (descending limb, lantern side away)",
-  "#7a4428",
+  3000.0,
+  "driftwood (descending limb)",
+  "#8c5d45",
   [
-   503,
-   363
+   752,
+   371
   ]
  ],
  [
   "01_hero",
-  3500,
+  3000.0,
   "driftwood (upper limb, lit top)",
-  "#743e24",
+  "#5e2d1e",
   [
-   403,
-   129
+   680,
+   175
   ]
  ],
  [
   "01_hero",
-  3500,
+  3000.0,
   "cord",
-  "#9c5d3a",
+  "#684439",
   [
-   456,
-   115
+   693,
+   142
   ]
  ],
  [
   "01_hero",
-  3500,
+  3000.0,
   "noggin underside",
-  "#541e10",
+  "#3e150f",
   [
-   546,
-   45
+   778,
+   46
   ]
  ],
  [
   "01_hero",
-  3500,
+  3000.0,
   "brick beside shade",
-  "#663b26",
+  "#5c3929",
   [
-   643,
-   339
+   837,
+   311
   ]
  ],
  [
   "01_hero",
-  3500,
+  3000.0,
   "dome opal diffuser (underside)",
   "hidden/out",
   null
  ],
  [
   "01_hero",
-  3500,
+  3000.0,
   "brick far (y 0.2, z 1.0)",
-  "#462412",
+  "#482a20",
   [
-   673,
-   659
+   865,
+   608
   ]
  ],
  [
   "02_day",
-  5000,
+  5000.0,
   "paper hot zone (bulb height)",
-  "#f6de9f",
+  "#e6be73",
   [
-   464,
-   235
+   693,
+   267
   ]
  ],
  [
   "02_day",
-  5000,
+  5000.0,
   "paper toward tip",
-  "#c78238",
+  "#ba6f2b",
   [
-   462,
-   370
+   696,
+   392
   ]
  ],
  [
   "02_day",
-  5000,
+  5000.0,
   "cane rib",
-  "#683c0e",
+  "#865621",
   [
-   448,
-   254
+   709,
+   261
   ]
  ],
  [
   "02_day",
-  5000,
-  "driftwood (descending limb, lantern side away)",
-  "#733b17",
+  5000.0,
+  "driftwood (descending limb)",
+  "#703e1a",
   [
-   503,
-   363
+   752,
+   371
   ]
  ],
  [
   "02_day",
-  5000,
+  5000.0,
   "driftwood (upper limb, lit top)",
-  "#6d3414",
+  "#4c210d",
   [
-   403,
-   129
+   680,
+   175
   ]
  ],
  [
   "02_day",
-  5000,
+  5000.0,
   "cord",
-  "#905126",
+  "#603924",
   [
-   456,
-   115
+   693,
+   142
   ]
  ],
  [
   "02_day",
-  5000,
+  5000.0,
   "noggin underside",
-  "#421303",
+  "#280d03",
   [
-   546,
-   45
+   778,
+   46
   ]
  ],
  [
   "02_day",
-  5000,
+  5000.0,
   "brick beside shade",
-  "#653316",
+  "#482614",
   [
-   643,
-   339
+   837,
+   311
   ]
  ],
  [
   "02_day",
-  5000,
+  5000.0,
   "dome opal diffuser (underside)",
   "hidden/out",
   null
  ],
  [
   "02_day",
-  5000,
+  5000.0,
   "brick far (y 0.2, z 1.0)",
-  "#49230f",
+  "#482714",
   [
-   673,
-   659
+   865,
+   608
   ]
  ],
  [
   "03_detail",
-  3500,
+  3000.0,
   "paper hot zone (bulb height)",
-  "#f8ead0",
+  "#f5e8da",
   [
-   571,
-   297
+   616,
+   355
   ]
  ],
  [
   "03_detail",
-  3500,
+  3000.0,
   "paper toward tip",
-  "#dca46c",
+  "#dbaf8c",
   [
-   562,
-   504
+   620,
+   535
   ]
  ],
  [
   "03_detail",
-  3500,
+  3000.0,
   "cane rib",
-  "#623217",
+  "#704d3c",
   [
-   553,
-   327
+   636,
+   342
   ]
  ],
  [
   "03_detail",
-  3500,
-  "driftwood (descending limb, lantern side away)",
-  "#6d3f21",
+  3000.0,
+  "driftwood (descending limb)",
+  "#95684e",
   [
-   634,
-   493
+   701,
+   503
   ]
  ],
  [
   "03_detail",
-  3500,
+  3000.0,
   "driftwood (upper limb, lit top)",
-  "#763e21",
+  "#572d1d",
   [
-   482,
-   139
+   597,
+   217
   ]
  ],
  [
   "03_detail",
-  3500,
+  3000.0,
   "cord",
-  "#97613e",
+  "#7b5643",
   [
-   562,
-   115
+   616,
+   169
   ]
  ],
  [
   "03_detail",
-  3500,
+  3000.0,
   "noggin underside",
-  "#4e1b0e",
+  "#3c140d",
   [
-   700,
-   2
+   739,
+   33
   ]
  ],
  [
   "03_detail",
-  3500,
+  3000.0,
   "brick beside shade",
-  "#6e4229",
+  "#5e382b",
   [
-   841,
-   454
+   826,
+   414
   ]
  ],
  [
   "03_detail",
-  3500,
+  3000.0,
   "dome opal diffuser (underside)",
   "hidden/out",
   null
  ],
  [
   "03_detail",
-  3500,
+  3000.0,
   "brick far (y 0.2, z 1.0)",
   "hidden/out",
   null
  ],
  [
   "04_context",
-  3500,
+  3000.0,
   "paper hot zone (bulb height)",
-  "#f8e7cb",
+  "#f3e6d6",
   [
-   612,
-   300
+   457,
+   332
   ]
  ],
  [
   "04_context",
-  3500,
+  3000.0,
   "paper toward tip",
-  "#daa26f",
+  "#d8aa88",
   [
-   611,
-   374
+   453,
+   414
   ]
  ],
  [
   "04_context",
-  3500,
+  3000.0,
   "cane rib",
-  "#c7a582",
+  "#bea08b",
   [
-   601,
-   312
+   452,
+   337
   ]
  ],
  [
   "04_context",
-  3500,
-  "driftwood (descending limb, lantern side away)",
+  3000.0,
+  "driftwood (descending limb)",
   "hidden/out",
   null
  ],
  [
   "04_context",
-  3500,
-  "driftwood (upper limb, lit top)",
-  "#563023",
-  [
-   590,
-   208
-  ]
- ],
- [
-  "04_context",
-  3500,
+  3000.0,
   "cord",
-  "hidden/out",
-  null
+  "#4f3128",
+  [
+   453,
+   258
+  ]
  ],
  [
   "04_context",
-  3500,
+  3000.0,
   "noggin underside",
-  "#572210",
+  "#3a140d",
   [
-   595,
-   185
+   442,
+   183
   ]
  ],
  [
   "04_context",
-  3500,
+  3000.0,
   "brick beside shade",
-  "#662e1a",
+  "#572b1f",
   [
-   558,
-   357
+   390,
+   364
   ]
  ],
  [
   "04_context",
-  3500,
+  3000.0,
   "dome opal diffuser (underside)",
-  "#f7e4c3",
+  "#92694d",
   [
-   788,
-   302
+   638,
+   261
   ]
  ],
  [
   "04_context",
-  3500,
+  3000.0,
   "brick far (y 0.2, z 1.0)",
-  "#412216",
+  "#3f271d",
   [
-   565,
-   534
+   397,
+   552
   ]
  ]
 ]
