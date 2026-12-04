@@ -310,9 +310,29 @@ def _south_wall_y():
             best = loc.y if best is None else max(best, loc.y)
     return best if best is not None and 4.0 < best < TALL_Y0 + 0.02 else None
 
+def _ceiling_members(y0, xf):
+    """ceiling members over the bank (rafters, plates, trimmers, headers, girders): [(name, x0, x1, y0, y1, soffit)] in world space"""
+    out = []
+    for o in bpy.data.objects:
+        n = o.name.lower()
+        if o.type != 'MESH' or n.startswith('kitchen v7') or not any(k in n for k in ('rafter', 'beam', 'plate', 'header', 'girder', 'trimmer')) or 'spot' in n: continue
+        cs = [o.matrix_world @ Vector(c) for c in o.bound_box]
+        ox0, ox1, oy0, oy1, oz0 = min(c.x for c in cs), max(c.x for c in cs), min(c.y for c in cs), max(c.y for c in cs), min(c.z for c in cs)
+        if oz0 < 2.3 or ox1 < WX0 - 0.01 or ox0 > xf or oy1 < y0 - 0.07 or oy0 > TALL_Y1 + 0.07: continue
+        out.append((o.name, ox0, ox1, oy0, oy1, oz0))
+    return out
+
 def _tall_bank(B, rng):
+    global TALL_TOP
     wall = _south_wall_y(); y0 = wall + 0.004 if wall else TALL_Y0
     FW = _frame(WX0, y0, 90); L = TALL_Y1 - y0; yf = -(TALL_D + DT); yc = -TALL_D + 0.0015; mid = L - 0.75; e = 0.02
+    # beams package (K): when a teak plate / trimmer runs over the bank, the plate IS the ceiling line there: the crown stops 10 mm under
+    # the lowest member over the bank body, so nothing of the bank rises above any plate / rafter soffit
+    xf = WX0 + TALL_D + DT + 0.07; members = _ceiling_members(y0, xf); xb = WX0 + TALL_D + DT
+    capped = any(('tall bank' in m[0].lower() or 'trimmer' in m[0].lower()) for m in members)
+    over = [m for m in members if m[1] < xb + 0.06 and m[2] > WX0 and m[3] < TALL_Y1 and m[4] > y0]
+    ZCAP = (min(m[5] for m in over) - 0.010) if (capped and over) else None
+    TALL_TOP = (ZCAP - 0.06) if ZCAP else 2.70
     # end panels (full-height shaker panels) at both ends
     for x, rot in ((0.0, -90), (L, 90)): B.add('sage', _door(TALL_D + DT, TALL_TOP, rails=(1.0,)), FW @ _T(x, yf / 2, 0) @ _RZ(rot))
     B.add('sage', _box(e, L - e, yf + 0.05, 0, 0, PLINTH), FW)
@@ -349,17 +369,12 @@ def _tall_bank(B, rng):
     _front(B, FW, a, b, 0.783, 2.10, yf, 'sage', hw=None)
     B.add('brass', K._cup_pull(), FW @ _T(a + 0.13, yf, 1.10)); B.add('brass', K._cup_pull(), FW @ _T(a + 0.13, yf, 0.85 - 0.016 - 0.029))
     _front(B, FW, a, b, 2.103, TALL_TOP - 0.003, yf, 'sage', hw='knob', hinge='R', knob_z=0.07)
-    # stepped cornice up to the ceiling, notched round the rafter
-    # every ceiling member over the bank (rafters, wall plates, arch plate - whatever the beam-ceiling module built) is scribed round
-    xf = WX0 + TALL_D + DT + 0.07; obs = []
-    for o in bpy.data.objects:
-        n = o.name.lower()
-        if o.type != 'MESH' or n.startswith('kitchen v7') or not any(k in n for k in ('rafter', 'beam', 'plate', 'header', 'girder')) or 'spot' in n: continue
-        cs = [o.matrix_world @ Vector(c) for c in o.bound_box]
-        ox0, ox1, oy0, oy1, oz0 = min(c.x for c in cs), max(c.x for c in cs), min(c.y for c in cs), max(c.y for c in cs), min(c.z for c in cs)
-        if oz0 < 2.3 or ox1 < WX0 - 0.01 or ox0 > xf or oy1 < y0 - 0.07 or oy0 > TALL_Y1 + 0.07: continue
-        g = 0.006
-        obs.append((oy0 - y0 - g, oy1 - y0 + g, WX0 - ox1 - g, WX0 - ox0 + g, oz0))                 # local x0, x1, y0, y1, soffit
+    if ZCAP:                                                                                    # crown up to the plate line, 10 mm shadow gap
+        for z0, z1, pr in ((TALL_TOP, TALL_TOP + 0.03, 0.012), (TALL_TOP + 0.03, ZCAP, 0.03)):
+            B.add('sage', _box(0.0 if wall else -pr, L + pr, yf - pr, 0.0, z0, z1, bevel=0.004), FW)
+        return
+    # no plate: stepped cornice up to the ceiling, scribed round every ceiling member over the bank (rafters, wall plates, arch plate)
+    g = 0.006; obs = [(oy0 - y0 - g, oy1 - y0 + g, WX0 - ox1 - g, WX0 - ox0 + g, oz0) for _n, ox0, ox1, oy0, oy1, oz0 in members]   # local x0, x1, y0, y1, soffit
     zb = max(TALL_TOP + 0.02, min([n[4] for n in obs] + [2.74]) - 0.002)
     def cut(rects, o):
         ox0, ox1, oy0, oy1 = o; out = []
@@ -749,8 +764,8 @@ def _sun_patch(root):
 # beam: 'north' = the northernmost beam spanning x, else the beam nearest that y (read from the scene's actual rafters, v5 fallback)
 SPOT_PLAN = (('north', -2.55, (-2.55, 7.33, WT1)), ('north', -1.75, (-1.75, 7.33, WT1)), ('north', -0.98, (-1.05, 7.33, WT1)),   # north worktop
              ('north', 0.40, (0.48, 6.95, WT1)),                                                                                 # east return
-             (5.90, -2.42, (-2.86, 5.35, 1.20)),                                                                                  # fridge
-             (4.60, -2.42, (-2.86, 4.55, 1.30)),                                                                                  # dresser
+             (5.90, -2.15, (-2.86, 5.35, 1.20)),                                                                                  # fridge (>= 0.6 m off the bank face)
+             (4.60, -2.15, (-2.86, 4.55, 1.30)),                                                                                  # dresser
              (4.60, -1.10, (-1.10, 4.55, 0.0)))                                                                                   # stools + floor pool: warm bounce onto the island's south face
 def _beam_spot(B, x, y, zb, tgt):
     """brass mount plate under the beam, short stem, knuckle and a 68 mm brass can aimed at tgt; returns (light loc, direction)"""

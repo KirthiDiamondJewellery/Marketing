@@ -1,6 +1,7 @@
 """main-kitchen previews: python3 render_main2.py <blend> <outdir> [samples] [views] [scale%]
 One render per view; the view transform is graded twice from the same render (WB 3000 K and 5000 K, STYLE @f118c6a). WB ladder 3000/3250/3500/3800/4200/5000 K:
-each view takes the LOWEST step at which the cream wall plaster stays warm (median R-B >= +4) AND the lit sage reads sage (hue 85-110);
+each view takes the LOWEST step at which the cream wall plaster stays warm (median R-B >= +4), lit teak (skirting, beams) stays >= h14,
+AND the lit sage reads sage (hue 85-110); else the warm, teak-safe step whose sage hue is closest to that band;
 +0.25/0.5 EV if dim. grade.json lists every step. Writes <view>.jpg,
 grade.json (per-camera WB + neutral R-B) and samples.json (per material family: median sampled render hex in lit areas)."""
 import bpy, sys, os, math, json
@@ -41,7 +42,7 @@ VIEWS = {
 cd = bpy.data.cameras.new('prev'); cam = bpy.data.objects.new('prev cam', cd); sc.collection.objects.link(cam); sc.camera = cam; cd.clip_start = 0.05
 FAM = {'sage': ('Sage paint',), 'terrazzo': ('Terrazzo worktop',), 'brass': ('Antique brass',), 'copper': ('Kitchen v7 copper',),
        'teak skirting': ('V7 old teak',), 'runner': ('Kitchen v7 runner rug',), 'range enamel': ('Kitchen v7 range cream enamel',),
-       'mustard velvet': ('Kitchen v7 mustard velvet',), 'wall plaster': ('Plaster Paint Kitchen',)}
+       'mustard velvet': ('Kitchen v7 mustard velvet',), 'wall plaster': ('Plaster Paint Kitchen',), 'beam teak': ('Beam teak aged', 'Beam teak end grain')}
 def _fam_pixels(stride=6):
     bpy.context.view_layer.update(); dg = bpy.context.evaluated_depsgraph_get(); mw = cam.matrix_world
     fr = [mw @ v for v in cd.view_frame(scene=sc)]; tr, br, bl, tl = fr; o = mw.translation
@@ -86,7 +87,13 @@ for k, (loc, tgt, lens) in VIEWS.items():
         lit = [sorted(c[i] for c in sg)[len(sg) // 2] for i in range(3)] if sg else [0, 0, 0]
         hh, ss, vv = colorsys.rgb_to_hsv(*[c / 255 for c in lit])
         steps[int(st)] = dict(wall_RminusB=rb[len(rb) // 2] if rb else None, sage_lit='#%02x%02x%02x' % tuple(int(c) for c in lit), sage_hue=round(hh * 360), sage_sat=round(ss, 2), median_lum=nl[2])
-    warm = [st for st in ladder if steps[int(st)]['wall_RminusB'] is not None and steps[int(st)]['wall_RminusB'] >= 4]
+        for tf in ('teak skirting', 'beam teak'):                    # STYLE @5db0a49: lit teak must stay >= h14 (below that it reads mauve)
+            tp = sorted((_rgb(w_, h_, px_, x, y) for x, y in fp[tf]), key=sum)
+            if len(tp) >= 20:
+                tl = tp[int(len(tp) * 0.75):]; tc = [sorted(c[i] for c in tl)[len(tl) // 2] for i in range(3)]
+                steps[int(st)][tf.replace(' ', '_') + '_hue'] = round(colorsys.rgb_to_hsv(*[c / 255 for c in tc])[0] * 360)
+    teak_ok = lambda st: all(14 <= v <= 60 for kk, v in steps[int(st)].items() if kk.endswith('teak_hue') or kk.endswith('skirting_hue'))
+    warm = [st for st in ladder if steps[int(st)]['wall_RminusB'] is not None and steps[int(st)]['wall_RminusB'] >= 4 and teak_ok(st)]
     sage_ok = [st for st in warm if 85 <= steps[int(st)]['sage_hue'] <= 110]
     dist = lambda st: max(0, 85 - steps[int(st)]['sage_hue'], steps[int(st)]['sage_hue'] - 110)
     # lowest warm-wall step whose lit sage reads sage (hue 85-110); else the warm step whose sage hue is CLOSEST to that band
