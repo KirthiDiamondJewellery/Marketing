@@ -121,7 +121,7 @@ def classify(cams, path_out):
     bgs = [n.inputs['Strength'].default_value for n in bg]
     def lum(fp):
         im = bpy.data.images.load(fp); a = np.array(im.pixels[:]).reshape(-1, 4)[:, :3]; bpy.data.images.remove(im)
-        return float((a @ np.array([0.2126, 0.7152, 0.0722])).mean())
+        return a @ np.array([0.2126, 0.7152, 0.0722])
     tmp = os.path.join(os.path.dirname(path_out), '_cls.exr')
     for k in cams:
         _aim(cam, k); sc.camera = cam; r = {}
@@ -132,18 +132,53 @@ def classify(cams, path_out):
             sc.render.filepath = tmp; bpy.ops.render.render(write_still=True); r[mode] = lum(tmp)
         for o in lamps + suns: o.hide_render = False
         for n, v in zip(bg, bgs): n.inputs['Strength'].default_value = v
-        tot = r['lamp'] + r['day']
-        k['lum_lamp'], k['lum_day'] = round(r['lamp'], 4), round(r['day'], 4)
-        k['wb'] = 3500 if r['lamp'] > r['day'] else 5000
+        # main surfaces = the lit area of the frame: share of non-dark pixels whose light is mostly lamp (by area, not by energy,
+        # so one bright pendant cannot outvote a day-lit floor)
+        Lt = r['lamp'] + r['day']; lit = Lt > max(0.01, np.percentile(Lt, 20) * 0.5)
+        share = float((r['lamp'][lit] > r['day'][lit]).mean()) if lit.any() else 1.0; tot = float(Lt.mean())
+        k['lum_lamp'], k['lum_day'], k['lamp_area_share'] = round(float(r['lamp'].mean()), 4), round(float(r['day'].mean()), 4), round(share, 3)
+        k['wb'] = 3500 if share >= 0.5 else 5000
         k['ev'] = 0.0 if k['wb'] == 3500 else (0.5 if tot < 0.08 else 0.25 if tot < 0.14 else 0.0)
-        print('cls', k['cam'], k['lum_lamp'], k['lum_day'], k['wb'], k['ev'], flush=True)
+        print('cls', k['cam'], k['lum_lamp'], k['lum_day'], k['lamp_area_share'], k['wb'], k['ev'], flush=True)
+    json.dump(cams, open(path_out, 'w'), indent=1)
+
+
+def classify2(cams, path_out):
+    """per camera: one small combined render, graded twice (WB 3500 / 5000 is a view transform, no re-render). The main surfaces'
+    near-neutral pixels (walls, whites, marble: bright, low chroma) decide: 3500 K when they stay warm-neutral (R >= B) at 3500 K,
+    i.e. lamps really light them; otherwise daylight dominates the surfaces' colour -> 5000 K, +0.25/+0.5 EV if the frame is dim.
+    Energy alone misleads: a 2700 K lamp is only mildly warm at 3500 K, skylight turns strongly blue."""
+    import numpy as np
+    sc = bpy.context.scene; sc.render.engine = 'CYCLES'; c = sc.cycles; c.device = 'CPU'; c.samples = 12; c.use_denoising = True
+    sc.render.resolution_x, sc.render.resolution_y, sc.render.resolution_percentage = 320, 200, 100
+    sc.render.image_settings.file_format = 'PNG'; cam = bpy.data.objects.get('Camera'); vs = sc.view_settings; vs.use_white_balance = True
+    tmp = os.path.join(os.path.dirname(path_out), '_cls2.png')
+    def grade(wb):
+        vs.white_balance_temperature = wb; bpy.data.images['Render Result'].save_render(tmp, scene=sc)
+        im = bpy.data.images.load(tmp); a = np.array(im.pixels[:]).reshape(-1, 4)[:, :3]; bpy.data.images.remove(im); return a
+    for k in cams:
+        _aim(cam, k); sc.camera = cam; bpy.ops.render.render(); a35 = grade(3500); a50 = grade(5000)
+        # neutral = bright and low saturation under BOTH grades (excludes warm wood/rugs, which stay saturated at 5000 K)
+        def sat(a): return (a.max(1) - a.min(1)) / np.maximum(a.max(1), 1e-3)
+        L = a50.mean(1); neut = (L > np.percentile(L, 70)) & (sat(a50) < 0.12) & (sat(a35) < 0.20)
+        if neut.sum() < 40: neut = (L > np.percentile(L, 70)) & (sat(a50) < 0.2)
+        k['neutral_px'] = int(neut.sum())
+        rb35 = float(np.median(a35[neut, 0] - a35[neut, 2])); rb50 = float(np.median(a50[neut, 0] - a50[neut, 2]))
+        k['rb_3500'], k['rb_5000'] = round(rb35, 3), round(rb50, 3)
+        k['wb'] = 3500 if rb35 >= 0.0 else 5000
+        Lm = float(np.median(a50.mean(1)))
+        k['ev'] = 0.0 if k['wb'] == 3500 else (0.5 if Lm < 0.25 else 0.25 if Lm < 0.35 else 0.0)
+        print('cls2', k['cam'], k['rb_3500'], k['rb_5000'], k['wb'], k['ev'], round(Lm, 3), flush=True)
+    vs.white_balance_temperature = 5000
     json.dump(cams, open(path_out, 'w'), indent=1)
 
 
 if __name__ == '__main__':
     a = sys.argv[1:]
     bpy.ops.wm.open_mainfile(filepath=a[1])
-    if a[0] == 'classify':
+    if a[0] == 'classify2':
+        classify2(json.load(open(a[2])), a[3])
+    elif a[0] == 'classify':
         classify(json.load(open(a[2])), a[3])
     elif a[0] == 'cams':
         names = [n for s in a[3:] for n in s.split('|')]
