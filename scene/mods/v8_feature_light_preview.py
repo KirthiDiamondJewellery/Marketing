@@ -13,8 +13,8 @@ os.makedirs(out, exist_ok=True); bpy.ops.wm.open_mainfile(filepath=os.path.abspa
 EYE = 1.5
 EV_EXP = 0.45
 V = {   # name: (camera xyz, look-at xy, lens mm, shift_y, mood). Level cameras (straight verticals), framing by lens shift.
-    '01_hero':    ((1.20, 0.20, 1.60), (6.20, 0.37), 28, 0.06, 'evening'),   # east along the brick from the slider side; dome out of frame
-    '02_day':     ((1.20, 0.20, 1.60), (6.20, 0.37), 28, 0.06, 'day'),
+    '01_hero':    ((0.90, 0.75, 1.60), (5.89, 1.10), 28, 0.03, 'evening'),   # frontal from the dining edge: shade on plain brick, >=25 px under the wall plate
+    '02_day':     ((0.90, 0.75, 1.60), (5.89, 1.10), 28, 0.03, 'day'),
     '03_detail':  ((1.40, 0.30, 1.62), (6.35, 1.00), 40, 0.20, 'evening'),   # along the hero sightline; checked clear of every gallery piece
     '04_context': ((2.30, 4.85, EYE), (3.70, 1.00), 24, 0.04, 'evening'),   # foyer route (walkthrough)
 }
@@ -48,6 +48,13 @@ bg = next((n for n in sc.world.node_tree.nodes if n.type == 'BACKGROUND'), None)
 # global render grade (STYLE.md @380a094): camera WB 3500 K for lamp-lit (evening) views, 5000 K for daylight views; lamps 2700 K, albedos true
 sc.view_settings.use_white_balance = True
 sc.view_settings.white_balance_temperature = 3500
+# PREVIEW-ONLY (coordinator r3): the living dome slid 0.8 m further from the lantern along its beam until the living package moves it;
+# the dome's light goes with it (the opal diffuser is parented to the dome). Nothing is saved.
+_dome = bpy.data.objects.get('Living – Ceiling pendant'); _dl = bpy.data.objects.get('Living – Light')
+if _dome is not None and _dome.matrix_world.translation.y < 2.4:
+    _dome.location.y += 0.8
+    if _dl is not None and _dl.parent is None: _dl.location.y += 0.8
+lantern_glow = bpy.data.objects.get('v8_feature_light glow'); glow_e = lantern_glow.data.energy if lantern_glow else None
 exp0 = sc.view_settings.exposure
 cam = bpy.data.objects.new('v8fl_preview_cam', bpy.data.cameras.new('v8fl_preview_cam')); sc.collection.objects.link(cam); sc.camera = cam
 cam.data.sensor_width = 36; cam.data.sensor_fit = 'HORIZONTAL'; cam.data.clip_start = 0.05
@@ -58,6 +65,7 @@ for name, (loc, txy, lens, shift, mood) in V.items():
     if bg: bg.inputs['Strength'].default_value = bg_s * (0.04 if ev else 1.0)
     sc.view_settings.exposure = exp0 + (EV_EXP if ev else 0.0)
     sc.view_settings.white_balance_temperature = 3500 if ev else 5000   # STYLE.md @380a094: lamp-lit views 3500 K, daylight views 5000 K
+    if lantern_glow is not None: lantern_glow.data.energy = glow_e * (1.0 if ev else 0.4)   # review r3: lantern at 40 % by day
     cam.data.lens = lens; cam.data.shift_y = shift
     cam.location = loc; tgt = Vector((txy[0], txy[1], loc[2]))
     cam.rotation_euler = (tgt - Vector(loc)).to_track_quat('-Z', 'Y').to_euler()
