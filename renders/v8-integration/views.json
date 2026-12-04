@@ -34,5 +34,51 @@
     "pixels": 960
    }
   }
+ },
+ "02_bathroom_2.jpg": {
+  "room": "Bathroom 2",
+  "rect": [
+   -7.869,
+   -1.913,
+   -5.439,
+   -0.383
+  ],
+  "cam": [
+   -7.569,
+   -1.613,
+   1.5
+  ],
+  "yaw_deg": 30.0,
+  "lens": 16.0,
+  "wb": 3500.0,
+  "exposure_ev": 0.1,
+  "grade": {
+   "wb": 3500.0,
+   "ev": 0.0,
+   "test": "neutral R-B",
+   "rb_at_lamp_wb": 41.0,
+   "lamp_wb": 3500.0,
+   "rb_at_5000": 107.0,
+   "luma_5000": 80.9
+  },
+  "spp": 48,
+  "seconds": 395.4,
+  "samples": {
+   "v8_baths old teak": {
+    "target_albedo": "#7a4f2c",
+    "sampled_render": "#774026",
+    "pixels": 119
+   },
+   "Door teak": {
+    "target_albedo": "#7a4f2c",
+    "sampled_render": "#874627",
+    "pixels": 960
+   },
+   "Baths teak": {
+    "target_albedo": "#7a4f2c",
+    "sampled_render": "#67341c",
+    "pixels": 230
+   }
+  }
  }
 }

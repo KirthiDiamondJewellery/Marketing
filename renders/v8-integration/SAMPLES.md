@@ -3,3 +3,6 @@
 | material | target albedo | sampled render | view | camera WB | pixels |
 |---|---|---|---|---|---|
 | Door teak | #7a4f2c | #6a321c | 01_bathroom_1.jpg | 3500 K +0.0 EV | 960 |
+| v8_baths old teak | #7a4f2c | #774026 | 02_bathroom_2.jpg | 3500 K +0.0 EV | 119 |
+| Door teak | #7a4f2c | #874627 | 02_bathroom_2.jpg | 3500 K +0.0 EV | 960 |
+| Baths teak | #7a4f2c | #67341c | 02_bathroom_2.jpg | 3500 K +0.0 EV | 230 |
