@@ -1,0 +1,2 @@
+[  723.6s]   west_balcony: exported room_west_balcony.glb 3.08 MB, 78602 tris {'ceiling': 64, 'floor': 224, 'glass': 4, 'outdoor': 77539, 'wall': 771}, export 3s, ROOM TOTAL 723s
+[ 1129.2s]   wet_kitchen: exported room_wet_kitchen.glb 0.21 MB, 2374 tris {'ceiling': 216, 'floor': 110, 'furn': 1582, 'wall': 466}, export 1s, ROOM TOTAL 406s
