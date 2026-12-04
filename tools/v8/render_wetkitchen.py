@@ -34,7 +34,7 @@ os.makedirs(os.path.join(S, os.environ.get('OUTDIR', 'prev')), exist_ok=True)
 LADDER = [3000.0, 3250.0, 3500.0, 3800.0, 4200.0, 5000.0]
 NEUTRAL = {'wet_kitchen_a': (820, 300), 'wet_kitchen_b': (640, 480), 'pantry': (750, 250), 'walkin_pantry': (640, 320),
            'kitchen_arch_from_dining': (900, 110), 'passage_arch_from_lounge': (300, 400)}
-SAGEPT = {'wet_kitchen_a': (300, 740), 'wet_kitchen_b': (640, 120), 'pantry': (1150, 400), 'walkin_pantry': (410, 600),
+SAGEPT = {'wet_kitchen_a': (420, 700), 'wet_kitchen_b': (640, 120), 'pantry': (1150, 400), 'walkin_pantry': (410, 600),
           'kitchen_arch_from_dining': (1120, 450), 'passage_arch_from_lounge': (640, 500)}
 WORLDPT = {'kitchen_arch_from_dining': ((0.76, 3.946, 2.25), (0.76, 3.946, 1.25)),        # lime arch face (E pier, dining side): upper = neutral, lower = feature
            'passage_arch_from_lounge': ((-3.50, -0.385, 1.30), (-3.50, -1.15, 2.64))}     # N jamb reveal (lime) = neutral, soffit = feature
@@ -44,10 +44,10 @@ def _proj(xyz):
 import numpy as np, colorsys
 TEAKPT = {'wet_kitchen_a': (550, 420), 'pantry': (60, 300), 'kitchen_arch_from_dining': (700, 240), 'passage_arch_from_lounge': (900, 400)}   # lit teak (STYLE 5db0a49: hue >= 14)
 TEAKMIN = {'wet_kitchen_b': 12.0, 'walkin_pantry': 12.0}   # r5 review: lit utility leaf h >= 14 in 01 / 03   # STYLE ee9ea2a: sage kitchens, sage band first, teak floor h12
-HERO = {'wet_kitchen_a': [('sage', (300, 740), 85, 110)], 'wet_kitchen_b': [('sage', (640, 120), 85, 110)], 'pantry': [('sage', (1150, 400), 85, 110)],
+HERO = {'wet_kitchen_a': [('sage', (420, 700), 85, 110)], 'wet_kitchen_b': [('sage', (640, 120), 85, 110)], 'pantry': [('sage', (1150, 400), 85, 110)],
         'walkin_pantry': [('sage', (410, 600), 85, 110)], 'kitchen_arch_from_dining': [('teal', (1250, 350), 165, 185)],
         'passage_arch_from_lounge': [('teal', (300, 300), 165, 185)]}       # STYLE 5db0a49 + ee9ea2a: hero colours on hue
-FIXED = {'wet_kitchen_a': 3000.0, 'wet_kitchen_b': 3000.0, 'pantry': 3000.0, 'walkin_pantry': 3000.0}   # STYLE 20a7bfd
+FIXED = {k: 3000.0 for k in ('wet_kitchen_a', 'wet_kitchen_b', 'pantry', 'walkin_pantry', 'kitchen_arch_from_dining', 'passage_arch_from_lounge')}   # coordinator r5: every view at 3000 K (STYLE 20a7bfd)
 def _hue(px): return colorsys.rgb_to_hsv(*(v / 255 for v in px))[0] * 360
 from PIL import Image
 def _px(path, xy, rx=7):
@@ -74,7 +74,7 @@ for n in names:
         if base_ok and base_pick is None: base_pick = K_
     note = '' if pick else ' (no step keeps every hero on hue -> lowest step passing plaster + teak)'
     pick = pick or base_pick or LADDER[-1]
-    if n in FIXED: pick, note = FIXED[n], ' (STYLE 20a7bfd: sage-kitchen view fixed at 3000 K)'
+    if n in FIXED: pick, note = FIXED[n], ' (coordinator r5 / STYLE 20a7bfd: graded at 3000 K)'
     vs.white_balance_temperature = pick; img.save_render(out, scene=sc)
     for K_, nw, rb, sg, th, hs in rows: print('GRADE %-26s %6.0f K  plaster #%02x%02x%02x R-B %+4d   feature #%02x%02x%02x  teak h %s  %s %s' % (n, K_, *nw, rb, *sg, '%.1f' % th if th is not None else '-', '  '.join('%s h%.1f' % (l, h) for l, h, a, b in hs), '<- PICK' + note if K_ == pick else ''), flush=True)
     print('RENDERED', out, 'WB', pick, flush=True)

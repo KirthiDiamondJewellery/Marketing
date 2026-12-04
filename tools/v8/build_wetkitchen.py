@@ -1,4 +1,4 @@
-"""build the preview chain as it ships: v5 -> v8_wallfix -> v7_kitchen -> v7_dining_ceiling -> v8_walkin_pantry -> v7_main_kitchen (helper Y) [v8_diningwall (helper P) after v8_walkin_pantry]
+"""build the preview chain as it ships: v5 -> v8_wallfix (ad87e9d) -> v7_kitchen -> v7_dining_ceiling (helper K 37443bf) -> v8_walkin_pantry -> v7_main_kitchen (helper Y) [v8_diningwall (helper P) after v8_walkin_pantry]
    (python3 build.py v7  = v5 -> v7_kitchen -> v7_dining_ceiling only)
    PREVIEW-ONLY stand-ins for other packages (not in any module; coordinator r2): palm wall -> peacock-teal limewash #0f5a60 (Option B,
    dining + family-lounge west wall and the passage-arch face, lime reveals), cane dining chairs, tan leather lounge sofa + cane lounge armchair hidden."""
