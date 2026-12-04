@@ -104,13 +104,14 @@ LAYOUT = [  # name, bbox centre x, y, rotation (deg, None = keep)  -- the whole 
     ('Rug #153', 3.40, -3.50, None),
     ('Pouf #159', 1.78, -3.45, None),                    # beside the jhoola's west end, clear of the armchair and of the bar approach
     ('Plant #160', 1.66, -1.01, None),                   # was standing through the family-lounge slider glass
-    ('Lantern #162', 1.52, -5.12, None),
+    ('Lantern #162', 3.18, -3.72, None),                 # onto the jhoola side table (lifted in relayout, 2200 K candle light)
     ('Lantern #165', 6.80, -0.78, None),
     ('Tree #170 planter', 7.20, -4.74, None),            # the two big tree pots stand south of the bar's sight line east to the river bend
     ('Tree #169 planter', 8.85, -4.40, None),
 ]
 
-DROP = ['Lantern #163', 'Lantern #164', 'Pot plant #168', 'Pot plant #183', 'Pot plant #184', 'Pot plant #185', 'Plant #161']   # max 2 of any decor piece
+DROP = ['Lantern #163', 'Lantern #164', 'Pot plant #168', 'Pot plant #183', 'Pot plant #184', 'Pot plant #185', 'Plant #161',
+        'Plant #160', 'Pot plant #166', 'Pot plant #167']   # max 2 of any decor piece; the urn by the family slider + the white pots at the living threshold go
 
 def relayout():
     for n in DROP:
@@ -122,6 +123,20 @@ def relayout():
     for name, x, y, r in LAYOUT:
         o = _place(name, x, y, r)
         if o: moved.append(name)
+    lan = bpy.data.objects.get(PFX + 'Lantern #162'); tab = bpy.data.objects.get(PFX + 'Round table #157')
+    if lan and tab:
+        bpy.context.view_layer.update(); lan.location.z += _bbox(tab)[1].z + 0.01 - _bbox(lan)[0].z; bpy.context.view_layer.update()
+        lo, hi = _bbox(lan); c = (lo + hi) / 2
+        li = VB._light(PFX + 'Lantern #162 candle', 'POINT', (c.x, c.y, lo.z + (hi.z - lo.z) * 0.35), 2.5, size=0.015)
+        li.data.color = (1, 1, 1); li.data.use_temperature = True; li.data.temperature = 2200.0
+        mw = li.matrix_world.copy(); li.parent = lan; li.matrix_world = mw
+    tp = bpy.data.objects.get(PFX + 'Tree #169 planter')                 # max 2 urns: this one becomes an indigo-glazed pot
+    if tp:
+        glaze = mat('V7 deck glaze indigo', '#2f3e6b', 0.22)
+        for q in C.family(tp):
+            if q.type == 'MESH':
+                for sl in q.material_slots:
+                    if sl.material and any(k in sl.material.name.lower() for k in ('terracotta', 'clay', 'pot', 'urn')): sl.material = glaze
     LOG('v7 deck: re-laid', len(moved), 'pieces')
     return moved
 
@@ -161,6 +176,7 @@ def settle(log=print):
 
 # ================================================================================================ materials
 TEAK_LO, TEAK_HI = '#6b4428', '#8a5a30'          # STYLE.md old-teak range
+TEAK_AVG = '#82582c'                             # graded albedo average of the deck old teak
 def m_teak():
     """deck old teak: the flat's own teak veneer scan (the packed 'teak_veneer' set used by 'Door teak' / 'Baths teak'), graded into the
     STYLE old-teak range #6b4428-#8a5a30, satin.  Grain runs up the uprights (slats, flutes, posts) and along X on level faces; every
@@ -189,27 +205,54 @@ def m_teak():
         if k != 'diff':
             try: im.colorspace_settings.name = 'Non-Color'
             except Exception: pass
-    # grade: scan mean (0.70, 0.50, 0.35) linear -> #7b4f2c (middle of the old-teak range) linear
-    tgt = col('#7b4f2c'); gain = (tgt[0] / 0.70, tgt[1] / 0.50, tgt[2] / 0.35)
+    # grade: scan mean (0.7016, 0.5044, 0.3460) linear -> TEAK_AVG.  Measured: graded scan average = #82582c sRGB, hue 30.7 deg, sat 0.66
+    # (hue held a few degrees above #7b4f2c because sky fill pulls rendered teak towards red; review r3 asked for 26-30 deg in render)
+    tgt = col(TEAK_AVG); gain = (tgt[0] / 0.7016, tgt[1] / 0.5044, tgt[2] / 0.3460)
     g = _N(nt, 'Mix'); g.data_type = 'RGBA'; g.blend_type = 'MULTIPLY'; g.inputs[0].default_value = 1.0; L(tex['diff'].outputs['Color'], g.inputs[6]); g.inputs[7].default_value = (*gain, 1)
     hsv = _N(nt, 'HueSaturation'); L(g.outputs[2], hsv.inputs['Color'])
-    L(_math(nt, 'ADD', 0.49, _math(nt, 'MULTIPLY', oi.outputs['Random'], 0.02)), hsv.inputs['Hue'])
+    L(_math(nt, 'ADD', 0.494, _math(nt, 'MULTIPLY', oi.outputs['Random'], 0.012)), hsv.inputs['Hue'])            # +-2 deg per board
     L(_math(nt, 'ADD', 0.95, _math(nt, 'MULTIPLY', oi.outputs['Random'], 0.10)), hsv.inputs['Value'])
-    ao = _N(nt, 'AmbientOcclusion'); ao.samples = 8; ao.inputs['Distance'].default_value = 0.025; ao.only_local = True
-    aom = _N(nt, 'MapRange'); L(ao.outputs['AO'], aom.inputs[0]); aom.inputs[3].default_value = 0.55; aom.inputs[4].default_value = 1.0
+    ao = _N(nt, 'AmbientOcclusion'); ao.samples = 8; ao.inputs['Distance'].default_value = 0.012; ao.only_local = True     # only the flute valleys / slat gaps
+    aom = _N(nt, 'MapRange'); L(ao.outputs['AO'], aom.inputs[0]); aom.inputs[3].default_value = 0.82; aom.inputs[4].default_value = 1.0
     dk = _N(nt, 'Mix'); dk.data_type = 'RGBA'; dk.blend_type = 'MULTIPLY'; dk.inputs[0].default_value = 1.0; L(hsv.outputs[0], dk.inputs[6])
     cm = _N(nt, 'CombineColor'); [L(aom.outputs[0], cm.inputs[i]) for i in range(3)]; L(cm.outputs[0], dk.inputs[7])
     L(dk.outputs[2], p.inputs['Base Color'])
     if 'rough' in tex:
-        rr = _N(nt, 'MapRange'); L(tex['rough'].outputs['Color'], rr.inputs[0]); rr.inputs[3].default_value = 0.42; rr.inputs[4].default_value = 0.62; L(rr.outputs[0], p.inputs['Roughness'])
+        rr = _N(nt, 'MapRange'); L(tex['rough'].outputs['Color'], rr.inputs[0]); rr.inputs[3].default_value = 0.45; rr.inputs[4].default_value = 0.55; L(rr.outputs[0], p.inputs['Roughness'])
     else: p.inputs['Roughness'].default_value = 0.5
     if 'nor_gl' in tex:
         nm = _N(nt, 'NormalMap'); nm.inputs['Strength'].default_value = 0.35; L(tex['nor_gl'].outputs['Color'], nm.inputs['Color']); L(nm.outputs[0], p.inputs['Normal'])
-    try: p.inputs['Coat Weight'].default_value = 0.08; p.inputs['Coat Roughness'].default_value = 0.35
+    try: p.inputs['Specular IOR Level'].default_value = 0.30         # oiled satin, no coat: low sky reflection (it read mauve)
     except Exception: pass
     return m
 
-def m_terrazzo(): return MK.terrazzo()                 # shared 'Terrazzo worktop'
+TZ_BASE = '#e4dccb'
+TZ_CHIPS = [(0.00, '#8f877c'), (0.22, '#b98a4a'), (0.40, '#a35a3a'), (0.56, '#6e4e36'), (0.70, '#c8b89a'), (0.84, '#9b958d'), (0.95, '#2f3a30')]
+TZ_LAYERS = ((300.0, 0.30, 0.80), (120.0, 0.30, 0.70), (60.0, 0.28, 0.60), (30.0, 0.22, 0.45))   # (voronoi scale /m, radius, keep) -> 2, 5, 9, 15 mm chips
+def m_terrazzo():
+    """shared 'Terrazzo worktop', r4 spec (built here, or rebuilt in place if another module made it first): warm cream base #e4dccb with a
+    faint binder cloud, dense multi-size chips 2-15 mm (warm grey, ochre, terracotta, brown, beige, grey, a little green-black), honed
+    roughness 0.40-0.45, specular 0.3 so the shaded top does not mirror the blue sky"""
+    m = bpy.data.materials.get('Terrazzo worktop')
+    if m and m.get('deck_r4'): return m
+    if not m: m = bpy.data.materials.new('Terrazzo worktop'); m.use_nodes = True
+    nt = m.node_tree; L = nt.links.new
+    for n in list(nt.nodes): nt.nodes.remove(n)
+    out = nt.nodes.new('ShaderNodeOutputMaterial'); p = nt.nodes.new('ShaderNodeBsdfPrincipled'); L(p.outputs[0], out.inputs['Surface'])
+    vec = _N(nt, 'TexCoord').outputs['Object']
+    c = col(TZ_BASE); base = _ramp(nt, _noise(nt, vec, 2.5, 4.0), [(0.3, tuple(v * 0.965 for v in c)), (0.7, c)])
+    for scale, thr, keep in TZ_LAYERS:
+        v = _N(nt, 'TexVoronoi', Scale=scale, Randomness=1.0); L(vec, v.inputs['Vector'])
+        sep = _N(nt, 'SeparateColor'); L(v.outputs['Color'], sep.inputs[0])
+        mk = _math(nt, 'MULTIPLY', _math(nt, 'LESS_THAN', v.outputs['Distance'], thr), _math(nt, 'LESS_THAN', sep.outputs[1], keep))
+        chip = _ramp(nt, sep.outputs[0], [(pos, col(h)) for pos, h in TZ_CHIPS], interp='CONSTANT')
+        base = _mixc(nt, mk, base, chip)
+    L(base, p.inputs['Base Color'])
+    rr = _N(nt, 'MapRange'); L(_noise(nt, vec, 6.0, 2.0), rr.inputs[0]); rr.inputs[3].default_value = 0.40; rr.inputs[4].default_value = 0.46; L(rr.outputs[0], p.inputs['Roughness'])
+    p.inputs['Specular IOR Level'].default_value = 0.30
+    L(_bump(nt, _noise(nt, vec, 900.0, 1.0), 0.03, 0.0002), p.inputs['Normal'])
+    m['deck_r4'] = 1
+    return m
 def m_brass(): return MK.antique_brass()               # shared 'Antique brass'
 
 def m_fabric(name, hexc, sheen=0.35):
@@ -240,10 +283,23 @@ def m_balustrade_glass():
     if m: return m
     m = bpy.data.materials.new('V7 deck balustrade glass'); m.use_nodes = True; nt = m.node_tree; nt.nodes.remove(P(m)); out = next(n for n in nt.nodes if n.type == 'OUTPUT_MATERIAL')
     tr = _N(nt, 'BsdfTransparent'); tr.inputs['Color'].default_value = (0.95, 0.97, 0.96, 1); gl = _N(nt, 'BsdfGlossy', Roughness=0.02); fr = _N(nt, 'Fresnel', IOR=1.5)
-    mx = _N(nt, 'MixShader'); nt.links.new(_math(nt, 'MULTIPLY', fr.outputs[0], 0.45, clamp=True), mx.inputs[0]); nt.links.new(tr.outputs[0], mx.inputs[1]); nt.links.new(gl.outputs[0], mx.inputs[2])
+    mx = _N(nt, 'MixShader'); nt.links.new(_math(nt, 'MULTIPLY', fr.outputs[0], 0.22, clamp=True), mx.inputs[0]); nt.links.new(tr.outputs[0], mx.inputs[1]); nt.links.new(gl.outputs[0], mx.inputs[2])
     nt.links.new(mx.outputs[0], out.inputs['Surface']); return m
+def m_deck_opal():
+    """deck sconce globe: opal glass whose 2700 K glow falls off from the centre to the rim (keeps its form, never a flat clipped disc);
+    'sconce level' (material value node) scales the glow -- the preview script drops it to 10 % in daylight views"""
+    m = bpy.data.materials.get('V7 deck opal globe')
+    if m: return m
+    m = bpy.data.materials.new('V7 deck opal globe'); m.use_nodes = True; nt = m.node_tree; p = P(m); L = nt.links.new
+    p.inputs['Base Color'].default_value = (*col('#f4eee4'), 1); p.inputs['Roughness'].default_value = 0.35; p.inputs['Subsurface Weight'].default_value = 0.3
+    bb = _N(nt, 'Blackbody'); bb.inputs['Temperature'].default_value = 2700.0; L(bb.outputs[0], p.inputs['Emission Color'])
+    lv = _N(nt, 'Value'); lv.name = lv.label = 'sconce level'; lv.outputs[0].default_value = 1.0
+    lw = _N(nt, 'LayerWeight', Blend=0.6)
+    fall = _math(nt, 'POWER', _math(nt, 'SUBTRACT', 1.0, lw.outputs['Facing']), 1.6)                  # 1 at the centre -> 0 at the rim
+    L(_math(nt, 'MULTIPLY', _math(nt, 'MULTIPLY_ADD', fall, 1.25, 0.18), lv.outputs[0]), p.inputs['Emission Strength'])
+    return m
 def m_black_steel(): return mat('V7 deck black steel', '#141312', 0.42, 0.85)
-def m_smoked_glass(): return mat('V7 deck smoked glass', '#3a3127', 0.03, 0.0, Transmission_Weight=0.85, IOR=1.5)
+def m_smoked_glass(): return mat('V7 deck smoked glass', '#6a5a48', 0.03, 0.0, Transmission_Weight=0.92, IOR=1.5)
 def _m_bb(name, strength):
     """diffuser / lamp emission at 2700 K blackbody"""
     m = bpy.data.materials.get(name)
@@ -251,7 +307,7 @@ def _m_bb(name, strength):
     m = mat(name, '#fff0dc', 0.4, 0.0, Emission_Strength=strength); nt = m.node_tree
     bb = nt.nodes.new('ShaderNodeBlackbody'); bb.inputs['Temperature'].default_value = 2700.0; nt.links.new(bb.outputs[0], P(m).inputs['Emission Color'])
     return m
-def m_cooler_glow(): return _m_bb('V7 deck cooler glow', 6.0)
+def m_cooler_glow(): return _m_bb('V7 deck cooler glow', 14.0)
 def m_led(): return _m_bb('V7 deck LED', 14.0)
 
 # ================================================================================================ geometry helpers
@@ -312,7 +368,7 @@ YF = WALL_Y - 0.42             # backbar carcass face -1.1125
 XP0, XP1 = 6.00, 6.341         # counter body (east edge of the old deck)
 YP1 = -3.60                    # counter south end
 TOP_B = (0.88, 0.92); TOP_P = (1.02, 1.06); PL = 0.10
-STOOLS_Y = (-2.20, -2.78, -3.36); STOOL_X = 5.47
+STOOLS_Y = (-2.38, -2.92, -3.46); STOOL_X = 5.47   # >= 1.0 m clear in front of the backbar doors / cooler (face y -1.11)
 SLAT_TOP = 2.86                # under the 2.9 m wall head / coping
 SH0, SH1 = 4.92, 5.68          # floating shelves (between the sconces)
 SCONCE_X = (4.78, 5.82); SCONCE_Z = 1.90
@@ -332,7 +388,7 @@ def build_bar():
     A(_box('Bar cooler top panel', cx0, cx1, YF + 0.02, WALL_Y, cz1, TOP_B[0], teak, 0.003))
     A(_box('Bar cooler floor', cx0, cx1, YF + 0.02, WALL_Y, PL, cz0, teak, 0.003))
     A(_box('Bar cooler side', cx1 - 0.012, cx1, YF + 0.02, WALL_Y, PL, TOP_B[0], teak, 0.003))
-    A(_box('Bar cooler interior back', cx0, cx1, WALL_Y - 0.04, WALL_Y - 0.02, cz0, cz1, teak, 0.0))
+    A(_box('Bar cooler interior back', cx0, cx1, WALL_Y - 0.04, WALL_Y - 0.02, cz0, cz1, mat('V7 deck cooler back', '#8a8178', 0.6), 0.0))   # warm-grey back panel
     # glass door: teak frame proud of the carcass with a 3 mm shadow reveal, smoked glass, antique-brass bar pull
     dx0, dx1, dz0, dz1 = cx0 + 0.003, cx1 - 0.003, cz0 + 0.003, cz1 - 0.003; yd0, yd1 = YF - 0.022, YF + 0.0
     for nm, (a0, a1, b0, b1) in {'l': (dx0, dx0 + fr, dz0, dz1), 'r': (dx1 - fr, dx1, dz0, dz1), 'b': (dx0 + fr, dx1 - fr, dz0, dz0 + fr), 't': (dx0 + fr, dx1 - fr, dz1 - fr, dz1)}.items():
@@ -389,6 +445,8 @@ def build_bar():
     bowl = _lathe('Bar shelf brass bowl', [(0, 0), (0.05, 0), (0.09, 0.04), (0.095, 0.05), (0.088, 0.05), (0.045, 0.006), (0, 0.006)], brass, 40); bowl.location = (SH1 - 0.17, WALL_Y - 0.14, 1.67); A(bowl)
     for k, x in enumerate(SCONCE_X):
         sc = VB.make_globe_sconce(PFX + f'Bar sconce {k}', brass); sc.matrix_world = _T(x, WALL_Y - 0.028, SCONCE_Z) @ _RZ(0); A(sc)
+        for q in C.family(sc):
+            if q.type == 'MESH' and q.name.endswith('globe'): q.data.materials.clear(); q.data.materials.append(m_deck_opal())
     # ---------------------------------------------------------------- counter return along the east edge (fluted west, south and east faces)
     A(_box('Bar counter plinth', XP0 + 0.05, XP1 - 0.05, YP1 + 0.05, WALL_Y - 0.001, FLOOR_Z + 0.001, PL, dark, 0.003))
     A(_box('Bar counter body', XP0, XP1, YP1, WALL_Y, PL, TOP_P[0], teak, 0.004))
@@ -425,8 +483,11 @@ def build_bar():
     # globe sconces: a scallop up and down the slats from each (narrow spots grazing the slat face) + the globe's own glow
     for k, x in enumerate(SCONCE_X):
         for dz, nm in ((1, 'up'), (-1, 'down')):
-            A(VB._light(PFX + f'Bar sconce {k} scallop {nm}', 'SPOT', (x, WALL_Y - 0.075, SCONCE_Z + 0.08 * dz), 7.0, aim=(x, WALL_Y - 0.03, SCONCE_Z + 1.0 * dz), size=0.02, spot=58, blend=0.35))
-    A(VB._light(PFX + 'Bar cooler lamp', 'POINT', ((cx0 + cx1) / 2, YF + 0.14, cz1 - 0.08), 10.0, size=0.04, color=WARM))
+            A(VB._light(PFX + f'Bar sconce {k} scallop {nm}', 'SPOT', (x, WALL_Y - 0.075, SCONCE_Z + 0.08 * dz), 4.9, aim=(x, WALL_Y - 0.03, SCONCE_Z + 1.0 * dz), size=0.02, spot=58, blend=0.35))
+    A(VB._light(PFX + 'Bar cooler lamp', 'AREA', ((cx0 + cx1) / 2, YF + 0.12, cz1 - 0.012), 14.0, aim=((cx0 + cx1) / 2, YF + 0.16, cz0), shape='RECTANGLE', sx=cx1 - cx0 - 0.08, sy=0.02, spread=150))
+    # worktop-lip LED channels (2700 K, ~9 W/m): under the return's knee overhang and under the backbar worktop front -> warm pools on deck + fluting
+    A(VB._light(PFX + 'Bar return lip LED', 'AREA', (XP0 - 0.25, (YP1 + YF) / 2, TOP_P[0] - 0.004), 9.0 * (YF - YP1), aim=(XP0 - 0.25, (YP1 + YF) / 2, 0.0), shape='RECTANGLE', sx=0.02, sy=YF - YP1 - 0.1, spread=140))
+    A(VB._light(PFX + 'Bar backbar lip LED', 'AREA', ((XB0 + XB1) / 2, YF - 0.012, TOP_B[0] - 0.004), 9.0 * (XB1 - XB0), aim=((XB0 + XB1) / 2, YF - 0.012, 0.0), shape='RECTANGLE', sx=XB1 - XB0 - 0.1, sy=0.02, spread=140))
     for p_ in parts:
         if p_.name.startswith('Bar '): p_.name = PFX + p_.name
     for q in parts:
@@ -437,7 +498,7 @@ def build_bar():
                 except Exception: o.data.color = WARM
                 try: o.visible_camera = False
                 except Exception: pass
-                if 'sconce' in o.name and o.data.type == 'POINT': o.data.energy = 6.0      # the globe itself: a brighter warm glow
+                if 'sconce' in o.name and o.data.type == 'POINT': o.data.energy = 4.2      # the globe lamp (-30 % vs r3)
     root = new_root(PFX + 'Bar'); adopt(root, *[q for q in parts if q.parent is None]); root['dims'] = (XP1 - XB0, WALL_Y - YP1, TOP_P[1])
     _link(root, coll)
     # ---------------------------------------------------------------- stools: saffron cotton upholstered pads (no cane, no leather), antique-brass foot rings
@@ -450,6 +511,7 @@ def build_bar():
                 for sl in o.material_slots:
                     if sl.material and 'brass' in sl.material.name.lower(): sl.material = brass
                     elif sl.material and 'leather' in sl.material.name.lower(): sl.material = m_hero('saffron')     # cotton pad, no leather
+                    elif sl.material and 'wood' in sl.material.name.lower(): sl.material = teak                    # ONE old teak on the deck
     LOG('v7 deck: bar built: backbar x %.2f..%.2f (face y %.3f), counter x %.2f..%.2f y %.2f..%.2f top %.2f, %d stools facing east'
         % (XB0, XB1, YF, XP0, XP1, WALL_Y, YP1, TOP_P[1], len(stools)))
     return root, stools
@@ -501,7 +563,7 @@ def _offset_poly(pts, d):
 
 def build_beds():
     coll = _coll(ROOM); teak = m_teak(); parts = []
-    mulch = mat('V7 deck bed mulch', '#3a2e24', 0.95)
+    mulch = mat('V7 deck bark mulch', '#4a3826', 0.95)
     # WD-04 (v8_wallfix): a 740 mm structural column stands on the terrace edge -> the bed is built in two runs either side of it
     cols = []
     for o in bpy.data.objects:
@@ -531,55 +593,92 @@ def build_beds():
     ferns = [bpy.data.objects.get(PFX + f'Shrub #{n}') for n in range(172, 183)]; ferns = [q for q in ferns if q]
     grass_m = mat('V7 deck fountain grass', '#8f8a52', 0.6); mondo_m = mat('V7 deck mondo grass', '#24331c', 0.5); sans_m = mat('V7 deck sansevieria', '#3f5a2c', 0.45)
     gb = decor._B(); lb = decor._B()
-    # dense drifts in two staggered rows: a taller back row (fountain grass / sansevieria) against the glass, a low front row (mondo, ferns,
-    # creeping jenny trailing over the deck-side lip); species change in drifts of 3-6 plants, nothing over ~0.6 m
-    trail_m = mat('V7 deck creeping jenny', '#6f8a3a', 0.5)
-    def drift(seq_kinds, n):
-        out = []; i = 0
-        while len(out) < n: out += [seq_kinds[i % len(seq_kinds)]] * rng.randint(3, 6); i += 1
-        return out[:n]
-    rows = []
-    for row, y0, step in (('back', -5.74, (0.20, 0.28)), ('front', -5.585, (0.18, 0.26))):
-        x = 1.50 + (0.0 if row == 'back' else 0.11); pts = []
-        while x < 8.45:
-            if not any(g0 < x < g1 for g0, g1 in gaps): pts.append((x, y0 + rng.uniform(-0.035, 0.035)))
-            x += rng.uniform(*step)
-        rows.append((row, pts))
-    rows[0][1].extend([(8.82, -5.66), (9.02, -5.50), (9.20, -5.30)]); rows[1][1].extend([(8.80, -5.46), (9.05, -5.27)])
-    spots = rows[0][1] + rows[1][1]
-    kinds = drift(['grass', 'sans', 'grass', 'grass', 'sans'], len(rows[0][1])) + drift(['mondo', 'fern', 'trail', 'mondo', 'trail', 'fern'], len(rows[1][1]))
-    nf = 0
-    for (x, y), kd in zip(spots, kinds):
-        if kd == 'fern' and nf < min(7, len(ferns)):
-            o = ferns[nf]; nf += 1; bb = _bbox(o); w0 = max(bb[1].x - bb[0].x, bb[1].y - bb[0].y)
-            s_ = rng.uniform(0.34, 0.42) / w0                                  # front-row fern 0.34..0.42 m
-            o.rotation_euler = (0, 0, o.rotation_euler.z + rng.uniform(0, 2 * math.pi)); o.scale = tuple(v * s_ for v in o.scale); bpy.context.view_layer.update()
-            bb = _bbox(o); c = (bb[0] + bb[1]) / 2; o.location.x += x - c.x; o.location.y += y - c.y; o.location.z += zs - bb[0].z + 0.01
-        elif kd == 'grass':
-            _blades(gb, (x, y, zs), rng.randint(55, 80), rng.uniform(0.42, 0.60), 0.15, grass_m, rng, w=0.006, arch=0.30)
-        elif kd in ('mondo', 'fern'):
-            _blades(gb, (x, y, zs), rng.randint(60, 80), rng.uniform(0.16, 0.24), 0.14, mondo_m, rng, w=0.004, arch=0.4)
-        elif kd == 'trail':
-            _blades(gb, (x, y, zs), rng.randint(25, 35), rng.uniform(0.10, 0.15), 0.12, mondo_m, rng, w=0.004, arch=0.4)
-            for k in range(rng.randint(4, 7)):                         # strands over the lip and down the bed face (11 mm off it)
-                xs = x + rng.uniform(-0.09, 0.09); drop = rng.uniform(0.12, 0.30); pts_ = []
-                for t in [i / 10 for i in range(11)]:
-                    if t < 0.4: pts_.append(Vector((xs, y + (-5.384 - y) * t / 0.4, zs + 0.03 + 0.012 * t)))
-                    else: pts_.append(Vector((xs + 0.02 * (t - 0.4), -5.384 + 0.006 * (t - 0.4), FLOOR_Z + BED_H + 0.008 - drop * (t - 0.4) / 0.6)))
-                for p0, p1 in zip(pts_[:-1], pts_[1:]):
-                    d = (p1 - p0).normalized(); side = Vector((1, 0, 0)) if abs(d.x) < 0.9 else Vector((0, 1, 0))
-                    for sg in (-1, 1):
-                        lb.leaf(p0, (d + side * sg * 0.9 + Vector((0, -0.4, 0))).normalized(), side, rng.uniform(0.022, 0.03), 0.018, trail_m, fold=0.1, bend=0.02)
-        else:
-            for k in range(rng.randint(6, 9)):
-                a = rng.uniform(0, 2 * math.pi); h = rng.uniform(0.34, 0.52); base = Vector((x + 0.045 * math.cos(a), y + 0.045 * math.sin(a), zs))
-                ax = Vector((0.2 * math.cos(a), 0.2 * math.sin(a), 1)).normalized(); lb.leaf(base, ax, Vector((math.cos(a), math.sin(a), 0)), h, 0.05, sans_m, fold=0.3, bend=0.06)
+    # r4 planting: irregular drifts at mixed heights over a continuous ground cover (no soil shows), randomised +-0.15 m / 0.7-1.3x / rotation:
+    # fountain grass clumps 0.4-0.9 m, broad-leaf alocasia masses, ferns, sansevieria, one bird-of-paradise accent, and two trailing species
+    # (creeping jenny lime, creeping fig dark) spilling 0.2-0.6 m over the deck-side lip
+    jenny_m = mat('V7 deck creeping jenny', '#7f9a3a', 0.5); fig_m = mat('V7 deck creeping fig', '#2f4a24', 0.45)
+    alo_m = mat('V7 deck alocasia', '#2c4a26', 0.35); bop_m = mat('V7 deck strelitzia leaf', '#3d5f34', 0.42); stem_m = mat('V7 deck strelitzia stem', '#5d6e3a', 0.6)
+    runs = [(1.50, gaps[0][0] if gaps else 8.45)] + ([(gaps[0][1], 8.45)] if gaps else [])
+    def in_bed(x): return any(r0 + 0.08 < x < r1 - 0.08 for r0, r1 in runs) or x > 8.45
+    # 1. ground cover carpet (mondo) on a jittered 0.11 m grid over the whole bed
+    x = 1.52
+    while x < 9.25:
+        for y in (-5.88, -5.77, -5.66, -5.55, -5.46):
+            xx, yy = x + rng.uniform(-0.04, 0.04), y + rng.uniform(-0.03, 0.03)
+            if x > 8.5 and yy > -5.40 - (x - 8.5) * 0.9: continue
+            if in_bed(xx): _blades(gb, (xx, yy, zs), rng.randint(14, 22), rng.uniform(0.09, 0.16), 0.08, mondo_m, rng, w=0.004, arch=0.4)
+        x += 0.11
+    # 2. drifts along the bed: species changes every 0.5-1.4 m, plants placed at random within the drift
+    kinds_ = ['grass', 'alocasia', 'fern', 'grass', 'sans', 'alocasia', 'grass', 'fern']; ki = 0; x = 1.55; drifts = []
+    while x < 9.1:
+        L_ = rng.uniform(0.5, 1.4); drifts.append((x, min(9.15, x + L_), kinds_[ki % len(kinds_)])); ki += 1; x += L_
+    nf = 0; spots = []
+    for d0, d1, kd in drifts:
+        n = max(2, int((d1 - d0) / rng.uniform(0.22, 0.32)))
+        for k in range(n):
+            xx = rng.uniform(d0, d1); yy = rng.uniform(-5.84, -5.52) if xx < 8.5 else rng.uniform(-5.70, -5.40)
+            if not in_bed(xx): continue
+            sc_ = rng.uniform(0.7, 1.3); spots.append((xx, yy))
+            if kd == 'grass':
+                _blades(gb, (xx, yy, zs), rng.randint(50, 80), rng.uniform(0.40, 0.90) * (0.85 + 0.15 * sc_), 0.13 * sc_, grass_m, rng, w=0.006, arch=0.30)
+            elif kd == 'fern' and nf < min(6, len(ferns)):
+                o = ferns[nf]; nf += 1; bb = _bbox(o); w0 = max(bb[1].x - bb[0].x, bb[1].y - bb[0].y)
+                s_ = rng.uniform(0.30, 0.40) * sc_ ** 0.3 / w0
+                o.rotation_euler = (0, 0, o.rotation_euler.z + rng.uniform(0, 2 * math.pi)); o.scale = tuple(v * s_ for v in o.scale); bpy.context.view_layer.update()
+                bb = _bbox(o); c = (bb[0] + bb[1]) / 2; o.location.x += xx - c.x; o.location.y += max(-5.72, min(-5.58, yy)) - c.y; o.location.z += zs - bb[0].z + 0.01
+            elif kd in ('alocasia', 'fern'):
+                for q in range(rng.randint(3, 5)):                       # arrow leaves on stems, 0.35-0.6 m
+                    a_ = rng.uniform(0, 2 * math.pi); h = rng.uniform(0.25, 0.42) * sc_; tilt = rng.uniform(0.2, 0.5)
+                    dv = Vector((math.cos(a_) * tilt, math.sin(a_) * tilt * 0.6, 1)).normalized(); b0 = Vector((xx, yy, zs)); b1 = b0 + dv * h
+                    b1.y = max(-5.86, min(-5.47, b1.y))
+                    parts.append(VB._tube(PFX + f'Planter alocasia stem {len(parts)}', [tuple(b0), tuple(b1)], 0.005, stem_m, 6))
+                    ax = (Vector((math.cos(a_), math.sin(a_) * 0.5, -0.35))).normalized()
+                    lb.leaf(b1, ax, Vector((-math.sin(a_), math.cos(a_), 0.4)).normalized(), rng.uniform(0.20, 0.30) * sc_, 0.15 * sc_, alo_m, fold=0.15, bend=0.12)
+            else:
+                for q in range(rng.randint(5, 8)):
+                    a_ = rng.uniform(0, 2 * math.pi); h = rng.uniform(0.32, 0.55) * sc_; base = Vector((xx + 0.04 * math.cos(a_), yy + 0.04 * math.sin(a_), zs))
+                    ax = Vector((0.2 * math.cos(a_), 0.2 * math.sin(a_), 1)).normalized(); lb.leaf(base, ax, Vector((math.cos(a_), math.sin(a_), 0)), h, 0.05, sans_m, fold=0.3, bend=0.06)
+    # 3. one bird-of-paradise accent (~1.1 m) in the east run
+    bx, by = 7.45, -5.70
+    for k in range(9):
+        a_ = 2 * math.pi * k / 9 + rng.uniform(-0.3, 0.3); tilt = rng.uniform(0.06, 0.18); L_ = rng.uniform(0.55, 0.85)
+        dv = Vector((math.cos(a_) * tilt, math.sin(a_) * tilt * 0.5, 1)).normalized(); b0 = Vector((bx + 0.03 * math.cos(a_), by + 0.02 * math.sin(a_), zs)); b1 = b0 + dv * L_
+        parts.append(VB._tube(PFX + f'Planter strelitzia stem {k}', [tuple(b0), tuple(b1)], 0.007, stem_m, 8))
+        lb.leaf(b1, (dv + Vector((math.cos(a_), math.sin(a_) * 0.4, 0)) * 0.25).normalized(), Vector((math.cos(a_ + 1.57), math.sin(a_ + 1.57), 0)), rng.uniform(0.32, 0.45), 0.11, bop_m, fold=0.15, bend=0.12)
+    # 4. trailing species over the deck-side lip, varied 0.2-0.6 m, at irregular intervals (11 mm off the bed face)
+    x = 1.6
+    while x < 8.4:
+        x += rng.uniform(0.15, 0.55)
+        if not in_bed(x): continue
+        m_ = jenny_m if rng.random() < 0.55 else fig_m
+        for k in range(rng.randint(3, 7)):
+            xs = x + rng.uniform(-0.10, 0.10); drop = rng.uniform(0.18, 0.58); y0 = rng.uniform(-5.56, -5.47); pts_ = []
+            for t in [i / 12 for i in range(13)]:
+                if t < 0.3: pts_.append(Vector((xs, y0 + (-5.384 - y0) * t / 0.3, zs + 0.025 + 0.02 * t)))
+                else: pts_.append(Vector((xs + 0.03 * math.sin(6 * t + k), -5.384 + 0.004 * (t - 0.3), FLOOR_Z + BED_H + 0.012 - drop * (t - 0.3) / 0.7)))
+            for p0, p1 in zip(pts_[:-1], pts_[1:]):
+                d = (p1 - p0).normalized(); side = Vector((1, 0, 0))
+                for sg in (-1, 1):
+                    if rng.random() < 0.8:
+                        lb.leaf(p0, (d + side * sg * rng.uniform(0.6, 1.1) + Vector((0, -0.4, 0))).normalized(), side, rng.uniform(0.018, 0.032), 0.016, m_, fold=0.1, bend=0.02)
+    # 5. teak coping: a 50 mm cap flush with the outer face, 40 mm proud of the rim
+    for bi, poly in enumerate(polys):
+        bm = bmesh.new(); vs = [bm.verts.new((x_, y_, FLOOR_Z + 0.001 + BED_H + 0.0005)) for x_, y_ in _offset_poly(poly, 0.004)]; f = bm.faces.new(vs)
+        if f.normal.z < 0: f.normal_flip()
+        ins = bmesh.ops.inset_region(bm, faces=[f], thickness=0.05, depth=0.0)
+        bmesh.ops.delete(bm, geom=[f], context='FACES')
+        ring = list(bm.faces); ex = bmesh.ops.extrude_face_region(bm, geom=ring)
+        bmesh.ops.translate(bm, vec=(0, 0, 0.04), verts=[g for g in ex['geom'] if isinstance(g, bmesh.types.BMVert)])
+        bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+        me = bpy.data.meshes.new(PFX + f'Planter coping {bi + 1}'); bm.to_mesh(me); bm.free(); me.materials.append(teak)
+        cp = bpy.data.objects.new(PFX + f'Planter coping {bi + 1}', me); coll.objects.link(cp); parts.append(cp)
+        bv = cp.modifiers.new('bevel', 'BEVEL'); bv.width = 0.003; bv.segments = 2; bv.limit_method = 'ANGLE'
     for i in range(nf, len(ferns)):                                  # spare ferns: delete (never more than the bed needs)
         for q in C.family(ferns[i])[::-1]: bpy.data.objects.remove(q, do_unlink=True)
     g = gb.obj(PFX + 'Planter bed grasses', angle=70); l = lb.obj(PFX + 'Planter bed sansevieria', angle=60)
     for q in (g, l):
         for pl in q.data.polygons: pl.use_smooth = True
-    adopt(bed0, g, l); _link(bed0, coll)                              # the planting (incl. the trailing strands) belongs to the bed
+    adopt(bed0, g, l, *[q for q in parts if q is not bed0]); _link(bed0, coll)   # planting, coping, second run: one family with the bed
     LOG('v7 deck: planter bed along the balustrade, %d planting spots (%d ferns re-used)' % (len(spots), nf))
     return bed
 
@@ -618,6 +717,7 @@ def soft_furnishing():
             if o.type == 'MESH':
                 for sl in o.material_slots:
                     if sl.material and sl.material.name.startswith('seat_canvas'): sl.material = teal
+                    elif sl.material and 'wood' in sl.material.name.lower(): sl.material = teak      # ONE old teak on the deck
     for o in C.family(bpy.data.objects[PFX + 'Pouf #159']):
         if o.type == 'MESH':
             for sl in o.material_slots: sl.material = saff
@@ -695,6 +795,12 @@ def master_balcony_rail():
     as a finished balustrade return instead of a glass cubicle"""
     if not bpy.data.objects.get('Balustrade Master Balcony glass and rail'): return
     coll = _coll('Master Balcony'); teak = m_teak(); steel = m_black_steel(); parts = []
+    gr = bpy.data.objects['Balustrade Master Balcony glass and rail']; me = gr.data; M = gr.matrix_world
+    si = [i for i, sl in enumerate(gr.material_slots) if sl.material and 'Steel' in sl.material.name]
+    if si:                                                                 # the pale brushed-steel top rail -> replaced by the teak one
+        bm = bmesh.new(); bm.from_mesh(me)
+        dead = [f for f in bm.faces if f.material_index in si and min((M @ v.co).z for v in f.verts) > 0.95]
+        bmesh.ops.delete(bm, geom=dead, context='FACES'); bm.to_mesh(me); bm.free(); me.update()
     for i, (a, b) in enumerate(zip(MB_RAIL[:-1], MB_RAIL[1:])):
         a, b = Vector((*a, 0)), Vector((*b, 0)); d = b - a; L = d.length; ang = math.degrees(math.atan2(d.y, d.x))
         hr = box(f'Master Balcony – teak handrail {i}', (L + 0.05, 0.05, 0.04), (0, 0, 0), teak, bevel=0.008)
@@ -703,6 +809,50 @@ def master_balcony_rail():
         parts.append(box(f'Master Balcony – rail post {k}', (0.04, 0.04, 1.117), (x, y, -0.019 + 1.117 / 2), steel, bevel=0.004))
     root = new_root('Master Balcony – teak handrail'); adopt(root, *parts); _link(root, coll)
     LOG('v7 deck: Master Balcony glass finished with a teak handrail + 2 corner posts')
+
+def column_jasmine():
+    """WD-04 terrace column: lime render kept, a slim antique-brass wire trellis on its deck face and a climbing jasmine (dark glossy leaves,
+    small white star flowers) from a teak trough at its foot, so it reads as designed"""
+    cols = [o for o in bpy.data.objects if o.type == 'MESH' and 'structural column' in o.name]
+    if not cols: return
+    lo, hi = C.bounds(cols); fy = hi.y                                      # deck-facing (north) face
+    coll = _coll(ROOM); teak = m_teak(); brass = m_brass(); rng = random.Random(23); parts = []
+    x0, x1 = lo.x + 0.03, hi.x - 0.03; ty0, ty1 = fy + 0.004, fy + 0.26; tz1 = FLOOR_Z + 0.001 + 0.40
+    parts.append(_box('Column jasmine trough', x0, x1, ty0, ty1, FLOOR_Z + 0.001, tz1, teak, 0.004))
+    parts.append(_box('Column jasmine trough mulch', x0 + 0.03, x1 - 0.03, ty0 + 0.03, ty1 - 0.03, tz1, tz1 + 0.004, mat('V7 deck bark mulch', '#4a3826', 0.95), 0.0))
+    wx = [x0 + 0.06 + i * (x1 - x0 - 0.12) / 4 for i in range(5)]; wy = fy + 0.012; z0, z1 = tz1 + 0.02, 2.62
+    for i, x in enumerate(wx):
+        parts.append(VB._tube(PFX + f'Column trellis wire {i}', [(x, wy, z0), (x, wy, z1)], 0.0016, brass, 8))
+        for z in (z0 + 0.05, (z0 + z1) / 2, z1 - 0.05):
+            parts.append(VB._tube(PFX + f'Column trellis standoff {i} {z:.2f}', [(x, fy + 0.001, z), (x, wy + 0.002, z)], 0.0028, brass, 8))
+    for z in (1.0, 1.7, 2.4):
+        parts.append(VB._tube(PFX + f'Column trellis tie {z:.1f}', [(wx[0], wy + 0.004, z), (wx[-1], wy + 0.004, z)], 0.0014, brass, 8))
+    leaf = mat('V7 deck jasmine leaf', '#24401f', 0.38); stem = mat('V7 deck jasmine stem', '#4a5a2c', 0.7); flower = mat('V7 deck jasmine flower', '#f6f3ea', 0.5)
+    lb = decor._B(); fb = decor._B()
+    for i, x in enumerate(wx):
+        for vine in range(2):
+            top = rng.uniform(1.6, 2.55) if vine == 0 else rng.uniform(0.9, 1.7); pts = []; z = tz1 + 0.01; xx = x + rng.uniform(-0.03, 0.03)
+            while z < top:
+                pts.append((xx, wy + 0.010 + 0.006 * math.sin(z * 9), z)); z += 0.06; xx = min(x1 - 0.02, max(x0 + 0.02, xx + rng.uniform(-0.035, 0.035)))
+            if len(pts) < 2: continue
+            parts.append(VB._tube(PFX + f'Column jasmine stem {i}{vine}', pts, 0.0028, stem, 6))
+            for k, p in enumerate(pts[1:]):
+                dens = 1.0 - 0.45 * (p[2] / 2.6)
+                for sg in (-1, 1):
+                    if rng.random() > dens + 0.2: continue
+                    ax = Vector((sg * rng.uniform(0.5, 1.0), rng.uniform(0.35, 0.7), rng.uniform(-0.3, 0.5))).normalized()
+                    lb.leaf(Vector(p) + Vector((0, 0.004, 0)), ax, Vector((0, 1, 0)), rng.uniform(0.04, 0.065), 0.024, leaf, fold=0.2, bend=0.05)
+                if p[2] > 1.0 and rng.random() < 0.28:                    # small white 5-petal stars, more towards the top
+                    c = Vector(p) + Vector((rng.uniform(-0.03, 0.03), 0.03, rng.uniform(-0.02, 0.02)))
+                    for q in range(5):
+                        a = 2 * math.pi * q / 5; fb.leaf(c, Vector((math.cos(a), 0.25, math.sin(a))).normalized(), Vector((0, 1, 0)), 0.011, 0.006, flower, fold=0.0, bend=0.0)
+    lv = lb.obj(PFX + 'Column jasmine leaves', angle=60); fl = fb.obj(PFX + 'Column jasmine flowers', angle=60)
+    for q in (lv, fl):
+        for pl in q.data.polygons: pl.use_smooth = True
+    for p_ in parts:
+        if p_.name.startswith('Column'): p_.name = PFX + p_.name
+    root = new_root(PFX + 'Column jasmine'); adopt(root, lv, fl, *parts); _link(root, coll)
+    LOG('v7 deck: column jasmine on a brass wire trellis (%d wires) from a teak trough' % len(wx))
 
 # ================================================================================================ 4. river view
 def ensure_pano(log=print):
@@ -771,7 +921,18 @@ def river_world(log=print):
     inv = M('SUBTRACT', 1.0, it.outputs['Alpha'])
     sc_ = nt.nodes.new('ShaderNodeVectorMath'); sc_.operation = 'SCALE'; L(sky_mix.outputs[2], sc_.inputs[0]); L(inv, sc_.inputs['Scale'])
     add = nt.nodes.new('ShaderNodeVectorMath'); add.operation = 'ADD'; L(sc_.outputs[0], add.inputs[0]); L(land_t.outputs[2], add.inputs[1])
-    L(add.outputs[0], target)
+    res = add.outputs[0]
+    lpath = path.replace('.exr', '_lights.exr')                       # village windows + ghat diyas and their reflections (lights-only pass)
+    if os.path.exists(lpath):
+        li = bpy.data.images.get(os.path.basename(lpath)) or bpy.data.images.load(lpath); li.name = os.path.basename(lpath)
+        try: li.colorspace_settings.name = 'Linear Rec.709'
+        except Exception: pass
+        if not li.packed_file: li.pack()
+        lt = nt.nodes.new('ShaderNodeTexImage'); lt.image = li; lt.extension = 'REPEAT'; lt.interpolation = 'Linear'; lt.label = 'river lights'; L(cb.outputs[0], lt.inputs['Vector'])
+        lg = nt.nodes.new('ShaderNodeValue'); lg.name = lg.label = 'dusk lights gain'; lg.outputs[0].default_value = 6.0
+        ls = nt.nodes.new('ShaderNodeVectorMath'); ls.operation = 'SCALE'; L(lt.outputs['Color'], ls.inputs[0]); L(M('MULTIPLY', dv.outputs[0], lg.outputs[0]), ls.inputs['Scale'])
+        a2 = nt.nodes.new('ShaderNodeVectorMath'); a2.operation = 'ADD'; L(res, a2.inputs[0]); L(ls.outputs[0], a2.inputs[1]); res = a2.outputs[0]
+    L(res, target)
     # what counts as 'the view': camera rays, and camera rays that went straight through refractive glass (no diffuse / glossy bounce),
     # so the plate seen through a balustrade or window pane is the same plate seen above it (no seam at the handrail)
     fac_in = next((l.to_socket for l in lp.outputs['Is Camera Ray'].links), None)
@@ -792,7 +953,7 @@ def apply(log=print):
     global LOG; LOG = log
     sc = bpy.context.scene
     if sc.get('v7_deck_applied'): log('v7 deck: already applied'); return
-    deck_floor(); relayout(); soft_furnishing(); glazed_planter(); build_balustrade(); master_balcony_rail(); build_beds(); build_bar(); settle(log); river_world(log)
+    deck_floor(); relayout(); soft_furnishing(); glazed_planter(); build_balustrade(); master_balcony_rail(); build_beds(); column_jasmine(); build_bar(); settle(log); river_world(log)
     bpy.context.view_layer.update(); sc['v7_deck_applied'] = 1
 
 if __name__ == '__main__':

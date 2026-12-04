@@ -79,6 +79,7 @@ def terrain(X, Y):
     near = side > 0
     # irregular water line (+-3 m) so the bank never reads as a ruled edge
     d = dist - hw + 3.0 * (fbm(X / 40.0, Y / 40.0, 3, 21) - 0.5) * 2.0          # d < 0 in the water
+    d = d + np.where(near, 0.0, 22.0 * (fbm(X / 110.0, Y / 110.0, 3, 32) - 0.5))  # far bank: +-5-15 m irregular line
     # ---------------------------------------------------------------- relief
     undul = (fbm(X / 180.0, Y / 180.0, 4, 1) - 0.5) * 3.0
     hills = (sstep(1800, 6500, r) * sstep(200, 1600, d)) * (40 + 230 * fbm(X / 2600.0, Y / 2600.0, 5, 2) ** 1.6)
@@ -112,7 +113,7 @@ def terrain(X, Y):
     wet = np.clip(sstep(3.5 + 1.5 * n1[:, 0], 0.0, d), 0, 1) * (d > -6)
     silt = (sstep(-0.5, 2.0, d) * sstep(8.0 + 4 * n1[:, 0], 3.5, d))[:, None]
     alb = alb * (1 - silt * 0.7) + _col('#8b7a5c') * (0.85 + 0.3 * n3) * silt * 0.7
-    alb = alb * (1 - wet[:, None]) + _col('#3a3125') * (0.85 + 0.3 * n3) * wet[:, None]
+    alb = alb * (1 - wet[:, None]) + _col('#4a3d2c') * (0.8 + 0.3 * n3) * (1 - 0.25 * sstep(1.5, 0.0, d))[:, None] * wet[:, None]
     # far side: field patchwork between 60 m and 2.6 km from the bank, groves
     ca, sa = math.cos(0.35), math.sin(0.35); u = (X * ca + Y * sa); v = (-X * sa + Y * ca)
     cu = np.floor(u / (90 + 60 * vnoise(v / 400.0, u / 400.0, 8))); cv = np.floor(v / 140.0)
@@ -134,7 +135,7 @@ def terrain(X, Y):
     rip = sstep(4.0, 10.0, d) * sstep(90.0, 40.0, d) * np.where(near, 0.0, 1.0) * gap
     # near bank: groves on the land, a broken tree line on the top of the slope, singles in the grass
     grove_n = near * (d > 10) * (r > 34) * (sstep(0.50, 0.66, clump2) * 0.9 + sstep(0.55, 0.7, clump) * 0.5)
-    single = near * (d > 6) * (r > 34) * 0.2
+    single = near * (d > 6) * (r > 34) * 0.0                               # no isolated lollipop trees
     far_grove = (~near) * grove * sstep(60, 120, d)
     td = 0.020 * (rip * (0.4 + clump)) + 0.011 * grove_n + 0.002 * single + 0.016 * far_grove + 0.0005 * fields + 0.012 * sstep(1800, 3000, r) * (d > 200)
     td = td * sstep(3600, 3000, r) * (d > 4)
@@ -144,12 +145,12 @@ def terrain(X, Y):
     pd = pd * sstep(2500, 2000, r)
     alb = alb * (1.0 - 0.22 * np.clip(grove_n, 0, 1))[:, None]                 # leaf litter / shade-dark ground under the groves
     # reeds / elephant grass in clumps at the water line; scrub over the slope and in the grass
-    rd = 0.10 * sstep(-2.5, 0.0, d) * sstep(6.0, 2.5, d) * sstep(0.30, 0.50, fbm(X / 18.0, Y / 18.0, 3, 16)) * sstep(3000, 2000, r)
+    rd = 0.22 * sstep(-3.0, 0.0, d) * sstep(8.0, 3.5, d) * sstep(0.36, 0.46, fbm(X / 30.0, Y / 30.0, 3, 16)) * sstep(3000, 2000, r)   # ~60 % of the shore, open landings between
     sd = 0.045 * near * (d > 5) * (d < 50) * sstep(0.30, 0.55, fbm(X / 12.0, Y / 12.0, 3, 17)) * (r > 25)
     sd = sd + 0.022 * near * (d > 45) * (r > 30) * sstep(0.45, 0.62, fbm(X / 20.0, Y / 20.0, 3, 20))
     sd = sd + 0.006 * (~near) * sstep(2, 6, d) * sstep(40, 20, d) * (r < 3000)
     # tall-grass / kans-grass tufts in drifts over the whole near bank (breaks the lawn read)
-    gd = 0.16 * near * sstep(4.0, 7.0, d) * (r > 22) * (r < 700) * sstep(0.38, 0.6, fbm(X / 9.0, Y / 9.0, 3, 30)) * (1 - 0.7 * dry[:, 0])
+    gd = 0.22 * near * sstep(4.0, 7.0, d) * (r > 22) * (r < 700) * sstep(0.45, 0.62, fbm(X / 9.0, Y / 9.0, 3, 30)) * sstep(0.3, 0.6, fbm(X / 40.0, Y / 40.0, 2, 31)) * (1 - 0.7 * dry[:, 0])
     sd = np.stack([sd, gd])
     # village plots on the far bank (a few clusters of plastered houses + a ghat), set back from the water
     vil = 0.003 * (~near) * sstep(0.66, 0.74, fbm(X / 260.0, Y / 260.0, 3, 29)) * sstep(25, 45, d) * sstep(260, 160, d) * (r < 3200)
@@ -205,9 +206,19 @@ def _M(nt, op, a, b=None, clamp=False):
     return n.outputs[0]
 
 SKY = {}
+LIGHTS = bool(os.environ.get('RV_LIGHTS'))   # lights-only pass: only the village / ghat lamps (and their reflections) render
 def haze(m, surf, k=5500.0, amax=0.85, warm=1.0):
     """surface shader -> mix towards a smooth horizon haze colour (mean horizon colour of the scene sky, brightened towards the sun)"""
     nt = m.node_tree; L = nt.links.new
+    if LIGHTS:                                   # no haze glow and no surface colour: the landscape is black, only emitters + water glossy remain
+        out = next(n for n in nt.nodes if n.type == 'OUTPUT_MATERIAL')
+        if m.name.startswith('RV water'):
+            gl = _N(nt, 'BsdfGlossy'); gl.inputs['Color'].default_value = (0.6, 0.6, 0.6, 1); gl.inputs['Roughness'].default_value = 0.06
+            p = next(n for n in nt.nodes if n.type == 'BSDF_PRINCIPLED'); L(p.inputs['Normal'].links[0].from_socket, gl.inputs['Normal']) if p.inputs['Normal'].is_linked else None
+            L(gl.outputs[0], out.inputs['Surface'])
+        else:
+            bk = _N(nt, 'Emission'); bk.inputs['Strength'].default_value = 0.0; L(bk.outputs[0], out.inputs['Surface'])
+        return
     geo = _N(nt, 'NewGeometry'); dt = _N(nt, 'VectorMath', _operation='DOT_PRODUCT'); L(geo.outputs['Incoming'], dt.inputs[0]); dt.inputs[1].default_value = tuple(-c for c in SKY['sun'])
     g = _M(nt, 'POWER', _M(nt, 'MAXIMUM', dt.outputs['Value'], 0.0), 6.0)
     em = _N(nt, 'Emission'); em.inputs['Color'].default_value = (*SKY['hcol'], 1)
@@ -233,7 +244,7 @@ def m_terrain():
     cm = _N(nt, 'CombineColor'); [L(mr.outputs[0], cm.inputs[i]) for i in range(3)]; L(cm.outputs[0], mul.inputs[7])
     L(mul.outputs[2], p.inputs['Base Color'])
     # wet mud is glossy, grass / soil matte
-    L(_M(nt, 'SUBTRACT', 0.95, _M(nt, 'MULTIPLY', _N(nt, 'Math', _operation='MINIMUM').outputs[0] if False else wa.outputs['Fac'], 0.6)), p.inputs['Roughness'])
+    L(_M(nt, 'SUBTRACT', 0.95, _M(nt, 'MULTIPLY', _N(nt, 'Math', _operation='MINIMUM').outputs[0] if False else wa.outputs['Fac'], 0.75)), p.inputs['Roughness'])
     hh = _M(nt, 'ADD', _M(nt, 'MULTIPLY', n2.outputs[0], 1.0), _M(nt, 'MULTIPLY', n3.outputs[0], 0.35))
     b = _N(nt, 'Bump', Strength=0.9, Distance=1.2); L(hh, b.inputs['Height']); L(b.outputs[0], p.inputs['Normal'])
     haze(m, p.outputs[0]); return m
@@ -291,15 +302,18 @@ def m_simple(name, hexc, rough=0.8):
 
 # ------------------------------------------------------------------------------------------------ prototypes (leaf-card foliage)
 SPECIES = {  # leaf colour stops (dark -> light) per species
-    'mango': ['#1f3318', '#2a4220', '#34502a', '#40602e'],
-    'neem': ['#3a5424', '#4d6a2c', '#5f7c34', '#728c3e'],
+    'mango': ['#1a2a14', '#22341a', '#2a3a1e', '#34482a'],          # dark glossy domes
+    'neem': ['#5a7a2c', '#6c8c34', '#7e9c3e', '#93ac4c'],           # light yellow-green, fine and airy
     'banyan': ['#26401c', '#344f22', '#425e29', '#516c30'],
     'palm': ['#4a5e2a', '#5c7032', '#6e823a', '#849244'],
     'scrub': ['#46552a', '#5a6a32', '#6f7a3c', '#878a4a'],
     'reed': ['#6f7440', '#868a4c', '#9c9558', '#b0a468'],
+    'kans': ['#a39a6a', '#b8ae80', '#cdc49a', '#e2dbc0'],           # kans / elephant grass with pale plumes
     'tuft': ['#5e5f2e', '#77733a', '#928a4c', '#a89a5e'],
 }
-def m_leafcard(name, stops, trans=0.35):
+def m_leafcard(name, stops, trans=0.30, leaf=True, rough=0.62, spec=0.35):
+    """leaf-cluster card: colour ramp per object / noise; with leaf=True each triangle is alpha-cut to an ovate leaf (UVMap: tip (0.5, 1),
+    base corners (0, 0) / (1, 0)); Principled + 30 % translucency, roughness ~0.6 so cards do not glint white"""
     m, nt, p = _newmat(name); L = nt.links.new
     oi = _N(nt, 'ObjectInfo'); tc = _N(nt, 'TexCoord')
     n = _N(nt, 'TexNoise', Scale=0.35, Detail=2.0); L(tc.outputs['Object'], n.inputs['Vector'])
@@ -308,10 +322,21 @@ def m_leafcard(name, stops, trans=0.35):
     rp = _N(nt, 'ValToRGB'); el = rp.color_ramp.elements
     for i, h in enumerate(stops):
         pos = 0.1 + 0.8 * i / (len(stops) - 1); e = el[i] if i < 2 else el.new(pos); e.position = pos; e.color = (*_col(h), 1)
-    L(t, rp.inputs[0]); L(rp.outputs[0], p.inputs['Base Color']); p.inputs['Roughness'].default_value = 0.55
+    L(t, rp.inputs[0]); L(rp.outputs[0], p.inputs['Base Color']); p.inputs['Roughness'].default_value = rough
+    try: p.inputs['Specular IOR Level'].default_value = spec
+    except Exception: pass
     tr = _N(nt, 'BsdfTranslucent'); L(rp.outputs[0], tr.inputs['Color'])
     mx = _N(nt, 'MixShader'); mx.inputs[0].default_value = trans; L(p.outputs[0], mx.inputs[1]); L(tr.outputs[0], mx.inputs[2])
-    haze(m, mx.outputs[0]); return m
+    haze(m, mx.outputs[0])
+    if leaf:
+        out = next(n for n in nt.nodes if n.type == 'OUTPUT_MATERIAL'); hz = out.inputs['Surface'].links[0].from_socket
+        uv = _N(nt, 'UVMap'); uv.uv_map = 'UVMap'; sp = _N(nt, 'SeparateXYZ'); L(uv.outputs[0], sp.inputs[0])
+        u, v = sp.outputs['X'], sp.outputs['Y']
+        w = _M(nt, 'MULTIPLY', _M(nt, 'MULTIPLY', _M(nt, 'SUBTRACT', 1.0, v), _M(nt, 'MINIMUM', _M(nt, 'MULTIPLY', v, 3.0), 1.0)), 0.48)
+        inside = _M(nt, 'LESS_THAN', _M(nt, 'ABSOLUTE', _M(nt, 'SUBTRACT', u, 0.5)), w)
+        tp = _N(nt, 'BsdfTransparent'); cut = _N(nt, 'MixShader'); L(inside, cut.inputs[0]); L(tp.outputs[0], cut.inputs[1]); L(hz, cut.inputs[2])
+        L(cut.outputs[0], out.inputs['Surface'])
+    return m
 
 def _trunk(bm, base, top, r0, r1, seg=6):
     d = Vector(top) - Vector(base); q = d.to_track_quat('Z', 'Y').to_matrix().to_4x4()
@@ -353,17 +378,17 @@ def make_tree(name, kind, seed, mats, bark, coll):
     if kind == 'mango':                       # dense dark dome, low-branching, crown nearly to the ground
         H = rng.uniform(8, 12); cr = rng.uniform(4.2, 5.8); zc = H * 0.58
         _trunk(bmT, (0, 0, -0.5), (0, 0, H * 0.25), 0.36, 0.28, 7)
-        cs = _crown(bmL, rng, cr, cr * 0.75, zc, 12, 8000, 0.24); _branches(bmT, rng, H * 0.22, cs, 0.16)
+        cs = _crown(bmL, rng, cr, cr * 0.75, zc, 12, 9000, 0.32); _branches(bmT, rng, H * 0.22, cs, 0.16)
     elif kind == 'neem':                      # taller, airy, finer leaves, an open irregular crown
         H = rng.uniform(10, 15); cr = rng.uniform(3.6, 5.0); zc = H * 0.64
         _trunk(bmT, (0, 0, -0.5), (rng.uniform(-0.6, 0.6), rng.uniform(-0.6, 0.6), H * 0.48), 0.3, 0.17, 7)
-        cs = _crown(bmL, rng, cr, cr * 0.9, zc, 16, 4200, 0.18); _branches(bmT, rng, H * 0.42, cs, 0.12)
+        cs = _crown(bmL, rng, cr, cr * 0.9, zc, 16, 5200, 0.22); _branches(bmT, rng, H * 0.42, cs, 0.12)
     elif kind == 'banyan':                    # very wide low dome on several trunks, aerial roots hanging from the limbs
         H = rng.uniform(11, 15); cr = rng.uniform(9.0, 12.0); zc = H * 0.66
         for k in range(4):
             a_ = rng.uniform(0, 2 * math.pi); rr = rng.uniform(0.0, 1.4)
             _trunk(bmT, (math.cos(a_) * rr, math.sin(a_) * rr, -0.5), (math.cos(a_) * rr * 1.5, math.sin(a_) * rr * 1.5, H * 0.42), 0.55 if k == 0 else 0.3, 0.3, 8)
-        cs = _crown(bmL, rng, cr, cr * 0.38, zc, 22, 13000, 0.27, flat=True, squash=0.65); _branches(bmT, rng, H * 0.4, cs, 0.22)
+        cs = _crown(bmL, rng, cr, cr * 0.38, zc, 22, 14000, 0.36, flat=True, squash=0.65); _branches(bmT, rng, H * 0.4, cs, 0.22)
         for k in range(26):
             a_ = rng.uniform(0, 2 * math.pi); rr = cr * rng.uniform(0.25, 0.8); x, y = math.cos(a_) * rr, math.sin(a_) * rr
             ztop = zc - cr * 0.38 * 0.5; zb = rng.uniform(-0.3, ztop * 0.6)
@@ -371,13 +396,22 @@ def make_tree(name, kind, seed, mats, bark, coll):
     elif kind == 'scrub':
         H = rng.uniform(1.5, 3.2)
         for k in range(rng.randint(3, 5)):
-            c = (rng.uniform(-1.4, 1.4), rng.uniform(-1.4, 1.4), H * 0.5); _cards(bmL, rng, c, H * rng.uniform(0.4, 0.6), 520, 0.17, 0.75)
+            c = (rng.uniform(-1.4, 1.4), rng.uniform(-1.4, 1.4), H * 0.5); _cards(bmL, rng, c, H * rng.uniform(0.4, 0.6), 560, 0.22, 0.75)
     elif kind == 'tuft':
         for k in range(rng.randint(40, 70)):
             a = rng.uniform(0, 2 * math.pi); rr = rng.uniform(0, 0.5); x, y = math.cos(a) * rr, math.sin(a) * rr; h = rng.uniform(0.5, 1.3)
             lean = Vector((math.cos(a), math.sin(a), 0)) * rng.uniform(0.1, 0.5); w = rng.uniform(0.03, 0.06); side = Vector((-math.sin(a), math.cos(a), 0)) * w
             base = Vector((x, y, -0.2)); top = base + Vector((0, 0, h)) + lean
             v0 = bmL.verts.new(base - side); v1 = bmL.verts.new(base + side); v2 = bmL.verts.new(top); bmL.faces.new((v0, v1, v2))
+    elif kind == 'kans':                      # elephant / kans grass: 1.2-2.5 m arching blades with pale plume cards
+        for k in range(160):
+            a = rng.uniform(0, 2 * math.pi); rr = rng.uniform(0, 1.6) ** 0.8; x, y = math.cos(a) * rr, math.sin(a) * rr; h = rng.uniform(1.2, 2.5)
+            lean = Vector((math.cos(a), math.sin(a), 0)) * rng.uniform(0.2, 0.9); w = rng.uniform(0.02, 0.035); side = Vector((-math.sin(a), math.cos(a), 0)) * w
+            base = Vector((x, y, -0.3)); top = base + Vector((0, 0, h)) + lean
+            v0 = bmL.verts.new(base - side); v1 = bmL.verts.new(base + side); v2 = bmL.verts.new(top); bmL.faces.new((v0, v1, v2))
+            if k % 4 == 0:
+                pl = top + Vector((0, 0, 0.35)) + lean * 0.2; s2 = side * 2.2
+                v0 = bmL.verts.new(top - s2); v1 = bmL.verts.new(top + s2); v2 = bmL.verts.new(pl); bmL.faces.new((v0, v1, v2))
     elif kind == 'reed':
         for k in range(110):
             a = rng.uniform(0, 2 * math.pi); rr = rng.uniform(0, 1.3) ** 0.7; x, y = math.cos(a) * rr, math.sin(a) * rr; h = rng.uniform(1.2, 2.6)
@@ -385,7 +419,7 @@ def make_tree(name, kind, seed, mats, bark, coll):
             base = Vector((x, y, -0.3)); top = base + Vector((0, 0, h)) + lean
             v0 = bmL.verts.new(base - side); v1 = bmL.verts.new(base + side); v2 = bmL.verts.new(top); bmL.faces.new((v0, v1, v2))
     elif kind == 'palm':
-        H = rng.uniform(9, 17); lean = Vector((rng.uniform(-1, 1), rng.uniform(-1, 1), 0)).normalized() * rng.uniform(0.6, 2.4)
+        H = rng.uniform(14, 22); lean = Vector((rng.uniform(-1, 1), rng.uniform(-1, 1), 0)).normalized() * rng.uniform(0.6, 2.4)
         pts = [Vector((0, 0, -0.5)) + lean * (t * t) + Vector((0, 0, H * t)) for t in np.linspace(0, 1, 8)]
         for a, b in zip(pts[:-1], pts[1:]): _trunk(bmT, a, b, 0.19, 0.16, 6)
         top = pts[-1]
@@ -399,6 +433,10 @@ def make_tree(name, kind, seed, mats, bark, coll):
                 for sg in (-1, 1):
                     tip = p + side * sg * ll * 0.8 + Vector((0, 0, -ll * 0.55)) + dirv * 0.12
                     v0 = bmL.verts.new(p); v1 = bmL.verts.new(p + dirv * 0.06); v2 = bmL.verts.new(tip); bmL.faces.new((v0, v1, v2))
+    uvl = bmL.loops.layers.uv.get('UVMap') or bmL.loops.layers.uv.new('UVMap')
+    for f in bmL.faces:
+        if len(f.loops) == 3:
+            for lp, c in zip(f.loops, ((0.5, 1.0), (0.0, 0.0), (1.0, 0.0))): lp[uvl].uv = c
     for f in bmT.faces: f.material_index = 1
     me_t = bpy.data.meshes.new('tmp'); bmT.to_mesh(me_t); bmT.free(); bmL.from_mesh(me_t); bpy.data.meshes.remove(me_t)
     me = bpy.data.meshes.new(name); bmL.to_mesh(me); bmL.free(); me.materials.append(mats[kind]); me.materials.append(bark)
@@ -407,9 +445,10 @@ def make_tree(name, kind, seed, mats, bark, coll):
 
 def build_prototypes():
     bark = m_simple('RV bark', '#3b342c', 0.85)
-    mats = {k: m_leafcard('RV leaves ' + k, v, 0.25 if k == 'reed' else 0.35) for k, v in SPECIES.items()}
+    mats = {k: m_leafcard('RV leaves ' + k, v, 0.25 if k in ('reed', 'kans') else 0.30, leaf=k in ('mango', 'neem', 'banyan', 'scrub'),
+                          rough=0.45 if k == 'mango' else 0.62, spec=0.45 if k == 'mango' else 0.3) for k, v in SPECIES.items()}
     cols = {}
-    plan = {'tdens': (('mango', 4), ('neem', 4), ('banyan', 2)), 'pdens': (('palm', 4),), 'rdens': (('reed', 3),), 'sdens': (('scrub', 3),), 'gdens': (('tuft', 3),)}
+    plan = {'tdens': (('mango', 4), ('neem', 4), ('banyan', 2)), 'pdens': (('palm', 4),), 'rdens': (('reed', 3), ('kans', 3)), 'sdens': (('scrub', 3),), 'gdens': (('tuft', 3),)}
     k = 0
     for att, kinds in plan.items():
         c = bpy.data.collections.new('RV protos ' + att); cols[att] = c
@@ -420,6 +459,20 @@ def build_prototypes():
     roof = m_simple('RV house opening', '#2a2420', 0.9)
     for i in range(6): make_house(f'RV house {i}', 300 + i, walls, roof, c)
     return cols
+
+def m_lamp():
+    m = bpy.data.materials.get('RV lamp')
+    if m: return m
+    m = bpy.data.materials.new('RV lamp'); m.use_nodes = True; nt = m.node_tree; out = next(n for n in nt.nodes if n.type == 'OUTPUT_MATERIAL')
+    for n in list(nt.nodes):
+        if n.name != out.name: nt.nodes.remove(n)
+    out = next(n for n in nt.nodes if n.type == 'OUTPUT_MATERIAL')
+    em = nt.nodes.new('ShaderNodeEmission'); bb = nt.nodes.new('ShaderNodeBlackbody'); bb.inputs['Temperature'].default_value = 2400.0
+    nt.links.new(bb.outputs[0], em.inputs['Color']); em.inputs['Strength'].default_value = 90.0 if LIGHTS else 0.0
+    if not LIGHTS:                                # day: a dark window / unlit lamp
+        df = nt.nodes.new('ShaderNodeBsdfDiffuse'); df.inputs['Color'].default_value = (0.03, 0.025, 0.02, 1); nt.links.new(df.outputs[0], out.inputs['Surface'])
+    else: nt.links.new(em.outputs[0], out.inputs['Surface'])
+    return m
 
 def make_house(name, seed, walls, roof, coll):
     """a cluster of 2-5 flat-roofed plastered houses (1-3 storeys, parapets, a few dark openings) on one plot, ~14 x 14 m"""
@@ -434,13 +487,15 @@ def make_house(name, seed, walls, roof, coll):
             q = bmesh.ops.create_cube(bm, size=1.0)
             for v in q['verts']: v.co = Vector((wx + v.co.x * 0.9, y - dpt / 2 - 0.02 + v.co.y * 0.06, wz + v.co.z * 1.3))
             for f in {f for v in q['verts'] for f in v.link_faces}: f.material_index = dark
+    for f in bm.faces:
+        if f.material_index == dark and rng.random() < 0.6: f.material_index = dark + 1
     me = bpy.data.meshes.new(name); bm.to_mesh(me); bm.free()
     for m in walls: me.materials.append(m)
-    me.materials.append(roof)
+    me.materials.append(roof); me.materials.append(m_lamp())
     o = bpy.data.objects.new(name, me); coll.objects.link(o); return o
 
 # ------------------------------------------------------------------------------------------------ scatter (geometry nodes)
-SCALES = {'tdens': (0.6, 1.6), 'pdens': (0.75, 1.3), 'rdens': (0.7, 1.4), 'sdens': (0.5, 1.5), 'gdens': (0.6, 1.5), 'vdens': (0.8, 1.2)}
+SCALES = {'tdens': (0.6, 1.6), 'pdens': (0.75, 1.3), 'rdens': (0.7, 1.4), 'sdens': (0.5, 1.5), 'gdens': (0.5, 1.9), 'vdens': (0.8, 1.2)}
 def add_scatter(terr, cols):
     ng = bpy.data.node_groups.new('RV scatter', 'GeometryNodeTree')
     ng.interface.new_socket('Geometry', in_out='INPUT', socket_type='NodeSocketGeometry'); ng.interface.new_socket('Geometry', in_out='OUTPUT', socket_type='NodeSocketGeometry')
@@ -483,6 +538,44 @@ def build_boats(coll):
             me = bpy.data.meshes.new(f'RV boat cover {i}'); bm.to_mesh(me); bm.free(); me.materials.append(canopy)
             c = bpy.data.objects.new(f'RV boat cover {i}', me); coll.objects.link(c); c.parent = o; c.location = (-L_ * 0.1, 0, 0.2)
 
+def build_ghat(coll, az_deg=-82.0):
+    """a stone ghat (stepped landing) and a small temple with a shikhara on the far bank, where the azimuth az_deg meets it"""
+    a = math.radians(az_deg); rr = np.linspace(250, 3000, 2800); X = rr * math.cos(a); Y = rr * math.sin(a)
+    z, *_ = terrain(X, Y); _, _, side = river_dist(X, Y)
+    idx = np.where((side < 0) & (z > ZW + 0.3))[0]
+    if not len(idx): return
+    i = idx[0]; r0 = rr[i]; ux, uy = math.cos(a), math.sin(a)          # outward (away from the building) = up the far bank
+    stone = m_simple('RV ghat stone', '#b9a888', 0.85); white = m_simple('RV temple lime', '#e6dcc4', 0.8); ochre = m_simple('RV temple ochre', '#c8955a', 0.8)
+    bm = bmesh.new(); zl = float(terrain(np.array([X[i] + ux * 22]), np.array([Y[i] + uy * 22]))[0][0])
+    nst = max(4, int((zl - ZW + 0.8) / 0.4))
+    for k in range(nst):                         # steps from below the water line up the bank, 34 m wide
+        d0 = -6.0 + k * 1.1; g = bmesh.ops.create_cube(bm, size=1.0)
+        for v in g['verts']:
+            t = v.co.x + 0.5; w_ = v.co.y * 34.0; zz = ZW - 0.8 + (v.co.z + 0.5) * (0.4 * (k + 1))
+            dd = r0 + d0 + t * (40.0 - d0)
+            v.co = Vector((ux * dd - uy * w_, uy * dd + ux * w_, zz - (0.0 if v.co.z > 0 else 2.0)))
+    me = bpy.data.meshes.new('RV ghat'); bm.to_mesh(me); bm.free(); me.materials.append(stone)
+    o = bpy.data.objects.new('RV ghat', me); coll.objects.link(o)
+    cx, cy = (r0 + 52) * ux + uy * 9, (r0 + 52) * uy - ux * 9; zb = float(terrain(np.array([cx]), np.array([cy]))[0][0])
+    parts = [(12, 12, 1.6, 0, white), (7, 7, 5.5, 1.6, white)]
+    h = 7.1
+    for k in range(9):                           # shikhara: curvilinear stack of tapering courses
+        f = 1 - k / 9.5; parts.append((6.2 * f ** 0.7, 6.2 * f ** 0.7, 1.3, h, ochre if k % 3 == 2 else white)); h += 1.3
+    parts.append((0.9, 0.9, 1.4, h, ochre))
+    bm = bmesh.new(); mats = [white, ochre]
+    for sx, sy, sz, z0, m in parts:
+        g = bmesh.ops.create_cube(bm, size=1.0)
+        for v in g['verts']: v.co = Vector((cx + v.co.x * sx, cy + v.co.y * sy, zb - 0.5 + z0 + (v.co.z + 0.5) * sz))
+        for fc in {fc for v in g['verts'] for fc in v.link_faces}: fc.material_index = mats.index(m)
+    for k in range(10):                          # lamps (diyas) along the top step and at the shrine door
+        g = bmesh.ops.create_uvsphere(bm, u_segments=6, v_segments=4, radius=0.5)
+        dd = r0 + 30 + (k % 2) * 3.0; w_ = -15 + k * 3.3
+        for v in g['verts']: v.co += Vector((ux * dd - uy * w_, uy * dd + ux * w_, zl + 0.8))
+        for fc in {fc for v in g['verts'] for fc in v.link_faces}: fc.material_index = 2
+    me = bpy.data.meshes.new('RV temple'); bm.to_mesh(me); bm.free(); me.materials.append(white); me.materials.append(ochre); me.materials.append(m_lamp())
+    o = bpy.data.objects.new('RV temple', me); coll.objects.link(o)
+    print('ghat + temple at r %.0f m, az %.0f deg' % (r0, az_deg), flush=True)
+
 def build_water(coll):
     bm = bmesh.new(); bmesh.ops.create_circle(bm, cap_ends=True, segments=256, radius=R_MAX * 1.02)
     me = bpy.data.meshes.new('RV water'); bm.to_mesh(me); bm.free(); me.materials.append(m_water())
@@ -516,11 +609,13 @@ def setup(src):
     coll = bpy.data.collections.new('RV landscape'); sc.collection.children.link(coll)
     ter = build_terrain(coll); ter.data.materials.append(m_terrain())
     add_scatter(ter, build_prototypes())
-    build_water(coll)
+    build_water(coll); build_ghat(coll)
+    if LIGHTS:                                   # lights-only pass: no sky, no sun
+        bg.inputs['Strength'].default_value = 0.0; sun.data.energy = 0.0
     c = sc.cycles; c.device = 'CPU'; c.use_adaptive_sampling = True; c.adaptive_threshold = 0.02; c.use_denoising = True
     try: c.denoiser = 'OPENIMAGEDENOISE'
     except Exception: pass
-    c.max_bounces = 4; c.diffuse_bounces = 2; c.glossy_bounces = 2; c.transmission_bounces = 2; c.transparent_max_bounces = 4; c.sample_clamp_indirect = 8.0
+    c.max_bounces = 4; c.diffuse_bounces = 2; c.glossy_bounces = 2; c.transmission_bounces = 2; c.transparent_max_bounces = 48; c.sample_clamp_indirect = 8.0
     sc.render.film_transparent = True; sc.render.threads_mode = 'FIXED'; sc.render.threads = 4
     return sc
 

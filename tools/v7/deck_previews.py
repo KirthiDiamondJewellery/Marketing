@@ -16,7 +16,7 @@ VIEWS = {   # name: (eye, target, lens[, shift_y])  - eye 1.45-1.6 m, 24-28 mm, 
     'deck_bar_hero_dusk': ((5.00, -5.62, 1.50), (5.55, -1.50, 0.92), 24),
     'deck_bar': ((4.85, -3.80, 1.45), (5.35, -1.00, 1.30), 28),
     'deck_bar_dusk': ((4.60, -3.90, 1.45), (6.60, -1.20, 1.40), 24),          # the lit backbar + return, the dusk sky over the east parapet
-    'deck_bar_seat': ((5.10, -2.60, 1.45), (12.0, -3.0, 1.42), 24),
+    'deck_bar_seat': ((5.40, -2.60, 1.45), (12.0, -3.0, 1.50), 24),          # counter <= ~10 % of the frame
     'deck_from_living': ((3.45, 2.05, 1.50), (3.45, -4.5, 1.10), 24),
     'deck_outward': ((1.70, -3.00, 1.50), (4.80, -6.60, 0.95), 24),           # beside the jhoola's west end (not behind it), towards the river
     'river_from_railing': ((4.4, -5.35, 1.60), (5.0, -12.0, 1.05), 24),          # west of the WD-04 terrace column
@@ -36,6 +36,12 @@ cd = bpy.data.cameras.new('deck_prev'); cam = bpy.data.objects.new('deck_prev', 
 cd.clip_start = 0.05; cd.clip_end = 500
 os.makedirs(outdir, exist_ok=True)
 nt = sc.world.node_tree; DUSK = nt.nodes.get('deck dusk')
+SCONCE = [(o, o.data.energy) for o in bpy.data.objects if o.type == 'LIGHT' and 'Bar sconce' in o.name]
+OPAL = bpy.data.materials.get('V7 deck opal globe')
+def sconces(level):
+    """daylight: the bar sconces at 10 % (a staged look otherwise); dusk: full"""
+    for o, e in SCONCE: o.data.energy = e * level
+    if OPAL and OPAL.node_tree.nodes.get('sconce level'): OPAL.node_tree.nodes['sconce level'].outputs[0].default_value = level
 
 def dusk(on, _keep={}):
     sun = bpy.data.objects.get('Sun golden')
@@ -55,7 +61,7 @@ for name, v in VIEWS.items():
     if only and name not in only: continue
     eye, tgt, lens = v[:3]
     is_dusk = name.endswith('_dusk')
-    dusk(is_dusk)
+    dusk(is_dusk); sconces(1.0 if is_dusk else 0.1)
     try: vs.use_white_balance = True; vs.white_balance_temperature = WB_DUSK if is_dusk else WB_DAY
     except Exception as e: print('white balance not set:', e)
     cd.lens = lens; cd.shift_y = v[3] if len(v) > 3 else 0.0
