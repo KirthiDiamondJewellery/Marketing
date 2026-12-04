@@ -100,9 +100,9 @@ def m_velvet():
     L = nt.links.new; ob = decor._uvw(nt)
     crush = _noise(nt, ob, 6.0, 4.0, 0.62, 0.9, stretch=(1.0, 3.0, 1.0)); pile = _noise(nt, ob, 40.0, 3.0, 0.6, 0.5, stretch=(1.0, 6.0, 1.0)); fine = _noise(nt, ob, 220.0, 2.0)
     face = _N(nt, 'LayerWeight'); face.inputs['Blend'].default_value = 0.40
-    base = _ramp(nt, crush, [(0.25, col('#2b6036')), (0.55, col('#2e663a')), (0.85, col('#356e40'))])     # warm emerald (~h134 albedo, R >= 0x2b): lit pile renders h150-163 under the lamp grade     # yellow-green end of emerald (~h148), 5-8 % red: dusty, not electric
+    base = _ramp(nt, crush, [(0.25, col('#3a6438')), (0.55, col('#3d6a3c')), (0.85, col('#447242'))])     # warm emerald (~h134 albedo, R >= 0x2b): lit pile renders h150-163 under the lamp grade     # yellow-green end of emerald (~h148), 5-8 % red: dusty, not electric
     base = _mixc(nt, _math(nt, 'MULTIPLY', pile, 0.25), base, col('#244e2e'))
-    c = _mixc(nt, _math(nt, 'MULTIPLY', face.outputs['Facing'], 0.15), base, col('#30683b'))
+    c = base     # no facing tint (no rim on the arms/sides)
     L(c, p.inputs['Base Color'])
     L(_math(nt, 'MULTIPLY_ADD', pile, 0.10, 0.66, clamp=True), p.inputs['Roughness']); p.inputs['Specular IOR Level'].default_value = 0.05
     p.inputs['Sheen Weight'].default_value = 0.25; p.inputs['Sheen Roughness'].default_value = 0.5; p.inputs['Sheen Tint'].default_value = (*col('#4a8a3c'), 1)     # warm yellow-green sheen
@@ -144,8 +144,8 @@ def m_teak(along='X', pale=False):
     # grime: 35-40 % darker where AO finds the petals, frieze, apron and recesses (no black mix)
     c = _mixc(nt, _math(nt, 'MULTIPLY', _math(nt, 'SMOOTHSTEP', 0.06, 0.5, grime), 0.55), c, col('#2a1e14'))     # neutral dark-brown grime (no magenta)
     L(c, p.inputs['Base Color'])
-    L(_math(nt, 'MULTIPLY_ADD', _math(nt, 'ADD', g1, _math(nt, 'MULTIPLY', grime, 0.8)), 0.16, 0.48 if pale else 0.40, clamp=True), p.inputs['Roughness'])
-    p.inputs['Coat Weight'].default_value = 0.0 if pale else 0.05; p.inputs['Coat Roughness'].default_value = 0.45; p.inputs['Specular IOR Level'].default_value = 0.30     # less cool sky veil over the dark wood
+    L(_math(nt, 'MULTIPLY_ADD', _math(nt, 'ADD', g1, _math(nt, 'MULTIPLY', grime, 0.8)), 0.12, 0.52 if pale else 0.50, clamp=True), p.inputs['Roughness'])
+    p.inputs['Coat Weight'].default_value = 0.0; p.inputs['Coat Tint'].default_value = (1, 1, 1, 1); p.inputs['Coat Roughness'].default_value = 0.45; p.inputs['Specular IOR Level'].default_value = 0.30     # less cool sky veil over the dark wood
     pores = _noise(nt, ob, 5.0, 1.0, 0.5, 0.0, stretch=tuple(v * 14 for v in st))
     L(_bump(nt, pores, 0.18 if pale else 0.15, 0.0004, _bump(nt, g1, 0.14 if pale else 0.10, 0.0006)), p.inputs['Normal']); return m
 def m_brass():
@@ -488,7 +488,7 @@ def lamp(name, H, R=None):
     fo = f.obj(name + ' flames', angle=60)
     for i, sl in enumerate(fo.material_slots):
         if sl.material and sl.material.name == 'Decor flame': fo.material_slots[i].material = m_oil_flame()
-    root = new_root(name); adopt(root, b.obj(name + ' body'), fo); root['bulb'] = (0.0, 0.0, zr + 0.03); return root
+    root = new_root(name); adopt(root, b.obj(name + ' body'), fo); root['bulb'] = (0.0, 0.0, zr + 0.035); return root
 
 def m_oil_flame():
     """oil-wick flame ~1900 K: small blue root, deep amber core #ff9a3c, orange-red tip; camera/glossy rays only"""
@@ -654,7 +654,7 @@ def tv_wall(log):
     # one tall lamp and a smaller companion, 30-40 cm in from the right end; both stay below the screen (bottom z %.2f)
     for nm, H, dx in (('lamp tall', min(0.34, lo.z - top_z - 0.02), 0.52), ('lamp small', 0.25, 0.37)):
         l = lamp(PFX + 'Kuthuvilakku ' + nm, H); l.location = (x_end - dx, BRICK_Y + 0.024 + 0.20 + (0.03 if dx < 0.45 else 0.0), top_z)
-        g = decor.add_glow(l, power=1.2, color=(1.0, 0.50, 0.14), radius=0.005); g.name = PFX + 'Kuthuvilakku ' + nm + ' glow'     # ~1900 K oil-flame point light
+        g = decor.add_glow(l, power=1.8, color=(1.0, 0.50, 0.14), radius=0.005); g.name = PFX + 'Kuthuvilakku ' + nm + ' glow'     # ~1900 K oil-flame point light
         _created(l); [REPORT['created'].append(o.name) for o in _family(l)[1:]]
     wall_x0 = -3.30; lx = (wall_x0 + tvx0) / 2
     sh = bracket_shelf(PFX + 'Chettinad bracket shelf', lx, 1.30); _created(sh); [REPORT['created'].append(o.name) for o in _family(sh)[1:]]
@@ -675,7 +675,7 @@ def m_stripe_throw():
     if nt is None: return m
     L = nt.links.new; uv = decor._uvw(nt, 'UV'); u = decor._sep(nt, uv, 'X'); v = decor._sep(nt, uv, 'Y')
     f = _math(nt, 'FRACT', _math(nt, 'DIVIDE', v, 0.24))
-    st = [(0.0, '#e8dcc2'), (0.06, '#a0482a'), (0.40, '#e8dcc2'), (0.48, '#b51f5c'), (0.82, '#e8dcc2'), (0.885, '#c98f26'), (0.90, '#e8dcc2')]     # wide rust / rani-pink bands on cream, one thin mustard thread
+    st = [(0.0, '#e8dcc4'), (0.04, '#a0482a'), (0.44, '#e8dcc4'), (0.48, '#b51f5c'), (0.88, '#e8dcc4'), (0.92, '#c98f26'), (0.95, '#e8dcc4')]     # wide rust / rani-pink bands on cream, one thin mustard thread
     r = _N(nt, 'ValToRGB'); r.color_ramp.interpolation = 'CONSTANT'; el = r.color_ramp.elements
     el[0].position = st[0][0]; el[0].color = (*col(st[0][1]), 1); el[1].position = st[1][0]; el[1].color = (*col(st[1][1]), 1)
     for pos, c_ in st[2:]: e = el.new(pos); e.color = (*col(c_), 1)
