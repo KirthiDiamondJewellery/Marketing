@@ -1386,6 +1386,20 @@ def louvres4():
         if not o: continue
         for i, mm in enumerate(o.data.materials):
             if mm and 'glass' in mm.name.lower() or (mm and 'blade' in mm.name.lower()): o.data.materials[i] = lg
+    # warm cream backing panel flush on the OUTER wall face behind each louvre (exterior insect-mesh backing): the gaps between the blades
+    # show cream, not sky blue. Outer faces: W wall x -8.069 (Bath 1 / 2), master S wall y -7.963, Bath 3 S wall y -0.6925
+    bk = C.mat(PFX + 'louvre backing cream', '#efe3cc', 0.85, 0.0, Emission_Color='#f6e7cf', Emission_Strength=0.35)
+    outer = {'Vent West Balcony – Bath 1 louvres': ('x', -8.069, 'Bathroom 1'), 'Vent West Balcony – Bath 2 louvres': ('x', -8.069, 'Bathroom 2'),
+             'Vent Master Bath – outside louvres': ('y', -7.9625, 'Master Bathroom'), 'Vent Bath 3 – Deck & Terrace Garden louvres': ('y', -0.6925, 'Bathroom 3')}
+    for nm, (ax, f, room) in outer.items():
+        o = _op(nm)
+        if not o: continue
+        from common import bounds
+        bpy.context.view_layer.update(); lo, hi = bounds([o]); c = (lo + hi) / 2; d = hi - lo
+        cut = 0.025 if 'Bath 2' in nm else 0.0                    # Bath 2: the WD-04 duct box (y >= -1.33) stands beside the louvre outside
+        if ax == 'x': sz, loc = (0.004, d.y + 0.008 - cut, d.z + 0.008), (f - 0.0021, c.y - cut / 2, c.z)
+        else: sz, loc = (d.x + 0.008, 0.004, d.z + 0.008), (c.x, f - 0.0021, c.z)
+        b_ = C.box(PFX + nm.replace(' louvres', '') + ' backing', sz, loc, bk); b_.visible_shadow = False; _adopt(b_, room)
     REP['changed'].append('r3: louvre blades = warm translucent frosted glass #f2ece0 (R 0.45, subsurface + faint cream glow, no sky transmission)')
 
 def mosaic4():
