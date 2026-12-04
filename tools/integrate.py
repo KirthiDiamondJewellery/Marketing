@@ -504,7 +504,49 @@ def step_final_heads_sweep(log):
         log(f'[global] final heads_to_linings sweep {pf!r}: {rep[pf]} soffit faces removed')
     bpy.context.view_layer.update(); return rep
 
-GLOBAL = {'door_teak_retune': step_door_teak_retune, 'finish_family_retune': step_finish_family_retune, 'lights_2700': step_lights_2700, 'door_leaf_heights': step_door_leaf_heights, 'final_heads_sweep': step_final_heads_sweep}
+BRASS_UNIFY = dict(base='#b8955e', metallic=1.0, rough=0.38, rough_var=0.06)
+
+
+def step_brass_unify(log):
+    """orchestrator (23:44): ONE true antique brass everywhere: every material whose name contains 'brass' (not 'copper', not emitters)
+    -> Principled metallic 1.0, base #b8955e (true colour, no pre-compensation), roughness 0.38 +- 0.06 noise. An existing normal / bump
+    input is kept (engraving, hammering); everything else in the tree is rebuilt."""
+    bpy = _bpy(); rep = dict(unified=[], skipped=[])
+    lin = _hex2lin(BRASS_UNIFY['base'])
+    for m in bpy.data.materials:
+        n = m.name.lower()
+        if not m.users or 'brass' not in n or 'copper' in n: continue
+        if not m.use_nodes: m.use_nodes = True
+        nt = m.node_tree
+        if any(x.type == 'EMISSION' for x in nt.nodes) or any(w in n for w in ('bulb', 'glow', 'emit', 'flame')):
+            rep['skipped'].append(dict(material=m.name, why='emitter')); continue
+        out = next((x for x in nt.nodes if x.type == 'OUTPUT_MATERIAL'), None) or nt.nodes.new('ShaderNodeOutputMaterial')
+        old_bsdf = next((x for x in nt.nodes if x.type == 'BSDF_PRINCIPLED'), None)
+        normal_src = old_bsdf.inputs['Normal'].links[0].from_socket if old_bsdf is not None and old_bsdf.inputs['Normal'].is_linked else None
+        keep = {out}
+        if normal_src is not None:                        # keep the whole upstream of the normal input
+            stack = [normal_src.node]
+            while stack:
+                x = stack.pop()
+                if x in keep: continue
+                keep.add(x); stack += [l.from_node for i in x.inputs for l in i.links]
+        for x in list(nt.nodes):
+            if x not in keep: nt.nodes.remove(x)
+        b = nt.nodes.new('ShaderNodeBsdfPrincipled'); b.location = (out.location.x - 300, out.location.y)
+        b.inputs['Base Color'].default_value = (*lin, 1.0); b.inputs['Metallic'].default_value = BRASS_UNIFY['metallic']
+        tc = nt.nodes.new('ShaderNodeTexCoord'); nz = nt.nodes.new('ShaderNodeTexNoise'); nz.inputs['Scale'].default_value = 18.0
+        nz.inputs['Detail'].default_value = 4.0; nt.links.new(tc.outputs['Object'], nz.inputs['Vector'])
+        mr = nt.nodes.new('ShaderNodeMapRange')
+        mr.inputs['To Min'].default_value = BRASS_UNIFY['rough'] - BRASS_UNIFY['rough_var']; mr.inputs['To Max'].default_value = BRASS_UNIFY['rough'] + BRASS_UNIFY['rough_var']
+        nt.links.new(nz.outputs['Fac'], mr.inputs['Value']); nt.links.new(mr.outputs['Result'], b.inputs['Roughness'])
+        if normal_src is not None: nt.links.new(normal_src, b.inputs['Normal'])
+        nt.links.new(b.outputs['BSDF'], out.inputs['Surface'])
+        rep['unified'].append(dict(material=m.name, kept_normal=normal_src is not None))
+    log(f"[global] brass unify: {len(rep['unified'])} materials -> metallic 1.0, base {BRASS_UNIFY['base']}, roughness {BRASS_UNIFY['rough']}+-{BRASS_UNIFY['rough_var']}; "
+        f"skipped {len(rep['skipped'])}: {[d['material'] for d in rep['skipped']]}")
+    return rep
+
+GLOBAL = {'door_teak_retune': step_door_teak_retune, 'finish_family_retune': step_finish_family_retune, 'lights_2700': step_lights_2700, 'door_leaf_heights': step_door_leaf_heights, 'final_heads_sweep': step_final_heads_sweep, 'brass_unify': step_brass_unify}
 
 
 # ============================================================================================ 3. main
