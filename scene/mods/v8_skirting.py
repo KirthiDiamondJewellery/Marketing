@@ -624,12 +624,12 @@ def _timber_material():
         src = bpy.data.materials.get(nm)
         if src:
             m = _vary(src, PKG + ' teak', value=(0.92, 1.05), hue=0.01, rough=(0.36, 0.52))
-            # old teak #6b4428-#8a5a30: lift the scene's dark multiply tint and take ~15 % of the red saturation out
+            # old teak #6b4428-#8a5a30 measured as albedo (emission-albedo render): warm orange-brown tint, no pink cast
             for nd in m.node_tree.nodes:
                 if nd.type == 'MIX' and getattr(nd, 'blend_type', '') == 'MULTIPLY':
                     b = next((sk for sk in nd.inputs if sk.name == 'B' and sk.enabled and not sk.links and hasattr(sk.default_value, '__len__') and len(sk.default_value) == 4), None)
-                    if b is not None: b.default_value = (0.68, 0.51, 0.45, 1.0)
-                if nd.type == 'HUE_SAT': nd.inputs['Saturation'].default_value = 0.85
+                    if b is not None: b.default_value = (0.42, 0.26, 0.05, 1.0)
+                if nd.type == 'HUE_SAT' and not nd.inputs['Value'].links: nd.inputs['Saturation'].default_value = 1.3
             return m
     m = bpy.data.materials.new(PKG + ' teak'); m.use_nodes = True
     nt = m.node_tree; p = next(n for n in nt.nodes if n.type == 'BSDF_PRINCIPLED')
@@ -657,11 +657,11 @@ def _image_value(mat):
 def _stone_material(floor_mat):
     """the room's own floor material cut as a 100 x 12 mm honed skirting, gentle per-piece variation. Albedo stays the
     floor's true albedo (STYLE.md: no pre-compensation); the only change is the honed finish: matte (roughness 0.60-0.72
-    instead of the floor's polish) and, for a dark polished stone (granite / kota), the honed face's lighter tone (x1.6,
-    a honed dark granite reads about half a step lighter than the polished tile)."""
+    instead of the floor's polish) and, for a dark polished stone (granite / kota), the honed face's lighter tone (x1.25,
+    within half a step of the tile's albedo)."""
     if floor_mat is None: return None
     v = _image_value(floor_mat)
-    honed = 1.6 if (v is not None and v < 0.35) else 1.0
+    honed = 1.25 if (v is not None and v < 0.35) else 1.0
     return _vary(floor_mat, PKG + ' ' + floor_mat.name, value=(0.96 * honed, 1.03 * honed), hue=0.004, rough=(0.60, 0.72))
 
 
