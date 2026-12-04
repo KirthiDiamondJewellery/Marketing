@@ -18,7 +18,7 @@ VIEWS = {   # name: (eye, target, lens[, shift_y])  - eye 1.45-1.6 m, 24-28 mm, 
     'deck_bar_dusk': ((4.60, -3.90, 1.45), (6.60, -1.20, 1.40), 24),          # the lit backbar + return, the dusk sky over the east parapet
     'deck_bar_seat': ((5.40, -2.60, 1.45), (12.0, -3.0, 1.50), 24),          # counter <= ~10 % of the frame
     'deck_from_living': ((3.45, 2.05, 1.50), (3.45, -4.5, 1.10), 24),
-    'deck_outward': ((6.90, -3.90, 1.50), (2.40, -5.30, 0.80), 24),           # from the bar side: column + jasmine at the left edge, chairs, table, jhoola, river
+    'deck_outward': ((4.85, -1.95, 1.50), (2.90, -6.60, 0.62), 24),           # north of the group, beside the jhoola: both chairs, table, jhoola edge, river; column at the left edge
     'river_from_railing': ((4.4, -5.35, 1.60), (5.0, -12.0, 1.05), 24),          # west of the WD-04 terrace column
     'master_window': ((-2.2, -6.0, 1.50), (2.6, -12.5, 1.10), 24),
     'bed1_window': ((-4.4, 1.56, 1.50), (-12.0, 1.4, 1.30), 24),
