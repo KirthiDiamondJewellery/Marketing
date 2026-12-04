@@ -438,15 +438,15 @@ def brass():
     nt.links.new(n.outputs['Fac'], rr.inputs['Value']); nt.links.new(rr.outputs['Result'], p.inputs['Roughness'])
     return m
 def sage():
-    """shared 'Sage paint' (STYLE.md #9caf94-#a3b39b): satin eggshell with faint brush texture and roughness variation"""
+    """shared 'Sage paint' (STYLE.md #9caf94-#a3b39b; #9db095 so shaded areas keep G > R): satin eggshell with faint brush texture and roughness variation"""
     m = bpy.data.materials.get('Sage paint')
     if m: return m
     m = bpy.data.materials.new('Sage paint'); m.use_nodes = True; nt = m.node_tree; p = _P(m)
-    p.inputs['Base Color'].default_value = (*srgb('#a3b39b'), 1)
+    p.inputs['Base Color'].default_value = (*srgb('#9db095'), 1)
     tc = nt.nodes.new('ShaderNodeTexCoord'); n = nt.nodes.new('ShaderNodeTexNoise'); n.inputs['Scale'].default_value = 6; n.inputs['Detail'].default_value = 4
     nt.links.new(tc.outputs['Object'], n.inputs['Vector'])
     mx = nt.nodes.new('ShaderNodeMix'); mx.data_type = 'RGBA'; mx.blend_type = 'MULTIPLY'; mx.inputs['Factor'].default_value = 0.06
-    mx.inputs['A'].default_value = (*srgb('#a3b39b'), 1); nt.links.new(n.outputs['Color'], mx.inputs['B']); nt.links.new(mx.outputs['Result'], p.inputs['Base Color'])
+    mx.inputs['A'].default_value = (*srgb('#9db095'), 1); nt.links.new(n.outputs['Color'], mx.inputs['B']); nt.links.new(mx.outputs['Result'], p.inputs['Base Color'])
     rr = nt.nodes.new('ShaderNodeMapRange'); rr.inputs['To Min'].default_value = 0.38; rr.inputs['To Max'].default_value = 0.55
     nt.links.new(n.outputs['Fac'], rr.inputs['Value']); nt.links.new(rr.outputs['Result'], p.inputs['Roughness'])
     w = nt.nodes.new('ShaderNodeTexWave'); w.wave_type = 'BANDS'; w.bands_direction = 'Z'; w.inputs['Scale'].default_value = 90; w.inputs['Distortion'].default_value = 6
@@ -1149,6 +1149,7 @@ def cloth_drape(name, parent, x0, x1, y0, y1, z, colliders, material, res=0.012,
         if m_: c.modifiers.remove(m_)
     sc.frame_start, sc.frame_end = fs, fe; sc.frame_set(fc)
     edge = [me.vertices[i_].co.copy() for i_ in range(len(me.vertices)) if abs(_uv_x(me, i_) - (x1 - x0)) < 1e-5]
+    o['edge0'] = [tuple(me.vertices[i_].co) for i_ in range(len(me.vertices)) if abs(_uv_x(me, i_)) < 1e-5]
     return o, edge
 
 
@@ -1233,12 +1234,13 @@ def make_glider(loc, yaw):
         arms.append(loft(f'Glider arm {sx:+d}', rings, B, R))
         pts = prof(rn * 0.18, yf + 0.006); tube(f'Glider arm front piping {sx:+d}', pts + [pts[0]], 0.0042, B, R, m=8)
     # tight back, raked 15 deg, between the arms
-    Mb = Matrix.Translation((0, D / 2 - 0.13, zb + 0.13)) @ Matrix.Rotation(math.radians(-18), 4, 'X')
+    Mb = Matrix.Translation((0, D / 2 - 0.14, zb + 0.13)) @ Matrix.Rotation(math.radians(-14), 4, 'X')
     cushion('Glider tight back', W - 2 * aw + 0.03, 0.17, 0.66, B, R, M=Mb, r_plan=0.05, r_edge=0.07, bulge=0.012, crown=0.0,
             piping=B, pipe_where=('top',))
     # separate seat cushion: crushed 18 mm, self welts top and bottom
-    seat = cushion('Glider seat cushion', W - 2 * aw - 0.006, D - 0.25, 0.13, B, R, M=Matrix.Translation((0, -0.085, zb + 0.17)),
-                   r_plan=0.04, r_edge=0.03, crown=-0.018, bulge=0.008, piping=B)
+    bp = blockprint_mat(0.18)                                       # the room's patterned hero: small indigo-saffron Bagru print
+    seat = cushion('Glider seat cushion', W - 2 * aw - 0.006, D - 0.25, 0.13, bp, R, M=Matrix.Translation((0, -0.085, zb + 0.17)),
+                   r_plan=0.04, r_edge=0.03, crown=-0.018, bulge=0.008, piping=linen_weave('indigo linen slub', INDIGO, 260, 0.55))
     # saffron lumbar: ears, sag, crease, no contrast outline
     cot = linen_weave('indigo linen lumbar', INDIGO, 300, 0.5); cp_ = _P(cot); cp_.inputs['Roughness'].default_value = 0.7
     if 'Specular IOR Level' in cp_.inputs: cp_.inputs['Specular IOR Level'].default_value = 0.25
@@ -1249,12 +1251,18 @@ def make_glider(loc, yaw):
     kn = knit_mat('peacock chunky knit', PEACOCK); fr = mat('peacock fringe', PEACOCK, rough=0.95)
     ax = W / 2 - aw / 2
     th, edge = cloth_drape('Glider peacock throw', R, ax - 0.40, ax + 0.20, -0.36, 0.0, 0.665, arms + [seat], kn, res=0.012, frames=90)
+    edge0 = [Vector(v) for v in th.get('edge0', [])]
     subsurf_apply(th, 2); knit_displace(th, 0.009, 0.026, 0.020, 'knit'); solidify_apply(th, 0.007, 0.0)
     bm = bmesh.new(); rnd = random.Random(5)
-    edge.sort(key=lambda p: p.y)
-    for k in range(len(edge) * 2 - 1):
-        p = edge[k // 2] if k % 2 == 0 else (edge[k // 2] + edge[k // 2 + 1]) / 2
-        L = 0.06 * rnd.uniform(0.85, 1.15); top = Vector(p); bot = top + Vector((rnd.uniform(-0.006, 0.006), rnd.uniform(-0.004, 0.004), -L))
+    edge.sort(key=lambda p: p.y); edge0.sort(key=lambda p: p.y)
+    jobs = [(e_, k_) for e_ in (edge, edge0) if len(e_) > 1 for k_ in range(len(e_) * 2 - 1)]
+    for e_, k in jobs:
+        p = e_[k // 2] if k % 2 == 0 else (e_[k // 2] + e_[k // 2 + 1]) / 2
+        L = 0.055 * rnd.uniform(0.85, 1.15); top = Vector(p)
+        if e_ is edge0 and top.z < 0.52:     # seat-side end lies on the cushion: fringe trails forward along the seat, 3 mm above it
+            bot = top + Vector((-L * 0.95, rnd.uniform(-0.006, 0.006), 0.0)); top.z += 0.004; bot.z = top.z
+        else:
+            bot = top + Vector((rnd.uniform(-0.006, 0.006), rnd.uniform(-0.004, 0.004), -L))
         rings = []
         for t in range(5):
             c = top + (bot - top) * t / 4; rr = 0.0028 * (1 - 0.3 * t / 4)
@@ -1265,35 +1273,51 @@ def make_glider(loc, yaw):
     return R
 
 
+def cable_knit_h(u, v):
+    """cable-knit height field in [0, 1] on the side of the pouf: repeat of a 2-strand braided cable (60 mm), purl ridge, two
+    stockinette loop columns (~24 mm loops), purl ridge"""
+    P = 0.131; x = u % P
+    def tube(d, w=0.0135): return max(0.0, 1 - (d / w) ** 2) ** 0.5
+    if x < 0.060:                                                   # braided cable: two strands crossing every 100 mm
+        uc = 0.030; ph = 2 * math.pi * v / 0.10; c = 0.014 * math.cos(ph)
+        top = 0 if math.sin(ph) > 0 else 1
+        h1 = tube(x - uc - c) * (0.85 + 0.15 * math.cos(2 * math.pi * v / 0.022)) * (1.0 if top == 0 else 0.78)
+        h2 = tube(x - uc + c) * (0.85 + 0.15 * math.cos(2 * math.pi * v / 0.022 + 1.5)) * (1.0 if top == 1 else 0.78)
+        return max(h1, h2)
+    if x < 0.072 or x > 0.119:                                      # purl ridges: small horizontal bumps
+        return 0.18 + 0.18 * (0.5 + 0.5 * math.cos(2 * math.pi * v / 0.012))
+    return 0.85 * knit_h(x - 0.072, v, 0.0235, 0.025)               # stockinette columns
+
+
 def make_pouf(loc, yaw=0.0, D=0.50, H=0.38):
-    """client decision r5: soft round chunky-knit footstool for the glider, solid saffron, ~450 mm across x 320 mm high: barrel profile
-    with a soft domed top, squashed where it sits (flat contact, belly bulging just above the floor), real displaced knit (paired
-    V-stitch columns, a whole number round the circumference so there is no seam), a slight sag in the top centre; no print, no legs"""
-    R = new_root('Knit pouf', loc, yaw); kn = knit_mat('pouf saffron wool', '#d9a03a', 0.45); Rr = D / 2
-    kp = _P(kn)
+    """client decision r5 / review r8: soft round chunky CABLE-KNIT wool footstool for the glider, solid saffron #d9a03a (sheen 0.3,
+    roughness 0.8), 500 mm across x 380 mm high: soft waist bulge, domed top with a slight sag, squashed flat where it sits; side =
+    braided 2-strand cables between purl ridges and stockinette loop columns (25-30 mm loops), 12 repeats round (no seam); top = a
+    planar loop field (no radial pleats); displacement up to 22 mm; no print, no legs"""
+    R = new_root('Knit pouf', loc, yaw); kn = knit_mat('pouf saffron wool cable', '#d9a03a', 0.72); Rr = D / 2
+    kp = _P(kn); kp.inputs['Roughness'].default_value = 0.8
     if 'Sheen Weight' in kp.inputs: kp.inputs['Sheen Weight'].default_value = 0.3
-    nprof = 170; ncol = 52; sw = 2 * math.pi * Rr / ncol; nseg = ncol * 8; rh = 0.030; bm = bmesh.new(); rings = []
-    prof = []                                            # (r, z, arc) from the bottom centre round to the top centre
+    nprof = 260; nseg = 560; bm = bmesh.new(); rings = []; prof = []
     for k in range(nprof + 1):
-        t = k / nprof; a = -math.pi / 2 + math.pi * t
-        c, s_ = math.cos(a), math.sin(a)
-        r = Rr * (abs(c) ** 0.42) * (1 + 0.035 * math.exp(-((s_ + 0.55) / 0.35) ** 2))     # barrel; belly bulge low down
-        z = H / 2 + H / 2 * (math.copysign(abs(s_) ** 0.75, s_))
-        if s_ < -0.92: z = max(z, 0.0); r = r                                                 # flat squashed contact
-        if s_ > 0: z -= 0.012 * (1 - (r / Rr) ** 2) * (s_ > 0.9)                             # top sag
-        prof.append([r, max(0.0, z)])
+        t = k / nprof; a = -math.pi / 2 + math.pi * t; c, s_ = math.cos(a), math.sin(a)
+        r = Rr * (abs(c) ** 0.40) * (1 + 0.045 * math.exp(-((s_ + 0.05) / 0.45) ** 2))      # barrel with a soft waist bulge
+        z = H / 2 + H / 2 * math.copysign(abs(s_) ** 0.80, s_)
+        if s_ > 0.85: z -= 0.010 * (1 - (r / Rr) ** 2)                                     # slight sag in the dome
+        prof.append([r, max(0.0, z), s_])
     arc = [0.0]
-    for (r0, z0), (r1, z1) in zip(prof, prof[1:]): arc.append(arc[-1] + math.hypot(r1 - r0, z1 - z0))
-    for k, (r, z) in enumerate(prof):
-        row = []
+    for (r0, z0, _), (r1, z1, _) in zip(prof, prof[1:]): arc.append(arc[-1] + math.hypot(r1 - r0, z1 - z0))
+    def sstep(x, a, b): t = min(1.0, max(0.0, (x - a) / (b - a))); return t * t * (3 - 2 * t)
+    for k, (r, z, s_) in enumerate(prof):
+        k0, k1 = max(0, k - 1), min(nprof, k + 1); dr = prof[k1][0] - prof[k0][0]; dz = prof[k1][1] - prof[k0][1]; ln = math.hypot(dr, dz) or 1
+        nr, nz = dz / ln, -dr / ln; wt = sstep(s_, 0.62, 0.86); row = []
         for j in range(nseg):
-            th = 2 * math.pi * j / nseg; nrm = Vector((math.cos(th), math.sin(th), 0))
-            # outward normal of the profile in the (r, z) plane
-            k0, k1 = max(0, k - 1), min(nprof, k + 1); dr = prof[k1][0] - prof[k0][0]; dz = prof[k1][1] - prof[k0][1]; ln = math.hypot(dr, dz) or 1
-            nr, nz = dz / ln, -dr / ln
-            fade = min(1.0, r / (Rr * 0.25)) * (1.0 if z > 0.004 else 0.0)
-            d = 0.019 * fade * (knit_h(th * Rr, arc[k], sw, rh) - 0.35)
-            row.append(bm.verts.new(((r + nr * d) * math.cos(th), (r + nr * d) * math.sin(th), z + nz * d)))
+            th = 2 * math.pi * j / nseg; x, y = r * math.cos(th), r * math.sin(th)
+            hs = cable_knit_h(th * Rr, arc[k]) if wt < 1 else 0.0
+            ht = 0.8 * knit_h(x + 1.0, y + 1.0, 0.030, 0.026) if wt > 0 else 0.0
+            h = hs * (1 - wt) + ht * wt
+            fade = 1.0 if z > 0.006 else 0.0
+            d = 0.022 * fade * (h - 0.3)
+            row.append(bm.verts.new(((r + nr * d) * math.cos(th), (r + nr * d) * math.sin(th), max(0.0, z + nz * d))))
         rings.append(row)
     for a_, b_ in zip(rings, rings[1:]):
         for j in range(nseg): bm.faces.new((a_[j], a_[(j + 1) % nseg], b_[(j + 1) % nseg], b_[j]))
@@ -1306,7 +1330,7 @@ def make_pitara(parent, loc, yaw):
     """flat-lidded painted wooden pitara ~280 x 180 x 150: saffron lac-painted body with a cream painted border, indigo lid with worn
     edges, antique-brass corner caps and hasp"""
     br = brass(); P = new_root('Painted pitara'); P.parent = parent; place(P, loc, yaw)
-    def painted(name, hexcol):
+    def painted(name, hexcol, wear='#7a4f2c', wear_k=1.0):
         full = PFX + name; m = bpy.data.materials.get(full)
         if m: return m
         m = mat(name, hexcol, rough=0.38, noise_var=0.06); nt = m.node_tree; p = _P(m)
@@ -1315,13 +1339,18 @@ def make_pitara(parent, loc, yaw):
         nz = nt.nodes.new('ShaderNodeTexNoise'); nz.inputs['Scale'].default_value = 180
         mul = nt.nodes.new('ShaderNodeMath'); mul.operation = 'MULTIPLY'
         nt.links.new(geo.outputs['Pointiness'], mr.inputs['Value']); nt.links.new(mr.outputs['Result'], mul.inputs[0]); nt.links.new(nz.outputs['Fac'], mul.inputs[1])
-        mx = nt.nodes.new('ShaderNodeMix'); mx.data_type = 'RGBA'; mx.inputs['B'].default_value = (*srgb('#7a4f2c'), 1)   # wood shows at worn edges
+        mx = nt.nodes.new('ShaderNodeMix'); mx.data_type = 'RGBA'; mx.inputs['B'].default_value = (*srgb(wear), 1)   # worn edges
         src = p.inputs['Base Color'].links[0].from_socket if p.inputs['Base Color'].links else None
         if src: nt.links.new(src, mx.inputs['A'])
         else: mx.inputs['A'].default_value = p.inputs['Base Color'].default_value
-        nt.links.new(mul.outputs[0], mx.inputs['Factor']); nt.links.new(mx.outputs['Result'], p.inputs['Base Color'])
+        k_ = nt.nodes.new('ShaderNodeMath'); k_.operation = 'MULTIPLY'; k_.inputs[1].default_value = wear_k; nt.links.new(mul.outputs[0], k_.inputs[0])
+        nt.links.new(k_.outputs[0], mx.inputs['Factor']); nt.links.new(mx.outputs['Result'], p.inputs['Base Color'])
         return m
-    body = painted('pitara saffron lac', '#c98a2e'); lid = painted('pitara indigo lid 2f3c7a', '#2f3c7a'); _P(lid).inputs['Roughness'].default_value = 0.6; crm = mat('pitara cream paint', '#e8dcc0', rough=0.5)
+    body = painted('pitara saffron lac r9', '#c98a2e', wear_k=0.15); lid = painted('pitara indigo lid r9b', '#2f3c7a', wear='#b8862e', wear_k=0.0);   # coarse box: pointiness wear would tint the whole face
+    lp_ = _P(lid); lp_.inputs['Roughness'].default_value = 0.65
+    if 'Specular IOR Level' in lp_.inputs: lp_.inputs['Specular IOR Level'].default_value = 0.15
+    if 'Coat Weight' in lp_.inputs: lp_.inputs['Coat Weight'].default_value = 0.0
+    crm = mat('pitara cream paint', '#e8dcc0', rough=0.5)
     L, Wt, Hb, Hl = 0.24, 0.16, 0.104, 0.026
     box('Pitara body', (L, Wt, Hb), (0, 0, Hb / 2), body, P, bevel=0.004, segs=3)
     box('Pitara lid', (L + 0.008, Wt + 0.008, Hl), (0, 0, Hb + Hl / 2), lid, P, bevel=0.005, segs=3)
@@ -1405,7 +1434,7 @@ def make_daybed(loc, yaw):
             parts.append(box(f'Daybed leg {sx:+d}{sy:+d}', (0.06, 0.06, 0.23), (sx * (W / 2 - 0.12), sy * (D / 2 - 0.12), 0.115), Wd, R, bevel=0.002, segs=1))
     parts.append(box('Daybed rim', (W, D, 0.04), (0, 0, 0.25), Wd, R, bevel=0.002, segs=1))
     for i, o in enumerate(parts): grain_uv(o, 1.5, seed=20 + i)
-    ind = linen_weave('indigo linen slub', INDIGO, 260, 0.55); pipe = mat('piping indigo dark', '#081a5c', rough=0.7)
+    ind = linen_weave('indigo linen mattress deep', '#2a3a70', 260, 0.55); pipe = mat('piping indigo dark', '#081a5c', rough=0.7)
     cushion('Daybed mattress', W - 0.06, D - 0.03, 0.15, ind, R, M=Matrix.Translation((0, 0.015, 0.27)), r_plan=0.012, r_edge=0.03,
             crown=-0.012, bulge=0.006, piping=pipe, pipe_r=0.0032, n_top=16)
     sbol = linen_weave('saffron linen bolster', SAFFRON, 300, 0.45)
@@ -1560,7 +1589,16 @@ def make_drapes():
     for y in (ya + 0.10, yb - 0.10):
         cyl(f'Drape bracket {y:.2f}', 0.007, 0.17, (X0 + 0.085, y, rz), br, R, axis='X', segs=10)
         cyl(f'Drape rose {y:.2f}', 0.025, 0.012, (X0 + 0.009, y, rz), br, R, axis='X', segs=20)
-    lin = linen_weave('drape sage linen', '#a3b39b', 300, 0.35)
+    lin = bpy.data.materials.get(PFX + 'drape sage linen r9')
+    if not lin:                                                    # sage linen #9caf94, weave normal, 15 % translucency
+        lin = linen_weave('drape sage linen r9', '#9caf94', 300, 0.35); nt = lin.node_tree; p_ = _P(lin)
+        out = next(n for n in nt.nodes if n.type == 'OUTPUT_MATERIAL'); tr = nt.nodes.new('ShaderNodeBsdfTranslucent')
+        src = p_.inputs['Base Color'].links[0].from_socket if p_.inputs['Base Color'].links else None
+        if src: nt.links.new(src, tr.inputs['Color'])
+        else: tr.inputs['Color'].default_value = p_.inputs['Base Color'].default_value
+        ms = nt.nodes.new('ShaderNodeMixShader'); ms.inputs['Fac'].default_value = 0.15
+        nt.links.new(p_.outputs['BSDF'], ms.inputs[1]); nt.links.new(tr.outputs['BSDF'], ms.inputs[2]); nt.links.new(ms.outputs['Shader'], out.inputs['Surface'])
+    lining = mat('drape lining cotton', '#ece4d3', rough=0.9)        # opaque lining on the window side
     floor = None
     bmf = bmesh.new(); bmesh.ops.create_grid(bmf, x_segments=1, y_segments=1, size=2.0)
     bmesh.ops.translate(bmf, vec=(rx, 1.5, FZ + 0.001), verts=bmf.verts); floor = obj_from_bm('Drape floor collider (temp)', bmf, None, None, smooth=False)
@@ -1598,7 +1636,14 @@ def make_drapes():
         if old.users == 0: bpy.data.meshes.remove(old)
         for p_ in me.polygons: p_.use_smooth = True
         floor.modifiers.remove(floor.modifiers['v8n_collision']); sc.frame_start, sc.frame_end = fs, fe; sc.frame_set(fc)
-        solidify_apply(o, 0.004, 0.0)
+        me_ = o.data
+        if sum(pl.normal.x * pl.area for pl in me_.polygons) < 0:        # face normals toward the room (+x) so the lining shell is behind
+            bmn = bmesh.new(); bmn.from_mesh(me_); bmesh.ops.reverse_faces(bmn, faces=bmn.faces); bmn.to_mesh(me_); bmn.free()
+        me_.materials.append(lining)
+        sm = o.modifiers.new('s', 'SOLIDIFY'); sm.thickness = 0.004; sm.offset = 0.0; sm.material_offset = 1; sm.material_offset_rim = 1
+        dg_ = bpy.context.evaluated_depsgraph_get(); me2 = bpy.data.meshes.new_from_object(o.evaluated_get(dg_), depsgraph=dg_)
+        o.modifiers.clear(); o.data = me2; me2.name = me_.name
+        if me_.users == 0: bpy.data.meshes.remove(me_)
         for i_ in range(nfold * 2 + 1):                                    # ripple-fold carriers at the heading
             y = y0 + (y1 - y0) * i_ / (nfold * 2)
             torus_arc(f'Drape carrier {k}.{i_}', 0.018, 0.0028, 0, 2 * math.pi, (rx, y, rz), br, R, n=18, m=6)
@@ -1636,7 +1681,7 @@ def apply(log=print):
         ('joinery', lambda: make_joinery()),
         ('crib', lambda: make_crib((-5.60, Y0 + 0.050 + 0.39, FZ + 0.008), math.pi)),       # south wall, back clear of the ogee cap
         ('glider', lambda: make_glider((-7.12, 0.335, FZ + 0.008), gy)),                     # SW corner, angled 15 deg toward the crib
-        ('pouf', lambda: make_pouf((-6.90, 1.18, FZ + 0.011), 0.3)),                        # round knit footstool in front of the glider
+        ('pouf', lambda: make_pouf((-6.66, 1.00, FZ + 0.006), 0.3)),                        # round knit footstool in front of the glider
         ('drum table', lambda: make_drum_table((-7.38, 1.05, FZ + 0.008))),                 # beside the glider (window side)
         ('daybed', lambda: make_daybed((-5.97, YN - 0.050 - 0.42, FZ), 0.0)),     # 0.92 m clear in front of the joinery               # alone on the north wall
         ('chandelier', lambda: make_chandelier((-6.00, 1.15, CEIL))),
@@ -1821,9 +1866,27 @@ REVIEW_R8 = {
 }
 
 
+REVIEW_R9 = {
+    'pouf': 'Rebuilt as chunky CABLE-KNIT wool, 500 x 380: side = 12 repeats of a braided 2-strand cable between purl ridges and two '
+            'stockinette loop columns (~24 mm loops), displacement up to 22 mm; top = a planar loop field (no radial pleats); waist '
+            'bulge, domed top with a slight sag; saffron wool #d9a03a, sheen 0.3, roughness 0.8, light groove darkening. Moved to '
+            '(-6.66, 1.00), clear of the glider and the crib. pouf_detail.jpg.',
+    'sage': "Drapes #9caf94 linen with 15 % translucency and an opaque cream lining on the window side; 'Sage paint' #9db095 where this "
+            'package creates it; skirting_jamb rendered at -0.3 EV.',
+    'pitara lid': 'The lavender was the pointiness wear: on the coarse box every top-face vertex is an edge vertex, so the ochre/brown '
+                  'wear tinted the whole face. Lid wear off, indigo #2f3c7a, roughness 0.65, specular 0.15, no coat; body wear 0.15.',
+    'print hero': 'Glider seat cushion upholstered in the small indigo-saffron Bagru print matching the daybed cushion (self-piped '
+                  'indigo welts); daybed mattress deepened to #2a3a70.',
+    'lows': 'glider back raked 14 deg; throw fringe on both ends (seat-side fringe trails on the cushion); passage runner (pink, passage '
+            'package) hidden in skirting_casing only.',
+    'crib_wall': '26 mm, 1.5 m, square, cx -6.96: hall casing and brick excluded; slider ~22 %; whole pouf impossible from this square '
+                 'view (see message).',
+}
+
+
 def write_json(path):
     roots = [n for n in LOG['created'] if bpy.data.objects.get(n) and bpy.data.objects[n].parent is None]
-    json.dump({**LOG, 'created_roots': roots, 'review_round1': REVIEW_NOTES, 'review_round2': REVIEW_R2, 'review_round5': REVIEW_R5, 'review_round7': REVIEW_R7, 'review_round8': REVIEW_R8}, open(path, 'w'), indent=1, ensure_ascii=False)
+    json.dump({**LOG, 'created_roots': roots, 'review_round1': REVIEW_NOTES, 'review_round2': REVIEW_R2, 'review_round5': REVIEW_R5, 'review_round7': REVIEW_R7, 'review_round8': REVIEW_R8, 'review_round9': REVIEW_R9}, open(path, 'w'), indent=1, ensure_ascii=False)
 
 
 if __name__ == '__main__':

@@ -22,13 +22,14 @@ cam = bpy.data.objects.new('v8prev cam', bpy.data.cameras.new('v8prev cam')); sc
 cam.data.sensor_width = 36; cam.data.clip_start = 0.05
 VIEWS = {   # (camera, look-at, lens mm, shift_y): level cameras (straight verticals), 1.45-1.55 m eye height, 24 mm
     'door_view':      ((-4.35, 0.78, 1.50), (-6.2, 3.3), 24, -0.04),
-    'crib_wall':      ((-6.95, 3.00, 1.50), (-6.95, 0.00), 24, -0.15),
+    'crib_wall':      ((-6.52, 3.00, 1.50), (-6.52, 0.00), 26, -0.0556),
     'joinery':        ((-7.35, 2.62, 1.50), (-3.8, 2.55), 24, 0.12),
     'glider_corner':  ((-4.95, 2.95, 1.50), (-6.30, 0.00), 26, -0.12),
     'daybed':         ((-4.55, 0.75, 1.45), (-5.90, 2.60), 24, -0.14),
     'window_wall':    ((-4.18, 1.50, 1.40), (-7.87, 1.50), 24, -0.034),
     'plan_check':     ((-5.72, 1.39, 3.40), None, 0, 0),
     'from_bath_door': ((-7.35, 2.80, 1.50), (-4.6, 0.6), 24, 0.06),
+    'pouf_detail':    ((-5.80, 1.70, 0.95), (-6.66, 1.00), 30, -0.50),
     'glider_detail':  ((-6.30, 1.80, 1.20), (-7.15, 0.28), 28, -0.36),
     'skirting_detail': ((-6.75, 1.25, 0.50), (-7.869, -0.283), 26, 0.0),
     'skirting_casing': ((-4.30, 0.70, 0.40), (-4.75, -0.28), 26, 0.0),
@@ -56,11 +57,21 @@ for k, (loc, tgt, lens, sh) in VIEWS.items():
         while o.parent: o = o.parent
         return o.name
     HIDE = {'skirting_detail': ('v8_nursery Glider armchair', 'v8_nursery Peacock drum table', 'v8_nursery Knit pouf'),     # detail views only
-            'skirting_jamb': ('v8_nursery Sage drapes', 'Bedroom 1 – Curtains #86')}
+            'skirting_jamb': ('v8_nursery Sage drapes', 'Bedroom 1 – Curtains #86'),
+            'skirting_casing': ('Passage & Linen – Rug #88',)}          # passage runner (pink stripes, passage package) out of the detail
     hid2 = [o for o in bpy.data.objects if root(o) in HIDE.get(k, ())]
     for o in hid2: o.hide_render = True
+    sc.view_settings.exposure = {'skirting_jamb': -0.3}.get(k, 0.0)
+    swung = []
+    if k == 'crib_wall':                 # preview only: the passage door leaf closed for this view (no hall / brick in the frame)
+        from mathutils import Matrix as _M
+        piv = Vector((-3.737, -0.270, 0.0)); R90 = _M.Translation(piv) @ _M.Rotation(math.pi / 2, 4, 'Z') @ _M.Translation(-piv)
+        for nm_ in ('leaf', 'handle'):
+            o_ = bpy.data.objects.get('v8_wallfix Door Bed 1 – Passage & Linen ' + nm_) or bpy.data.objects.get('Door Bed 1 – Passage & Linen ' + nm_)
+            if o_: swung.append((o_, o_.matrix_world.copy())); o_.matrix_world = R90 @ o_.matrix_world
     sc.render.filepath = os.path.join(out, f'nursery_{k}.jpg'); bpy.ops.render.render(write_still=True); print('WROTE', sc.render.filepath, flush=True)
     for o in hid2: o.hide_render = False
+    for o_, mw_ in swung: o_.matrix_world = mw_
     if tgt is None:      # annotate the plan: clear path from the daybed's west end to the balcony opening
         from PIL import Image, ImageDraw
         im = Image.open(sc.render.filepath); d = ImageDraw.Draw(im); W_, H_ = im.size; ppm = W_ / cam.data.ortho_scale
