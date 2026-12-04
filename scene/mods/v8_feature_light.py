@@ -40,7 +40,7 @@ SPOTS = {
     'brick':  dict(xy=(3.94, 0.80), face_deg=215.0, z_bot=1.62, snap_rafter=False, fallback='canopy', remove_floor_lamp=False,
                    wall_x=BRICK_X, clear_art=True, dome=dict(name='Living – Ceiling pendant', xy=(2.80, 2.15), cord_left=0.06),
                    plant=dict(xy=(4.10, 0.70), top=1.10, replaces='Living – Plant #22'),
-                   dim=dict(spots=(), spot_factor=1.0, dome_light='Living – Light', dome_watts=15.0)),
+                   dim=dict(spots=(), spot_factor=1.0, dome_light='Living – Light', dome_watts=6.0)),
     # first proposal (superseded): lounge-chair corner, stub on the dining rafter 02 line, replaces floor lamp #21
     'lounge': dict(xy=(1.27, 0.80), face_deg=66.0, z_bot=1.80, snap_rafter=True, fallback='stub', remove_floor_lamp=True,
                    wall_x=None, clear_art=False),
@@ -928,7 +928,7 @@ def dim_lights(D):
 
 def mat_opal():
     m = bpy.data.materials.new(PFX + 'warm opal diffuser'); nt, N, L, out = _nodes(m)
-    tr = N('ShaderNodeBsdfTranslucent'); tr.inputs['Color'].default_value = _srgb('#6e5639')
+    tr = N('ShaderNodeBsdfTranslucent'); tr.inputs['Color'].default_value = _srgb('#4a3a26')
     df = N('ShaderNodeBsdfDiffuse'); df.inputs['Color'].default_value = _srgb('#c9b08a')
     mx = N('ShaderNodeMixShader'); mx.inputs[0].default_value = 0.45
     L(df.outputs[0], mx.inputs[1]); L(tr.outputs[0], mx.inputs[2]); L(mx.outputs[0], out.inputs['Surface'])

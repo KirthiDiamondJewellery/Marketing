@@ -80,7 +80,7 @@
   {
    "name": "Living – Light",
    "energy_from": 70.0,
-   "energy_to": 15.0,
+   "energy_to": 6.0,
    "why": "dome is ambient fill, about 1.5 stops under the lantern (review r3)"
   }
  ],
