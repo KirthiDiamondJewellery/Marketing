@@ -51,6 +51,12 @@ CANE_MATS = ('seat_cane', 'bed cane webbing', 'Lamp cane weave', 'Lamp cane rim'
 import re
 WOVEN_RE = re.compile(r'cane|rattan|wicker|woven|weave|webbing|thatch|seagrass', re.I)
 MASTER = 'Master Bedroom'; MASTER_BED = ('Master Bedroom – Bed', 'Master Bedroom – King')
+OTHER_PKGS = ('v8_wallfix ', 'v8_living ', 'v8_diningwall ', 'v8_family ')       # objects made by packages that ran before this one
+
+def _room_name(n):
+    for p in OTHER_PKGS:
+        if n.startswith(p): return n[len(p):]
+    return n
 KEEP = ('Master Bedroom – Nightstand', 'Master Bedroom – chik', 'West Balcony – Chair')   # the two places cane survives
 LOG = dict(removed=[], created=[], moved=[], material_swaps=[], kept_cane=[], fit={}, notes=[])
 
@@ -966,17 +972,18 @@ def do_swaps(M):
         r = o
         while r.parent: r = r.parent
         used = {p.material_index for p in o.data.polygons}
+        rn = _room_name(r.name)
         slots = [s for i, s in enumerate(o.material_slots) if s.material and i in used and (s.material.name in CANE_MATS
-                 or (r.name.startswith(MASTER) and not s.material.name.startswith(PFX) and WOVEN_RE.search(s.material.name)))]
+                 or (rn.startswith(MASTER) and not s.material.name.startswith(PFX) and WOVEN_RE.search(s.material.name)))]
         if not slots: continue
-        if r.name.startswith(MASTER_BED): continue                 # the king bed itself is left alone (coordinator)
-        if r.name.startswith(KEEP):
+        if rn.startswith(MASTER_BED): continue                     # the king bed itself is left alone (coordinator)
+        if rn.startswith(KEEP):
             LOG['kept_cane'].append(o.name); continue
         for s in slots:
             mn = s.material.name; key = None; why = ''
             for pre, room, k, w in SWAP:
-                if pre and r.name.startswith(pre): key, why = k, w; break
-            if key is None and r.name.startswith(MASTER) and mn not in CANE_MATS:
+                if pre and rn.startswith(pre): key, why = k, w; break
+            if key is None and rn.startswith(MASTER) and mn not in CANE_MATS:
                 key, why = 'blockprint', 'woven-cane inset (v8_wallfix headboard) -> madder + indigo block-print cotton inset, the master bedroom\'s one print accent'
             if key is None:
                 if mn == 'Lamp cane rim': key, why = 'brass', 'cane rim -> antique brass'
@@ -1071,6 +1078,7 @@ def do_solidify(extra):
             sw = next((d for d in LOG['material_swaps'] if d['object'] == o.name), None)
             if not sw: continue
             if sw['old'] == 'seat_cane' or sw['new'] == PFX + 'block print cotton madder-indigo':
+                if len({p.material_index for p in o.data.polygons}) > 1: continue   # mixed mesh (e.g. the wallfix headboard): slot swap only
                 if len(_islands(o.data)[0]) < 20: continue        # a plain panel, the swap is enough
                 kind = 'panel_wood' if sw['new'] == M_WOOD_NAME() else 'panel_soft'
             elif sw['old'] in ('wicker_basket_01', 'wicker_basket_02'):
