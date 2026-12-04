@@ -42,6 +42,7 @@ OPENING_KEEP = 0.15                                      # keep the first 0.15 m
 WALKWAY = 0.90
 STRIP_W = 1.0                                            # W per concealed cupboard strip (2700 K)
 LED_SCALE = 0.70                                         # library LED power (-30% vs r11)
+BAY_FILL_W = 0.08                                         # W per lower library row (petrol back fill)
 LED_LIP = 0.028                                          # library shelf lip depth
 STRIP_LOW = 0.25                                         # lower-compartment strip scale (terry towels sit right under it)
 FACE_FILL_W = 3.5                                        # W, light-linked fill on the folded linens only (passage bounce through the open door)
@@ -720,7 +721,7 @@ def _apply(seed=30):
             bx(limewash, XB + BACK + 0.003, XL - 0.03, ys_[0], ys_[1], 0.5205, TOP[0] - 0.001, grain='z', bevel=0)
         bx(teak, XL - 0.048, XL - 0.030, b0 + 0.001, b1 - 0.001, 0.480, 0.500, grain='y', bevel=0.002)          # 20 mm lip hiding the shelf strip
         bx(teak, XL - 0.046, XL - 0.028, b0 + 0.001, b1 - 0.001, TOP[0] - 0.020, TOP[0], grain='y', bevel=0.002)  # 20 mm lip under the top
-    peacock = mat_paint('peacock petrol eggshell', '#0c4d66')   # true DESIGN petrol (#0b4a63-#0d5068); previews use the 3500 K grade
+    peacock = mat_paint('peacock petrol eggshell', '#0e5566')   # true DESIGN petrol (#0b4a63-#0d5068); previews use the 3500 K grade
     for b0, b1 in lib:
         for zb in shelf_bot:      # one solid 28 mm teak shelf with an eased front edge
             bx(teak, XB + BACK, XU - 0.004, b0 + 0.0015, b1 - 0.0015, zb, zb + SH_T, grain='y', bevel=0.005, seg=3)
@@ -762,11 +763,27 @@ def _apply(seed=30):
             try: lo_.data.spread = math.radians(60)     # narrow beam: never grazes the shelf underside behind the lip
             except Exception: pass
             led_lights.append(lo_)
+    # weak bay fill for the two lower library rows: a soft panel just inside each shelf front facing the petrol back, so the lower
+    # bays sit at V0.15-0.25 instead of crushing to navy (invisible to camera / glossy)
+    bay_fills = []
+    for bi, (b0, b1) in enumerate(lib):
+        for ri, (za, zb_) in enumerate(rows[:2]):     # behind the books, 45 mm off the back, light-linked to the carcass only (no book hot spots)
+            bay_fills.append(_light(PFX + 'bay fill %d-%d' % (ri, bi), 'AREA', (XB + BACK + 0.048, (b0 + b1) / 2, (za + zb_) / 2), BAY_FILL_W,
+                   size=(zb_ - za) * 0.8, size_y=b1 - b0 - 0.04, rot=(0, math.radians(90), 0), parent=root))
     # cornice meeting the ceiling (profile in x/z, extruded along y)
     prof = [(XU - 0.001, -(ZT - 0.075)), (XU + 0.008, -(ZT - 0.075)), (XU + 0.013, -(ZT - 0.062)), (XU + 0.024, -(ZT - 0.040)),
             (XU + 0.032, -(ZT - 0.018)), (XU + 0.034, -(ZT - 0.006)), (XU + 0.034, -ZT), (XU - 0.001, -ZT)]
     A.prism(teak, prof, Y0 + 0.001, Y1 - 0.001, grain='z', M=_Rx(-math.pi / 2))
     carc = A.build(PFX + 'carcass', smooth_angle=35, parent=root)
+    try:
+        rcb = bpy.data.collections.get(PFX + 'bay fill receivers') or bpy.data.collections.new(PFX + 'bay fill receivers')
+        for o_ in list(rcb.objects): rcb.objects.unlink(o_)
+        rcb.objects.link(carc)
+        for lf_ in bay_fills:
+            lf_.light_linking.receiver_collection = rcb
+            if hasattr(lf_.data, 'use_temperature'): lf_.data.use_temperature = False
+            lf_.data.color = (0.90, 0.90, 0.86)     # neutral bounce: between the warm teak and the petrol back
+    except Exception as e: rep['warnings'].append('bay fill linking: %s' % e)
 
     # ---- doors (inset shaker); middle door ajar
     knob_side = ['N', 'S']          # knobs mirrored on the meeting stiles (door M hinged north; its leaf clears the parked ladder at 90 deg)
@@ -826,7 +843,7 @@ def _apply(seed=30):
     terry_sand = mat_cotton('terry towel sand', '#d2bc93', terry=True); terry_white = mat_cotton('terry towel white', '#e2dccf', terry=True)
     white = terry('linen white', '#f1ece2'); cream = terry('linen cream', '#e6dac0')
     indigo = mat_cotton('waffle indigo', '#2d3f6b')
-    saffron = mat_cotton('waffle saffron', '#d9a03a')
+    saffron = mat_plain('saffron cotton towel', '#d8a752', 0.9, bump=0.12, bump_scale=900)   # plain folded towel, h38 S0.62
     oat = mat_cotton('waffle oatmeal', '#d8ccb4')
     bagru = mat_image('bagru hand-block print', bagru_tile(), scale=1.0 / 0.045); bagru_edge = mat_image('bagru border', bagru_border(), scale=1.0 / 0.040)
     saffron_rib = mat_plain('ribbon saffron cotton', '#d6a31c', 0.6, bump=0.15, bump_scale=1800)
@@ -842,13 +859,14 @@ def _apply(seed=30):
         z = zbase + (0.0022 if tie else 0.0005); w = sy1 - sy0 - 0.010; fronts, backs = [], []
         for k, m in enumerate(mats):
             t = rnd.uniform(tmin, tmax); dy = rnd.uniform(-0.008, 0.008); dx = rnd.choice([-1, 1]) * rnd.uniform(0.004, 0.010) + fan * k
+            if tie: dy = rnd.uniform(-0.004, 0.004); dx = rnd.choice([-1, 1]) * rnd.uniform(0.002, 0.004)   # napkins: 2-4 mm offsets
             if (fan or tie) and k == len(mats) - 1: dx += 0.012            # top item fanned 12 mm forward so the border shows
             wk = w * rnd.uniform(0.92, 1.0); dk = depth * rnd.uniform(0.93, 1.0); rz = math.radians(rnd.choice([-1, 1]) * rnd.uniform(1.2, 2.8))
             cx, cy = xc + dx, (sy0 + sy1) / 2 + dy
             sag = 0.0015 if (tie and k == len(mats) - 1) else rnd.uniform(0.002, 0.004)
             comp = 1.0 - 0.15 * (1 - k / max(1, len(mats) - 1)); t = t * comp                       # lower items compressed ~15%
             if soft:     # soft folded waffle item: all top edges rounded 9 mm, top sags, two separated cloth layers at the open back edge
-                A_.rounded(m, wk, dk - 0.012, t, rad=min(0.009, t * 0.45), M=_T(cx + 0.006, cy, z) @ _Rz(rz), sag=sag, cuts=8)
+                A_.rounded(m, wk, dk - 0.012, t, rad=min(0.008, t * 0.49), M=_T(cx + 0.006, cy, z) @ _Rz(rz), sag=min(sag, t * 0.3), cuts=8)
                 for j, (zz, th) in enumerate(((0.0, t * 0.46), (t * 0.54, t * 0.44))):
                     A_.rounded(m, wk - 0.004 - 0.004 * j, 0.03, th, rad=th * 0.45, M=_T(cx - dk / 2 + 0.012 - 0.003 * j, cy, z + zz) @ _Rz(rz), cuts=4)
             else:
@@ -859,11 +877,11 @@ def _apply(seed=30):
         if tie:   # one saffron cotton band as a closed loop, tight to the stack (top, front, bottom, back), slightly askew
             cy = (sy0 + sy1) / 2 + 0.02; zt_ = z - 0.0006; xf, xb_ = max(fronts[:-1]) + 0.0004, min(backs) - 0.0004; tb = 0.0015
             cxm = (xf + xb_) / 2; Mb = _T(cxm, cy, 0) @ _Rz(math.radians(3)) @ _T(-cxm, -cy, 0)
-            tm = tie_mat or ribbon
-            A_.box(tm, xb_ - tb, xf + tb, cy - 0.010, cy + 0.010, zt_ + 0.0002, zt_ + 0.0002 + tb, grain='x', M=Mb, bevel=0.0007)
-            A_.box(tm, xb_ - tb, xf + tb, cy - 0.010, cy + 0.010, zbase + 0.0005, zbase + 0.0005 + tb, grain='x', M=Mb, bevel=0.0007)   # under the stack
-            A_.box(tm, xf, xf + tb, cy - 0.010, cy + 0.010, zbase + 0.0005, zt_ + 0.0002 + tb, grain='z', M=Mb, bevel=0.0007)
-            A_.box(tm, xb_ - tb, xb_, cy - 0.010, cy + 0.010, zbase + 0.0005, zt_ + 0.0002 + tb, grain='z', M=Mb, bevel=0.0007)
+            tm = tie_mat or ribbon; TW_ = 0.004     # 8 mm cloth tie, 1.5 mm thick
+            A_.box(tm, xb_ - tb, xf + tb, cy - TW_, cy + TW_, zt_ + 0.0002, zt_ + 0.0002 + tb, grain='x', M=Mb, bevel=0.0007)
+            A_.box(tm, xb_ - tb, xf + tb, cy - TW_, cy + TW_, zbase + 0.0005, zbase + 0.0005 + tb, grain='x', M=Mb, bevel=0.0007)   # under the stack
+            A_.box(tm, xf, xf + tb, cy - TW_, cy + TW_, zbase + 0.0005, zt_ + 0.0002 + tb, grain='z', M=Mb, bevel=0.0007)
+            A_.box(tm, xb_ - tb, xb_, cy - TW_, cy + TW_, zbase + 0.0005, zt_ + 0.0002 + tb, grain='z', M=Mb, bevel=0.0007)
         return z
     sw = 0.205
     # bay M (behind the ajar door): sand-stripe + white towels below; ribbon-tied cream/white set + indigo set above
@@ -895,7 +913,7 @@ def _apply(seed=30):
                  M=_T(bcx, yc, z0b + wt + rr * 1.06 + 0.0005) @ _Ry(math.pi / 2) @ _Rz(rnd.uniform(0, 3)), seg=36, ribs=14, rib_amp=0.06)   # fluffy rolled towel
         PLACED.append(('rolled towel', bcx, yc, z0b + wt + 0.0005))
     stack(b0 + 0.012, b0 + 0.012 + sw - 0.012, BOT[1], [terry_sand, terry_white, terry_sand, terry_white, terry_sand], tmin=0.034, tmax=0.042, fan=0.003, acc=Tw)
-    stack(b1 - 0.014 - 0.20, b1 - 0.014, 0.520, [bagru] * 4, tie=True, tmin=0.016, tmax=0.019, depth=0.22, xc=XB + 0.40, tie_mat=saffron_rib,
+    stack(b1 - 0.014 - 0.20, b1 - 0.014, 0.520, [bagru] * 6, tie=True, tmin=0.0045, tmax=0.006, depth=0.22, xc=XB + 0.40, tie_mat=saffron_rib, soft=True,
           fan=0.0, edge=bagru_edge)
     stack(b0 + 0.012, b0 + 0.012 + sw, 0.520, [oat, indigo, oat, saffron], tmin=0.032, tmax=0.040, soft=True)   # waffle cotton in linen tones
     Ln.build(PFX + 'folded linens', smooth_angle=50, parent=root)
@@ -913,13 +931,13 @@ def _apply(seed=30):
     except Exception as e: rep['warnings'].append('linen face fill: %s' % e)
 
     # ---- books
-    cloth_cols = ['#7a3236', '#a07636', '#9c4a2a', '#b5652e', '#c98f2e', '#33405e', '#2a3656', '#3d4f72', '#6b4632', '#4a4440', '#d3c4a3', '#c7a56a', '#8a3a22', '#e0b25a']   # rust / saffron / indigo + neutrals
+    cloth_cols = ['#8a3a22', '#a1482a', '#b5532e', '#c98f26', '#d6a31c', '#cf9a22', '#24305e', '#2b3f78', '#283766', '#e8dcc4', '#a8865a', '#96703f']   # rust / saffron / indigo + cream + kraft only
     cloths = [mat_plain('book cloth ' + c.lstrip('#'), c, 0.8, bump=0.35, bump_scale=1400, detail=2) for c in cloth_cols]
-    leathers = [mat_plain('book leather ' + c.lstrip('#'), c, 0.48, bump=0.28, bump_scale=160, detail=6) for c in ('#5a2a1e', '#7b4a2a', '#3a2418', '#2f3b2a')]
+    leathers = [mat_plain('book leather ' + c.lstrip('#'), c, 0.48, bump=0.28, bump_scale=160, detail=6) for c in ('#5a2a1e', '#7b4a2a', '#3a2418', '#6a3420')]
     def fade(c):     # sun-faded toward old paper tan (never pink)
         r_, g_, b_ = [int(c[i:i + 2], 16) for i in (1, 3, 5)]
         return '#%02x%02x%02x' % tuple(int(min(255, v * 0.6 + t * 0.4)) for v, t in zip((r_, g_, b_), (0xc4, 0xa8, 0x7c)))
-    faded = [mat_plain('book faded ' + fade(c).lstrip('#'), fade(c), 0.85, bump=0.18, bump_scale=1400, detail=2) for c in ('#8a3a22', '#2d3550', '#a07636', '#33405e', '#7a5a2a', '#5b3b2e')]
+    faded = [mat_plain('book faded ' + fade(c).lstrip('#'), fade(c), 0.85, bump=0.18, bump_scale=1400, detail=2) for c in ('#c98f26', '#a8865a', '#96703f', '#d6a31c')]   # faded saffron / kraft only (faded rust reads salmon)
     pages = mat_plain('book pages', '#e2d6bd', 0.9, bump=0.35, bump_scale=2200)
     pagesv = [pages, mat_plain('book pages ivory', '#d8ccb0', 0.9, bump=0.35, bump_scale=2200), mat_plain('book pages aged', '#c9b996', 0.9, bump=0.4, bump_scale=2200),
               mat_plain('book pages grey', '#cfc9bb', 0.9, bump=0.35, bump_scale=2200)]
@@ -932,7 +950,7 @@ def _apply(seed=30):
         if r < 0.36: return rnd.choice(faded)
         return rnd.choice(cloths)
     clusters = [[mat_plain('book cloth ' + c.lstrip('#'), c, 0.8, bump=0.35, bump_scale=1400, detail=2) for c in fam]
-                for fam in (('#d6a31c', '#c4901a', '#e2b846'), ('#c8642a', '#b0542a', '#d47a44'), ('#0f5a43', '#1b6b4f', '#14603f'))]
+                for fam in (('#d6a31c', '#c4901a', '#e2b846'), ('#a1482a', '#8a3a22', '#b5532e'), ('#24305e', '#2b3f78', '#283766'))]
     Bk = Acc(); LBL = {'prev': None}
     def worn(m0):
         mw = bpy.data.materials.get(m0.name + ' worn')

@@ -48,6 +48,10 @@
  ],
  "created": [
   "v8_linen Linen library (root)",
+  "v8_linen bay fill 0-0",
+  "v8_linen bay fill 0-1",
+  "v8_linen bay fill 1-0",
+  "v8_linen bay fill 1-1",
   "v8_linen books",
   "v8_linen carcass",
   "v8_linen cupboard puck M shelf",
@@ -122,12 +126,12 @@
   "intersections": [],
   "floating": [],
   "supports": {
-   "v8_linen carcass": 88,
-   "v8_linen folded linens": 9,
+   "v8_linen carcass": 91,
+   "v8_linen folded linens": 11,
    "v8_linen terry towels": 4,
-   "v8_linen books": 10,
+   "v8_linen books": 6,
    "Floor Passage & Linen": 2
   },
-  "placed_items": 113
+  "placed_items": 114
  }
 }

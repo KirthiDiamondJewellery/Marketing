@@ -42,11 +42,12 @@ for c in PLASTER:
         tk = px(f, TEAK[c]).mean(0) / 255; th = round(colorsys.rgb_to_hsv(*tk)[0] * 360, 1)
         rows.append({'wb': w, 'plaster_RB': round(rb, 1), 'plaster_V': round(v, 2), 'petrol_h': hue, 'teak_h': th})
     ok = [r for r in rows if r['plaster_RB'] >= 4 and r['teak_h'] >= 14 and (r['petrol_h'] is None or 165 <= r['petrol_h'] <= 185)]
+    def miss(r):    # total miss across the three checks (STYLE cea2fe1)
+        m = max(0.0, 4 - r['plaster_RB']) + max(0.0, 14 - (r['teak_h'] if r['teak_h'] < 180 else r['teak_h'] - 360))
+        if r['petrol_h'] is not None: m += max(0.0, 165 - r['petrol_h']) + max(0.0, r['petrol_h'] - 185)
+        return m
     if ok: pick, note = ok[0], 'lowest step with plaster R-B >= +4, teak h>=14 and petrol h165-185'
-    else:
-        inr = [r for r in rows if r['petrol_h'] is not None and 165 <= r['petrol_h'] <= 185 and r['teak_h'] >= 14] or [r for r in rows if r['petrol_h'] is not None and 165 <= r['petrol_h'] <= 185]
-        if inr: pick = max(inr, key=lambda r: r['plaster_RB']); note = 'EXCEPTION: no step passes both; petrol in range with best R-B'
-        else: pick = max(rows, key=lambda r: r['plaster_RB']); note = 'EXCEPTION: nothing in range; best R-B'
+    else: pick = min(rows, key=miss); note = 'EXCEPTION: no step passes all; smallest total miss (%.1f)' % miss(pick)
     out[c] = {'steps': rows, 'chosen': pick['wb'], 'note': note}
     print(c, 'chosen', pick['wb'], note); [print('   ', r) for r in rows]
 json.dump(out, open('%s/grade.json' % D, 'w'), indent=1)
