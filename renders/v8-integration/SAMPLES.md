@@ -20,3 +20,9 @@ Sampled = median of the LIT half of the pixels showing that material (ray-cast g
 | V7 deck old teak | #7a4f2c | #a5674c | 18.2 | 03_dining.jpg | 3500 K +0.00 EV (lowest warm step (stepped up for hero hues: teal / teak / emerald / sage)) | 32 |
 | v8_skirting teak | #7a4f2c (dining skirting) | #1f0d08 | 13.0 | 03_dining.jpg | 3500 K +0.00 EV (lowest warm step (stepped up for hero hues: teal / teak / emerald / sage)) | 3 |
 | v8_cane old teak oiled satin | #7a4f2c | #9a6248 | 19.0 | 03_dining.jpg | 3500 K +0.00 EV (lowest warm step (stepped up for hero hues: teal / teak / emerald / sage)) | 118 |
+| Decor brass aged | #ad8649 | #72401f | 23.9 | 04_family_lounge.jpg | 5000 K +0.50 EV (no step warm -> top step) | 29 |
+| Beam spot brass patina | #a88a55-#c2a46e (lit) | #945a2e FLAG copper / red | 25.9 | 04_family_lounge.jpg | 5000 K +0.50 EV (no step warm -> top step) | 5 |
+| Antique brass | #a88a55-#c2a46e (lit) | #936a39 FLAG copper / red | 32.7 | 04_family_lounge.jpg | 5000 K +0.50 EV (no step warm -> top step) | 46 |
+| v8_diningwall old teak | #7a4f2c | #804421 | 22.1 | 04_family_lounge.jpg | 5000 K +0.50 EV (no step warm -> top step) | 136 |
+| Door teak | #7a4f2c | #b88456 | 28.2 | 04_family_lounge.jpg | 5000 K +0.50 EV (no step warm -> top step) | 17 |
+| v8_cane old teak oiled satin | #7a4f2c | #ab713f | 27.8 | 04_family_lounge.jpg | 5000 K +0.50 EV (no step warm -> top step) | 44 |
