@@ -75,7 +75,8 @@
     "pass": true,
     "mean": 68.5
    }
-  }
+  },
+  "build": "v8c6 (r4)"
  },
  "bath1_vanity": {
   "wb_K": 3000,
@@ -91,7 +92,7 @@
     "verde": null,
     "teal": null,
     "pass": true,
-    "mean": 81.7
+    "mean": 90.4
    },
    "3250": {
     "wall": {
@@ -103,11 +104,11 @@
     "verde": null,
     "teal": null,
     "pass": true,
-    "mean": 80.3
+    "mean": 88.8
    },
    "3500": {
     "wall": {
-     "rb": 73,
+     "rb": 75,
      "hue": 26.5,
      "n": 13478
     },
@@ -115,19 +116,19 @@
     "verde": null,
     "teal": null,
     "pass": true,
-    "mean": 79.0
+    "mean": 87.4
    },
    "3800": {
     "wall": {
      "rb": 82,
-     "hue": 27.4,
+     "hue": 27.9,
      "n": 13478
     },
     "teak": null,
     "verde": null,
     "teal": null,
     "pass": true,
-    "mean": 77.7
+    "mean": 86.1
    },
    "4200": {
     "wall": {
@@ -139,11 +140,11 @@
     "verde": null,
     "teal": null,
     "pass": true,
-    "mean": 76.5
+    "mean": 84.7
    },
    "5000": {
     "wall": {
-     "rb": 105,
+     "rb": 107,
      "hue": 29.1,
      "n": 13478
     },
@@ -151,9 +152,10 @@
     "verde": null,
     "teal": null,
     "pass": true,
-    "mean": 74.6
+    "mean": 82.5
    }
-  }
+  },
+  "build": "v8c10 (r5)"
  },
  "bath2_sconce": {
   "wb_K": 3000,
@@ -255,7 +257,8 @@
     "pass": true,
     "mean": 111.2
    }
-  }
+  },
+  "build": "v8c6 (r4)"
  },
  "bath2_vanity": {
   "wb_K": 3000,
@@ -264,39 +267,39 @@
    "3000": {
     "wall": {
      "rb": 52,
-     "hue": 26.4,
+     "hue": 26.7,
      "n": 19204
     },
     "teak": {
      "rb": 65,
-     "hue": 16.6,
+     "hue": 17.0,
      "n": 976
     },
     "verde": null,
     "teal": null,
     "pass": true,
-    "mean": 105.5
+    "mean": 108.1
    },
    "3250": {
     "wall": {
-     "rb": 64,
-     "hue": 28.2,
+     "rb": 65,
+     "hue": 28.7,
      "n": 19204
     },
     "teak": {
-     "rb": 73,
-     "hue": 18.5,
+     "rb": 74,
+     "hue": 18.9,
      "n": 976
     },
     "verde": null,
     "teal": null,
     "pass": true,
-    "mean": 103.5
+    "mean": 106.1
    },
    "3500": {
     "wall": {
      "rb": 75,
-     "hue": 29.2,
+     "hue": 29.6,
      "n": 19204
     },
     "teak": {
@@ -307,28 +310,28 @@
     "verde": null,
     "teal": null,
     "pass": true,
-    "mean": 101.9
+    "mean": 104.5
    },
    "3800": {
     "wall": {
-     "rb": 84,
-     "hue": 30.0,
+     "rb": 85,
+     "hue": 30.3,
      "n": 19204
     },
     "teak": {
      "rb": 88,
-     "hue": 20.2,
+     "hue": 20.7,
      "n": 976
     },
     "verde": null,
     "teal": null,
     "pass": true,
-    "mean": 100.2
+    "mean": 102.7
    },
    "4200": {
     "wall": {
      "rb": 95,
-     "hue": 30.9,
+     "hue": 31.3,
      "n": 19204
     },
     "teak": {
@@ -339,12 +342,12 @@
     "verde": null,
     "teal": null,
     "pass": true,
-    "mean": 98.5
+    "mean": 100.9
    },
    "5000": {
     "wall": {
-     "rb": 111,
-     "hue": 32.1,
+     "rb": 112,
+     "hue": 32.5,
      "n": 19204
     },
     "teak": {
@@ -355,9 +358,10 @@
     "verde": null,
     "teal": null,
     "pass": true,
-    "mean": 95.8
+    "mean": 98.2
    }
-  }
+  },
+  "build": "v8c10 (r5)"
  },
  "bath2_vent": {
   "wb_K": 3000,
@@ -435,7 +439,8 @@
     "pass": true,
     "mean": 93.9
    }
-  }
+  },
+  "build": "v8c6 (r4)"
  },
  "bath3_shower": {
   "wb_K": 3000,
@@ -513,7 +518,8 @@
     "pass": true,
     "mean": 65.3
    }
-  }
+  },
+  "build": "v8c6 (r4)"
  },
  "bath3_vanity": {
   "wb_K": 3000,
@@ -522,7 +528,7 @@
    "3000": {
     "wall": {
      "rb": 52,
-     "hue": 18.8,
+     "hue": 20.4,
      "n": 20223
     },
     "teak": {
@@ -533,12 +539,12 @@
     "verde": null,
     "teal": null,
     "pass": true,
-    "mean": 57.4
+    "mean": 57.6
    },
    "3250": {
     "wall": {
      "rb": 60,
-     "hue": 20.4,
+     "hue": 21.4,
      "n": 20223
     },
     "teak": {
@@ -549,11 +555,11 @@
     "verde": null,
     "teal": null,
     "pass": true,
-    "mean": 56.4
+    "mean": 56.6
    },
    "3500": {
     "wall": {
-     "rb": 66,
+     "rb": 67,
      "hue": 21.8,
      "n": 20223
     },
@@ -565,12 +571,12 @@
     "verde": null,
     "teal": null,
     "pass": true,
-    "mean": 55.6
+    "mean": 55.8
    },
    "3800": {
     "wall": {
      "rb": 73,
-     "hue": 21.7,
+     "hue": 22.6,
      "n": 20223
     },
     "teak": {
@@ -581,12 +587,12 @@
     "verde": null,
     "teal": null,
     "pass": true,
-    "mean": 54.8
+    "mean": 55.0
    },
    "4200": {
     "wall": {
-     "rb": 80,
-     "hue": 22.8,
+     "rb": 81,
+     "hue": 23.4,
      "n": 20223
     },
     "teak": {
@@ -597,25 +603,26 @@
     "verde": null,
     "teal": null,
     "pass": true,
-    "mean": 54.0
+    "mean": 54.2
    },
    "5000": {
     "wall": {
      "rb": 91,
-     "hue": 23.4,
+     "hue": 23.9,
      "n": 20223
     },
     "teak": {
-     "rb": 111,
+     "rb": 110,
      "hue": 22.3,
      "n": 952
     },
     "verde": null,
     "teal": null,
     "pass": true,
-    "mean": 53.0
+    "mean": 53.2
    }
-  }
+  },
+  "build": "v8c10 (r5)"
  },
  "master_mosaic": {
   "wb_K": 3000,
@@ -624,100 +631,101 @@
    "3000": {
     "wall": null,
     "teak": {
-     "rb": 71,
-     "hue": 23.8,
-     "n": 5250
-    },
-    "verde": {
-     "rb": -19,
-     "hue": 143.3,
-     "n": 1673
-    },
-    "teal": null,
-    "pass": true,
-    "mean": 120.7
-   },
-   "3250": {
-    "wall": null,
-    "teak": {
-     "rb": 80,
-     "hue": 25.4,
-     "n": 5250
-    },
-    "verde": {
-     "rb": -4,
-     "hue": 126.4,
-     "n": 1673
-    },
-    "teal": null,
-    "pass": true,
-    "mean": 118.6
-   },
-   "3500": {
-    "wall": null,
-    "teak": {
-     "rb": 89,
-     "hue": 25.7,
+     "rb": 75,
+     "hue": 20.3,
      "n": 5250
     },
     "verde": {
      "rb": 7,
-     "hue": 109.2,
+     "hue": 99.1,
      "n": 1673
     },
     "teal": null,
     "pass": true,
-    "mean": 116.8
+    "mean": 113.5
    },
-   "3800": {
+   "3250": {
     "wall": null,
     "teak": {
-     "rb": 96,
-     "hue": 26.9,
+     "rb": 84,
+     "hue": 22.1,
      "n": 5250
     },
     "verde": {
      "rb": 18,
-     "hue": 96.0,
+     "hue": 80.0,
      "n": 1673
     },
     "teal": null,
     "pass": true,
-    "mean": 114.9
+    "mean": 111.3
+   },
+   "3500": {
+    "wall": null,
+    "teak": {
+     "rb": 91,
+     "hue": 23.2,
+     "n": 5250
+    },
+    "verde": {
+     "rb": 28,
+     "hue": 67.3,
+     "n": 1673
+    },
+    "teal": null,
+    "pass": true,
+    "mean": 109.5
+   },
+   "3800": {
+    "wall": null,
+    "teak": {
+     "rb": 99,
+     "hue": 23.9,
+     "n": 5250
+    },
+    "verde": {
+     "rb": 37,
+     "hue": 60.0,
+     "n": 1673
+    },
+    "teal": null,
+    "pass": true,
+    "mean": 107.7
    },
    "4200": {
     "wall": null,
     "teak": {
-     "rb": 105,
-     "hue": 27.3,
+     "rb": 107,
+     "hue": 24.7,
      "n": 5250
     },
     "verde": {
-     "rb": 29,
-     "hue": 85.6,
+     "rb": 46,
+     "hue": 53.6,
      "n": 1673
     },
     "teal": null,
     "pass": true,
-    "mean": 112.7
+    "mean": 105.7
    },
    "5000": {
     "wall": null,
     "teak": {
-     "rb": 118,
-     "hue": 28.2,
+     "rb": 121,
+     "hue": 25.6,
      "n": 5250
     },
     "verde": {
-     "rb": 45,
-     "hue": 73.8,
+     "rb": 59,
+     "hue": 48.2,
      "n": 1673
     },
     "teal": null,
     "pass": true,
-    "mean": 109.4
+    "mean": 102.6
    }
-  }
+  },
+  "build": "v8c10 (r5)"
  },
  "master_shower": {
   "wb_K": 3000,
@@ -725,83 +733,83 @@
   "ladder": {
    "3000": {
     "wall": {
-     "rb": 33,
-     "hue": 35.6,
+     "rb": 32,
+     "hue": 33.3,
      "n": 35
     },
     "teak": null,
     "verde": {
-     "rb": -28,
-     "hue": 148.1,
+     "rb": -2,
+     "hue": 125.0,
      "n": 21431
     },
     "teal": null,
     "pass": true,
-    "mean": 93.5
+    "mean": 98.8
    },
    "3250": {
     "wall": {
-     "rb": 46,
-     "hue": 36.3,
+     "rb": 43,
+     "hue": 33.2,
      "n": 35
     },
     "teak": null,
     "verde": {
-     "rb": -10,
-     "hue": 132.5,
+     "rb": 13,
+     "hue": 93.1,
      "n": 21431
     },
     "teal": null,
     "pass": true,
-    "mean": 93.4
+    "mean": 97.7
    },
    "3500": {
     "wall": {
-     "rb": 54,
-     "hue": 37.4,
+     "rb": 55,
+     "hue": 34.9,
      "n": 35
     },
     "teak": null,
     "verde": {
-     "rb": 4,
-     "hue": 114.8,
+     "rb": 24,
+     "hue": 79.4,
      "n": 21431
     },
     "teal": null,
     "pass": true,
-    "mean": 93.0
+    "mean": 96.6
    },
    "3800": {
     "wall": {
-     "rb": 67,
-     "hue": 38.4,
+     "rb": 65,
+     "hue": 35.3,
      "n": 35
     },
     "teak": null,
     "verde": {
-     "rb": 18,
-     "hue": 98.9,
+     "rb": 36,
+     "hue": 69.5,
      "n": 21431
     },
     "teal": null,
     "pass": true,
-    "mean": 92.4
+    "mean": 95.5
    },
    "4200": {
     "wall": {
      "rb": 78,
-     "hue": 36.2,
+     "hue": 36.0,
      "n": 35
     },
     "teak": null,
     "verde": {
-     "rb": 33,
-     "hue": 86.3,
+     "rb": 48,
+     "hue": 60.0,
      "n": 21431
     },
     "teal": null,
     "pass": true,
-    "mean": 91.6
+    "mean": 94.2
    },
    "5000": {
     "wall": {
@@ -811,15 +819,16 @@
     },
     "teak": null,
     "verde": {
-     "rb": 54,
-     "hue": 73.5,
+     "rb": 66,
+     "hue": 53.2,
      "n": 21431
     },
     "teal": null,
     "pass": true,
-    "mean": 90.2
+    "mean": 92.2
    }
-  }
+  },
+  "build": "v8c10 (r5)"
  },
  "master_vanity": {
   "wb_K": 3000,
@@ -827,101 +836,126 @@
   "ladder": {
    "3000": {
     "wall": {
-     "rb": 68,
-     "hue": 33.2,
-     "n": 101
+     "rb": 70,
+     "hue": 30.0,
+     "n": 99
     },
-    "teak": null,
+    "teak": {
+     "rb": 68,
+     "hue": 17.5,
+     "n": 2487
+    },
     "verde": {
-     "rb": -20,
-     "hue": 143.3,
-     "n": 12580
+     "rb": 3,
+     "hue": 111.8,
+     "n": 12383
     },
     "teal": null,
     "pass": true,
-    "mean": 99.1
+    "mean": 91.8
    },
    "3250": {
     "wall": {
      "rb": 81,
-     "hue": 32.9,
-     "n": 101
+     "hue": 30.0,
+     "n": 99
     },
-    "teak": null,
+    "teak": {
+     "rb": 76,
+     "hue": 18.9,
+     "n": 2487
+    },
     "verde": {
-     "rb": -3,
-     "hue": 124.5,
-     "n": 12580
+     "rb": 17,
+     "hue": 86.0,
+     "n": 12383
     },
     "teal": null,
     "pass": true,
-    "mean": 98.3
+    "mean": 90.5
    },
    "3500": {
     "wall": {
-     "rb": 90,
-     "hue": 33.7,
-     "n": 101
+     "rb": 91,
+     "hue": 30.7,
+     "n": 99
     },
-    "teak": null,
+    "teak": {
+     "rb": 83,
+     "hue": 20.2,
+     "n": 2487
+    },
     "verde": {
-     "rb": 10,
-     "hue": 106.0,
-     "n": 12580
+     "rb": 27,
+     "hue": 72.4,
+     "n": 12383
     },
     "teal": null,
     "pass": true,
-    "mean": 97.5
+    "mean": 89.4
    },
    "3800": {
     "wall": {
-     "rb": 100,
-     "hue": 33.5,
-     "n": 101
+     "rb": 101,
+     "hue": 31.6,
+     "n": 99
     },
-    "teak": null,
+    "teak": {
+     "rb": 89,
+     "hue": 20.7,
+     "n": 2487
+    },
     "verde": {
-     "rb": 24,
-     "hue": 92.2,
-     "n": 12580
+     "rb": 38,
+     "hue": 63.0,
+     "n": 12383
     },
     "teal": null,
     "pass": true,
-    "mean": 96.5
+    "mean": 88.2
    },
    "4200": {
     "wall": {
      "rb": 112,
-     "hue": 33.5,
-     "n": 101
+     "hue": 31.6,
+     "n": 99
     },
-    "teak": null,
+    "teak": {
+     "rb": 97,
+     "hue": 21.6,
+     "n": 2487
+    },
     "verde": {
-     "rb": 37,
-     "hue": 80.7,
-     "n": 12580
+     "rb": 50,
+     "hue": 56.1,
+     "n": 12383
     },
     "teal": null,
     "pass": true,
-    "mean": 95.3
+    "mean": 87.0
    },
    "5000": {
     "wall": {
-     "rb": 128,
-     "hue": 34.5,
-     "n": 101
+     "rb": 125,
+     "hue": 32.4,
+     "n": 99
     },
-    "teak": null,
+    "teak": {
+     "rb": 107,
+     "hue": 22.4,
+     "n": 2487
+    },
     "verde": {
-     "rb": 57,
-     "hue": 69.7,
-     "n": 12580
+     "rb": 66,
+     "hue": 50.2,
+     "n": 12383
     },
     "teal": null,
     "pass": true,
-    "mean": 93.4
+    "mean": 85.0
    }
-  }
+  },
+  "build": "v8c10 (r5)"
  },
  "master_wide": {
   "wb_K": 3000,
@@ -1047,7 +1081,8 @@
     "pass": true,
     "mean": 95.7
    }
-  }
+  },
+  "build": "v8c6 (r4)"
  },
  "powder_door": {
   "wb_K": 3000,
@@ -1149,7 +1184,8 @@
     "pass": true,
     "mean": 99.4
    }
-  }
+  },
+  "build": "v8c6 (r4)"
  },
  "powder_pier": {
   "wb_K": 3000,
@@ -1227,7 +1263,8 @@
     "pass": true,
     "mean": 96.9
    }
-  }
+  },
+  "build": "v8c6 (r4)"
  },
  "powder_shelf": {
   "wb_K": 3000,
@@ -1247,7 +1284,7 @@
     "verde": null,
     "teal": null,
     "pass": true,
-    "mean": 74.2
+    "mean": 74.3
    },
    "3250": {
     "wall": {
@@ -1263,12 +1300,12 @@
     "verde": null,
     "teal": null,
     "pass": true,
-    "mean": 72.8
+    "mean": 72.9
    },
    "3500": {
     "wall": {
      "rb": 66,
-     "hue": 29.2,
+     "hue": 29.1,
      "n": 18459
     },
     "teak": {
@@ -1279,7 +1316,7 @@
     "verde": null,
     "teal": null,
     "pass": true,
-    "mean": 71.8
+    "mean": 71.9
    },
    "3800": {
     "wall": {
@@ -1295,7 +1332,7 @@
     "verde": null,
     "teal": null,
     "pass": true,
-    "mean": 70.6
+    "mean": 70.7
    },
    "4200": {
     "wall": {
@@ -1327,8 +1364,9 @@
     "verde": null,
     "teal": null,
     "pass": true,
-    "mean": 67.9
+    "mean": 68.0
    }
-  }
+  },
+  "build": "v8c10 (r5)"
  }
 }
