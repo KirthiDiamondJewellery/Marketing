@@ -33,7 +33,11 @@ def get(name):
     if o: return o
     for q in bpy.data.objects:                                # tolerate '.001' suffixes from appends
         if q.name.startswith(name + '.') and q.name[len(name) + 1:].isdigit(): return q
+    if not name.startswith('v8_wallfix '):                    # openings rebuilt by v8_wallfix (runs before this package)
+        return bpy.data.objects.get('v8_wallfix ' + name)
     return None
+
+def wallfix(): return bool(bpy.context.scene.get('v8_wallfix_applied')) or any(o.name.startswith('v8_wallfix ') for o in bpy.data.objects)
 
 def need(name, why):
     o = get(name)
@@ -150,6 +154,23 @@ def bedroom2():
         o = get(n)
         if o: delete(o, w)
     if ns_w: drop_to_floor(ns_w, (ns_wl,))                                     # #40
+    # corrected walls (WD-04 M6): a 250 RCC column projects 150 into Bed 2 at the NE (x > -3.719, y > -3.12) and the widened passage
+    # door's leaf parks along it. Slide the wardrobe south until it clears both (it then just fits against the south wall).
+    obst = [o for o in bpy.data.objects if o.parent is None and o.name.startswith('v8_wallfix M6')]
+    leaf = get('Door Passage & Linen – Bed 2 leaf')
+    wlo, whi = fb(wr)
+    lim = min([bounds([o])[0].y for o in obst if bounds([o])[0].x < whi.x] + ([fb(leaf)[0].y] if leaf and fb(leaf)[0].x < whi.x + 0.1 else []) + [whi.y + 1])
+    if lim < whi.y + 1 and whi.y > lim - 0.0015:
+        sw2 = wall_dist(((wlo.x + whi.x) / 2, (wlo.y + whi.y) / 2, 1.2), (0, -1, 0))
+        floor_y = (wlo.y + whi.y) / 2 - sw2 if sw2 else wlo.y - 0.3
+        dy = (lim - 0.0015) - whi.y
+        span = (lim - 0.0015) - (floor_y + 0.001)
+        if span < whi.y - wlo.y:                                              # a touch too long: trim its length (about 1 %)
+            k = span / (whi.y - wlo.y); cy = (wlo.y + whi.y) / 2
+            wr.matrix_world = Matrix.Translation((0, cy, 0)) @ Matrix.Diagonal((1, k, 1, 1)) @ Matrix.Translation((0, -cy, 0)) @ wr.matrix_world; upd()
+            R['modified'].append({'name': wr.name, 'change': f'length {whi.y - wlo.y:.3f} -> {span:.3f} m', 'why': 'fit between the south wall and the M6 column'})
+            wlo, whi = fb(wr)
+        move(wr, (0, (lim - 0.0015) - whi.y, 0), 'corrected walls: clear of the M6 RCC column and the rebuilt passage-door leaf')
     wlo, whi = fb(wr); front = wlo.x
     blo, bhi = fb(bed); W = bhi.x - blo.x
     if W > BED2_QUEEN + 0.01:                                                  # king -> queen about the bed centre
@@ -177,18 +198,14 @@ def bedroom2():
     lx0, lx1 = bhi.x + 0.05, bhi.x + 0.33
     depth = min(0.20, (wlo.y - 0.03) - wall_y)
     teak = bpy.data.materials.get('cg_wood_8a5a33_teak_veneer')
-    if depth > 0.12:
-        led = _teak_box(P + 'Bedroom 2 bedside ledge', (lx1 - lx0, depth, 0.035), ((lx0 + lx1) / 2, wall_y + depth / 2 + 0.001, 0.535), teak)
-        created(led, '#19 wall-hung teak bedside ledge replacing Nightstand #97 (outside the wardrobe clearance)')
+    # the wardrobe now reaches the south wall (M6 column), so the east side keeps only a wall sconce, clear of the wardrobe doors' swing
+    if True:
         try:
             import lamps
             sc = lamps.make_sconce(P + 'Bedroom 2 sconce', 'shade')
-            sc.matrix_world = Matrix.Translation(((lx0 + lx1) / 2, wall_y + 0.001, 1.22)) @ Matrix.Rotation(math.pi, 4, 'Z')
-            created(sc, '#19 antique-brass wall sconce over the ledge (reading light)')
-            import decor
-            vs = decor.make_vase(P + 'Bedroom 2 ledge vase', 0.16, 'ceramic', '#cb9a3f'); vlo, vhi = fb(vs)
-            vs.matrix_world = Matrix.Translation(((lx0 + lx1) / 2 + 0.05 - (vlo.x + vhi.x) / 2, wall_y + depth / 2 - (vlo.y + vhi.y) / 2, 0.5525 - vlo.z)) @ vs.matrix_world
-            upd(); created(vs, 'styling: one small ochre ceramic bud vase on the ledge')
+            sx = min(bhi.x + 0.10, front - 0.54 - 0.115)              # door leaf 0.54 m swings to front-0.54; sconce half-width 0.10
+            sc.matrix_world = Matrix.Translation((sx, wall_y + 0.001, 1.22)) @ Matrix.Rotation(math.pi, 4, 'Z')
+            created(sc, '#19 antique-brass wall sconce beside the bed head (reading light), outside the wardrobe door swing')
         except Exception as e: R['skipped'].append(f'Bedroom 2 sconce: {e}')
     # slim writing desk + cane stool on the north wall between the two doors
     nw = wall_dist(((blo.x + bhi.x) / 2, bhi.y + 0.3, 1.0), (0, 1, 0))
@@ -337,7 +354,9 @@ def master_door():
 
 
 def master():
-    master_door()
+    wf = wallfix()
+    if wf: R['notes'].append('master: v8_wallfix present -> door D, Plant #122, nightstands and curtains #123 are left to its master re-plan')
+    else: master_door()
     bal = get('Balustrade Master Balcony glass and rail')
     if bal:
         m = copy_mat('Baths aged bronze', P + 'antique bronze rail')
@@ -345,7 +364,7 @@ def master():
         if not swap_mat(bal, 'Steel brushed', m, '#21 no brushed steel: antique-bronze handrail and standoffs'):
             R['skipped'].append('#21: balustrade has no Steel brushed slot (already recoloured?)')
     else: R['skipped'].append('#21: Balustrade Master Balcony glass and rail missing')
-    pl = need('Master Bedroom – Plant #122', '#36')
+    pl = None if wf else need('Master Bedroom – Plant #122', '#36')
     if pl:
         lo, hi = fb(pl); c = (lo + hi) / 2
         cur = get('Master Bedroom – Curtains #123'); tx = 0.71
@@ -359,9 +378,14 @@ def master():
         bal = get('Balustrade Master Balcony glass and rail'); fr = get('Sliding door Master Bed – outside frame')
         if bal:                                                                # crown inside the glass line and off the facade
             blo, bhi = bounds([bal]); x0 = (bounds([fr])[1].x if fr else blo.x) + 0.06
-            _fit_xy(t, x0, bhi.x - 0.06, blo.y + 0.06, -7.95)
+            y0 = blo.y + 0.06
+            for o in bpy.data.objects:                                         # WD-04 SE RCC block / nib reaches into the balcony
+                if o.parent is None and o.name.startswith('v8_wallfix MZ-03'):
+                    olo, ohi = bounds([o])
+                    if olo.x < bhi.x and ohi.x > x0 and ohi.y < -8.0: y0 = max(y0, ohi.y + 0.05)
+            _fit_xy(t, x0, bhi.x - 0.06, y0, -7.95)
         created(t, 'varied balcony planting: small potted frangipani (procedural) instead of a second potted_plant_01')
-    for n in ('Master Bedroom – Nightstand E', 'Master Bedroom – Nightstand W'):
+    for n in (() if wf else ('Master Bedroom – Nightstand E', 'Master Bedroom – Nightstand W')):
         o = get(n)
         if o:
             lo, _ = fb(o)
@@ -468,16 +492,18 @@ def _ikat(mname, cols, gain=1.35, S=3.6):
 
 def colour_story():
     TEAL, SAFFRON, TERRA, IVORY, RANI = '#1f6f6a', '#e39b26', '#b5532f', '#efe6d2', '#c2306f'
-    # Bedroom 2 - teal / saffron / terracotta. Print accent: double-ikat bedspread (teal ground, saffron + terracotta diamonds).
-    #   teal: ikat ground, Pichwai art, kilim rug | saffron: ikat, velvet bolster, ceramic lamp, bud vase | terracotta: ikat, throw, niwar stool seat, kilim
+    # Bedroom 2 - teal / saffron / terracotta. Print accent: double-ikat foot throw (the bed itself stays solid teal).
+    #   teal: bedspread, Pichwai art, kilim, ikat | saffron: velvet bolster, ceramic lamp, niwar stool seat, ikat | terracotta: ikat throw ground, kilim
     if get('Bedroom 2 – Bed #95'):
-        _ikat('Bedroom 2 – Bed #95 cover', (TEAL, SAFFRON, TERRA, IVORY))
-        _set_mix_b('Bedroom 2 – Bed #95 runner', TERRA, 1.3)
-        R['modified'].append({'name': 'Bedroom 2 – Bed #95', 'change': 'bedspread -> hand-dyed double ikat (teal/saffron/terracotta on ivory); foot throw -> terracotta wool', 'why': 'client colour story; the room\'s one print accent'})
+        _set_mix_b('Bedroom 2 – Bed #95 cover', TEAL, 1.45)                 # STYLE: big pieces stay solid
+        _ikat('Bedroom 2 – Bed #95 runner', (TERRA, SAFFRON, TEAL, IVORY), gain=1.25)
+        R['modified'].append({'name': 'Bedroom 2 – Bed #95', 'change': 'bedspread -> solid teal; foot throw -> hand-dyed double ikat (terracotta ground, saffron/teal/ivory diamonds)', 'why': 'client colour story; the throw is the room\'s one print (beds stay solid)'})
     st = get(P + 'Bedroom 2 desk stool')
     if st:
-        nw = copy_mat('soft_cotton_b45a36', P + 'niwar terracotta')
-        swap_mat(st, 'seat_cane', nw, 'no new cane (client): woven niwar cotton-tape seat in terracotta')
+        nw = copy_mat('soft_cotton_b45a36', P + 'niwar saffron')
+        rgb = next((n for n in nw.node_tree.nodes if n.type == 'RGB'), None) if nw else None
+        if rgb: rgb.outputs[0].default_value = (*_lin(SAFFRON), 1)
+        swap_mat(st, 'seat_cane', nw, 'no new cane (client): woven niwar cotton-tape seat in saffron')
     # Bedroom 3 - teal / mustard / rani pink. Its one print is the existing paisley feature wall, so no printed furniture here.
     #   teal: wall ground, ceramic lamps, throw | mustard: paisleys, cushions, brass | rani pink: bedspread, desk-chair seat
     if get('Bedroom 3 – Bed #140'):
@@ -663,7 +689,7 @@ def _remap_end(objs_v, objs_t, axis, sign, p, E, L):
     upd()
 
 def curtains():
-    for name in ('Living – Curtains #26', 'Family Lounge – Curtains #138', 'Bedroom 3 – Curtains #148', 'Master Bedroom – Curtains #123'):
+    for name in ('Living – Curtains #26', 'Family Lounge – Curtains #138', 'Bedroom 3 – Curtains #148') + (() if wallfix() else ('Master Bedroom – Curtains #123',)):
         root = need(name, '#43')
         if not root: continue
         parts = meshes(root); rod = next((q for q in parts if q.name.endswith('_rod')), None)
@@ -734,7 +760,7 @@ def apply(log=print):
     for n in ('Bedroom 2 – Wardrobe #98', 'Bedroom 3 – Wardrobe #143'):
         o = get(n)
         if o:
-            lo, hi = fb(o); R['wardrobes'].append({'name': o.name, 'moved': False, 'root_location': r3(o.matrix_world.translation), 'bounds_min': r3(lo), 'bounds_max': r3(hi)})
+            lo, hi = fb(o); R['wardrobes'].append({'name': o.name, 'moved': any(m['name'] == o.name for m in R['moved']), 'root_location': r3(o.matrix_world.translation), 'bounds_min': r3(lo), 'bounds_max': r3(hi)})
     sc['v8_rooms_applied'] = 1
     return R
 

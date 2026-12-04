@@ -1,7 +1,7 @@
 {
  "package": "rooms",
  "prefix": "v8_rooms ",
- "source": "v5.blend",
+ "source": "wf.blend",
  "removed": [
   {
    "name": "Bedroom 2 – Nightstand #97 lamp",
@@ -80,6 +80,15 @@
     -0.05
    ],
    "why": "#40 floating"
+  },
+  {
+   "name": "Bedroom 2 – Wardrobe #98",
+   "delta": [
+    0.0,
+    -0.254,
+    0.0
+   ],
+   "why": "corrected walls: clear of the M6 RCC column and the rebuilt passage-door leaf"
   },
   {
    "name": "Bedroom 2 – Bed #95",
@@ -181,15 +190,6 @@
    "why": "#17 out of the open half of the balcony slider, into the corner west of the curtain rod"
   },
   {
-   "name": "Master Bedroom – Plant #122",
-   "delta": [
-    -0.063,
-    0.263,
-    0.0
-   ],
-   "why": "#36 out of the south wall and window seat, clear of the curtains"
-  },
-  {
    "name": "Maid's Bathroom – WC #64",
    "delta": [
     0.033,
@@ -228,16 +228,8 @@
  ],
  "created": [
   {
-   "name": "v8_rooms Bedroom 2 bedside ledge",
-   "why": "#19 wall-hung teak bedside ledge replacing Nightstand #97 (outside the wardrobe clearance)"
-  },
-  {
    "name": "v8_rooms Bedroom 2 sconce",
-   "why": "#19 antique-brass wall sconce over the ledge (reading light)"
-  },
-  {
-   "name": "v8_rooms Bedroom 2 ledge vase",
-   "why": "styling: one small ochre ceramic bud vase on the ledge"
+   "why": "#19 antique-brass wall sconce beside the bed head (reading light), outside the wardrobe door swing"
   },
   {
    "name": "material v8_rooms desk teak",
@@ -268,30 +260,6 @@
    "why": "styling: one framed botanical over the desk (bare wall)"
   },
   {
-   "name": "v8_rooms Master door",
-   "why": "#7 master-bedroom door (teak leaf, brass hinges and handle copied from the Bedroom 3 door), opened 90 deg into the master"
-  },
-  {
-   "name": "v8_rooms Master door leaf",
-   "why": "#7 master door leaf"
-  },
-  {
-   "name": "v8_rooms Master door handle",
-   "why": "#7 master door handle"
-  },
-  {
-   "name": "v8_rooms Master door hinge 1",
-   "why": "#7 master door hinge 1"
-  },
-  {
-   "name": "v8_rooms Master door hinge 2",
-   "why": "#7 master door hinge 2"
-  },
-  {
-   "name": "v8_rooms Master door hinge 3",
-   "why": "#7 master door hinge 3"
-  },
-  {
    "name": "material v8_rooms antique bronze rail",
    "why": "copy of Baths aged bronze"
   },
@@ -308,7 +276,7 @@
    "why": "#13 believable potted frangipani (procedural, terracotta pot, 1.44 m) instead of the cartoon blob tree; not another copy of potted_plant_01"
   },
   {
-   "name": "material v8_rooms niwar terracotta",
+   "name": "material v8_rooms niwar saffron",
    "why": "copy of soft_cotton_b45a36"
   },
   {
@@ -317,6 +285,11 @@
   }
  ],
  "modified": [
+  {
+   "name": "Bedroom 2 – Wardrobe #98",
+   "change": "length 2.239 -> 2.215 m",
+   "why": "fit between the south wall and the M6 column"
+  },
   {
    "name": "Bedroom 2 – Bed #95",
    "change": "frame width 2.103 -> 1.750 m (king -> queen, scaled in x about its centre)",
@@ -393,24 +366,19 @@
    "why": "#43 rod, finial and stack stop 2.5 cm off the side wall"
   },
   {
-   "name": "Master Bedroom – Curtains #123",
-   "change": "-y end 9.137 -> 9.088 (wall at 9.113)",
-   "why": "#43 rod, finial and stack stop 2.5 cm off the side wall"
-  },
-  {
    "name": "Bedroom 3 – Curtains #148_cloth0",
    "change": "east sheer stack gathered 0.44 -> 0.24 m against the wall end",
    "why": "#17 slider opening clear"
   },
   {
    "name": "Bedroom 2 – Bed #95",
-   "change": "bedspread -> hand-dyed double ikat (teal/saffron/terracotta on ivory); foot throw -> terracotta wool",
-   "why": "client colour story; the room's one print accent"
+   "change": "bedspread -> solid teal; foot throw -> hand-dyed double ikat (terracotta ground, saffron/teal/ivory diamonds)",
+   "why": "client colour story; the throw is the room's one print (beds stay solid)"
   },
   {
    "name": "v8_rooms Bedroom 2 desk stool",
-   "change": "material seat_cane -> v8_rooms niwar terracotta",
-   "why": "no new cane (client): woven niwar cotton-tape seat in terracotta"
+   "change": "material seat_cane -> v8_rooms niwar saffron",
+   "why": "no new cane (client): woven niwar cotton-tape seat in saffron"
   },
   {
    "name": "Bedroom 3 – Bed #140",
@@ -426,8 +394,7 @@
  "skipped": [],
  "notes": [
   "Bedroom 2: bed x -6.863..-5.113; path to the west curtains 0.900 m; clear in front of the wardrobe 0.757 m",
-  "Master Bedroom – Nightstand E: already on the floor (z=0.000), unchanged",
-  "Master Bedroom – Nightstand W: already on the floor (z=0.000), unchanged",
+  "master: v8_wallfix present -> door D, Plant #122, nightstands and curtains #123 are left to its master re-plan",
   "packed generated image art_botanical_s1_a069_v1.png",
   "packed generated image art_miniature_s0_a066_v1.png",
   "packed generated image art_textile_s3_a068_v1.png",
@@ -437,20 +404,20 @@
  "wardrobes": [
   {
    "name": "Bedroom 2 – Wardrobe #98",
-   "moved": false,
+   "moved": true,
    "root_location": [
     -3.994,
-    -3.975,
+    -4.229,
     0.0
    ],
    "bounds_min": [
     -4.357,
-    -5.095,
+    -5.336,
     0.0
    ],
    "bounds_max": [
     -3.649,
-    -2.855,
+    -3.121,
     2.35
    ]
   },
