@@ -590,6 +590,229 @@ def colour_story():
         swap_mat(ch, 'seat_linen_8f9c7c', m, 'rani pink seat repeats the bedspread')
 
 
+# ---------------------------------------------------------------- round 2 (review r1): solid rugs, paired bedsides, real desk, maid suite finish
+def _solid_rug(rug, hexcol, name):
+    """flat-weave in one solid colour: copy the rug material, replace the printed image by a colour (weave texture and fringe stay)"""
+    if not rug: return
+    for q in meshes(rug):
+        for s in q.material_slots:
+            m = s.material
+            if not m or not m.name.startswith('soft_rug_'): continue
+            nm = copy_mat(m.name, P + name)
+            nt = nm.node_tree
+            img = next((n for n in nt.nodes if n.type == 'TEX_IMAGE' and n.image and n.image.name.startswith('rug_') and not n.image.name.endswith('_h.png')), None)
+            hgt = next((n for n in nt.nodes if n.type == 'TEX_IMAGE' and n.image and n.image.name.endswith('_h.png')), None)
+            if img:
+                rgb = nt.nodes.new('ShaderNodeRGB'); rgb.outputs[0].default_value = (*_lin(hexcol), 1)
+                for l in list(img.outputs['Color'].links): nt.links.new(rgb.outputs[0], l.to_socket)
+            if hgt:
+                for l in list(hgt.outputs['Color'].links): nt.links.remove(l)
+            if q.data.users > 1: q.data = q.data.copy()
+            s.material = nm
+            R['modified'].append({'name': rug.name, 'change': f'{m.name} -> solid {hexcol} flat-weave ({nm.name})', 'why': 'review r1: one print per room'})
+
+def _antique_brass():
+    m = bpy.data.materials.get('Antique brass')                                # STYLE.md shared name
+    return m or copy_mat('Brass door hardware', 'Antique brass')
+
+def _tile_mat():
+    """handmade terracotta-glazed 100 mm tile, stack bond, world-aligned on x- and y-facing walls, tone varied per tile, 3 mm cream grout"""
+    m = bpy.data.materials.get(P + 'glazed terracotta tile')
+    if m: return m
+    m = bpy.data.materials.new(P + 'glazed terracotta tile'); m.use_nodes = True; nt = m.node_tree; p = nt.nodes['Principled BSDF']; N = nt.nodes.new; L = nt.links.new
+    geo = N('ShaderNodeNewGeometry'); sp = N('ShaderNodeSeparateXYZ'); L(geo.outputs['Position'], sp.inputs[0])
+    sn = N('ShaderNodeSeparateXYZ'); L(geo.outputs['Normal'], sn.inputs[0])
+    ab = N('ShaderNodeMath'); ab.operation = 'ABSOLUTE'; L(sn.outputs['X'], ab.inputs[0])
+    gt = N('ShaderNodeMath'); gt.operation = 'GREATER_THAN'; gt.inputs[1].default_value = 0.5; L(ab.outputs[0], gt.inputs[0])
+    ua = N('ShaderNodeMix'); ua.data_type = 'FLOAT'; L(gt.outputs[0], ua.inputs['Factor']); L(sp.outputs['X'], ua.inputs['A']); L(sp.outputs['Y'], ua.inputs['B'])
+    cv = N('ShaderNodeCombineXYZ'); L(ua.outputs['Result'], cv.inputs['X']); L(sp.outputs['Z'], cv.inputs['Y'])
+    br = N('ShaderNodeTexBrick'); br.offset = 0.0; br.squash = 1.0
+    br.inputs['Scale'].default_value = 1.0; br.inputs['Brick Width'].default_value = 0.1; br.inputs['Row Height'].default_value = 0.1; br.inputs['Mortar Size'].default_value = 0.003
+    br.inputs['Mortar Smooth'].default_value = 0.2; br.inputs['Bias'].default_value = 0.0
+    br.inputs['Color1'].default_value = (*_lin('#b65a30'), 1); br.inputs['Color2'].default_value = (*_lin('#c8743f'), 1); br.inputs['Mortar'].default_value = (*_lin('#e7dccb'), 1)
+    L(cv.outputs[0], br.inputs['Vector'])
+    nz = N('ShaderNodeTexNoise'); nz.inputs['Scale'].default_value = 40; L(cv.outputs[0], nz.inputs['Vector'])
+    mx = N('ShaderNodeMix'); mx.data_type = 'RGBA'; mx.blend_type = 'MULTIPLY'; mx.inputs['Factor'].default_value = 0.25
+    L(br.outputs['Color'], mx.inputs['A']); L(nz.outputs['Color'], mx.inputs['B']); L(mx.outputs['Result'], p.inputs['Base Color'])
+    rg = N('ShaderNodeMapRange'); L(br.outputs['Fac'], rg.inputs['Value']); rg.inputs['To Min'].default_value = 0.22; rg.inputs['To Max'].default_value = 0.8
+    L(rg.outputs['Result'], p.inputs['Roughness'])
+    bp = N('ShaderNodeBump'); bp.inputs['Strength'].default_value = 0.4; bp.inputs['Distance'].default_value = 0.002; L(br.outputs['Fac'], bp.inputs['Height']); L(bp.outputs['Normal'], p.inputs['Normal'])
+    p.inputs['Coat Weight'].default_value = 0.35
+    return m
+
+def _box(name, lo, hi, mat):
+    o = _teak_box(name, tuple(hi[i] - lo[i] for i in range(3)), tuple((hi[i] + lo[i]) / 2 for i in range(3)), mat, bevel=0.0015)
+    return o
+
+def bedroom2_r2():
+    bed = get('Bedroom 2 – Bed #95')
+    if not bed: return
+    TEAL, SAFFRON, TERRA = '#1f6f6a', '#e39b26', '#b5532f'
+    _solid_rug(get('Bedroom 2 – Rug #94'), TERRA, 'flatweave terracotta')
+    blo, bhi = fb(bed)
+    # paired bedsides: matching antique-brass sconces at the same height either side; the saffron ceramic lamp moves to the desk
+    sc_e = get(P + 'Bedroom 2 sconce')
+    if sc_e and not get(P + 'Bedroom 2 sconce W'):
+        import lamps
+        e = sc_e.matrix_world.translation; off = e.x - bhi.x
+        sw = lamps.make_sconce(P + 'Bedroom 2 sconce W', 'shade')
+        sw.matrix_world = Matrix.Translation((blo.x - off, e.y, e.z)) @ Matrix.Rotation(math.pi, 4, 'Z'); upd()
+        created(sw, 'review r1: bedside sconces paired (same height and offset from the bed edge on both sides)')
+    nl = get('Bedroom 2 – Nightstand #96 lamp'); old = get('Bedroom 2 – Table lamp #101'); dk = get(P + 'Bedroom 2 writing desk')
+    if dk:                                                                     # spindly console -> wall-hung solid teak writing desk
+        dlo, dhi = fb(dk); delete(dk, 'review r1: read as a spindly hall console')
+        teak = _desk_teak(); top_z = 0.75; D = dhi.y - dlo.y; north = dhi.y + 0.005; Wd = 1.20; cx = (dlo.x + dhi.x) / 2
+        top = _box(P + 'Bedroom 2 wall desk top', (cx - Wd / 2, north - 0.005 - D, top_z - 0.045), (cx + Wd / 2, north - 0.005, top_z), teak)
+        drw = _box(P + 'Bedroom 2 wall desk drawer box', (cx - 0.42, north - 0.005 - D + 0.02, top_z - 0.045 - 0.13), (cx + 0.42, north - 0.005, top_z - 0.045), teak)
+        root = link(bpy.data.objects.new(P + 'Bedroom 2 wall desk', None))
+        for o in (top, drw): o.parent = root
+        try:
+            br = _antique_brass()
+            for k, x in enumerate((cx - 0.21, cx + 0.21)):
+                kn = _box(P + f'Bedroom 2 wall desk pull {k}', (x - 0.05, north - 0.005 - D + 0.008, top_z - 0.125), (x + 0.05, north - 0.005 - D + 0.02, top_z - 0.105), br); kn.parent = root
+        except Exception: pass
+        upd(); created(root, f'review r1: wall-hung solid teak writing desk 1.20 x {D:.2f} m, 45 mm top, drawer box with antique-brass pulls (0.9 m walkway kept)')
+        bk = get(P + 'Bedroom 2 desk books')
+        if bk:
+            lo, hi = fb(bk); move(bk, ((cx + 0.38) - (lo.x + hi.x) / 2, 0, top_z - lo.z), 'books onto the new desk')
+        st = get(P + 'Bedroom 2 desk stool')
+        if st:
+            lo, hi = fb(st); move(st, (cx + 0.05 - (lo.x + hi.x) / 2, 0, 0), 'stool centred under the new desk')
+        if nl:
+            lo, hi = fb(nl); move(nl, ((cx - 0.40) - (lo.x + hi.x) / 2, (north - 0.005 - D / 2 - 0.01) - (lo.y + hi.y) / 2, top_z - lo.z), 'saffron ceramic lamp onto the desk (bedsides now lit by paired sconces)')
+        if old: delete(old, 'brass desk lamp replaced by the saffron ceramic lamp')
+        art = get(P + 'Bedroom 2 desk art')
+        if art: art.matrix_world = Matrix.Translation((cx - art.matrix_world.translation.x, 0, 0)) @ art.matrix_world; upd()
+    ns = get('Bedroom 2 – Nightstand #96')
+    if ns and not get(P + 'Bedroom 2 nightstand books'):
+        try:
+            import decor
+            lo, hi = fb(ns); b = decor.make_books(P + 'Bedroom 2 nightstand books', 2, 0.2); bl, bh = fb(b)
+            b.matrix_world = Matrix.Translation(((lo.x + hi.x) / 2 - (bl.x + bh.x) / 2, (lo.y + hi.y) / 2 - (bl.y + bh.y) / 2, hi.z - bl.z)) @ b.matrix_world; upd()
+            created(b, 'styling: two books on the nightstand')
+        except Exception as e: R['skipped'].append(f'nightstand books: {e!r}')
+
+def bedroom3_r2():
+    _solid_rug(get('Bedroom 3 – Rug #139'), '#c2306f', 'flatweave rani')
+    bed = get('Bedroom 3 – Bed #140')
+    if bed:                                                                    # no cane: the webbed headboard panel becomes mustard velvet
+        src = bpy.data.materials.get('Bedroom 2 – Bed #95 accent')
+        mv = bpy.data.materials.get(P + 'headboard mustard velvet') or (copy_mat(src.name, P + 'headboard mustard velvet') if src else None)
+        if mv:
+            mx = next((n for n in mv.node_tree.nodes if n.type == 'MIX' and n.blend_type == 'MULTIPLY'), None)
+            if mx: mx.inputs['B'].default_value = (*[v * 1.6 for v in _lin('#c9971f')], 1)
+            swap_mat(bed, 'bed cane webbing', mv, 'review r1 / client: no cane - upholstered mustard velvet headboard panel')
+
+def maid_r2():
+    SAFFRON, INDIGO, TERRA = '#e39b26', '#2b3f63', '#b5532f'
+    if get("Maid's Room – Bed #61"):
+        _set_mix_b("Maid's Room – Bed #61 cover", SAFFRON, 1.8)
+        R['modified'].append({'name': "Maid's Room – Bed #61", 'change': 'bedcover -> solid saffron cotton', 'why': 'review r1: hero colours'})
+    _solid_rug(get("Maid's Room – Rug #63"), INDIGO, 'flatweave indigo')
+    tb = get("Maid's Room – Table #62")
+    if tb and not get(P + "Maid's Room lamp"):
+        try:
+            import lamps
+            lp = lamps.make_table_lamp(P + "Maid's Room lamp", 0.42, 'ceramic', TERRA, '#f2eadb'); lo, hi = fb(lp); tlo, thi = fb(tb)
+            lp.matrix_world = Matrix.Translation(((tlo.x + 0.2) - (lo.x + hi.x) / 2, (tlo.y + thi.y) / 2 - (lo.y + hi.y) / 2, thi.z - lo.z)) @ lp.matrix_world; upd()
+            created(lp, 'review r1: terracotta ceramic table lamp (warm bulb) on the table')
+        except Exception as e: R['skipped'].append(f'maid lamp: {e!r}')
+    # ---- maid bath: tiled wainscot to 1.2 m with a stone pencil cap, boxed-in cistern with a brass flush plate, saffron towels, brass sconce
+    fl = get("Floor Maid's Bathroom")
+    if not fl or get(P + "Maid's Bath wainscot N"): return
+    flo, fhi = bounds([fl]); c = Vector(((flo.x + fhi.x) / 2, (flo.y + fhi.y) / 2, 0.6))
+    face = {}
+    for k, dv in (('W', (-1, 0, 0)), ('E', (1, 0, 0)), ('S', (0, -1, 0)), ('N', (0, 1, 0))):
+        d = wall_dist(c, dv); face[k] = (c.x + dv[0] * d) if dv[0] else (c.y + dv[1] * d)
+    T, H = 0.008, 1.20; tile = _tile_mat(); stone = bpy.data.materials.get('Stone stone')
+    for k in face: face[k] += {'W': 0.001, 'E': -0.001, 'S': 0.001, 'N': -0.001}[k]     # 1 mm off the plaster (no coplanar faces)
+    door = get("Door Maid's Room – Maid's Bath lining")
+    dlo, dhi = fb(door) if door else (None, None)
+    segs = {'N': [(face['W'], face['E'])], 'S': [(face['W'], face['E'])], 'E': [(face['S'], face['N'])],
+            'W': [(face['S'], dlo.y - 0.005), (dhi.y + 0.005, face['N'])] if door else [(face['S'], face['N'])]}
+    for k, runs in segs.items():
+        for j, (a, b) in enumerate(runs):
+            if b - a < 0.05: continue
+            if k in ('N', 'S'):
+                y0 = face[k] - T if k == 'N' else face[k]; lo, hi = (a, y0, 0.0), (b, y0 + T, H)
+                clo, chi = (a, (y0 - 0.012) if k == 'N' else y0, H), (b, (y0 + T) if k == 'N' else (y0 + T + 0.012), H + 0.02)
+            else:
+                x0 = face[k] - T if k == 'E' else face[k]; lo, hi = (x0, a, 0.0), (x0 + T, b, H)
+                clo, chi = ((x0 - 0.012) if k == 'E' else x0, a, H), ((x0 + T) if k == 'E' else (x0 + T + 0.012), b, H + 0.02)
+            o = _box(P + f"Maid's Bath wainscot {k}{j or ''}", lo, hi, tile); created(o, f'review r1: glazed terracotta tile wainscot to {H} m ({k} wall)')
+            if stone: o2 = _box(P + f"Maid's Bath wainscot cap {k}{j or ''}", clo, chi, stone); created(o2, 'stone pencil cap on the wainscot')
+    # fittings that sat on the bare walls step out by the tile thickness
+    for n, d in (("Maid's Bathroom – WC #64", (0, -0.012, 0)), ("Maid's Bathroom – bidet spray", (0, -0.009, 0)), ("Maid's Bathroom – brass towel shelf", (0, 0.009, 0))):
+        o = get(n)
+        if o: move(o, d, 'clear of the new tile wainscot')
+    wc = get("Maid's Bathroom – WC #64")
+    if wc:                                                                     # concealed cistern: tiled ledge box, stone top, brass flush plate
+        lo, hi = fb(wc); vs = [wc.matrix_world @ v.co for v in wc.data.vertices] if wc.type == 'MESH' else []
+        cy = min((v.y for v in vs if v.z > 0.5), default=hi.y - 0.18)
+        shw = get("Maid's Bathroom – Shower #66"); xl = lo.x - 0.06
+        if shw: xl = max(xl, fb(shw)[1].x + 0.012)                                # stop short of the shower screen
+        blo_, bhi_ = (xl, cy - 0.025, 0.0), (hi.x + 0.06, face['N'] - T, hi.z + 0.04)
+        bx = _box(P + "Maid's Bath cistern box", blo_, bhi_, tile); created(bx, 'review r1: tiled box conceals the white cistern')
+        if stone: created(_box(P + "Maid's Bath cistern box top", (blo_[0], blo_[1] - 0.012, bhi_[2]), (bhi_[0] + 0.01, bhi_[1], bhi_[2] + 0.025), stone), 'stone ledge top')
+        mx_ = (lo.x + hi.x) / 2
+        created(_box(P + "Maid's Bath flush plate", (mx_ - 0.11, blo_[1] - 0.008, bhi_[2] - 0.20), (mx_ + 0.11, blo_[1], bhi_[2] - 0.05), _antique_brass()), 'antique-brass flush plate')
+    br = _antique_brass()
+    for n in ("Maid's Bathroom – Shower #66", "Maid's Bathroom – Vanity #65", "Maid's Bathroom – bidet spray"):
+        o = get(n)
+        if o:
+            for old in ('Baths matte black metal', 'Baths aged bronze'): swap_mat(o, old, br, 'STYLE: antique brass fittings')
+    sh = get("Maid's Bathroom – brass towel shelf")
+    if sh:
+        tw = bpy.data.materials.get(P + 'towel saffron') or copy_mat('Baths waffle towel', P + 'towel saffron')
+        if tw:
+            pr = next((n for n in tw.node_tree.nodes if n.type == 'BSDF_PRINCIPLED'), None)
+            mx = next((n for n in tw.node_tree.nodes if n.type == 'MIX' and n.blend_type == 'MULTIPLY'), None)
+            if mx: mx.inputs['B'].default_value = (*[v * 1.4 for v in _lin(SAFFRON)], 1)
+            elif pr and not pr.inputs['Base Color'].links: pr.inputs['Base Color'].default_value = (*_lin(SAFFRON), 1)
+            swap_mat(sh, 'Baths waffle towel', tw, 'review r1: saffron towels (hero colour)')
+    va = get("Maid's Bathroom – Vanity #65")
+    if va and not get(P + "Maid's Bath sconce"):
+        try:
+            import lamps
+            vlo, vhi = fb(va); s = lamps.make_sconce(P + "Maid's Bath sconce", 'brass_globe')
+            s.matrix_world = Matrix.Translation((face['E'] - T, (vlo.y + vhi.y) / 2, vhi.z + 0.17)) @ Matrix.Rotation(-math.pi / 2, 4, 'Z'); upd()
+            for q in meshes(s):
+                for sl in q.material_slots:
+                    if sl.material and sl.material.name == 'Lamp brass': sl.material = br
+            created(s, 'review r1: antique-brass globe sconce over the mirror (warm)')
+        except Exception as e: R['skipped'].append(f'maid sconce: {e!r}')
+
+
+def curtain_rings_tidy():
+    """review r1: brass rings hanging on bare rod (no fabric under them) are removed; each stack keeps its own rings"""
+    for name in ('Living – Curtains #26', 'Family Lounge – Curtains #138', 'Bedroom 3 – Curtains #148', 'Master Bedroom – Curtains #123', 'Bedroom 2 – Curtains #103'):
+        root = get(name)
+        if not root: continue
+        parts = meshes(root); rings = next((q for q in parts if q.name.endswith('_rings')), None)
+        cl = [bounds([q]) for q in parts if '_cloth' in q.name]
+        if not rings or not cl: continue
+        rlo, rhi = bounds([rings]); ax = 0 if (rhi.x - rlo.x) > (rhi.y - rlo.y) else 1
+        spans = [(lo[ax] - 0.02, hi[ax] + 0.02) for lo, hi in cl]
+        me = rings.data
+        if me.users > 1: me = rings.data = me.copy()
+        bm = bmesh.new(); bm.from_mesh(me); bm.verts.ensure_lookup_table(); mw = rings.matrix_world
+        seen = set(); dead = []
+        for v in bm.verts:
+            if v.index in seen: continue
+            comp = []; st = [v]; seen.add(v.index)
+            while st:
+                u = st.pop(); comp.append(u)
+                for e in u.link_edges:
+                    w = e.other_vert(u)
+                    if w.index not in seen: seen.add(w.index); st.append(w)
+            cc = sum(((mw @ u.co)[ax] for u in comp)) / len(comp)
+            if not any(a <= cc <= b for a, b in spans): dead += comp
+        if dead:
+            n0 = len(bm.verts); bmesh.ops.delete(bm, geom=dead, context='VERTS'); bm.to_mesh(me); me.update()
+            R['modified'].append({'name': rings.name, 'change': f'removed {len(dead)} verts of rings with no fabric under them', 'why': 'review r1: empty rings on bare rod'})
+        bm.free()
+
+
 # ---------------------------------------------------------------- West Balcony tree  (#13)
 def _bark_mat():
     m = bpy.data.materials.get(P + 'frangipani bark')
@@ -820,7 +1043,7 @@ def apply(log=print):
     sc = bpy.context.scene
     if sc.get('v8_rooms_applied'): log('v8_rooms: already applied'); return R
     upd()
-    for step in (bedroom2, bedroom3, master, maid, maid_finish, balcony_tree, curtains, colour_story):
+    for step in (bedroom2, bedroom3, master, maid, maid_finish, balcony_tree, curtains, colour_story, bedroom2_r2, bedroom3_r2, maid_r2, curtain_rings_tidy):
         try: step()
         except Exception as e:
             import traceback; traceback.print_exc(); R['skipped'].append(f'{step.__name__}: ERROR {e!r}')

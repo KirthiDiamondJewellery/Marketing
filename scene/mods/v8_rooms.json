@@ -1,7 +1,7 @@
 {
  "package": "rooms",
  "prefix": "v8_rooms ",
- "source": "wf.blend",
+ "source": "wf2.blend",
  "removed": [
   {
    "name": "Bedroom 2 – Nightstand #97 lamp",
@@ -85,6 +85,23 @@
     "potted_plant_01_stem.016"
    ],
    "why": "repetition: identical to Master Plant #122 in the same view; replaced by a small frangipani"
+  },
+  {
+   "name": "v8_rooms Bedroom 2 writing desk",
+   "parts": [
+    "v8_rooms Bedroom 2 writing desk mesh"
+   ],
+   "why": "review r1: read as a spindly hall console"
+  },
+  {
+   "name": "Bedroom 2 – Table lamp #101",
+   "parts": [
+    "Bedroom 2 – Table lamp #101 base",
+    "Bedroom 2 – Table lamp #101 bulb",
+    "Bedroom 2 – Table lamp #101 shade",
+    "Bedroom 2 – Table lamp #101 stem"
+   ],
+   "why": "brass desk lamp replaced by the saffron ceramic lamp"
   }
  ],
  "moved": [
@@ -320,6 +337,60 @@
     0.0
    ],
    "why": "#13 fern clump clear of the new frangipani pot (and 4 cm off the parapet it clipped)"
+  },
+  {
+   "name": "v8_rooms Bedroom 2 desk books",
+   "delta": [
+    0.03,
+    0.0,
+    -0.01
+   ],
+   "why": "books onto the new desk"
+  },
+  {
+   "name": "v8_rooms Bedroom 2 desk stool",
+   "delta": [
+    -0.07,
+    0.0,
+    0.0
+   ],
+   "why": "stool centred under the new desk"
+  },
+  {
+   "name": "Bedroom 2 – Nightstand #96 lamp",
+   "delta": [
+    0.758,
+    2.921,
+    0.23
+   ],
+   "why": "saffron ceramic lamp onto the desk (bedsides now lit by paired sconces)"
+  },
+  {
+   "name": "Maid's Bathroom – WC #64",
+   "delta": [
+    0.0,
+    -0.012,
+    0.0
+   ],
+   "why": "clear of the new tile wainscot"
+  },
+  {
+   "name": "Maid's Bathroom – bidet spray",
+   "delta": [
+    0.0,
+    -0.009,
+    0.0
+   ],
+   "why": "clear of the new tile wainscot"
+  },
+  {
+   "name": "Maid's Bathroom – brass towel shelf",
+   "delta": [
+    0.0,
+    0.009,
+    0.0
+   ],
+   "why": "clear of the new tile wainscot"
   }
  ],
  "created": [
@@ -382,6 +453,94 @@
   {
    "name": "material v8_rooms shade rani linen",
    "why": "copy of Lamp shade #f2eadb"
+  },
+  {
+   "name": "material v8_rooms flatweave terracotta",
+   "why": "copy of soft_rug_kilim_161x245_58a2cd67"
+  },
+  {
+   "name": "v8_rooms Bedroom 2 sconce W",
+   "why": "review r1: bedside sconces paired (same height and offset from the bed edge on both sides)"
+  },
+  {
+   "name": "material Antique brass",
+   "why": "copy of Brass door hardware"
+  },
+  {
+   "name": "v8_rooms Bedroom 2 wall desk",
+   "why": "review r1: wall-hung solid teak writing desk 1.20 x 0.32 m, 45 mm top, drawer box with antique-brass pulls (0.9 m walkway kept)"
+  },
+  {
+   "name": "v8_rooms Bedroom 2 nightstand books",
+   "why": "styling: two books on the nightstand"
+  },
+  {
+   "name": "material v8_rooms flatweave rani",
+   "why": "copy of soft_rug_indigo_stripe_150x202_1cd3fe99"
+  },
+  {
+   "name": "material v8_rooms headboard mustard velvet",
+   "why": "copy of Bedroom 2 – Bed #95 accent"
+  },
+  {
+   "name": "material v8_rooms flatweave indigo",
+   "why": "copy of soft_rug_kantha_55x92_59c2cc68"
+  },
+  {
+   "name": "v8_rooms Maid's Room lamp",
+   "why": "review r1: terracotta ceramic table lamp (warm bulb) on the table"
+  },
+  {
+   "name": "v8_rooms Maid's Bath wainscot N",
+   "why": "review r1: glazed terracotta tile wainscot to 1.2 m (N wall)"
+  },
+  {
+   "name": "v8_rooms Maid's Bath wainscot cap N",
+   "why": "stone pencil cap on the wainscot"
+  },
+  {
+   "name": "v8_rooms Maid's Bath wainscot S",
+   "why": "review r1: glazed terracotta tile wainscot to 1.2 m (S wall)"
+  },
+  {
+   "name": "v8_rooms Maid's Bath wainscot cap S",
+   "why": "stone pencil cap on the wainscot"
+  },
+  {
+   "name": "v8_rooms Maid's Bath wainscot E",
+   "why": "review r1: glazed terracotta tile wainscot to 1.2 m (E wall)"
+  },
+  {
+   "name": "v8_rooms Maid's Bath wainscot cap E",
+   "why": "stone pencil cap on the wainscot"
+  },
+  {
+   "name": "v8_rooms Maid's Bath wainscot W1",
+   "why": "review r1: glazed terracotta tile wainscot to 1.2 m (W wall)"
+  },
+  {
+   "name": "v8_rooms Maid's Bath wainscot cap W1",
+   "why": "stone pencil cap on the wainscot"
+  },
+  {
+   "name": "v8_rooms Maid's Bath cistern box",
+   "why": "review r1: tiled box conceals the white cistern"
+  },
+  {
+   "name": "v8_rooms Maid's Bath cistern box top",
+   "why": "stone ledge top"
+  },
+  {
+   "name": "v8_rooms Maid's Bath flush plate",
+   "why": "antique-brass flush plate"
+  },
+  {
+   "name": "material v8_rooms towel saffron",
+   "why": "copy of Baths waffle towel"
+  },
+  {
+   "name": "v8_rooms Maid's Bath sconce",
+   "why": "review r1: antique-brass globe sconce over the mirror (warm)"
   }
  ],
  "modified": [
@@ -494,6 +653,56 @@
    "name": "Bedroom 3 – Nightstand #142 lamp",
    "change": "material Lamp shade #f2eadb -> v8_rooms shade rani linen",
    "why": "rani pink linen shades repeat the bedspread (teal ceramic bases stay)"
+  },
+  {
+   "name": "Bedroom 2 – Rug #94",
+   "change": "soft_rug_kilim_161x245_58a2cd67 -> solid #b5532f flat-weave (v8_rooms flatweave terracotta)",
+   "why": "review r1: one print per room"
+  },
+  {
+   "name": "Bedroom 3 – Rug #139",
+   "change": "soft_rug_indigo_stripe_150x202_1cd3fe99 -> solid #c2306f flat-weave (v8_rooms flatweave rani)",
+   "why": "review r1: one print per room"
+  },
+  {
+   "name": "Bedroom 3 – Bed #140",
+   "change": "material bed cane webbing -> v8_rooms headboard mustard velvet",
+   "why": "review r1 / client: no cane - upholstered mustard velvet headboard panel"
+  },
+  {
+   "name": "Maid's Room – Bed #61",
+   "change": "bedcover -> solid saffron cotton",
+   "why": "review r1: hero colours"
+  },
+  {
+   "name": "Maid's Room – Rug #63",
+   "change": "soft_rug_kantha_55x92_59c2cc68 -> solid #2b3f63 flat-weave (v8_rooms flatweave indigo)",
+   "why": "review r1: one print per room"
+  },
+  {
+   "name": "Maid's Bathroom – Shower #66",
+   "change": "material Baths aged bronze -> Antique brass",
+   "why": "STYLE: antique brass fittings"
+  },
+  {
+   "name": "Maid's Bathroom – Vanity #65",
+   "change": "material Baths aged bronze -> Antique brass",
+   "why": "STYLE: antique brass fittings"
+  },
+  {
+   "name": "Maid's Bathroom – bidet spray",
+   "change": "material Baths aged bronze -> Antique brass",
+   "why": "STYLE: antique brass fittings"
+  },
+  {
+   "name": "Maid's Bathroom – brass towel shelf",
+   "change": "material Baths waffle towel -> v8_rooms towel saffron",
+   "why": "review r1: saffron towels (hero colour)"
+  },
+  {
+   "name": "Family Lounge – Curtains #138_rings",
+   "change": "removed 2204 verts of rings with no fabric under them",
+   "why": "review r1: empty rings on bare rod"
   }
  ],
  "skipped": [],
