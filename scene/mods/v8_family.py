@@ -1101,7 +1101,12 @@ def apply(log=print):
     if sc.get('v8_family_applied'): log('v8 family: already applied'); return REPORT
     for k in REPORT:
         if isinstance(REPORT[k], list): REPORT[k].clear()
-    walls(log); skirting(log); swaps(log); rug_and_hanging(log); sofa(log, rug_front=True); tv_wall(log)
+    import traceback
+    for step, fn in (('walls', lambda: walls(log)), ('skirting', lambda: skirting(log)), ('swaps', lambda: swaps(log)),
+                     ('rug_and_hanging', lambda: rug_and_hanging(log)), ('sofa', lambda: sofa(log, rug_front=True)), ('tv_wall', lambda: tv_wall(log))):
+        try: fn()
+        except Exception as e:          # one failing step never breaks the whole chain
+            log(f'v8 family: step {step} FAILED: {e}'); traceback.print_exc(); REPORT.setdefault('errors', []).append(f'{step}: {e}')
     _pack_images(); bpy.context.view_layer.update(); sc['v8_family_applied'] = 1
     return REPORT
 
