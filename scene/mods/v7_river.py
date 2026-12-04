@@ -110,7 +110,7 @@ def terrain(X, Y):
     alb = alb * (1 - pth * 0.8) + _col('#8e7a5e') * pth * 0.8
     alb = alb * (0.78 + 0.32 * n2) * (0.9 + 0.2 * n3)
     # silt / mud: a 2-4 m wet strip at the water line (dark), a paler dried-silt band above it
-    wet = np.clip(sstep(4.5 + 1.5 * n1[:, 0], 0.5, d), 0, 1) * (d > -6)
+    wet = np.clip(sstep(6.0 + 2.0 * n1[:, 0], 1.0, d), 0, 1) * (d > -6)
     silt = (sstep(-0.5, 2.0, d) * sstep(8.0 + 4 * n1[:, 0], 3.5, d))[:, None]
     alb = alb * (1 - silt * 0.7) + _col('#8b7a5c') * (0.85 + 0.3 * n3) * silt * 0.7
     alb = alb * (1 - wet[:, None]) + _col('#4a3d2c') * (0.8 + 0.3 * n3) * (1 - 0.25 * sstep(1.5, 0.0, d))[:, None] * wet[:, None]
@@ -147,7 +147,7 @@ def terrain(X, Y):
     # reeds / elephant grass in clumps at the water line; scrub over the slope and in the grass
     rd = 0.40 * sstep(-3.0, 0.0, d) * sstep(9.0, 4.5, d) * sstep(0.36, 0.46, fbm(X / 30.0, Y / 30.0, 3, 16)) * sstep(3000, 2000, r)   # ~60 % of the shore, open landings between
     sd = 0.045 * near * (d > 5) * (d < 50) * sstep(0.30, 0.55, fbm(X / 12.0, Y / 12.0, 3, 17)) * (r > 25)
-    sd = sd + 0.022 * near * (d > 45) * (r > 30) * sstep(0.45, 0.62, fbm(X / 20.0, Y / 20.0, 3, 20))
+    sd = sd + 0.006 * near * (d > 45) * (r > 30) * sstep(0.45, 0.62, fbm(X / 20.0, Y / 20.0, 3, 20))
     sd = sd + 0.006 * (~near) * sstep(2, 6, d) * sstep(40, 20, d) * (r < 3000)
     # tall-grass / kans-grass tufts in drifts over the whole near bank (breaks the lawn read)
     gd = 0.22 * near * sstep(4.0, 7.0, d) * (r > 22) * (r < 700) * sstep(0.45, 0.62, fbm(X / 9.0, Y / 9.0, 3, 30)) * sstep(0.3, 0.6, fbm(X / 40.0, Y / 40.0, 2, 31)) * (1 - 0.7 * dry[:, 0])
@@ -269,11 +269,11 @@ def m_water():
     small = _M(nt, 'MULTIPLY', _M(nt, 'ADD', _M(nt, 'MULTIPLY', w2.outputs[0], 0.35), _M(nt, 'MULTIPLY', w3.outputs[0], 0.12)), wf.outputs[0])
     h = _M(nt, 'ADD', _M(nt, 'ADD', _M(nt, 'MULTIPLY', sw.outputs[0], 3.0), _M(nt, 'MULTIPLY', w1.outputs[0], 1.0)), small)
     w4 = _N(nt, 'TexNoise', Scale=14.0, Detail=2.0); L(mp.outputs[0], w4.inputs['Vector'])
-    near_f = _N(nt, 'MapRange'); L(cam.outputs['View Distance'], near_f.inputs[0]); near_f.inputs[1].default_value = 150.0; near_f.inputs[2].default_value = 900.0; near_f.inputs[3].default_value = 1.0; near_f.inputs[4].default_value = 0.0
-    h = _M(nt, 'ADD', h, _M(nt, 'MULTIPLY', _M(nt, 'MULTIPLY', w4.outputs[0], 0.25), near_f.outputs[0]))   # ~0.1 near-field ripple (breaks the sun glint)
-    b = _N(nt, 'Bump', Strength=0.28, Distance=0.6); L(h, b.inputs['Height']); L(b.outputs[0], p.inputs['Normal'])
+    near_f = _N(nt, 'MapRange'); L(cam.outputs['View Distance'], near_f.inputs[0]); near_f.inputs[1].default_value = 400.0; near_f.inputs[2].default_value = 2500.0; near_f.inputs[3].default_value = 1.0; near_f.inputs[4].default_value = 0.0
+    h = _M(nt, 'ADD', h, _M(nt, 'MULTIPLY', _M(nt, 'MULTIPLY', w4.outputs[0], 0.6), near_f.outputs[0]))   # ~0.1 near-field ripple (breaks the sun glint)
+    b = _N(nt, 'Bump', Strength=0.45, Distance=0.6); L(h, b.inputs['Height']); L(b.outputs[0], p.inputs['Normal'])
     # roughness 0.05-0.10: calm patches slightly glossier than wind patches
-    L(_M(nt, 'ADD', 0.045, _M(nt, 'MULTIPLY', wf.outputs[0], 0.055)), p.inputs['Roughness'])
+    L(_M(nt, 'ADD', 0.018, _M(nt, 'MULTIPLY', wf.outputs[0], 0.03)), p.inputs['Roughness'])     # sharp: the sun breaks into glitter
     haze(m, p.outputs[0], k=8000.0, amax=0.75, sunboost=0.25); return m        # no milky sun bloom on the water
 
 def m_leaves():
@@ -397,9 +397,9 @@ def make_tree(name, kind, seed, mats, bark, coll):
             ztop = zc - cr * 0.38 * 0.5; zb = rng.uniform(-0.3, ztop * 0.6)
             _trunk(bmT, (x, y, zb), (x + rng.uniform(-0.1, 0.1), y + rng.uniform(-0.1, 0.1), ztop), rng.uniform(0.03, 0.09), 0.03, 4)
     elif kind == 'scrub':
-        H = rng.uniform(1.5, 3.2)
-        for k in range(rng.randint(3, 5)):
-            c = (rng.uniform(-1.4, 1.4), rng.uniform(-1.4, 1.4), H * 0.5); _cards(bmL, rng, c, H * rng.uniform(0.4, 0.6), 560, 0.22, 0.75)
+        H = rng.uniform(1.0, 2.2)
+        for k in range(rng.randint(4, 7)):
+            c = (rng.uniform(-2.2, 2.2), rng.uniform(-2.2, 2.2), H * 0.4); _cards(bmL, rng, c, H * rng.uniform(0.4, 0.6), 420, 0.22, 0.5)   # low, spreading thicket
     elif kind == 'tuft':
         for k in range(rng.randint(40, 70)):
             a = rng.uniform(0, 2 * math.pi); rr = rng.uniform(0, 0.5); x, y = math.cos(a) * rr, math.sin(a) * rr; h = rng.uniform(0.5, 1.3)
@@ -611,7 +611,7 @@ def setup(src):
     SKY.update(img=env.image, rot=tuple(mp.inputs['Rotation'].default_value), strength=bg.inputs['Strength'].default_value)
     sun = bpy.data.objects['Sun golden']
     # landscape only: same azimuth, sun raised to ~26 deg with a 5 deg disc -> shorter, softer tree shadows (no long hard stripes)
-    sun.rotation_euler.x = math.radians(64.0); sun.data.angle = math.radians(5.0); sun.data.energy *= 0.85; bpy.context.view_layer.update()
+    sun.rotation_euler.x = math.radians(64.0); sun.data.angle = math.radians(1.2); sun.data.energy *= 0.85; bpy.context.view_layer.update()
     sd = (sun.matrix_world.to_3x3() @ Vector((0, 0, 1))).normalized(); SKY['sun'] = (sd.x, sd.y, 0.0) if False else tuple(sd)
     im = SKY['img']; w_, h_ = im.size; px = np.empty(w_ * h_ * 4, np.float32); im.pixels.foreach_get(px); px = px.reshape(h_, w_, 4)
     r0 = int((0.5 + 1.0 / 180) * h_); r1 = int((0.5 + 5.0 / 180) * h_); band = px[r0:r1, :, :3].reshape(-1, 3)
