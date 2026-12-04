@@ -2,20 +2,27 @@
 
 apply() works on whatever blend is open. All skirting is generated at run time from the then-current wall geometry:
 
-- Source walls: every MESH object named 'Walls*' (evaluated, so boolean/arch modifiers added by other packages count).
-  A wall face qualifies when it is vertical and present at both z = 0.5 cm and z = skirting height (so doorways, arches,
-  floor-to-ceiling glazing and sliders - which have no wall face at floor level - are gaps automatically).
-- Room of a face: the 'Floor <Room>' polygon that contains a point 5 cm in front of the face (falls back to tour/rooms.json rects).
-- Runs are cut wherever any other visible mesh occupies the skirting volume (door linings, thresholds, wardrobes, kitchen
-  units and plinths, vanities, linen cupboards, cladding, brick panels, plant pots, existing skirting ...), with 2 mm clearance.
-- Short runs that are the reveals of an opening (both ends outer corners, a facing reveal across the gap) are dropped,
-  so skirting never wraps into an arch or a doorway.
-- Ends that meet another run at a corner are mitred (inner and outer corners, any angle); all other ends are square.
-- Timber rooms: 100 x 14 mm teak skirting with a 5 mm top chamfer ('Master teak', same as the master suite).
-  Bathrooms and the wet kitchen: 80 x 12 mm stone skirting in the room's own floor material, only on plaster faces
-  (tiled / stone / marble / brick faces get none).
-- Rooms that already carry skirting from earlier mods (master suite, powder room, Bathroom 1) are left alone, except that
-  any existing skirting crossing a door lining / threshold is cut back to the lining (powder room doorway, audit #10).
+- Source walls: every MESH object named 'Walls*' (evaluated, so boolean/arch modifiers added by other packages, e.g.
+  v8_wallfix, count). A wall face qualifies when it is vertical and present at both z = 0.5 cm and z = 9.5 cm, so doorways,
+  arches, floor-to-ceiling glazing and sliders (no wall face at floor level) are gaps automatically.
+- Room of a face: the 'Floor <Room>' polygon that contains a point 5 cm in front of it (fallback: tour/rooms.json rects).
+- A run STOPS (square, 2 mm clear; 0.5 mm against joinery) only at fixed things: door / window / glazing parts and linings,
+  architraves, built-in joinery (wardrobes, linen unit, kitchen units and plinths, vanities, showers, counters), wall
+  finishes (brick, cladding, tile, panels) and services. Thresholds and sills flush with the floor never stop a run.
+- LOOSE furniture (beds, nightstands, sofas, TV units on legs, curtains, plant pots ...) never cuts a run: the whole furniture
+  group (root + everything carrying the same '#N' tag) is pushed straight off the wall by the few mm needed, and logged as
+  moved. Anything needing more than 6 cm is treated as a stop instead.
+- Corners are mitred (inner and outer, any angle). Where a run would end with its end grain at the plaster arris of an
+  opening that has no lining, it stops into a 20 mm stop block (flush with the reveal, 6 mm prouder and 12 mm taller).
+- Main entrance ('Door * – outside'): its leaf is set back inside the lining and a 70 x 20 mm architrave, mitred at the head,
+  is added on both faces; the skirting stops square against the architrave foot.
+- Timber rooms: 100 x 14 mm teak skirting with a 4 mm rounded top arris and 1.5 mm arrises on every visible edge; 'Master
+  teak' veneer mapped by the board's own UVs (grain along the board, every board on its own patch, value/hue varied per board,
+  satin), toned one step darker than the door linings. Wet rooms: 80 x 12 mm skirting cut from the room's own floor tile/stone,
+  only on plaster faces (fully tiled bathrooms get none); a dark tile is lifted to read at the floor's value. A stand-alone
+  threshold slab into a wet room takes that room's floor material.
+- Skipped: rooms that already have skirting or a wainscot base (master suite, powder room, Bathroom 1), Bedroom 1 / nursery
+  (its own sage wainscot base), outdoor rooms. Existing skirting that crosses a door lining / threshold is cut back (#10).
 
 Every created object is named 'v8_skirting ...'. CLI:  python3 v8_skirting.py in.blend out.blend [report.json]
 """
@@ -23,7 +30,7 @@ import bpy, bmesh, math, os, sys, json
 from mathutils import Vector, Matrix
 
 PKG = 'v8_skirting'
-TIMBER = dict(kind='timber', H=0.100, T=0.014, c=0.005)
+TIMBER = dict(kind='timber', H=0.100, T=0.014, c=0.004)   # c = radius of the rounded top arris
 STONE = dict(kind='stone', H=0.080, T=0.012, c=0.003)
 GAP_WALL = 0.0003      # back of the board off the wall face (no coplanar faces)
 LIFT = 0.0005          # bottom of the board above the finished floor
@@ -34,8 +41,18 @@ STONE_ROOM_WORDS = ('bath', 'powder', 'wet kitchen')
 OUTDOOR_WORDS = ('deck', 'balcony', 'terrace', 'garden')
 TILED_WORDS = ('marble', 'stone wall', 'tile', 'zellige', 'brick', 'cladding', 'panorama', 'terrazzo', 'mosaic')
 NON_BLOCKERS = ('rug', 'carpet', 'dhurrie', 'durrie', 'mat ')
-JOINERY_WORDS = ('kitchen fitout', 'wardrobe', 'vanity', 'linen', 'cupboard', 'almirah', 'bar unit', 'wall bar', 'tv unit', 'built-in',
-                 'counter', 'cabinet', 'plinth', 'shower', 'bathtub', 'bath tub', 'pantry', 'tall unit', 'base unit', 'joinery', 'niche')
+JOINERY_WORDS = ('kitchen fitout', 'wardrobe', 'vanity', 'linen', 'cupboard', 'almirah', 'bar unit', 'wall bar', 'built-in',
+                 'counter', 'cabinet', 'plinth', 'shower', 'bathtub', 'bath tub', 'pantry', 'tall unit', 'base unit', 'joinery', 'niche',
+                 'architrave')
+# fixed things that stop a run (besides joinery): door / window / glazing parts, wall finishes, services
+STOP_WORDS = ('door', 'lining', 'jamb', 'frame', 'sliding', 'window', 'glazing', 'glass', 'column', 'pillar', 'pier', 'radiator',
+              'pipe', 'riser', 'screen', 'channel', 'brick', 'cladding', 'panel', 'marble', 'tile', 'stone wall', 'wainscot', 'skirting')
+STOP_PREFIX = ('Door ', 'Sliding door', 'Window', 'Opening', 'Arch', 'Threshold', 'Glazing')
+FLOOR_LEVEL = ('threshold', 'sill')    # flush with the floor: a board may sit on them, they never stop a run
+MAX_PUSH = 0.06        # loose furniture is pushed off the wall by up to 6 cm so the board runs on behind it
+SKIP_ROOMS = ('Bedroom 1',)            # the nursery keeps its own sage wainscot base (orchestrator, round 1)
+SKIP_ROOM_WORDS = ('nursery',)
+EXISTING_WORDS = ('skirting', 'wainscot')
 CLEAR_JOINERY = 0.0005  # boards butt into joinery side panels
 JOINERY_REACH = 0.07   # built-in joinery standing up to 7 cm off the wall still stops the skirting (no hidden boards behind it)
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -212,9 +229,19 @@ def _occlude(lines, all_lines, T=TIMBER['T']):
             k = Q['n'].dot(L['d'])
             if abs(k) < 1e-6: continue
             ms = [Q['n'].dot(L['n'] * (L['off'] + dd)) - Q['off'] for dd in (GAP_WALL, GAP_WALL + T)]
+            # the solid behind Q is only as deep as the nearest opposite face behind it (a 25 mm wallpaper panel's back
+            # face lies on the plaster: its 'solid' is the panel, not 5 cm of wall)
+            depth = 0.05
+            for Q2 in all_lines:
+                if Q2['n'].dot(Q['n']) > -0.999: continue
+                t = Q['off'] + Q2['off']
+                if not (0.001 < t < depth): continue
+                um = (-(t / 2) - ms[0]) / k
+                X = L['d'] * um + L['n'] * (L['off'] + GAP_WALL + T / 2)
+                if Q2['u0'] - 0.01 <= Q2['d'].dot(X) <= Q2['u1'] + 0.01: depth = t
             lo_u, hi_u = [], []
             for m in ms:
-                ua, ub = (-0.05 - m) / k, (-0.0005 - m) / k
+                ua, ub = (-depth - m) / k, (-0.0005 - m) / k
                 lo_u.append(min(ua, ub)); hi_u.append(max(ua, ub))
             a, b = min(lo_u), max(hi_u)
             # only Q faces whose u-range really contains this strip at the trimmed place
@@ -223,15 +250,24 @@ def _occlude(lines, all_lines, T=TIMBER['T']):
 
 
 # ------------------------------------------------------------------------------------------------ obstacles
-def _blockers(dg, skip_names):
-    """list of (name, bbox lo, bbox hi, world verts list-getter) for visible meshes that can block skirting"""
+def _root(o):
+    while o.parent is not None: o = o.parent
+    return o
+
+
+def _blockers(dg, skip_names, floor_z=0.0):
+    """visible meshes near the floor that could meet a board. Each is classified:
+    - stop:    door / window / glazing parts, wall finishes and services, built-in joinery (joinery=True) -> the run is cut;
+    - loose:   furniture, plants, curtains ... -> the run continues and the piece is pushed off the wall (see _push_loose);
+    - ignored: rugs, and thresholds / sills that are flush with the floor (a board may sit on them)."""
     B = []
     for inst in dg.object_instances:
         ob = inst.object
         if ob.type != 'MESH': continue
         orig = ob.original
         nm = orig.name
-        if nm in skip_names or nm.startswith(PKG) or nm.startswith('Walls') or nm.startswith('Floor') or nm == 'Ceilings': continue
+        if nm in skip_names or nm.startswith('Walls') or nm.startswith('Floor') or nm == 'Ceilings': continue
+        if nm.startswith(PKG) and 'architrave' not in nm: continue
         if orig.hide_render: continue
         low = nm.lower()
         if any(w in low for w in NON_BLOCKERS): continue
@@ -241,18 +277,31 @@ def _blockers(dg, skip_names):
         hi = Vector((max(v.x for v in bb), max(v.y for v in bb), max(v.z for v in bb)))
         if lo.z > 0.2: continue
         own = low.split(' – ', 1)[1] if ' – ' in low else low          # judge by the object's own name, not its room prefix
-        B.append(dict(name=nm, lo=lo, hi=hi, ob=ob, M=M, verts=None, polys=None, joinery=any(w in own for w in JOINERY_WORDS)))
+        floor_level = any(w in own for w in FLOOR_LEVEL)
+        joinery = any(w in own for w in JOINERY_WORDS)
+        stop = joinery or nm.startswith(STOP_PREFIX) or any(w in own for w in STOP_WORDS) or inst.is_instance
+        B.append(dict(name=nm, lo=lo, hi=hi, ob=ob, M=M, verts=None, polys=None, joinery=joinery, stop=stop, floor_level=floor_level,
+                      root=None if (stop or inst.is_instance) else _root(orig)))
+        r = B[-1]['root']
+        if r is not None and r is not orig and not _tag(r.name):     # parented to a structural empty: never move it
+            B[-1]['stop'] = True; B[-1]['root'] = None
     return B
 
 
 def _geom(b):
     """world vertices + polygons of a blocker (evaluated mesh of the instance)"""
     if b['verts'] is None:
-        M = b['M']; me = b['ob'].data
+        M = b['M']
         try:
+            me = b['ob'].to_mesh()        # evaluated (modifiers, cloth, subdivision) - what renders
             b['verts'] = [M @ v.co for v in me.vertices]; b['polys'] = [tuple(p.vertices) for p in me.polygons]
+            b['ob'].to_mesh_clear()
         except Exception:
-            b['verts'] = []; b['polys'] = []
+            try:
+                me = b['ob'].data
+                b['verts'] = [M @ v.co for v in me.vertices]; b['polys'] = [tuple(p.vertices) for p in me.polygons]
+            except Exception:
+                b['verts'] = []; b['polys'] = []
     return b['verts'], b['polys']
 
 
@@ -279,7 +328,9 @@ def _cut_by_blockers(run, B, spec, hits):
     corners = [d * u + n * (off + dd) for u in (run['u0'] - 0.01, run['u1'] + 0.01) for dd in (dlo, JOINERY_REACH)]
     sx0, sx1 = min(c.x for c in corners), max(c.x for c in corners); sy0, sy1 = min(c.y for c in corners), max(c.y for c in corners)
     for b in B:
+        if not b['stop']: continue
         lo, hi = b['lo'], b['hi']
+        if b.get('floor_level') and hi.z <= run['z0'] + 0.0015: continue      # flush threshold / sill: the board sits on it
         if hi.x < sx0 or lo.x > sx1 or hi.y < sy0 or lo.y > sy1 or hi.z < zlo or lo.z > zhi: continue
         reach = JOINERY_REACH if b['joinery'] else dhi0
         V, P = _geom(b)
@@ -300,6 +351,62 @@ def _cut_by_blockers(run, B, spec, hits):
         cl = CLEAR_JOINERY if b['joinery'] else CLEAR
         before = run['segs']; run['segs'] = _subtract(run['segs'], umin - cl, umax + cl)
         if run['segs'] != before: hits.setdefault(run['room'], set()).add(b['name'])
+
+
+def _tag(name):
+    import re
+    m = re.search(r'#\d+(?!\d)', name)
+    return m.group(0) if m else None
+
+
+def _push_loose(pieces, B, report):
+    """loose furniture whose geometry enters a board's volume is moved straight off that wall (whole furniture group: the
+    root object and every other root carrying the same '#N' tag, e.g. a nightstand and its lamp), so the board runs on
+    behind it. Anything that would need more than MAX_PUSH is treated as a stop instead (returns those blockers)."""
+    import re
+    need = {}     # group key -> {normal key: (normal, shift)}
+    too_far = []
+    for b in B:
+        if b['stop'] or b['root'] is None: continue
+        V, P = _geom(b)
+        if not V: continue
+        lo, hi = b['lo'], b['hi']
+        for pc in pieces:
+            n, d, off, H, T = pc['n'], pc['d'], pc['off'], pc['spec']['H'], pc['spec']['T']
+            zlo, zhi = pc['z0'] - 0.002, pc['z0'] + H + 0.002
+            if hi.z < zlo or lo.z > zhi: continue
+            reach = GAP_WALL + T + 0.0015
+            corners = [d * u + n * (off + dd) for u in (pc['a'], pc['b']) for dd in (-0.03, reach)]
+            if hi.x < min(c.x for c in corners) or lo.x > max(c.x for c in corners) or hi.y < min(c.y for c in corners) or lo.y > max(c.y for c in corners): continue
+            a, bb_ = pc['a'] - 0.002, pc['b'] + 0.002
+            planes = (lambda p: (n.x * p.x + n.y * p.y - off) + 0.03, lambda p: reach - (n.x * p.x + n.y * p.y - off),
+                      lambda p: p.z - zlo, lambda p: zhi - p.z,
+                      lambda p: (d.x * p.x + d.y * p.y) - a, lambda p: bb_ - (d.x * p.x + d.y * p.y))
+            dmin = None
+            for poly in P:
+                cp = _clip([V[i] for i in poly], planes)
+                for q in cp:
+                    dq = n.x * q.x + n.y * q.y - off
+                    dmin = dq if dmin is None else min(dmin, dq)
+            if dmin is None: continue
+            shift = reach - dmin
+            if shift > MAX_PUSH: too_far.append(b); break
+            key = _tag(b['root'].name) or b['root'].name
+            nk = (round(n.x, 2), round(n.y, 2))
+            cur = need.setdefault(key, {}).get(nk)
+            if cur is None or shift > cur[1]: need[key][nk] = (n.copy(), shift)
+    if need:
+        roots = [o for o in bpy.data.objects if o.parent is None]
+        for key, per_n in need.items():
+            delta = Vector((0.0, 0.0))
+            for n, sh in per_n.values(): delta += n * sh
+            members = [o for o in roots if (_tag(o.name) == key if key.startswith('#') else o.name == key)]
+            for o in members:
+                o.location.x += delta.x; o.location.y += delta.y
+            report['moved'].append(dict(group=key, objects=sorted(o.name for o in members)[:6], delta_m=[round(delta.x, 4), round(delta.y, 4)],
+                                        why='pushed off the wall so the skirting runs on behind it'))
+            log('moved', key, 'by', round(delta.x, 4), round(delta.y, 4))
+    return too_far
 
 
 # ------------------------------------------------------------------------------------------------ joins / mitres
@@ -340,23 +447,59 @@ def _compute_joins(pieces, tol=0.004):
             pc['outer'][e] = (ufu > ubu) if e == 1 else (ufu < ubu)
 
 
-def _is_reveal(pc, all_lines):
-    """short piece between two outer corners with a facing parallel wall face across the gap -> opening reveal"""
-    if pc['b'] - pc['a'] > 0.32 or not (pc['outer'][0] and pc['outer'][1]): return False
-    um = (pc['a'] + pc['b']) / 2; P = pc['d'] * um + pc['n'] * pc['off']
-    for L in all_lines:
-        if L['n'].dot(pc['n']) > -0.99: continue
-        dist = -(L['n'].dot(P) - L['off'])   # distance from P along pc.n to plane L
-        if not (0.3 < dist < 1.9): continue
-        uq = L['d'].dot(P)
-        if L['u0'] - 0.02 <= uq <= L['u1'] + 0.02: return True
+BLOCK_W = 0.020         # stop block at a lining-less arris: 20 mm wide, 6 mm proud of the board, 12 mm taller
+
+
+def _has_partner(L, all_lines):
+    """L is an opening reveal: across the opening (0.5 - 2.6 m) stands the opposite, equally room-less reveal"""
+    Pm = L['d'] * ((L['u0'] + L['u1']) / 2) + L['n'] * L['off']
+    for Q in all_lines:
+        if Q is L or Q['room'] or Q['u1'] - Q['u0'] > 0.6 or Q['n'].dot(L['n']) > -0.99: continue
+        dist = (Q['n'] * Q['off'] - Pm).dot(L['n'])
+        if 0.5 < dist < 2.6 and Q['u0'] - 0.02 <= Q['d'].dot(Pm) <= Q['u1'] + 0.02: return True
     return False
 
 
+def _arris_blocks(pieces, all_lines, B):
+    """A run that ends square at the arris of an opening without a lining would show its end grain. There the board
+    stops into a small stop block (20 mm wide, flush with the reveal), like a plinth block at a casing. Ends that stop
+    at a lining, frame, architrave or joinery keep their plain square stop."""
+    hard = [b for b in B if b['stop'] and not b.get('floor_level') and
+            (b['joinery'] or any(w in b['name'].lower() for w in ('lining', 'frame', 'architrave', 'jamb', 'glass', 'glazing')))]
+    for pc in pieces:
+        pc['block'] = [False, False]
+        for e in (0, 1):
+            if pc['join'][e] is not None: continue
+            u_end = pc['a'] if e == 0 else pc['b']
+            P = pc['d'] * u_end + pc['n'] * pc['off']
+            outward = pc['d'] * (-1.0 if e == 0 else 1.0)
+            if any(b['lo'].x - 0.01 <= P.x <= b['hi'].x + 0.01 and b['lo'].y - 0.01 <= P.y <= b['hi'].y + 0.01 for b in hard): continue
+            arris = False
+            for Q in all_lines:
+                if abs(Q['n'].dot(pc['n'])) > 0.1 or Q['n'].dot(outward) < 0.9: continue
+                for uq, uo in ((Q['u0'], Q['u1']), (Q['u1'], Q['u0'])):
+                    Pq = Q['d'] * uq + Q['n'] * Q['off']; Po = Q['d'] * uo + Q['n'] * Q['off']
+                    # a real opening reveal: no room of its own in front, at least 6 cm deep (a wallpaper / cladding panel
+                    # edge is only a few cm and keeps its square stop)
+                    if (Pq - P).length <= 0.005 and (Po - P).dot(pc['n']) < -0.06 and not Q['room'] and _has_partner(Q, all_lines):
+                        arris = True; break
+                if arris: break
+            if not arris or pc['b'] - pc['a'] < BLOCK_W + 0.03: continue
+            pc['block'][e] = True
+            if e == 0: pc['a'] += BLOCK_W
+            else: pc['b'] -= BLOCK_W
+
+
 # ------------------------------------------------------------------------------------------------ geometry
-def _profile(spec):
+def _profile(spec, segs=5):
+    """board section (distance from wall, height): square bottom, rounded top front arris of radius c"""
     H, T, c = spec['H'], spec['T'], spec['c']
-    return [(0.0, 0.0), (T, 0.0), (T, H - c), (T - c, H), (0.0, H)]
+    pts = [(0.0, 0.0), (T, 0.0)]
+    for i in range(segs + 1):
+        a = (math.pi / 2) * i / segs
+        pts.append((T - c + c * math.cos(a), H - c + c * math.sin(a)))
+    pts.append((0.0, H))
+    return pts
 
 
 def _build(name, pieces, spec, material):
@@ -383,44 +526,71 @@ def _build(name, pieces, spec, material):
             j = (i + 1) % k
             bm.faces.new((A[i], A[j], Bv[j], Bv[i]))
         bm.faces.new(A[::-1]); bm.faces.new(Bv)
+        # stop blocks at lining-less arrises (see _arris_blocks)
+        for e in (0, 1):
+            if not pc.get('block', [False, False])[e]: continue
+            u_in = pc['a'] if e == 0 else pc['b']
+            u_out = u_in - BLOCK_W if e == 0 else u_in + BLOCK_W
+            ua, ub_ = sorted((u_in, u_out))
+            corners = []
+            for uu in (ua, ub_):
+                for dd in (0.0, spec['T'] + 0.006):
+                    p2 = d * uu + n * (off + GAP_WALL + dd); corners.append((p2.x, p2.y))
+            zt = z0 + spec['H'] + 0.012
+            vb = [bm.verts.new((x, y, z0)) for x, y in corners]; vt = [bm.verts.new((x, y, zt)) for x, y in corners]
+            order = (0, 1, 3, 2)
+            bm.faces.new([vb[i] for i in order]); bm.faces.new([vt[i] for i in order[::-1]])
+            for k in range(4):
+                i, j = order[k], order[(k + 1) % 4]
+                bm.faces.new((vb[i], vb[j], vt[j], vt[i]))
         bmesh.ops.recalc_face_normals(bm, faces=bm.faces[:])
         # micro bevel: every edge not lying in the wall-side plane or on the floor
         edges = []
         for ed in bm.edges:
             mids = [(n.dot(Vector((v.co.x, v.co.y))) - off - GAP_WALL, v.co.z - z0) for v in ed.verts]
             if all(abs(m[0]) < 1e-4 for m in mids) or all(abs(m[1]) < 1e-4 for m in mids): continue
-            if len(ed.link_faces) == 2 and ed.calc_face_angle(0) > 0.35: edges.append(ed)
+            if len(ed.link_faces) == 2 and ed.calc_face_angle(0) > 0.6: edges.append(ed)
         if edges:
-            bmesh.ops.bevel(bm, geom=edges, offset=0.002, segments=2, profile=0.5, affect='EDGES', clamp_overlap=True)
+            bmesh.ops.bevel(bm, geom=edges, offset=0.0015, segments=3, profile=0.5, affect='EDGES', clamp_overlap=True)
         var = rnd.random()
+        uoff = rnd.random() * 2.0
+        voff = (0.11 if spec['kind'] == 'stone' else rnd.random() * 0.8)
         me_t = bpy.data.meshes.new('tmp'); bm.to_mesh(me_t); bm.free()
         nf0 = len(out.faces); out.from_mesh(me_t); bpy.data.meshes.remove(me_t)
         lay = out.faces.layers.float.get('v8_var') or out.faces.layers.float.new('v8_var')
+        uvl = out.loops.layers.uv.get('UVMap') or out.loops.layers.uv.new('UVMap')
         out.faces.ensure_lookup_table()
-        for f in out.faces[nf0:]: f[lay] = var
-    uvl = out.loops.layers.uv.get('UVMap') or out.loops.layers.uv.new('UVMap')
-    for f in out.faces:
-        nx, ny = f.normal.x, f.normal.y
-        for l in f.loops:
-            co = l.vert.co
-            # length along the board (dominant horizontal axis) x height
-            l[uvl].uv = ((co.x if abs(ny) >= abs(nx) else co.y), co.z)
-    for f in out.faces: f.smooth = False
+        for f in out.faces[nf0:]:
+            f[lay] = var
+            for l in f.loops:
+                co = l.vert.co
+                # length along the board x height (+ distance from the wall on the top), each board on its own patch of veneer
+                along = d.x * co.x + d.y * co.y
+                across = (co.z - z0) + max(0.0, (n.x * co.x + n.y * co.y) - off - GAP_WALL) * (1.0 if abs(f.normal.z) > 0.5 else 0.0)
+                l[uvl].uv = (along + uoff, across + voff)
+    for f in out.faces: f.smooth = True
     me = bpy.data.meshes.new(name); out.to_mesh(me); out.free()
+    try: me.set_sharpness_by_angle(angle=math.radians(40))
+    except Exception: pass
     if material: me.materials.append(material)
     o = bpy.data.objects.new(name, me); bpy.context.scene.collection.objects.link(o)
     o['v8_pkg'] = 'skirting'
     return o
 
 
-def _vary(src, name, value=(0.88, 1.06), hue=0.012, rough=None):
+def _vary(src, name, value=(0.88, 1.06), hue=0.012, rough=None, uv=True):
     """copy of a material whose base colour is varied per board by the face attribute 'v8_var' (value and slight hue),
-    optionally re-tuned in roughness (satin)"""
+    optionally re-tuned in roughness (satin). uv=True maps its textures by the board's own UVs (length x height) instead
+    of object / generated coordinates, which on a vertical board would smear one texel row along the whole run."""
     m = bpy.data.materials.get(name)
     if m: return m
     m = src.copy(); m.name = name
     nt = m.node_tree; p = next((x for x in nt.nodes if x.type == 'BSDF_PRINCIPLED'), None)
     if p is None: return m
+    if uv:
+        for tc in [x for x in nt.nodes if x.type == 'TEX_COORD']:
+            for ln in list(tc.outputs['Object'].links) + list(tc.outputs['Generated'].links):
+                nt.links.new(tc.outputs['UV'], ln.to_socket)
     bc = p.inputs['Base Color']
     at = nt.nodes.new('ShaderNodeAttribute'); at.attribute_type = 'GEOMETRY'; at.attribute_name = 'v8_var'
     hs = nt.nodes.new('ShaderNodeHueSaturation')
@@ -450,7 +620,7 @@ def _timber_material():
     if m: return m
     for nm in ('Master teak', 'Door teak', 'Kitchen teak'):
         src = bpy.data.materials.get(nm)
-        if src: return _vary(src, PKG + ' teak', value=(0.84, 1.0), hue=0.01, rough=(0.38, 0.55))
+        if src: return _vary(src, PKG + ' teak', value=(0.74, 0.86), hue=0.012, rough=(0.36, 0.52))
     m = bpy.data.materials.new(PKG + ' teak'); m.use_nodes = True
     nt = m.node_tree; p = next(n for n in nt.nodes if n.type == 'BSDF_PRINCIPLED')
     p.inputs['Roughness'].default_value = 0.45
@@ -462,10 +632,130 @@ def _timber_material():
     return m
 
 
+def _image_value(mat):
+    """mean sRGB value of the material's diffuse image (sparse sample), or None"""
+    try:
+        im = next(n.image for n in mat.node_tree.nodes if n.type == 'TEX_IMAGE' and n.image and 'diff' in n.image.name.lower())
+        px = im.pixels[:]; ch = im.channels; step = max(1, len(px) // ch // 4000) * ch
+        vals = [max(px[i], px[i + 1], px[i + 2]) for i in range(0, len(px) - ch, step)]
+        lin = sum(vals) / len(vals)
+        return lin ** (1 / 2.2) if lin > 0 else 0.0
+    except Exception:
+        return None
+
+
 def _stone_material(floor_mat):
-    """the room's own floor material with a gentle per-piece variation (honed stone skirting)"""
+    """the room's own floor material cut as an 80 mm skirting tile, gentle per-piece variation. A vertical face gets far
+    less light than the floor, so a dark floor tile (granite / kota) is lifted to read at the floor's value."""
     if floor_mat is None: return None
-    return _vary(floor_mat, PKG + ' ' + floor_mat.name, value=(0.94, 1.03), hue=0.004)
+    v = _image_value(floor_mat)
+    lift = 1.55 if (v is not None and v < 0.35) else 1.0
+    return _vary(floor_mat, PKG + ' ' + floor_mat.name, value=(0.96 * lift, 1.03 * lift), hue=0.004)
+
+
+# ------------------------------------------------------------------------------------------------ entrance door: lining + architrave
+ARCH_W, ARCH_T = 0.070, 0.020
+
+
+def _entrance_doors(R, report):
+    """The main entrance door ('Door * – outside') has its leaf proud of the wall face and no architrave, so a board would
+    run into the leaf. Set the leaf (and its hinges / hardware) back inside the lining, and add a 70 x 20 mm architrave,
+    mitred at the head, on both faces; the skirting then stops square against the architrave foot."""
+    made = []
+    for door in [o for o in bpy.data.objects if o.name.startswith('Door ') and o.name.endswith('– outside') and o.type == 'EMPTY']:
+        kids = list(door.children)
+        lining = next((k for k in kids if k.name.endswith(' lining') and k.type == 'MESH'), None)
+        leaf = next((k for k in kids if k.name.endswith(' leaf') and k.type == 'MESH'), None)
+        if lining is None or leaf is None: continue
+        def bbox(o):
+            b = [o.matrix_world @ Vector(c) for c in o.bound_box]
+            return Vector([min(v[i] for v in b) for i in range(3)]), Vector([max(v[i] for v in b) for i in range(3)])
+        llo, lhi = bbox(lining); flo, fhi = bbox(leaf)
+        ax = 0 if (lhi.x - llo.x) < (lhi.y - llo.y) else 1          # wall-normal axis
+        ua = 1 - ax
+        L0, L1 = llo[ax], lhi[ax]
+        shift = 0.0
+        if flo[ax] < L0 - 1e-4: shift = (L0 - flo[ax]) + 0.004
+        elif fhi[ax] > L1 + 1e-4: shift = (L1 - fhi[ax]) - 0.004
+        if abs(shift) > 1e-5 and abs(shift) < 0.08:
+            movers = [k for k in kids if k is not lining and not k.name.endswith(' threshold')]
+            for k in movers:
+                mw = k.matrix_world.copy(); mw.translation[ax] += shift; k.matrix_world = mw
+            report['moved'].append(dict(group=door.name, objects=sorted(k.name for k in movers), delta_m=[round(shift, 4) if ax == 0 else 0.0, round(shift, 4) if ax == 1 else 0.0],
+                                        why='door leaf set back inside its lining (it stood proud of the wall face)'))
+            log('entrance leaf moved into lining by', round(shift, 4))
+        mat = lining.data.materials[0] if lining.data.materials else None
+        u0, u1, h = llo[ua], lhi[ua], lhi.z
+        for face, sgn in ((L0, -1), (L1, 1)):
+            c = Vector((0.0, 0.0, 0.0)); c[ax] = face + sgn * 0.2; c[ua] = (u0 + u1) / 2
+            rn = _room_at(R, c.x, c.y)
+            # foot of the architrave: the finished floor / landing under that face (ray cast), else the lining's foot
+            zf = R[rn]['z'] if rn else llo.z
+            if not rn:      # outside (no room floor): the highest floor mesh (landing / slab) under both legs
+                o2 = Vector(c); o2[ax] = face + sgn * 0.035
+                zs = []
+                for du in (u0 - 0.035, u1 + 0.035):
+                    o2[ua] = du
+                    z = _floor_z_at(o2.x, o2.y)
+                    if z is not None: zs.append(z)
+                if zs: zf = min(zs)
+            nm = f'{PKG} {rn or "outside"} – entrance architrave'
+            made.append(_build_architrave(nm, ax, face, sgn, u0, u1, h, mat, zf))
+            report['created'].append(made[-1].name)
+    return made
+
+
+_FLOOR_BVH = []
+
+
+def _floor_z_at(x, y):
+    """top of the highest 'Floor*' mesh (rooms, landing, slab) at (x, y) below 0.3 m, or None"""
+    from mathutils.bvhtree import BVHTree
+    if not _FLOOR_BVH:
+        dg = bpy.context.evaluated_depsgraph_get()
+        for o in bpy.data.objects:
+            if o.type == 'MESH' and (o.name == 'Floor' or o.name.startswith('Floor ')) and 'lamp' not in o.name.lower():
+                V, P = _world_mesh(o, dg)
+                if P: _FLOOR_BVH.append(BVHTree.FromPolygons(V, [p for p, _ in P]))
+    best = None
+    for t in _FLOOR_BVH:
+        hit = t.ray_cast(Vector((x, y, 0.3)), Vector((0, 0, -1)), 1.0)
+        if hit[0] is not None and (best is None or hit[0].z > best): best = hit[0].z
+    return best
+
+
+def _build_architrave(name, ax, face, sgn, u0, u1, h, mat, zf=0.0):
+    """three mitred members (two legs, head), each a 20 mm extrusion of its face outline, with 2 mm arrises"""
+    W, T = ARCH_W, ARCH_T
+    zf += LIFT
+    outlines = [[(u0 - W, zf), (u0, zf), (u0, h), (u0 - W, h + W)],                # leg at u0
+                [(u1, zf), (u1 + W, zf), (u1 + W, h + W), (u1, h)],                # leg at u1
+                [(u0, h), (u1, h), (u1 + W, h + W), (u0 - W, h + W)]]              # head
+    out = bmesh.new()
+    for ol in outlines:
+        bm = bmesh.new()
+        def P(u, z, t):
+            v = [0.0, 0.0, z]; v[ax] = face + sgn * (GAP_WALL + t); v[1 - ax] = u
+            return bm.verts.new(v)
+        A = [P(u, z, 0.0) for u, z in ol]; Bv = [P(u, z, T) for u, z in ol]
+        bm.faces.new(A); bm.faces.new(Bv[::-1])
+        for i in range(4):
+            j = (i + 1) % 4; bm.faces.new((A[i], Bv[i], Bv[j], A[j]))
+        bmesh.ops.recalc_face_normals(bm, faces=bm.faces[:])
+        edges = [e for e in bm.edges if not all(abs(v.co[ax] - (face + sgn * GAP_WALL)) < 1e-5 for v in e.verts)
+                 and not all(abs(v.co.z - zf) < 1e-5 for v in e.verts)]
+        bmesh.ops.bevel(bm, geom=edges, offset=0.002, segments=2, profile=0.5, affect='EDGES', clamp_overlap=True)
+        me_t = bpy.data.meshes.new('tmp'); bm.to_mesh(me_t); bm.free(); out.from_mesh(me_t); bpy.data.meshes.remove(me_t)
+    uvl = out.loops.layers.uv.new('UVMap')
+    for f in out.faces:
+        for l in f.loops:
+            co = l.vert.co
+            head = f.calc_center_median().z > h - 0.001
+            l[uvl].uv = (co[1 - ax], co.z) if head else (co.z, co[1 - ax] + co[ax])   # grain along each member
+    me = bpy.data.meshes.new(name); out.to_mesh(me); out.free()
+    if mat: me.materials.append(mat)
+    o = bpy.data.objects.new(name, me); bpy.context.scene.collection.objects.link(o); o['v8_pkg'] = 'skirting'
+    return o
 
 
 # ------------------------------------------------------------------------------------------------ audit #10: existing skirting across doorways
@@ -542,6 +832,21 @@ def _fix_existing_across_doors(report):
         out.free()
 
 
+def _rematerial_thresholds(R, specs, report):
+    """a stand-alone threshold slab between a timber room and a stone room takes the stone room's floor material, so the
+    floor change reads as one stone (not a third, unrelated cream stone)"""
+    for o in bpy.data.objects:
+        if o.type != 'MESH' or not o.name.startswith('Threshold '): continue
+        stone_rooms = [rn for rn in R if rn in o.name and specs.get(rn) is STONE and R[rn]['mat'] is not None]
+        if not stone_rooms: continue
+        fm = R[stone_rooms[0]]['mat']
+        old = [m.name for m in o.data.materials if m]
+        if old == [fm.name]: continue
+        o.data.materials.clear(); o.data.materials.append(fm)
+        report['modified'].append(dict(name=o.name, change='material %s -> %s (floor of %s)' % ('/'.join(old), fm.name, stone_rooms[0])))
+        log('threshold', o.name, '->', fm.name)
+
+
 # ------------------------------------------------------------------------------------------------ main
 def apply(report_path=None):
     report = dict(package=PKG, created=[], removed=[], moved=[], modified=[], skipped_rooms={}, length_m={}, pieces={}, stops={})
@@ -555,7 +860,7 @@ def apply(report_path=None):
     # rooms that already have skirting from earlier mods
     existing = {}
     for o in bpy.data.objects:
-        if o.type == 'MESH' and 'skirting' in o.name.lower() and not o.name.startswith(PKG):
+        if o.type == 'MESH' and any(w in o.name.lower() for w in EXISTING_WORDS) and not o.name.startswith(PKG):
             bb = [o.matrix_world @ Vector(c) for c in o.bound_box]
             cx = sum(v.x for v in bb) / 8; cy = sum(v.y for v in bb) / 8
             rn = _room_at(R, cx, cy)
@@ -563,6 +868,10 @@ def apply(report_path=None):
     for rn, names in existing.items(): report['skipped_rooms'][rn] = 'already has skirting: ' + ', '.join(sorted(names)[:4])
     for rn, r in R.items():
         if r['outdoor']: report['skipped_rooms'][rn] = 'outdoor'
+        elif rn in SKIP_ROOMS or any(w in rn.lower() for w in SKIP_ROOM_WORDS):
+            report['skipped_rooms'][rn] = 'own base detail (nursery sage wainscot) - left to its package'
+    _entrance_doors(R, report)
+    bpy.context.view_layer.update(); dg = bpy.context.evaluated_depsgraph_get()
 
     specs = {}
     for rn in R:
@@ -577,7 +886,7 @@ def apply(report_path=None):
     all_lines = _merge_lines(F, len(ZS))   # every wall line (reveal detection, occlusion)
     lines = [L for L in all_lines if L['room'] and L['room'] not in report['skipped_rooms']]
     _occlude(lines, all_lines)
-    B = _blockers(dg, set())
+    B = _blockers(dg, set(), floor_z=min((r['z'] for r in R.values()), default=0.0))
     hits = {}
     pieces = []
     for L in lines:
@@ -588,18 +897,52 @@ def apply(report_path=None):
         _cut_by_blockers(run, B, spec, hits)
         for a, b in run['segs']:
             if b - a < MIN_RUN_JOINED: continue
-            pieces.append(dict(n=L['n'], d=L['d'], off=L['off'], a=a, b=b, room=rn, z0=run['z0'], T=spec['T'], spec=spec))
-    # joins, reveal removal, short-piece cleanup (iterate until stable)
-    for _ in range(4):
+            pieces.append(dict(n=L['n'], d=L['d'], off=L['off'], a=a, b=b, room=rn, z0=run['z0'], T=spec['T'], spec=spec,
+                               reveal=L.get('reveal', False)))
+    # joins and short-piece cleanup (iterate until stable). Reveals of lining-less openings are kept: the board returns
+    # round the arris (see _returns); lined openings have no reveal face left after the lining cut.
+    def settle(pieces):
+        for _ in range(4):
+            _compute_joins(pieces)
+            drop = set(i for i, pc in enumerate(pieces) if pc['b'] - pc['a'] < MIN_RUN and pc['join'] == [None, None])
+            # a reveal return exists only to turn a room run round the arris: it must mitre with one
+            drop |= set(i for i, pc in enumerate(pieces) if pc.get('reveal') and not any(pc['outer']))
+            if not drop: break
+            pieces = [pc for i, pc in enumerate(pieces) if i not in drop]
         _compute_joins(pieces)
-        drop = set(i for i, pc in enumerate(pieces) if _is_reveal(pc, all_lines))
-        drop |= set(i for i, pc in enumerate(pieces) if pc['b'] - pc['a'] < MIN_RUN and pc['join'] == [None, None])
-        if not drop: break
-        pieces = [pc for i, pc in enumerate(pieces) if i not in drop]
+        return pieces
+    pieces = settle(pieces)
+    _arris_blocks(pieces, all_lines, B)
     _compute_joins(pieces)
+    # loose furniture is moved off the wall, not cut around; anything too deep in the wall becomes a stop.
+    # Stop blocks stand 6 mm prouder and 12 mm taller than the board: their envelope is checked too.
+    env = list(pieces)
+    for pc in pieces:
+        for e in (0, 1):
+            if pc['block'][e]:
+                u = pc['a'] if e == 0 else pc['b']
+                a, b = sorted((u, u - BLOCK_W if e == 0 else u + BLOCK_W))
+                env.append(dict(pc, a=a, b=b, spec=dict(pc['spec'], H=pc['spec']['H'] + 0.012, T=pc['spec']['T'] + 0.006)))
+    far = _push_loose(env, B, report)
+    if far:
+        names = set(b['name'] for b in far)
+        for b in B:
+            if b['name'] in names: b['stop'] = True
+        log('treated as stops (too deep to push):', sorted(names))
+        pieces = [pc for pc in pieces]
+        cut = []
+        for pc in pieces:
+            run = dict(n=pc['n'], d=pc['d'], off=pc['off'], u0=pc['a'], u1=pc['b'], room=pc['room'], z0=pc['z0'], segs=[(pc['a'], pc['b'])])
+            _cut_by_blockers(run, [b for b in B if b['name'] in names], pc['spec'], hits)
+            for a, b in run['segs']:
+                if b - a >= MIN_RUN_JOINED: cut.append(dict(pc, a=a, b=b))
+        pieces = settle(cut)
+        _arris_blocks(pieces, all_lines, B)
+        _compute_joins(pieces)
+    _rematerial_thresholds(R, specs, report)
     report['runs'] = [dict(room=pc['room'], n=[round(pc['n'].x, 3), round(pc['n'].y, 3)], d=[round(pc['d'].x, 3), round(pc['d'].y, 3)],
                               off=round(pc['off'], 4), a=round(pc['a'], 4), b=round(pc['b'], 4),
-                              ends=['outer' if pc['outer'][e] else ('inner' if pc['join'][e] is not None else 'square') for e in (0, 1)])
+                              ends=['outer' if pc['outer'][e] else ('inner' if pc['join'][e] is not None else ('stop block' if pc.get('block', [0, 0])[e] else 'square')) for e in (0, 1)])
                          for pc in pieces]
     # build one object per room
     tim = _timber_material()
