@@ -601,7 +601,7 @@ def _apply(seed=30):
     rep = {'package': PKG, 'removed': [], 'moved': [], 'modified': [], 'created': [], 'warnings': []}
     for o in [o for o in bpy.data.objects if o.name.startswith(PFX)]:
         if o.name in bpy.data.objects: bpy.data.objects.remove(o, do_unlink=True)
-    for n in OLD + [OLD_CEIL, OLD_SCONCE]:
+    for n in OLD + [OLD_CEIL]:          # the passage wall sconce (#89 / Lamp 17) belongs to v8_lighting (helper B): not touched here
         o = bpy.data.objects.get(n)
         if o: _delete_tree(o, rep['removed'])
     for o in list(bpy.data.objects):
@@ -660,7 +660,7 @@ def _apply(seed=30):
         bx(teak, XB + BACK, XU, ya, yb, LEDGE[1], FASCIA, grain='z')
     for b0, b1 in bays:
         bx(teak, XB + BACK, XL - 0.03, b0, b1, 0.500, 0.520, grain='y')                          # linen shelf
-    peacock = mat_paint('peacock petrol eggshell', '#0c4d66')   # true DESIGN petrol   # true DESIGN petrol (#0b4a63-#0d5068); previews use the 3500 K grade   # albedo pushed blue: under 2700 K it renders petrol (hue ~200), not teal
+    peacock = mat_paint('peacock petrol eggshell', '#0c4d66')   # true DESIGN petrol (#0b4a63-#0d5068); previews use the 3500 K grade
     for b0, b1 in lib:
         for zb in shelf_bot:      # one solid 28 mm teak shelf with an eased front edge
             bx(teak, XB + BACK, XU - 0.004, b0 + 0.0015, b1 - 0.0015, zb, zb + SH_T, grain='y', bevel=0.005, seg=3)
@@ -1133,55 +1133,9 @@ def _apply(seed=30):
         e0 = cl.data.energy; cl.data.energy = min(e0, 18.0)
         rep['moved'].append({'name': cl.name, 'from': old, 'to': tuple(round(v, 3) for v in cl.location), 'note': 'into the new semi-flush, 2700 K, energy %.0f -> %.0f W' % (e0, cl.data.energy)})
 
-    # ---- slim antique-brass library arm. Preferred: north wall between the Bed 1 architrave and the arch reserve; if the (wallfix)
-    #      architrave leaves no room there, mirror it onto the SOUTH wall between the unit and the Bed 2 architrave (no ladder there)
-    def _lx(n, dflt):
-        o = _get(n); return ([(o.matrix_world @ Vector(c)).x for c in o.bound_box] if o else dflt)
-    PR = 0.022; sz = 2.02
-    lxN = _lx(LININGS[0], [-4.569, -3.769]); lxS = _lx(LININGS[1], [-4.569, -3.769])
-    east = (max(lxN) + 0.100 + PR, PX1 - OPENING_KEEP - PR - 0.004)
-    westS = (XL + PR + 0.012, min(lxS) - 0.100 - PR)
-    if east[1] >= east[0]: sx_ = (east[0] + east[1]) / 2; arch_ref = max(lxN); side = 'north wall, east of Bed 1 door'; wy = W['N']; sg = -1
-    elif westS[1] >= westS[0]: sx_ = (westS[0] + westS[1]) / 2; arch_ref = min(lxS); side = 'south wall, west of Bed 2 door'; wy = W['S']; sg = 1
-    else: sx_ = (XL + min(lxS)) / 2; arch_ref = min(lxS); side = 'south wall (tight)'; wy = W['S']; sg = 1
-    Mrot = _Rx(-sg * math.pi / 2)            # plate axis points into the room (-y on the north wall, +y on the south wall)
-    Sc = Acc(); shade_in = mat_plain('sconce shade inner', '#f1e4c8', 0.5)
-    Sc.cyl(brass, PR, 0.0, 0.010, M=_T(sx_, wy + sg * 0.0005, sz) @ Mrot, seg=32, bevel=0.003)            # slim back plate
-    Sc.cyl(brass, 0.010, 0.010, 0.030, M=_T(sx_, wy + sg * 0.0005, sz) @ Mrot, seg=16, bevel=0.002)        # knuckle
-    arm_end = Vector((sx_ + (-0.04 if sg < 0 else 0.0), wy + sg * 0.105, sz + 0.03))          # short arm (<= 15 cm projection incl. shade)
-    a0 = Vector((sx_, wy + sg * 0.030, sz)); v = arm_end - a0
-    Sc.cyl(brass, 0.0055, 0, v.length, M=_T(*a0) @ v.to_track_quat('Z', 'Y').to_matrix().to_4x4(), seg=12)
-    Sc.lathe(brass, [(0.0, -0.01), (0.009, -0.008), (0.010, 0.008), (0.0, 0.010)], M=_T(*arm_end) @ Mrot, seg=16)
-    # small shade hanging from the arm tip, tilted toward the passage
-    Ms = _T(arm_end.x, arm_end.y, arm_end.z - 0.012) @ _Rx(math.radians(18 * sg))
-    Sc.cyl(brass, 0.004, -0.03, 0.0, M=Ms, seg=8)
-    Sc.lathe(brass, [(0.012, -0.030), (0.018, -0.034), (0.040, -0.082), (0.043, -0.085)], M=Ms, seg=40, caps=False)
-    Sc.lathe(shade_in, [(0.041, -0.084), (0.038, -0.081), (0.016, -0.0345), (0.011, -0.031)], M=Ms, seg=40, caps=False)
-    Sc.lathe(brass, [(0.0, -0.028), (0.012, -0.030), (0.0, -0.0305)], M=Ms, seg=24)
-    Sc.lathe(bulb, [(0.0, -0.040), (0.009, -0.044), (0.013, -0.056), (0.010, -0.064), (0.0, -0.067)], M=Ms, seg=16)
-    Sc.build(PFX + 'library arm sconce', smooth_angle=50, parent=root)
-    bulbp = Ms @ Vector((0, 0, -0.056)); rep['sconce'] = {'x': round(sx_, 3), 'z': sz, 'side': side, 'plate_to_architrave_m': round(abs(sx_ - arch_ref) - PR, 3)}
-    sl = bpy.data.objects.get(SCONCE_LIGHT)
-    if sl and sl.type == 'LIGHT':
-        old = tuple(round(v, 3) for v in sl.location); sl.parent = None; sl.location = bulbp; _warm(sl, 0.012)
-        rep['moved'].append({'name': sl.name, 'from': old, 'to': tuple(round(v, 3) for v in sl.location), 'note': 'into the new library arm, 2700 K'})
-    else:
-        _light(PFX + 'library arm light', 'POINT', tuple(bulbp), 10.0, size=0.012, parent=root)
-
-    # ---- 100 mm teak skirting on the exposed passage walls: butts the unit's end panels, stops at the architraves and short of the
-    #      0.15 m reserved at the opening (where the arch package takes over); clean returned ends
-    Sk = Acc(); SKH = 0.100; SKT = 0.015
-    prof_sk = [(0.0, 0.0), (0.0, SKT), (-(SKH - 0.012), SKT), (-(SKH - 0.005), SKT - 0.004), (-SKH, SKT - 0.010), (-SKH, 0.0)]   # (-z, y-out-from-wall)
-    for wall, sgn in ((W['N'], -1), (W['S'], 1)):
-        lname = LININGS[0] if sgn < 0 else LININGS[1]; lo = _get(lname)
-        if lo: lx = [(lo.matrix_world @ Vector(c)).x for c in lo.bound_box]; a0_, a1_ = min(lx), max(lx)
-        else: a0_, a1_ = -4.569, -3.769
-        for x0_, x1_ in ((XL + 0.0005, a0_ - 0.002), (a1_ + 0.002, PX1 - OPENING_KEEP)):
-            if x1_ - x0_ < 0.03: continue
-            pts = [(pz, wall + sgn * (0.0005 + py)) for pz, py in prof_sk]
-            Sk.prism(teak, pts, x0_, x1_, grain='z', M=Matrix.Translation((0, 0, 0.0005)) @ _Ry(math.pi / 2), bevel=0.0015)
-            PLACED.append(('skirting', (x0_ + x1_) / 2, wall + sgn * 0.008, 0.0005))
-    Sk.build(PFX + 'passage skirting', smooth_angle=40, parent=root)
+    # ---- the passage wall sconce is owned by v8_lighting (placed after v8_wallfix on the passage wall stub); this package leaves
+    #      'Passage & Linen – Wall sconce #89' and 'Lamp 17' untouched so the two modules never fight
+    rep['sconce'] = 'not handled here (owned by v8_lighting)'
 
     # ---- passage door architraves -> same old teak (object-level slot, leaves untouched)
     teak_obj = mat_teak(obj_coords=True)
