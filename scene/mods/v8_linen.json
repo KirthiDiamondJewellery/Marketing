@@ -119,8 +119,8 @@
  "ladder_lean_deg": 8.0,
  "walkway_m": 1.01,
  "ladder_y": [
-  -0.808,
-  -0.434
+  -0.828,
+  -0.454
  ],
  "sconce": {
   "x": -3.647,
@@ -131,11 +131,11 @@
   "intersections": [],
   "floating": [],
   "supports": {
-   "v8_linen carcass": 89,
-   "v8_linen folded linens": 20,
-   "v8_linen books": 6,
+   "v8_linen carcass": 87,
+   "v8_linen folded linens": 18,
+   "v8_linen books": 7,
    "Floor Passage & Linen": 6
   },
-  "placed_items": 121
+  "placed_items": 118
  }
 }

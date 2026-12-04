@@ -4,7 +4,7 @@ args = sys.argv[sys.argv.index('--')+1:] if '--' in sys.argv else sys.argv[1:]
 blend, outdir = args[0], args[1]; only = args[2].split(',') if len(args) > 2 else None
 spp = int(os.environ.get('SPP', '64'))
 CAMS = {   # name: (position, look-at xy, lens mm, shift_y, shift_x) -- level cameras, verticals straight
- 'a_from_family':   ((-1.75, -0.97, 1.40), (-5.0, -1.13), 24, 0.003, 0.0),
+ 'a_from_family':   ((-2.35, -1.05, 1.45), (-5.0, -1.13), 24, 0.03, 0.0),
  'b_oblique':       ((-3.60, -1.84, 1.50), (-5.25, -0.95), 24, 0.03, 0.0),
  'c_linen_ajar':    ((-3.75, -0.62, 1.40), (-5.00, -1.30), 26, -0.38, 0.0),
  'd_library_up':    ((-3.62, -0.52, 1.55), (-5.20, -1.40), 24, 0.27, 0.0),

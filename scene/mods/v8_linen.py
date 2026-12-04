@@ -132,11 +132,11 @@ def mat_brass():
     tc = N('ShaderNodeTexCoord'); n = N('ShaderNodeTexNoise'); n.inputs['Scale'].default_value = 60.0; n.inputs['Detail'].default_value = 6.0
     L(tc.outputs['Object'], n.inputs['Vector'])
     ao = N('ShaderNodeAmbientOcclusion'); ao.inputs['Distance'].default_value = 0.004; ao.samples = 8
-    r = N('ShaderNodeValToRGB'); r.color_ramp.elements[0].color = (*_srgb('#5e5628'), 1); r.color_ramp.elements[1].color = (*_srgb('#b4ad5a'), 1)   # yellow-shifted albedo: renders antique gold under 2700 K
+    r = N('ShaderNodeValToRGB'); r.color_ramp.elements[0].color = (*_srgb('#6a6440'), 1); r.color_ramp.elements[1].color = (*_srgb('#b8b07a'), 1)   # yellow-shifted albedo: renders antique gold under 2700 K
     r.color_ramp.elements[0].position = 0.55; r.color_ramp.elements[1].position = 0.95
     mm = N('ShaderNodeMath'); mm.operation = 'MULTIPLY_ADD'; mm.inputs[1].default_value = 0.25; L(n.outputs['Fac'], mm.inputs[0]); L(ao.outputs['AO'], mm.inputs[2])
     L(mm.outputs[0], r.inputs[0]); L(r.outputs[0], p.inputs['Base Color'])
-    rr = N('ShaderNodeMapRange'); rr.inputs['To Min'].default_value = 0.30; rr.inputs['To Max'].default_value = 0.45; L(n.outputs['Fac'], rr.inputs['Value']); L(rr.outputs[0], p.inputs['Roughness'])
+    rr = N('ShaderNodeMapRange'); rr.inputs['To Min'].default_value = 0.40; rr.inputs['To Max'].default_value = 0.52; L(n.outputs['Fac'], rr.inputs['Value']); L(rr.outputs[0], p.inputs['Roughness'])
     b = N('ShaderNodeBump'); b.inputs['Strength'].default_value = 0.08; b.inputs['Distance'].default_value = 0.0005; L(n.outputs['Fac'], b.inputs['Height']); L(b.outputs[0], p.inputs['Normal'])
     return m
 
@@ -209,7 +209,7 @@ def bagru_tile(name=PFX + 'bagru tile', N_=256):
     for cx, cy in ((0.27, 0.30), (0.77, 0.80), (0.77, -0.20), (-0.23, 0.80), (1.27, 0.30), (0.27, 1.30), (-0.23, -0.20), (1.27, 1.30)):
         outer = buta(cx, cy, 1.12); inner = buta(cx, cy, 1.0)
         paste(outer & ~inner, '#1f1a17'); paste(inner, '#a8432a')
-        eye = ((xx - cx) ** 2 + (yy - cy - 0.06) ** 2) < 0.04 ** 2; paste(eye, '#d6a31c')
+        eye = ((xx - cx) ** 2 + (yy - cy - 0.05) ** 2) < 0.065 ** 2; paste(eye & inner, '#e0aa1e')
     for cx, cy in ((0.77, 0.30), (0.27, 0.80)):
         for k in range(3):
             a = -math.pi / 2 + (k - 1) * 0.8
@@ -284,20 +284,29 @@ def mat_paint(name, hexc):
     b = N('ShaderNodeBump'); b.inputs['Strength'].default_value = 0.06; b.inputs['Distance'].default_value = 0.001; L(n.outputs['Fac'], b.inputs['Height']); L(b.outputs[0], p.inputs['Normal'])
     return m
 
-def mat_cotton(name, hexc):
-    """plain dyed cotton: solid albedo, fine (~1 mm) weave bump, slight value mottling"""
+def mat_cotton(name, hexc, terry=False):
+    """dyed cotton: waffle/plain weave normal (~1.5 mm) that reads at preview scale, colour streaking along the fold, sheen;
+    terry=True: looped pile (strong fine bump, full roughness)"""
     m, new = _new_mat(PFX + name)
     if not new: return m
     nt = m.node_tree; p = _P(m); L = nt.links.new; N = nt.nodes.new
     tc = N('ShaderNodeTexCoord'); c = _srgb(hexc)
-    n2 = N('ShaderNodeTexNoise'); n2.inputs['Scale'].default_value = 30.0; L(tc.outputs['Object'], n2.inputs['Vector'])
-    mr = N('ShaderNodeMapRange'); mr.inputs['To Min'].default_value = 0.93; mr.inputs['To Max'].default_value = 1.04; L(n2.outputs['Fac'], mr.inputs['Value'])
+    vs = N('ShaderNodeVectorMath'); vs.operation = 'MULTIPLY'; vs.inputs[1].default_value = (4.0, 60.0, 4.0); L(tc.outputs['Object'], vs.inputs[0])
+    n2 = N('ShaderNodeTexNoise'); n2.inputs['Scale'].default_value = 1.0; n2.inputs['Detail'].default_value = 3.0; L(vs.outputs[0], n2.inputs['Vector'])
+    mr = N('ShaderNodeMapRange'); mr.inputs['To Min'].default_value = 0.88; mr.inputs['To Max'].default_value = 1.06; L(n2.outputs['Fac'], mr.inputs['Value'])
     hs = N('ShaderNodeHueSaturation'); hs.inputs['Color'].default_value = (*c, 1); L(mr.outputs[0], hs.inputs['Value']); L(hs.outputs[0], p.inputs['Base Color'])
-    p.inputs['Roughness'].default_value = 0.9
+    p.inputs['Roughness'].default_value = 1.0 if terry else 0.9
     sh = _inp(p, 'Sheen Weight', 'Sheen')
-    if sh: sh.default_value = 0.3
-    n = N('ShaderNodeTexNoise'); n.inputs['Scale'].default_value = 1800.0; n.inputs['Detail'].default_value = 2.0; L(tc.outputs['Object'], n.inputs['Vector'])
-    b = N('ShaderNodeBump'); b.inputs['Strength'].default_value = 0.45; b.inputs['Distance'].default_value = 0.0015; L(n.outputs['Fac'], b.inputs['Height']); L(b.outputs[0], p.inputs['Normal'])
+    if sh: sh.default_value = 0.6 if terry else 0.35
+    if terry:
+        n = N('ShaderNodeTexNoise'); n.inputs['Scale'].default_value = 700.0; n.inputs['Detail'].default_value = 4.0; n.inputs['Roughness'].default_value = 0.8
+        L(tc.outputs['Object'], n.inputs['Vector']); h_ = n.outputs['Fac']; st = 1.0; dist = 0.003
+    else:
+        wa = N('ShaderNodeTexWave'); wb = N('ShaderNodeTexWave')
+        for w_, d_ in ((wa, 'X'), (wb, 'Y')):
+            w_.wave_type = 'BANDS'; w_.bands_direction = d_; w_.inputs['Scale'].default_value = 420.0; w_.inputs['Distortion'].default_value = 0.3; L(tc.outputs['Object'], w_.inputs['Vector'])
+        mu = N('ShaderNodeMath'); mu.operation = 'MULTIPLY'; L(wa.outputs['Fac'], mu.inputs[0]); L(wb.outputs['Fac'], mu.inputs[1]); h_ = mu.outputs[0]; st = 0.7; dist = 0.0015
+    b = N('ShaderNodeBump'); b.inputs['Strength'].default_value = st; b.inputs['Distance'].default_value = dist; L(h_, b.inputs['Height']); L(b.outputs[0], p.inputs['Normal'])
     return m
 
 def mat_stripe(name, a, b, scale=14.0):
@@ -575,7 +584,7 @@ def apply(seed=30):
     rnd = random.Random(seed)
 
     # ---- dimensions
-    BACK = 0.016; ES = 0.040; UPR = 0.025
+    BACK = 0.016; ES = 0.060; UPR = 0.025          # 60 mm end stiles carry the rail's 52 mm wall plates
     DL = 0.560; DU = 0.340
     XL = XB + DL; XU = XB + DU
     PL = 0.100; PLR = 0.050                       # plinth height (level with the 100 mm skirting) / set-back
@@ -615,7 +624,7 @@ def apply(seed=30):
         bx(teak, XB + BACK, XU, ya, yb, LEDGE[1], FASCIA, grain='z')
     for b0, b1 in bays:
         bx(teak, XB + BACK, XL - 0.03, b0, b1, 0.500, 0.520, grain='y')                          # linen shelf
-    peacock = mat_paint('peacock petrol eggshell', '#0c3e88')   # albedo pushed blue: under 2700 K it renders petrol (hue ~200), not teal
+    peacock = mat_paint('peacock petrol eggshell', '#0838a0')   # albedo pushed blue: under 2700 K it renders petrol (hue ~200), not teal
     for b0, b1 in lib:
         for zb in shelf_bot:      # one solid 28 mm teak shelf with an eased front edge
             bx(teak, XB + BACK, XU - 0.004, b0 + 0.0015, b1 - 0.0015, zb, zb + SH_T, grain='y', bevel=0.005, seg=3)
@@ -676,6 +685,12 @@ def apply(seed=30):
         Mw = _T(XL - T, y0d, z0d)
         if i == 1:
             piv = Vector((XL, y0d, 0)); Mw = _T(piv.x, piv.y, 0) @ _Rz(-door_open) @ _T(-piv.x, -piv.y, 0) @ Mw
+        dv = teak.copy(); dv.name = PFX + 'old teak door %s' % 'SMN'[i]
+        for nd in dv.node_tree.nodes:
+            if nd.type == 'HUE_SAT': nd.inputs['Hue'].default_value += (-0.008, 0.008)[i % 2]; nd.inputs['Saturation'].default_value *= (0.96, 1.04)[i % 2]
+            if nd.type == 'VECTOR_MATH' and nd.operation == 'MULTIPLY': nd.inputs[1].default_value[1] *= (0.82, 1.21)[i % 2]
+        for k_, mm_ in enumerate(Dd.mats):
+            if mm_ == teak: Dd.mats[k_] = dv
         o = Dd.build(PFX + 'door %s' % 'SMN'[i], smooth_angle=35, parent=root); o.matrix_world = Mw
         H = Acc()
         for hz in (0.08, h - 0.14):
@@ -691,10 +706,11 @@ def apply(seed=30):
         pucks.append(_light(PFX + 'cupboard puck %s' % tag, 'POINT', (XB + 0.30, yy, zt_ - 0.014), 0.45, size=0.02, parent=root))
     Pk.build(PFX + 'cupboard pucks', smooth_angle=50, parent=root)
     def terry(name, hexc): return mat_cotton(name, hexc)
+    terry_sand = mat_cotton('terry towel sand', '#d2bc93', terry=True); terry_white = mat_cotton('terry towel white', '#efe9de', terry=True)
     white = terry('linen white', '#f1ece2'); cream = terry('linen cream', '#e6dac0')
     indigo = mat_cotton('cotton indigo', '#3a5aa0')
     saffron = mat_cotton('cotton saffron', '#d6a31c')
-    bagru = mat_image('bagru hand-block print', bagru_tile(), scale=1.0 / 0.080); bagru_edge = mat_image('bagru border', bagru_border(), scale=1.0 / 0.040)
+    bagru = mat_image('bagru hand-block print', bagru_tile(), scale=1.0 / 0.046); bagru_edge = mat_image('bagru border', bagru_border(), scale=1.0 / 0.040)
     saffron_rib = mat_plain('ribbon saffron cotton', '#d6a31c', 0.6, bump=0.15, bump_scale=1800)
     rust = mat_cotton('cotton rust', '#a4502e')
     sand = mat_cotton('cotton sand', '#d2bc93')
@@ -704,23 +720,30 @@ def apply(seed=30):
     def stack(sy0, sy1, zbase, mats, xc=XB + 0.30, tie=False, tmin=0.015, tmax=0.035, depth=0.33, tie_mat=None, fan=0.0, edge=None):
         """folded cloth stack: tight 3-5 mm fold radius facing out, 1-2 mm sag, per-layer offsets 3-8 mm and 1-2 deg rotation;
         fan > 0 pushes each higher layer that much further forward; tie='band' adds one loose cotton band over the top and down front/back"""
-        z = zbase + 0.0005; w = sy1 - sy0 - 0.010; fronts, backs = [], []
+        z = zbase + (0.0022 if tie else 0.0005); w = sy1 - sy0 - 0.010; fronts, backs = [], []
         for k, m in enumerate(mats):
             t = rnd.uniform(tmin, tmax); dy = rnd.uniform(-0.008, 0.008); dx = rnd.choice([-1, 1]) * rnd.uniform(0.004, 0.010) + fan * k
             if fan and k == len(mats) - 1: dx += 0.018                     # top napkin fanned forward so the border shows
             wk = w * rnd.uniform(0.92, 1.0); dk = depth * rnd.uniform(0.93, 1.0); rz = math.radians(rnd.choice([-1, 1]) * rnd.uniform(1.2, 2.8))
             cx, cy = xc + dx, (sy0 + sy1) / 2 + dy
-            sag = 0.0 if (tie and k == len(mats) - 1) else rnd.uniform(0.001, 0.002)
-            Ln.fold(m, wk, dk, t, M=_T(cx, cy, z) @ _Rz(rz), sag=sag, m_edge=edge)
+            sag = 0.0 if (tie and k == len(mats) - 1) else rnd.uniform(0.0015, 0.003)
+            nl = 3 if t > 0.024 else 2; zz_ = 0.0; comp = 1.0 - 0.12 * (1 - k / max(1, len(mats) - 1))     # lower items compressed
+            for j in range(nl):          # each folded item shows its 2-3 cloth layers, each with its own fold, offset and sag
+                tj = t * comp / nl; off_ = rnd.uniform(-0.003, 0.003) - 0.002 * j
+                Ln.fold(m, wk - 0.002 * j, dk - 0.004 * j, tj, M=_T(cx + off_, cy + rnd.uniform(-0.002, 0.002), z + zz_) @ _Rz(rz + math.radians(rnd.uniform(-0.6, 0.6))),
+                        sag=(sag if j == nl - 1 else sag * 0.5), m_edge=edge)
+                zz_ += tj + 0.0002
+            t = zz_
             PLACED.append(('linen', cx - dk * 0.3, cy, z)); z += t + 0.0006
             fronts.append(cx + dk / 2 + abs(math.sin(rz)) * wk / 2); backs.append(cx - dk / 2 - abs(math.sin(rz)) * wk / 2)
-        if tie:   # one loose saffron cotton band: over the top, down the front and the back, slightly askew
-            cy = (sy0 + sy1) / 2 + 0.02; zt_ = z - 0.0006; xf, xb_ = max(fronts) + 0.004, min(backs) - 0.004
-            cxm = (xf + xb_) / 2; Mb = _T(cxm, cy, 0) @ _Rz(math.radians(4)) @ _T(-cxm, -cy, 0)
+        if tie:   # one saffron cotton band as a closed loop, tight to the stack (top, front, bottom, back), slightly askew
+            cy = (sy0 + sy1) / 2 + 0.02; zt_ = z - 0.0006; xf, xb_ = max(fronts) + 0.0012, min(backs) - 0.0012; tb = 0.0012
+            cxm = (xf + xb_) / 2; Mb = _T(cxm, cy, 0) @ _Rz(math.radians(3)) @ _T(-cxm, -cy, 0)
             tm = tie_mat or ribbon
-            Ln.box(tm, xb_, xf, cy - 0.011, cy + 0.011, zt_ + 0.0004, zt_ + 0.0028, grain='x', M=Mb, bevel=0.0006)
-            Ln.box(tm, xf - 0.0025, xf, cy - 0.011, cy + 0.011, zbase + 0.006, zt_ + 0.0028, grain='z', M=Mb, bevel=0.0006)
-            Ln.box(tm, xb_, xb_ + 0.0025, cy - 0.011, cy + 0.011, zbase + 0.006, zt_ + 0.0028, grain='z', M=Mb, bevel=0.0006)
+            Ln.box(tm, xb_ - tb, xf + tb, cy - 0.010, cy + 0.010, zt_ + 0.0002, zt_ + 0.0002 + tb, grain='x', M=Mb, bevel=0.0004)
+            Ln.box(tm, xb_ - tb, xf + tb, cy - 0.010, cy + 0.010, zbase + 0.0004, zbase + 0.0004 + tb, grain='x', M=Mb, bevel=0.0004)
+            Ln.box(tm, xf, xf + tb, cy - 0.010, cy + 0.010, zbase + 0.0004, zt_ + 0.0002 + tb, grain='z', M=Mb, bevel=0.0004)
+            Ln.box(tm, xb_ - tb, xb_, cy - 0.010, cy + 0.010, zbase + 0.0004, zt_ + 0.0002 + tb, grain='z', M=Mb, bevel=0.0004)
         return z
     sw = 0.205
     # bay M (behind the ajar door): sand-stripe + white towels below; ribbon-tied cream/white set + indigo set above
@@ -739,7 +762,7 @@ def apply(seed=30):
         yc = bx0 + wt + rr + 0.0005 + k * (2 * rr + 0.001)
         Ln.cyl([white, sand, cream][k], rr, -0.15, 0.15, M=_T(bcx, yc, z0b + wt + rr + 0.0005) @ _Ry(math.pi / 2), seg=20, bevel=0.01, grain='x')
         PLACED.append(('rolled towel', bcx, yc, z0b + wt + 0.0005))
-    stack(b0 + 0.012, b0 + 0.012 + sw, BOT[1], [sand, white, sand, cream, sand, white, sand, cream], tmin=0.018, tmax=0.035, fan=0.003)
+    stack(b0 + 0.012, b0 + 0.012 + sw, BOT[1], [terry_sand, terry_white, terry_sand, terry_sand, terry_white, terry_sand], tmin=0.028, tmax=0.040, fan=0.003)
     stack(b1 - 0.014 - 0.20, b1 - 0.014, 0.520, [bagru] * 5, tie=True, tmin=0.012, tmax=0.016, depth=0.22, xc=XB + 0.40, tie_mat=saffron_rib,
           fan=0.0015, edge=bagru_edge)
     stack(b0 + 0.012, b0 + 0.012 + sw, 0.520, [saffron, rust, cream, saffron, rust, saffron, cream], tmin=0.018, tmax=0.035)
@@ -928,7 +951,8 @@ def apply(seed=30):
                 if y + t > lim: break
                 pb = push + gpush + (rnd.uniform(0.008, 0.020) if rnd.random() < 0.45 else rnd.uniform(0.0, 0.004))
                 d = 0.11 if paper else min(DU - BACK - 0.035 - pb, 0.115 + (h - 0.18) * 0.55 + rnd.uniform(-0.015, 0.035))
-                m_ = rnd.choice(cpal) if (cpal and rnd.random() < 0.65) else pick_cover(); LBL['cluster'] = bool(cpal)
+                use_c = bool(cpal) and rnd.random() < 0.6 and LBL.get('crun', 0) < 3
+                m_ = rnd.choice(cpal) if use_c else pick_cover(); LBL['cluster'] = use_c; LBL['crun'] = LBL.get('crun', 0) + 1 if use_c else 0
                 book(y, zb, t, h, d, m_, front - pb, paper=paper); state['last'] = (y, t, h); y += t + rnd.uniform(0.0003, 0.0015)
         def lean():
             nonlocal y
@@ -992,7 +1016,7 @@ def apply(seed=30):
         for p_, q_ in zip(pts[:-1], pts[1:]):
             v_ = q_ - p_; Rl.cyl(brass, RR, -0.0006, v_.length + 0.0006, M=_T(*p_) @ v_.to_track_quat('Z', 'Y').to_matrix().to_4x4(), seg=24)
         Rl.cyl(brass, RR, -cxb, -(XU + 0.008), M=_T(0, yy, RZ) @ _Ry(-math.pi / 2), seg=24)
-        Rl.cyl(brass, 0.0195, -(XU + 0.009), -(XU + 0.0005), M=_T(0, yy, RZ) @ _Ry(-math.pi / 2), seg=32, bevel=0.002)   # 39 mm plate: the end stile is 40 mm wide
+        Rl.cyl(brass, 0.026, -(XU + 0.009), -(XU + 0.0005), M=_T(0, yy, RZ) @ _Ry(-math.pi / 2), seg=32, bevel=0.002)   # 52 mm round wall plate
     for yy in [(u0 + u1) / 2 for u0, u1 in uprights]:
         Rl.cyl(brass, 0.006, -RX, -(XU + 0.004), M=_T(0, yy, RZ) @ _Ry(-math.pi / 2), seg=12)
         Rl.cyl(brass, 0.016, -(XU + 0.0085), -(XU + 0.0005), M=_T(0, yy, RZ) @ _Ry(-math.pi / 2), seg=20, bevel=0.002)
