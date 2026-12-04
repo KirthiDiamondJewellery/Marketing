@@ -24,5 +24,18 @@
   "wb": 3500.0,
   "spp": 48,
   "seconds": 431.0
+ },
+ "03_bathroom_3.jpg": {
+  "room": "Bathroom 3",
+  "cam": [
+   5.821,
+   2.455,
+   1.5
+  ],
+  "yaw_deg": -112.7,
+  "lens": 16.0,
+  "wb": 3500.0,
+  "spp": 48,
+  "seconds": 661.0
  }
 }
