@@ -269,6 +269,10 @@
    "unit": "Bedroom 2 \u2013 Wardrobe #98"
   },
   {
+   "name": "v8_fullheight Bedroom 2 \u2013 Wardrobe #98 mid rail",
+   "unit": "Bedroom 2 \u2013 Wardrobe #98"
+  },
+  {
    "name": "v8_fullheight Bedroom 2 \u2013 Wardrobe #98 waist bead",
    "unit": "Bedroom 2 \u2013 Wardrobe #98"
   },
@@ -930,6 +934,10 @@
   },
   {
    "name": "v8_fullheight Bedroom 3 \u2013 Wardrobe #143 door leaf3 panel",
+   "unit": "Bedroom 3 \u2013 Wardrobe #143"
+  },
+  {
+   "name": "v8_fullheight Bedroom 3 \u2013 Wardrobe #143 mid rail",
    "unit": "Bedroom 3 \u2013 Wardrobe #143"
   },
   {
@@ -1829,6 +1837,7 @@
     "v8_fullheight Bedroom 2 \u2013 Wardrobe #98 door leaf3 rail B",
     "v8_fullheight Bedroom 2 \u2013 Wardrobe #98 door leaf3 panel",
     "v8_fullheight Bedroom 2 \u2013 Wardrobe #98 door leaf3 field",
+    "v8_fullheight Bedroom 2 \u2013 Wardrobe #98 mid rail",
     "v8_fullheight Bedroom 2 \u2013 Wardrobe #98 waist bead",
     "v8_fullheight Bedroom 2 \u2013 Wardrobe #98 loft carcass",
     "v8_fullheight Bedroom 2 \u2013 Wardrobe #98 loft leaf0 stile L",
@@ -2092,6 +2101,7 @@
     "v8_fullheight Bedroom 3 \u2013 Wardrobe #143 door leaf3 rail T",
     "v8_fullheight Bedroom 3 \u2013 Wardrobe #143 door leaf3 rail B",
     "v8_fullheight Bedroom 3 \u2013 Wardrobe #143 door leaf3 panel",
+    "v8_fullheight Bedroom 3 \u2013 Wardrobe #143 mid rail",
     "v8_fullheight Bedroom 3 \u2013 Wardrobe #143 waist bead",
     "v8_fullheight Bedroom 3 \u2013 Wardrobe #143 loft carcass",
     "v8_fullheight Bedroom 3 \u2013 Wardrobe #143 loft leaf0 stile L",

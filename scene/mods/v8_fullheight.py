@@ -64,11 +64,15 @@ def _math(N, L, op, a, b=None):
     return n.outputs[0]
 
 
-def _board_coords(N, L, jitter=(13.1, 7.7, 5.3)):
-    """object coords rotated by the object's 'v8_grain_rot' (about local Y = the front normal), plus a per-object offset"""
+def _board_coords(N, L, jitter=(13.1, 7.7, 5.3), base=0.0, wobble=0.0):
+    """object coords rotated by the object's 'v8_grain_rot' + base (+- wobble per board, about local Y = the front normal), plus a
+    per-object offset"""
     tc = N('ShaderNodeTexCoord'); oi = N('ShaderNodeObjectInfo')
     at = N('ShaderNodeAttribute'); at.attribute_type = 'OBJECT'; at.attribute_name = 'v8_grain_rot'
-    vr = N('ShaderNodeVectorRotate'); vr.rotation_type = 'Y_AXIS'; L(tc.outputs['Object'], vr.inputs['Vector']); L(at.outputs['Fac'], vr.inputs['Angle'])
+    vr = N('ShaderNodeVectorRotate'); vr.rotation_type = 'Y_AXIS'; L(tc.outputs['Object'], vr.inputs['Vector'])
+    ang = _math(N, L, 'ADD', at.outputs['Fac'], base)
+    if wobble: ang = _math(N, L, 'ADD', ang, _math(N, L, 'MULTIPLY', _math(N, L, 'SUBTRACT', _math(N, L, 'FRACT', _math(N, L, 'MULTIPLY', oi.outputs['Random'], 7.13)), 0.5), 2 * wobble))
+    L(ang, vr.inputs['Angle'])
     cr = N('ShaderNodeCombineXYZ')
     for i in range(3): L(oi.outputs['Random'], cr.inputs[i])
     off = N('ShaderNodeVectorMath'); off.operation = 'MULTIPLY'; off.inputs[1].default_value = jitter; L(cr.outputs[0], off.inputs[0])
@@ -152,7 +156,11 @@ def teak():
     if 'diff' not in imgs: return _teak_procedural(n)
     m = bpy.data.materials.new(n); nt, N, L = _nodes(m)
     out = N('ShaderNodeOutputMaterial'); bs = N('ShaderNodeBsdfPrincipled'); L(bs.outputs[0], out.inputs[0])
-    p, rnd = _board_coords(N, L, jitter=(3.1, 2.3, 4.7))
+    # the veneer image's grain runs along its U: turn it 90 deg so it runs up stiles / panels and lengthwise on rails / crown
+    # (rails carry v8_grain_rot = 90 deg), +-2 deg per board, and stretch 2.5x along the grain so the flat-sawn cathedral figure
+    # reads as straight quarter-sawn streaks
+    p0, rnd = _board_coords(N, L, jitter=(3.1, 2.3, 4.7), base=ROT90, wobble=math.radians(2.0))
+    mp = N('ShaderNodeMapping'); mp.inputs['Scale'].default_value = (0.4, 1.0, 1.0); L(p0, mp.inputs['Vector']); p = mp.outputs['Vector']
     def tex(img, cs):
         t = N('ShaderNodeTexImage'); t.image = img; t.projection = 'BOX'; t.projection_blend = 0.15
         L(p, t.inputs['Vector']); return t
@@ -172,7 +180,7 @@ def teak():
     except Exception: pass
     if 'rough' in imgs:
         rt = tex(imgs['rough'], 'Non-Color')
-        L(_math(N, L, 'ADD', _math(N, L, 'MULTIPLY', rt.outputs['Color'], 0.15), 0.45), bs.inputs['Roughness'])
+        L(_math(N, L, 'ADD', _math(N, L, 'MULTIPLY', rt.outputs['Color'], 0.10), 0.45), bs.inputs['Roughness'])
     else: bs.inputs['Roughness'].default_value = 0.52
     if 'nor' in imgs:
         nm_ = tex(imgs['nor'], 'Non-Color'); nmap = N('ShaderNodeNormalMap'); nmap.inputs['Strength'].default_value = 0.6
@@ -180,7 +188,7 @@ def teak():
     return m
 
 
-def darker(m, k=0.45):
+def darker(m, k=0.28):
     """copy of material m with its base colour multiplied by k (scribe fillets: a readable shadow line at the ceiling)"""
     n = m.name + ' (fillet)'; d = bpy.data.materials.get(n)
     if d: return d
@@ -658,6 +666,10 @@ def build_almirah(u, sc, dg, log, removed, modified):
     for tier, ls in (('lower', drawers), ('door', doors)):
         for k, l in enumerate(ls):
             info[(tier, k)] = leaf(B, f'{tier} leaf{k}', l['x0'], l['x1'], l['z0'], l['z1'], l['yf'], l['yb'], style, wood)
+    if drawers:                                                         # mid rail closing the slot between the lower and door tiers
+        mz0, mz1 = max(l['z1'] for l in drawers) + 0.0015, min(l['z0'] for l in doors) - 0.0015
+        if mz1 - mz0 > 0.004:
+            B.box('mid rail', (xl, xh), (yf + 0.002, doors[0]['yb']), (mz0, mz1), wood, bevel=0.0015, rot=ROT90)
     # 3. waist bead at the loft line, loft carcass, loft leaves on the same lines as the doors below
     bpL = min(0.012 + (SPF if sideL else 0), cap['L']); bpR = min(0.012 + (SPF if sideR else 0), cap['R'])
     B.box('waist bead', (xL - (bpL if exL else 0), xR + (bpR if exR else 0)), (yf - 0.012, yb), (ct + 0.0005, ct + bead_h), wood, bevel=0.011, segments=4, rot=ROT90)
@@ -701,7 +713,7 @@ def build_almirah(u, sc, dg, log, removed, modified):
             B.box(f'end {side} {tier} rail B', X(0.0005, SP), (ya + w_ - 0.001, yb2 - w_ + 0.001), (za, za + tr_ + 0.015), wood, bevel=0.0025, segments=2)
             B.box(f'end {side} {tier} panel', X(0.0005, 0.004), (ya + w_ - 0.006, yb2 - w_ + 0.006), (za + tr_ + 0.009, zb - tr_ + 0.006), wood, bevel=0.0015)
             if style == 'fielded':
-                B.box(f'end {side} {tier} field', X(0.003, 0.018), (ya + w_ + 0.018, yb2 - w_ - 0.018), (za + tr_ + 0.03, zb - tr_ - 0.016), wood, bevel=0.0145, segments=1)
+                B.box(f'end {side} {tier} field', X(0.003, 0.0095), (ya + w_ + 0.022, yb2 - w_ - 0.022), (za + tr_ + 0.03, zb - tr_ - 0.016), wood, bevel=0.0065, segments=1)
     # 4. crown at the ceiling (Bed 2: frieze + carved dentils, bed mould, cornice; Bed 3: plain frieze + stepped cavetto), returns on free
     #    ends only, then a darker scribe fillet set 9 mm back from the nose: a 4 mm shadow reveal reads along the ceiling
     z = top - crown_h; ps_last = pf_last = 0
@@ -712,7 +724,7 @@ def build_almirah(u, sc, dg, log, removed, modified):
         if nm == 'frieze' and style == 'fielded':
             n = int((xh - xl - 0.04) / 0.05); x0 = (xl + xh) / 2 - (n - 1) * 0.025
             for i in range(n):
-                B.box(f'crown dentil{i}', (x0 + i * 0.05 - 0.011, x0 + i * 0.05 + 0.011), (yf - 0.011, yf - 0.0003), (z + 0.010, z + 0.033), wood, bevel=0.002)
+                B.box(f'crown dentil{i}', (x0 + i * 0.05 - 0.009, x0 + i * 0.05 + 0.009), (yf - 0.012, yf - 0.0003), (z + 0.006, z + 0.036), wood, bevel=0.001, segments=1)
         z += hh; ps_last, pf_last = (ps2 if (sideL or sideR) else ps), pf
     fl = max(0.0, ps_last - 0.010)
     B.box('crown scribe fillet', (xL - (min(fl, cap['L']) if exL else 0), xR + (min(fl, cap['R']) if exR else 0)), (yf - (pf_last - 0.010), yb), (z - 0.010, top),
