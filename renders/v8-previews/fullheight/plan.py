@@ -6,7 +6,7 @@ src, out = sys.argv[1], sys.argv[2]
 bpy.ops.wm.open_mainfile(filepath=src); sc = bpy.context.scene; dg = bpy.context.evaluated_depsgraph_get()
 sc.render.engine = 'CYCLES'; sc.cycles.device = 'CPU'; sc.cycles.samples = int(os.environ.get('SPP', '48')); sc.cycles.use_denoising = True
 sc.render.resolution_x, sc.render.resolution_y = 1280, 800; sc.render.image_settings.file_format = 'JPEG'; sc.view_settings.exposure = 0.3
-sc.view_settings.use_white_balance = True; sc.view_settings.white_balance_temperature = 3500   # global grade
+sc.view_settings.use_white_balance = True; sc.view_settings.white_balance_temperature = 5000   # daylight-lit plan view
 cd = bpy.data.cameras.new('plan'); cd.type = 'ORTHO'; cd.ortho_scale = 3.3; cd.clip_start = 0.01; cd.clip_end = 5
 co = bpy.data.objects.new('plan', cd); sc.collection.objects.link(co); co.location = (-7.13, 6.12, 2.86); co.rotation_euler = (0, 0, math.radians(90)); sc.camera = co
 ld = bpy.data.lights.new('plan fill', 'AREA'); ld.size = 1.6; ld.energy = 60; ld.color = (1.0, 0.655, 0.385)
