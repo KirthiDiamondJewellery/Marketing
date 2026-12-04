@@ -657,11 +657,11 @@ def build_balustrade():
         a, b = Vector((*a, 0)), Vector((*b, 0)); d = b - a; L = d.length; t = d.normalized(); ang = math.degrees(math.atan2(t.y, t.x))
         npan = max(1, math.ceil(L / 1.45)); pw = L / npan
         for k in range(npan + 1):
-            p = a + t * (pw * k); parts.append(box(f'Balustrade post {i}.{k}', (0.04, 0.04, RAIL_H - UPSTAND - 0.042), (p.x, p.y, (UPSTAND + RAIL_H - 0.04) / 2 + 0.001), steel, bevel=0.004))
+            p = a + t * (pw * k); pz0, pz1 = UPSTAND + 0.0415, RAIL_H - 0.0655; parts.append(box(f'Balustrade post {i}.{k}', (0.04, 0.04, pz1 - pz0), (p.x, p.y, (pz0 + pz1) / 2), steel, bevel=0.004))   # on the shoe, under the rail channel
         for k in range(npan):
-            p = a + t * (pw * (k + 0.5)); g = box(f'Balustrade glass {i}.{k}', (pw - 0.06, 0.012, RAIL_H - UPSTAND - 0.10), (0, 0, 0), glass, bevel=0.002)
-            g.location = (p.x, p.y, UPSTAND + 0.04 + (RAIL_H - UPSTAND - 0.10) / 2); g.rotation_euler = (0, 0, math.radians(ang)); parts.append(g)
-        sh = box(f'Balustrade shoe {i}', (L + 0.02, 0.05, 0.04), (0, 0, 0), steel, bevel=0.004); sh.location = ((a + b) / 2 + Vector((0, 0, UPSTAND + 0.02))); sh.rotation_euler = (0, 0, math.radians(ang)); parts.append(sh)
+            p = a + t * (pw * (k + 0.5)); gz0, gz1 = UPSTAND + 0.0415, RAIL_H - 0.0655; g = box(f'Balustrade glass {i}.{k}', (pw - 0.06, 0.012, gz1 - gz0), (0, 0, 0), glass, bevel=0.002)   # between shoe and rail channel
+            g.location = (p.x, p.y, (gz0 + gz1) / 2); g.rotation_euler = (0, 0, math.radians(ang)); parts.append(g)
+        sh = box(f'Balustrade shoe {i}', (L + 0.02, 0.05, 0.04), (0, 0, 0), steel, bevel=0.004); sh.location = ((a + b) / 2 + Vector((0, 0, UPSTAND + 0.0205))); sh.rotation_euler = (0, 0, math.radians(ang)); parts.append(sh)
         hr = box(f'Balustrade teak handrail {i}', (L + 0.05, 0.05, 0.04), (0, 0, 0), teak, bevel=0.008); hr.location = ((a + b) / 2 + Vector((0, 0, RAIL_H - 0.02))); hr.rotation_euler = (0, 0, math.radians(ang)); parts.append(hr)
         cap = box(f'Balustrade rail channel {i}', (L + 0.02, 0.026, 0.024), (0, 0, 0), steel, bevel=0.003); cap.location = ((a + b) / 2 + Vector((0, 0, RAIL_H - 0.052))); cap.rotation_euler = (0, 0, math.radians(ang)); parts.append(cap)
     for p_ in parts: p_.name = PFX + p_.name
