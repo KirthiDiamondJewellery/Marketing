@@ -198,6 +198,89 @@
    }
   },
   {
+   "id": "dining",
+   "name": "Dining",
+   "glb": "room_dining.glb",
+   "bbox": [
+    -3.575,
+    -0.016,
+    -4.02,
+    1.036,
+    3.02,
+    0.433
+   ],
+   "tris": 70100,
+   "bytes": 2860692,
+   "kinds": {
+    "beam": 1692,
+    "ceiling": 1441,
+    "floor": 110,
+    "furn": 66358,
+    "glass": 92,
+    "wall": 407
+   },
+   "atlases": {
+    "arch": 768,
+    "furn": 2048,
+    "metal": 512
+   }
+  },
+  {
+   "id": "family_lounge",
+   "name": "Family Lounge",
+   "glb": "room_family_lounge.glb",
+   "bbox": [
+    -3.546,
+    -0.0,
+    0.383,
+    1.121,
+    3.02,
+    5.433
+   ],
+   "tris": 82814,
+   "bytes": 2785736,
+   "kinds": {
+    "ceiling": 12124,
+    "floor": 2,
+    "furn": 61408,
+    "glass": 352,
+    "sheer": 8135,
+    "wall": 793
+   },
+   "atlases": {
+    "arch": 768,
+    "furn": 1536,
+    "metal": 512
+   }
+  },
+  {
+   "id": "foyer",
+   "name": "Foyer",
+   "glb": "room_foyer.glb",
+   "bbox": [
+    1.03,
+    -0.016,
+    -5.728,
+    3.617,
+    3.02,
+    -3.873
+   ],
+   "tris": 43421,
+   "bytes": 1603856,
+   "kinds": {
+    "ceiling": 1372,
+    "floor": 110,
+    "furn": 27020,
+    "glass": 94,
+    "wall": 14825
+   },
+   "atlases": {
+    "arch": 512,
+    "furn": 1280,
+    "metal": 512
+   }
+  },
+  {
    "id": "kitchen",
    "name": "Kitchen",
    "glb": "room_kitchen.glb",
@@ -209,20 +292,20 @@
     3.02,
     -3.831
    ],
-   "tris": 54704,
-   "bytes": 1317392,
+   "tris": 57514,
+   "bytes": 1656480,
    "kinds": {
     "beam": 564,
-    "ceiling": 5492,
+    "ceiling": 5548,
     "floor": 110,
-    "furn": 47861,
+    "furn": 50611,
     "glass": 4,
-    "wall": 673
+    "wall": 677
    },
    "atlases": {
-    "arch": 512,
-    "furn": 1024,
-    "metal": 256
+    "arch": 768,
+    "furn": 1536,
+    "metal": 512
    }
   },
   {
@@ -237,19 +320,309 @@
     3.02,
     0.668
    ],
-   "tris": 78808,
-   "bytes": 2081508,
+   "tris": 81089,
+   "bytes": 2038492,
    "kinds": {
-    "ceiling": 9888,
+    "ceiling": 10115,
     "floor": 2,
-    "furn": 59151,
+    "furn": 61180,
     "glass": 428,
     "sheer": 8484,
-    "wall": 855
+    "wall": 880
    },
    "atlases": {
-    "arch": 256,
+    "arch": 512,
     "furn": 1024,
+    "metal": 512
+   }
+  },
+  {
+   "id": "maids_bathroom",
+   "name": "Maid's Bathroom",
+   "glb": "room_maids_bathroom.glb",
+   "bbox": [
+    -5.125,
+    -0.016,
+    -9.269,
+    -3.763,
+    3.02,
+    -7.496
+   ],
+   "tris": 13414,
+   "bytes": 411816,
+   "kinds": {
+    "ceiling": 228,
+    "floor": 110,
+    "furn": 10490,
+    "glass": 1792,
+    "wall": 794
+   },
+   "atlases": {
+    "arch": 512,
+    "furn": 512,
+    "metal": 512
+   }
+  },
+  {
+   "id": "maids_room",
+   "name": "Maid's Room",
+   "glb": "room_maids_room.glb",
+   "bbox": [
+    -7.892,
+    -0.0,
+    -9.123,
+    -5.111,
+    3.02,
+    -7.46
+   ],
+   "tris": 23043,
+   "bytes": 603976,
+   "kinds": {
+    "ceiling": 283,
+    "floor": 2,
+    "furn": 19602,
+    "wall": 3156
+   },
+   "atlases": {
+    "arch": 512,
+    "furn": 768,
+    "metal": 512
+   }
+  },
+  {
+   "id": "master_balcony",
+   "name": "master_balcony",
+   "glb": "room_master_balcony.glb",
+   "bbox": [
+    1.231,
+    -0.035,
+    6.901,
+    2.473,
+    1.11,
+    9.285
+   ],
+   "tris": 13754,
+   "bytes": 514592,
+   "kinds": {
+    "glass": 32,
+    "outdoor": 13722
+   },
+   "atlases": {
+    "furn": 512,
+    "metal": 512
+   }
+  },
+  {
+   "id": "master_bathroom",
+   "name": "Master Bathroom",
+   "glb": "room_master_bathroom.glb",
+   "bbox": [
+    -7.893,
+    0.0,
+    5.46,
+    -4.98,
+    2.903,
+    7.934
+   ],
+   "tris": 22004,
+   "bytes": 611328,
+   "kinds": {
+    "ceiling": 1516,
+    "floor": 2,
+    "furn": 11937,
+    "glass": 2516,
+    "wall": 6033
+   },
+   "atlases": {
+    "arch": 512,
+    "furn": 768,
+    "metal": 512
+   }
+  },
+  {
+   "id": "master_bedroom",
+   "name": "Master Bedroom",
+   "glb": "room_master_bedroom.glb",
+   "bbox": [
+    -5.025,
+    -0.034,
+    0.031,
+    1.257,
+    2.903,
+    9.34
+   ],
+   "tris": 157405,
+   "bytes": 6044448,
+   "kinds": {
+    "beam": 376,
+    "ceiling": 8949,
+    "floor": 326,
+    "furn": 133976,
+    "glass": 10,
+    "sheer": 8207,
+    "wall": 5561
+   },
+   "atlases": {
+    "arch": 768,
+    "furn": 3328,
+    "metal": 1024
+   }
+  },
+  {
+   "id": "passage_linen",
+   "name": "Passage & Linen",
+   "glb": "room_passage_linen.glb",
+   "bbox": [
+    -5.347,
+    -0.016,
+    0.277,
+    -3.466,
+    2.903,
+    1.914
+   ],
+   "tris": 8914,
+   "bytes": 354684,
+   "kinds": {
+    "ceiling": 248,
+    "floor": 110,
+    "furn": 5591,
+    "wall": 2965
+   },
+   "atlases": {
+    "arch": 512,
+    "furn": 768,
+    "metal": 512
+   }
+  },
+  {
+   "id": "powder_room",
+   "name": "Powder Room",
+   "glb": "room_powder_room.glb",
+   "bbox": [
+    -5.342,
+    -0.0,
+    -4.7,
+    -3.561,
+    2.903,
+    -3.16
+   ],
+   "tris": 31504,
+   "bytes": 738800,
+   "kinds": {
+    "ceiling": 2796,
+    "floor": 2,
+    "furn": 19403,
+    "glass": 2800,
+    "wall": 6503
+   },
+   "atlases": {
+    "arch": 512,
+    "furn": 512,
+    "metal": 512
+   }
+  },
+  {
+   "id": "shell",
+   "name": "Exterior shell",
+   "glb": "room_shell.glb",
+   "bbox": [
+    -9.639,
+    -0.3,
+    -9.337,
+    9.751,
+    3.02,
+    9.363
+   ],
+   "tris": 8878,
+   "bytes": 966084,
+   "kinds": {
+    "ceiling": 976,
+    "floor": 168,
+    "glass": 4,
+    "wall": 7730
+   },
+   "atlases": {
+    "arch": 2560,
+    "metal": 512
+   }
+  },
+  {
+   "id": "utility_drying",
+   "name": "Utility / Drying",
+   "glb": "room_utility_drying.glb",
+   "bbox": [
+    -8.004,
+    -0.016,
+    -7.504,
+    -6.385,
+    2.903,
+    -4.797
+   ],
+   "tris": 9389,
+   "bytes": 337172,
+   "kinds": {
+    "ceiling": 201,
+    "floor": 110,
+    "furn": 3079,
+    "glass": 8,
+    "wall": 5991
+   },
+   "atlases": {
+    "arch": 512,
+    "furn": 512,
+    "metal": 512
+   }
+  },
+  {
+   "id": "west_balcony",
+   "name": "West Balcony",
+   "glb": "room_west_balcony.glb",
+   "bbox": [
+    -9.539,
+    -0.034,
+    -9.107,
+    -7.863,
+    3.02,
+    7.813
+   ],
+   "tris": 78602,
+   "bytes": 3082684,
+   "kinds": {
+    "ceiling": 64,
+    "floor": 224,
+    "glass": 4,
+    "outdoor": 77539,
+    "wall": 771
+   },
+   "atlases": {
+    "arch": 512,
+    "furn": 1536,
+    "metal": 512
+   }
+  },
+  {
+   "id": "wet_kitchen",
+   "name": "Wet Kitchen",
+   "glb": "room_wet_kitchen.glb",
+   "bbox": [
+    -6.395,
+    -0.016,
+    -7.4,
+    -3.761,
+    2.903,
+    -4.791
+   ],
+   "tris": 2374,
+   "bytes": 210636,
+   "kinds": {
+    "ceiling": 216,
+    "floor": 110,
+    "furn": 1582,
+    "wall": 466
+   },
+   "atlases": {
+    "arch": 512,
+    "furn": 768,
     "metal": 512
    }
   }
