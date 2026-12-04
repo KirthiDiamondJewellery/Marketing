@@ -16,7 +16,16 @@ wall by wall and, in the open scene:
   4. MASTER SUITE re-plan (client: "the bed would be facing towards the door; there is no large window"): the south wall is now solid;
      the bed's headboard sits on it, facing north to door D. The walk-in wardrobe is rebuilt west of a new arched partition, entered on
      the D1 axis, with W2 lighting its dressing end.
-Every object this module creates is named 'v8_wallfix ...'; removed / moved / created names are logged to mods/v8_wallfix.json."""
+  5. M10 Bedroom 3 alcove: wall 31 stops at x 7.383, pier 42 + wall 41 + wall 30 extension are built as one wall solid in the Walls frame,
+     the old segment is cut out of 'Walls' in the same boolean, 'Floor Bedroom 3' and 'Ceilings' are extended into the alcove (no skirting:
+     the skirting package runs later; the rooms package moves wardrobe #143 into the alcove). Clashes are logged in checks[m10_clashes].
+Every object this module creates is named 'v8_wallfix ...'; removed / moved / created names are logged to mods/v8_wallfix.json.
+
+PORTABLE (cloud helpers have only the repo: scene/mods + scene/tools, plans/ - no S/assets): plans are found in S/out or ../plans
+(V8_PLAN0 / V8_PLAN1 override), the log goes to V8_LOGF if set. Without S/assets/tex (or with V8_NO_ASSETS=1) every PBR texture material
+that is not already in the blend is a copy of a scene material with the same role (plaster / teak / brass / stone) or a procedural
+Principled of the same colour, helper modules read no surface manifest and write generated pattern images to the temp dir; every fallback
+is listed in LOG['notes']. Idempotent: scene['v8_wallfix_applied'] (+ 'v8_wallfix_m10'; an older v8 scene gets only the alcove)."""
 import bpy, bmesh, math, os, sys, json
 import numpy as np
 from mathutils import Vector, Matrix
@@ -24,16 +33,116 @@ from mathutils import Vector, Matrix
 _HERE = os.path.dirname(os.path.abspath(__file__))
 if _HERE not in sys.path: sys.path.insert(0, _HERE)
 S = os.path.dirname(_HERE)
-_TOOLS = os.path.join(S, 'assets', 'tools')
-if _TOOLS not in sys.path: sys.path.insert(0, _TOOLS)
+REPO = os.path.dirname(S)
+# ---- portability: the mod also runs from the repo copy (scene/mods) where there is NO S/assets folder (textures, tools).
+#      V8_NO_ASSETS=1 forces that path even when the folder exists (test); V8_ASSETS=<dir> points at another assets folder.
+def _env_on(k): return os.environ.get(k, '').strip().lower() not in ('', '0', 'false', 'no', 'off')
+NO_ASSETS_ENV = _env_on('V8_NO_ASSETS')
+ASSETS_DIR = os.environ.get('V8_ASSETS') or os.path.join(S, 'assets')
+HAVE_ASSETS = (not NO_ASSETS_ENV) and os.path.isdir(os.path.join(ASSETS_DIR, 'tex'))
+_PORT_NOTES = []
+_TOOLS = os.path.join(ASSETS_DIR, 'tools')
+for _p in (os.path.join(S, 'tools'), _TOOLS):          # repo layout keeps the tools in scene/tools; assets/tools wins when present
+    if os.path.isdir(_p) and _p not in sys.path: sys.path.insert(0, _p)
+try:
+    import pbr as _pbr_mod                               # common.py does 'from pbr import pbr_material' at import time
+except Exception as _e:
+    import types
+    _pbr_mod = types.ModuleType('pbr')
+    def _no_pbr(name, tex_id, *a, **kw): raise FileNotFoundError(f'pbr tools not available (texture set {tex_id})')
+    _pbr_mod.pbr_material = _no_pbr; sys.modules['pbr'] = _pbr_mod
+    _PORT_NOTES.append(f'portable: pbr tools not importable ({_e!r:.80}); every PBR texture material falls back')
 import common as C
+_C_PBR = C.pbr
+if not HAVE_ASSETS:
+    _PORT_NOTES.append('portable: ' + ('V8_NO_ASSETS=1' if NO_ASSETS_ENV else f'no assets folder at {ASSETS_DIR}') + ' -> texture/tool fallbacks active')
+
+def _find(env, *cands):
+    p = os.environ.get(env)
+    if p and os.path.exists(p): return p
+    return next((c for c in cands if os.path.exists(c)), cands[0])
 
 PFX = 'v8_wallfix '
-PLAN0 = os.path.join(S, 'out', 'plan.json')
-PLAN1 = os.path.join(S, 'out', 'plan_corrected.json')
-LOGF = os.path.join(_HERE, 'v8_wallfix.json')
+PLAN0 = _find('V8_PLAN0', os.path.join(S, 'out', 'plan.json'), os.path.join(REPO, 'plans', 'plan.json'), os.path.join(S, 'plan.json'))
+PLAN1 = _find('V8_PLAN1', os.path.join(S, 'out', 'plan_corrected.json'), os.path.join(REPO, 'plans', 'corrected', 'plan_corrected.json'))
+LOGF = os.environ.get('V8_LOGF') or os.path.join(_HERE, 'v8_wallfix.json')
 H = 2.9
-LOG = {'package': 'v8_wallfix', 'removed': [], 'moved': [], 'created': [], 'infill': [], 'cuts': [], 'openings_built': [], 'notes': [], 'checks': []}
+LOG = {'package': 'v8_wallfix', 'removed': [], 'moved': [], 'created': [], 'infill': [], 'cuts': [], 'openings_built': [], 'notes': list(_PORT_NOTES), 'checks': [], 'm10': {}}
+
+# ================================================================================================ portable materials / module patching
+# role -> (keywords in the texture id or material name, existing materials to reuse (copied under the requested name), procedural base colour, roughness, metallic)
+_ROLES = (
+    ('plaster', ('stucco', 'plaster', 'limewash', 'paint', 'concrete', 'wall'), ('Master limewash sand', 'Walls plaster', 'Plaster neutral', 'Plaster Paint Master Bedroom', 'Baths sand plaster'), '#d8cbb6', 0.85, 0.0),
+    ('teak', ('teak', 'veneer', 'wood', 'plank', 'beam', 'oak', 'walnut'), ('Master teak', 'Beam teak aged', 'Door teak', 'Baths teak', 'Kitchen teak', 'Wood teak', 'Decor wood teak uv'), '#6a4126', 0.55, 0.0),
+    ('brass', ('brass', 'bronze', 'metal', 'copper', 'gold'), ('Antique brass', 'Decor brass aged', 'Lamp brass', 'Master aged brass', 'Storage brass'), '#b08a4a', 0.35, 1.0),
+    ('stone', ('marble', 'stone', 'quartz', 'granite', 'terrazzo', 'kota', 'tile'), ('Baths cream marble floor', 'Baths beige stone wall', 'PBR Floor kota'), '#e3d8c6', 0.3, 0.0),
+    ('fabric', ('fabric', 'linen', 'cotton', 'cloth', 'weave', 'rug', 'velvet', 'boucle', 'jute'), (), '#d9c9ae', 0.9, 0.0),
+)
+def _note(s):
+    if s not in LOG['notes']: LOG['notes'].append(s); log(s)
+def _fallback_material(name, tex_id, tint, why):
+    key = f'{tex_id} {name}'.lower()
+    role = next((r for r in _ROLES if any(k in key for k in r[1])), None)
+    tl = C.col(tint) if tint is not None else None
+    if role:
+        src = next((bpy.data.materials[n] for n in role[2] if n in bpy.data.materials and n != name), None)
+        if src is not None:
+            m = src.copy(); m.name = name
+            if tl is not None and m.use_nodes:
+                mix = next((n for n in m.node_tree.nodes if n.bl_idname == 'ShaderNodeMix' and getattr(n, 'blend_type', '') == 'MULTIPLY' and n.data_type == 'RGBA'), None)
+                if mix is not None and not mix.inputs[7].links: mix.inputs[7].default_value = (*tl[:3], 1)
+                else:
+                    p = next((n for n in m.node_tree.nodes if n.type == 'BSDF_PRINCIPLED'), None)
+                    if p is not None and not p.inputs['Base Color'].links: p.inputs['Base Color'].default_value = (*tl[:3], 1)
+            _note(f"fallback material '{name}' ({tex_id}): copy of '{src.name}'{' re-tinted' if tl is not None else ''} [{why}]")
+            return m
+    colr = tl if tl is not None else C.col(role[3] if role else '#cfc4b4')
+    m = C.mat(name, colr, role[4] if role else 0.6, role[5] if role else 0.0)
+    if role and role[0] in ('plaster', 'fabric', 'stone'):
+        try: C.add_bump(m, 300 if role[0] != 'fabric' else 400, 0.15)
+        except Exception: pass
+    _note(f"fallback material '{name}' ({tex_id}): procedural Principled {role[0] if role else 'generic'} [{why}]")
+    return m
+def safe_pbr(name, tex_id, tile=1.0, tint=None, **kw):
+    """C.pbr that never crashes: existing material by name, else the texture set (only when the assets folder is there), else a fallback"""
+    m = bpy.data.materials.get(name)
+    if m: return m
+    why = 'V8_NO_ASSETS=1' if NO_ASSETS_ENV else 'assets folder missing'
+    if HAVE_ASSETS:
+        before = set(bpy.data.materials.keys())
+        try: return _C_PBR(name, tex_id, tile=tile, tint=tint, **kw)
+        except Exception as e:
+            why = f'texture set failed: {e!r:.90}'
+            for k in set(bpy.data.materials.keys()) - before:
+                try: bpy.data.materials.remove(bpy.data.materials[k])
+                except Exception: pass
+    return _fallback_material(name, tex_id, tint, why)
+_PATCHED = {}
+def _port_modules():
+    """route every PBR loader of the helper modules through safe_pbr; without assets also hide the surface manifest and send generated
+    pattern images to a temp folder (never create scene/assets/gen in the repo)"""
+    import tempfile
+    C.pbr = safe_pbr
+    for mn in ('doors', 'soft', 'seating', 'decor', 'lamps', 'v5_master', 'casegoods', 'storage'):
+        try: mod = __import__(mn)
+        except Exception as e:
+            if mn in ('doors', 'soft', 'seating', 'decor', 'lamps', 'v5_master'): _note(f'portable: helper module {mn} not importable: {e!r:.100}')
+            continue
+        if getattr(mod, 'pbr', None) is not None and mod.pbr is not safe_pbr: mod.pbr = safe_pbr
+        if not HAVE_ASSETS and mn not in _PATCHED:
+            if hasattr(mod, 'ASSETS'): mod.ASSETS = os.path.join(tempfile.gettempdir(), 'v8_wallfix_no_assets')
+            if hasattr(mod, 'GEN'):
+                mod.GEN = os.path.join(tempfile.gettempdir(), 'v8_wallfix_gen', mn)
+                _note(f'portable: {mn}.GEN -> {mod.GEN} (generated pattern images, assets folder missing)')
+            if callable(getattr(mod, 'surface', None)): mod.surface = lambda *a, **k: None
+            if isinstance(getattr(mod, '_MAN', None), dict): mod._MAN.update(mtime='v8-no-assets', slots={})
+            _PATCHED[mn] = True
+    if not HAVE_ASSETS: C.ASSETS = os.path.join(tempfile.gettempdir(), 'v8_wallfix_no_assets')
+def _try(label, fn, *a, **kw):
+    """build a dressing piece; on any failure log it and return None (the room is still built)"""
+    try: return fn(*a, **kw)
+    except Exception as e:
+        _note(f'skipped {label}: {e!r:.140}'); return None
 DRESS = ('curtain', 'blind', 'chik', 'cushion', 'seat pad', 'valance', 'pelmet', 'roman', 'window seat', 'window ledge', 'sill')
 PROTECT = ('Walls', 'Ceilings', 'Ceiling', 'Floor', 'Openings', 'Sun', 'Camera', 'World', 'Skirting')
 
@@ -190,9 +299,10 @@ def _remove_dressing(w, reg, why, extra_names=()):
     """curtains / blinds / cushions / sills that dressed an opening that no longer exists (bbox overlap + name keywords)"""
     ax, t0, t1 = wall_frame(w); u0, u1, z0, z1 = reg; n = 0
     lo_ = Vector(world_box(ax, t0 - 0.45, t1 + 0.45, u0 - 0.65, u1 + 0.65, z0 - 0.25, z1 + 0.45)[0]); hi_ = Vector(world_box(ax, t0 - 0.45, t1 + 0.45, u0 - 0.65, u1 + 0.65, z0 - 0.25, z1 + 0.45)[1])
-    roots = {_top(o) for o in bpy.data.objects if o.type in ('MESH', 'CURVE', 'EMPTY')}
-    for r in list(roots):
-        if r.name not in bpy.data.objects: continue
+    root_names = sorted({_top(o).name for o in bpy.data.objects if o.type in ('MESH', 'CURVE', 'EMPTY')})
+    for rn in root_names:                    # names, re-got each time: a removed family must not leave dead refs behind (ReferenceError)
+        r = bpy.data.objects.get(rn)
+        if r is None: continue
         nm = r.name.lower()
         if any(nm.startswith(p.lower()) for p in PROTECT) or r.name.startswith(PFX): continue
         if not (any(k in nm for k in DRESS) or r.name in extra_names): continue
@@ -206,10 +316,32 @@ def _remove_dressing(w, reg, why, extra_names=()):
     return n
 
 # ================================================================================================ wall surgery
+def _dedupe_slots(o):
+    """merge duplicate material slots (v5 Walls has 'Baths beige stone wall' and 'Plaster Paint Family Lounge' twice). The exact boolean with
+    material_mode TRANSFER collapses duplicates without remapping the face indices, which shifted every face after the first duplicate by one
+    or two slots (Bed 3 plaster -> 'Exposed brick', ...). Remap the faces to the first slot of each material, then rebuild the slot list."""
+    me = o.data; mats = list(me.materials); uniq, remap = [], []
+    for m in mats:
+        if m in uniq: remap.append(uniq.index(m))
+        else: uniq.append(m); remap.append(len(uniq) - 1)
+    if len(uniq) == len(mats): return 0
+    N = len(me.polygons); mi = np.zeros(N, dtype=np.int32); me.polygons.foreach_get('material_index', mi)
+    rm = np.array(remap, dtype=np.int32); new = rm[np.clip(mi, 0, len(rm) - 1)]
+    names0 = [mats[i].name if mats[i] else None for i in np.clip(mi, 0, len(mats) - 1)]
+    me.materials.clear()
+    for m in uniq: me.materials.append(m)
+    me.polygons.foreach_set('material_index', new); me.update()
+    names1 = [uniq[i].name if uniq[i] else None for i in new]
+    assert names0 == names1, 'material slot de-duplication changed a face material'
+    _note(f'{o.name}: {len(mats) - len(uniq)} duplicate material slots merged before the boolean ({len(mats)} -> {len(uniq)})')
+    return len(mats) - len(uniq)
+
 def _cut_walls(cuts, WI):
     """exact boolean: cut every (world lo, hi, reveal material) box out of the Walls object"""
     w = bpy.data.objects.get('Walls')
     if not w or not cuts: return 0
+    _dedupe_slots(w)
+    names_before = [m.name if m else None for m in w.data.materials]
     rev_mats = []
     bm = bmesh.new()
     for lo, hi, m in cuts:
@@ -233,6 +365,11 @@ def _cut_walls(cuts, WI):
     w.modifiers.remove(mod); old = w.data; w.data = new
     if old.users == 0: bpy.data.meshes.remove(old)
     bpy.data.objects.remove(cutter); bpy.data.meshes.remove(me)
+    after = [m.name if m else None for m in w.data.materials]
+    if after[:len(names_before)] != names_before:
+        _note(f'WARNING Walls material slots changed order in the boolean: {names_before} -> {after}')
+    mi = np.zeros(len(w.data.polygons), dtype=np.int32); w.data.polygons.foreach_get('material_index', mi)
+    if len(mi) and mi.max() >= len(after): _note(f'WARNING Walls face material index {mi.max()} >= {len(after)} slots after the boolean')
     log('walls cut:', len(cuts), 'boxes, faces', nf0, '->', len(w.data.polygons))
     return len(cuts)
 
@@ -380,12 +517,16 @@ def _master_clear():
     n = 0; kill_prefix = [WIN + ' – ']
     kill = [f'{ROOM} – terracotta arch panel', f'{ROOM} – teak skirting', f'{ROOM} – chik blinds', f'{ROOM} – Bedside lamp W', f'{ROOM} – Bedside lamp E',
             f'{ROOM} – Bedside lamp W light', f'{ROOM} – Bedside lamp E light', f'{ROOM} – ceiling spot', f'{ROOM} – carving spot']
-    for o in list(bpy.data.objects):
-        if o.name not in bpy.data.objects: continue
-        if (any(o.name.startswith(p) for p in kill_prefix) or o.name in kill) and o.parent is None:
+    names = [o.name for o in bpy.data.objects]
+    for nm in names:
+        o = bpy.data.objects.get(nm)
+        if o is None: continue
+        if (any(nm.startswith(p) for p in kill_prefix) or nm in kill) and o.parent is None:
             n += _remove_family(o, 'master re-plan')
     # lights that lived in the removed lamps / walk-in
-    for o in list(bpy.data.objects):
+    for nm in [o.name for o in bpy.data.objects]:
+        o = bpy.data.objects.get(nm)
+        if o is None: continue
         if o.type == 'LIGHT' and (o.name.startswith(WIN) or o.name.startswith(f'{ROOM} – Bedside')):
             LOG['removed'].append(o.name + '  [master re-plan]'); bpy.data.objects.remove(o); n += 1
     log('master: removed', n, 'v5 pieces')
@@ -552,23 +693,27 @@ def _walkin_dressing(M, col, lights):
     out.append(_prism_xz(outer + inner, yf - 0.034, yf - 0.003, f'{PFX}{WIN} – dressing mirror frame', M['teak_dark'], bevel=0.005))
     out.append(C.box(f'{PFX}{WIN} – dressing mirror rail', (2 * R2, 0.031, fo), (xc, yf - 0.0185, mh_ - fo / 2), M['teak_dark'], bevel=0.005))
     for k, sx in enumerate((-1, 1)):
-        sc_ = lamps.make_sconce(f'{PFX}{WIN} – mirror sconce {k + 1}', 'shade'); sc_.location = (xc + sx * 0.53, yf, 1.62); out.append(sc_)
+        sc_ = _try(f'walk-in mirror sconce {k + 1}', lamps.make_sconce, f'{PFX}{WIN} – mirror sconce {k + 1}', 'shade')
+        if sc_ is None: continue
+        sc_.location = (xc + sx * 0.53, yf, 1.62); out.append(sc_)
         bpy.context.view_layer.update()
-        lights.append(_light(f'{PFX}{WIN} – mirror sconce {k + 1} light', 'POINT', sc_.matrix_world @ Vector(sc_['bulb']), 8.0, size=0.03))
+        bulb = sc_.matrix_world @ Vector(sc_['bulb']) if sc_.get('bulb') else Vector((xc + sx * 0.53, yf - 0.12, 1.7))
+        lights.append(_light(f'{PFX}{WIN} – mirror sconce {k + 1} light', 'POINT', bulb, 8.0, size=0.03))
     # aisle runner + window bench under W2 + sheer on W2
     ax_ = (WX1 + HX0) / 2
-    rn = soft.make_rug(f'{PFX}{WIN} – aisle runner', 0.60, 2.05, pattern='dhurrie', colors=['#e3d3b8', '#a9522e', '#5a6a38', '#c98f26'], thickness=0.008, fringe=0.04)
-    rn.location = (ax_, -7.63, 0); out.append(rn)
+    rn = _try('walk-in aisle runner', soft.make_rug, f'{PFX}{WIN} – aisle runner', 0.60, 2.05, pattern='dhurrie', colors=['#e3d3b8', '#a9522e', '#5a6a38', '#c98f26'], thickness=0.008, fringe=0.04)
+    if rn is not None: rn.location = (ax_, -7.63, 0); out.append(rn)
     try:
         bn = seating.make_bench(f'{PFX}{WIN} – window bench', width=0.80, depth=0.38, height=0.44, wood='#6e4528', cushion_color='#a9522e', style='upholstered')
         bn.rotation_euler = (0, 0, math.pi); bn.location = (W2C, YS + 0.17 + 0.19, 0.0); out.append(bn)
     except Exception as e: LOG['notes'].append('bench ' + repr(e)[:120])
-    cu = soft.make_curtain(f'{PFX}{WIN} – W2 sheer', 0.66, height=2.56, color='#f4eee2', sheer=True, side='both', gather=0.22, wall_gap=0.07, seed=3)
-    cu.rotation_euler = (0, 0, math.pi); cu.location = (W2C, YS + 0.07, 0.0); out.append(cu)
-    # lights: cane pendant over the aisle, brass flush light over the landing, soft fill
-    pd = lamps.make_pendant(f'{PFX}{WIN} – cane pendant', 'cane_dome', radius=0.2, drop=0.45); pd.location = (ax_, -7.85, H); out.append(pd)
+    cu = _try('W2 sheer', soft.make_curtain, f'{PFX}{WIN} – W2 sheer', 0.66, height=2.56, color='#f4eee2', sheer=True, side='both', gather=0.22, wall_gap=0.07, seed=3)
+    if cu is not None: cu.rotation_euler = (0, 0, math.pi); cu.location = (W2C, YS + 0.07, 0.0); out.append(cu)
+    # lights: antique-brass opal globe pendant over the aisle (no cane: client cane limit), brass flush light over the landing, soft fill
+    pd = _try('walk-in globe pendant', lamps.make_pendant, f'{PFX}{WIN} – brass globe pendant', 'brass_globe', radius=0.13, drop=0.45)
+    if pd is not None: pd.location = (ax_, -7.85, H); out.append(pd)
     bpy.context.view_layer.update()
-    bz = pd.matrix_world @ Vector(pd['bulb']) if pd.get('bulb') else Vector((ax_, -7.85, H - 0.38))
+    bz = pd.matrix_world @ Vector(pd['bulb']) if pd is not None and pd.get('bulb') else Vector((ax_, -7.85, H - 0.38))
     lights.append(_light(f'{PFX}{WIN} – pendant light', 'POINT', bz, 22.0, size=0.06))
     fl = VM.MB(); fx, fy = -3.95, (AY0 + AY1) / 2
     fl.cyl(0.11, 0.03, (fx, fy, H - 0.015), 0, seg=40); fl.cyl(0.085, 0.006, (fx, fy, H - 0.033), 1, seg=40)
@@ -596,12 +741,16 @@ def _bedroom(M, col, lights):
     for side, sx in (('W', -1), ('E', 1)):
         x = BX + sx * (BED_W / 2 + NSG + NSW / 2); y = yface + 0.006 + NSD / 2
         _place_root(f'{ROOM} – Nightstand {side}', (x, y, 0.0), math.pi, 'beside the bed on the south wall')
-        sc_ = lamps.make_sconce(f'{PFX}{ROOM} – bedside sconce {side}', 'shade'); sc_.rotation_euler = (0, 0, math.pi)
+        sc_ = _try(f'bedside sconce {side}', lamps.make_sconce, f'{PFX}{ROOM} – bedside sconce {side}', 'shade')
+        if sc_ is None: continue
+        sc_.rotation_euler = (0, 0, math.pi)
         sc_.location = (x + sx * 0.04, YS + 0.009, 1.55); out.append(sc_); bpy.context.view_layer.update()
-        lights.append(_light(f'{PFX}{ROOM} – bedside sconce {side} light', 'POINT', sc_.matrix_world @ Vector(sc_['bulb']), 18.0, size=0.04))
+        bulb = sc_.matrix_world @ Vector(sc_['bulb']) if sc_.get('bulb') else Vector((x + sx * 0.04, YS + 0.12, 1.62))
+        lights.append(_light(f'{PFX}{ROOM} – bedside sconce {side} light', 'POINT', bulb, 18.0, size=0.04))
     # upholstered end-of-bed bench, olive linen on teak
-    bn = seating.make_bench(f'{PFX}{ROOM} – end-of-bed bench', width=1.40, depth=0.40, height=0.46, wood='#6e4528', cushion_color='#5f6b3e', style='upholstered')
-    yfoot = yface + 0.008 + BED_L; bn.location = (BX, yfoot + 0.05 + 0.20, 0.0); out.append(bn)
+    bn = _try('end-of-bed bench', seating.make_bench, f'{PFX}{ROOM} – end-of-bed bench', width=1.40, depth=0.40, height=0.46, wood='#6e4528', cushion_color='#5f6b3e', style='upholstered')
+    yfoot = yface + 0.008 + BED_L
+    if bn is not None: bn.location = (BX, yfoot + 0.05 + 0.20, 0.0); out.append(bn)
     # antique carved door panel: on the north wall, on the bed axis - the first thing seen from the bed
     _place_root(f'{ROOM} – antique carved door panel', (BX, YN - 0.0015, 0.44), 0.0, 'north wall on the bed axis')
     sp = VM.MB(); sp.cyl(0.04, 0.012, (0, 0, -0.006), 0, seg=28); sp.cyl(0.03, 0.085, (0, 0, -0.055), 0, seg=28); sp.cyl(0.033, 0.01, (0, 0, -0.1), 0, seg=28)
@@ -643,8 +792,9 @@ def stretch_curtains(slides):
     for w, o in slides:
         ax, t0, t1 = wall_frame(w); u0, u1, _, head = oreg(o)
         lo_ = Vector(world_box(ax, t0 - 0.5, t1 + 0.5, u0 - 0.9, u1 + 0.9, 0, 3)[0]); hi_ = Vector(world_box(ax, t0 - 0.5, t1 + 0.5, u0 - 0.9, u1 + 0.9, 0, 3)[1])
-        for r in {_top(q) for q in bpy.data.objects if 'curtain' in q.name.lower()}:
-            if r.name.startswith(PFX): continue
+        for rn in sorted({_top(q).name for q in bpy.data.objects if 'curtain' in q.name.lower()}):
+            r = bpy.data.objects.get(rn)
+            if r is None or r.name.startswith(PFX): continue
             b = _fam_box(r)
             if not b: continue
             lo, hi = b; c = (lo + hi) / 2
@@ -701,10 +851,301 @@ def check_solids(made):
             if min(ov) > 0.004: hits.append((s.name, r.name, [round(v, 3) for v in ov]))
     LOG['checks'].append(dict(solid_clashes=hits)); log('solid clashes', hits); return hits
 
+# ================================================================================================ M10: Bedroom 3 alcove (WD-04)
+# wall 31 now stops at x 7.383; pier wall 42 + new wall 41 (inner face y 4.3075) + wall 30 extended: the room gains a 2.168 x 0.29 m alcove.
+# Built from the plan data (v8_corrections id 'M10'): the old wall-31 segment is cut out of 'Walls' (same exact boolean as the openings),
+# the new wall volume is one solid 'v8_wallfix M10 ...' that shares the Walls object frame (object-space plaster projection continues
+# without a seam), and the room's own floor mesh and the 'Ceilings' slab are extended into the alcove. No skirting (skirting package).
+M10_ID = 'M10'
+def m10_data(P0, P1):
+    cs = [c for c in P1.get('v8_corrections', []) if c.get('id') == M10_ID]
+    if not cs: return None
+    old = [w['rect'] for w in P0['walls']]; new = [w['rect'] for w in P1['walls']]
+    changed = [(c['wall'], c['was'], c['now']) for c in cs if c.get('op') == 'rect']
+    addw = [(c['wall'], c['now']) for c in cs if c.get('op') == 'add wall']
+    ov = lambda a, b: a[0] < b[2] - 1e-6 and b[0] < a[2] - 1e-6 and a[1] < b[3] - 1e-6 and b[1] < a[3] - 1e-6
+    def minus(r, others): return _merge_cells(_rect_minus2(r, [o for o in others if ov(r, o)]))   # rect_minus splits on every boundary
+    removed, added = [], []
+    for wi, was, now in changed:
+        for r in minus(was, [now]):
+            removed += [(wi, q) for q in minus(r, [n for j, n in enumerate(new) if j != wi])]
+        added += [(wi, q) for q in minus(now, old)]
+    for wi, now in addw: added += [(wi, q) for q in minus(now, old)]
+    room_op = next((c for c in cs if c.get('op') == 'room'), None)
+    room = alc = None
+    if room_op:
+        for r in P1['rooms']:
+            if [list(map(float, x)) for x in r['rects']] == [list(map(float, x)) for x in room_op['now']]: room = r
+        r0 = next((r for r in P0['rooms'] if room and r.get('id') == room.get('id')), None)
+        if room:
+            olds = [list(map(float, x)) for x in (r0['rects'] if r0 else [])]
+            alc = [x for x in room['rects'] if list(map(float, x)) not in olds]
+    if not removed and not added: return None
+    return dict(removed=removed, added=added, room=room, alcove=alc or [], walls=P1['walls'], rooms=P1['rooms'])
+
+def _merge_cells(cells):
+    """merge axis-aligned cells that share a full edge (repeat until stable) -> fewer, larger rects (no internal cutter faces)"""
+    cs = [tuple(c) for c in cells]; e = 1e-6; changed = True
+    while changed and len(cs) > 1:
+        changed = False
+        for i in range(len(cs)):
+            for j in range(i + 1, len(cs)):
+                a, b = cs[i], cs[j]
+                if abs(a[0] - b[0]) < e and abs(a[2] - b[2]) < e and (abs(a[3] - b[1]) < e or abs(b[3] - a[1]) < e): m = (a[0], min(a[1], b[1]), a[2], max(a[3], b[3]))
+                elif abs(a[1] - b[1]) < e and abs(a[3] - b[3]) < e and (abs(a[2] - b[0]) < e or abs(b[2] - a[0]) < e): m = (min(a[0], b[0]), a[1], max(a[2], b[2]), a[3])
+                else: continue
+                cs = [c for k, c in enumerate(cs) if k not in (i, j)] + [m]; changed = True; break
+            if changed: break
+    return cs
+def _pt_in(p, r, e=1e-6): return r[0] - e <= p[0] <= r[2] + e and r[1] - e <= p[1] <= r[3] + e
+def _mat_or(name, hexcol, rough, why):
+    m = bpy.data.materials.get(name)
+    if m: return m
+    _note(f"M10: material '{name}' not in the scene, procedural fallback [{why}]")
+    return C.mat(name, hexcol, rough)
+
+def m10_materials(D, WI):
+    """room plaster / exterior plaster / internal plaster, sampled from the faces of the wall segment that goes"""
+    wi, r = D['removed'][0] if D['removed'] else (None, None)
+    room_name = D['room']['name'] if D['room'] else 'Bedroom 3'
+    rm = ex = nt = None
+    if WI and r:
+        x0, y0, x1, y1 = r; ax = D['walls'][wi]['axis']; cx, cy = (x0 + x1) / 2, (y0 + y1) / 2
+        rc = next(iter(D['alcove']), None)
+        if ax == 'x':
+            inner_lo = rc is not None and rc[1] <= y0 + 1e-6 and rc[3] > y0       # alcove opens towards +y: room face of the old wall is y0
+            pr, nr = ((cx, y0, 1.2), (0, -1, 0)) if inner_lo else ((cx, y1, 1.2), (0, 1, 0))
+            pe, ne = ((cx, y1, 1.2), (0, 1, 0)) if inner_lo else ((cx, y0, 1.2), (0, -1, 0))
+        else:
+            inner_lo = rc is not None and rc[0] <= x0 + 1e-6 and rc[2] > x0
+            pr, nr = ((x0, cy, 1.2), (-1, 0, 0)) if inner_lo else ((x1, cy, 1.2), (1, 0, 0))
+            pe, ne = ((x1, cy, 1.2), (1, 0, 0)) if inner_lo else ((x0, cy, 1.2), (-1, 0, 0))
+        rm = WI.material_at(pr, nr); ex = WI.material_at(pe, ne); nt = WI.material_at((cx, cy, H), (0, 0, 1), radius=2.5)
+    rm = rm or _mat_or(f'Plaster Paint {room_name}', (D['room'] or {}).get('paint', '#ead6ca'), 0.85, 'room plaster not sampled')
+    ex = ex or _mat_or('Plaster ext', '#d9d2c4', 0.9, 'exterior plaster not sampled')
+    nt = nt or _mat_or('Plaster neutral', '#e8e2d6', 0.85, 'internal plaster not sampled')
+    return rm, ex, nt
+
+def m10_cut(D, WI, room_mat):
+    """cutter boxes (world lo, hi, reveal material) for the old wall segment; an end that meets a remaining wall face stops 0.5 mm short
+    (no coplanar faces in the exact boolean; the 0.5 mm sliver gets the room plaster)"""
+    out = []
+    for wi, (x0, y0, x1, y1) in D['removed']:
+        ax = D['walls'][wi]['axis']; lo = [x0, y0, -0.01]; hi = [x1, y1, H + 0.01]
+        k = 0 if ax == 'x' else 1; j = 1 - k
+        lo[j] -= 0.002; hi[j] += 0.002
+        if WI is not None:
+            for end, sgn in ((lo, 1), (hi, -1)):
+                v = end[k]; nrm = [0, 0, 0]; nrm[k] = 1.0
+                ok = (np.abs(np.abs(WI.n[:, k]) - 1) < 0.02) & (np.abs(WI.c[:, k] - v) < 0.0015) & (WI.c[:, j] > lo[j]) & (WI.c[:, j] < hi[j])
+                if ok.any(): end[k] = v + sgn * 0.0005
+        out.append((tuple(lo), tuple(hi), room_mat))
+        LOG['cuts'].append(dict(wall=wi, tag=M10_ID, lo=[round(v, 4) for v in lo], hi=[round(v, 4) for v in hi]))
+    return out
+
+def _ceiling_bottom_top(x, y):
+    """z of the ceiling soffit and top above (x, y) from the 'Ceilings' mesh (fallback H, H + 0.12)"""
+    o = bpy.data.objects.get('Ceilings')
+    if not o or o.type != 'MESH': return H, H + 0.12, None
+    mw = o.matrix_world; me = o.data; bot = top = None
+    from mathutils.geometry import intersect_point_tri_2d
+    for p in me.polygons:
+        vs = [mw @ me.vertices[i].co for i in p.vertices]
+        if len(vs) < 3: continue
+        inside = any(intersect_point_tri_2d(Vector((x, y)), vs[0].xy, vs[i].xy, vs[i + 1].xy) for i in range(1, len(vs) - 1))
+        if not inside: continue
+        z = sum(v.z for v in vs) / len(vs); nz = (mw.to_3x3() @ p.normal).z
+        if nz < -0.9: bot = z if bot is None else min(bot, z)
+        if nz > 0.9: top = z if top is None else max(top, z)
+    return (bot if bot is not None else H), (top if top is not None else (bot or H) + 0.12), o
+
+def _covered_rects(o, up):
+    """axis-aligned rectangles covered by the horizontal faces of o (facing up if up else down), world xy"""
+    if not o or o.type != 'MESH': return []
+    mw = o.matrix_world; me = o.data; groups = {}
+    for p in me.polygons:
+        nz = (mw.to_3x3() @ p.normal).z
+        if (nz > 0.9) != up or abs(nz) < 0.9: continue
+        vs = [mw @ me.vertices[i].co for i in p.vertices]
+        key = (round(min(v.x for v in vs), 4), round(min(v.y for v in vs), 4), round(max(v.x for v in vs), 4), round(max(v.y for v in vs), 4))
+        groups[key] = groups.get(key, 0.0) + p.area
+    return [k for k, a in groups.items() if abs(a - (k[2] - k[0]) * (k[3] - k[1])) < 1e-3 * max(1e-3, (k[2] - k[0]) * (k[3] - k[1]))]
+
+def _fit_uv(me, mw):
+    """affine world-xy -> uv map fitted on the existing loops (None if the uvs are not planar-affine)"""
+    uv = me.uv_layers.active
+    if not uv or not len(me.loops): return None
+    A = []; B = []
+    for p in me.polygons:
+        for li in p.loop_indices:
+            w = mw @ me.vertices[me.loops[li].vertex_index].co; A.append((w.x, w.y, 1.0)); B.append(tuple(uv.data[li].uv))
+    A = np.array(A); B = np.array(B); X, res, *_ = np.linalg.lstsq(A, B, rcond=None)
+    return X if np.abs(A @ X - B).max() < 1e-3 else None
+
+def _add_boxes_to_mesh(o, boxes, mat_index=0, faces=('-x', '+x', '-y', '+y', '-z', '+z')):
+    """append world-space boxes (lo, hi) to o's mesh (in o's frame); only the listed faces. Returns the number of faces added"""
+    me = o.data; inv = o.matrix_world.inverted(); X = _fit_uv(me, o.matrix_world)
+    bm = bmesh.new(); bm.from_mesh(me); uvl = bm.loops.layers.uv.active; n = 0; new_v = []
+    def P(x, y, z):
+        v = bm.verts.new(inv @ Vector((x, y, z))); new_v.append(v); return v
+    for (x0, y0, z0), (x1, y1, z1) in boxes:
+        q = {'-z': [(x0, y0, z0), (x0, y1, z0), (x1, y1, z0), (x1, y0, z0)], '+z': [(x0, y0, z1), (x1, y0, z1), (x1, y1, z1), (x0, y1, z1)],
+             '-x': [(x0, y0, z0), (x0, y0, z1), (x0, y1, z1), (x0, y1, z0)], '+x': [(x1, y0, z0), (x1, y1, z0), (x1, y1, z1), (x1, y0, z1)],
+             '-y': [(x0, y0, z0), (x1, y0, z0), (x1, y0, z1), (x0, y0, z1)], '+y': [(x0, y1, z0), (x0, y1, z1), (x1, y1, z1), (x1, y1, z0)]}
+        for k in faces:
+            pts = q[k]; f = bm.faces.new([P(*c) for c in pts]); f.material_index = mat_index; f.smooth = False; n += 1
+            if uvl is not None:
+                for lp, c in zip(f.loops, pts):
+                    lp[uvl].uv = (float(c[0] * X[0, 0] + c[1] * X[1, 0] + X[2, 0]), float(c[0] * X[0, 1] + c[1] * X[1, 1] + X[2, 1])) if X is not None else \
+                        ((c[0] - x0) / max(1e-6, x1 - x0) if k not in ('-x', '+x') else (c[1] - y0) / max(1e-6, y1 - y0), (c[2] - z0) / max(1e-6, z1 - z0) if k[1] != 'z' else (c[1] - y0) / max(1e-6, y1 - y0))
+    if new_v: bmesh.ops.remove_doubles(bm, verts=new_v, dist=1e-5)          # weld the new boxes only; the existing mesh is untouched
+    bm.to_mesh(me); bm.free(); me.update(); return n
+
+def m10_build(D, mats):
+    """after the cut: new wall solid, floor + ceiling into the alcove, alcove-end faces of 'Walls' re-plastered"""
+    rm, ex, nt = mats; w = bpy.data.objects.get('Walls'); out = {}
+    rooms = D['rooms']; wall_rects = [x['rect'] for x in D['walls']]
+    alc = D['alcove']; room = D['room'] or {'name': 'Bedroom 3'}
+    xm = sum((a[0] + a[2]) / 2 for a in alc) / max(1, len(alc)) if alc else 8.4
+    probe_y = (alc[0][1] - 0.15) if alc else 3.9
+    zb, zt, ceil = _ceiling_bottom_top(xm, probe_y)
+    out['ceiling_z'] = [round(zb, 4), round(zt, 4)]
+    # ---- 1. new wall volume (one object, Walls frame); per face: room plaster if it faces the alcove / room, exterior plaster if it faces
+    #         outside, internal plaster where it touches another wall
+    solids = [q for _, q in D['added']]
+    def side_mat(px, py):
+        if any(_pt_in((px, py), r) for rr in rooms if rr.get('name') == room['name'] for r in rr['rects']): return rm
+        if any(_pt_in((px, py), r, -1e-6) for r in wall_rects) or any(_pt_in((px, py), r, -1e-6) for r in solids): return nt
+        if any(_pt_in((px, py), r) for rr in rooms for r in rr['rects'] if not rr.get('outdoor')): return rm
+        return ex
+    bm = bmesh.new(); slots = []; inv = w.matrix_world.inverted() if w else Matrix()
+    def slot(m):
+        if m not in slots: slots.append(m)
+        return slots.index(m)
+    for (x0, y0, x1, y1) in solids:
+        z0, z1 = 0.0, zb
+        V = [bm.verts.new(inv @ Vector(c)) for c in ((x0, y0, z0), (x1, y0, z0), (x1, y1, z0), (x0, y1, z0), (x0, y0, z1), (x1, y0, z1), (x1, y1, z1), (x0, y1, z1))]
+        cx, cy = (x0 + x1) / 2, (y0 + y1) / 2; e = 0.03
+        F = [((0, 4, 7, 3), side_mat(x0 - e, cy)), ((1, 2, 6, 5), side_mat(x1 + e, cy)), ((0, 1, 5, 4), side_mat(cx, y0 - e)), ((3, 7, 6, 2), side_mat(cx, y1 + e)),
+             ((0, 3, 2, 1), nt), ((4, 5, 6, 7), nt)]
+        # a long face that is partly room-facing: room plaster wins (the hidden part is inside another wall)
+        for k, fy in ((2, (lambda: [(x, y0 - e) for x in np.linspace(x0 + 0.01, x1 - 0.01, 9)])), (3, (lambda: [(x, y1 + e) for x in np.linspace(x0 + 0.01, x1 - 0.01, 9)])),
+                            (0, (lambda: [(x0 - e, y) for y in np.linspace(y0 + 0.01, y1 - 0.01, 9)])), (1, (lambda: [(x1 + e, y) for y in np.linspace(y0 + 0.01, y1 - 0.01, 9)]))):
+            if any(side_mat(px, py) is rm for px, py in fy()): F[k] = (F[k][0], rm)
+        for idx, m in F:
+            f = bm.faces.new([V[i] for i in idx]); f.material_index = slot(m)
+    me = bpy.data.meshes.new(PFX + 'M10 ' + room['name'] + ' alcove walls'); bm.normal_update(); bm.to_mesh(me); bm.free()
+    for m in slots: me.materials.append(m)
+    me.uv_layers.new(name='UVMap')
+    so = bpy.data.objects.new(PFX + 'M10 ' + room['name'] + ' alcove walls (41, 42, 30 ext)', me)
+    for c in (w.users_collection if w else [bpy.context.scene.collection]): c.objects.link(so)
+    so.matrix_world = w.matrix_world.copy() if w else Matrix(); so['v8_solid'] = M10_ID; _new(so)
+    out['wall_solid'] = dict(name=so.name, boxes=[[round(v, 4) for v in r] for r in solids], z=[0.0, round(zb, 4)],
+                             mats=sorted({m.name for m in slots}))
+    # ---- 2. floor: the room's floor mesh grows into the alcove (same object => same object-space oak projection)
+    fo = bpy.data.objects.get(f"Floor {room['name']}")
+    if fo is None or fo.type != 'MESH':
+        fm = bpy.data.materials.get('PBR Floor oak') or _mat_or('PBR Floor oak', '#b58a5a', 0.45, 'no floor object')
+        fme = bpy.data.meshes.new(PFX + f"M10 floor {room['name']}"); fme.materials.append(fm); fme.uv_layers.new(name='UVMap')
+        fo = bpy.data.objects.new(PFX + f"M10 floor {room['name']}", fme); (w.users_collection[0] if w else bpy.context.scene.collection).objects.link(fo); _new(fo)
+        _note(f"M10: no 'Floor {room['name']}' object, alcove floor is a new object")
+    fcov = _covered_rects(fo, True); fz = 0.0
+    if fo.data.polygons: fz = (fo.matrix_world @ fo.data.polygons[0].center).z
+    cells = [c for a in alc for c in _rect_minus2(a, fcov)]
+    fi = 0
+    if fo.data.polygons and len(fo.data.materials):
+        fi = fo.data.polygons[0].material_index
+    nf = _add_boxes_to_mesh(fo, [((c[0], c[1], fz), (c[2], c[3], fz)) for c in cells], fi, faces=('+z',)) if cells else 0
+    out['floor'] = dict(object=fo.name, cells=[[round(v, 4) for v in c] for c in cells], z=round(fz, 4), faces_added=nf)
+    # ---- 3. ceiling slab over the alcove and the new walls
+    if ceil is not None:
+        ccov = _covered_rects(ceil, False)
+        need = [c for r in (alc + solids) for c in _rect_minus2(r, ccov)]
+        nc = _add_boxes_to_mesh(ceil, [((c[0], c[1], zb), (c[2], c[3], zt)) for c in need], 0) if need else 0
+        out['ceiling'] = dict(object=ceil.name, cells=[[round(v, 4) for v in c] for c in need], faces_added=nc)
+    else:
+        need = [c for r in (alc + solids) for c in [r]]
+        cm = _mat_or('Ceiling flat white', '#f4f1ea', 0.9, 'no Ceilings object')
+        co = _box_mesh(PFX + 'M10 ceiling', (min(c[0] for c in need), min(c[1] for c in need), H), (max(c[2] for c in need), max(c[3] for c in need), H + 0.12), [cm] * 6); _new(co)
+        out['ceiling'] = dict(object=co.name, note='new object, no Ceilings mesh')
+    # ---- 4. Walls faces that now face the alcove (ends of the cut, the old corner block) get the room plaster
+    nre = 0
+    if w and alc:
+        me = w.data; mw = w.matrix_world; n3 = mw.to_3x3()
+        if rm.name not in [m.name for m in me.materials if m]: me.materials.append(rm)
+        ri = [i for i, m in enumerate(me.materials) if m and m.name == rm.name][0]
+        for p in me.polygons:
+            c = mw @ p.center; n = (n3 @ p.normal).normalized()
+            for a in alc:
+                if not (a[1] - 1e-3 < c.y < a[3] + 1e-3 and -0.01 < c.z < zb + 0.01 and a[0] - 1e-3 < c.x < a[2] + 1e-3): continue
+                if (abs(c.x - a[0]) < 0.0016 and n.x > 0.98) or (abs(c.x - a[2]) < 0.0016 and n.x < -0.98) or (abs(c.y - a[3]) < 0.0016 and n.y < -0.98):
+                    if me.materials[p.material_index] is None or me.materials[p.material_index].name != rm.name: p.material_index = ri; nre += 1
+        me.update()
+    out['walls_faces_replastered'] = nre
+    LOG['m10'].update(out); log('M10 built', out)
+    return so
+
+def m10_check(D, removed_boxes):
+    """furniture / dressing that the removed wall segment or the new walls / alcove intersect, plus pieces within 0.15 m of the alcove mouth"""
+    bpy.context.view_layer.update(); room = (D['room'] or {}).get('name', 'Bedroom 3')
+    vols = [('removed wall', (lo[0], lo[1], 0.0), (hi[0], hi[1], H)) for lo, hi, _ in removed_boxes]
+    vols += [('new wall', (r[0], r[1], 0.0), (r[2], r[3], H)) for _, r in D['added']]
+    vols += [('alcove', (a[0], a[1], 0.0), (a[2], a[3], H)) for a in D['alcove']]
+    mouth = [('alcove mouth', (a[0], a[1] - 0.15, 0.0), (a[2], a[1], H)) for a in D['alcove']]
+    hits, near = [], []
+    skip = PROTECT + ('Floor', 'Ceilings', PFX)
+    for nm in [o.name for o in bpy.data.objects if o.parent is None]:
+        r = bpy.data.objects.get(nm)
+        if r is None or any(nm.startswith(p) for p in skip): continue
+        if r.type not in ('EMPTY', 'MESH', 'CURVE', 'LIGHT'): continue
+        if r.type == 'LIGHT':
+            p = r.matrix_world.translation; bb = (p.copy(), p.copy())
+        else: bb = _fam_box(r)
+        if not bb: continue
+        lo, hi = bb
+        if hi.x - lo.x > 5 or hi.y - lo.y > 5: continue
+        for kind, a, b in vols + mouth:
+            ov = [min(b[k], hi[k]) - max(a[k], lo[k]) for k in range(3)]
+            if min(ov) > (0.0 if kind == 'alcove mouth' else 0.002):
+                rec = dict(object=nm, volume=kind, overlap=[round(v, 3) for v in ov], bbox=[[round(v, 3) for v in lo], [round(v, 3) for v in hi]])
+                (near if kind == 'alcove mouth' else hits).append(rec)
+    LOG['checks'].append(dict(m10_clashes=hits, m10_near_mouth=near))
+    log('M10 clashes', [(h['object'], h['volume']) for h in hits]); log('M10 near the alcove mouth', [(h['object']) for h in near])
+    return hits, near
+
 # ================================================================================================ apply
+def _stage(label, fn, *a, **kw):
+    """run one build stage; a failure is logged (with its traceback) and the rest of the package still runs"""
+    try: return fn(*a, **kw)
+    except Exception as e:
+        import traceback; traceback.print_exc(); _note(f'stage {label} failed: {e!r:.200}'); return None
+
+def _m10_only(P0, P1):
+    """upgrade path: a scene that already has v8_wallfix from before M10 was built gets only the alcove"""
+    w = bpy.data.objects.get('Walls'); WI = WallIndex(w) if w else None
+    D10 = m10_data(P0, P1)
+    if not D10: _note('M10: no M10 entries in the corrected plan'); return
+    mats = m10_materials(D10, WI); cut = m10_cut(D10, WI, mats[0])
+    sc = bpy.context.scene
+    if not sc.get('v8_wallfix_m10_cut'):
+        _cut_walls(cut, WI); sc['v8_wallfix_m10_cut'] = 1
+    m10_build(D10, mats); m10_check(D10, cut)
+
+def _save_log():
+    try:
+        os.makedirs(os.path.dirname(LOGF), exist_ok=True); json.dump(LOG, open(LOGF, 'w'), indent=1)
+    except Exception as e: log('log not written:', repr(e)[:120])
+
 def apply(log_=None):
     sc = bpy.context.scene
-    if sc.get('v8_wallfix_applied'): log('already applied'); return LOG
+    _port_modules()
+    if sc.get('v8_wallfix_applied'):
+        if not sc.get('v8_wallfix_m10'):
+            P0 = json.load(open(PLAN0)); P1 = json.load(open(PLAN1))
+            if _stage('M10 alcove (upgrade)', _m10_only, P0, P1) is None and LOG['m10']: sc['v8_wallfix_m10'] = 1
+            _save_log()
+        log('already applied'); return LOG
+    log('plans:', PLAN0, PLAN1, '| assets:', ASSETS_DIR if HAVE_ASSETS else 'NONE (fallbacks)')
     P0 = json.load(open(PLAN0)); P1 = json.load(open(PLAN1))
     w = bpy.data.objects.get('Walls'); WI = WallIndex(w) if w else None
     D = diff_plans(P0, P1); infills = []; cuts = []; rebuild = []; slides_raised = []
@@ -742,8 +1183,16 @@ def apply(log_=None):
         LOG['infill'].append(dict(wall=wi, lo=[round(v, 4) for v in lo], hi=[round(v, 4) for v in hi], mats=[m.name if m else None for m in fm]))
         if w:
             for c in w.users_collection: c.objects.link(o) if o.name not in c.objects else None
+    # ---- M10: the old wall-31 segment east of the Bed 3 pier goes in the same boolean
+    D10 = m10_data(P0, P1); m10cut = []; m10mats = None
+    if D10:
+        m10mats = m10_materials(D10, WI); m10cut = m10_cut(D10, WI, m10mats[0]); cuts += m10cut
     # ---- 3. cut new / enlarged openings
-    if cuts: _cut_walls(cuts, WI); _trim_by_name([(lo, hi) for lo, hi, _ in cuts])
+    if cuts:
+        _cut_walls(cuts, WI); _trim_by_name([(lo, hi) for lo, hi, _ in cuts])
+        if m10cut: sc['v8_wallfix_m10_cut'] = 1
+    if D10 and _stage('M10 alcove', m10_build, D10, m10mats) is not None:
+        m10_check(D10, m10cut); sc['v8_wallfix_m10'] = 1
     # ---- 4. Z3 grille, new openings on new walls (M8 bath3 internal wall is data-only here; Z2 vent through wall 4)
     for g in P1['walls'][1].get('v8_grilles', []): _grille(P1['walls'][1], g, WI)
     # ---- 5. rebuild every changed opening with doors.py
@@ -770,16 +1219,18 @@ def apply(log_=None):
         return WI2.material_at((x, y, 1.2), (1, 0, 0), plane_tol=5, radius=3) if WI2 else None
     made = build_solids(P0, P1, WI2, room_mat)
     # ---- 7. master suite re-plan
-    col = _coll(ROOM); M = _mats(); lights = []
-    _master_clear()
-    _architecture(M, col)
-    _bedroom(M, col, lights)
-    _joinery(M, col)
-    _walkin_dressing(M, col, lights)
+    col = _coll(ROOM); lights = []
+    M = _stage('master materials', _mats)
+    if M is None: _note('master re-plan skipped: materials / v5_master not available'); M = {}
+    else: _master_clear()
+    if M: _stage('master architecture', _architecture, M, col)
+    if M: _stage('master bedroom', _bedroom, M, col, lights)
+    if M: _stage('walk-in joinery', _joinery, M, col)
+    if M: _stage('walk-in dressing', _walkin_dressing, M, col, lights)
     for l in lights: _link(l, col)
-    check_master(); check_solids(made)
+    _stage('check master', check_master); _stage('check solids', check_solids, made)
     sc['v8_wallfix_applied'] = 1
-    json.dump(LOG, open(LOGF, 'w'), indent=1)
+    _save_log()
     log('removed', len(LOG['removed']), 'created', len(LOG['created']), 'moved', len(LOG['moved']), '->', LOGF)
     for r in LOG['removed']: print('  REMOVED', r)
     return LOG
