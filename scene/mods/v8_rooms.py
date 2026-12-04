@@ -1141,6 +1141,123 @@ def no_cane_r4():
         if o and wm: swap_mat(o, 'seat_cane', wm, 'STYLE: no cane - solid walnut back panel')
 
 
+# ---------------------------------------------------------------- round 4 (review r3)
+def _set_mix_tint(mname, hexcol, which='last_mix', gain=1.0):
+    m = bpy.data.materials.get(mname)
+    if not m: return False
+    mixes = [n for n in m.node_tree.nodes if n.type == 'MIX' and not n.inputs['B'].links]
+    if not mixes: return False
+    tgt = mixes[-1] if which == 'last_mix' else next((n for n in mixes if n.blend_type == 'MULTIPLY'), mixes[0])
+    tgt.inputs['B'].default_value = (*[v * gain for v in _lin(hexcol)], 1); return True
+
+def r4_fixes():
+    WARM = '#e9dfcf'
+    # walls: warm lime, not sage/grey (Bed 2) or peach/mauve (Bed 3)
+    for mn in ('Plaster Paint Bedroom 2', 'Plaster Paint Bedroom 3'):
+        if _set_mix_tint(mn, WARM, 'last_mix'):
+            R['modified'].append({'name': mn, 'change': f'tint -> warm lime {WARM}', 'why': 'review r3: walls read blue-grey / mauve'})
+    # bedding: ivory linen in Bed 2 and Bed 3 (copies, other rooms untouched)
+    for room, bn in (('Bedroom 2', 'Bedroom 2 – Bed #95'), ('Bedroom 3', 'Bedroom 3 – Bed #140')):
+        bed = get(bn)
+        if not bed: continue
+        for src in ('bed sheet', 'bed pillow'):
+            nm = bpy.data.materials.get(P + f'{src} ivory') or copy_mat(src, P + f'{src} ivory')
+            if nm:
+                mx = next((n for n in nm.node_tree.nodes if n.type == 'MIX' and n.blend_type == 'MULTIPLY' and not n.inputs['B'].links), None)
+                if mx: mx.inputs['B'].default_value = (*[v * 1.82 for v in _lin('#efe8da')], 1)
+                swap_mat(bed, src, nm, 'review r3: ivory linen bedding (#efe8da), not stark white')
+    # Bed 2 mural: hero colours into the print (blush -> terracotta/ochre, sage -> teal-green), same low contrast
+    wp = bpy.data.materials.get('Wallpaper leaf_light')
+    if wp and not wp.get('v8_recol'):
+        nt = wp.node_tree; img = next((n for n in nt.nodes if n.type == 'TEX_IMAGE' and n.image and 'paper_grain' not in n.image.name), None)
+        if img and img.outputs['Color'].links:
+            hs = nt.nodes.new('ShaderNodeHueSaturation'); hs.inputs['Hue'].default_value = 0.6; hs.inputs['Saturation'].default_value = 1.45; hs.inputs['Value'].default_value = 0.97
+            for l in list(img.outputs['Color'].links): nt.links.new(hs.outputs['Color'], l.to_socket)
+            nt.links.new(img.outputs['Color'], hs.inputs['Color']); wp['v8_recol'] = 1
+            R['modified'].append({'name': wp.name, 'change': 'leaf print hue-shifted: blush leaves -> terracotta/ochre, sage -> teal-green, sat x1.45', 'why': 'review r3: the one print shares the hero colours'})
+    # Bed 2 bedsides: a matched pair of wall-hung teak ledge-drawers under the paired sconces
+    if not get(P + 'Bedroom 2 bedside drawer E'):
+        for n in (P + 'Bedroom 2 bedside ledge E', P + 'Bedroom 2 ledge ceramic', 'Bedroom 2 – Nightstand #96', P + 'Bedroom 2 nightstand books'):
+            o = get(n)
+            if o: delete(o, 'review r3: bedsides rebuilt as a matched pair of ledge-drawers')
+        teak = _desk_teak(); br = _antique_brass(); bed = get('Bedroom 2 – Bed #95')
+        if bed:
+            blo, bhi = fb(bed)
+            for side, sn in (('E', P + 'Bedroom 2 sconce'), ('W', P + 'Bedroom 2 sconce W')):
+                sc = get(sn)
+                if not sc: continue
+                slo, shi = fb(sc); cx = (slo.x + shi.x) / 2; Wd = 0.24
+                sw = wall_dist((cx, blo.y + 0.4, 0.55), (0, -1, 0)); wy = (blo.y + 0.4 - sw) if sw else slo.y
+                if side == 'E': cx = min(cx, bhi.x + 0.012 + Wd / 2)
+                else: cx = max(cx, blo.x - 0.012 - Wd / 2)
+                sc.matrix_world = Matrix.Translation((cx - (slo.x + shi.x) / 2, 0, 0)) @ sc.matrix_world
+                body = _teak_box(P + f'Bedroom 2 bedside drawer {side}', (Wd, 0.30, 0.12), (cx, wy + 0.151, 0.55), teak)
+                upd()
+                created(body, 'review r3: wall-hung teak ledge-drawer 0.24 x 0.30 x 0.12 m (width set by the wardrobe-door swing on the E side; the W side matches)')
+                grv = _box(P + f'Bedroom 2 bedside drawer {side} reveal', (cx - Wd / 2 + 0.012, wy + 0.299, 0.505), (cx + Wd / 2 - 0.012, wy + 0.3025, 0.508), bpy.data.materials.get('cg_shadow') or teak)
+                grv.parent = body; grv.matrix_parent_inverse = body.matrix_world.inverted()
+                kn = _box(P + f'Bedroom 2 bedside drawer {side} pull', (cx - 0.035, wy + 0.301, 0.535), (cx + 0.035, wy + 0.312, 0.547), br)
+                kn.parent = body; kn.matrix_parent_inverse = body.matrix_world.inverted()
+                try:
+                    import decor
+                    bk = decor.make_books(P + f'Bedroom 2 bedside books {side}', 1 if side == 'E' else 2, 0.17); bl, bh = fb(bk)
+                    bk.matrix_world = Matrix.Translation((cx - (bl.x + bh.x) / 2, wy + 0.15 - (bl.y + bh.y) / 2, 0.61 - bl.z)) @ bk.matrix_world; upd()
+                    created(bk, 'styling: book(s) on the ledge-drawer')
+                    if side == 'E':
+                        bl, bh = fb(bk); vs = decor.make_vase(P + 'Bedroom 2 ledge ceramic', 0.15, 'ceramic', '#e39b26'); vl, vh = fb(vs)
+                        vs.matrix_world = Matrix.Translation((cx + 0.04 - (vl.x + vh.x) / 2, wy + 0.17 - (vl.y + vh.y) / 2, bh.z - vl.z)) @ vs.matrix_world; upd()
+                        created(vs, 'saffron ceramic on the book')
+                    else:
+                        vs = decor.make_vase(P + 'Bedroom 2 ledge ceramic W', 0.13, 'ceramic', '#1f6f6a'); vl, vh = fb(vs); bl, bh = fb(bk)
+                        vs.matrix_world = Matrix.Translation((cx + 0.05 - (vl.x + vh.x) / 2, wy + 0.17 - (vl.y + vh.y) / 2, bh.z - vl.z)) @ vs.matrix_world; upd()
+                        created(vs, 'teal ceramic on the books (pair, hero colours)')
+                except Exception as e: R['skipped'].append(f'ledge styling {side}: {e!r}')
+    # throw: true terracotta, no sheen haze
+    m = bpy.data.materials.get('Bedroom 2 – Bed #95 runner')
+    if m:
+        mx = next((n for n in m.node_tree.nodes if n.type == 'MIX' and n.blend_type == 'MULTIPLY'), None); pr = next((n for n in m.node_tree.nodes if n.type == 'BSDF_PRINCIPLED'), None)
+        if mx and not mx.inputs['B'].links: mx.inputs['B'].default_value = (*[v * 1.23 for v in _lin('#b5562f')], 1)
+        if pr: pr.inputs['Sheen Weight'].default_value = 0.05
+    # Bed 3: ONE paisley plane, corner to corner, flush with the pier face (build-out over the recess)
+    w = get('Walls'); wpb = bpy.data.materials.get('Wallpaper buta_teal'); pn = get(P + 'Bedroom 3 headboard panel')
+    if w and wpb and pn and not get(P + 'Bedroom 3 paisley build-out'):
+        for n in (P + 'Bedroom 3 pier paisley', P + 'Bedroom 3 pier return paisley'):
+            o = get(n)
+            if o: delete(o, 'review r3: replaced by one paisley build-out plane (no seam)')
+        pier = [o for o in bpy.data.objects if o.parent is None and o.name.startswith('v8_wallfix M11')]
+        plo, phi = bounds(pier) if pier else (Vector((6.121, -0.4925, 0)), Vector((6.411, 0.94, 2.9)))
+        nlo, nhi = fb(pn); recess = nlo.x - 0.001; px = phi.x
+        sw = wall_dist((px + 0.3, 0.5, 1.2), (0, -1, 0)); ys = (0.5 - sw) if sw else -0.338
+        cz = wall_dist((px + 0.3, 0.5, 2.0), (0, 0, 1)); ceil = 2.0 + cz if cz else 2.9
+        hz = nhi.z + 0.03
+        created(_clad(P + 'Bedroom 3 paisley build-out', (recess, ys + 0.001, hz), (px + 0.004, 2.7547 - 0.002, ceil - 0.0005), wpb, w),
+                'review r3: paisley on ONE plane flush with the pier face, corner to corner (one object, no seam), ends on the same line as the teak panel')
+    # Bed 3: richer rani cotton, lamps lit
+    if get('Bedroom 3 – Bed #140'):
+        _set_mix_b('Bedroom 3 – Bed #140 cover', '#b8306e', 1.85)
+        m = bpy.data.materials.get('Bedroom 3 – Bed #140 cover'); pr = next((n for n in m.node_tree.nodes if n.type == 'BSDF_PRINCIPLED'), None) if m else None
+        if pr: pr.inputs['Sheen Weight'].default_value = 0.35
+    for n in ('Bedroom 3 – Nightstand #141 lamp', 'Bedroom 3 – Nightstand #142 lamp'):
+        lp = get(n)
+        if lp and not get(P + n + ' light'):
+            lo, hi = fb(lp); ld = bpy.data.lights.new(P + n + ' light', 'POINT'); ld.energy = 18; ld.color = (1.0, 0.68, 0.36); ld.shadow_soft_size = 0.04
+            lo_ = link(bpy.data.objects.new(P + n + ' light', ld)); lo_.location = ((lo.x + hi.x) / 2, (lo.y + hi.y) / 2, lo.z + (hi.z - lo.z) * 0.72)
+            lo_.parent = lp; lo_.matrix_parent_inverse = lp.matrix_world.inverted(); created(lo_, 'review r3: lamp lit (2700 K) so the pink linen shade glows')
+    # balcony chairs: slatted old-teak backs (4 horizontal slats) in place of the cane panel
+    oak = bpy.data.materials.get('seat_wood_5a3620')
+    for n in ('West Balcony – Chair #186', 'West Balcony – Chair #187', 'West Balcony – Chair #188', 'West Balcony – Chair #189', 'Master Balcony – Chair #215'):
+        ch = get(n)
+        if not ch or get(P + n + ' slat 0'): continue
+        cane = next((q for q in meshes(ch) if q.name.endswith('_cane')), None)
+        if not cane: continue
+        lo, hi = bounds([cane]); delete(cane, 'STYLE CANE: balcony chair back -> slatted old teak')
+        H = hi.z - lo.z; g = 0.012; sh = (H - 3 * g) / 4
+        for k in range(4):
+            z0 = lo.z + k * (sh + g)
+            s = _box(P + n + f' slat {k}', (lo.x, lo.y, z0), (hi.x, hi.y, z0 + sh), oak); s.parent = ch; s.matrix_parent_inverse = ch.matrix_world.inverted()
+        R['created'].append({'name': P + n + ' slat 0..3', 'why': 'STYLE CANE: 4 horizontal oiled-teak slats, 12 mm gaps'})
+
+
 # ---------------------------------------------------------------- West Balcony tree  (#13)
 def _bark_mat():
     m = bpy.data.materials.get(P + 'frangipani bark')
@@ -1371,7 +1488,7 @@ def apply(log=print):
     sc = bpy.context.scene
     if sc.get('v8_rooms_applied'): log('v8_rooms: already applied'); return R
     upd()
-    for step in (soffit_leftovers, bedroom2, bedroom3, master, maid, maid_almirah, maid_finish, balcony_tree, curtains, colour_story, bedroom2_r2, bedroom3_r2, maid_r2, curtain_rings_tidy, bedroom2_r3, bedroom3_r3, maid_r3, balustrade_r3, curtain_rods_r3, no_cane_r4):
+    for step in (soffit_leftovers, bedroom2, bedroom3, master, maid, maid_almirah, maid_finish, balcony_tree, curtains, colour_story, bedroom2_r2, bedroom3_r2, maid_r2, curtain_rings_tidy, bedroom2_r3, bedroom3_r3, maid_r3, balustrade_r3, curtain_rods_r3, no_cane_r4, r4_fixes):
         try: step()
         except Exception as e:
             import traceback; traceback.print_exc(); R['skipped'].append(f'{step.__name__}: ERROR {e!r}')

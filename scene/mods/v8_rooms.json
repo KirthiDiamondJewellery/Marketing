@@ -143,6 +143,67 @@
     "Bedroom 3 – Ceiling pendant rim"
    ],
    "why": "STYLE: no cane - cane dome pendant replaced by an antique-brass pendant"
+  },
+  {
+   "name": "v8_rooms Bedroom 2 bedside ledge E",
+   "parts": [],
+   "why": "review r3: bedsides rebuilt as a matched pair of ledge-drawers"
+  },
+  {
+   "name": "v8_rooms Bedroom 2 ledge ceramic",
+   "parts": [
+    "v8_rooms Bedroom 2 ledge ceramic vase"
+   ],
+   "why": "review r3: bedsides rebuilt as a matched pair of ledge-drawers"
+  },
+  {
+   "name": "Bedroom 2 – Nightstand #96",
+   "parts": [
+    "Bedroom 2 – Nightstand #96 mesh"
+   ],
+   "why": "review r3: bedsides rebuilt as a matched pair of ledge-drawers"
+  },
+  {
+   "name": "v8_rooms Bedroom 2 nightstand books",
+   "parts": [
+    "v8_rooms Bedroom 2 nightstand books books"
+   ],
+   "why": "review r3: bedsides rebuilt as a matched pair of ledge-drawers"
+  },
+  {
+   "name": "v8_rooms Bedroom 3 pier paisley",
+   "parts": [],
+   "why": "review r3: replaced by one paisley build-out plane (no seam)"
+  },
+  {
+   "name": "v8_rooms Bedroom 3 pier return paisley",
+   "parts": [],
+   "why": "review r3: replaced by one paisley build-out plane (no seam)"
+  },
+  {
+   "name": "West Balcony – Chair #186_cane",
+   "parts": [],
+   "why": "STYLE CANE: balcony chair back -> slatted old teak"
+  },
+  {
+   "name": "West Balcony – Chair #187_cane",
+   "parts": [],
+   "why": "STYLE CANE: balcony chair back -> slatted old teak"
+  },
+  {
+   "name": "West Balcony – Chair #188_cane",
+   "parts": [],
+   "why": "STYLE CANE: balcony chair back -> slatted old teak"
+  },
+  {
+   "name": "West Balcony – Chair #189_cane",
+   "parts": [],
+   "why": "STYLE CANE: balcony chair back -> slatted old teak"
+  },
+  {
+   "name": "Master Balcony – Chair #215_cane",
+   "parts": [],
+   "why": "STYLE CANE: balcony chair back -> slatted old teak"
   }
  ],
  "moved": [
@@ -780,6 +841,70 @@
   {
    "name": "v8_rooms Bedroom 3 pendant",
    "why": "brass_lantern pendant in Antique brass (drop 0.65 m), the room light moved to its bulb"
+  },
+  {
+   "name": "material v8_rooms bed sheet ivory",
+   "why": "copy of bed sheet"
+  },
+  {
+   "name": "material v8_rooms bed pillow ivory",
+   "why": "copy of bed pillow"
+  },
+  {
+   "name": "v8_rooms Bedroom 2 bedside drawer E",
+   "why": "review r3: wall-hung teak ledge-drawer 0.24 x 0.30 x 0.12 m (width set by the wardrobe-door swing on the E side; the W side matches)"
+  },
+  {
+   "name": "v8_rooms Bedroom 2 bedside books E",
+   "why": "styling: book(s) on the ledge-drawer"
+  },
+  {
+   "name": "v8_rooms Bedroom 2 ledge ceramic",
+   "why": "saffron ceramic on the book"
+  },
+  {
+   "name": "v8_rooms Bedroom 2 bedside drawer W",
+   "why": "review r3: wall-hung teak ledge-drawer 0.24 x 0.30 x 0.12 m (width set by the wardrobe-door swing on the E side; the W side matches)"
+  },
+  {
+   "name": "v8_rooms Bedroom 2 bedside books W",
+   "why": "styling: book(s) on the ledge-drawer"
+  },
+  {
+   "name": "v8_rooms Bedroom 2 ledge ceramic W",
+   "why": "teal ceramic on the books (pair, hero colours)"
+  },
+  {
+   "name": "v8_rooms Bedroom 3 paisley build-out",
+   "why": "review r3: paisley on ONE plane flush with the pier face, corner to corner (one object, no seam), ends on the same line as the teak panel"
+  },
+  {
+   "name": "v8_rooms Bedroom 3 – Nightstand #141 lamp light",
+   "why": "review r3: lamp lit (2700 K) so the pink linen shade glows"
+  },
+  {
+   "name": "v8_rooms Bedroom 3 – Nightstand #142 lamp light",
+   "why": "review r3: lamp lit (2700 K) so the pink linen shade glows"
+  },
+  {
+   "name": "v8_rooms West Balcony – Chair #186 slat 0..3",
+   "why": "STYLE CANE: 4 horizontal oiled-teak slats, 12 mm gaps"
+  },
+  {
+   "name": "v8_rooms West Balcony – Chair #187 slat 0..3",
+   "why": "STYLE CANE: 4 horizontal oiled-teak slats, 12 mm gaps"
+  },
+  {
+   "name": "v8_rooms West Balcony – Chair #188 slat 0..3",
+   "why": "STYLE CANE: 4 horizontal oiled-teak slats, 12 mm gaps"
+  },
+  {
+   "name": "v8_rooms West Balcony – Chair #189 slat 0..3",
+   "why": "STYLE CANE: 4 horizontal oiled-teak slats, 12 mm gaps"
+  },
+  {
+   "name": "v8_rooms Master Balcony – Chair #215 slat 0..3",
+   "why": "STYLE CANE: 4 horizontal oiled-teak slats, 12 mm gaps"
   }
  ],
  "modified": [
@@ -1002,6 +1127,41 @@
    "name": "Master Balcony – Chair #215",
    "change": "material seat_cane -> seat_wood_5a3620",
    "why": "STYLE: no cane - solid walnut back panel"
+  },
+  {
+   "name": "Plaster Paint Bedroom 2",
+   "change": "tint -> warm lime #e9dfcf",
+   "why": "review r3: walls read blue-grey / mauve"
+  },
+  {
+   "name": "Plaster Paint Bedroom 3",
+   "change": "tint -> warm lime #e9dfcf",
+   "why": "review r3: walls read blue-grey / mauve"
+  },
+  {
+   "name": "Bedroom 2 – Bed #95",
+   "change": "material bed sheet -> v8_rooms bed sheet ivory",
+   "why": "review r3: ivory linen bedding (#efe8da), not stark white"
+  },
+  {
+   "name": "Bedroom 2 – Bed #95",
+   "change": "material bed pillow -> v8_rooms bed pillow ivory",
+   "why": "review r3: ivory linen bedding (#efe8da), not stark white"
+  },
+  {
+   "name": "Bedroom 3 – Bed #140",
+   "change": "material bed sheet -> v8_rooms bed sheet ivory",
+   "why": "review r3: ivory linen bedding (#efe8da), not stark white"
+  },
+  {
+   "name": "Bedroom 3 – Bed #140",
+   "change": "material bed pillow -> v8_rooms bed pillow ivory",
+   "why": "review r3: ivory linen bedding (#efe8da), not stark white"
+  },
+  {
+   "name": "Wallpaper leaf_light",
+   "change": "leaf print hue-shifted: blush leaves -> terracotta/ochre, sage -> teal-green, sat x1.45",
+   "why": "review r3: the one print shares the hero colours"
   }
  ],
  "skipped": [],
