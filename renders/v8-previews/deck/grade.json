@@ -1,0 +1,42 @@
+{
+ "deck_bar_hero": {
+  "wb": 5000.0,
+  "neutral_RB": 15.000015258789062
+ },
+ "deck_bar_hero_dusk": {
+  "wb": 3000.0,
+  "neutral_RB": 37.0
+ },
+ "deck_bar": {
+  "wb": 5000.0,
+  "neutral_RB": 15.000015258789062
+ },
+ "deck_bar_dusk": {
+  "wb": 3000.0,
+  "neutral_RB": 28.0
+ },
+ "deck_bar_seat": {
+  "wb": 5000.0,
+  "neutral_RB": -22.000015258789062
+ },
+ "deck_from_living": {
+  "wb": 5000.0,
+  "neutral_RB": 13.0
+ },
+ "deck_outward": {
+  "wb": 5000.0,
+  "neutral_RB": -18.000015258789062
+ },
+ "river_from_railing": {
+  "wb": 5000.0,
+  "neutral_RB": -21.000015258789062
+ },
+ "master_window": {
+  "wb": 5000.0,
+  "neutral_RB": 7.0
+ },
+ "bed1_window": {
+  "wb": 5000.0,
+  "neutral_RB": -13.0
+ }
+}
