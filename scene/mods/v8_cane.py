@@ -1149,24 +1149,25 @@ def bar_bm(p0, p1, w, t, bevel=0.0025, segs=2, up=(0, 0, 1)):
     bmesh.ops.transform(bm, matrix=M, verts=bm.verts); return bm
 
 def build_balcony_chair_master(teak, pad):
-    """outdoor armchair, front -Y: 58 W x 56 D x 88 H, seat 42 (pad 46.5), arms 65.  Square 42 mm legs, raked back posts, 6 seat slats,
-    4 back slats following the 10.6 deg rake, softly rounded 65 x 25 mm arms; every arris 2.5 mm."""
+    """outdoor armchair, front -Y: 58 W x 56 D x 84 H, seat 42 (pad 46.5), arms 65.  Square 42 mm legs, raked back posts, 6 seat slats,
+    3 back slats + a 9 cm crest rail capping the posts, following the 10.6 deg rake, softly rounded 65 x 25 mm arms; every arris 2.5 mm."""
     parts = {}; bm = bmesh.new(); xo = 0.25; lw = 0.042
     rake = lambda z: 0.22 + (z - 0.40) / 0.48 * 0.09
     for sx in (-1, 1):
         join_bm(bm, bar_bm((sx * xo, -0.24, 0.0), (sx * xo, -0.24, 0.630), lw, lw))                       # front leg up to the arm
         join_bm(bm, bar_bm((sx * xo, 0.22, 0.0), (sx * xo, 0.22, 0.415), lw, lw))                         # back leg
-        join_bm(bm, bar_bm((sx * xo, 0.22, 0.395), (sx * xo, rake(0.88), 0.88), lw, lw))                  # raked back post
+        join_bm(bm, bar_bm((sx * xo, 0.22, 0.395), (sx * xo, rake(0.835), 0.835), lw, lw, bevel=0.006, segs=3))  # raked back post, ends flush with the crest
         join_bm(bm, bar_bm((sx * xo, -0.24 + lw / 2, 0.365), (sx * xo, 0.22 - lw / 2, 0.365), 0.022, 0.07))  # side rail
         join_bm(bm, bar_bm((sx * xo, -0.24 + lw / 2, 0.08), (sx * xo, 0.22 - lw / 2, 0.08), 0.022, 0.04))    # low stretcher
     for y in (-0.24, 0.22): join_bm(bm, bar_bm((-xo + lw / 2, y, 0.365), (xo - lw / 2, y, 0.365), 0.07, 0.022))   # front / back rail
     for i in range(6):                                                                                 # seat slats on the rails
         y = -0.2175 + i * 0.075 + 0.0325
         join_bm(bm, bar_bm((-xo - 0.012, y, 0.410), (xo + 0.012, y, 0.410), 0.065, 0.020))
-    for z in (0.53, 0.62, 0.71, 0.80):                                                                 # back slats, raked
+    for z, h in ((0.520, 0.055), (0.600, 0.055), (0.680, 0.055)):                                     # back slats, raked
         y = rake(z) + 0.004
-        b = bar_bm((-xo + lw / 2 - 0.004, y, z), (xo - lw / 2 + 0.004, y, z), 0.060, 0.018)
-        join_bm(bm, b)
+        join_bm(bm, bar_bm((-xo + lw / 2 - 0.004, y, z), (xo - lw / 2 + 0.004, y, z), h, 0.018))
+    yc = rake(0.79) + 0.004                                                                            # deeper crest rail spans the posts and caps them
+    join_bm(bm, bar_bm((-xo - lw / 2, yc, 0.79), (xo + lw / 2, yc, 0.79), 0.090, 0.024, bevel=0.008, segs=3))
     for sx in (-1, 1):                                                                                 # softly rounded arms
         join_bm(bm, bar_bm((sx * xo, -0.275, 0.6425), (sx * xo, rake(0.63) + 0.01, 0.6425), 0.065, 0.025, bevel=0.010, segs=4))
     parts['frame'] = mk_obj(PFX + 'balcony teak chair frame', bm, teak, angle=40)
