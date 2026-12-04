@@ -8,7 +8,9 @@ from mathutils import Vector
 blend, pdir = sys.argv[-2], sys.argv[-1]
 src = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'deck_previews.py')).read()
 VIEWS = eval(src[src.index('VIEWS = {') + 8: src.index('\n}\n') + 2])
-WB = {v: (3500 if v.endswith('_dusk') else 5000) for v in VIEWS}
+import json
+_g = os.path.join(pdir, 'grade.json'); G = json.load(open(_g)) if os.path.exists(_g) else {}
+WB = {v: (f"{G[v]['wb']:.0f} K, R-B {G[v]['neutral_RB']:+.0f}" if v in G else ('3500 K' if v.endswith('_dusk') else '5000 K')) for v in VIEWS}
 bpy.ops.wm.open_mainfile(filepath=blend); sc = bpy.context.scene; dg = bpy.context.evaluated_depsgraph_get()
 W_, H_ = 1280, 800
 S = [  # view, label, object-name substring, target
@@ -28,6 +30,10 @@ S = [  # view, label, object-name substring, target
     ('deck_outward', 'planter bed', 'Planter bed&V7 deck old teak', 'V7 deck old teak #6b4428-#8a5a30'),
     ('deck_outward', 'armchair seats', 'Armchair&cotton teal', 'teal cotton #1d6b68'),
     ('deck_outward', 'planting', 'Planter bed grasses', 'greens #24331c-#8f8a52'),
+    ('deck_outward', 'armchair frames', 'Armchair&V7 deck old teak', 'V7 deck old teak #6b4428-#8a5a30'),
+    ('deck_outward', 'column jasmine leaves', 'Column jasmine leaves', '#24401f'),
+    ('deck_bar_seat', 'return worktop', 'Bar counter top', 'Terrazzo worktop #e4dccb'),
+    ('deck_bar_hero_dusk', 'deck boards under the return lip LED', 'Floor Deck', 'deck timber, 2700 K pool'),
 ]
 def cam_for(view):
     eye, t, lens = VIEWS[view][:3]
@@ -57,8 +63,8 @@ for view, label, sub, tgt in S:
         im = bpy.data.images.load(os.path.join(pdir, view + '.jpg')); im.colorspace_settings.name = 'Non-Color'
         imgs[view] = np.array(im.pixels[:], dtype=np.float32).reshape(im.size[1], im.size[0], 4)[::-1, :, :3]
     px = np.array([imgs[view][y, x] for x, y, n in hits[view] if all(k in n for k in sub.split('&'))])
-    if len(px) == 0: print(f'| {view} ({WB[view]} K) | {label} | {tgt} | (not in frame) | 0 |'); continue
+    if len(px) == 0: print(f'| {view} ({WB[view]}) | {label} | {tgt} | (not in frame) | 0 |'); continue
     lum = px @ np.array([0.2126, 0.7152, 0.0722]); lo, hi = np.percentile(lum, 60), np.percentile(lum, 90)
     sel = px[(lum >= lo) & (lum <= hi)] if len(px) > 4 else px
     hx = '#' + ''.join(f'{int(round(min(1, max(0, v)) * 255)):02x}' for v in sel.mean(0))
-    print(f'| {view} ({WB[view]} K) | {label} | {tgt} | {hx} | {len(px)} |')
+    print(f'| {view} ({WB[view]}) | {label} | {tgt} | {hx} | {len(px)} |')
