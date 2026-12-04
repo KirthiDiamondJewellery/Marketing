@@ -19,10 +19,10 @@ sc.view_settings.white_balance_temperature = 3500
 SHOTS = [
  ('bed2_wardrobe',         (-7.45, -3.60, 1.50), (-4.36, -4.85), 24, 1.55, 0.0, 0,   [(-4.37, -4.20, 1.50)]),
  ('bed2_cornice_corner',   (-6.40, -3.40, 1.55), (-4.36, -5.33), 40, 2.78, 0.0, 20,  [(-4.37, -4.60, 2.60)]),
- ('bed2_base',             (-5.30, -2.30, 1.40), (-4.20, -3.40), 24, 0.90, 0.2, 15,  [(-4.37, -3.40, 0.50), (-4.38, -2.95, 0.6)]),
- ('bed3_wardrobe',         ( 6.50,  1.00, 1.50), ( 8.47,  3.69), 24, 1.50, 0.1, 20,  [( 8.10,  3.67, 1.50)]),
- ('bed3_cornice_corner',   ( 7.40,  2.00, 1.55), ( 9.55,  3.69), 40, 2.78, 0.0, 20,  [( 9.10,  3.67, 2.55)]),
- ('bed3_base',             ( 7.00,  2.60, 1.40), ( 8.60,  3.69), 24, 0.85, 0.1, 15,  [( 8.10,  3.67, 0.60)]),
+ ('bed2_base',             (-5.45, -2.22, 1.35), (-4.25, -3.30), 24, 0.85, 0.2, 15,  [(-4.37, -3.40, 0.50), (-4.38, -2.95, 0.6)]),
+ ('bed3_wardrobe',         ( 6.60,  0.70, 1.50), ( 8.60,  3.69), 26, 1.62, 0.3, 0,  [( 8.10,  3.67, 1.50)]),
+ ('bed3_cornice_corner',   ( 7.40,  2.00, 1.55), ( 9.55,  3.69), 40, 2.78, 0.3, 20,  [( 9.10,  3.67, 2.55)]),
+ ('bed3_base',             ( 7.00,  2.60, 1.40), ( 8.60,  3.69), 24, 0.85, 0.35, 15,  [( 8.10,  3.67, 0.60)]),
  ('maid_almirah',          (-6.60,  7.58, 1.50), (-5.50,  8.58), 24, 1.85, -0.3, 0,  [(-5.50,  8.56, 1.40)]),
  ('maid_base',             (-5.85,  7.60, 1.00), (-5.50,  8.58), 18, 0.45, 0.0, 0,   [(-5.50,  8.56, 0.50)]),
  ('maid_top',              (-5.85,  7.60, 1.55), (-5.50,  8.58), 18, 2.55, 0.0, 0,   [(-5.50,  8.56, 2.50)]),
@@ -59,7 +59,26 @@ for shot in SHOTS:
     bpy.context.view_layer.update()
     px = [world_to_camera_view(sc, co, V(p)) for p in samples]
     sc.render.filepath = os.path.join(outdir, name + '.jpg')
-    print('RENDER', name, 'shift %.3f' % cd.shift_y, flush=True); bpy.ops.render.render(write_still=True)
+    print('RENDER', name, 'shift %.3f' % cd.shift_y, flush=True); bpy.ops.render.render(write_still=False)
+    # STYLE neutral test (18:50 UTC): grade the one render at 3500 K and 5000 K (view transform only); median R-B of bright,
+    # low-saturation pixels: warm at 3500 K -> lamp-lit -> 3500 K (sage views: 3000 K), else daylight -> 5000 K (+0.25 EV if dim)
+    from PIL import Image
+    rr = bpy.data.images['Render Result']; tmp = os.path.join(outdir, '_wb.jpg'); stats = {}
+    for wb in (3500, 5000):
+        sc.view_settings.white_balance_temperature = wb; rr.save_render(tmp, scene=sc)
+        px_ = list(Image.open(tmp).convert('RGB').resize((160, 100)).getdata())
+        neu = [q for q in px_ if max(q) - min(q) < 40 and sum(q) / 3 > 140]
+        rb = sorted(q[0] - q[2] for q in neu); stats[wb] = (rb[len(rb) // 2] if rb else 0, len(neu), sum(sum(q) for q in px_) / (3 * len(px_)))
+    forced = os.environ.get('WB_' + name)
+    if forced: wbv = float(forced)
+    elif stats[3500][0] > 0: wbv = 3000 if name.startswith('utility') else 3500
+    else:
+        wbv = 5000
+        if stats[5000][2] < 95: sc.view_settings.exposure += 0.25
+    sc.view_settings.white_balance_temperature = wbv; rr.save_render(sc.render.filepath, scene=sc)
+    try: os.remove(tmp)
+    except Exception: pass
+    print('WBTEST', name, 'median R-B @3500 = %d, @5000 = %d (n=%d) -> WB %d' % (stats[3500][0], stats[5000][0], stats[3500][1], wbv), flush=True)
     try:
         from PIL import Image
         im = Image.open(sc.render.filepath).convert('RGB'); W, H = im.size
