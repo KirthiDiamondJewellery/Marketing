@@ -609,9 +609,9 @@ def _amber_glass_mat():
     if m: return m
     m = bpy.data.materials.new(PREFIX + 'amber frosted glass'); m.use_nodes = True; m[TAG] = 'created'
     p = next(n for n in m.node_tree.nodes if n.type == 'BSDF_PRINCIPLED')
-    p.inputs['Base Color'].default_value = (0.78, 0.46, 0.18, 1); p.inputs['Roughness'].default_value = 0.42
-    if 'Transmission Weight' in p.inputs: p.inputs['Transmission Weight'].default_value = 0.35
-    p.inputs['Emission Color'].default_value = (1.0, 0.50, 0.16, 1); p.inputs['Emission Strength'].default_value = 1.2
+    p.inputs['Base Color'].default_value = (0.60, 0.27, 0.06, 1); p.inputs['Roughness'].default_value = 0.42   # deep amber: must
+    if 'Transmission Weight' in p.inputs: p.inputs['Transmission Weight'].default_value = 0.2               # still read amber
+    p.inputs['Emission Color'].default_value = (1.0, 0.28, 0.04, 1); p.inputs['Emission Strength'].default_value = 0.7  # at 3000 K WB
     return m
 
 
