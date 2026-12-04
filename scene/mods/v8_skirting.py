@@ -628,8 +628,8 @@ def _timber_material():
             for nd in m.node_tree.nodes:
                 if nd.type == 'MIX' and getattr(nd, 'blend_type', '') == 'MULTIPLY':
                     b = next((sk for sk in nd.inputs if sk.name == 'B' and sk.enabled and not sk.links and hasattr(sk.default_value, '__len__') and len(sk.default_value) == 4), None)
-                    if b is not None: b.default_value = (0.42, 0.26, 0.05, 1.0)
-                if nd.type == 'HUE_SAT' and not nd.inputs['Value'].links: nd.inputs['Saturation'].default_value = 1.3
+                    if b is not None: b.default_value = (0.40, 0.25, 0.22, 1.0)
+                if nd.type == 'HUE_SAT' and not nd.inputs['Value'].links: nd.inputs['Saturation'].default_value = 0.95
             return m
     m = bpy.data.materials.new(PKG + ' teak'); m.use_nodes = True
     nt = m.node_tree; p = next(n for n in nt.nodes if n.type == 'BSDF_PRINCIPLED')
