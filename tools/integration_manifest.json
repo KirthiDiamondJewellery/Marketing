@@ -23,8 +23,8 @@
    "branch": "apartment-13c",
    "source": "origin/apartment-13c:scene/mods/v8_wallfix.py",
    "log_env": "V8_LOGF",
-   "sha": "c56cdeb",
-   "note": "ORDER (orchestrator, 17:00): runs FIRST, before v7_kitchen, so v8_walkin_pantry's 0.371 m Utility-door move is not undone by wallfix rebuilding that door at the old opening; pinned to c56cdeb (skips that door when scene['v8_walkin_pantry_moved'] is set; heads_to_linings removes the 2.10 soffit faces)"
+   "sha": "ad87e9d",
+   "note": "ORDER (orchestrator, 17:00): runs FIRST, before v7_kitchen, so v8_walkin_pantry's 0.371 m Utility-door move is not undone by wallfix rebuilding that door at the old opening; pinned to ad87e9d (looped heads_to_linings soffit sweep + final stage; was c56cdeb) (skips that door when scene['v8_walkin_pantry_moved'] is set; heads_to_linings removes the 2.10 soffit faces)"
   },
   {
    "module": "v7_kitchen",
