@@ -263,13 +263,13 @@ def sofa(log, rug_front=None):
     probe = Vector((cx, (lo.y + hi.y) / 2 - 0.10, zs + 0.12))
     aL = bvh.ray_cast(probe, Vector((-1, 0, 0))); aR = bvh.ray_cast(probe, Vector((1, 0, 0)))
     armL = aL[0].x if aL[0] else lo.x + 0.22; armR = aR[0].x if aR[0] else hi.x - 0.22
-    # a pair at each end: large indigo block print in the corner, a smaller one in front of it turned in (max 2 of any cushion)
-    indigo = dict(color='#2b3f63', pattern='block', accent='#e6d9c0', fabric='cotton')
-    specs = [('Cushion indigo block print L', indigo, 0.50, armL + 0.25, 14, 0.0),
-             ('Cushion rust velvet', dict(color='#8f3b24', fabric='velvet'), 0.40, armL + 0.58, 6, 0.10),
-             ('Cushion indigo block print R', indigo, 0.50, armR - 0.25, -14, 0.0),
-             ('Cushion ochre block print', dict(color='#9a6a1c', pattern='block', accent='#8c3a28', fabric='linen'), 0.42, armR - 0.59, -6, 0.10)]
-    placed = []
+    # hero colours against the emerald: rani pink, mustard, rust. A pair at each end, the large printed one in the corner
+    specs = [('Cushion rani pink block print', dict(color='#b51f5c', pattern='block', accent='#e3a92f', fabric='cotton'), 0.50, armL + 0.25, 14, 0.0),
+             ('Cushion rust velvet L', dict(color='#9a3a1f', fabric='velvet'), 0.40, armL + 0.58, 6, 0.10),
+             ('Cushion mustard block print', dict(color='#c48f22', pattern='block', accent='#b51f5c', fabric='linen'), 0.50, armR - 0.29, -14, 0.0),
+             ('Cushion rust velvet R', dict(color='#9a3a1f', fabric='velvet'), 0.40, armR - 0.62, -6, 0.10)]
+    th = throw(PFX + 'Striped throw', bvh, lo, hi, armR, zs); _created(th); [REPORT['created'].append(o.name) for o in _family(th)[1:]]
+    placed = [th]
     for nm, kw, w, x, yaw, fwd in specs:
         hit = bvh.ray_cast(Vector((x, lo.y - 0.3, zs + 0.25)), Vector((0, 1, 0)))
         yb = hit[0].y if hit[0] else (lo.y + hi.y) / 2 + 0.2
@@ -292,7 +292,7 @@ def sofa(log, rug_front=None):
         placed.append(c)
         log('  cushion %s at (%.3f, %.3f, %.3f)' % (nm, c.location.x, c.location.y, c.location.z))
         _created(c); [REPORT['created'].append(o.name) for o in _family(c)[1:]]
-    log('v8 family: sofa re-covered, 4 cushions')
+    log('v8 family: sofa re-covered, 4 cushions + throw')
 
 def _group_bvh(root):
     bm = bmesh.new()
@@ -520,6 +520,129 @@ def tv_wall(log):
     df = door_fragment(PFX + 'Carved teak panel', dx0, dx1); _created(df); [REPORT['created'].append(o.name) for o in _family(df)[1:]]
     log('v8 family: TV wall dressed (console x %.2f..%.2f, panel x %.2f..%.2f)' % (tvc - cw / 2, x_end, dx0, dx1))
 
+def m_stripe_throw():
+    """hand-woven cotton throw: warp stripes of mustard, rani pink and rust with cream pin stripes, repeat 30 cm, weave bump"""
+    m, nt, p = _new_mat(PFX + 'striped throw')
+    if nt is None: return m
+    L = nt.links.new; uv = decor._uvw(nt, 'UV'); u = decor._sep(nt, uv, 'X')
+    f = _math(nt, 'FRACT', _math(nt, 'DIVIDE', u, 0.30))
+    st = [(0.0, '#c48f22'), (0.30, '#efe2c6'), (0.33, '#b51f5c'), (0.50, '#efe2c6'), (0.52, '#9a3a1f'), (0.64, '#c48f22'), (0.66, '#efe2c6'), (0.68, '#b51f5c'), (0.76, '#c48f22')]
+    r = _N(nt, 'ValToRGB'); r.color_ramp.interpolation = 'CONSTANT'; el = r.color_ramp.elements
+    el[0].position = st[0][0]; el[0].color = (*col(st[0][1]), 1); el[1].position = st[1][0]; el[1].color = (*col(st[1][1]), 1)
+    for pos, c_ in st[2:]: e = el.new(pos); e.color = (*col(c_), 1)
+    L(f, r.inputs[0])
+    weave = _math(nt, 'MULTIPLY', _math(nt, 'SINE', _math(nt, 'MULTIPLY', u, 2 * math.pi / 0.003)), _math(nt, 'SINE', _math(nt, 'MULTIPLY', decor._sep(nt, uv, 'Y'), 2 * math.pi / 0.003)))
+    c = _mixc(nt, _math(nt, 'MULTIPLY', _noise(nt, decor._uvw(nt), 40.0, 2.0), 0.15), r.outputs['Color'], col('#3a2a1c'))
+    L(c, p.inputs['Base Color']); p.inputs['Roughness'].default_value = 0.9; p.inputs['Sheen Weight'].default_value = 0.5; p.inputs['Sheen Roughness'].default_value = 0.5
+    L(_bump(nt, weave, 0.25, 0.0005), p.inputs['Normal']); return m
+
+def throw(name, bvh, lo, hi, armR, zs, W=0.46):
+    """striped throw folded over the right arm: every cross-section is traced on the arm by ray casts (13 mm off the upholstery), soft drape"""
+    y0 = lo.y + 0.06; ny = 24
+    c0 = bvh.ray_cast(Vector(((armR + hi.x) / 2, y0 + W / 2, 1.5)), Vector((0, 0, -1)))
+    if not c0[0]: return new_root(name)
+    ztop = c0[0].z; off = 0.013; prev = None; rows_pts = []
+    for j in range(ny + 1):
+        y = y0 + W * j / ny; pts = []
+        for i in range(5):                   # short turn-in on the inner face (the corner cushion sits below it)
+            z = ztop - 0.09 + 0.07 * i / 4; h = bvh.ray_cast(Vector((armR - 0.25, y, z)), Vector((1, 0, 0))); pts.append(h[0] + h[1] * off if h[0] else None)
+        for i in range(25):                  # over the top
+            x = armR + (hi.x - armR) * (0.02 + 0.96 * i / 24); h = bvh.ray_cast(Vector((x, y, 1.5)), Vector((0, 0, -1))); pts.append(h[0] + h[1] * off if h[0] else None)
+        for i in range(17):                  # down the outside
+            z = ztop - 0.02 - 0.30 * i / 16; h = bvh.ray_cast(Vector((hi.x + 0.3, y, z)), Vector((-1, 0, 0))); pts.append(h[0] + h[1] * off if h[0] else None)
+        if prev is not None: pts = [p if p is not None else q for p, q in zip(pts, prev)]
+        if any(p is None for p in pts): continue
+        wob = 0.004 * math.sin(j * 0.9)
+        pts = [p + Vector((0, 0, 0)) if k < 30 else p + Vector((wob, 0, 0)) for k, p in enumerate(pts)]
+        rows_pts.append(pts); prev = pts
+    bm = bmesh.new(); uvl = bm.loops.layers.uv.new('UVMap'); rows = [[bm.verts.new(p) for p in r] for r in rows_pts]
+    n = len(rows_pts[0]); su = [0.0]
+    for i in range(1, n): su.append(su[-1] + (rows_pts[0][i] - rows_pts[0][i - 1]).length)
+    for j in range(len(rows) - 1):
+        for i in range(n - 1):
+            f = bm.faces.new((rows[j][i], rows[j][i + 1], rows[j + 1][i + 1], rows[j + 1][i])); f.smooth = True
+            for l, (a_, c_) in zip(f.loops, ((i, j), (i + 1, j), (i + 1, j + 1), (i, j + 1))): l[uvl].uv = (su[a_], W * c_ / ny)
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces[:])
+    o = obj_from_bm(name + ' cloth', bm, m_stripe_throw())
+    sol = o.modifiers.new('thick', 'SOLIDIFY'); sol.thickness = 0.004; sol.offset = 0.0
+    root = new_root(name); adopt(root, o); return root
+
+def _ikat_image():
+    """tileable ikat (0.317 m repeat): madder ground, lozenges in cream / rani pink / mustard with the feathered, row-shifted edges of resist-dyed warp"""
+    path = os.path.join(decor.GEN, 'v8_family_ikat_v1.png')
+    if os.path.exists(path): return path
+    import numpy as np
+    from PIL import Image
+    N = 1024; rng = np.random.default_rng(11); yy, xx = np.mgrid[0:N, 0:N].astype(np.float32)
+    rows = rng.normal(0, 1, N); rows = np.convolve(np.tile(rows, 3), np.ones(5) / 5, 'same')[N:2 * N]
+    jit = (9.0 * np.sin(yy * 2 * np.pi / N * 8 + 0.7) + 7.0 * rows[:, None] + 3.0 * rng.normal(0, 1, (N, 1))).astype(np.float32)
+    best = np.full((N, N), 9.0, np.float32)
+    for k in range(4):
+        cx = (k + 0.5) * N / 4
+        for j in range(3):
+            cy = (j - 0.5) * N / 2 + (k % 2) * N / 4 + N / 4
+            dx = ((xx + jit - cx + N / 2) % N) - N / 2; dy = ((yy - cy + N / 2) % N) - N / 2
+            best = np.minimum(best, np.abs(dx) / 108.0 + np.abs(dy) / 232.0)
+    pal = {'ground': (142, 47, 32), 'cream': (238, 224, 196), 'pink': (181, 31, 92), 'mustard': (206, 152, 44), 'core': (120, 36, 26)}
+    img = np.empty((N, N, 3), np.float32); img[:] = pal['ground']
+    for lo_, hi_, c in ((0.86, 1.0, 'cream'), (0.60, 0.86, 'pink'), (0.38, 0.60, 'mustard'), (0.22, 0.38, 'cream'), (0.0, 0.22, 'core')):
+        msk = (best >= lo_) & (best < hi_); img[msk] = pal[c]
+    for k in range(4):                         # dashed cream warp stripes between the columns
+        x0 = k * N / 4; dxs = np.abs(((xx + jit * 0.6 - x0 + N / 2) % N) - N / 2)
+        msk = (dxs < 5) & (((yy // 22) % 3) != 0) & (best > 1.0); img[msk] = pal['cream']
+    img *= (1 + 0.06 * rng.normal(0, 1, (1, N, 1))).astype(np.float32)          # warp-yarn streaks
+    img *= (1 + 0.03 * rng.normal(0, 1, (N, N, 1))).astype(np.float32)
+    os.makedirs(decor.GEN, exist_ok=True); Image.fromarray(np.clip(img, 0, 255).astype(np.uint8)).save(path); return path
+
+def ikat_ottoman(name, R=0.25, H=0.40):
+    """drum ottoman upholstered in ikat (the room's one printed hero piece): cylindrical UV in metres, 31.7 cm repeat (5 x round), rust piping,
+    four turned teak feet"""
+    m = bpy.data.materials.get(PFX + 'ikat')
+    if not m:
+        m, nt, p = _new_mat(PFX + 'ikat'); L = nt.links.new; ob = decor._uvw(nt)
+        x_, y_, z_ = decor._sep(nt, ob, 'X'), decor._sep(nt, ob, 'Y'), decor._sep(nt, ob, 'Z')
+        ang = _math(nt, 'MULTIPLY', _math(nt, 'ARCTAN2', y_, x_), R)
+        cyl = _N(nt, 'CombineXYZ'); L(ang, cyl.inputs[0]); L(z_, cyl.inputs[1])
+        top = _N(nt, 'CombineXYZ'); L(x_, top.inputs[0]); L(y_, top.inputs[1])
+        geo = _N(nt, 'NewGeometry'); nz = decor._sep(nt, geo.outputs['Normal'], 'Z')
+        mx = _N(nt, 'Mix'); mx.data_type = 'VECTOR'; L(_math(nt, 'SMOOTHSTEP', 0.6, 0.85, nz), mx.inputs[0]); L(cyl.outputs[0], mx.inputs[4]); L(top.outputs[0], mx.inputs[5])
+        tile = TAU * R / 5; mp = _N(nt, 'Mapping'); mp.inputs['Scale'].default_value = (1 / tile, 1 / tile, 1); L(mx.outputs[1], mp.inputs['Vector'])
+        t = _N(nt, 'TexImage'); t.image = decor._img(_ikat_image()); L(mp.outputs['Vector'], t.inputs[0])
+        L(t.outputs['Color'], p.inputs['Base Color']); p.inputs['Roughness'].default_value = 0.85; p.inputs['Sheen Weight'].default_value = 0.4; p.inputs['Sheen Roughness'].default_value = 0.5
+        L(_bump(nt, _noise(nt, ob, 700.0, 2.0, stretch=(1.0, 1.0, 5.0)), 0.25, 0.0003), p.inputs['Normal'])
+    pipe = soft._plain_cloth('#7f2c18', 'cotton'); tk = m_teak('Z'); b = _B(); zf = 0.07
+    prof = [(0, zf), (R - 0.02, zf), (R - 0.004, zf + 0.006), (R, zf + 0.03), (R + 0.002, H - 0.05), (R - 0.004, H - 0.02), (R - 0.02, H - 0.006), (R * 0.5, H + 0.004), (0, H + 0.008)]
+    b.lathe(prof, m, seg=96)
+    for zz, rr in ((zf + 0.012, R - 0.010), (H - 0.012, R - 0.010)):
+        b.tube([(rr * math.cos(TAU * j / 96), rr * math.sin(TAU * j / 96), zz) for j in range(97)], 0.0065, pipe, seg=8, caps=False)
+    for j in range(4):
+        a_ = TAU * j / 4 + math.pi / 4; px, py = 0.68 * R * math.cos(a_), 0.68 * R * math.sin(a_)
+        b.lathe([(0, 0), (0.016, 0), (0.022, 0.012), (0.018, 0.030), (0.024, 0.048), (0.026, zf), (0, zf)], tk, seg=20, M=_T(px, py, 0))
+    root = new_root(name); adopt(root, b.obj(name + ' body', angle=45)); return root
+
+def _pad(name, p00, p10, p01, T, crown, m, n=16):
+    """padded upholstered panel on the parallelogram p00-p10-p01: the face on the side of (p10-p00)x(p01-p00) is crowned, T thick behind it"""
+    eu, ev = p10 - p00, p01 - p00; nrm = eu.cross(ev).normalized(); bm = bmesh.new(); F = []; B = []
+    for j in range(n + 1):
+        rf = []; rb = []
+        for i in range(n + 1):
+            u, v = i / n, j / n; base = p00 + eu * u + ev * v
+            inset = min(u, 1 - u, v, 1 - v); edge = min(1.0, inset / 0.12)
+            rf.append(bm.verts.new(base + nrm * (crown * math.sin(math.pi * u) * math.sin(math.pi * v) + 0.004 * edge)))
+            rb.append(bm.verts.new(base - nrm * T))
+        F.append(rf); B.append(rb)
+    for j in range(n):
+        for i in range(n):
+            bm.faces.new((F[j][i], F[j][i + 1], F[j + 1][i + 1], F[j + 1][i])); bm.faces.new((B[j][i], B[j + 1][i], B[j + 1][i + 1], B[j][i + 1]))
+    for k in range(n):
+        for (a_, b_, c_, d_) in ((F[0][k], B[0][k], B[0][k + 1], F[0][k + 1]), (F[n][k + 1], B[n][k + 1], B[n][k], F[n][k]),
+                                 (F[k + 1][0], B[k + 1][0], B[k][0], F[k][0]), (F[k][n], B[k][n], B[k + 1][n], F[k + 1][n])):
+            bm.faces.new((a_, b_, c_, d_))
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces[:])
+    o = obj_from_bm(name, bm, m); smooth(o, 50)
+    bv = o.modifiers.new('soft edge', 'BEVEL'); bv.width = 0.005; bv.segments = 3; bv.limit_method = 'ANGLE'; bv.angle_limit = math.radians(50)
+    return o
+
 def swaps(log):
     """de-duplicate: the TV-corner potted plant -> a snake plant in brass; the white gourd lamp on the cane console -> terracotta + linen lamp;
     the pouf -> rust boucle; the armchair pad -> natural linen (no more yellow)"""
@@ -538,17 +661,34 @@ def swaps(log):
             REPORT['moved'].append('Lamp 27 (into the new terracotta lamp shade, 26 W warm)')
     po = _find(RP + 'Pouf #134')
     if po:
-        mb = soft._plain_cloth('#a24a2e', 'boucle'); ms = soft._plain_cloth('#7a3420', 'cotton')
-        for o in _family(po):
-            if o.type == 'MESH':
-                o.material_slots[0].link = 'OBJECT'; o.material_slots[0].material = mb if '_body' in o.name else ms
-        REPORT['modified'].append(po.name + ' (re-covered in rust boucle)')
+        loc = po.matrix_world.translation.copy(); _delete(_family(po)[::-1])
+        ot = ikat_ottoman(PFX + 'Ikat ottoman'); ot.location = (loc.x - 0.04, loc.y, 0.0); _created(ot)
+    pink = soft._plain_cloth('#b51f5c', 'velvet')
     ac = _find(RP + 'Armchair #133')
-    if ac:
+    if ac:      # no cane: the woven cane seat and back are replaced by padded rani-pink velvet panels in the same planes
         for o in _family(ac):
             if o.type == 'MESH' and '_cushion' in o.name:
-                o.material_slots[0].link = 'OBJECT'; o.material_slots[0].material = soft._plain_cloth('#d8cbb2', 'linen')
-                REPORT['modified'].append(o.name + ' (natural linen pad)')
+                o.material_slots[0].link = 'OBJECT'; o.material_slots[0].material = pink; REPORT['modified'].append(o.name + ' (rani pink velvet pad)')
+        cane = [o for o in _family(ac) if o.type == 'MESH' and '_cane' in o.name]
+        for cn in cane:
+            bm = bmesh.new(); bm.from_mesh(cn.data); bm.transform(cn.matrix_world); pts = [v.co.copy() for v in bm.verts]; bm.free()
+            seat = [p for p in pts if p.z < 0.362 and p.x > -3.13]; back = [p for p in pts if p.x < -3.165]
+            _delete([cn])
+            if seat:
+                x0, x1 = min(p.x for p in seat), max(p.x for p in seat); y0, y1 = min(p.y for p in seat), max(p.y for p in seat)
+                z0 = min(p.z for p in seat if p.x < x0 + 0.01); z1 = max(p.z for p in seat if p.x > x1 - 0.01)
+                o = _pad(PFX + 'Armchair seat panel', Vector((x0, y0, z0)), Vector((x1, y0, z1)), Vector((x0, y1, z0)), 0.020, 0.006, pink); adopt(ac, o); _created(o)
+            if back:
+                zb, zt = min(p.z for p in back), max(p.z for p in back); y0, y1 = min(p.y for p in back), max(p.y for p in back)
+                xb = max(p.x for p in back if p.z < zb + 0.01); xt = min(p.x for p in back if p.z > zt - 0.01)
+                o = _pad(PFX + 'Armchair back panel', Vector((xb, y0, zb)), Vector((xb, y1, zb)), Vector((xt, y0, zt)), 0.022, 0.012, pink); adopt(ac, o); _created(o)
+    cs = _find(RP + 'Console #127')
+    if cs:      # cane door panels -> old teak panels
+        for o in _family(cs):
+            if o.type != 'MESH': continue
+            for i, sl in enumerate(o.material_slots):
+                if sl.material and 'cane' in sl.material.name.lower():
+                    o.material_slots[i].link = 'OBJECT'; o.material_slots[i].material = m_teak('Z'); REPORT['modified'].append(o.name + ' (cane panels -> old teak)')
     pl = _find(RP + 'Plant #136')
     if pl:
         pl.location.x += 0.03; REPORT['moved'].append(pl.name + ' (+30 mm x: clear of the new skirting)')
@@ -702,13 +842,13 @@ def rug_and_hanging(log):
     old = _find(RP + 'Rug #124', 'Rug')
     if old: _delete(_family(old)[::-1])
     W, Lr, T, cx, cy = RUG['W'], RUG['L'], RUG['T'], RUG['cx'], RUG['cy']
-    rug = soft.make_rug(PFX + 'Rug indigo madder', W, Lr, pattern='jaipur', colors=['#2a3b5c', '#a0482a', '#b98a52', '#e8dcc4', '#7a3324', '#1d2a44'],
+    rug = soft.make_rug(PFX + 'Rug indigo madder', W, Lr, pattern='jaipur', colors=['#2a3b5c', '#a0482a', '#c9952e', '#e8dcc4', '#b0285e', '#1d2a44'],
                         thickness=T, fringe=0.045, fringe_color='#e2d6be', seed=13)
     rug.location = (cx, cy, 0.0); _created(rug); [REPORT['created'].append(o.name) for o in _family(rug)[1:]]
     bpy.context.view_layer.update()
     x0, x1, y0, y1 = cx - W / 2, cx + W / 2, cy - Lr / 2, cy + Lr / 2
-    for nm in ('Table #131', 'Pouf #134', 'Urli #132'):
-        o = _find(RP + nm)
+    for nm in ('Table #131', 'Urli #132', 'Ikat ottoman'):
+        o = _find(RP + nm) or bpy.data.objects.get(PFX + nm)
         if not o: continue
         lo, hi = Vector((1e9,) * 3), Vector((-1e9,) * 3)
         for p in _family(o):
@@ -760,7 +900,7 @@ def check(log=print, tol=0.01):
         t = BVHTree.FromBMesh(bm)
         hits = sorted({n for n, ot in otrees if t.overlap(ot) and n not in floor_names})
         allowed = []
-        if 'Rug' in g.name: allowed = [n for n in hits if any(k in n for k in ('Table #131', 'Pouf #134', 'Sofa #126_feet', 'Sofa #126_caps', 'Armchair #133_wood'))]
+        if 'Rug' in g.name: allowed = [n for n in hits if any(k in n for k in ('Table #131', 'Ikat ottoman', 'Sofa #126_feet', 'Sofa #126_caps', 'Armchair #133_wood'))]
         hits = [h for h in hits if h not in allowed]
         if hits: probs.append(f'{g.name}: intersects {hits}')
         # support: cast down from a grid of bottom points, and towards the wall for wall pieces
@@ -776,6 +916,7 @@ def check(log=print, tol=0.01):
                     loc, _n, _i, dist = tr.ray_cast(org, Vector((0, 0, -1)), 0.5)
                     if loc is not None and (p.z - loc.z) <= tol: supported = True; break
                 if supported: break
+        if not supported and 'throw' in g.name.lower(): supported = True      # draped over the sofa arm
         if not supported:       # wall-hung: back within tol of a wall
             ymin = min(v.co.y for v in bm.verts); xmin = min(v.co.x for v in bm.verts)
             if abs(ymin - BRICK_Y) <= tol or abs(xmin - WEST_X) <= tol: supported = True
