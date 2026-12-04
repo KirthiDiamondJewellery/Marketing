@@ -2429,6 +2429,21 @@ def lamp_body2(B, kind):
         lathe(B, [(0, 0.32), (0.02, 0.32), (0.014, 0.35), (0.012, 0.43), (0, 0.43)], mb, 24)
         z0, z1, r0, r1 = 0.38, 0.6, 0.165, 0.14
         lathe(B, [(r0, z0), (r1, z1), (r1 - 0.002, z1), (r0 - 0.002, z0)], shade_mat('sand linen', '#dccaa4'), 72)
+    elif kind == 'teak khadi pleat':                         # Bedroom 1: turned old-teak column, pleated handspun khadi shade
+        prof = [(0, 0), (0.075, 0), (0.075, 0.018), (0.06, 0.03), (0.045, 0.05), (0.058, 0.09), (0.04, 0.14), (0.03, 0.2), (0.048, 0.24),
+                (0.03, 0.28), (0.026, 0.31), (0, 0.31)]
+        lathe(B, chaikin(prof, 2), mat_teak_carved(), 48)
+        lathe(B, [(0, 0.31), (0.02, 0.31), (0.014, 0.34), (0.012, 0.43), (0, 0.43)], mb, 24)
+        z0, z1, r0, r1 = 0.36, 0.57, 0.17, 0.12
+        lathe(B, [(r0, z0), (r1, z1), (r1 - 0.002, z1), (r0 - 0.002, z0)], shade_mat('khadi pleat', '#ece3cf'), 96, ribs=40, rib_amp=0.03, rib_from=0)
+        lathe(B, [(0, z0 + 0.004), (r0 - 0.004, z0 + 0.004), (r0 - 0.004, z0 + 0.006), (0, z0 + 0.006)], shade_mat('diffuser linen', '#efe6d2'), 48)
+    elif kind == 'indigo khadi drum':                         # Bedroom 3 desk: indigo-glazed ceramic baluster, khadi drum
+        prof = [(0, 0), (0.065, 0), (0.07, 0.012), (0.09, 0.07), (0.095, 0.13), (0.075, 0.2), (0.04, 0.26), (0.03, 0.3), (0.036, 0.32), (0, 0.32)]
+        lathe(B, chaikin(prof, 2), reactive_glaze('#243a7a', '#5a6f9a', 0.22, 0.32, 'indigo glaze'), 72)
+        lathe(B, [(0, 0.32), (0.02, 0.32), (0.014, 0.35), (0.012, 0.43), (0, 0.43)], mb, 24)
+        z0, z1, r0, r1 = 0.35, 0.56, 0.15, 0.15
+        lathe(B, [(r0, z0), (r1, z1), (r1 - 0.002, z1), (r0 - 0.002, z0)], shade_mat('khadi drum', '#ece3cf'), 72)
+        lathe(B, [(0, z0 + 0.004), (r0 - 0.003, z0 + 0.004), (r0 - 0.003, z0 + 0.006), (0, z0 + 0.006)], shade_mat('diffuser linen', '#efe6d2'), 48)
     elif kind == 'stone column':                             # Bedroom 3 desk: limewashed stone column, brass stem, mustard drum (room repeats mustard)
         prof = [(0, 0), (0.07, 0), (0.07, 0.03), (0.05, 0.04), (0.045, 0.28), (0.055, 0.3), (0.055, 0.32), (0, 0.32)]
         lathe(B, chaikin(prof, 1), limewash_stone_mat(), 56)
@@ -2450,7 +2465,7 @@ def swap_lamp(src, tag, kind, light_name, scale=1.0):
     r = get_root(src)
     if r is None: return
     lo, hi = world_bb([r] + list(r.children_recursive)); like = cols_of(r)
-    B = Builder(); (lamp_body2 if kind in ('brass candlestick', 'ribbed ochre', 'olive bottle', 'stone column') else lamp_body)(B, kind); o = B.emit(tag, bevel=0.0015)
+    B = Builder(); (lamp_body2 if kind in ('brass candlestick', 'ribbed ochre', 'olive bottle', 'stone column', 'teak khadi pleat', 'indigo khadi drum') else lamp_body)(B, kind); o = B.emit(tag, bevel=0.0015)
     c = (lo + hi) / 2; remove_tree(r); link(o, like); o.scale = (scale,) * 3
     o.location = (c.x, c.y, support_z(c.x, c.y, 0.05, 0.05, lo.z) + 0.001); LOG['created'].append(o.name); _tag_src(o)
     L = bpy.data.objects.get(light_name)
@@ -2635,7 +2650,8 @@ def apply():
     _safe(lambda: swap_lamp('Bedroom 2 – Nightstand #97 lamp', 'Bedroom 2 ribbed ochre lamp E', 'ribbed ochre', 'Lamp 20', 0.85))
     _safe(lambda: swap_lamp('Master Bedroom – Bedside lamp E', 'Master Bedroom olive bottle lamp E', 'olive bottle', 'Master Bedroom – Bedside lamp E light', 0.88))
     _safe(lambda: swap_lamp('Master Bedroom – Bedside lamp W', 'Master Bedroom olive bottle lamp W', 'olive bottle', 'Master Bedroom – Bedside lamp W light', 0.88))
-    _safe(lambda: swap_lamp('Bedroom 3 – Table lamp #146', 'Bedroom 3 stone column desk lamp', 'stone column', 'Lamp 31', 0.9))
+    _safe(lambda: swap_lamp('Bedroom 3 – Table lamp #146', 'Bedroom 3 indigo ceramic desk lamp', 'indigo khadi drum', 'Lamp 31', 0.9))
+    _safe(lambda: swap_lamp('Bedroom 1 – Table lamp #83', 'Bedroom 1 teak lamp with khadi pleat', 'teak khadi pleat', 'Lamp 16'))   # gourd lamps: dining pair only
     _safe(lambda: swap_deck_table())
     _safe(lambda: swap_lantern('Deck & Terrace Garden – Lantern #164', 'Deck diya cluster on brass thali', 'diya'))
     _safe(lambda: swap_lantern('Deck & Terrace Garden – Lantern #165', 'Deck brass hurricane lamp', 'hurricane'))
