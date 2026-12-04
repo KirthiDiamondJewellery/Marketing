@@ -829,13 +829,25 @@ def _apply():
                                              (xd, ys, (xd - 0.75, 4.95, 1.4)))):
                 m = Vector((x, y, TOP - RAF_D))
                 fits.append(_fitting('Kitchen – beam spot %d' % k, m, (0, 0, -1), Vector(tgt) - (m + Vector((0, 0, -0.075))), 45, 36, coll['Kitchen'], 'under'))
-        # v8 r5: soft 2700 K up-wash in the kitchen bays (bounce off the ceiling warms the rafter sides; no visible source)
-        for k, y in enumerate(k_y[:-1]):
+        # v8 r5b: soft 2700 K up-wash, aimed at the rafter sides (no hard ovals on the plaster)
+        def upwash(room, nm, loc, aim, energy, deg, blend):
+            ud = bpy.data.lights.new(nm, 'SPOT'); ud.energy = energy; ud.use_temperature = True; ud.temperature = TEMP; ud.color = (1, 1, 1)
+            ud.spot_size = math.radians(deg); ud.spot_blend = blend; ud.shadow_soft_size = 0.25
+            uo = _tag(bpy.data.objects.new(nm, ud)); coll[room].objects.link(uo); uo.location = loc
+            uo.rotation_euler = Vector(aim).normalized().to_track_quat('-Z', 'Y').to_euler()
+        for k, y in enumerate(k_y[:-1]):                            # kitchen bays: one lamp per bay side, tilted toward that rafter
             for j, x in enumerate((-1.9, -0.6)):
-                ud = bpy.data.lights.new('Kitchen – rafter up-wash %d%d' % (k, j), 'SPOT'); ud.energy = 14.0; ud.use_temperature = True; ud.temperature = TEMP
-                ud.color = (1, 1, 1); ud.spot_size = math.radians(160); ud.spot_blend = 1.0; ud.shadow_soft_size = 0.2
-                uo = _tag(bpy.data.objects.new(ud.name, ud)); coll['Kitchen'].objects.link(uo)
-                uo.location = (x, y + K_PITCH / 2, TOP - RAF_D - 0.01); uo.rotation_euler = Vector((0, 0, 1)).to_track_quat('-Z', 'Y').to_euler()
+                sgn = -1 if j == 0 else 1
+                upwash('Kitchen', 'Kitchen – rafter up-wash %d%d' % (k, j), (x, y + K_PITCH / 2, TOP - RAF_D - 0.03), (0, sgn * 0.55, 1), 9.0, 95, 0.65)
+        # dining bays nearest the kitchen arch + the main beam (girder) there: warm the members seen through the arch
+        dn = sorted(raf_y)[-3:] + [yn_in + RAF_W / 2]
+        for k in range(len(dn) - 1):
+            ym = (dn[k] + dn[k + 1]) / 2
+            for j, x in enumerate((-2.45, 0.05)):
+                upwash('Dining', 'Dining – arch bay up-wash %d%d' % (k, j), (x, ym, TOP - RAF_D - 0.05), (0, (-1) ** j * 0.4, 1), 60.0, 55, 0.6)
+            for sgn in (-1, 1):                                     # girder sides, from below its soffit
+                upwash('Dining', 'Dining – girder up-wash %d%s' % (k, 'W' if sgn < 0 else 'E'), (MAIN_X + sgn * 0.30, ym, TOP - HDR_D - 0.12),
+                       (-sgn * 0.6, 0, 1), 24.0, 55, 0.6)
         if wk_y:                                                    # wet kitchen: beam spots on the rafter nearest the worktop
             y = min(wk_y)
             for k, (x, tgt) in enumerate(((-5.95, (-5.99, 5.12, 0.91)), (-4.15, (-4.1, 5.12, 0.95)))):
