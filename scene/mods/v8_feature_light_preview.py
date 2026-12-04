@@ -93,19 +93,22 @@ def _grade_stats(path, grid):
     return dict(frame_luma=round(frame_luma, 1), plaster_rb=rb, plaster_hue=None if pl_h is None else round(pl_h, 1), n_plaster=len(P['plaster']), teak_hue=None if teak_h is None else round(teak_h, 1), n_teak=len(P['teak']),
                 teal_hue=None if teal_h is None else round(teal_h, 1), n_teal=len(P['teal']))
 def choose_wb(daylight=False):
-    """STYLE 5db0a49 + ee9ea2a: lowest ladder step with lit plaster R-B >= +4, lit teak hue >= 14, teal limewash hue 165-185;
+    """STYLE 5db0a49 + ee9ea2a + cea2fe1: every ladder step tested; lowest with lit plaster R-B >= +4, lit teak hue >= 14, teal limewash hue 165-185;
     daylight views start at 5000 K"""
     keep = (sc.render.resolution_percentage, c.samples, sc.render.filepath, sc.render.image_settings.file_format)
     sc.render.resolution_percentage = 25; c.samples = 12; sc.render.image_settings.file_format = 'PNG'
-    grid = _classify_grid(); tried = []; chosen = None
-    for k in ((5000,) if daylight else LADDER):
+    grid = _classify_grid(); tried = []
+    for k in ((5000,) if daylight else LADDER):                     # STYLE cea2fe1: test EVERY step
         sc.view_settings.white_balance_temperature = k
         tmp = os.path.join(out, '_wbtest.png'); sc.render.filepath = tmp; bpy.ops.render.render(write_still=True)
-        st = _grade_stats(tmp, grid); st['wb'] = k; tried.append(st)
-        ok = (st['plaster_rb'] is None or st['plaster_rb'] >= 4) and (st['teak_hue'] is None or st['teak_hue'] >= 14) and \
-             (st['teal_hue'] is None or 165 <= st['teal_hue'] <= 185)
-        if ok: chosen = k; break
-    if chosen is None: chosen = tried[-1]['wb']
+        st = _grade_stats(tmp, grid); st['wb'] = k
+        miss = 0.0                                                   # total miss over all checks (0 = passes everything)
+        if st['plaster_rb'] is not None: miss += max(0, 4 - st['plaster_rb'])
+        if st['teak_hue'] is not None: miss += max(0, 14 - st['teak_hue'])
+        if st['teal_hue'] is not None: miss += max(0, 165 - st['teal_hue'], st['teal_hue'] - 185)
+        st['miss'] = round(miss, 2); st['pass'] = miss == 0; tried.append(st)
+    passing = [t['wb'] for t in tried if t['pass']]
+    chosen = min(passing) if passing else min(tried, key=lambda t: (t['miss'], t['wb']))['wb']   # lowest pass, else smallest total miss
     sc.render.resolution_percentage, c.samples, sc.render.filepath, sc.render.image_settings.file_format = keep
     try: os.remove(os.path.join(out, '_wbtest.png'))
     except Exception: pass
@@ -127,5 +130,6 @@ for name, (loc, txy, lens, shift, mood) in V.items():
     if k in EV_STEP and rb['tried'][-1]['frame_luma'] < 70: ev_add = EV_STEP[k]           # dim view on the 4200/5000 step
     sc.view_settings.exposure = exp0 + ev_add
     GRADE[name] = dict(wb_k=k, ev=ev_add, ladder_test=rb)
-    sc.render.filepath = os.path.join(out, f'{name}.jpg'); bpy.ops.render.render(write_still=True); print('wrote', sc.render.filepath, GRADE[name], flush=True)
+    sc.render.filepath = os.path.join(out, f'{name}.jpg')
+    if not os.environ.get('FL_GRADE_ONLY'): bpy.ops.render.render(write_still=True); print('wrote', sc.render.filepath, GRADE[name], flush=True)
     import json as _json; _json.dump(GRADE, open(os.path.join(out, 'grade.json'), 'w'), indent=1)
