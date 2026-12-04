@@ -1,17 +1,17 @@
-"""v7 KITCHEN: wet-kitchen rebuild in the client's reference style (cc0d4e24), a built-in floor-to-ceiling pantry, a large plaster arch at
-the dining -> kitchen entrance and a matching arch at the mouth of the Bedroom 1 / 2 passage.
+"""v7 KITCHEN: wet-kitchen rebuild in the client's SAGE reference style (7f15c698), a built-in floor-to-ceiling pantry, a large plaster
+arch at the dining -> kitchen entrance and a matching arch at the mouth of the Bedroom 1 / 2 passage.
 
     python3 v7_kitchen.py            # opens out/v5.blend, applies, saves out/v7.blend (v5.blend is never written)
     import v7_kitchen; v7_kitchen.apply(log=print)
 
-Plan (Blender metres; wet kitchen x -6.289..-3.769, y 4.797..7.397, ceiling 2.9):
-  - SOUTH wall = cooking wall: warm mid-oak slim-shaker base run with long aged-brass bar pulls, honed calacatta-viola marble top (4 cm),
-    fireclay undermount sink + brass gooseneck tap (west), 4-burner brass/cast-iron hob under a rounded limewash chimney hood (centre),
-    brass pot filler, deep olive/sage handmade zellige from the worktop to the ceiling, chunky floating oak shelves either side of the hood
-    (no wall units), sparse styling (stoneware bowls, vase, crock, trailing pothos, two boards, limes), brass swing-arm sconce.
-  - NORTH wall = BUILT-IN PANTRY: wall-to-wall, floor-to-ceiling oak (plinth, tall doors + top doors, scribe rail to the ceiling), the east
-    bay open as a larder (oak shelves, glass jars of grains/pulses, seagrass baskets). Aisle between worktop edge and pantry 1.36 m.
-  - recessed downlights, hood lights, faded rose/terracotta vintage runner.
+Plan (Blender metres; wet kitchen x -6.289..-3.769, y 4.797..7.397, ceiling 2.9, kept flat for the ceiling/beam agent):
+  - SOUTH wall = cooking wall: sage satin inset-shaker base run ('Sage paint') with antique-brass cup pulls + knobs ('Antique brass'),
+    honed cream terrazzo top + splashback ('Terrazzo worktop'), fireclay apron sink + brass gooseneck tap (west), black-enamel hob with
+    brass burners/knobs under a smooth tapered sage hood to the ceiling, sage wall units to the ceiling either side (crown, no dust tops),
+    one small open oak niche beside the hood as the only oak accent, brass globe sconce + potted plant on the plain east wall.
+  - NORTH wall = BUILT-IN PANTRY: wall-to-wall, floor-to-ceiling sage dresser (plinth, solid shaker lower doors, terrazzo ledge, open
+    oak-backed niche, divided-lite glazed upper doors, crown to the ceiling). Aisle between worktop edge and pantry 1.36 m.
+  - copper bell pendant, brass-trim downlights, hidden 2700 K strip lights; every light 2700 K blackbody; cream flat-weave runner.
   - KITCHEN ARCH: a new 18 cm plaster wall on the dining/kitchen line (y 3.948..4.128) with piers x -3.469..-2.84 and 0.50..1.036 and a
     3.34 m semi-elliptical arch (spring 1.85, crown 2.55) with 3 cm rounded arrises; 'Dining – beam plate.001' (which it swallows) removed.
   - PASSAGE ARCH: the two 10 cm wall posts at the passage mouth (x -3.569..-3.469) are cut out of 'Walls' and replaced by one 12.5 cm
@@ -67,34 +67,56 @@ def _kill(name):
 # ================================================================================================ materials
 SAGE = '#a0b197'
 def m_terrazzo():
-    """honed cream terrazzo / granite-look: cream #e8e2d6 ground with grey, taupe and brown chips of two sizes"""
-    m = bpy.data.materials.get('V7 cream terrazzo')
+    """honed cream terrazzo: cream #e8e2d6 ground, three chip layers - dense 2-4 mm greys, 5-10 mm warm brown/terracotta, sparse 12-18 mm stone"""
+    m = bpy.data.materials.get('Terrazzo worktop')
     if m: return m
-    m, nt, p = VB._new('V7 cream terrazzo'); L = nt.links.new; vec = VB._wpos(nt)
-    c = (*col('#e8e2d6'),)
-    c = _mixc(nt, _math(nt, 'MULTIPLY', _noise(nt, vec, 4.0, 3.0), 0.25), c, col('#ddd5c6'))
-    for sc, thr, pal, seed in ((95.0, 0.20, ['#8c8a86', '#6e5a48', '#a89580', '#4f4a46'], 1.7), (330.0, 0.17, ['#9a948c', '#7a6552', '#c2b6a4', '#5a534d'], 4.3)):
-        vo = _N(nt, 'TexVoronoi', Scale=sc, Randomness=1.0); L(VB._vadd(nt, vec, (seed, seed * 0.7, seed * 1.3)), vo.inputs['Vector'])
+    m, nt, p = VB._new('Terrazzo worktop'); L = nt.links.new; vec = VB._wpos(nt)
+    c = _mixc(nt, _math(nt, 'MULTIPLY', _noise(nt, vec, 3.0, 3.0), 0.35), col('#e8e2d6'), col('#dfd6c5'))
+    # (cell scale 1/m, chip radius in cell units, keep fraction, palette, seed); radius = chip radius [m] * scale
+    for sc, rad, keep, pal, seed in ((160.0, 0.22, 0.55, ['#8f8a84', '#a7a198', '#6f6b67', '#bdb5aa'], 1.7),
+                                     (55.0, 0.17, 0.35, ['#8a5a3c', '#a56c4c', '#6e4a34', '#b88a66'], 4.3),
+                                     (22.0, 0.17, 0.22, ['#c9bba6', '#a49684', '#8e8a84', '#d6cbb9'], 7.1)):
+        wv = VB._vadd(nt, vec, (seed, seed * 0.7, seed * 1.3))
+        wv = VB._vadd(nt, wv, _math(nt, 'MULTIPLY', _noise(nt, vec, sc * 0.9, 2.0), 0.6 / sc))      # irregular chip outlines
+        vo = _N(nt, 'TexVoronoi', Scale=sc, Randomness=1.0); L(wv, vo.inputs['Vector'])
         wn = _N(nt, 'TexWhiteNoise', _noise_dimensions='3D'); L(vo.outputs['Position'], wn.inputs['Vector'])
-        chip = _math(nt, 'MULTIPLY', _math(nt, 'SMOOTHSTEP', thr, thr - 0.04, vo.outputs['Distance']), _math(nt, 'GREATER_THAN', wn.outputs['Value'], 0.45))
-        cc = _ramp(nt, _math(nt, 'FRACT', _math(nt, 'MULTIPLY', wn.outputs['Value'], 7.0)), [(0.0, col(pal[0])), (0.33, col(pal[1])), (0.66, col(pal[2])), (1.0, col(pal[3]))], 'CONSTANT')
+        size = _math(nt, 'MULTIPLY_ADD', wn.outputs['Value'], rad * 0.7, rad * 0.6)                 # varied chip sizes
+        chip = _math(nt, 'MULTIPLY', _math(nt, 'LESS_THAN', vo.outputs['Distance'], size), _math(nt, 'LESS_THAN', _math(nt, 'FRACT', _math(nt, 'MULTIPLY', wn.outputs['Value'], 13.0)), keep))
+        cc = _ramp(nt, _math(nt, 'FRACT', _math(nt, 'MULTIPLY', wn.outputs['Value'], 7.0)), [(0.0, col(pal[0])), (0.25, col(pal[1])), (0.5, col(pal[2])), (0.75, col(pal[3]))], 'CONSTANT')
         c = _mixc(nt, chip, c, cc)
-    L(c, p.inputs['Base Color']); L(_math(nt, 'MULTIPLY_ADD', _noise(nt, vec, 30.0, 2.0), 0.08, 0.30), p.inputs['Roughness'])
-    p.inputs['Coat Weight'].default_value = 0.1; p.inputs['Coat Roughness'].default_value = 0.25
-    L(_bump(nt, _noise(nt, vec, 300.0, 2.0), 0.03, 0.0003), p.inputs['Normal']); return m
+    L(c, p.inputs['Base Color']); L(_math(nt, 'MULTIPLY_ADD', _noise(nt, vec, 25.0, 2.0), 0.10, 0.40), p.inputs['Roughness'])
+    L(_bump(nt, _noise(nt, vec, 260.0, 2.0), 0.02, 0.0002), p.inputs['Normal']); return m
+
+def m_antique_brass():
+    """shared 'Antique brass': #8c6a3a metal, noise-driven roughness 0.35-0.55, darker patina in crevices (AO), lighter worn highs"""
+    m = bpy.data.materials.get('Antique brass')
+    if m: return m
+    m, nt, p = VB._new('Antique brass'); L = nt.links.new; vec = VB._wpos(nt)
+    ao = _N(nt, 'AmbientOcclusion', Distance=0.015); ao.samples = 8
+    n1 = _noise(nt, vec, 40.0, 4.0, 0.6)
+    base = _mixc(nt, _math(nt, 'MULTIPLY', n1, 0.6), col('#8c6a3a'), col('#9c7a46'))
+    base = _mixc(nt, _math(nt, 'SUBTRACT', 1.0, ao.outputs['AO']), base, col('#4f3c22'))           # patina in recesses
+    L(base, p.inputs['Base Color']); p.inputs['Metallic'].default_value = 1.0
+    L(_math(nt, 'MULTIPLY_ADD', _noise(nt, vec, 90.0, 3.0), 0.20, 0.35), p.inputs['Roughness'])
+    L(_bump(nt, _noise(nt, vec, 400.0, 2.0), 0.05, 0.0002), p.inputs['Normal']); return m
 
 def _mats():
     M = K._materials()
-    M['sage'] = K.lacquer_material('V7 sage satin', SAGE, 0.38)
-    M['sage_in'] = mat('V7 sage interior', '#c3cbb8', 0.6)
-    M['plinth'] = mat('V7 sage plinth', '#7f8f78', 0.6)
-    M['oak'] = K.wood_material('V7 mid oak', 'wood_oak_mid', ['oak_veneer_01', 'oak_veneer_03'], '#a2703f', tile=1.0, rough_mul=0.95, rough_add=0.12)
+    M['sage'] = bpy.data.materials.get('Sage paint') or K.lacquer_material('Sage paint', SAGE, 0.38)      # shared with the main kitchen
+    M['sage_in'] = M['sage']
+    M['plinth'] = M['sage']                                                               # one sage everywhere
+    M['oak'] = K.wood_material('V7 honey oak', 'wood_oak_mid', ['oak_veneer_01', 'oak_veneer_03'], '#a8805a', tile=0.8, rough_mul=0.95, rough_add=0.15)
+    M['limewash'] = mat('V7 cabinet limewash', '#ece3d2', 0.8); C.add_bump(M['limewash'], scale=60.0, strength=0.08)   # warm off-white pantry interiors
     M['terrazzo'] = m_terrazzo()
-    M['bronze'] = VB.m_brass(); M['brass'] = M['bronze']; M['steel'] = M['bronze']; M['steel_satin'] = M['bronze']
+    ab = m_antique_brass()
+    M['bronze'] = ab; M['brass'] = M['bronze']; M['steel'] = M['bronze']; M['steel_satin'] = M['bronze']
     M['ceramic'] = mat('V7 fireclay', '#f3efe7', 0.12, Coat_Weight=0.6, Coat_Roughness=0.05)
     M['copper'] = K.metal_material('V7 aged copper', (0.80, 0.42, 0.27), rough=0.3, rough_var=0.08)
-    M['pane'] = VB.m_clear_glass('V7 cabinet glass', '#f2f6f2', 0.01)
-    M['spot'] = mat('V7 hood light lens', '#fff2dc', 0.4, Emission_Color='#ffc58a', Emission_Strength=8.0)
+    M['pane'] = mat('V7 cabinet glass thin', '#ffffff', 0.0, Transmission_Weight=1.0, IOR=1.12)     # low-IOR thin pane: shows the shelves, not the room
+    M['glass'] = mat('V7 black enamel', '#151413', 0.38, Coat_Weight=0.3, Coat_Roughness=0.2)
+    M['led'] = mat('V7 LED diffuser 2700K', '#fff1dc', 0.4, Emission_Color='#ffb46b', Emission_Strength=6.0)
+    M['skirt'] = bpy.data.materials.get('PBR Floor terra') or mat('V7 terracotta skirting', '#b5653f', 0.7)
+    M['spot'] = mat('V7 hood light lens 2700K', '#f6e6cc', 0.5, Emission_Color='#ffa654', Emission_Strength=1.6)   # warm opal, glows not glares
     return M
 
 
@@ -145,8 +167,11 @@ def _arch_outline(u0, u1, a, b, spring, rise, z0=-0.01, zt=H, n=56):
     return pts, list(range(1, 1 + len(head) + 1))
 
 # ================================================================================================ arches
+def m_lime():
+    """soft warm-white trowelled lime plaster for both arches (shared name)"""
+    return bpy.data.materials.get('Lime plaster') or VB.m_plaster('Lime plaster', '#efe8dc')
 def build_kitchen_arch():
-    st = _coll('Structure'); md = bpy.data.materials['Plaster Paint Dining']; mk = bpy.data.materials['Plaster Paint Kitchen']
+    st = _coll('Structure'); md = mk = m_lime()
     A, Bx, SPR, RISE = -2.84, 0.50, 1.85, 0.70
     pts, op = _arch_outline(-3.52, 0.80, A, Bx, SPR, RISE)
     o = _prism_wall('Kitchen arch wall', pts, 3.948, 4.128, 'y', op, lambda nn: 1 if nn.y > 0.5 else 0)
@@ -186,7 +211,7 @@ def build_passage_arch():
     A, Bx = -1.913, -0.383; R = (Bx - A) / 2; SPR = 1.90
     pts, op = _arch_outline(-2.013, -0.283, A, Bx, SPR, R)
     o = _prism_wall('Passage arch wall', pts, -3.569, -3.444, 'x', op, lambda nn: 0 if nn.x < -0.5 else 1)
-    o.data.materials.append(bpy.data.materials['Plaster Paint Passage & Linen']); o.data.materials.append(bpy.data.materials['Plaster Paint Dining'])
+    o.data.materials.append(bpy.data.materials['Plaster Paint Passage & Linen']); o.data.materials.append(m_lime())
     _link(o, st)
     # the wall sconce sat on the old post end: move it just inside the passage, on the bedroom-1 wall clear of the arch and the door lining
     sc = bpy.data.objects.get('Passage & Linen – Wall sconce #89'); lamp = bpy.data.objects.get('Lamp 17')
@@ -238,160 +263,345 @@ def _potted(name, x, y, z, rng, r=0.085, h=0.13, ph=0.26):
     pl = _bush(name + ' plant', rng, ph); pl.location = (x, y, z + pot['soil_z'] - 0.01)
     return [pot, pl]
 
-def _glazed(B, F, x0, x1, z0, z1, yf, key='sage', bars=2, knob_x=None, knob_z=None):
-    """glazed cabinet door (dresser style): moulded sage frame, glass pane, `bars` horizontal glazing bars; face at y = yf (frame F)"""
-    w, h = x1 - x0 - GAP, z1 - z0; D = F @ _T((x0 + x1) / 2, yf, z0); t = K.DT; s, r_ = 0.058, 0.07; bw = 0.016
+def _glazed(B, F, x0, x1, z0, z1, yf, key='sage', rows=3, cols=2, knob_x=None, knob_z=None):
+    """divided-lite glazed door (dresser style): sage frame, glass, cols x rows lites; face at y = yf (frame F). -> z of the horizontal bars (world)"""
+    w, h = x1 - x0 - GAP, z1 - z0; D = F @ _T((x0 + x1) / 2, yf, z0); t = K.DT; s, r_ = 0.055, 0.065; bw = 0.016; out = []
     for a, b_, c, d in ((-w / 2, -w / 2 + s, 0, h), (w / 2 - s, w / 2, 0, h), (-w / 2 + s, w / 2 - s, 0, r_), (-w / 2 + s, w / 2 - s, h - r_, h)):
         B.add(key, K._box(a, b_, 0, t, c, d, bevel=0.0025, seg=2), D)
-    for i in range(bars):
-        zc = r_ + (h - 2 * r_) * (i + 1) / (bars + 1); B.add(key, K._box(-w / 2 + s - 0.002, w / 2 - s + 0.002, 0.004, t - 0.004, zc - bw / 2, zc + bw / 2, bevel=0.003, seg=2), D)
+    for i in range(1, rows):
+        zc = r_ + (h - 2 * r_) * i / rows; out.append(z0 + zc)
+        B.add(key, K._box(-w / 2 + s - 0.002, w / 2 - s + 0.002, 0.004, t - 0.004, zc - bw / 2, zc + bw / 2, bevel=0.003, seg=2), D)
+    for j in range(1, cols):
+        xc = -w / 2 + s + (w - 2 * s) * j / cols
+        B.add(key, K._box(xc - bw / 2, xc + bw / 2, 0.004, t - 0.004, r_ - 0.002, h - r_ + 0.002, bevel=0.003, seg=2), D)
     B.add('pane', K._box(-w / 2 + s - 0.004, w / 2 - s + 0.004, t * 0.5 - 0.002, t * 0.5 + 0.002, r_ - 0.004, h - r_ + 0.004), D)
     if knob_x is not None: B.add('bronze', K._knob(), D @ _T(knob_x * (w / 2 - s / 2), 0, knob_z if knob_z is not None else 0.12))
+    return out
 
-def _bell_pendant(name, M, drop=0.75):
-    """copper bell pendant hanging from the ceiling at the origin of the returned root"""
-    cu = M['copper']; parts = [C.cyl(name + ' canopy', 0.05, 0.02, (0, 0, -0.01), cu, segments=36, bevel=0.004),
-                                C.cyl(name + ' rod', 0.004, drop - 0.2, (0, 0, -(drop - 0.2) / 2 - 0.02), cu, segments=10)]
-    sh = _lathe_obj(name + ' shade', [(0.0, 0.0), (0.03, 0.0), (0.035, -0.02), (0.05, -0.06), (0.075, -0.12), (0.11, -0.16), (0.15, -0.185), (0.155, -0.19), (0.153, -0.193),
-                                       (0.147, -0.188), (0.107, -0.164), (0.072, -0.125), (0.046, -0.064), (0.03, -0.024), (0.0, -0.022)], cu, 56)
-    sh.location = (0, 0, -drop + 0.19); parts.append(sh)
-    parts.append(C.cyl(name + ' bulb', 0.03, 0.04, (0, 0, -drop + 0.03), mat('V7 warm bulb', '#ffe4bd', 0.3, Emission_Color='#ffc58a', Emission_Strength=5.0), segments=20))
-    li = VB._light(name + ' lamp', 'SPOT', (0, 0, -drop + 0.02), 30.0, aim=(0, 0, -5), size=0.03, spot=110, blend=0.8); parts.append(li)
+def _bell_pendant(name, M, drop=0.80, R=0.13):
+    """copper bell pendant hanging from the ceiling at the origin of the returned root; shade diameter 2R, bottom at -drop"""
+    cu = M['copper']; k = R / 0.155
+    parts = [C.cyl(name + ' canopy', 0.045, 0.018, (0, 0, -0.009), cu, segments=36, bevel=0.004),
+             C.cyl(name + ' rod', 0.004, drop - 0.19 * k - 0.02, (0, 0, -(drop - 0.19 * k) / 2 - 0.01), cu, segments=10)]
+    prof = [(0.0, 0.0), (0.03, 0.0), (0.035, -0.02), (0.05, -0.06), (0.075, -0.12), (0.11, -0.16), (0.15, -0.185), (0.155, -0.19), (0.153, -0.193),
+            (0.147, -0.188), (0.107, -0.164), (0.072, -0.125), (0.046, -0.064), (0.03, -0.024), (0.0, -0.022)]
+    sh = _lathe_obj(name + ' shade', [(r * k, z * k) for r, z in prof], cu, 56); sh.location = (0, 0, -drop + 0.19 * k); parts.append(sh)
+    opal = mat('V7 warm opal diffuser', '#f3e2c6', 0.6, Emission_Color='#ffb35e', Emission_Strength=1.2)
+    rin = 0.104 * k                                                    # inside the shade ~25 mm above the rim
+    d = C.cyl(name + ' opal diffuser', rin, 0.004, (0, 0, -drop + 0.025 * k), opal, segments=48); d.visible_shadow = False; parts.append(d)
+    li = VB._light(name + ' lamp', 'SPOT', (0, 0, -drop + 0.02 * k), 26.0, aim=(0, 0, -5), size=0.08, spot=120, blend=0.9); li.visible_camera = False; parts.append(li)
     return VB._root(name, parts)
 
+def m_old_teak():
+    return K.wood_material('V7 old teak', 'wood_oak_dark', ['oak_veneer_03', 'oak_veneer_01'], '#7a5232', tile=0.9, rough_mul=0.95, rough_add=0.15)
+
+def _brass_cylinder(nm, x, y, energy=18.0, spot=60):
+    """antique-brass surface ceiling cylinder, recessed warm lens, 2700 K spot (no white disc)"""
+    ab = m_antique_brass(); blk = mat('V7 black enamel', '#151413', 0.38, Coat_Weight=0.3, Coat_Roughness=0.2)
+    led = mat('V7 LED diffuser 2700K', '#fff1dc', 0.4, Emission_Color='#ffb46b', Emission_Strength=6.0)
+    cp = [C.cyl(nm + ' body', 0.042, 0.10, (x, y, H - 0.05), ab, segments=40, bevel=0.002),
+          C.cyl(nm + ' baffle', 0.034, 0.002, (x, y, H - 0.085), blk, segments=32),
+          C.cyl(nm + ' lens', 0.016, 0.002, (x, y, H - 0.083), led, segments=24)]
+    li = VB._light(nm + ' spot', 'SPOT', (x, y, H - 0.09), energy, aim=(x, y, 0.0), size=0.02, spot=spot)
+    li.data.use_temperature = True; li.data.temperature = 2700; li.data.color = (1, 1, 1); cp.append(li)
+    return VB._root(nm, cp)
+
+def _led_strip(B, x0, x1, y, z):
+    """concealed LED: brass channel + warm opal diffuser facing down at (x0..x1, y, z)"""
+    B.add('bronze', K._box(x0, x1, y - 0.009, y + 0.009, z - 0.007, z))
+    B.add('led', K._box(x0 + 0.004, x1 - 0.004, y - 0.006, y + 0.006, z - 0.009, z - 0.007))
+
+WU0, WU_D, HB = 1.45, 0.35, 1.58         # wall units: underside, depth; hood bottom
 def build_wet_kitchen():
-    room = 'Wet Kitchen'; coll = _coll(room); root = new_root('Wet Kitchen – v7 fitout'); B = K._Batch(); M = _mats()
+    room = 'Wet Kitchen'; coll = _coll(room); root = new_root('Wet kitchen fitout'); B = K._Batch(); M = _mats()
+    proot = new_root('Wet kitchen pantry'); BP = K._Batch()            # pantry kept separate so a walk-in variant can swap it out cleanly
     FS = K._frame(WX1, WY0, 180)          # south run: local x 0 at the east wall, increasing westwards; fronts face +Y
     lx = lambda wx: WX1 - wx
-    yfs = -DEPTH; fr = lambda a, b_, z0, z1, hw=None, hinge='L', **kw: K._front(B, FS, lx(b_), lx(a), z0, z1, yfs, 'sage', shaker=True, hw=hw, hinge=hinge, hwkey='bronze', **kw)
-    # ---------------- carcass, plinth, fronts (south run): sage inset shaker, bronze cup pulls on drawers, knobs on doors
-    cy0, cy1, z0, z1 = WY0, YF - K.DT - 0.0015, K.PLINTH, TOP0 - 0.001
-    sx0, sx1, sy0, sy1 = SINK_CX - SINK_W / 2 - 0.012, SINK_CX + SINK_W / 2 + 0.012, SINK_CY - SINK_D / 2 - 0.012, SINK_CY + SINK_D / 2 + 0.012
-    for a, b_, c, d in ((WX0, sx0, cy0, cy1), (sx1, WX1, cy0, cy1), (sx0, sx1, cy0, sy0), (sx0, sx1, sy1, cy1)): B.add('sage_in', K._box(a, b_, c, d, z0, z1))
+    yfs = -DEPTH
+    def fr(a, b_, z0, z1, hw=None, hinge='L', F=FS, yf=yfs, **kw): K._front(B, F, lx(b_) if F is FS else a, lx(a) if F is FS else b_, z0, z1, yf, 'sage', shaker=True, hw=hw, hinge=hinge, hwkey='bronze', **kw)
+    zd = K.F1 - 0.15; hm = (zd - GAP - K.F0 - GAP) / 2
+    SX0, SX1 = WX0 + 0.004, -5.689 - 0.002                       # fireclay apron sink bay (0.596)
+    # ---------------- base run: sage inset shaker, antique brass cup pulls on drawers, knobs on doors
+    B.add('sage', K._box(SX1 - 0.0, -5.689 + 0.0, WY0, YF, K.PLINTH, TOP0 - 0.001))          # (hidden divider)
+    B.add('sage', K._box(-5.689, WX1, WY0, YF - K.DT - 0.0015, K.PLINTH, TOP0 - 0.001))
     B.add('plinth', K._box(WX0, WX1, WY0, YF - 0.05, 0.0, K.PLINTH))
-    zd = K.F1 - 0.15
-    U = [(WX0, -5.689), (-5.689, -5.329), (-5.329, -4.729), (-4.729, -4.249), (-4.249, WX1)]
-    a, b_ = U[0]; m_ = (a + b_) / 2
-    fr(a, m_, zd, K.F1, 'cup'); fr(m_, b_, zd, K.F1, 'cup')                                 # sink: false-front drawer line over two doors
-    fr(a, m_, K.F0, zd - GAP, 'knob', 'R'); fr(m_, b_, K.F0, zd - GAP, 'knob', 'L')
-    for a, b_ in (U[1], U[3]):                                                              # three-drawer stacks
-        hm = (zd - GAP - K.F0 - GAP) / 2
+    U = [(-5.689, -5.329), (-5.329, -4.729), (-4.729, -4.249), (-4.249, WX1)]
+    for a, b_ in (U[0], U[2]):
         fr(a, b_, zd, K.F1, 'cup'); fr(a, b_, K.F0 + hm + GAP, zd - GAP, 'cup'); fr(a, b_, K.F0, K.F0 + hm, 'cup')
-    a, b_ = U[2]; hm = (zd - GAP - K.F0 - GAP) / 2                                          # hob: cutlery + two deep pan drawers
-    fr(a, b_, zd, K.F1, 'cup'); fr(a, b_, K.F0 + hm + GAP, zd - GAP, 'cup'); fr(a, b_, K.F0, K.F0 + hm, 'cup')
-    fr(*U[4], K.F0, zd - GAP, 'knob', 'R'); fr(*U[4], zd, K.F1, 'cup')
-    # ---------------- honed terrazzo worktop + upstand, fireclay sink, bronze tap, hob
-    B.add('terrazzo', K._prism([(WX0, WY0), (WX1, WY0), (WX1, YT), (WX0, YT)], TOP0, TOPZ, holes=[K._rrect(SINK_CX, SINK_CY, SINK_W, SINK_D, 0.03, 5)],
-                               top_r=0.006, bot_r=0.003, exposed=[False, False, True, False], hole_r=0.004))
-    B.add('terrazzo', K._box(WX0, WX1, WY0 - 0.002, WY0 + 0.015, TOPZ - 0.002, TOPZ + 0.10, bevel=0.003, seg=2))
-    K._sink_bowl(B, SINK_CX, SINK_CY, SINK_W, SINK_D, 0.03, z_top=TOP0, depth=0.2, key='ceramic')
-    K._tap(B, SINK_CX, WY0 + 0.06, TOPZ, key='bronze', reach=0.21, rise=0.33, face=180)
+    a, b_ = U[1]; fr(a, b_, zd, K.F1, 'cup'); fr(a, b_, K.F0 + hm + GAP, zd - GAP, 'cup'); fr(a, b_, K.F0, K.F0 + hm, 'cup')
+    fr(*U[3], zd, K.F1, 'cup'); fr(*U[3], K.F0, zd - GAP, 'knob', 'R')
+    # sink bay: pair of sage doors under a 600 mm fireclay apron-front sink
+    SZ0 = 0.66; mx = (SX0 + SX1) / 2
+    B.add('sage_in', K._box(SX0, SX1, WY0, YF - K.DT - 0.0015, K.PLINTH, SZ0 - 0.01))
+    fr(SX0 - 0.002, mx, K.F0, SZ0 - 0.012, 'knob', 'R'); fr(mx, SX1 + 0.002, K.F0, SZ0 - 0.012, 'knob', 'L')
+    sy0, sy1 = WY0 + 0.07, YT                                     # sink: back at 4.867, apron face at the worktop front line
+    outer = K._rrect((SX0 + SX1) / 2, (sy0 + sy1) / 2, SX1 - SX0, sy1 - sy0, 0.018, 4); inner = K._rrect((SX0 + SX1) / 2, (sy0 + sy1) / 2 + 0.002, SX1 - SX0 - 0.07, sy1 - sy0 - 0.075, 0.035, 5)
+    B.add('ceramic', K._prism(outer, SZ0 + 0.035, TOPZ, holes=[inner], top_r=0.012, bot_r=0.0, seg=3, hole_r=0.012))
+    B.add('ceramic', K._prism(outer, SZ0, SZ0 + 0.036, top_r=0.0, bot_r=0.008, seg=2))
+    B.add('bronze', K._lathe([(0.0, 0.0), (0.042, 0.0), (0.042, 0.002), (0.0, 0.002)], 24), _T((SX0 + SX1) / 2, (sy0 + sy1) / 2, SZ0 + 0.0355))
+    B.add('sage_in', K._box(SX0, SX1, WY0, sy0, SZ0, TOPZ))                                    # back filler behind the sink
+    K._tap(B, (SX0 + SX1) / 2, WY0 + 0.035, TOPZ, key='bronze', reach=0.24, rise=0.34, face=180)
+    # ---------------- honed terrazzo worktop (stops at the sink) + splashback to the wall units
+    B.add('terrazzo', K._prism([(SX1 + 0.002, WY0), (WX1, WY0), (WX1, YT), (SX1 + 0.002, YT)], TOP0, TOPZ, top_r=0.006, bot_r=0.003, exposed=[False, False, True, True]))
+    hx0, hx1 = HOOD_CX - HOOD_W / 2, HOOD_CX + HOOD_W / 2
+    B.add('terrazzo', K._box(WX0, WX1, WY0 - 0.002, WY0 + 0.015, TOPZ - 0.002, HB + 0.02, bevel=0.002, seg=1))   # one slab, runs up behind units + hood
     K._hob(B, HOB_CX, HOB_CY, 0.60, 0.50, z=TOPZ)
-    # ---------------- sage painted hood: canopy, crown moulding, chimney to the ceiling
-    hx0, hx1 = HOOD_CX - HOOD_W / 2, HOOD_CX + HOOD_W / 2; hb = WY0 - 0.003
-    def rect(x0, x1, y1, r=0.012):
-        return K._fillet([(x0, hb), (x1, hb), (x1, y1), (x0, y1)], [0, 0, r, r], [False, True, True, True], n=3)
-    p, f = rect(hx0, hx1, 5.30); B.add('sage', K._prism(p, 1.60, 1.68, top_r=0.006, bot_r=0.008, seg=2, exposed=f))
-    canopy = K._loft([[(hx0 + 0.01, hb, 1.68), (hx1 - 0.01, hb, 1.68), (hx1 - 0.01, 5.29, 1.68), (hx0 + 0.01, 5.29, 1.68)],
-                      [(hx0 + 0.07, hb, 2.16), (hx1 - 0.07, hb, 2.16), (hx1 - 0.07, 5.18, 2.16), (hx0 + 0.07, 5.18, 2.16)]], True, True)
-    bmesh.ops.bevel(canopy, geom=[e for e in canopy.edges if not all(abs(v.co.y - hb) < 1e-6 for v in e.verts)], offset=0.006, segments=2, profile=0.5, affect='EDGES', clamp_overlap=True)
-    B.add('sage', canopy)
-    p, f = rect(hx0 + 0.04, hx1 - 0.04, 5.21); B.add('sage', K._prism(p, 2.155, 2.21, top_r=0.012, bot_r=0.008, seg=3, exposed=f))       # crown moulding
-    p, f = rect(hx0 + 0.06, hx1 - 0.06, 5.19); B.add('sage', K._prism(p, 2.205, 2.25, top_r=0.006, bot_r=0.0, seg=2, exposed=f))
-    p, f = rect(hx0 + 0.13, hx1 - 0.13, 5.13); B.add('sage', K._prism(p, 2.245, H + 0.002, exposed=f))                                  # chimney
-    B.add('graphite', K._box(hx0 + 0.04, hx1 - 0.04, hb + 0.03, 5.27, 1.596, 1.603, bevel=0.002, seg=1))
+    # ---------------- smooth tapered sage hood with one brass trim band, straight to the ceiling
+    yb = WY0 - 0.03
+    def loop(hw, d, z, r=0.035): return [(HOOD_CX + x, yb + (y + d / 2), z) for x, y in K._rrect(0, 0, 2 * hw, d, r, 5)]
+    levels = []
+    for i in range(13):
+        t = i / 12; e = 0.5 - 0.5 * math.cos(math.pi * t); z = HB + 0.05 + (2.30 - HB - 0.05) * t
+        levels.append(loop(0.465 - 0.135 * e, 0.545 - 0.18 * e, z))
+    levels.append(loop(0.33, 0.365, H + 0.002))
+    hood = K._loft(levels, cap_first=True, cap_last=True); B.add('sage', hood)
+    B.add('bronze', K._prism([(x, y) for x, y, _ in loop(0.475, 0.565, 0)], HB, HB + 0.05, top_r=0.006, bot_r=0.006, seg=2))   # brass trim band
+    B.add('sage', K._box(hx0 - 0.036, hx1 + 0.036, WY0, WY0 + 0.02, HB + 0.02, H + 0.002))                     # sage chimney-breast panel behind the hood
+    B.add('sage', K._prism([(x, y) for x, y, _ in loop(0.462, 0.54, 0)], HB - 0.006, HB + 0.001, top_r=0.0, bot_r=0.003, seg=1))   # closed sage soffit, no dark slot
+    for sx in (-1, 1):                                                                       # 20 mm sage scribe fillers: hood alcove, no gaps to the uppers
+        xa = HOOD_CX + sx * (HOOD_W / 2 + 0.015); xb = HOOD_CX + sx * (HOOD_W / 2 + 0.035)
+        B.add('sage', K._box(min(xa, xb), max(xa, xb), WY0, WY0 + WU_D, WU0 - 0.028, H + 0.002, bevel=0.0015, seg=1))
     for sx in (HOOD_CX - 0.22, HOOD_CX + 0.22):
-        B.add('spot', K._lathe([(0.028, 0.0), (0.028, -0.003), (0.0, -0.003)], 20), _T(sx, 5.14, 1.596))
-        B.add('bronze', K._lathe([(0.036, 0.0), (0.036, -0.002), (0.029, -0.002)], 20), _T(sx, 5.14, 1.596))
-    # ---------------- small chunky oak open shelf west of the hood
-    shz = 1.52; B.add('oak', K._box(WX0 + 0.001, hx0 - 0.04, WY0 - 0.002, WY0 + 0.24, shz, shz + 0.05, bevel=0.005, seg=2))
-    for bx in (WX0 + 0.12, hx0 - 0.16):
-        B.add('oak', K._prism(K._fillet([(0, 0), (0.17, 0), (0, -0.15)], [0, 0, 0])[0], 0, 0.035), _T(bx + 0.0175, WY0, shz) @ Matrix.Rotation(math.pi / 2, 4, 'Y') @ Matrix.Rotation(math.pi / 2, 4, 'Z'))
+        B.add('spot', K._lathe([(0.028, 0.0), (0.028, -0.003), (0.0, -0.003)], 20), _T(sx, 5.10, HB - 0.006))
+        B.add('bronze', K._lathe([(0.036, 0.0), (0.036, -0.002), (0.029, -0.002)], 20), _T(sx, 5.10, HB - 0.006))
+    # ---------------- sage wall units either side of the hood, 1.45 m to the ceiling, crown; oak niche (accent) east of the hood
+    yw = -WU_D; zt2 = 2.47; zc = H - 0.055
+    for side, (a, b_) in (('W', (WX0, hx0 - 0.035)), ('E', (hx1 + 0.035, WX1))):
+        B.add('sage_in', K._box(a, b_, WY0, WY0 + WU_D - K.DT - 0.0015, 1.84 if side == 'E' else WU0, zc))   # E: open niche below 1.84
+        B.add('sage', K._box(a + 0.003, b_ - 0.003, WY0 + WU_D - 0.02, WY0 + WU_D + 0.002, WU0 - 0.028, WU0 + 0.001, bevel=0.002, seg=1))   # 28 mm lip hides the LED
+        B.add('sage', K._box(a, b_, WY0, WY0 + WU_D + 0.002, WU0, WU0 + 0.018, bevel=0.002, seg=1))           # underside
+        B.add('sage', K._box(a + (0.0 if side == 'W' else 0.0), b_, WY0, WY0 + WU_D + 0.02, zc, H + 0.002, bevel=0.004, seg=2))   # crown / scribe
+        B.add('sage', K._box(a, b_, WY0, WY0 + WU_D + 0.032, zc + 0.012, zc + 0.04, bevel=0.008, seg=3))
+        m_ = (a + b_) / 2; zb = WU0 + 0.018
+        if side == 'E':                                                                       # open oak niche 1.47..1.83
+            zn = 1.84; B.add('oak', K._box(a + 0.018, b_ - 0.018, WY0 + 0.012, WY0 + WU_D - 0.002, zb, zb + 0.02))
+            B.add('oak', K._box(a + 0.018, b_ - 0.018, WY0, WY0 + 0.012, zb, zn)); B.add('oak', K._box(a + 0.018, b_ - 0.018, WY0, WY0 + WU_D - 0.002, zn - 0.022, zn))
+            for xx in (a, b_ - 0.018): B.add('sage', K._box(xx, xx + 0.018, WY0, WY0 + WU_D, zb, zn, bevel=0.0015, seg=1))
+            zb = zn + GAP
+        for c, d, hg in ((a, m_, 'L'), (m_, b_, 'R')):
+            fr(c, d, zb, zt2 - GAP, 'knob', hg, F=FS, yf=yw, knob_z=0.07)
+            fr(c, d, zt2, zc - GAP, 'knob', hg, F=FS, yf=yw, knob_z=0.06)
+        _led_strip(B, a + 0.03, b_ - 0.03, WY0 + WU_D - 0.06, WU0)
+    # ---------------- 100 mm terracotta-tile skirting on the exposed wet-kitchen walls
+    for x0_, x1_, y0_, y1_ in ((WX1 - 0.008, WX1, YF, 5.792), (WX1 - 0.008, WX1, 6.71, PYF), (WX0, WX0 + 0.008, YF, 5.844), (WX0, WX0 + 0.008, 6.678, PYF)):
+        B.add('skirt', K._box(x0_, x1_, y0_, y1_, 0.0, 0.10, bevel=0.002, seg=1))
 
-    # ================= BUILT-IN PANTRY (north wall): sage, floor to ceiling, solid lower doors + glazed dresser uppers
-    FN = K._frame(WX0, WY1, 0); LW = WX1 - WX0; bw = LW / 4; ypf = -PDEP; zs = 0.955; ztop = H - 0.06
-    B.add('plinth', K._box(WX0, WX1, PYF + 0.05, WY1, 0.0, K.PLINTH))
-    B.add('sage_in', K._box(WX0, WX1, PYF + K.DT + 0.0015, WY1, K.PLINTH, zs - 0.03))                          # lower carcass (hidden)
-    B.add('sage', K._box(WX0, WX1, PYF - 0.012, WY1, zs - 0.035, zs - 0.005, bevel=0.004, seg=2))             # counter ledge between the tiers
-    B.add('sage', K._box(WX0, WX1, PYF - 0.02, WY1, ztop, H + 0.002, bevel=0.004, seg=2))                     # cornice to the ceiling
-    B.add('sage', K._box(WX0, WX1, PYF - 0.03, WY1, ztop + 0.012, ztop + 0.04, bevel=0.008, seg=3))
+    # ================= BUILT-IN PANTRY (north wall): sage to the ceiling, solid doors, open oak counter niche, divided-lite glazed uppers
+    FN = K._frame(WX0, WY1, 0); LW = WX1 - WX0; bw = LW / 4; ypf = -PDEP; zg = 1.42; ztop = H - 0.055          # glazed base 0.51 m above the ledge
+    BP.add('plinth', K._box(WX0, WX1, PYF + 0.05, WY1, 0.0, K.PLINTH))
+    BP.add('sage_in', K._box(WX0, WX1, PYF + K.DT + 0.0015, WY1, K.PLINTH, TOP0 - 0.001))
+    BP.add('terrazzo', K._prism([(WX0, PYF - 0.02), (WX1, PYF - 0.02), (WX1, WY1), (WX0, WY1)], TOP0, TOPZ, top_r=0.006, bot_r=0.003, exposed=[True, False, False, False]))
+    BP.add('oak', K._box(WX0, WX1, WY1 - 0.015, WY1, TOPZ, zg - 0.02))                                           # niche back
+    BP.add('sage', K._box(WX0, WX1, PYF, WY1, zg - 0.02, zg, bevel=0.002, seg=1))                                 # niche top / glazed base
+    BP.add('sage', K._box(WX0 + 2 * bw - 0.01, WX0 + 2 * bw + 0.01, PYF + 0.03, WY1 - 0.015, TOPZ, zg - 0.02, bevel=0.003, seg=2))   # niche fin
+    BP.add('oak', K._box(WX0 + 2 * bw - 0.011, WX0 + 2 * bw + 0.011, PYF + 0.01, PYF + 0.03, TOPZ, zg - 0.02, bevel=0.003, seg=2))     # oak front edge
+    _led_strip(BP, WX0 + 0.03, WX1 - 0.03, PYF + 0.05, zg - 0.02)
+    BP.add('sage', K._box(WX0, WX1, PYF - 0.002, PYF + 0.02, zg - 0.048, zg - 0.019, bevel=0.002, seg=1))           # niche lip hides the LED
+    BP.add('sage', K._box(WX0, WX1, PYF - 0.02, WY1, ztop, H + 0.002, bevel=0.004, seg=2))                        # crown to the ceiling
+    BP.add('sage', K._box(WX0, WX1, PYF - 0.032, WY1, ztop + 0.012, ztop + 0.04, bevel=0.008, seg=3))
+    bars = []
     for i in range(4):
         a, b_ = i * bw, (i + 1) * bw; side = 'L' if i % 2 == 0 else 'R'
-        K._front(B, FN, a, b_, K.F0, zs - 0.035 - GAP, ypf, 'sage', shaker=True, hw='knob', hinge=side, hwkey='bronze')
-        _glazed(B, FN, a, b_, zs, ztop - GAP, ypf, bars=3, knob_x=(1 if side == 'L' else -1), knob_z=0.20)
-    # interior of the glazed tier: back, sides, centre partition, top, shelves (pale sage)
+        K._front(BP, FN, a, b_, K.F0, K.F1, ypf, 'sage', shaker=True, hw='knob', hinge=side, hwkey='bronze')
+        bars = _glazed(BP, FN, a, b_, zg, ztop - GAP, ypf, rows=3, cols=2, knob_x=(1 if side == 'L' else -1), knob_z=0.10)
     yi0, yi1 = PYF + K.DT + 0.004, WY1
-    B.add('sage_in', K._box(WX0, WX1, WY1 - 0.012, WY1, zs, ztop))
-    B.add('sage_in', K._box(WX0, WX1, yi0, yi1, zs - 0.005, zs + 0.012))
-    B.add('sage_in', K._box(WX0 + 2 * bw - 0.01, WX0 + 2 * bw + 0.01, yi0, yi1, zs, ztop))
-    pshelves = [1.40, 1.86, 2.32]
-    for zz in pshelves: B.add('sage_in', K._box(WX0, WX1, yi0 + 0.01, yi1, zz, zz + 0.02, bevel=0.002, seg=1))
-    objs = B.flush(root, 'Wet Kitchen – v7', M)
+    BP.add('limewash', K._box(WX0, WX1, WY1 - 0.012, WY1, zg, ztop))                                            # warm off-white lining
+    BP.add('limewash', K._box(WX0, WX1, yi0, WY1, ztop - 0.012, ztop))
+    for xx in (WX0, WX1 - 0.012): BP.add('limewash', K._box(xx, xx + 0.012, yi0, WY1, zg, ztop))
+    BP.add('limewash', K._box(WX0 + 2 * bw - 0.01, WX0 + 2 * bw + 0.01, yi0, yi1, zg, ztop, bevel=0.002, seg=1))
+    for zb_ in bars:                                                                                              # shelves on the muntin datum + oak nosing
+        BP.add('limewash', K._box(WX0 + 0.012, WX1 - 0.012, yi0 + 0.03, yi1 - 0.012, zb_ - 0.01, zb_ + 0.008, bevel=0.002, seg=1))
+        BP.add('oak', K._box(WX0 + 0.012, WX1 - 0.012, yi0 + 0.01, yi0 + 0.03, zb_ - 0.012, zb_ + 0.008, bevel=0.0025, seg=2))
+    objs = B.flush(root, 'Wet Kitchen – v7', M) + BP.flush(proot, 'Wet Kitchen – v7 pantry', M)
 
-    # ================= styling + lights
+    # ================= styling (grouped, calm) + lights
     rng = random.Random(7); parts = []
-    cream = decor._m_ceramic('#e9e0cf'); terra = decor._m_terracotta('plain'); white = decor._m_ceramic('#f1ece2')
-    # oak shelf: potted herb + copper jug
-    parts += _potted('Wet Kitchen – shelf herb', WX0 + 0.20, WY0 + 0.12, shz + 0.05, rng, r=0.07, h=0.11, ph=0.20)
+    cream = decor._m_ceramic('#e9e0cf'); terra = decor._m_terracotta('plain'); white = decor._m_ceramic('#f1ece2'); ab = M['bronze']
+    # vignette by the hob: leaning board + crock of wooden spoons
+    bm_ = K._prism(K._fillet([(-0.15, 0), (0.15, 0), (0.15, 0.38), (0.04, 0.42), (-0.04, 0.42), (-0.15, 0.38)], [0.02, 0.02, 0.03, 0.01, 0.01, 0.03])[0], 0.0, 0.022, top_r=0.004, bot_r=0.004)
+    bm_.transform(_RX(90)); bo = K.wood_material('V7 board oak', 'wood_oak_light', ['oak_veneer_03'], '#b88a58', tile=0.6)
+    o = obj_from_bm('Wet Kitchen – board', bm_, bo); smooth(o); o.matrix_world = _T(-4.47, WY0 + 0.075, TOPZ) @ _RX(-8) @ _RZ(180); parts.append(o)
+    crock = _lathe_obj('Wet Kitchen – utensil crock', [(0.0, 0.0), (0.06, 0.0), (0.065, 0.02), (0.065, 0.15), (0.06, 0.155), (0.055, 0.15), (0.055, 0.012), (0.0, 0.012)], cream, 36)
+    crock.location = (-4.62, WY0 + 0.11, TOPZ); parts.append(crock)
+    for k, (dx, ln) in enumerate(((-0.015, 0.30), (0.012, 0.27), (0.0, 0.33))):
+        parts.append(C.cyl(f'Wet Kitchen – spoon {k}', 0.008, ln, (-4.62 + dx, WY0 + 0.10 + 0.01 * k, TOPZ + 0.01 + ln / 2), bo, segments=10))
+    # vignette by the sink: brass soap dish + bar, small plant at the east end under the sconce
+    dish = _lathe_obj('Wet Kitchen – brass soap dish', [(0.0, 0.0), (0.045, 0.0), (0.055, 0.012), (0.058, 0.016), (0.052, 0.016), (0.044, 0.006), (0.0, 0.006)], ab, 32)
+    dish.location = (-5.56, WY0 + 0.10, TOPZ); dish.scale = (1.0, 0.75, 1.0); parts.append(dish)
+    so = C.box('Wet Kitchen – soap', (0.075, 0.05, 0.025), (-5.56, WY0 + 0.10, TOPZ + 0.019), mat('V7 soap', '#e8dcc4', 0.5), bevel=0.01); parts.append(so)
+    tw = C.box('Wet Kitchen – linen tea towel', (0.20, 0.14, 0.022), (0, 0, 0), mat('V7 stonewashed linen', '#ddd3bf', 0.9, Sheen_Weight=0.5), bevel=0.008)
+    C.add_bump(tw.active_material, scale=900.0, strength=0.25); tw.location = (-5.475, 5.20, TOPZ + 0.011); tw.rotation_euler.z = math.radians(-6); parts.append(tw)
+    rx = WX0 + 0.04                                                 # west wall beside the utility door: antique-brass rail + hanging oat linen towel
+    parts.append(C.cyl('Wet Kitchen – brass towel rail', 0.008, 0.27, (rx, 5.615, 1.62), ab, segments=20, axis='Y'))
+    for yy in (5.49, 5.74):
+        parts.append(C.cyl('Wet Kitchen – brass rail bracket %.2f' % yy, 0.011, 0.042, (WX0 + 0.021, yy, 1.62), ab, segments=20, bevel=0.002, axis='X'))
+    lin2 = mat('V7 oat linen', '#c9b796', 0.92, Sheen_Weight=0.5); C.add_bump(lin2, scale=900.0, strength=0.25)
+    parts.append(C.box('Wet Kitchen – hanging linen towel', (0.008, 0.19, 0.42), (rx + 0.012, 5.60, 1.62 - 0.21), lin2, bevel=0.003))
+    parts.append(C.box('Wet Kitchen – hanging linen towel back', (0.008, 0.19, 0.30), (rx - 0.012, 5.60, 1.62 - 0.15), lin2, bevel=0.003))
+    parts.append(C.cyl('Wet Kitchen – hanging linen towel fold', 0.02, 0.19, (rx, 5.60, 1.62), lin2, segments=16, axis='Y'))
+    parts += _potted('Wet Kitchen – counter plant', -3.97, WY0 + 0.23, TOPZ, rng, r=0.09, h=0.14, ph=0.30)
+    sc = VB.make_globe_sconce('Wet Kitchen – brass sconce', ab, r=0.06); sc.matrix_world = _T(WX1, 5.62, 1.72) @ _RZ(-90); parts.append(sc)
+    # oak niche accent: herb pot + copper jug
+    nx0 = hx1 + 0.035
+    o = _lathe_obj('Wet Kitchen – niche brass vessel', [(0.0, 0.0), (0.04, 0.0), (0.06, 0.025), (0.068, 0.06), (0.058, 0.095), (0.045, 0.11), (0.047, 0.115), (0.041, 0.112),
+                                                        (0.052, 0.094), (0.061, 0.06), (0.054, 0.027), (0.036, 0.005), (0.0, 0.005)], ab, 48)
+    o.location = (nx0 + 0.22, WY0 + 0.17, WU0 + 0.038); parts.append(o)
     jug = _lathe_obj('Wet Kitchen – copper jug', [(0.0, 0.0), (0.05, 0.0), (0.062, 0.04), (0.06, 0.11), (0.045, 0.15), (0.05, 0.17), (0.047, 0.172), (0.042, 0.152), (0.055, 0.11),
                                                     (0.057, 0.04), (0.045, 0.006), (0.0, 0.006)], M['copper'], 40)
-    jug.location = (hx0 - 0.20, WY0 + 0.12, shz + 0.05); parts.append(jug)
-    # plain wall east of the hood: small brass sconce + potted plant on the worktop
-    sc = VB.make_globe_sconce('Wet Kitchen – brass sconce', M['bronze'], r=0.06); sc.matrix_world = _T(-4.12, WY0, 1.78) @ _RZ(180); parts.append(sc)
-    parts += _potted('Wet Kitchen – counter plant', -3.98, WY0 + 0.20, TOPZ, rng, r=0.10, h=0.16, ph=0.34)
-    # board + bowl of lemons by the hob, crock of utensils
-    bm_ = K._prism(K._fillet([(-0.15, 0), (0.15, 0), (0.15, 0.38), (0.04, 0.42), (-0.04, 0.42), (-0.15, 0.38)], [0.02, 0.02, 0.03, 0.01, 0.01, 0.03])[0], 0.0, 0.022, top_r=0.004, bot_r=0.004)
-    bm_.transform(_RX(90)); mm = K.wood_material('V7 board oak', 'wood_oak_light', ['oak_veneer_03'], '#b88a58', tile=0.6)
-    o = obj_from_bm('Wet Kitchen – board', bm_, mm); smooth(o); o.matrix_world = _T(-4.42, WY0 + 0.065, TOPZ) @ _RX(-9) @ _RZ(180); parts.append(o)
-    lb = _bowl('Wet Kitchen – lemon bowl', 0.11, 0.055, white); lb.location = (-4.40, 5.24, TOPZ); parts.append(lb)
-    lem = C.add_bump(mat('V7 lemon', '#e8c23a', 0.45, Coat_Weight=0.3), 700.0, 0.4, 0.0008)
-    for k, (dx, dy, dz) in enumerate(((-0.03, -0.02, 0.0), (0.035, 0.0, 0.0), (0.0, 0.035, 0.0), (0.0, 0.0, 0.034))):
-        bm_ = bmesh.new(); bmesh.ops.create_uvsphere(bm_, u_segments=20, v_segments=12, radius=0.03); bmesh.ops.scale(bm_, vec=(1.15, 1, 0.95), verts=bm_.verts)
-        o = obj_from_bm(f'Wet Kitchen – lemon {k}', bm_, lem); smooth(o); o.location = (-4.40 + dx, 5.24 + dy, TOPZ + 0.036 + dz); parts.append(o)
-    crock = _lathe_obj('Wet Kitchen – utensil crock', [(0.0, 0.0), (0.06, 0.0), (0.065, 0.02), (0.065, 0.15), (0.06, 0.155), (0.055, 0.15), (0.055, 0.012), (0.0, 0.012)], cream, 36)
-    crock.location = (-5.55, WY0 + 0.10, TOPZ); parts.append(crock)
-    for k, (dx, ln) in enumerate(((-0.015, 0.30), (0.012, 0.27), (0.0, 0.33))):
-        parts.append(C.cyl(f'Wet Kitchen – spoon {k}', 0.008, ln, (-5.55 + dx, WY0 + 0.10 + 0.01 * k, TOPZ + 0.01 + ln / 2), K.wood_material('V7 board oak', 'x', [], '#b88a58'), segments=10))
-    # glazed pantry contents (seen through the glass)
+    jug.location = (nx0 + 0.52, WY0 + 0.17, WU0 + 0.038); parts.append(jug)
+    # pantry: counter niche + glazed shelves, grouped and breathing
     jm = [_grain('V7 rice', '#eee6d6', 1500.0), _grain('V7 toor dal', '#d99a2e', 1200.0), _grain('V7 rajma', '#6e2a22', 300.0), _grain('V7 chana', '#cfa56e', 350.0),
           _grain('V7 green moong', '#6b7a35', 1100.0), _grain('V7 jaggery', '#8a5420', 80.0)]
     lid = M['oak']; jy = (yi0 + yi1) / 2
-    zsh = [zs + 0.012, pshelves[0] + 0.02, pshelves[1] + 0.02, pshelves[2] + 0.02]
-    for bay in range(4):
-        bx0 = WX0 + bay * bw
-        for lvl in range(4):
-            kind = (bay + lvl) % 3; z = zsh[lvl]
-            if kind == 0:
-                for k in range(3): _jar(parts, f'Wet Kitchen – pantry jar {bay}{lvl}{k}', bx0 + 0.14 + k * 0.17, jy, z, 0.06, [0.24, 0.20, 0.17][k], 0.75, jm[(bay * 3 + lvl + k) % 6], lid)
-            elif kind == 1:
-                for k, (r, h) in enumerate(((0.12, 0.05), (0.105, 0.048), (0.09, 0.045), (0.075, 0.042))):
-                    o = _bowl(f'Wet Kitchen – pantry bowl {bay}{lvl}{k}', r, h, cream if (bay + lvl) % 2 else white); o.location = (bx0 + 0.2, jy, z + k * 0.027); parts.append(o)
-                o = _lathe_obj(f'Wet Kitchen – pantry crock {bay}{lvl}', [(0.0, 0.0), (0.06, 0.0), (0.075, 0.05), (0.075, 0.17), (0.055, 0.21), (0.0, 0.21)], terra, 36)
-                o.location = (bx0 + 0.45, jy, z); parts.append(o)
-            else:
-                for k, (r, h, fill) in enumerate(((0.075, 0.26, 0.7), (0.075, 0.26, 0.55))):
-                    _jar(parts, f'Wet Kitchen – pantry tall jar {bay}{lvl}{k}', bx0 + 0.16 + k * 0.19, jy, z, r, h, fill, jm[(bay + lvl + 3 * k) % 6], lid)
-                o = _bowl(f'Wet Kitchen – pantry dish {bay}{lvl}', 0.09, 0.05, terra); o.location = (bx0 + 0.50, jy, z); parts.append(o)
-    # lights: copper bell pendant over the aisle, two downlights over the worktop, hood lights, soft pantry glow
-    pend = _bell_pendant('Wet Kitchen – copper bell pendant', M, drop=0.80); pend.location = ((WX0 + WX1) / 2, (YT + PYF) / 2, H); parts.append(pend)
-    for i, (x, y, e) in enumerate(((-5.95, 5.62, 22.0), (-4.15, 5.62, 22.0))):
-        parts.append(VB.make_downlight(f'Wet Kitchen – downlight {i}', x, y, energy=e, spot=70))
+    # curated: max two of any piece; 1-2 varied pieces per bay, some bays deliberately sparse
+    _jar(parts, 'Wet Kitchen – niche jar 0', WX0 + 0.17, jy, TOPZ, 0.085, 0.28, 0.70, jm[0], lid)       # the only two wooden-lid jars
+    _jar(parts, 'Wet Kitchen – niche jar 1', WX0 + 0.37, jy + 0.02, TOPZ, 0.065, 0.17, 0.75, jm[1], lid)
+    o = obj_from_bm('Wet Kitchen – niche board', K._prism(K._rrect(0, 0, 0.42, 0.30, 0.03, 4), 0.0, 0.025, top_r=0.005, bot_r=0.004), bo); smooth(o)
+    o.matrix_world = _T(WX0 + 2 * bw + 0.45, WY1 - 0.03, TOPZ + 0.15) @ _RX(80); parts.append(o)
+    sw = decor._m_ceramic('#d9d2c3'); marble = mat('V7 honed marble', '#ece8e2', 0.35); gl = VB.m_clear_glass('V7 jar glass', '#eef3ef', 0.03)
+    o = _lathe_obj('Wet Kitchen – niche stoneware crock', [(0.0, 0.0), (0.07, 0.0), (0.078, 0.03), (0.078, 0.29), (0.072, 0.3), (0.066, 0.29), (0.066, 0.012), (0.0, 0.012)], sw, 40)
+    o.location = (WX1 - 0.22, jy, TOPZ); parts.append(o)
+    o = _lathe_obj('Wet Kitchen – niche marble salt pig', [(0.0, 0.0), (0.045, 0.0), (0.06, 0.03), (0.062, 0.06), (0.05, 0.09), (0.03, 0.1), (0.028, 0.095), (0.045, 0.08),
+                                                         (0.05, 0.05), (0.04, 0.012), (0.0, 0.012)], marble, 40)
+    o.location = (WX1 - 0.40, jy - 0.06, TOPZ); o.rotation_euler.z = math.radians(30); parts.append(o)
+    zl = [zg, bars[0] + 0.008, bars[1] + 0.008]
+    def lathe(tag, x, z, prof, m, y=None):
+        o = _lathe_obj(f'Wet Kitchen – pantry {tag}', prof, m, 40); o.location = (x, jy if y is None else y, z); parts.append(o); return o
+    b0, b1, b2, b3 = (WX0 + i * bw for i in range(4))
+    # bay 0: cookbook run (varied spines) / cream plate stack
+    x = b0 + 0.05
+    for k, (t, h_, d_, c_) in enumerate(((0.032, 0.27, 0.20, '#7b3b2a'), (0.026, 0.24, 0.18, '#2f4a5a'), (0.042, 0.285, 0.21, '#c9b48a'), (0.03, 0.23, 0.17, '#5d6b3f'), (0.036, 0.255, 0.19, '#a5683a'))):
+        bk = C.box(f'Wet Kitchen – pantry cookbook {k}', (t, d_, h_), (0, 0, 0), mat(f'V7 book cloth {k}', c_, 0.75), bevel=0.003)
+        bk.location = (x + t / 2, WY1 - 0.02 - d_ / 2, zl[0] + h_ / 2); parts.append(bk); x += t + 0.002
+    bk.rotation_euler.y = math.radians(9); bk.location.x += 0.024; bk.location.z -= 0.004
+    for k in range(5):
+        parts.append(C.cyl(f'Wet Kitchen – pantry plate {k}', 0.11 - 0.002 * (k % 2), 0.011, (b0 + 0.31, jy, zl[1] + 0.006 + 0.013 * k), cream, segments=48, bevel=0.003))
+    # bay 1: terracotta jug / (empty) / lidded cream crock
+    lathe('jug 10', b1 + 0.22, zl[0], [(0.0, 0.0), (0.05, 0.0), (0.065, 0.05), (0.06, 0.15), (0.045, 0.19), (0.055, 0.21), (0.0, 0.21)], terra)
+    lathe('lidded crock 12', b1 + bw / 2, zl[2], [(0.0, 0.0), (0.07, 0.0), (0.09, 0.05), (0.09, 0.15), (0.075, 0.18), (0.08, 0.19), (0.03, 0.2), (0.02, 0.23), (0.0, 0.235)], cream)
+    # bay 2: stoneware bowl pair / glass decanter
+    for k, r in enumerate((0.14, 0.115)):
+        o = _bowl(f'Wet Kitchen – pantry bowl 20{k}', r, 0.055 - 0.004 * k, sw); o.location = (b2 + 0.30, jy, zl[0] + k * 0.03); parts.append(o)
+    lathe('glass decanter 21', b2 + 0.30, zl[1], [(0.0, 0.0), (0.07, 0.0), (0.075, 0.02), (0.072, 0.12), (0.03, 0.2), (0.018, 0.24), (0.02, 0.26), (0.014, 0.262), (0.012, 0.24),
+                                                 (0.024, 0.2), (0.066, 0.12), (0.069, 0.02), (0.064, 0.006), (0.0, 0.006)], gl)
+    lathe('decanter stopper 21', b2 + 0.30, zl[1] + 0.25, [(0.0, 0.0), (0.011, 0.0), (0.011, 0.02), (0.022, 0.035), (0.016, 0.055), (0.0, 0.06)], gl)
+    # bay 3: ribbed glass jar with brass lid + brass canister / terracotta crock
+    rj = C.cyl('Wet Kitchen – pantry ribbed glass jar 30', 0.07, 0.20, (b3 + 0.17, jy, zl[0] + 0.10), gl, segments=18)
+    for pl in rj.data.polygons: pl.use_smooth = False
+    parts += [rj, C.cyl('Wet Kitchen – pantry ribbed jar contents 30', 0.062, 0.13, (b3 + 0.17, jy, zl[0] + 0.07), jm[3], segments=18),
+              C.cyl('Wet Kitchen – pantry ribbed jar brass lid 30', 0.074, 0.018, (b3 + 0.17, jy, zl[0] + 0.209), ab, segments=40, bevel=0.004),
+              C.cyl('Wet Kitchen – pantry brass canister 30', 0.055, 0.16, (b3 + 0.37, jy + 0.02, zl[0] + 0.08), ab, segments=40, bevel=0.002),
+              C.cyl('Wet Kitchen – pantry brass canister lid 30', 0.057, 0.02, (b3 + 0.37, jy + 0.02, zl[0] + 0.17), ab, segments=40, bevel=0.004)]
+    lathe('crock 31', b3 + bw / 2, zl[1], [(0.0, 0.0), (0.06, 0.0), (0.075, 0.05), (0.075, 0.17), (0.055, 0.21), (0.0, 0.21)], terra)
+    # lights: copper bell pendant on the aisle centreline (bottom 2.10 m), two brass-trim downlights over the worktop, hood lights, soft pantry glow
+    pend = _bell_pendant('Wet Kitchen – copper bell pendant', M, drop=0.80, R=0.13); pend.location = ((WX0 + WX1) / 2, (YT + PYF) / 2 - 0.05, H); parts.append(pend)
+    for i, (x, y) in enumerate(((-5.95, 5.60), (-4.12, 5.60))):
+        parts.append(_brass_cylinder(f'Wet Kitchen – brass ceiling cylinder {i}', x, y))
     for k, sx in enumerate((HOOD_CX - 0.22, HOOD_CX + 0.22)):
-        parts.append(VB._light(f'Wet Kitchen – hood light {k}', 'SPOT', (sx, 5.14, 1.585), 7.0, aim=(sx, 5.14, 0.0), size=0.02, spot=80))
-    for k, zz in enumerate(pshelves + [ztop - 0.01]):
-        li = VB._light(f'Wet Kitchen – pantry strip {k}', 'AREA', ((WX0 + WX1) / 2, PYF + 0.10, zz - 0.005), 3.0, aim=((WX0 + WX1) / 2, PYF + 0.14, 0), sx=LW - 0.1, sy=0.02)
+        parts.append(VB._light(f'Wet Kitchen – hood light {k}', 'SPOT', (sx, 5.10, HB - 0.015), 7.0, aim=(sx, 5.10, 0.0), size=0.02, spot=80))
+    for b in range(4):
+        li = VB._light(f'Wet Kitchen – pantry glow {b}', 'AREA', (WX0 + (b + 0.5) * bw, PYF + 0.12, ztop - 0.02), 2.5, aim=(WX0 + (b + 0.5) * bw, PYF + 0.2, 0), sx=bw - 0.12, sy=0.03)
         li.visible_camera = False; li.visible_glossy = False; parts.append(li)
+    for k, (x0_, x1_) in enumerate(((WX0, hx0 - 0.035), (hx1 + 0.035, WX1))):
+        li = VB._light(f'Wet Kitchen – under-unit glow {k}', 'AREA', ((x0_ + x1_) / 2, WY0 + WU_D - 0.06, WU0 - 0.012), 6.0, aim=((x0_ + x1_) / 2, WY0 + WU_D - 0.1, 0), sx=x1_ - x0_ - 0.08, sy=0.02)
+        li.visible_camera = False; li.visible_glossy = False; parts.append(li)
+    for b in range(4):                                        # one soft concealed glow under each glazed shelf (front edge), 2700 K
+        for k, zb_ in enumerate(bars):
+            li = VB._light(f'Wet Kitchen – pantry shelf glow {b}{k}', 'AREA', (WX0 + (b + 0.5) * bw, PYF + 0.09, zb_ - 0.013), 1.6, aim=(WX0 + (b + 0.5) * bw, PYF + 0.15, 0), sx=bw - 0.14, sy=0.03)
+            li.visible_camera = False; li.visible_glossy = False; parts.append(li)
+    li = VB._light('Wet Kitchen – niche glow', 'AREA', ((WX0 + WX1) / 2, PYF + 0.05, zg - 0.03), 5.0, aim=((WX0 + WX1) / 2, PYF + 0.1, 0), sx=LW - 0.1, sy=0.02)
+    li.visible_camera = False; li.visible_glossy = False; parts.append(li)
     # cream flat-weave runner
     rug = soft.make_rug('Wet Kitchen – cream flatweave runner', 1.75, 0.66, pattern='dhurrie', colors=['#ebe3d2', '#cdbfa6', '#b8a68a', '#ddd2bf', '#a8977b', '#c8baa2'], seed=11)
     rug.location = ((WX0 + WX1) / 2, (YT + PYF) / 2, 0.0); parts.append(rug)
-    adopt(root, *[q for q in parts if q.parent is None])
-    for q in C.family(root):                                   # every lamp warm white 2700 K (blackbody)
+    ispan = lambda q: any(t in q.name for t in ('pantry', 'niche jar', 'niche board', 'niche stoneware', 'niche marble', 'niche glow'))
+    adopt(root, *[q for q in parts if q.parent is None and not ispan(q)]); adopt(proot, *[q for q in parts if q.parent is None and ispan(q)])
+    for q in C.family(root) + C.family(proot):                 # every lamp warm white 2700 K (blackbody)
         if q.type == 'LIGHT':
             q.data.color = (1, 1, 1); q.data.use_temperature = True; q.data.temperature = 2700
-    _link(root, coll)
+            if not q.visible_camera: q.visible_transmission = False      # hidden strips stay hidden behind the cabinet glass
+    _link(root, coll); _link(proot, coll)
+    LOG('v7: pantry root has %d objects, fitout root %d' % (len(C.family(proot)), len(C.family(root))))
     LOG('v7: wet kitchen built:', len(objs), 'batch objects +', len(parts), 'pieces; aisle %.2f m (worktop edge %.3f -> pantry %.3f)' % (PYF - YT, YT, PYF))
     return root
 
+def tidy_neighbours():
+    """wet-kitchen floor to warm terracotta tile, passage disc light -> antique-brass flush globe, mandir 0.3 m clear of the passage arch"""
+    fl = bpy.data.objects.get('Floor Wet Kitchen'); terra = bpy.data.materials.get('PBR Floor terra')
+    if fl and terra: fl.data.materials.clear(); fl.data.materials.append(terra); LOG('v7: Floor Wet Kitchen -> PBR Floor terra')
+    fx = bpy.data.objects.get('Passage & Linen – Light fixture')
+    if fx:
+        x, y = fx.matrix_world.translation.x, fx.matrix_world.translation.y; ab = bpy.data.materials.get('Antique brass') or VB.m_brass()
+        _kill('Passage & Linen – Light fixture')
+        r = _brass_cylinder('Passage & Linen – brass ceiling cylinder', x, y, energy=22.0, spot=80); _link(r, _coll('Passage & Linen'))
+        lt = bpy.data.objects.get('Passage & Linen – Light')
+        if lt: lt.data.energy *= 0.5; lt.location.z = H - 0.12; lt.data.use_temperature = True; lt.data.temperature = 2700; lt.data.color = (1, 1, 1)   # fill, below the cylinder
+    md = bpy.data.objects.get('Dining – Mandir #46'); con = bpy.data.objects.get('Dining – Console #41')
+    if md:
+        lo, hi = C.bounds([q for q in C.family(md) if q.type == 'MESH']); room = 0.3
+        if con:
+            clo, chi = C.bounds([q for q in C.family(con) if q.type == 'MESH']); room = min(0.3, clo.y - 0.02 - hi.y)
+        md.location.y += max(0.0, room); LOG('v7: mandir moved north by %.3f (arch return at y -0.283, mandir was at %.3f)' % (room, lo.y))
+    _wardrobe87()
+    teak = m_old_teak(); ab = m_antique_brass()
+    for q in C.family(bpy.data.objects.get('Door Utility / Drying – Wet Kitchen') or bpy.data.objects.new('x', None)):
+        if q.type != 'MESH': continue
+        for sl in q.material_slots:
+            m0 = sl.material
+            if m0 and m0.name in ('Door teak', 'Brass door hardware'):
+                sl.link = 'OBJECT'; sl.material = teak if m0.name == 'Door teak' else ab
+    LOG('v7: utility door leaf + lining -> V7 old teak, hardware -> Antique brass (object-level slots)')
+    sk = [C.box('Kitchen arch – teak skirting W', (0.68, 0.012, 0.10), (-3.18, 3.942, 0.05), teak, bevel=0.002),   # dining face, stops at the reveals
+          C.box('Kitchen arch – teak skirting E', (0.536, 0.012, 0.10), (0.768, 3.942, 0.05), teak, bevel=0.002)]
+    r = VB._root('Kitchen arch – teak skirting', sk); _link(r, _coll('Structure'))
+    LOG('v7: teak skirting on the dining face of the kitchen arch piers: x -3.52..-2.84 and 0.50..1.036 (y 3.936..3.948)')
+    wb = bpy.data.objects.get('West Balcony – Decor')                # the low-poly cartoon tree seen through the utility window
+    if wb and wb.type == 'MESH':
+        idx = {i for i, sl in enumerate(wb.material_slots) if sl.material and sl.material.name in ('Wood trunk', 'leaf', 'leaf2')}
+        bm = bmesh.new(); bm.from_mesh(wb.data); dead = [f for f in bm.faces if f.material_index in idx]
+        bmesh.ops.delete(bm, geom=dead, context='FACES'); bm.to_mesh(wb.data); bm.free()
+        LOG('v7: West Balcony – Decor: removed %d faces of the low-poly tree (trunk/leaf/leaf2)' % len(dead))
+    ud = bpy.data.objects.get('Utility / Drying – Decor')            # seen through the wet-kitchen door: no blue/steel appliance, no white box
+    if ud:
+        enamel = mat('V7 appliance enamel', '#ece6da', 0.35, Coat_Weight=0.3, Coat_Roughness=0.15)
+        swap = {'steel': enamel, 'Fabric white': enamel, 'cab': bpy.data.materials.get('Sage paint'), 'Stone stone': bpy.data.materials.get('Terrazzo worktop')}
+        for sl in ud.material_slots:
+            m0 = sl.material
+            if m0 and swap.get(m0.name):
+                sl.link = 'OBJECT'; sl.material = swap[m0.name]
+        LOG('v7: Utility decor (object-level slots): steel + Fabric white (washer) -> V7 appliance enamel, cab -> Sage paint, stone -> Terrazzo worktop')
+
+def _wardrobe87():
+    """the passage wardrobe the new arch frames: teak inset-shaker door frames, a scribed teak filler + crown to the ceiling, timber plinth"""
+    root = bpy.data.objects.get('Passage & Linen – Wardrobe #87')
+    if not root: return
+    oak = K.wood_material('V7 teak joinery', 'wood_oak_mid', ['oak_veneer_01', 'oak_veneer_03'], '#7e5230', tile=0.9, rough_mul=0.95, rough_add=0.14)   # flat's teak family
+    kids = [q for q in C.family(root) if q.type == 'MESH']
+    ab = bpy.data.materials.get('Antique brass')
+    for q in kids:
+        q.data.materials.clear(); q.data.materials.append(ab if ('pull' in q.name and ab) else oak)
+    lo, hi = C.bounds(kids)
+    for q in kids:
+        if 'pull' in q.name: q.location.x += 0.014                  # pulls stay proud of the new frames
+    doors = sorted([q for q in kids if q.name.split(' ')[-1].startswith('door')], key=lambda q: C.bounds([q])[0].y)
+    parts = []
+    for i, d in enumerate(doors):                                   # 60 mm stiles/rails, 14 mm proud = inset-shaker read on the slab doors
+        dl, dh = C.bounds([d]); x = dh.x + 0.007; fw = 0.06; y0, y1, z0, z1 = dl.y, dh.y, dl.z, dh.z
+        for nm, (sy, sz, cy, cz) in {'l': (fw, z1 - z0, y0 + fw / 2, (z0 + z1) / 2), 'r': (fw, z1 - z0, y1 - fw / 2, (z0 + z1) / 2),
+                                       'b': (y1 - y0 - 2 * fw, fw + 0.02, (y0 + y1) / 2, z0 + (fw + 0.02) / 2),
+                                       't': (y1 - y0 - 2 * fw, fw, (y0 + y1) / 2, z1 - fw / 2),
+                                       'm': (y1 - y0 - 2 * fw, fw * 0.8, (y0 + y1) / 2, z0 + 0.38 * (z1 - z0))}.items():
+            parts.append(C.box('Passage & Linen – Wardrobe #87 shaker %d%s' % (i, nm), (0.014, sy, sz), (x, cy, cz), oak, bevel=0.003))
+    xb, xfr = lo.x, hi.x
+    if hi.z < H - 0.01:                                             # scribed filler from the carcass top to the ceiling + 45 mm crown
+        parts.append(C.box('Passage & Linen – Wardrobe #87 scribe', (xfr - xb, hi.y - lo.y, H - hi.z + 0.002), ((xb + xfr) / 2, (lo.y + hi.y) / 2, (hi.z + H) / 2 + 0.001), oak))
+        parts.append(C.box('Passage & Linen – Wardrobe #87 crown', (0.03, hi.y - lo.y + 0.02, 0.045), (xfr + 0.012, (lo.y + hi.y) / 2, H - 0.0225), oak, bevel=0.006))
+        parts.append(C.box('Passage & Linen – Wardrobe #87 frieze', (0.016, hi.y - lo.y, 0.05), (xfr + 0.004, (lo.y + hi.y) / 2, hi.z + 0.025), oak, bevel=0.003))
+    for p in parts:
+        p.parent = root; p.matrix_parent_inverse = root.matrix_world.inverted()
+        for c in p.users_collection: c.objects.unlink(p)
+        for c in root.users_collection: c.objects.link(p)
+    LOG('v7: Wardrobe #87 -> V7 teak joinery, %d shaker/scribe parts, filler %.3f..%.1f' % (len(parts), hi.z, H))
 
 # ================================================================================================ entry
 def apply(log=print):
@@ -399,7 +609,7 @@ def apply(log=print):
     sc = bpy.context.scene
     if sc.get('v7_kitchen_applied'): log('v7: already applied'); return
     for n in REMOVE: _kill(n)
-    build_kitchen_arch(); build_passage_arch(); build_wet_kitchen()
+    build_kitchen_arch(); build_passage_arch(); build_wet_kitchen(); tidy_neighbours()
     bpy.context.view_layer.update(); sc['v7_kitchen_applied'] = 1
 
 if __name__ == '__main__':

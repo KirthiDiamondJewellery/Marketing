@@ -1,0 +1,335 @@
+{
+ "package": "v8_walkin_a2",
+ "removed": [
+  "v8_wallfix Master Bedroom \u2013 teak skirting  [A2b replaces the wall-fix walk-in]",
+  "v8_wallfix Master Walk-in \u2013 aisle runner_body  [A2b replaces the wall-fix walk-in]",
+  "v8_wallfix Master Walk-in \u2013 aisle runner_fringe  [A2b replaces the wall-fix walk-in]",
+  "v8_wallfix Master Walk-in \u2013 aisle runner  [A2b replaces the wall-fix walk-in]",
+  "v8_wallfix Master Walk-in \u2013 arch architrave bedroom face  [A2b replaces the wall-fix walk-in]",
+  "v8_wallfix Master Walk-in \u2013 arch architrave walk-in face  [A2b replaces the wall-fix walk-in]",
+  "v8_wallfix Master Walk-in \u2013 arch lining  [A2b replaces the wall-fix walk-in]",
+  "v8_wallfix Master Walk-in \u2013 arch spandrel  [A2b replaces the wall-fix walk-in]",
+  "v8_wallfix Master Walk-in \u2013 brass lota vase  [A2b replaces the wall-fix walk-in]",
+  "v8_wallfix Master Walk-in \u2013 brass lota  [A2b replaces the wall-fix walk-in]",
+  "v8_wallfix Master Walk-in \u2013 cane pendant bulb  [A2b replaces the wall-fix walk-in]",
+  "v8_wallfix Master Walk-in \u2013 cane pendant canopy  [A2b replaces the wall-fix walk-in]",
+  "v8_wallfix Master Walk-in \u2013 cane pendant cord  [A2b replaces the wall-fix walk-in]",
+  "v8_wallfix Master Walk-in \u2013 cane pendant dome  [A2b replaces the wall-fix walk-in]",
+  "v8_wallfix Master Walk-in \u2013 cane pendant rim  [A2b replaces the wall-fix walk-in]",
+  "v8_wallfix Master Walk-in \u2013 cane pendant  [A2b replaces the wall-fix walk-in]",
+  "v8_wallfix Master Walk-in \u2013 drawers and shelves run  [A2b replaces the wall-fix walk-in]",
+  "v8_wallfix Master Walk-in \u2013 dressing mirror frame  [A2b replaces the wall-fix walk-in]",
+  "v8_wallfix Master Walk-in \u2013 dressing mirror glass  [A2b replaces the wall-fix walk-in]",
+  "v8_wallfix Master Walk-in \u2013 dressing mirror rail  [A2b replaces the wall-fix walk-in]",
+  "v8_wallfix Master Walk-in \u2013 fill  [A2b replaces the wall-fix walk-in]",
+  "v8_wallfix Master Walk-in \u2013 flush light  [A2b replaces the wall-fix walk-in]",
+  "v8_wallfix Master Walk-in \u2013 hanging run  [A2b replaces the wall-fix walk-in]",
+  "v8_wallfix Master Walk-in \u2013 landing light  [A2b replaces the wall-fix walk-in]",
+  "v8_wallfix Master Walk-in \u2013 LED channel hanging  [A2b replaces the wall-fix walk-in]",
+  "v8_wallfix Master Walk-in \u2013 LED channel shelf 1.62  [A2b replaces the wall-fix walk-in]",
+  "v8_wallfix Master Walk-in \u2013 LED channel shelf 1.98  [A2b replaces the wall-fix walk-in]",
+  "v8_wallfix Master Walk-in \u2013 LED strip hanging  [A2b replaces the wall-fix walk-in]",
+  "v8_wallfix Master Walk-in \u2013 LED strip shelf 1.62  [A2b replaces the wall-fix walk-in]",
+  "v8_wallfix Master Walk-in \u2013 LED strip shelf 1.98  [A2b replaces the wall-fix walk-in]",
+  "v8_wallfix Master Walk-in \u2013 mirror sconce 1 arm  [A2b replaces the wall-fix walk-in]",
+  "v8_wallfix Master Walk-in \u2013 mirror sconce 1 bulb  [A2b replaces the wall-fix walk-in]",
+  "v8_wallfix Master Walk-in \u2013 mirror sconce 1 cup  [A2b replaces the wall-fix walk-in]",
+  "v8_wallfix Master Walk-in \u2013 mirror sconce 1 plate  [A2b replaces the wall-fix walk-in]",
+  "v8_wallfix Master Walk-in \u2013 mirror sconce 1 shade  [A2b replaces the wall-fix walk-in]",
+  "v8_wallfix Master Walk-in \u2013 mirror sconce 1  [A2b replaces the wall-fix walk-in]",
+  "v8_wallfix Master Walk-in \u2013 mirror sconce 1 light  [A2b replaces the wall-fix walk-in]",
+  "v8_wallfix Master Walk-in \u2013 mirror sconce 2 arm  [A2b replaces the wall-fix walk-in]",
+  "v8_wallfix Master Walk-in \u2013 mirror sconce 2 bulb  [A2b replaces the wall-fix walk-in]",
+  "v8_wallfix Master Walk-in \u2013 mirror sconce 2 cup  [A2b replaces the wall-fix walk-in]",
+  "v8_wallfix Master Walk-in \u2013 mirror sconce 2 plate  [A2b replaces the wall-fix walk-in]",
+  "v8_wallfix Master Walk-in \u2013 mirror sconce 2 shade  [A2b replaces the wall-fix walk-in]",
+  "v8_wallfix Master Walk-in \u2013 mirror sconce 2  [A2b replaces the wall-fix walk-in]",
+  "v8_wallfix Master Walk-in \u2013 mirror sconce 2 light  [A2b replaces the wall-fix walk-in]",
+  "v8_wallfix Master Walk-in \u2013 partition north nib  [A2b replaces the wall-fix walk-in]",
+  "v8_wallfix Master Walk-in \u2013 partition south  [A2b replaces the wall-fix walk-in]",
+  "v8_wallfix Master Walk-in \u2013 pendant light  [A2b replaces the wall-fix walk-in]",
+  "v8_wallfix Master Walk-in \u2013 shoes  [A2b replaces the wall-fix walk-in]",
+  "v8_wallfix Master Walk-in \u2013 teak skirting  [A2b replaces the wall-fix walk-in]",
+  "v8_wallfix Master Walk-in \u2013 W2 sheer_bracket0_arm  [A2b replaces the wall-fix walk-in]",
+  "v8_wallfix Master Walk-in \u2013 W2 sheer_bracket0_cup  [A2b replaces the wall-fix walk-in]",
+  "v8_wallfix Master Walk-in \u2013 W2 sheer_bracket0_plate  [A2b replaces the wall-fix walk-in]",
+  "v8_wallfix Master Walk-in \u2013 W2 sheer_bracket1_arm  [A2b replaces the wall-fix walk-in]",
+  "v8_wallfix Master Walk-in \u2013 W2 sheer_bracket1_cup  [A2b replaces the wall-fix walk-in]",
+  "v8_wallfix Master Walk-in \u2013 W2 sheer_bracket1_plate  [A2b replaces the wall-fix walk-in]",
+  "v8_wallfix Master Walk-in \u2013 W2 sheer_cloth0  [A2b replaces the wall-fix walk-in]",
+  "v8_wallfix Master Walk-in \u2013 W2 sheer_cloth1  [A2b replaces the wall-fix walk-in]",
+  "v8_wallfix Master Walk-in \u2013 W2 sheer_finial-1  [A2b replaces the wall-fix walk-in]",
+  "v8_wallfix Master Walk-in \u2013 W2 sheer_finial1  [A2b replaces the wall-fix walk-in]",
+  "v8_wallfix Master Walk-in \u2013 W2 sheer_rings  [A2b replaces the wall-fix walk-in]",
+  "v8_wallfix Master Walk-in \u2013 W2 sheer_rod  [A2b replaces the wall-fix walk-in]",
+  "v8_wallfix Master Walk-in \u2013 W2 sheer  [A2b replaces the wall-fix walk-in]",
+  "v8_wallfix Master Walk-in \u2013 window bench_brass  [A2b replaces the wall-fix walk-in]",
+  "v8_wallfix Master Walk-in \u2013 window bench_buttons  [A2b replaces the wall-fix walk-in]",
+  "v8_wallfix Master Walk-in \u2013 window bench_pad  [A2b replaces the wall-fix walk-in]",
+  "v8_wallfix Master Walk-in \u2013 window bench_wood  [A2b replaces the wall-fix walk-in]",
+  "v8_wallfix Master Walk-in \u2013 window bench  [A2b replaces the wall-fix walk-in]",
+  "v8_wallfix Door Master Bath \u2013 Master Bed handle  [D1 re-hung to open out into the landing]",
+  "v8_wallfix Door Master Bath \u2013 Master Bed hinge 1  [D1 re-hung to open out into the landing]",
+  "v8_wallfix Door Master Bath \u2013 Master Bed hinge 2  [D1 re-hung to open out into the landing]",
+  "v8_wallfix Door Master Bath \u2013 Master Bed hinge 3  [D1 re-hung to open out into the landing]",
+  "v8_wallfix Door Master Bath \u2013 Master Bed leaf  [D1 re-hung to open out into the landing]",
+  "v8_wallfix Door Master Bath \u2013 Master Bed lining  [D1 re-hung to open out into the landing]",
+  "v8_wallfix Door Master Bath \u2013 Master Bed threshold  [D1 re-hung to open out into the landing]",
+  "v8_wallfix Door Master Bath \u2013 Master Bed  [D1 re-hung to open out into the landing]"
+ ],
+ "moved": [
+  "Master Bedroom \u2013 King bed (antique teak)  [bed axis -0.900 -> -0.960]",
+  "Master Bedroom \u2013 Nightstand W  [bed axis -0.900 -> -0.960]",
+  "Master Bedroom \u2013 Nightstand E  [bed axis -0.900 -> -0.960]",
+  "v8_wallfix Master Bedroom \u2013 bedside sconce W  [bed axis -0.900 -> -0.960]",
+  "v8_wallfix Master Bedroom \u2013 bedside sconce E  [bed axis -0.900 -> -0.960]",
+  "v8_wallfix Master Bedroom \u2013 bedside sconce W light  [bed axis -0.900 -> -0.960]",
+  "v8_wallfix Master Bedroom \u2013 bedside sconce E light  [bed axis -0.900 -> -0.960]",
+  "v8_wallfix Master Bedroom \u2013 teak and cane headboard panel  [bed axis -0.900 -> -0.960]",
+  "v8_wallfix Master Bedroom \u2013 terracotta arch panel (south wall)  [bed axis -0.900 -> -0.960]",
+  "v8_wallfix Master Bedroom \u2013 end-of-bed bench  [bed axis -0.900 -> -0.960]",
+  "Master Bedroom \u2013 antique carved door panel  [bed axis -0.900 -> -0.960]",
+  "v8_wallfix Master Bedroom \u2013 brass ceiling spot  [bed axis -0.900 -> -0.960]",
+  "v8_wallfix Master Bedroom \u2013 carving spot  [bed axis -0.900 -> -0.960]",
+  "Master Bedroom \u2013 ceiling beam 1  [bed axis -0.900 -> -0.960]",
+  "Master Bedroom \u2013 ceiling beam 2  [bed axis -0.900 -> -0.960]",
+  "Master Bedroom \u2013 Ceiling fan  [bed axis -0.900 -> -0.960]",
+  "Master Bedroom \u2013 Light  [bed axis -0.900 -> -0.960]",
+  "Master Bedroom \u2013 Jaipur rug  [bed axis -0.900 -> -0.960]",
+  "Master Bedroom \u2013 block print textile  [onto the north wall, x -1.960, z 1.52 (door D leaf parks on the column face)]",
+  "Master Bedroom \u2013 Plant #122  [SE corner (clashed with the nib / south wall) -> dressing alcove west recess (-4.555, -8.829)]",
+  "v8_wallfix Master Bedroom \u2013 teak and cane headboard panel: material Lamp cane weave -> seat_linen_5f6b3e  [no cane in the master suite]",
+  "Master Bedroom \u2013 Nightstand W mesh: material cg_cane_d9b77e -> cg_wood_6e4528_teak_veneer  [no cane in the master suite]",
+  "Master Bedroom \u2013 Nightstand E mesh: material cg_cane_d9b77e -> cg_wood_6e4528_teak_veneer  [no cane in the master suite]"
+ ],
+ "created": [
+  "v8_walkin_a2 Master Walk-in \u2013 partition P (solid south)",
+  "v8_walkin_a2 Master Walk-in \u2013 partition P pocket skin passage side",
+  "v8_walkin_a2 Master Walk-in \u2013 partition P pocket skin bedroom side",
+  "v8_walkin_a2 Master Walk-in \u2013 partition P pocket head",
+  "v8_walkin_a2 Master Walk-in \u2013 partition P north",
+  "v8_walkin_a2 Master Walk-in \u2013 partition P head over O1",
+  "v8_walkin_a2 Master Walk-in \u2013 notch fill (continues the RCC block face)",
+  "v8_walkin_a2 Master Walk-in \u2013 O1 teak liners",
+  "v8_walkin_a2 Master Bedroom \u2013 O1 teak architrave (bedroom face)",
+  "v8_walkin_a2 Master Walk-in \u2013 pocket door leaf",
+  "v8_walkin_a2 Door Master Bath \u2013 Master Bed",
+  "v8_walkin_a2 Door Master Bath \u2013 Master Bed threshold",
+  "v8_walkin_a2 Door Master Bath \u2013 Master Bed lining",
+  "v8_walkin_a2 Door Master Bath \u2013 Master Bed leaf",
+  "v8_walkin_a2 Door Master Bath \u2013 Master Bed hinge 3",
+  "v8_walkin_a2 Door Master Bath \u2013 Master Bed hinge 2",
+  "v8_walkin_a2 Door Master Bath \u2013 Master Bed hinge 1",
+  "v8_walkin_a2 Door Master Bath \u2013 Master Bed handle",
+  "v8_walkin_a2 Master Walk-in \u2013 teak storage run (west wall)",
+  "v8_walkin_a2 Master Walk-in \u2013 teak storage run (east, on the partition)",
+  "v8_walkin_a2 Master Walk-in \u2013 sarees and lehenga covers (west WA)",
+  "v8_walkin_a2 Master Walk-in \u2013 double hang (WB) and end-on short hang (EB)",
+  "v8_walkin_a2 Master Walk-in \u2013 shoes (WA base, EB shelves)",
+  "v8_walkin_a2 Master Walk-in \u2013 shelf styling (sparse)",
+  "v8_walkin_a2 Master Walk-in \u2013 dressing table (teak, brass sabots)",
+  "v8_walkin_a2 Master Walk-in \u2013 dressing table swing mirror",
+  "v8_walkin_a2 Master Walk-in \u2013 dressing stool frame",
+  "v8_walkin_a2 Master Walk-in \u2013 dressing stool cushion (madder block print)",
+  "v8_walkin_a2 Master Walk-in \u2013 W2 roman blind (ivory linen)",
+  "v8_walkin_a2 Master Walk-in \u2013 ceiling spot 1 light",
+  "v8_walkin_a2 Master Walk-in \u2013 ceiling spot 2 light",
+  "v8_walkin_a2 Master Walk-in \u2013 ceiling spot 3 light",
+  "v8_walkin_a2 Master Walk-in \u2013 ceiling spot 4 light",
+  "v8_walkin_a2 Master Walk-in \u2013 ceiling batten + brass cylinder spots",
+  "v8_walkin_a2 Master Walk-in \u2013 lime plaster skim on the RCC block + notch face",
+  "v8_walkin_a2 Master Walk-in \u2013 in-bay strip west A",
+  "v8_walkin_a2 Master Walk-in \u2013 in-bay strip west B",
+  "v8_walkin_a2 Master Walk-in \u2013 in-bay strip east A z2.10",
+  "v8_walkin_a2 Master Walk-in \u2013 in-bay strip east A z1.71",
+  "v8_walkin_a2 Master Walk-in \u2013 in-bay strip east A z1.32",
+  "v8_walkin_a2 Master Walk-in \u2013 in-bay strip east B z2.10",
+  "v8_walkin_a2 Master Walk-in \u2013 in-bay strip east B z1.00",
+  "v8_walkin_a2 Master Walk-in \u2013 night route toe-kick (PIR, off)",
+  "v8_walkin_a2 Master Walk-in \u2013 dhurrie runner",
+  "v8_walkin_a2 Master Walk-in \u2013 dhurrie runner_body",
+  "v8_walkin_a2 Master Walk-in \u2013 dhurrie runner_fringe",
+  "v8_walkin_a2 Master Walk-in \u2013 teak skirting",
+  "v8_walkin_a2 Master Bedroom \u2013 teak skirting",
+  "v8_walkin_a2 Master Bedroom \u2013 full-length arched mirror (teak)"
+ ],
+ "notes": [],
+ "checks": {
+  "clearances": {
+   "bed box (x0 y0 x1 y1)": [
+    -2.05,
+    -9.046,
+    0.124,
+    -6.84
+   ],
+   "bed west side -> P bedroom face (>=0.60)": 0.719,
+   "bed east side -> east wall (FD1 route >=0.90)": 0.907,
+   "bed east side -> FD1 sheer curtain face (soft)": 0.8287,
+   "bed clear of door D swing": true,
+   "bench -> north wall (route D -> O1, >=0.90)": 0.929,
+   "bench box": [
+    -1.664,
+    -6.806,
+    -0.255,
+    -6.392
+   ],
+   "nightstand W x": [
+    -2.4,
+    -2.0
+   ],
+   "nightstand W -> P": 0.369,
+   "nightstand E x": [
+    0.08,
+    0.48
+   ],
+   "nightstand E -> SE nib (x 0.64, y <= -9.0125)": 0.16,
+   "door D swing clear": true,
+   "bedroom mirror box": [
+    -2.768,
+    -8.18,
+    0.155,
+    -2.741,
+    -7.62,
+    2.06
+   ],
+   "bedroom mirror in P solid zone (south of end stud -7.5425)": true,
+   "bedroom mirror -> nightstand W (y gap)": 0.461,
+   "passage clear at z 0.11 (min / max over y -6.62..-8.05)": [
+    0.95,
+    0.95
+   ],
+   "passage clear at z 1.00 (min / max over y -6.62..-8.05)": [
+    0.95,
+    1.9
+   ],
+   "passage clear at z 1.80 (min / max over y -6.62..-8.05)": [
+    0.95,
+    1.9
+   ],
+   "O1 clear width (pocket leaf stowed)": 0.899,
+   "landing (block skim -> run starts) depth W / E": [
+    0.893,
+    0.925
+   ],
+   "landing width (bath wall -> P)": 2.05,
+   "dressing alcove (run ends -> south wall)": 1.0,
+   "dressing table": {
+    "x": [
+     -4.219,
+     -3.269
+    ],
+    "y": [
+     -9.0975,
+     -8.6475
+    ],
+    "top": 0.76
+   },
+   "table front -> run end panels (sitting zone)": 0.535,
+   "W2 glazing blocked by table + swing mirror (of 1.26 m2)": "0.290 m2 = 23 %",
+   "D1 leaf parked box": [
+    -4.804,
+    -5.66,
+    0.007,
+    -4.054,
+    -5.62,
+    2.375
+   ],
+   "D1 leaf top -> band underside": 0.025,
+   "D1 arc (R 0.80 from the north jamb) -> west run start": 0.098,
+   "band door top (open) -> batten underside": 0.016,
+   "floor-standing lowest z": {
+    "Master Walk-in \u2013 teak storage run (west wall)": 0.0,
+    "Master Walk-in \u2013 teak storage run (east, on the partition)": 0.0,
+    "Master Walk-in \u2013 dressing table (teak, brass sabots)": 0.0,
+    "Master Walk-in \u2013 dressing stool frame": 0.0,
+    "Master Bedroom \u2013 Plant #122": 0.0,
+    "Master Bedroom \u2013 King bed (antique teak)": 0.0,
+    "Master Bedroom \u2013 Nightstand W": 0.0,
+    "Master Bedroom \u2013 Nightstand E": 0.0,
+    "v8_wallfix Master Bedroom \u2013 end-of-bed bench": 0.0
+   },
+   "textile box": [
+    -2.27,
+    -5.494,
+    1.11,
+    -1.65,
+    -5.464,
+    1.93
+   ],
+   "swing mirror z / x": [
+    0.816,
+    1.299,
+    -3.906,
+    -3.582
+   ],
+   "stool top -> table apron underside (tuck-under)": 0.148,
+   "triangle collisions checked (bbox pairs)": 14,
+   "cane / wicker / rattan / straw in the suite": []
+  },
+  "issues": []
+ },
+ "probe": {
+  "west y-7.05 z1.2": [
+   -4.819,
+   "Walls"
+  ],
+  "west y-7.05 z2.6": [
+   -4.819,
+   "Walls"
+  ],
+  "west y-7.6 z1.2": [
+   -4.819,
+   "Walls"
+  ],
+  "west y-7.6 z2.6": [
+   -4.819,
+   "Walls"
+  ],
+  "west y-8.4 z1.2": [
+   -4.819,
+   "Walls"
+  ],
+  "west y-8.4 z2.6": [
+   -4.819,
+   "Walls"
+  ],
+  "west y-8.9 z1.2": [
+   -4.819,
+   "Walls"
+  ],
+  "west y-8.9 z2.6": [
+   -4.819,
+   "Walls"
+  ],
+  "ceiling -3.7,-7.0": [
+   2.903,
+   "Ceilings"
+  ],
+  "ceiling -4.0,-8.3": [
+   2.903,
+   "Ceilings"
+  ],
+  "ceiling -3.6,-6.0": [
+   2.903,
+   "Ceilings"
+  ],
+  "south x-3.4": [
+   -9.1125,
+   "v8_wallfix infill wall 22 u-3.53"
+  ],
+  "south x-4.6": [
+   -9.1125,
+   "Walls"
+  ],
+  "block face": [
+   -5.6125,
+   "v8_wallfix MZ-09 RCC block 240 deep at the bedroom NW (15 1"
+  ],
+  "W2 glass": [
+   -9.1675,
+   "v8_wallfix Window Master Bed \u2013 outside frame"
+  ],
+  "XW": -4.819,
+  "H": 2.903
+ }
+}

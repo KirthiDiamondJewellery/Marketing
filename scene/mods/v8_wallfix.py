@@ -1140,6 +1140,36 @@ def _save_log():
         os.makedirs(os.path.dirname(LOGF), exist_ok=True); json.dump(LOG, open(LOGF, 'w'), indent=1)
     except Exception as e: log('log not written:', repr(e)[:120])
 
+def heads_to_linings(WI):
+    """Dec 4 (reviews R r2 / C r4): every rebuilt door lining runs to its new head (2.40) but some wall openings kept the old
+    2.10 head (the utility/wet-kitchen door: a wall triangle cut through the casing), and the 2.40 cut left flat downward 'Walls'
+    faces at z 2.10 inside 13 openings (a floating pale plank). Cut the wall up to the top of each lining, then delete any
+    horizontal Walls face between 1.9 and 2.39 m whose centre lies inside a lining/frame footprint."""
+    w = bpy.data.objects.get('Walls')
+    if not w: return 0
+    cuts = []; boxes = []
+    for o in bpy.data.objects:
+        if o.type != 'MESH' or not o.name.startswith(PFX) or not (o.name.endswith(' lining') or o.name.endswith(' frame')): continue
+        lo, hi = _wbox(o); boxes.append((lo, hi))
+        if not o.name.endswith(' lining') or 'arch' in o.name.lower() or hi.z < 2.2: continue
+        ax = 0 if (hi.x - lo.x) < (hi.y - lo.y) else 1           # thickness axis = the lining's shorter plan extent
+        a, b = lo.copy(), hi.copy(); a[ax] -= 0.02; b[ax] += 0.02
+        a.z, b.z = 1.95, hi.z - 0.0005
+        cuts.append((tuple(a), tuple(b), WI.mats[0] if WI else None))
+    if cuts: _cut_walls(cuts, WI)
+    me = w.data; bm = bmesh.new(); bm.from_mesh(me); mw = w.matrix_world; dead = []
+    for f in bm.faces:
+        vs = [mw @ v.co for v in f.verts]; zs = [v.z for v in vs]
+        if max(zs) - min(zs) > 0.003 or not (1.9 < zs[0] < 2.39): continue
+        c = sum(vs, Vector()) / len(vs)
+        if any(lo.x - 0.005 < c.x < hi.x + 0.005 and lo.y - 0.005 < c.y < hi.y + 0.005 and zs[0] < hi.z - 0.01 for lo, hi in boxes): dead.append(f)
+    if dead:
+        bmesh.ops.delete(bm, geom=dead, context='FACES_ONLY'); bm.to_mesh(me); me.update()
+    bm.free()
+    LOG['notes'].append(f'heads_to_linings: {len(cuts)} openings cut up to their lining head, {len(dead)} leftover soffit faces removed')
+    log('heads_to_linings:', len(cuts), 'cuts,', len(dead), 'leftover soffit faces removed')
+    return len(dead)
+
 def apply(log_=None):
     sc = bpy.context.scene
     _port_modules()
@@ -1207,6 +1237,7 @@ def apply(log_=None):
         except Exception as e:
             import traceback; traceback.print_exc(); LOG['notes'].append(f'build failed wall {wi} {o}: {e!r}'[:300])
     stretch_curtains(slides_raised)
+    _stage('door heads to linings', heads_to_linings, WI)
     # ---- 6. structural solids
     rooms = P1['rooms']
     WI2 = WallIndex(w) if w else None
