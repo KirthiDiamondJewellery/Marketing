@@ -1,8 +1,9 @@
 """Preview stills for v8_feature_light:  python3 v8_feature_light_preview.py in.blend outdir [spp] [scale%] [view ...]
-Cycles CPU, 1280x800, OIDN denoise, the blend's view transform (Filmic) with the global grade: camera WB 3500 K (evening, lamp-lit) / 5000 K (day).
+Cycles CPU, 1280x800, OIDN denoise, the blend's view transform (Filmic). Grade per STYLE 5db0a49 + ee9ea2a: per-view WB = lowest ladder step
+(3000/3250/3500/3800/4200/5000 K) with lit plaster R-B >= +4, lit teak hue >= 14, teal limewash h165-185; daylight 5000 K.
 Preview-only light setup (not saved anywhere): every interior light is set to 2700 K blackbody and every plain emissive material
 to a ~2700 K colour, as v8_lighting does flat-wide.
-  evening: dusk (sun off, sky x0.04), interior lamps on, exposure +0.45
+  evening: dusk (sun off, sky x0.04), interior lamps on; exposure only per the STYLE EV rule
   day:     daylight exactly as in the blend; the lantern and the other lamps are on."""
 import bpy, sys, os, math
 from mathutils import Vector
@@ -11,7 +12,7 @@ a = sys.argv[sys.argv.index('--') + 1:] if '--' in sys.argv else sys.argv[1:]
 blend, out = a[0], a[1]; spp = int(a[2]) if len(a) > 2 else 96; pct = int(a[3]) if len(a) > 3 else 100; want = a[4:]
 os.makedirs(out, exist_ok=True); bpy.ops.wm.open_mainfile(filepath=os.path.abspath(blend)); sc = bpy.context.scene
 EYE = 1.5
-EV_EXP = 0.45
+EV_STEP = {4200: 0.25, 5000: 0.5}   # STYLE: +EV only on the 4200/5000 steps, only when the view is dim
 V = {   # name: (camera xyz, look-at xy, lens mm, shift_y, mood). Level cameras (straight verticals), framing by lens shift.
     '01_hero':    ((0.90, 0.75, 1.60), (5.89, 1.10), 28, 0.03, 'evening'),   # frontal from the dining edge: shade on plain brick, >=25 px under the wall plate
     '02_day':     ((0.90, 0.75, 1.60), (5.89, 1.10), 28, 0.03, 'day'),
@@ -57,27 +58,63 @@ if _dome is not None and _dome.matrix_world.translation.y < 2.4:
 lantern_glow = bpy.data.objects.get('v8_feature_light glow'); glow_e = lantern_glow.data.energy if lantern_glow else None
 exp0 = sc.view_settings.exposure
 GRADE = {}
-def _rb_of(path):
+LADDER = (3000, 3250, 3500, 3800, 4200, 5000)
+def _classify_grid(nx=96, ny=60):
+    """ray-cast a pixel grid through the camera: (u, v, class) for lit plaster / teak / teal-limewash hits"""
+    dg = bpy.context.evaluated_depsgraph_get(); fr = cam.data.view_frame(scene=sc); mw = cam.matrix_world
+    tr_ = mw @ fr[0]; br = mw @ fr[1]; bl = mw @ fr[2]; tl = mw @ fr[3]; o = mw.translation; out = []
+    for iy in range(ny):
+        for ix in range(nx):
+            u = (ix + 0.5) / nx; v = (iy + 0.5) / ny
+            top = tl.lerp(tr_, u); bot = bl.lerp(br, u); pt = top.lerp(bot, v); d = (pt - o).normalized()
+            h, loc, n, idx, ob, m = sc.ray_cast(dg, o, d, distance=60.0)
+            if not h or ob.type != 'MESH': continue
+            try: mat = ob.material_slots[ob.data.polygons[idx].material_index].material
+            except Exception: mat = None
+            mn = (mat.name if mat else '').lower()
+            if 'teak' in mn and 'ebonis' not in mn: cls = 'teak'
+            elif 'limewash' in mn and ('teal' in mn or 'peacock' in mn): cls = 'teal'
+            elif 'plaster' in mn or 'ceiling flat' in mn: cls = 'plaster'
+            else: continue
+            out.append((u, v, cls))
+    return out
+def _hue(r, g, b):
+    import colorsys
+    h, l, s_ = colorsys.rgb_to_hls(r / 255, g / 255, b / 255); return h * 360.0, l, s_
+def _grade_stats(path, grid):
     from PIL import Image
-    im = Image.open(path).convert('RGB'); px = list(im.getdata()); vals = []
-    for r, g, b in px:
-        mx, mn = max(r, g, b), min(r, g, b)
-        if (0.2126 * r + 0.7152 * g + 0.0722 * b) >= 150 and (mx - mn) <= 0.25 * mx: vals.append(r - b)
-    vals.sort(); return (vals[len(vals) // 2] if vals else None), len(vals)
-def choose_wb():
-    """neutral test: median R-B of bright, low-saturation pixels must stay >= +4 (8-bit); take the lowest K that passes"""
-    keep = (sc.render.resolution_percentage, c.samples, sc.render.filepath)
-    sc.render.resolution_percentage = 25; c.samples = 12; tried = []
-    for k in (3000, 3250, 3500):
+    im = Image.open(path).convert('RGB'); W, H = im.size; P = {'plaster': [], 'teak': [], 'teal': []}
+    gl = sorted(0.2126 * r + 0.7152 * g + 0.0722 * b for r, g, b in im.getdata()); frame_luma = gl[len(gl) // 2]
+    for u, v, cls in grid:
+        r, g, b = im.getpixel((min(int(u * W), W - 1), min(int(v * H), H - 1)))
+        luma = 0.2126 * r + 0.7152 * g + 0.0722 * b; mx = max(r, g, b)
+        if luma > 240 or mx >= 254: continue                         # emitters / lamp glow (clipped) excluded
+        if luma < (60 if cls == 'plaster' else 18): continue          # unlit excluded
+        P[cls].append((r, g, b))
+    med = lambda a: sorted(a)[len(a) // 2] if a else None
+    rb = med([r - b for r, g, b in P['plaster']])
+    teak_h = med([_hue(*c)[0] for c in P['teak']])
+    teal_h = med([_hue(*c)[0] for c in P['teal']]); pl_h = med([_hue(*c)[0] for c in P['plaster']])
+    return dict(frame_luma=round(frame_luma, 1), plaster_rb=rb, plaster_hue=None if pl_h is None else round(pl_h, 1), n_plaster=len(P['plaster']), teak_hue=None if teak_h is None else round(teak_h, 1), n_teak=len(P['teak']),
+                teal_hue=None if teal_h is None else round(teal_h, 1), n_teal=len(P['teal']))
+def choose_wb(daylight=False):
+    """STYLE 5db0a49 + ee9ea2a: lowest ladder step with lit plaster R-B >= +4, lit teak hue >= 14, teal limewash hue 165-185;
+    daylight views start at 5000 K"""
+    keep = (sc.render.resolution_percentage, c.samples, sc.render.filepath, sc.render.image_settings.file_format)
+    sc.render.resolution_percentage = 25; c.samples = 12; sc.render.image_settings.file_format = 'PNG'
+    grid = _classify_grid(); tried = []; chosen = None
+    for k in ((5000,) if daylight else LADDER):
         sc.view_settings.white_balance_temperature = k
-        tmp = os.path.join(out, '_wbtest.png'); sc.render.filepath = tmp; sc.render.image_settings.file_format = 'PNG'
-        bpy.ops.render.render(write_still=True); rb, n = _rb_of(tmp); tried.append((k, rb, n))
-        if rb is not None and rb >= 4: break
-    sc.render.image_settings.file_format = 'JPEG'
-    sc.render.resolution_percentage, c.samples, sc.render.filepath = keep
+        tmp = os.path.join(out, '_wbtest.png'); sc.render.filepath = tmp; bpy.ops.render.render(write_still=True)
+        st = _grade_stats(tmp, grid); st['wb'] = k; tried.append(st)
+        ok = (st['plaster_rb'] is None or st['plaster_rb'] >= 4) and (st['teak_hue'] is None or st['teak_hue'] >= 14) and \
+             (st['teal_hue'] is None or 165 <= st['teal_hue'] <= 185)
+        if ok: chosen = k; break
+    if chosen is None: chosen = tried[-1]['wb']
+    sc.render.resolution_percentage, c.samples, sc.render.filepath, sc.render.image_settings.file_format = keep
     try: os.remove(os.path.join(out, '_wbtest.png'))
     except Exception: pass
-    k, rb, n = tried[-1]; return k, dict(chosen=k, tried=tried)
+    return chosen, dict(chosen=chosen, tried=tried)
 cam = bpy.data.objects.new('v8fl_preview_cam', bpy.data.cameras.new('v8fl_preview_cam')); sc.collection.objects.link(cam); sc.camera = cam
 cam.data.sensor_width = 36; cam.data.sensor_fit = 'HORIZONTAL'; cam.data.clip_start = 0.05
 for name, (loc, txy, lens, shift, mood) in V.items():
@@ -85,16 +122,15 @@ for name, (loc, txy, lens, shift, mood) in V.items():
     ev = mood == 'evening'
     for o in sun: o.data.energy = sun_e[o.name] * (0.0 if ev else 1.0)          # dusk: sun below the horizon
     if bg: bg.inputs['Strength'].default_value = bg_s * (0.04 if ev else 1.0)
-    sc.view_settings.exposure = exp0 + (EV_EXP if ev else 0.0)
+    sc.view_settings.exposure = exp0
     if lantern_glow is not None: lantern_glow.data.energy = glow_e * (1.0 if ev else 0.4)   # review r3: lantern at 40 % by day
     cam.data.lens = lens; cam.data.shift_y = shift
     cam.location = loc; tgt = Vector((txy[0], txy[1], loc[2]))
     cam.rotation_euler = (tgt - Vector(loc)).to_track_quat('-Z', 'Y').to_euler()
-    sc.view_settings.white_balance_temperature = 5000                     # daylight views: 5000 K (STYLE.md @380a094)
-    if ev:                                                                # lamp-lit: lowest of 3000/3250/3500 K that keeps whites warm (STYLE.md 6b23080)
-        sc.view_settings.white_balance_temperature, rb = choose_wb()
-    else:
-        rb = None
-    GRADE[name] = dict(wb_k=sc.view_settings.white_balance_temperature, neutral_test=rb)
+    sc.view_settings.white_balance_temperature, rb = choose_wb(daylight=not ev)   # STYLE 5db0a49 + ee9ea2a ladder and hue checks
+    k = sc.view_settings.white_balance_temperature; ev_add = 0.0
+    if k in EV_STEP and rb['tried'][-1]['frame_luma'] < 70: ev_add = EV_STEP[k]           # dim view on the 4200/5000 step
+    sc.view_settings.exposure = exp0 + ev_add
+    GRADE[name] = dict(wb_k=k, ev=ev_add, ladder_test=rb)
     sc.render.filepath = os.path.join(out, f'{name}.jpg'); bpy.ops.render.render(write_still=True); print('wrote', sc.render.filepath, GRADE[name], flush=True)
     import json as _json; _json.dump(GRADE, open(os.path.join(out, 'grade.json'), 'w'), indent=1)
