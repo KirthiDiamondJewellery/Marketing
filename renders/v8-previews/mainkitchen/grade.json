@@ -4,58 +4,52 @@
   "ev": 0.5,
   "steps": {
    "3000": {
-    "wall_RminusB": 23.000002428889275,
-    "sage_lit": "#636550",
+    "wall_RminusB": 22.00000248849392,
+    "sage_lit": "#5d5f4b",
     "sage_hue": 66,
     "sage_sat": 0.21,
-    "median_lum": 68.00000354647636,
-    "teak_skirting_hue": 19,
-    "beam_teak_hue": 17
+    "median_lum": 64.00000378489494,
+    "beam_teak_hue": 15
    },
    "3250": {
     "wall_RminusB": 30.00000201165676,
-    "sage_lit": "#686448",
-    "sage_hue": 53,
-    "sage_sat": 0.31,
-    "median_lum": 70.00000342726707,
-    "teak_skirting_hue": 19,
-    "beam_teak_hue": 19
+    "sage_lit": "#615e44",
+    "sage_hue": 54,
+    "sage_sat": 0.3,
+    "median_lum": 67.00000360608101,
+    "beam_teak_hue": 17
    },
    "3500": {
     "wall_RminusB": 36.00000165402889,
-    "sage_lit": "#6b6342",
+    "sage_lit": "#655d3d",
     "sage_hue": 48,
-    "sage_sat": 0.38,
-    "median_lum": 73.00000324845314,
-    "teak_skirting_hue": 18,
-    "beam_teak_hue": 20
+    "sage_sat": 0.4,
+    "median_lum": 69.00000348687172,
+    "beam_teak_hue": 18
    },
    "3800": {
-    "wall_RminusB": 43.00000123679638,
-    "sage_lit": "#6f623c",
+    "wall_RminusB": 41.00000135600567,
+    "sage_lit": "#685c37",
     "sage_hue": 45,
-    "sage_sat": 0.46,
-    "median_lum": 75.00000312924385,
-    "teak_skirting_hue": 20,
+    "sage_sat": 0.47,
+    "median_lum": 71.00000336766243,
     "beam_teak_hue": 19
    },
    "4200": {
-    "wall_RminusB": 49.00000087916851,
-    "sage_lit": "#736135",
+    "wall_RminusB": 48.000000938773155,
+    "sage_lit": "#6c5b31",
     "sage_hue": 43,
-    "sage_sat": 0.54,
-    "median_lum": 77.00000301003456,
-    "teak_skirting_hue": 21,
-    "beam_teak_hue": 21
+    "sage_sat": 0.55,
+    "median_lum": 74.0000031888485,
+    "beam_teak_hue": 19
    },
    "5000": {
-    "wall_RminusB": 59.000002183020115,
-    "sage_lit": "#78602c",
+    "wall_RminusB": 57.000002302229404,
+    "sage_lit": "#715a28",
     "sage_hue": 41,
-    "sage_sat": 0.63,
-    "median_lum": 81.00000277161598,
-    "teak_skirting_hue": 21,
-    "beam_teak_hue": 21
+    "sage_sat": 0.65,
+    "median_lum": 77.00000301003456,
+    "beam_teak_hue": 20
    }
   }
  },
@@ -64,57 +58,51 @@
   "ev": 0.5,
   "steps": {
    "3000": {
-    "wall_RminusB": 23.000002428889275,
-    "sage_lit": "#5e5949",
+    "wall_RminusB": 22.00000248849392,
+    "sage_lit": "#5d5848",
     "sage_hue": 46,
-    "sage_sat": 0.22,
-    "median_lum": 68.00000354647636,
-    "teak_skirting_hue": 18,
+    "sage_sat": 0.23,
+    "median_lum": 65.0000037252903,
     "beam_teak_hue": 6
    },
    "3250": {
     "wall_RminusB": 30.00000201165676,
-    "sage_lit": "#625841",
-    "sage_hue": 42,
-    "sage_sat": 0.34,
-    "median_lum": 70.00000342726707,
-    "teak_skirting_hue": 17,
-    "beam_teak_hue": 12
+    "sage_lit": "#615741",
+    "sage_hue": 41,
+    "sage_sat": 0.33,
+    "median_lum": 68.00000354647636,
+    "beam_teak_hue": 11
    },
    "3500": {
     "wall_RminusB": 36.00000165402889,
-    "sage_lit": "#65573c",
-    "sage_hue": 40,
-    "sage_sat": 0.41,
-    "median_lum": 73.00000324845314,
-    "teak_skirting_hue": 16,
+    "sage_lit": "#65563b",
+    "sage_hue": 39,
+    "sage_sat": 0.42,
+    "median_lum": 70.00000342726707,
     "beam_teak_hue": 14
    },
    "3800": {
-    "wall_RminusB": 43.00000123679638,
-    "sage_lit": "#685636",
+    "wall_RminusB": 41.00000135600567,
+    "sage_lit": "#685535",
     "sage_hue": 38,
-    "sage_sat": 0.48,
-    "median_lum": 75.00000312924385,
-    "teak_skirting_hue": 19,
-    "beam_teak_hue": 16
+    "sage_sat": 0.49,
+    "median_lum": 72.00000330805779,
+    "beam_teak_hue": 15
    },
    "4200": {
-    "wall_RminusB": 49.00000087916851,
-    "sage_lit": "#6c552f",
+    "wall_RminusB": 48.000000938773155,
+    "sage_lit": "#6b542f",
     "sage_hue": 37,
     "sage_sat": 0.56,
-    "median_lum": 77.00000301003456,
-    "teak_skirting_hue": 19,
-    "beam_teak_hue": 17
+    "median_lum": 74.0000031888485,
+    "beam_teak_hue": 16
    },
    "5000": {
-    "wall_RminusB": 57.000002302229404,
-    "sage_lit": "#715427",
+    "wall_RminusB": 55.000002421438694,
+    "sage_lit": "#705326",
     "sage_hue": 36,
-    "sage_sat": 0.65,
-    "median_lum": 81.00000277161598,
-    "teak_skirting_hue": 19,
+    "sage_sat": 0.66,
+    "median_lum": 78.00000295042992,
     "beam_teak_hue": 19
    }
   }
@@ -124,46 +112,46 @@
   "ev": 0.5,
   "steps": {
    "3000": {
-    "wall_RminusB": 23.000002428889275,
-    "sage_lit": "#686d56",
-    "sage_hue": 73,
-    "sage_sat": 0.21,
-    "median_lum": 72.00000330805779
+    "wall_RminusB": 22.99999862909317,
+    "sage_lit": "#393829",
+    "sage_hue": 56,
+    "sage_sat": 0.28,
+    "median_lum": 64.00000378489494
    },
    "3250": {
-    "wall_RminusB": 33.00000183284283,
-    "sage_lit": "#6d6c4d",
-    "sage_hue": 58,
-    "sage_sat": 0.29,
-    "median_lum": 75.00000312924385
+    "wall_RminusB": 30.00000201165676,
+    "sage_lit": "#3c3724",
+    "sage_hue": 48,
+    "sage_sat": 0.4,
+    "median_lum": 66.00000366568565
    },
    "3500": {
     "wall_RminusB": 38.0000015348196,
-    "sage_lit": "#716b47",
-    "sage_hue": 51,
-    "sage_sat": 0.37,
-    "median_lum": 77.00000301003456
+    "sage_lit": "#3e3621",
+    "sage_hue": 43,
+    "sage_sat": 0.47,
+    "median_lum": 68.00000354647636
    },
    "3800": {
-    "wall_RminusB": 46.000001057982445,
-    "sage_lit": "#756a41",
-    "sage_hue": 47,
-    "sage_sat": 0.44,
-    "median_lum": 79.00000289082527
+    "wall_RminusB": 45.00000111758709,
+    "sage_lit": "#41351d",
+    "sage_hue": 40,
+    "sage_sat": 0.55,
+    "median_lum": 71.00000336766243
    },
    "4200": {
-    "wall_RminusB": 52.000000700354576,
-    "sage_lit": "#786939",
-    "sage_hue": 46,
-    "sage_sat": 0.52,
-    "median_lum": 81.00000277161598
+    "wall_RminusB": 49.00000087916851,
+    "sage_lit": "#44351a",
+    "sage_hue": 39,
+    "sage_sat": 0.62,
+    "median_lum": 73.00000324845314
    },
    "5000": {
-    "wall_RminusB": 62.00000010430813,
-    "sage_lit": "#7e672f",
-    "sage_hue": 43,
-    "sage_sat": 0.63,
-    "median_lum": 85.0000025331974
+    "wall_RminusB": 59.000002183020115,
+    "sage_lit": "#473314",
+    "sage_hue": 36,
+    "sage_sat": 0.72,
+    "median_lum": 76.0000030696392
    }
   }
  },
@@ -173,63 +161,63 @@
   "steps": {
    "3000": {
     "wall_RminusB": 23.000002428889275,
-    "sage_lit": "#6e715b",
-    "sage_hue": 68,
+    "sage_lit": "#6d705b",
+    "sage_hue": 69,
     "sage_sat": 0.19,
-    "median_lum": 71.00000336766243,
-    "teal_hue": 194,
-    "teak_skirting_hue": 10,
+    "median_lum": 69.00000348687172,
+    "teal_hue": 195,
+    "teak_skirting_hue": 7,
     "beam_teak_hue": 3
    },
    "3250": {
-    "wall_RminusB": 32.00000189244747,
-    "sage_lit": "#737053",
+    "wall_RminusB": 29.000002071261406,
+    "sage_lit": "#726f52",
     "sage_hue": 54,
     "sage_sat": 0.28,
-    "median_lum": 73.00000324845314,
+    "median_lum": 71.00000336766243,
     "teal_hue": 192,
-    "teak_skirting_hue": 11,
+    "teak_skirting_hue": 13,
     "beam_teak_hue": 9
    },
    "3500": {
-    "wall_RminusB": 36.00000165402889,
-    "sage_lit": "#776f4c",
+    "wall_RminusB": 34.00000177323818,
+    "sage_lit": "#766e4b",
     "sage_hue": 49,
     "sage_sat": 0.36,
-    "median_lum": 75.00000312924385,
+    "median_lum": 72.00000330805779,
     "teal_hue": 189,
-    "teak_skirting_hue": 15,
-    "beam_teak_hue": 12
+    "teak_skirting_hue": 14,
+    "beam_teak_hue": 13
    },
    "3800": {
-    "wall_RminusB": 43.00000123679638,
-    "sage_lit": "#7b6e45",
+    "wall_RminusB": 39.00000337511301,
+    "sage_lit": "#7a6d44",
     "sage_hue": 46,
     "sage_sat": 0.44,
-    "median_lum": 77.00000301003456,
-    "teal_hue": 185,
+    "median_lum": 74.0000031888485,
+    "teal_hue": 186,
     "teak_skirting_hue": 15,
     "beam_teak_hue": 15
    },
    "4200": {
-    "wall_RminusB": 49.00000087916851,
-    "sage_lit": "#7e6d3e",
+    "wall_RminusB": 46.0000029578805,
+    "sage_lit": "#7d6c3d",
     "sage_hue": 44,
     "sage_sat": 0.51,
-    "median_lum": 79.00000289082527,
-    "teal_hue": 180,
+    "median_lum": 75.00000312924385,
+    "teal_hue": 181,
     "teak_skirting_hue": 19,
-    "beam_teak_hue": 17
+    "beam_teak_hue": 18
    },
    "5000": {
-    "wall_RminusB": 57.000002302229404,
-    "sage_lit": "#846b34",
+    "wall_RminusB": 52.00000260025263,
+    "sage_lit": "#836a33",
     "sage_hue": 41,
     "sage_sat": 0.61,
-    "median_lum": 82.00000271201134,
+    "median_lum": 79.00000289082527,
     "teal_hue": 169,
-    "teak_skirting_hue": 20,
-    "beam_teak_hue": 20
+    "teak_skirting_hue": 21,
+    "beam_teak_hue": 18
    }
   }
  },
@@ -238,58 +226,52 @@
   "ev": 0.5,
   "steps": {
    "3000": {
-    "wall_RminusB": 22.99999862909317,
-    "sage_lit": "#5e5e4b",
-    "sage_hue": 60,
-    "sage_sat": 0.2,
-    "median_lum": 67.00000360608101,
-    "teak_skirting_hue": 16,
-    "beam_teak_hue": 17
+    "wall_RminusB": 22.00000248849392,
+    "sage_lit": "#585744",
+    "sage_hue": 57,
+    "sage_sat": 0.23,
+    "median_lum": 64.00000378489494,
+    "beam_teak_hue": 15
    },
    "3250": {
-    "wall_RminusB": 30.00000201165676,
-    "sage_lit": "#625d43",
-    "sage_hue": 50,
-    "sage_sat": 0.32,
-    "median_lum": 70.00000342726707,
-    "teak_skirting_hue": 18,
-    "beam_teak_hue": 18
+    "wall_RminusB": 29.000002071261406,
+    "sage_lit": "#5c563d",
+    "sage_hue": 48,
+    "sage_sat": 0.34,
+    "median_lum": 67.00000360608101,
+    "beam_teak_hue": 17
    },
    "3500": {
-    "wall_RminusB": 36.00000165402889,
-    "sage_lit": "#665c3d",
+    "wall_RminusB": 35.00000171363354,
+    "sage_lit": "#5f5538",
     "sage_hue": 45,
-    "sage_sat": 0.4,
-    "median_lum": 72.00000330805779,
-    "teak_skirting_hue": 19,
-    "beam_teak_hue": 20
+    "sage_sat": 0.41,
+    "median_lum": 69.00000348687172,
+    "beam_teak_hue": 18
    },
    "3800": {
-    "wall_RminusB": 43.00000123679638,
-    "sage_lit": "#695b37",
-    "sage_hue": 43,
-    "sage_sat": 0.48,
-    "median_lum": 75.00000312924385,
-    "teak_skirting_hue": 21,
-    "beam_teak_hue": 19
+    "wall_RminusB": 41.00000135600567,
+    "sage_lit": "#635432",
+    "sage_hue": 42,
+    "sage_sat": 0.49,
+    "median_lum": 71.00000336766243,
+    "beam_teak_hue": 18
    },
    "4200": {
-    "wall_RminusB": 49.00000087916851,
-    "sage_lit": "#6d5a31",
-    "sage_hue": 41,
-    "sage_sat": 0.55,
-    "median_lum": 77.00000301003456,
-    "teak_skirting_hue": 21,
-    "beam_teak_hue": 21
+    "wall_RminusB": 48.000000938773155,
+    "sage_lit": "#66532c",
+    "sage_hue": 40,
+    "sage_sat": 0.57,
+    "median_lum": 73.00000324845314,
+    "beam_teak_hue": 19
    },
    "5000": {
-    "wall_RminusB": 57.000002302229404,
-    "sage_lit": "#725828",
+    "wall_RminusB": 55.000002421438694,
+    "sage_lit": "#6b5224",
     "sage_hue": 39,
-    "sage_sat": 0.65,
-    "median_lum": 80.00000283122063,
-    "teak_skirting_hue": 21,
-    "beam_teak_hue": 21
+    "sage_sat": 0.66,
+    "median_lum": 77.00000301003456,
+    "beam_teak_hue": 19
    }
   }
  }
