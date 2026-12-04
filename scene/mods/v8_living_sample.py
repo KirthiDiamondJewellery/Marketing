@@ -4,7 +4,7 @@ from bpy_extras.object_utils import world_to_camera_view
 from PIL import Image
 sys.path.insert(0, '/root/w/scene/mods')
 src = open('/root/w/scene/mods/v8_living_preview.py').read()
-ns = {}; exec(src[src.index('V = {'):src.index('EYE = 1.5') + len('EYE = 1.5')], ns); V, EYE = ns['V'], ns['EYE']
+ns = {}; exec(src[src.index('V = {'):src.index("'door_lamp': 3000}") + len("'door_lamp': 3000}")], ns); V, EYE, WBV = ns['V'], ns['EYE'], ns['WB']
 bpy.ops.wm.open_mainfile(filepath='/root/w/out/v8_chain.blend'); sc = bpy.context.scene
 sc.render.resolution_x, sc.render.resolution_y = 1280, 800
 cam = bpy.data.objects.new('smp', bpy.data.cameras.new('smp')); sc.collection.objects.link(cam); sc.camera = cam; cam.data.sensor_width = 36; cam.data.sensor_fit = 'HORIZONTAL'
@@ -50,7 +50,7 @@ def objc(name):
 def root(o):
     while o.parent: o = o.parent
     return o
-print('| object | target albedo | view | px | hit | sampled render hex |'); print('|---|---|---|---|---|---|')
+print('| object | target albedo | view (WB) | px | hit | sampled render hex |'); print('|---|---|---|---|---|---|')
 for label, tgt, view, wp, pre in rows:
     setcam(view); c0 = cam.matrix_world.translation.copy()
     if wp is None:
@@ -63,4 +63,9 @@ for label, tgt, view, wp, pre in rows:
     hit, loc, nor, idx, ob, M = sc.ray_cast(dg, st, d)
     hn = root(ob).name if hit else 'none'
     hx, pp = sample(view, loc if hit else wp)
-    print(f'| {label} | {tgt} | {view} | {pp} | {hn[:38]} | {hx} |')
+    print(f'| {label} | {tgt} | {view} ({WBV.get(view)} K) | {pp} | {hn[:38]} | {hx} |')
+print(); print('| camera | WB | neutral test R-B (bright, low-sat px) |'); print('|---|---|---|')
+for v in V:
+    a = np.asarray(Image.open(f'{OUT}/{v}.jpg').convert('RGB')).astype(int).reshape(-1, 3); mx = a.max(1); mn = a.min(1); sat = (mx - mn) / np.maximum(mx, 1)
+    sel = a[(mx > np.percentile(mx, 80)) & (sat < 0.25)]
+    print(f'| {v} | {WBV.get(v)} K | {int(np.median(sel[:, 0] - sel[:, 2])) if len(sel) else "-"} |')

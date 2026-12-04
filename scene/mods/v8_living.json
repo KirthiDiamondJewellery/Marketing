@@ -146,7 +146,7 @@
   },
   {
    "name": "Living – Ceiling pendant",
-   "why": "canopy / rod / cord in antique brass (0 slots, object-level); slid +0.49 m along the living beam to hang centred over the sandook (y 1.85), bottom 2.01 m",
+   "why": "canopy / rod / cord in antique brass (0 slots, object-level); slid +1.29 m along the living beam to y 2.65 (0.80 m further from the brick-corner lantern at (3.94, 0.80), over the north half of the seating), bottom 2.01 m",
    "lights": [
     "Living – Light"
    ]
@@ -205,14 +205,17 @@
   "v8_living Art kantha panel_textile",
   "v8_living Arched antique mirror",
   "v8_living Arched antique mirror_frame",
-  "v8_living Arched antique mirror_glass"
+  "v8_living Arched antique mirror_glass",
+  "v8_living Picture light (antique brass, 2700 K)",
+  "v8_living Picture light lamp",
+  "v8_living Picture light_brass"
  ],
  "notes": [
   "old sofa Living – Sofa #12 bounds [3.53, 0.4, 0.0]..[4.46, 2.73, 0.88]",
   "sofa: 590 arm pieces slimmed x0.74; overall length 2.204 m",
   "sofa plinth 2.127 x 0.908 x 0.070 m, 45 mm inside the outer upholstery faces, ebonised teak #3a2414; arm lower edge radius 40 mm",
   "living slider panes: object-level thin-glass copy (IOR 1.2 mixed 0.85 with transparent, 2 slots): reflections of the lights fall to a faint ghost",
-  "glossy visibility off for ['Foyer – Light', 'Lamp 1', 'Living – Light', 'Foyer – Pendant lamp #10 bulb', 'Living – Ceiling pendant dome'] (they showed as moons in the living slider glass / mirror)",
+  "glossy visibility off for ['Foyer – Light', 'Lamp 1', 'Living – Light', 'Foyer – Pendant lamp #10 bulb', 'Kitchen – globe pendant bulb', 'Kitchen – globe pendant bulb.001', 'Kitchen – globe pendant canopy', 'Kitchen – globe pendant canopy.001', 'Kitchen – globe pendant gallery', 'Kitchen – globe pendant gallery.001', 'Kitchen – globe pendant globe', 'Kitchen – globe pendant globe.001', 'Kitchen – globe pendant rod', 'Kitchen – globe pendant rod.001', 'Living – Ceiling pendant dome'] (they showed as moons in the living slider glass / mirror)",
   "kitchen opal globe (reflected in the living mirror) warmed to 2700 K emission and dimmed 40 % via an object-level copy (2 slots)",
   "COLOUR (client: colour and clash of colours): hero colours rust #a4462a, peacock teal #0f6f74, mustard #d6a31c on the warm base (cream sofa, brick, teak, brass). Rust: kantha cushion, velvet drum pouf, kalamkari madder, rug border, lumbar ink. Teal: dabu cushion, throw, round velvet pouf, rug band. Mustard: lumbar, throw stripes, rug pin-stripe, block-print panel, kalamkari ochre.",
   "PRINTS: the sofa and both poufs are solid velvet. The living room's one patterned hero is the ikat lumbar on v8_cane's barrel lounge chairs (coordinator decision). Accents: 55 cm rust kantha (geometric quilting ridges + raised running stitch), 50 cm teal dabu buti with resist crackle, 35x55 mustard bagru sprig lumbar, teal handloom throw; kalamkari tree of life on the wall.",

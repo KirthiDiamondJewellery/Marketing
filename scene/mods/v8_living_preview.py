@@ -10,11 +10,13 @@ V = {   # name: (camera xy, look-at xy, lens mm, shift_y). Eye height 1.5 m, lev
     'from_dining':  ((-1.00, 3.35), (3.84, 1.27), 24, -0.14, 1.55),
     'sofa':         ((1.45, 1.55), (4.30, 1.85), 26, -0.10),
     'antique_chest':((1.55, 3.80), (3.00, 1.70), 28, -0.30),
-    'lounge_chair': ((3.64, 3.61), (1.48, 1.52), 26, -0.10),
+    'lounge_chair': ((3.85, 3.85), (1.48, 1.40), 26, -0.20),
     'slider_plant': ((2.15, 3.75), (3.80, -0.40), 24, 0.02),
     'door_lamp':    ((1.20, 1.18), (4.45, 3.45), 24, -0.24),
 }
 EYE = 1.5
+# camera white balance per view (STYLE.md @380a094): 5000 K where daylight from the slider lights the main surfaces, 3500 K where lamps do
+WB = {'top': 5000, 'from_foyer': 5000, 'from_dining': 5000, 'antique_chest': 5000, 'lounge_chair': 5000, 'slider_plant': 5000, 'sofa': 3000, 'door_lamp': 3000}
 c = sc.cycles; sc.render.engine = 'CYCLES'; c.device = 'CPU'; c.samples = spp; c.use_adaptive_sampling = True; c.adaptive_threshold = 0.02
 c.use_denoising = True
 try: c.denoiser = 'OPENIMAGEDENOISE'
@@ -35,6 +37,7 @@ for name, spec in V.items():
     if name == 'top': loc, tgt = (xy[0], xy[1], 2.62), (txy[0], txy[1], 0.0)
     else: loc, tgt = (xy[0], xy[1], eye), (txy[0], txy[1], eye)
     if want and name not in want: continue
+    sc.view_settings.white_balance_temperature = WB.get(name, 3500)
     for o in hide_top:
         for ch in [o] + list(o.children_recursive): ch.hide_render = (name == 'top') or (ch.name == 'Ceilings' and False)
     if name == 'top':
