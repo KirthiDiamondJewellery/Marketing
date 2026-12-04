@@ -402,6 +402,10 @@ def _trim_by_name(boxes, keys=('skirting',)):
     return n
 
 # ================================================================================================ building one opening (mirrors doors.build_openings)
+# Doors whose leaf must open the other way (Dec 4: the utility/wet-kitchen leaf stood open into the utility and
+# blocked the maid-room door approach, found by the fullheight door-swing check).
+SWING_FLIP = {'Utility / Drying – Wet Kitchen', 'Wet Kitchen – Utility / Drying'}
+
 def build_opening(plan, w, o, name_suffix='', park=None):
     import doors
     rooms = plan.get('rooms', [])
@@ -421,7 +425,7 @@ def build_opening(plan, w, o, name_suffix='', park=None):
     hard = lambda r: r is None or r.get('outdoor') or r.get('floor') not in ('oak',)
     nm = PFX + {'door': 'Door ', 'win': 'Window ', 'vent': 'Vent ', 'slide': 'Sliding door ', 'open': 'Threshold '}[typ] + label + name_suffix
     if typ == 'door':
-        piece = doors.make_door(nm, L, T, hinge=a_end if o.get('hinge') == 'a' else -a_end, swing=-(o.get('swing') or 1), entry=bool(o.get('entry')),
+        piece = doors.make_door(nm, L, T, hinge=a_end if o.get('hinge') == 'a' else -a_end, swing=-(o.get('swing') or 1) * (-1 if label in SWING_FLIP else 1), entry=bool(o.get('entry')),
                                 head=o.get('head') or 2.1, threshold='stone' if hard(rp) or hard(rm) else 'wood')
     elif typ == 'win':
         piece = doors.make_window(nm, L, (o.get('head') or 2.1) - (o.get('sill') or 0.9), lights=1 if L < 0.8 else None); piece.location.z = o.get('sill') or 0.9
