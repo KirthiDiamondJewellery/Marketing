@@ -80,7 +80,7 @@ The original energy is stored on the light, so a re-run never compounds the fact
 - **What this mod still does:**
   - adds a warm **opal diffuser disc** (Ø 0.65 m, `v8_feature_light dome opal diffuser`) across the open underside, 1.5 mm inside the rim, so it no longer reads as a white disc (review r2);
   - dims its light `Living – Light` to 40 % (70 → 28 W). The original is stored, so a re-run never compounds the factor.
-- **Distance:** it sits wholly inside the hero and context frames, not cut.
+- **Framing:** it is kept out of the hero (01/02). In the context view (04) it sits whole over the seating.
 
 ## Corner plant
 
@@ -116,7 +116,7 @@ The mod deletes art only when all three hold:
 
 | file | camera | content |
 |---|---|---|
-| `01_hero.jpg` (dusk) / `02_day.jpg` | (0.60, 1.85), eye height 1.6 m, 24 mm, level, looking ESE (az −5°), shift 0.03 | the lantern on the right thirds line against the brick, the rose and noggin in frame with the beam ceiling above, O's gallery and arched mirror to the left, the sofa below, the curtain under 20 % of the width; the dimmed dome sits whole at the top-left; 01 has a dusk sky (sun off, sky ×0.04) |
+| `01_hero.jpg` (dusk) / `02_day.jpg` | (1.20, 0.20), eye height 1.6 m, 28 mm, level, looking east (az +2°), shift 0.06, from the slider side | the lantern on the left thirds line against plain brick, the noggin and rose in frame, O's gallery to the left, the sofa end below; **the dome is out of frame**: O round 5 hangs it at bottom 2.01 m beside the lantern, and every dining-side frame showed two pendants side by side (checked by projection); 01 has a dusk sky |
 | `03_detail.jpg` | (1.75, −0.05), 1.62 m, 35 mm | the shade, fibres, ribs, split tip, hanging roots, noggin, cord and grip against the brick |
 | `04_context.jpg` | (2.30, 4.85), 1.5 m, 24 mm, foyer route | the whole room: lantern against the brick, the dome softened and dimmed over the seating |
 
