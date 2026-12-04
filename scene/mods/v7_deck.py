@@ -928,7 +928,7 @@ def river_world(log=print):
         except Exception: pass
         if not li.packed_file: li.pack()
         lt = nt.nodes.new('ShaderNodeTexImage'); lt.image = li; lt.extension = 'REPEAT'; lt.interpolation = 'Linear'; lt.label = 'river lights'; L(cb.outputs[0], lt.inputs['Vector'])
-        lg = nt.nodes.new('ShaderNodeValue'); lg.name = lg.label = 'dusk lights gain'; lg.outputs[0].default_value = 6.0
+        lg = nt.nodes.new('ShaderNodeValue'); lg.name = lg.label = 'dusk lights gain'; lg.outputs[0].default_value = 15.0
         ls = nt.nodes.new('ShaderNodeVectorMath'); ls.operation = 'SCALE'; L(lt.outputs['Color'], ls.inputs[0]); L(M('MULTIPLY', dv.outputs[0], lg.outputs[0]), ls.inputs['Scale'])
         a2 = nt.nodes.new('ShaderNodeVectorMath'); a2.operation = 'ADD'; L(res, a2.inputs[0]); L(ls.outputs[0], a2.inputs[1]); res = a2.outputs[0]
     L(res, target)

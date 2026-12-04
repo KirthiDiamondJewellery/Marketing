@@ -1,6 +1,6 @@
 """render deck preview stills: python3 v7/deck_previews.py <blend> <outdir> [spp=64] [res=1280x800] [names...]
 
-House grade (STYLE.md @380a094): lamps 2700 K blackbody; camera white balance 5000 K for the daylight views, 3500 K for the dusk / lamp views.
+House grade (STYLE.md 6b23080): lamps 2700 K blackbody; daylight views WB 5000 K; lamp-lit (dusk) views the LOWEST of 3000 / 3250 / 3500 K whose\nneutral test keeps whites warm (median R-B of bright low-saturation pixels >= +4), picked from 320 x 200 probes; WB + R-B per view -> grade.json.
 Dusk = blue hour: the lighting sky at 5 %, no sun, +1.3 EV, and the world's 'deck dusk' switch (v7_deck.river_world) turns the
 camera-ray sky into a deep blue-hour gradient with a warm horizon and dims the river panorama to a blue-grey silhouette.
 """
@@ -13,7 +13,7 @@ only = sys.argv[5:]
 WB_DAY, WB_DUSK = 5000.0, 3500.0   # STYLE.md @380a094: daylight-lit views 5000 K, lamp-lit (dusk) views 3500 K
 VIEWS = {   # name: (eye, target, lens[, shift_y])  - eye 1.45-1.6 m, 24-28 mm, level-ish
     'deck_bar_hero': ((5.00, -5.75, 1.50), (5.75, -1.60, 0.88), 24),          # the whole L, all stools + feet, foot rail, floor, slat head / soffit; clear foreground
-    'deck_bar_hero_dusk': ((5.00, -5.75, 1.50), (5.95, -1.60, 0.98), 24),     # a little more sky / river bend top right
+    'deck_bar_hero_dusk': ((5.00, -5.75, 1.50), (5.80, -1.60, 0.98), 24),     # a little more sky / river bend top right
     'deck_bar': ((4.85, -3.80, 1.45), (5.35, -1.00, 1.30), 28),
     'deck_bar_dusk': ((4.60, -3.90, 1.45), (6.60, -1.20, 1.40), 24),          # the lit backbar + return, the dusk sky over the east parapet
     'deck_bar_seat': ((5.40, -2.60, 1.45), (12.0, -3.0, 1.50), 24),          # counter <= ~10 % of the frame
@@ -57,13 +57,35 @@ def dusk(on, _keep={}):
         vs.exposure = _keep['ev']; _keep.clear()
         if DUSK: DUSK.outputs[0].default_value = 0.0
 
+import json
+import numpy as np
+def neutral_rb(path):
+    """median R-B (8-bit) of the bright, low-saturation pixels of a rendered JPEG (STYLE.md 6b23080 neutral test)"""
+    im = bpy.data.images.load(path); im.colorspace_settings.name = 'Non-Color'
+    a = np.array(im.pixels[:], dtype=np.float32).reshape(-1, 4)[:, :3] * 255; bpy.data.images.remove(im)
+    mx, mn = a.max(1), a.min(1); sat = (mx - mn) / np.maximum(mx, 1); lum = a @ np.array([0.2126, 0.7152, 0.0722])
+    sel = (lum >= np.percentile(lum, 70)) & (sat < 0.25)
+    return float(np.median(a[sel, 0] - a[sel, 2])) if sel.sum() > 50 else float('nan')
+GRADE = {}
+def lamp_wb(name):
+    """lamp-lit views: the LOWEST of 3000 / 3250 / 3500 K whose neutral test keeps whites warm (median R-B >= +4), from 320 x 200 probes"""
+    rx0, ry0, sp0 = sc.render.resolution_x, sc.render.resolution_y, c.samples
+    sc.render.resolution_x, sc.render.resolution_y, c.samples = 320, 200, 12; pick = None
+    for wb in (3000.0, 3250.0, 3500.0):
+        vs.white_balance_temperature = wb; fp = os.path.join(outdir, '_probe.jpg'); sc.render.filepath = fp; bpy.ops.render.render(write_still=True)
+        rb = neutral_rb(fp); print('probe', name, wb, 'R-B', rb, flush=True)
+        if rb == rb and rb >= 4.0: pick = wb; break
+    os.remove(fp); sc.render.resolution_x, sc.render.resolution_y, c.samples = rx0, ry0, sp0
+    return pick or 3500.0
 for name, v in VIEWS.items():
     if only and name not in only: continue
     eye, tgt, lens = v[:3]
     is_dusk = name.endswith('_dusk')
     dusk(is_dusk); sconces(1.0 if is_dusk else 0.1)
-    try: vs.use_white_balance = True; vs.white_balance_temperature = WB_DUSK if is_dusk else WB_DAY
-    except Exception as e: print('white balance not set:', e)
     cd.lens = lens; cd.shift_y = v[3] if len(v) > 3 else 0.0
     cam.location = eye; cam.rotation_euler = (Vector(tgt) - Vector(eye)).to_track_quat('-Z', 'Y').to_euler()
+    vs.use_white_balance = True
+    vs.white_balance_temperature = lamp_wb(name) if is_dusk else WB_DAY
     sc.render.filepath = os.path.join(outdir, name + '.jpg'); bpy.ops.render.render(write_still=True); print('wrote', sc.render.filepath, flush=True)
+    GRADE[name] = {'wb': vs.white_balance_temperature, 'neutral_RB': neutral_rb(sc.render.filepath)}
+    json.dump(GRADE, open(os.path.join(outdir, 'grade.json'), 'w'), indent=1)
