@@ -238,7 +238,7 @@ BODY_PROFILE = [(0.0, 0.0), (0.050, 0.0), (0.050, -0.009), (0.046, -0.013), (0.0
 # small opal dome (210 mm) seated in the gallery: from below the fitting reads brass-with-glass, not a white disc
 OPAL_PROFILE = [(0.1065, -0.0590), (0.104, -0.065), (0.092, -0.073), (0.065, -0.079), (0.0, -0.082)]
 FITTING_DROP = 0.082
-LIGHT_IN_FITTING = 0.064      # point light sits inside the opal dome, under the brass gallery -> ceiling lit by bounce, no shadow disc
+LIGHT_IN_FITTING = 0.061      # point light sits inside the opal dome, under the brass gallery -> ceiling lit by bounce, no shadow disc
 
 
 def _lathe(name, prof, mat, segs=48):
@@ -304,7 +304,7 @@ def fix_fittings(log=print, report=None):
         if li is not None and li.type == 'LIGHT':
             old = tuple(round(v, 3) for v in li.matrix_world.translation)
             li.parent = None; li.location = (cx, cy, cz - LIGHT_IN_FITTING)
-            li.data.shadow_soft_size = 0.006
+            li.data.shadow_soft_size = 0.012
             try: li.visible_glossy = False
             except AttributeError: pass
             rep['moved'].append(dict(name=li.name, old=old, new=tuple(round(v, 3) for v in li.location), why='inside the new semi-flush fitting'))
@@ -327,13 +327,13 @@ def antique_brass():
     nt = m.node_tree; N = nt.nodes; L = nt.links
     p = next(n for n in N if n.type == 'BSDF_PRINCIPLED'); p.inputs['Metallic'].default_value = 1.0
     tc = N.new('ShaderNodeTexCoord'); tc.location = (-1100, 0)
-    nz = N.new('ShaderNodeTexNoise'); nz.location = (-900, 150); nz.inputs['Scale'].default_value = 70; nz.inputs['Detail'].default_value = 8
+    nz = N.new('ShaderNodeTexNoise'); nz.location = (-900, 150); nz.inputs['Scale'].default_value = 160; nz.inputs['Detail'].default_value = 4
     L.new(tc.outputs['Object'], nz.inputs['Vector'])
     ramp = N.new('ShaderNodeValToRGB'); ramp.location = (-680, 200)
     e = ramp.color_ramp.elements
-    e[0].position = 0.30; e[0].color = (0.150, 0.095, 0.038, 1)      # brown patina   (~#6c5636)
-    e[1].position = 0.55; e[1].color = (0.330, 0.205, 0.066, 1)      # satin brass    (~#9c7c48)
-    el = e.new(0.85); el.color = (0.370, 0.236, 0.080, 1)            # worn high spots (~#a5844e)
+    e[0].position = 0.25; e[0].color = (0.230, 0.145, 0.050, 1)      # light patina   (~#84693e)
+    e[1].position = 0.50; e[1].color = (0.330, 0.205, 0.066, 1)      # satin brass    (~#9c7c48)
+    el = e.new(0.75); el.color = (0.360, 0.228, 0.076, 1)            # worn high spots (~#a2824c)
     L.new(nz.outputs['Fac'], ramp.inputs['Fac'])
     ao = N.new('ShaderNodeAmbientOcclusion'); ao.location = (-680, -60); ao.inputs['Distance'].default_value = 0.02; ao.only_local = True
     mix = N.new('ShaderNodeMix'); mix.data_type = 'RGBA'; mix.blend_type = 'MULTIPLY'; mix.location = (-420, 120)
@@ -341,7 +341,7 @@ def antique_brass():
     L.new(ramp.outputs['Color'], mix.inputs['A'])
     aor = N.new('ShaderNodeMapRange'); aor.location = (-500, -80)
     aor.inputs['From Min'].default_value = 0.0; aor.inputs['From Max'].default_value = 1.0
-    aor.inputs['To Min'].default_value = 0.45; aor.inputs['To Max'].default_value = 1.0
+    aor.inputs['To Min'].default_value = 0.35; aor.inputs['To Max'].default_value = 1.0
     L.new(ao.outputs['AO'], aor.inputs['Value'])
     cmb = N.new('ShaderNodeCombineColor'); cmb.location = (-420, -80)
     for i in range(3): L.new(aor.outputs['Result'], cmb.inputs[i])
@@ -409,6 +409,12 @@ def fix_sconce(log=print, report=None):
         try: li.visible_glossy = False
         except AttributeError: pass
         rep['moved'].append(dict(name=li.name, old=old, new=tuple(round(v, 3) for v in li.location), why='centred in the new sconce shade'))
+    bulb = bpy.data.objects.get('Passage & Linen – Wall sconce #89 bulb')     # was sitting on the backplate, glowing
+    if bulb is not None:
+        blo, bhi = _wbounds([bulb]); old = tuple(round(v, 3) for v in (blo + bhi) / 2)
+        mw = bulb.matrix_world.copy(); bulb.parent = None; mw.translation += c - (blo + bhi) / 2 + Vector((0, 0, 0.005)); bulb.matrix_world = mw
+        bulb.visible_shadow = False
+        rep['moved'].append(dict(name=bulb.name, old=old, new=tuple(round(v, 3) for v in c + Vector((0, 0, 0.005))), why='bulb into the shade (was on the backplate)'))
     log('v8_lighting: passage sconce globe -> fluted opal shade')
     if report is not None: report['sconce'] = rep
     return rep
