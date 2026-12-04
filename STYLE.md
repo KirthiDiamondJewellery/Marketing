@@ -8,7 +8,7 @@
 - Living: cream textured fabric sofa (no leather anywhere new), antique focal piece, cane+teak lounge chair.
 - Dining wall: palm wallpaper removed; one calm full-wall feature.
 - Linen cupboard: teak, linen below, library above.
-- Nursery (Bedroom 1): per references/client/nursery-ref.jpg (garden mural over sage wainscot, ochre crown, sage arched-niche built-ins, oak crib, cream glider+ottoman, cream chandelier; NO pink/blush: baby boy palette = indigo + saffron + peacock with sage/leaf green from the mural; mural = references/nursery-mural/jungle_walk_2880x1440.png "Indian jungle walk") + low walnut daybed per nursery-daybed-ref.jpg.
+- Nursery (Bedroom 1): per references/client/nursery-ref.jpg (garden mural over sage wainscot, ochre crown, sage arched-niche built-ins, oak crib, cream glider + soft round chunky-knit saffron/oatmeal pouf footstool (client, Dec 4: rejected the indigo block-print box ottoman, "Didn't like this"; no boxy or printed ottoman), cream chandelier; NO pink/blush: baby boy palette = indigo + saffron + peacock with sage/leaf green from the mural; mural = references/nursery-mural/jungle_walk_2880x1440.png "Indian jungle walk") + low walnut daybed per nursery-daybed-ref.jpg.
 - Skirting in every room: teak/walnut 90-110 mm (stone/tile in bathrooms), stops at openings, mitred corners.
 - Deck: built-in wall bar, all seating faces outward to a river view.
 - Decor: varied, never the same piece >2x in the flat.
