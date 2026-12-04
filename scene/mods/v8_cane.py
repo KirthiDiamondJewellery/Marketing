@@ -48,6 +48,9 @@ CHAIR_PUSH = 0.20                                                  # chair origi
 PULL = 0.30                                                        # pull-out used in the checks
 CANE_MATS = ('seat_cane', 'bed cane webbing', 'Lamp cane weave', 'Lamp cane rim', 'cg_cane_d9b77e', 'wicker_basket_01',
              'wicker_basket_02', 'Decor seagrass', 'Master chik cane')
+import re
+WOVEN_RE = re.compile(r'cane|rattan|wicker|woven|weave|webbing|thatch|seagrass', re.I)
+MASTER = 'Master Bedroom'; MASTER_BED = ('Master Bedroom – Bed', 'Master Bedroom – King')
 KEEP = ('Master Bedroom – Nightstand', 'Master Bedroom – chik', 'West Balcony – Chair')   # the two places cane survives
 LOG = dict(removed=[], created=[], moved=[], material_swaps=[], kept_cane=[], fit={}, notes=[])
 
@@ -324,6 +327,36 @@ def ikat_image(N=512, size_m=0.18):
     return _img(PFX + 'ikat rust-mustard 9cm', rgb, size_m)
 
 
+def blockprint_image(N=768, size_m=0.15):
+    """hand block print (dabu / bagru style) on unbleached cotton, 15 cm half-drop repeat: a madder-red eight-petal butta (9 cm) with an
+    indigo heart and a dotted madder halo, four small indigo leaf sprigs on the diagonals, a fine indigo dot between; slightly
+    mis-registered, uneven ink.  Seamless."""
+    y, x = np.mgrid[0:N, 0:N] / N
+    ground = _hex01('#E8DCC4'); madder = _hex01('#9B2F25'); indigo = _hex01('#22325A')
+    rgb = np.broadcast_to(ground, (N, N, 3)).copy()
+    ink = _fft_noise(N, 1.6, 22); slub = _fft_noise(N, 1.2, 23, aniso=(6.0, 0.6))
+    def at(cx, cy):
+        dx = (x - cx + 0.5) % 1 - 0.5; dy = (y - cy + 0.5) % 1 - 0.5; return dx, dy, np.hypot(dx, dy), np.arctan2(dy, dx)
+    for cx, cy in ((0.25, 0.25), (0.75, 0.75)):                   # half-drop: two buttas per tile
+        dx, dy, r, th = at(cx, cy)
+        petal = r < 0.30 * (0.35 + 0.65 * np.abs(np.cos(4 * th / 2)) ** 1.5)
+        vein = (np.abs(np.sin(4 * th)) < 0.06) & (r > 0.05) & (r < 0.24)
+        rgb[petal & ~vein & (ink > 0.16)] = madder
+        _, _, rc, _ = at(cx + 0.007, cy - 0.005)                     # indigo block, slightly off register
+        rgb[(rc < 0.055) & (ink > 0.12)] = indigo
+        rgb[(rc < 0.022)] = ground
+        halo = (np.abs(r - 0.335) < 0.008) & (np.cos(24 * th) > 0.3)
+        rgb[halo & (ink > 0.2)] = madder
+        for k in range(4):                                           # leaf sprigs on the diagonals
+            a_ = math.pi / 4 + k * math.pi / 2; lx, ly = cx + 0.43 * math.cos(a_) * 0.5, cy + 0.43 * math.sin(a_) * 0.5
+            ddx, ddy, _, _ = at(lx, ly); u = ddx * math.cos(a_) + ddy * math.sin(a_); v = -ddx * math.sin(a_) + ddy * math.cos(a_)
+            leaf = (u / 0.06) ** 2 + (v / 0.022) ** 2 < 1
+            rgb[leaf & (ink > 0.15)] = indigo
+    for cx, cy in ((0.75, 0.25), (0.25, 0.75)):
+        _, _, r, _ = at(cx, cy); rgb[(r < 0.018) & (ink > 0.1)] = indigo
+    rgb *= (0.93 + 0.1 * slub)[..., None]
+    return _img(PFX + 'block print madder-indigo 15cm', rgb.astype(np.float32), size_m)
+
 # ------------------------------------------------------------------------------------------------ materials
 def _P(m): return next(n for n in m.node_tree.nodes if n.type == 'BSDF_PRINCIPLED')
 
@@ -422,6 +455,20 @@ def m_image_fabric(name, img, size_m, rib_axis='X', rib_mm=3.5, sheen=0.5, rough
     bump = N('ShaderNodeBump'); bump.inputs['Strength'].default_value = 0.45; bump.inputs['Distance'].default_value = 0.0012
     L(add.outputs[0], bump.inputs['Height']); L(bump.outputs['Normal'], p.inputs['Normal'])
     _set(p, Roughness=rough, Sheen_Weight=sheen, Sheen_Roughness=0.5)
+    return m
+
+def m_blockprint():
+    """block print on cotton, BOX-projected in object space (works on any foreign mesh, with or without UVs)"""
+    m, new = _new_mat(PFX + 'block print cotton madder-indigo')
+    if not new: return m
+    img = blockprint_image(); nt = m.node_tree; N = nt.nodes.new; L = nt.links.new; p = _P(m)
+    tc = N('ShaderNodeTexCoord'); mp = N('ShaderNodeMapping'); mp.inputs['Scale'].default_value = (1 / 0.15,) * 3; L(tc.outputs['Object'], mp.inputs['Vector'])
+    t = N('ShaderNodeTexImage'); t.image = img; t.projection = 'BOX'; t.projection_blend = 0.2; L(mp.outputs['Vector'], t.inputs['Vector'])
+    L(t.outputs['Color'], p.inputs['Base Color'])
+    n = N('ShaderNodeTexNoise'); n.inputs['Scale'].default_value = 900; L(tc.outputs['Object'], n.inputs['Vector'])
+    b = N('ShaderNodeBump'); b.inputs['Strength'].default_value = 0.12; b.inputs['Distance'].default_value = 0.0005
+    L(n.outputs['Fac'], b.inputs['Height']); L(b.outputs['Normal'], p.inputs['Normal'])
+    _set(p, Roughness=0.88, Sheen_Weight=0.2, Specular_IOR_Level=0.25)
     return m
 
 def m_brass():
@@ -913,20 +960,24 @@ def do_swaps(M):
     extra = dict(wood=M['wood'], velvet_rust=m_velvet('rust', '#9C3D22'), linen_cream=m_boucle('cream', '#E9E1D3'),
                  linen_sage=m_simple('linen sage 9caf94', '#9CAF94', 0.85, Sheen_Weight=0.3), linen_terracotta=m_simple('linen terracotta b4622d', '#B4622D', 0.85, Sheen_Weight=0.3),
                  linen_bin=m_linen('linen bin indigo 33466b', '#33466B'), terracotta=m_simple('unglazed terracotta b5603a', '#B5603A', 0.92),
-                 paper=m_paper(), brass=M['brass'])
+                 paper=m_paper(), brass=M['brass'], blockprint=m_blockprint())
     for o in bpy.data.objects:
         if o.type != 'MESH' or o.name.startswith(PFX): continue
         r = o
         while r.parent: r = r.parent
         used = {p.material_index for p in o.data.polygons}
-        slots = [s for i, s in enumerate(o.material_slots) if s.material and s.material.name in CANE_MATS and i in used]
+        slots = [s for i, s in enumerate(o.material_slots) if s.material and i in used and (s.material.name in CANE_MATS
+                 or (r.name.startswith(MASTER) and not s.material.name.startswith(PFX) and WOVEN_RE.search(s.material.name)))]
         if not slots: continue
+        if r.name.startswith(MASTER_BED): continue                 # the king bed itself is left alone (coordinator)
         if r.name.startswith(KEEP):
             LOG['kept_cane'].append(o.name); continue
         for s in slots:
             mn = s.material.name; key = None; why = ''
             for pre, room, k, w in SWAP:
                 if pre and r.name.startswith(pre): key, why = k, w; break
+            if key is None and r.name.startswith(MASTER) and mn not in CANE_MATS:
+                key, why = 'blockprint', 'woven-cane inset (v8_wallfix headboard) -> madder + indigo block-print cotton inset, the master bedroom\'s one print accent'
             if key is None:
                 if mn == 'Lamp cane rim': key, why = 'brass', 'cane rim -> antique brass'
                 elif mn == 'Lamp cane weave': key, why = 'paper', 'cane lamp weave -> khadi paper'
@@ -955,23 +1006,27 @@ def _islands(me):
         out.append(comp)
     co = np.array([v.co[:] for v in bm.verts]); bm.free(); return out, co
 
-def _panel_frames(co, isl, min_diag=0.22):
-    """the lattice's panels = islands with a large bbox (their rims), deduped; returns [(centre, axes(3x3 rows), half-extents)]"""
-    boxes = []
-    for c in isl:
-        p = co[c]; lo, hi = p.min(0), p.max(0)
-        if np.linalg.norm(hi - lo) >= min_diag: boxes.append((lo, hi))
-    boxes.sort(key=lambda b: -np.prod(np.maximum(b[1] - b[0], 1e-3)))
-    keep = []
-    for lo, hi in boxes:
-        if any(np.all(lo >= l - 0.01) and np.all(hi <= h + 0.01) for l, h in keep): continue
-        keep.append((lo, hi))
+def _panel_frames(co, isl, min_diag=0.22, gap=0.004):
+    """the lattice's panels: islands are grouped by touching / crossing bboxes (strands, rims, weave) and every group with a large bbox
+    becomes one panel; a PCA fit gives its plane.  returns [(centre, axes(3x3 rows), half-extents)]"""
+    B = [(co[c].min(0) - gap, co[c].max(0) + gap) for c in isl]; par = list(range(len(isl)))
+    def f(i):
+        while par[i] != i: par[i] = par[par[i]]; i = par[i]
+        return i
+    order = sorted(range(len(isl)), key=lambda i: B[i][0][0])
+    for k, i in enumerate(order):                                   # sweep on x
+        for j in order[k + 1:]:
+            if B[j][0][0] > B[i][1][0]: break
+            if np.all(B[i][0] <= B[j][1]) and np.all(B[j][0] <= B[i][1]): par[f(i)] = f(j)
+    groups = {}
+    for i in range(len(isl)): groups.setdefault(f(i), []).extend(isl[i])
     frames = []
-    for lo, hi in keep:
-        m = np.all((co >= lo - 0.005) & (co <= hi + 0.005), axis=1); p = co[m]; c = p.mean(0)
-        _, _, vt = np.linalg.svd(p - c, full_matrices=False)          # rows: principal axes, last = panel normal
-        q = (p - c) @ vt.T; a, b = q.min(0), q.max(0); c = c + vt.T @ ((a + b) / 2)
-        frames.append((c, vt, (b - a) / 2))
+    for idx in groups.values():
+        p = co[idx]; lo, hi = p.min(0), p.max(0)
+        if np.linalg.norm(hi - lo) < min_diag: continue
+        c = p.mean(0); _, _, vt = np.linalg.svd(p - c, full_matrices=False)
+        q = (p - c) @ vt.T; a_, b_ = q.min(0), q.max(0); c = c + vt.T @ ((a_ + b_) / 2)
+        frames.append((c, vt, (b_ - a_) / 2))
     return frames
 
 def _solid_panels(o, mat, upholstered):
@@ -1015,7 +1070,7 @@ def do_solidify(extra):
         if kind is None:
             sw = next((d for d in LOG['material_swaps'] if d['object'] == o.name), None)
             if not sw: continue
-            if sw['old'] == 'seat_cane':
+            if sw['old'] == 'seat_cane' or sw['new'] == PFX + 'block print cotton madder-indigo':
                 if len(_islands(o.data)[0]) < 20: continue        # a plain panel, the swap is enough
                 kind = 'panel_wood' if sw['new'] == M_WOOD_NAME() else 'panel_soft'
             elif sw['old'] in ('wicker_basket_01', 'wicker_basket_02'):

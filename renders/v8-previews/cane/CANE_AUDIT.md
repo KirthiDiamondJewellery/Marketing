@@ -30,13 +30,14 @@ Client, Dec 4: *"Make the chair more interesting the image shows all cane and th
 | 18 | Master Balcony – Chair #215 | Master balcony | `seat_cane` | 06_master_balcony | **Replace panel**: solid oiled teak panel (modelled lattice hidden) |
 | 19 | West Balcony – Chair #186, #187, #188, #189 | West balcony | `seat_cane` | – | **KEEP** (cane place 2, outdoors) |
 | 20 | Powder Room – marble vanity (basket) | Powder | `Decor seagrass` | 06_powder | **Replace**: unglazed terracotta pot |
+| 21 | Master Bedroom – full-width teak headboard panel with woven-cane insets (from **v8_wallfix**, the master re-plan; not on this branch) | Master | any `Master Bedroom*` object whose material name matches `cane / rattan / wicker / woven / weave / webbing / thatch / seagrass` | – (v8_wallfix is not in this chain; tested on a stand-in headboard with one flat inset and one modelled-lattice inset) | **Re-face**: every inset becomes **madder + indigo block-print cotton** (dabu/bagru butta, 15 cm half-drop repeat, box-projected so it needs no UVs). A modelled lattice is hidden and rebuilt as a solid panel. This is the master bedroom's one print accent. The teak frame stays. **The king bed itself is left alone** (`Master Bedroom – Bed*` / `– King*` are skipped) |
 
 ## Natural-fibre textiles (not cane, kept)
 Living – Rug #11 (`Living jute`, jute fringe), Bathroom 2 and 3 – jute mat (`Baths jute braid`). These are the DESIGN.md jute thread.
 
 ## Result
 Before this change, cane appeared in **11 rooms**. After it, cane survives in **2 places**:
-1. **Master Bedroom**: cane-front nightstands and chik blinds. DESIGN.md names cane as the master suite's shared thread.
+1. **Master Bedroom**: cane-front nightstands and chik blinds. DESIGN.md names cane as the master suite's shared thread. The v8_wallfix headboard insets are *not* kept: the nightstands and chik already carry the cane, so the headboard carries the room's print instead.
 2. **West Balcony**: four outdoor cane chairs, where cane is the honest outdoor material.
 
 Every other item above is replaced or re-faced by `scene/mods/v8_cane.py`. The full per-object list of swaps is in `scene/mods/v8_cane.json`.

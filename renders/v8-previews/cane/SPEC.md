@@ -38,6 +38,7 @@ See `DINING_CHAIR_FIT.md`. In short:
 | Item | Verdict | Replacement |
 |---|---|---|
 | Master Bedroom nightstands (cane fronts) + chik blinds | **KEEP: place 1** | DESIGN.md names cane as the master suite thread |
+| Master Bedroom – v8_wallfix teak headboard, woven-cane insets | **re-face** | **block-print cotton insets**: madder **#9B2F25** eight-petal butta (9 cm) with an indigo **#22325A** heart and leaf sprigs on unbleached cotton **#E8DCC4**, 15 cm half-drop repeat. This is the master's one patterned hero; the teak frame stays and the king bed is untouched |
 | West Balcony chairs ×4 | **KEEP: place 2** | outdoor, where cane belongs |
 | Living, Bedroom 1/2/3 and Walk-in ceiling pendants (cane weave) | replace | hand-made **khadi paper** shade (#F3EAD8 with fibre flecks, translucent, so the 2700 K bulb glows through) + **Antique brass** rim. This is the same family as helper U's paper lantern. |
 | Family Lounge – Armchair #133 (cane panel) | replace | **rust velvet #9C3D22** upholstered panel (family accents are indigo + rust; it clashes with the emerald sofa) |
