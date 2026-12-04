@@ -100,7 +100,11 @@ def gain_for(room, light_name=''):
 
 
 def is_daylight(o):
-    return o.data.type == 'SUN' or bool(DAYLIGHT_RE.search(o.name)) or o.name.startswith('Sun')
+    """sun, portals, and window/sky AREA fills are daylight (left alone); a point/spot lamp of any package (v8_* too)
+    is artificial even if its name says 'window' (e.g. a window-seat reading lamp)"""
+    d = o.data
+    if d.type == 'SUN' or getattr(d, 'is_portal', False): return True
+    return d.type == 'AREA' and bool(DAYLIGHT_RE.search(o.name)) or o.name.startswith('Sun')
 
 
 # ------------------------------------------------------------------------------------------------------------- lights
