@@ -226,6 +226,11 @@ def _cut_wall_posts(regions):
         lo = (min(p.x for p in P_), min(p.y for p in P_)); hi = (max(p.x for p in P_), max(p.y for p in P_))
         for x0, y0, x1, y1 in regions:
             if lo[0] > x0 - tol and lo[1] > y0 - tol and hi[0] < x1 + tol and hi[1] < y1 + tol: kill += isl; break
+    if not kill:                                                    # v8_wallfix (run first) merges the posts into a larger island: fall back to
+        for f in bm.faces:                                          # deleting every face lying wholly inside a post footprint (incl. the faces
+            P_ = [M @ v.co for v in f.verts]                        # that would sit coplanar with the arch jamb reveals)
+            for x0, y0, x1, y1 in regions:
+                if all(x0 - tol <= p.x <= x1 + tol and y0 - tol <= p.y <= y1 + tol for p in P_): kill.append(f); break
     LOG('v7: Walls: deleting', len(kill), 'faces of the passage-mouth posts')
     bmesh.ops.delete(bm, geom=kill, context='FACES'); bm.to_mesh(o.data); bm.free(); o.data.update()
     return len(kill)

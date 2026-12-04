@@ -60,6 +60,9 @@ LV = [0.12, 0.50, 0.90, 1.25, 1.60, 1.90]                   # W + back run shelf
 LVE = [1.41, 1.60, 1.90]                                    # E run shelf tops above the ledge
 TOP0, TOPZ = 0.87, 0.91
 DOOR = 'Door Utility / Drying – Wet Kitchen'; DY = -0.371; UHEAD = 2.40          # apartment-wide door head after v8_wallfix
+UPARK = 72.0       # leaf parked 72 deg open on the floor stop: ~25 mm clear of the washer porthole under the Utility window
+PIVOT = [None]
+UHINGE = -1        # S jamb (y 5.473): the open leaf lies along the S wall of the Utility, so the walk N to the maid's door and the washer stay clear
 RUNNER = 'Wet Kitchen – cream flatweave runner'; RUNNER_Y = (YT + PY0) / 2
 REMOVE = ['Wet kitchen pantry', 'Wet Kitchen – v7.skirt', 'Wet Kitchen – niche herb pot', 'Wet Kitchen – niche herb plant', 'Wet Kitchen – copper jug',
           'Wet Kitchen – downlight 0', 'Wet Kitchen – downlight 1', 'Utility door – teak casing',      # v7 brass ceiling cylinders are kept (shared helper)
@@ -241,19 +244,26 @@ def _rebuild_utility_wall():
 def _move_door():
     """(re)hang the Utility door in the moved opening, whatever built it before (v5 'Door …' or v8_wallfix 'v8_wallfix Door …', which follows
     the corrected plan: 0.90 wide at y 5.778..6.678, head 2.4, swing flipped INTO the wet kitchen, where it would foul the sink run):
-    doors.make_door, 0.834 x 2.40 in the 100 mm wall, hinge at the N jamb (y 6.307), leaf open into the Utility; then the shared v7 restyle"""
+    doors.make_door, 0.834 x 2.40 in the 100 mm wall, hinge at the S jamb (y 5.473), leaf open into the Utility; then the shared v7 restyle"""
     import doors
     old = [o for o in bpy.data.objects if o.name in (DOOR, 'v8_wallfix ' + DOOR)]
     par = None
     for o in old:
         par = o.parent or par
         for q in C.family(o)[::-1]: bpy.data.objects.remove(q, do_unlink=True)
-    d = doors.make_door(DOOR, 6.307 - 5.473, 0.10, hinge=1, swing=1, head=UHEAD, threshold='stone')
+    d = doors.make_door(DOOR, 6.307 - 5.473, 0.10, hinge=UHINGE, swing=1, head=UHEAD, threshold='stone')
     d.location = (-6.339, (5.473 + 6.307) / 2, 0.0); d.rotation_euler = (0, 0, math.pi / 2)
     if par: d.parent = par; d.matrix_parent_inverse = par.matrix_world.inverted()
     V7._link(d, V7._coll('Wet Kitchen')); bpy.context.view_layer.update()
     V7.restyle_utility_door(casing=False)                            # shaker old-teak leaf (in place), brass lever; no casing: 36 mm nib to the sink
-    REP['moved'].append('%s re-hung in the moved opening (replacing %d earlier door roots): lining y 5.473..6.307, head %.2f, hinge north, leaf open into the Utility' % (DOOR, len(old), UHEAD))
+    lf = bpy.data.objects.get(DOOR + ' leaf'); hd = bpy.data.objects.get(DOOR + ' handle')
+    if lf:                                                           # park the leaf at UPARK deg: rotate leaf + lever back about the hinge edge
+        llo, lhi = C.bounds([lf]); pv = Vector((lhi.x, llo.y if UHINGE < 0 else lhi.y, 0.0)); PIVOT[0] = pv
+        a = math.radians(90.0 - UPARK) * (-1 if UHINGE < 0 else 1)
+        Mr = _T(pv.x, pv.y, 0) @ _RZ(math.degrees(a)) @ _T(-pv.x, -pv.y, 0)
+        for q in (lf, hd):
+            if q: q.matrix_world = Mr @ q.matrix_world
+    REP['moved'].append('%s re-hung in the moved opening (replacing %d earlier door roots): lining y 5.473..6.307, head %.2f, hinge %s, leaf open into the Utility' % (DOOR, len(old), UHEAD, 'south' if UHINGE < 0 else 'north'))
 
 def _plaster_lining(M):
     """no architrave: clamp the lining flush with both wall faces (x -6.389..-6.289) and finish it in the wall plaster, so the reveal reads as
@@ -800,11 +810,15 @@ def check(tol=0.006):
 
 # ================================================================================================ entry
 def build_door_stop(root):
-    """floor-mounted antique-brass dome stop on the Utility floor: the open leaf (90 deg, along -x on the hinge side) rests on it 0.64 m out,
-    so the leaf tip stays ~18 mm short of the utility counter front (x -7.206) and the lever never reaches that worktop"""
-    hx = -6.389; lf = bpy.data.objects.get(DOOR + ' leaf') or bpy.data.objects.get('v8_wallfix ' + DOOR + ' leaf')
-    ly = C.bounds([lf])[1].y if lf else 6.307
-    ab = V7.m_antique_brass(); rub = mat('v8wp door stop rubber', '#2a2622', 0.7); sx, sy = hx - 0.64, ly + 0.031
+    """floor-mounted antique-brass dome stop on the Utility floor on the leaf's leading face, 0.62 m from the hinge: holds the leaf at UPARK
+    so it never reaches the washer under the Utility window"""
+    pv = PIVOT[0] or Vector((-6.403, 5.473, 0)); a = math.radians(UPARK)
+    d = Vector((-math.sin(a), math.cos(a) if UHINGE < 0 else -math.cos(a), 0))               # leaf direction from the hinge
+    n = Vector((d.y, -d.x, 0)) if UHINGE < 0 else Vector((-d.y, d.x, 0))                   # leading-face normal (opening direction)
+    lf = bpy.data.objects.get(DOOR + ' leaf'); ext = 0.036
+    if lf: ext = max((lf.matrix_world @ v.co - pv).dot(n) for v in lf.data.vertices)        # leading-face extent of the real leaf mesh
+    c = pv + d * 0.62 + n * (ext + 0.031)                                                     # dome (r 30) 1 mm off the leading face, 0.62 m out
+    ab = V7.m_antique_brass(); rub = mat('v8wp door stop rubber', '#2a2622', 0.7); sx, sy = c.x, c.y
     d = V7._lathe_obj(PFX + 'utility door stop dome', [(0.0, 0.0), (0.03, 0.0), (0.03, 0.004), (0.024, 0.018), (0.016, 0.026), (0.0, 0.028)], ab, 40)
     d.location = (sx, sy, 0.0)
     b = C.cyl(PFX + 'utility door stop buffer', 0.013, 0.012, (sx, sy, 0.033), rub, segments=24, bevel=0.003)
