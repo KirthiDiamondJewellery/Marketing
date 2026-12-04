@@ -227,6 +227,28 @@ def _lin2hex(c):
     return '#%02x%02x%02x' % tuple(g(v) for v in c[:3])
 
 
+def _bake_attrs(me, m):
+    """geometry attributes the material reads (e.g. Door teak's per-mesh colour attribute 'tone'), filled on the bake plane with their
+    mean over the material's real user meshes (white if no user has it), so the bake sees the albedo the scene renders"""
+    bpy = _bpy()
+    for n in m.node_tree.nodes:
+        if n.type != 'ATTRIBUTE' or n.attribute_type != 'GEOMETRY' or not n.attribute_name: continue
+        nm = n.attribute_name; acc = [0.0, 0.0, 0.0, 0.0]; k = 0
+        for o in bpy.data.objects:
+            if o.type != 'MESH' or not any(sl.material == m for sl in o.material_slots): continue
+            a = o.data.attributes.get(nm)
+            if a is None or a.data_type not in ('FLOAT_COLOR', 'BYTE_COLOR', 'FLOAT_VECTOR', 'FLOAT'): continue
+            for d in a.data:
+                v = d.color if hasattr(d, 'color') else (d.vector if hasattr(d, 'vector') else (d.value,) * 3)
+                for i in range(min(3, len(v))): acc[i] += v[i]
+                k += 1
+                if k > 20000: break
+        mean = [acc[i] / k for i in range(3)] if k else [1.0, 1.0, 1.0]
+        if nm in me.attributes: me.attributes.remove(me.attributes[nm])
+        at = me.attributes.new(nm, 'FLOAT_COLOR', 'POINT')
+        for d in at.data: d.color = (*mean, 1.0)
+
+
 def bake_albedo(materials, res=48):
     """mean diffuse albedo (linear RGB) of each material, by a Cycles DIFFUSE/COLOR bake onto a 2 x 2 m plane."""
     bpy = _bpy(); sc = bpy.context.scene; out = {}
@@ -240,6 +262,7 @@ def bake_albedo(materials, res=48):
     ob.select_set(True); bpy.context.view_layer.objects.active = ob
     for m in materials:
         if not m or not m.use_nodes: continue
+        _bake_attrs(me, m)
         ob.data.materials.clear(); ob.data.materials.append(m)
         n = m.node_tree.nodes.new('ShaderNodeTexImage'); n.image = img; m.node_tree.nodes.active = n
         try:
@@ -265,6 +288,8 @@ def step_door_teak_retune(log):
         nt.nodes.remove(old)
         if src is not None: nt.links.new(src, bsdf.inputs['Base Color'])
     before = bake_albedo([m])[m.name]
+    if not before or max(before) < 0.01 or max(before) > 0.9:          # an implausible bake must never drive a correction
+        log(f'[global] Door teak: implausible measured albedo {before}; NOT retuned'); return dict(error=f'implausible bake {before}', users=users)
     tgt = _hex2lin(TEAK_TARGET); rep = dict(users=users, before=_lin2hex(before) if before else None, target=TEAK_TARGET, range=[TEAK_LO, TEAK_HI])
     if not bsdf.inputs['Base Color'].is_linked:
         bsdf.inputs['Base Color'].default_value = (*tgt, 1.0); rep['method'] = 'flat base colour set'
