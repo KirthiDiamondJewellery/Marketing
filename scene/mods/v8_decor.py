@@ -117,6 +117,20 @@ def M(name, base='#888888', rough=0.5, metal=0.0, var=None, bump=None, **kw):
     if bump: _noise_bump(nt, p, *bump)
     return m
 
+def clear_glass_mat():
+    """r5 hurricane chimney: clear glass, transmission 1, IOR 1.47, roughness 0.03, faint warm tint, faint soot haze at the top"""
+    full = PFX + 'clear chimney glass r5'
+    m = bpy.data.materials.get(full)
+    if m: return m
+    m, nt, p = _new_mat(full)
+    _set(p, 'Transmission Weight', 1.0); _set(p, 'IOR', 1.47); _set(p, 'Roughness', 0.03); _set(p, 'Metallic', 0.0)
+    tc = nt.nodes.new('ShaderNodeTexCoord'); sp = nt.nodes.new('ShaderNodeSeparateXYZ'); nt.links.new(tc.outputs['Object'], sp.inputs[0])
+    mr = nt.nodes.new('ShaderNodeMapRange'); mr.inputs['From Min'].default_value = 0.36; mr.inputs['From Max'].default_value = 0.43
+    mr.inputs['To Min'].default_value = 0.0; mr.inputs['To Max'].default_value = 0.35; nt.links.new(sp.outputs['Z'], mr.inputs['Value'])
+    mx = nt.nodes.new('ShaderNodeMix'); mx.data_type = 'RGBA'; mx.inputs['A'].default_value = (*col('#f4efe4'), 1); mx.inputs['B'].default_value = (*col('#8a8278'), 1)
+    nt.links.new(mr.outputs['Result'], mx.inputs['Factor']); nt.links.new(mx.outputs['Result'], p.inputs['Base Color'])
+    return m
+
 def existing(name, fallback):
     return bpy.data.materials.get(name) or fallback()
 
@@ -135,7 +149,7 @@ def leaf_mat(name, base, rough=0.45, trans=0.25, var=None):
     nt.links.new(p.outputs[0], mix.inputs[1]); nt.links.new(tr.outputs[0], mix.inputs[2]); nt.links.new(mix.outputs[0], out.inputs['Surface'])
     return m
 
-def leaf_mat2(name, base, var=None, edge=None, edge_w=0.35, old=None, old_frac=0.0, tip=None, rough=0.4, trans=0.25, coat=0.0, bands=False, mid=None, mid_w=0.035, back=None):
+def leaf_mat2(name, base, var=None, edge=None, edge_w=0.35, old=None, old_frac=0.0, tip=None, rough=0.4, trans=0.25, coat=0.0, bands=False, mid=None, mid_w=0.035, back=None, veins=0):
     """leaf with per-leaf / per-vertex variation from the 'leafvc' attribute: edge colour on the margins (R), a tip/base gradient
     colour (G), and a fraction of older leaves in another colour (B = per-leaf random)"""
     full = PFX + name
@@ -178,6 +192,18 @@ def leaf_mat2(name, base, var=None, edge=None, edge_w=0.35, old=None, old_frac=0
     if back:                                               # paler/duller underside
         gb = nt.nodes.new('ShaderNodeNewGeometry'); c = mix(c, back, gb.outputs['Backfacing'])
     nt.links.new(c, p.inputs['Base Color'])
+    if veins:                                              # r5: vein relief: raised midrib + lateral veins running out at ~70 deg (bump)
+        a1 = nt.nodes.new('ShaderNodeMath'); a1.operation = 'MULTIPLY_ADD'; a1.inputs[1].default_value = 0.35
+        nt.links.new(sp.outputs['Red'], a1.inputs[0]); nt.links.new(sp.outputs['Green'], a1.inputs[2])
+        sn = nt.nodes.new('ShaderNodeMath'); sn.operation = 'MULTIPLY'; sn.inputs[1].default_value = 6.2832 * veins; nt.links.new(a1.outputs[0], sn.inputs[0])
+        si = nt.nodes.new('ShaderNodeMath'); si.operation = 'SINE'; nt.links.new(sn.outputs[0], si.inputs[0])
+        ab = nt.nodes.new('ShaderNodeMath'); ab.operation = 'ABSOLUTE'; nt.links.new(si.outputs[0], ab.inputs[0])
+        pw = nt.nodes.new('ShaderNodeMath'); pw.operation = 'POWER'; pw.inputs[1].default_value = 8.0; nt.links.new(ab.outputs[0], pw.inputs[0])
+        mr_ = nt.nodes.new('ShaderNodeMapRange'); mr_.inputs['From Min'].default_value = 0.04; mr_.inputs['From Max'].default_value = 0.0
+        nt.links.new(sp.outputs['Red'], mr_.inputs['Value'])
+        hs = nt.nodes.new('ShaderNodeMath'); hs.operation = 'ADD'; nt.links.new(pw.outputs[0], hs.inputs[0]); nt.links.new(mr_.outputs['Result'], hs.inputs[1])
+        bp = nt.nodes.new('ShaderNodeBump'); bp.inputs['Strength'].default_value = 0.35; bp.inputs['Distance'].default_value = 0.0015
+        nt.links.new(hs.outputs[0], bp.inputs['Height']); nt.links.new(bp.outputs['Normal'], p.inputs['Normal'])
     out = next(n for n in nt.nodes if n.type == 'OUTPUT_MATERIAL')
     tr = nt.nodes.new('ShaderNodeBsdfTranslucent'); nt.links.new(c, tr.inputs['Color'])
     mx = nt.nodes.new('ShaderNodeMixShader'); mx.inputs['Fac'].default_value = trans
@@ -374,12 +400,12 @@ def mat_lota_brass():
     nz = nt.nodes.new('ShaderNodeTexNoise'); nz.inputs['Scale'].default_value = 9.0; nz.inputs['Detail'].default_value = 5.0
     nt.links.new(tc.outputs['Object'], nz.inputs['Vector'])
     r = nt.nodes.new('ShaderNodeValToRGB'); e = r.color_ramp.elements
-    e[0].position = 0.3; e[0].color = (*col('#634b2a'), 1); e[1].position = 0.75; e[1].color = (*col('#97773f'), 1)
+    e[0].position = 0.3; e[0].color = (*col('#8a6a35'), 1); e[1].position = 0.75; e[1].color = (*col('#a8853f'), 1)   # r5: yellow-gold like the urli
     nt.links.new(nz.outputs[0], r.inputs['Fac'])
     ao = nt.nodes.new('ShaderNodeAmbientOcclusion'); ao.inputs['Distance'].default_value = 0.03; ao.only_local = True
     inv = nt.nodes.new('ShaderNodeMath'); inv.operation = 'SUBTRACT'; inv.inputs[0].default_value = 1.0; nt.links.new(ao.outputs['AO'], inv.inputs[1])
     dm = nt.nodes.new('ShaderNodeMapRange'); dm.inputs['From Min'].default_value = 0.25; dm.inputs['From Max'].default_value = 0.0
-    dm.inputs['To Max'].default_value = 0.35; nt.links.new(v.outputs['Distance'], dm.inputs['Value'])
+    dm.inputs['To Max'].default_value = 0.12; nt.links.new(v.outputs['Distance'], dm.inputs['Value'])   # r5: patina only in recesses
     pf = nt.nodes.new('ShaderNodeMath'); pf.operation = 'ADD'; pf.use_clamp = True; nt.links.new(inv.outputs[0], pf.inputs[0]); nt.links.new(dm.outputs['Result'], pf.inputs[1])
     mx = nt.nodes.new('ShaderNodeMix'); mx.data_type = 'RGBA'; mx.inputs['B'].default_value = (*col('#3b3320'), 1)
     nt.links.new(pf.outputs[0], mx.inputs['Factor']); nt.links.new(r.outputs['Color'], mx.inputs['A']); nt.links.new(mx.outputs['Result'], p.inputs['Base Color'])
@@ -839,12 +865,12 @@ def monstera_leaf(B, base, d, side, L, m, rng, cup=0.16, droop=0.25, young=False
     d = Vector(d).normalized(); side = Vector(side).normalized(); nrm = side.cross(d).normalized()
     if nrm.z < 0: nrm = -nrm; side = -side
     NU, NV = 96, 60; lr = B.leaf_rng.random(); u0 = -0.2
-    ns = 0 if young else rng.randint(4, 7)
+    ns = 0 if young else rng.randint(4, 6)
     splits = {sg: sorted(rng.uniform(.12, .86) for _ in range(ns)) for sg in (-1, 1)}
     for sg in (-1, 1):                                                       # keep splits >= 9 % apart (lobes, not combs)
         sp = []
         for x in splits[sg]:
-            if not sp or x - sp[-1] > .09: sp.append(x)
+            if not sp or x - sp[-1] > .14: sp.append(x)          # r5: >= 14 % apart, so broad lobes, never a comb
         splits[sg] = sp
     holes = []
     if not young:
@@ -860,7 +886,7 @@ def monstera_leaf(B, base, d, side, L, m, rng, cup=0.16, droop=0.25, young=False
         av = abs(v); sg = 1 if v > 0 else -1; f = 9.0
         if u < 0: f = min(f, (av - (-u / -u0) ** 0.8 * 0.42) * 0.5)
         for us in splits[sg]:
-            f = min(f, max(abs(u - (us + 0.16 * (av - 0.4))) - (0.016 + 0.03 * max(av - 0.4, 0)), (0.4 - av) * 0.5))
+            f = min(f, max(abs(u - (us + 0.16 * (av - 0.5))) - (0.016 + 0.03 * max(av - 0.5, 0)), (0.5 - av) * 0.5))   # r5: splits stop at half depth
         for (uh, vh, hl, hw) in holes:
             if (v > 0) == (vh > 0):
                 e = math.sqrt(((u - uh - 0.08 * (av - abs(vh))) / hl) ** 2 + ((v - vh) / hw) ** 2); f = min(f, (e - 1) * min(hl, hw))
@@ -895,7 +921,7 @@ def monstera(B, R, H, z0, rng, n=11):
     """Monstera deliciosa trained on a coir pole, ~1.2 m: 3 lower leaves on long arching petioles (40-60 cm) from crowns in the soil,
     8 more from nodes climbing the pole on 30-45 cm petioles that arch out and let the blade hang; blades 26-44 cm, one young
     unsplit leaf near the top, aerial roots"""
-    ml = leaf_mat2('monstera leaf r4b', '#2f4a2a', var='#3f5e33', mid='#4f6e3c', mid_w=0.025, back='#25381f', rough=0.5, trans=0.1, coat=0.0)
+    ml = leaf_mat2('monstera leaf r5', '#2a4a26', var='#3a5e30', mid='#4c6c38', mid_w=0.025, back='#22381f', rough=0.42, trans=0.12, coat=0.0, veins=9)   # r5: yellow-green h110-120, vein relief
     ms = M('monstera petiole', '#4d6a33', 0.45, var=('#6b7f45', 20.0))
     mc = M('coir pole', '#6b4f33', 0.95, var=('#8a6a45', 90.0), bump=(260.0, 1.0, 0.003))
     mr = M('aerial root', '#5e4a35', 0.8)
@@ -1637,7 +1663,7 @@ def mat_teak_carved():
     """the shared old-teak (#6b4423-#8a5a30, satin): the flat's teak-veneer scan mapped in object space (no UVs needed) and
     remapped into the old-teak range, board-to-board tone variation (per object + slow noise across X), dark dirt in recesses
     (AO), worn lighter high points (pointiness). Falls back to the procedural grain if the scan is not in the file."""
-    full = PFX + 'old teak r4'
+    full = PFX + 'old teak r5'
     m = bpy.data.materials.get(full)
     if m: return m
     img = bpy.data.images.get('teak_veneer_diff_2k.jpg'); nor = bpy.data.images.get('teak_veneer_nor_gl_2k.jpg')
@@ -1652,30 +1678,30 @@ def mat_teak_carved():
         w = nt.nodes.new('ShaderNodeTexWave'); w.inputs['Scale'].default_value = 6.0; w.inputs['Distortion'].default_value = 6.0
         nt.links.new(mp.outputs['Vector'], w.inputs['Vector']); lum = w.outputs['Fac']
     r = nt.nodes.new('ShaderNodeValToRGB'); e = r.color_ramp.elements
-    e[0].position = 0.15; e[0].color = (*col('#4a2c16'), 1); e[1].position = 0.75; e[1].color = (*col('#94653a'), 1)
-    for pos_, cc in ((0.35, '#6b4423'), (0.55, '#8a5a30')): el = e.new(pos_); el.color = (*col(cc), 1)
+    e[0].position = 0.15; e[0].color = (*col('#4a2c16'), 1); e[1].position = 0.8; e[1].color = (*col('#8a5a30'), 1)
+    for pos_, cc in ((0.35, '#5e3a1e'), (0.55, '#6b4423'), (0.7, '#7a4e2a')): el = e.new(pos_); el.color = (*col(cc), 1)
     nt.links.new(lum, r.inputs['Fac'])
     oi = nt.nodes.new('ShaderNodeObjectInfo'); bn = nt.nodes.new('ShaderNodeTexNoise'); bn.inputs['Scale'].default_value = 2.5; bn.inputs['Detail'].default_value = 0.0
     nt.links.new(tc.outputs['Object'], bn.inputs['Vector'])
     vr = nt.nodes.new('ShaderNodeMath'); vr.operation = 'MULTIPLY_ADD'; vr.inputs[1].default_value = 0.5; nt.links.new(oi.outputs['Random'], vr.inputs[0])
     nt.links.new(bn.outputs[0], vr.inputs[2])
     br = nt.nodes.new('ShaderNodeMapRange'); br.inputs['From Min'].default_value = 0.4; br.inputs['From Max'].default_value = 1.1
-    br.inputs['To Min'].default_value = 0.82; br.inputs['To Max'].default_value = 1.08; nt.links.new(vr.outputs[0], br.inputs['Value'])
+    br.inputs['To Min'].default_value = 0.8; br.inputs['To Max'].default_value = 1.0; nt.links.new(vr.outputs[0], br.inputs['Value'])
     cr = nt.nodes.new('ShaderNodeCombineColor')
     for k in range(3): nt.links.new(br.outputs['Result'], cr.inputs[k])
     mu = nt.nodes.new('ShaderNodeMix'); mu.data_type = 'RGBA'; mu.blend_type = 'MULTIPLY'; mu.inputs['Factor'].default_value = 1.0
     nt.links.new(r.outputs['Color'], mu.inputs['A']); nt.links.new(cr.outputs[0], mu.inputs['B'])
     ao = nt.nodes.new('ShaderNodeAmbientOcclusion'); ao.inputs['Distance'].default_value = 0.015; ao.only_local = True
     inv = nt.nodes.new('ShaderNodeMath'); inv.operation = 'SUBTRACT'; inv.inputs[0].default_value = 1.0; nt.links.new(ao.outputs['AO'], inv.inputs[1])
-    dirt = nt.nodes.new('ShaderNodeMix'); dirt.data_type = 'RGBA'; dirt.inputs['B'].default_value = (*col('#26160b'), 1)
+    dirt = nt.nodes.new('ShaderNodeMix'); dirt.data_type = 'RGBA'; dirt.inputs['B'].default_value = (*col('#2a1e14'), 1)
     nt.links.new(inv.outputs[0], dirt.inputs['Factor']); nt.links.new(mu.outputs['Result'], dirt.inputs['A'])
     geo = nt.nodes.new('ShaderNodeNewGeometry')
     pr = nt.nodes.new('ShaderNodeMapRange'); pr.inputs['From Min'].default_value = 0.52; pr.inputs['From Max'].default_value = 0.6
     pr.inputs['To Min'].default_value = 0.0; pr.inputs['To Max'].default_value = 0.45; nt.links.new(geo.outputs['Pointiness'], pr.inputs['Value'])
-    wear = nt.nodes.new('ShaderNodeMix'); wear.data_type = 'RGBA'; wear.inputs['B'].default_value = (*col('#a7754a'), 1)
+    wear = nt.nodes.new('ShaderNodeMix'); wear.data_type = 'RGBA'; wear.inputs['B'].default_value = (*col('#8a5a30'), 1)
     nt.links.new(pr.outputs['Result'], wear.inputs['Factor']); nt.links.new(dirt.outputs['Result'], wear.inputs['A'])
     nt.links.new(wear.outputs['Result'], p.inputs['Base Color'])
-    _set(p, 'Roughness', 0.45); _set(p, 'Coat Weight', 0.15); _set(p, 'Coat Roughness', 0.3)
+    _set(p, 'Roughness', 0.5); _set(p, 'Coat Weight', 0.06); _set(p, 'Coat Roughness', 0.35); _set(p, 'Specular Tint', (1, 1, 1, 1))
     if nor and img:
         tn = nt.nodes.new('ShaderNodeTexImage'); tn.image = nor; tn.projection = 'BOX'; tn.projection_blend = 0.25
         try: tn.image.colorspace_settings.name = 'Non-Color'
@@ -2131,7 +2157,7 @@ def _root_pos(n):
     return (o, o.matrix_world.translation.copy()) if o else (None, None)
 
 USED_VARIANTS = {}
-CLUMP_SCALE = {'periwinkle': 1.8, 'anthurium': 1.5, 'calathea': 2.2, 'sorrel': 4.0, 'iceplant': 1.5}
+CLUMP_SCALE = {'periwinkle': 2.4, 'anthurium': 1.5, 'calathea': 2.2, 'sorrel': 4.0, 'iceplant': 1.5}
 def make_clump(kind, tag, cols, loc, rng):
     """one clump of a drift; returns the root object"""
     yaw = rng.uniform(0, 2 * math.pi)
@@ -2164,7 +2190,7 @@ def make_clump(kind, tag, cols, loc, rng):
 
 def mulch_mat():
     """shredded bark mulch: chips (voronoi cells, world space) in four bark tones, recessed gaps between chips, damp darker patches"""
-    full = PFX + 'bark mulch r4'
+    full = PFX + 'bark mulch r5'
     m = bpy.data.materials.get(full)
     if m: return m
     m, nt, p = _new_mat(full)
@@ -2173,20 +2199,20 @@ def mulch_mat():
     vo = nt.nodes.new('ShaderNodeTexVoronoi'); vo.inputs['Scale'].default_value = 42.0; nt.links.new(mp.outputs['Vector'], vo.inputs['Vector'])
     v2 = nt.nodes.new('ShaderNodeTexVoronoi'); v2.inputs['Scale'].default_value = 95.0; nt.links.new(geo.outputs['Position'], v2.inputs['Vector'])
     r = nt.nodes.new('ShaderNodeValToRGB'); e = r.color_ramp.elements; r.color_ramp.interpolation = 'CONSTANT'
-    e[0].position = 0.0; e[0].color = (*col('#22160d'), 1); e[1].position = 0.94; e[1].color = (*col('#5c4532'), 1)
-    for pos_, cc in ((0.3, '#311f13'), (0.6, '#3f2919'), (0.82, '#4d3321')): el = e.new(pos_); el.color = (*col(cc), 1)
+    e[0].position = 0.0; e[0].color = (*col('#2a1a0f'), 1); e[1].position = 0.96; e[1].color = (*col('#8a6440'), 1)   # r5: warm bark, R>G>B
+    for pos_, cc in ((0.16, '#3b2716'), (0.4, '#4a3322'), (0.66, '#5a3e28'), (0.86, '#6b4a30')): el = e.new(pos_); el.color = (*col(cc), 1)
     sp = nt.nodes.new('ShaderNodeSeparateColor'); nt.links.new(vo.outputs['Color'], sp.inputs[0]); nt.links.new(sp.outputs[0], r.inputs['Fac'])
     dn = nt.nodes.new('ShaderNodeTexNoise'); dn.inputs['Scale'].default_value = 1.6; nt.links.new(geo.outputs['Position'], dn.inputs['Vector'])
     dr = nt.nodes.new('ShaderNodeMapRange'); dr.inputs['From Min'].default_value = 0.4; dr.inputs['From Max'].default_value = 0.65
-    dr.inputs['To Min'].default_value = 0.65; dr.inputs['To Max'].default_value = 1.0; nt.links.new(dn.outputs[0], dr.inputs['Value'])
+    dr.inputs['To Min'].default_value = 0.85; dr.inputs['To Max'].default_value = 1.0; nt.links.new(dn.outputs[0], dr.inputs['Value'])
     mu = nt.nodes.new('ShaderNodeMix'); mu.data_type = 'RGBA'; mu.blend_type = 'MULTIPLY'; mu.inputs['Factor'].default_value = 1.0
     nt.links.new(r.outputs['Color'], mu.inputs['A']); cr = nt.nodes.new('ShaderNodeCombineColor')
     for k in range(3): nt.links.new(dr.outputs['Result'], cr.inputs[k])
     nt.links.new(cr.outputs[0], mu.inputs['B']); nt.links.new(mu.outputs['Result'], p.inputs['Base Color'])
-    _set(p, 'Roughness', 0.88)
+    _set(p, 'Roughness', 0.8); _set(p, 'Specular IOR Level', 0.35)
     gap = nt.nodes.new('ShaderNodeMath'); gap.operation = 'MULTIPLY_ADD'; gap.inputs[1].default_value = 0.5
     nt.links.new(vo.outputs['Distance'], gap.inputs[0]); nt.links.new(v2.outputs['Distance'], gap.inputs[2])
-    bp = nt.nodes.new('ShaderNodeBump'); bp.inputs['Strength'].default_value = 0.9; bp.inputs['Distance'].default_value = 0.006
+    bp = nt.nodes.new('ShaderNodeBump'); bp.inputs['Strength'].default_value = 1.0; bp.inputs['Distance'].default_value = 0.015
     nt.links.new(gap.outputs[0], bp.inputs['Height']); nt.links.new(bp.outputs['Normal'], p.inputs['Normal'])
     return m
 
@@ -2201,6 +2227,40 @@ def remulch_beds():
             if sl.material and sl.material.name == 'Terrace soil':
                 sl.link = 'OBJECT'; sl.material = mm; n += 1
     if n: LOG['modified'].append(f'Terrace soil beds -> continuous bark mulch (object-level slot override on {n} floor slot(s))')
+
+COVERS = {  # r5: beds shrink to a 60-90 cm band along the parapet; the rest returns to the floor's own decking / tile
+    'Floor Deck & Terrace Garden': [(1.23, 8.75, -5.22, -4.30), (6.34, 8.75, -4.30, -0.51)],
+    'Floor West Balcony': [(-8.77, -8.07, 4.80, 9.11), (-8.77, -8.07, -7.81, -5.46)]}
+
+def cover_beds():
+    """overlay quads in the floor's own paving material (slot 0) over the bed area outside the parapet band; UVs continue the
+    existing paving (affine fit of world XY -> UV over the paving faces), 1 mm above the bed so the mulch shows only in the band"""
+    import numpy as np
+    for fn, rects in COVERS.items():
+        tag = PFX + fn.replace('Floor ', '') + ' bed cover'
+        if bpy.data.objects.get(tag): continue
+        f = bpy.data.objects.get(fn)
+        if f is None or f.type != 'MESH': LOG['skipped'].append(fn + ' (missing: bed not reduced to a band)'); continue
+        me = f.data; mw = f.matrix_world; mat0 = f.material_slots[0].material if f.material_slots else None
+        uvl = me.uv_layers.active; X, U = [], []
+        for p in me.polygons:
+            if p.material_index != 0: continue
+            for li in p.loop_indices:
+                w = mw @ me.vertices[me.loops[li].vertex_index].co; X.append((w.x, w.y, 1.0)); U.append(tuple(uvl.data[li].uv) if uvl else (w.x, w.y))
+        A = np.linalg.lstsq(np.array(X), np.array(U), rcond=None)[0] if len(X) >= 3 else None
+        zt = max((mw @ me.vertices[v].co).z for p in me.polygons if p.material_index == 0 for v in p.vertices) + 0.001
+        verts, faces = [], []
+        for (x0, x1, y0, y1) in rects:
+            b = len(verts); verts += [(x0, y0, zt), (x1, y0, zt), (x1, y1, zt), (x0, y1, zt)]; faces.append((b, b + 1, b + 2, b + 3))
+        nm = bpy.data.meshes.new(tag); nm.from_pydata(verts, [], faces); nm.update()
+        uv = nm.uv_layers.new(name='UVMap')
+        for p in nm.polygons:
+            for li in p.loop_indices:
+                x, y, _ = verts[nm.loops[li].vertex_index]
+                uv.data[li].uv = tuple(np.array((x, y, 1.0)) @ A) if A is not None else (x, y)
+        if mat0: nm.materials.append(mat0)
+        o = bpy.data.objects.new(tag, nm); link(o, cols_of(f)); LOG['created'].append(o.name)
+        LOG['modified'].append(f'{fn}: mulch bed reduced to a 60-90 cm parapet band; {len(rects)} area(s) returned to {mat0.name if mat0 else "paving"}')
 
 def mulch_mound(tag, cols, pts, z, h=0.015):
     """a low raised mulch mound under a drift: organic outline (noisy hull around the plant positions), 1-2 cm high in the
@@ -2257,22 +2317,33 @@ def ground_drifts():
     for n in deck + wbal:
         o = bpy.data.objects.get(n)
         if o: remove_tree(o)
-    remulch_beds()
+    remulch_beds(); cover_beds()
     WB_BACK, WB_FRONT = -9.43, -9.19
+    # r5: one continuous dense band along the parapets (sorrel / rain lily sprigs -> mounded lantana / periwinkle / iceplant)
     plan = [  # (area, kind, n, start(x,y), end(x,y), back-row offset vector, front-row offset vector)
-        ('Deck', 'anthurium', 7, (5.9, -5.45), (7.4, -5.45), (0, -0.1), (0, 0.14)),
-        ('Deck', 'calathea', 7, (9.0, -4.8), (9.0, -3.25), (0.08, 0), (-0.18, 0)),
-        ('Deck', 'sorrel', 9, (3.2, -5.45), (4.75, -5.45), (0, -0.1), (0, 0.13)),
-        ('Deck', 'stones', 1, (2.62, -5.42), (2.62, -5.42), (0, 0), (0, 0)),
+        ('Deck', 'lantana orange', 9, (1.45, -5.62), (2.55, -5.62), (0, -0.17), (0, 0.17)),
+        ('Deck', 'periwinkle', 9, (2.75, -5.62), (3.85, -5.62), (0, -0.17), (0, 0.17)),
+        ('Deck', 'lantana pink', 9, (4.05, -5.62), (5.15, -5.62), (0, -0.17), (0, 0.17)),
+        ('Deck', 'iceplant', 6, (5.3, -5.62), (5.75, -5.62), (0, -0.17), (0, 0.17)),
+        ('Deck', 'anthurium', 7, (5.9, -5.62), (7.4, -5.62), (0, -0.17), (0, 0.17)),
+        ('Deck', 'calathea', 6, (7.55, -5.62), (8.1, -5.62), (0, -0.17), (0, 0.17)),
+        ('Deck', 'iceplant', 6, (8.75, -5.7), (9.3, -5.4), (0, -0.17), (0, 0.17)),
+        ('Deck', 'calathea', 7, (9.15, -4.8), (9.15, -3.25), (0.2, 0), (-0.2, 0)),
+        ('Deck', 'periwinkle', 9, (9.15, -3.05), (9.15, -2.0), (0.2, 0), (-0.2, 0)),
+        ('Deck', 'lantana orange', 9, (9.15, -1.8), (9.15, -0.75), (0.2, 0), (-0.2, 0)),
+        ('W. Balcony', 'lantana orange', 9, (-9.3, -7.6), (-9.3, -6.5), (WB_BACK + 9.3, 0), (WB_FRONT + 9.3, 0)),
+        ('W. Balcony', 'periwinkle', 6, (-9.3, -6.35), (-9.3, -5.95), (WB_BACK + 9.3, 0), (WB_FRONT + 9.3, 0)),
         ('W. Balcony', 'mondo', 8, (-9.3, -4.45), (-9.3, -3.6), (WB_BACK + 9.3, 0), (WB_FRONT + 9.3, 0)),
-        ('W. Balcony', 'rain lily', 8, (-9.3, -3.3), (-9.3, -2.45), (WB_BACK + 9.3, 0), (WB_FRONT + 9.3, 0)),
+        ('W. Balcony', 'lantana pink', 8, (-9.3, -3.3), (-9.3, -2.45), (WB_BACK + 9.3, 0), (WB_FRONT + 9.3, 0)),
         ('W. Balcony', 'iceplant', 8, (-9.3, -2.15), (-9.3, -1.25), (WB_BACK + 9.3, 0), (WB_FRONT + 9.3, 0)),
-        ('W. Balcony', 'periwinkle', 8, (-9.3, -0.95), (-9.3, 0.05), (WB_BACK + 9.3, 0), (WB_FRONT + 9.3, 0)),
-        ('W. Balcony', 'lantana orange', 7, (-9.3, 0.35), (-9.3, 1.45), (WB_BACK + 9.3, 0), (WB_FRONT + 9.3, 0)),
+        ('W. Balcony', 'periwinkle', 9, (-9.3, -0.95), (-9.3, 0.05), (WB_BACK + 9.3, 0), (WB_FRONT + 9.3, 0)),
+        ('W. Balcony', 'lantana orange', 8, (-9.3, 0.35), (-9.3, 1.45), (WB_BACK + 9.3, 0), (WB_FRONT + 9.3, 0)),
         ('W. Balcony', 'mondo', 8, (-9.3, 1.75), (-9.3, 2.75), (WB_BACK + 9.3, 0), (WB_FRONT + 9.3, 0)),
-        ('W. Balcony', 'lantana pink', 7, (-9.3, 4.85), (-9.3, 5.95), (WB_BACK + 9.3, 0), (WB_FRONT + 9.3, 0)),
+        ('W. Balcony', 'iceplant', 6, (-9.3, 4.05), (-9.3, 4.65), (WB_BACK + 9.3, 0), (WB_FRONT + 9.3, 0)),
+        ('W. Balcony', 'lantana pink', 8, (-9.3, 4.85), (-9.3, 5.95), (WB_BACK + 9.3, 0), (WB_FRONT + 9.3, 0)),
         ('W. Balcony', 'iceplant', 8, (-9.3, 6.25), (-9.3, 7.05), (WB_BACK + 9.3, 0), (WB_FRONT + 9.3, 0)),
-        ('W. Balcony', 'stones', 1, (-9.3, -6.45), (-9.3, -6.45), (0, 0), (0, 0))]
+        ('W. Balcony', 'mondo', 7, (-9.3, 7.25), (-9.3, 8.0), (WB_BACK + 9.3, 0), (WB_FRONT + 9.3, 0)),
+        ('W. Balcony', 'lantana orange', 8, (-9.3, 8.2), (-9.3, 8.95), (WB_BACK + 9.3, 0), (WB_FRONT + 9.3, 0))]
     seen = {}
     for area, kind, n, a, b, back, front in plan:
         cols = dcols if area == 'Deck' else wcols; A = Vector((a[0], a[1], 0)); Bv = Vector((b[0], b[1], 0))
@@ -2565,6 +2636,21 @@ def swap_deck_table():
         bpy.context.view_layer.update(); ulo, uhi = world_bb([u] + list(u.children_recursive))
         u.location.z += (o.location.z + Hh + 0.001) - ulo.z; LOG['moved'].append('Deck & Terrace Garden – Urli #158: onto the teak chowki')
 
+FAMILY_OWNED = ('Family Lounge – Table lamp #128', 'Family Lounge – Pouf #134', 'Family Lounge – Urli #132', 'Family Lounge – Plant #136',
+                'Family Lounge – Plant #137', 'Family Lounge – Table #131', 'Family Lounge – Console #127')
+def family_guard(src, fn):
+    """r5 ownership rule (coordinator): inside the family lounge v8_family owns these seven objects and runs AFTER v8_decor in the shipped
+    chain, so decor never renames, deletes, swaps or restyles them (and adds nothing that depends on them); each is logged as skipped."""
+    if src in FAMILY_OWNED:
+        LOG['skipped'].append(f'{src}: owned by v8_family (runs after decor): left untouched'); return
+    return fn()
+
+def cut_item(src, tag):
+    """r5 scope cut: the upstream object is removed outright (no replacement) and the cut is logged"""
+    r = get_root(src)
+    if r is None or r.get('v8_decor_cleared'): return
+    remove_tree(r); LOG['modified'].append(f'{src}: CUT in r5 (was {tag}; removed, no replacement, coordinator scope decision)')
+
 def swap_lantern(src, tag, kind):
     """the fretwork brass lantern was 4x on the deck: keep the pair by the floor cushion (#162/#163), the other two become
     different objects: a terracotta diya cluster on a brass thali, and a tall aged-brass hurricane lamp"""
@@ -2584,12 +2670,13 @@ def swap_lantern(src, tag, kind):
         o = B.emit(tag, bevel=0.001); light_z = 0.06
     else:
         lathe(B, chaikin([(0, 0), (0.08, 0), (0.08, 0.01), (0.06, 0.02), (0.05, 0.05), (0.07, 0.07), (0.072, 0.085), (0.05, 0.09), (0, 0.09)], 1), mb, 56)
-        glass = existing('Decor pane glass', lambda: M('glass', '#f2f2ee', 0.02))
+        glass = clear_glass_mat()
         lathe(B, chaikin([(0.045, 0.09), (0.085, 0.16), (0.095, 0.25), (0.075, 0.36), (0.06, 0.42), (0.058, 0.42), (0.073, 0.36), (0.093, 0.25), (0.083, 0.16), (0.043, 0.09)], 1), glass, 56)
         lathe(B, [(0.07, 0.42), (0.072, 0.43), (0.06, 0.44), (0.058, 0.43)], mb, 40)
         lathe(B, [(0, 0.09), (0.012, 0.09), (0.012, 0.16), (0, 0.17)], mat_wax(), 16)
         ellipsoid(B, (0, 0, 0.185), (0.005, 0.005, 0.014), flame, 8, 5)
-        tube(B, [Vector((0.07, 0, 0.07)), Vector((0.11, 0, 0.2)), Vector((0.1, 0, 0.42)), Vector((0, 0, 0.47)), Vector((-0.1, 0, 0.42))], 0.003, mb, 6)
+        for sx in (-1, 1): ellipsoid(B, (sx * 0.078, 0, 0.415), (0.006, 0.006, 0.008), mb, 8, 5)        # side lugs on the rim
+        tube(B, [Vector((-0.078, 0, 0.415)), Vector((-0.07, 0.035, 0.45)), Vector((-0.03, 0.06, 0.47)), Vector((0.03, 0.06, 0.47)), Vector((0.07, 0.035, 0.45)), Vector((0.078, 0, 0.415))], 0.0025, mb, 6)   # bail hinged in the lugs, lying back
         o = B.emit(tag, bevel=0.0); light_z = 0.18
     remove_tree(r); link(o, like); o.location = (c.x, c.y, support_z(c.x, c.y, 0.05, 0.05, lo.z) + 0.001); o.rotation_euler = (0, 0, rng.uniform(0, 6.28))
     LOG['created'].append(o.name); _tag_src(o)
@@ -2629,19 +2716,19 @@ def apply():
     r = get_root('Dining – Candle #37')                    # review: a lone unlit taper on the long table looks forgotten -> removed
     if r is not None: remove_tree(r); LOG['modified'].append('Dining – Candle #37: removed (lone unlit taper)')
     _safe(lambda: retexture('Bedroom 2 – Bed #95 bolster', 'solid ochre'))  # bed 2's one print is the botanical wallpaper
-    _safe(lambda: swap_floor_plant('Bedroom 3 – Plant #147', 'Bedroom 3 rubber plant', 'rubber', 'reactive #c99a22 #6b4a1e', 147, pot_r=0.16, pot_h=0.3, exact=(9.17, -0.1, 0.62, 1.28)))
+    _safe(lambda: cut_item('Bedroom 3 – Plant #147', 'Bedroom 3 rubber plant'))          # r5 CUT (coordinator): not fixable in time
     _safe(lambda: retexture('Bedroom 3 – Bed #140 cushion 1', 'solid teal'))
     _safe(lambda: retexture('Bedroom 3 – Bed #140 cushion 2', 'solid mustard'))  # paisley wall = the print
     _safe(lambda: swap_floor_plant('Master Bedroom – Plant #122', 'Master snake plant', 'snake', 'reactive #b4532a #5e3a20', 122, adjust=(0.0, 0.24, 0.0, 0.06)))
     _safe(lambda: swap_floor_plant('Master Balcony – Plant #216', 'Master Balcony bougainvillea', 'bougainvillea', 'ph clay', 216, pot_r=0.21, exact=(2.1, -8.62, 0.9, 1.55)))
     _safe(lambda: swap_walkin_basket())
-    _safe(lambda: swap_floor_plant('West Balcony – Plant #190', 'West Balcony bird of paradise', 'strelitzia', 'reactive #e0951c #6b3a1a', 190, pot_r=0.17, pot_h=0.34, exact=(-9.3, 4.22, 0.75, 1.15), face=0))   # tallest at the back
+    _safe(lambda: cut_item('West Balcony – Plant #190', 'West Balcony bird of paradise'))  # r5 CUT (coordinator): three rounds unfixed
     _safe(lambda: swap_floor_plant('West Balcony – Plant #192', 'West Balcony areca palm', 'areca', 'reactive #243a7a #b8862a', 192, pot_r=0.18, pot_h=0.34, at=(-9.15, -5.75, 0.3)))
     _safe(lambda: swap_floor_plant('West Balcony – Pot plant #194', 'West Balcony echeveria bowl', 'echeveria', 'celadon bowl', 194, at=(-9.27, -5.2, 0.17)))
     _safe(lambda: swap_floor_plant('West Balcony – Pot plant #195', 'West Balcony aloe bowl', 'aloe', 'glazed #e0951c', 195, at=(-9.27, -4.8, 0.17)))
     _safe(lambda: swap_floor_plant('West Balcony – Plant #191', 'West Balcony ZZ plant', 'zz', 'glazed #16707a', 191, pot_r=0.15, pot_h=0.3, exact=(-9.08, 3.8, 0.7, 0.85)))
     _safe(lambda: swap_floor_plant('West Balcony – Pot plant #193', 'West Balcony jade plant', 'jade', 'bowl #243a7a', 193, pot_r=0.13, pot_h=0.11, exact=(-9.3, 3.6, 0.4, 0.5)))
-    _safe(lambda: swap_lamp('Family Lounge – Table lamp #128', 'Family Lounge rust stoneware lamp', 'rust stoneware', 'Lamp 27'))
+    _safe(lambda: family_guard('Family Lounge – Table lamp #128', lambda: swap_lamp('Family Lounge – Table lamp #128', 'Family Lounge rust stoneware lamp', 'rust stoneware', 'Lamp 27')))
     _safe(lambda: swap_lamp('Living – Table lamp #20', 'Living teak lamp with rani-pink shade', 'teak block print', 'Lamp 2'))
     # round 3: one gourd silhouette only (the dining pair); each bedroom gets its own bedside form (pairs match within a room)
     _safe(lambda: swap_lamp('Bedroom 3 – Nightstand #141 lamp', 'Bedroom 3 brass candlestick lamp N', 'brass candlestick', 'Lamp 29', 0.85))
@@ -2658,25 +2745,25 @@ def apply():
     _safe(lambda: remove_cartoon_tree())
     _safe(lambda: ground_drifts())  #round 2: fern_02 x30 -> 2 + drifts of 8 different low plantings
     # coordinator request (settle-package review): urn plant at most 2x (deck #160 + bedroom 1 remain), pumpkin pouf only as the living pair
-    _safe(lambda: swap_floor_plant('Family Lounge – Plant #136', 'Family Lounge monstera', 'monstera', 'aged terracotta cylinder', 136, pot_r=0.19, pot_h=0.36,
-                                   exact=(-3.0, -1.62, 1.2, 1.55), face=60))   # corner plant, 18 cm clear of the console end, foliage turned into the room
-    _safe(lambda: swap_floor_plant('Family Lounge – Plant #137', 'Family Lounge olive tree', 'olive', 'glazed #a63c22', 137, pot_r=0.15, pot_h=0.32))
+    _safe(lambda: family_guard('Family Lounge – Plant #136', lambda: swap_floor_plant('Family Lounge – Plant #136', 'Family Lounge monstera', 'monstera', 'aged terracotta cylinder', 136, pot_r=0.19, pot_h=0.36,
+                                   exact=(-3.0, -1.62, 1.2, 1.55), face=60)))   # corner plant, 18 cm clear of the console end, foliage turned into the room
+    _safe(lambda: family_guard('Family Lounge – Plant #137', lambda: swap_floor_plant('Family Lounge – Plant #137', 'Family Lounge olive tree', 'olive', 'glazed #a63c22', 137, pot_r=0.15, pot_h=0.32)))
     # Living #22 sits wedged behind the corner side table + lamp + curtain: a replacement only reads as a pot peeking out, so the corner is
     # left clear instead (calm = uncluttered; decor count goes down by one)
     r = get_root('Living – Plant #22')
     if r is not None and not r.get('v8_decor_cleared'):
         remove_tree(r); LOG['modified'].append('Living – Plant #22: removed (cramped corner behind side table #19 / lamp / curtain)')
     _safe(lambda: swap_floor_plant('Deck & Terrace Garden – Plant #161', 'Deck areca palm', 'areca', 'glazed #e0951c', 161, pot_r=0.19, pot_h=0.38))
-    _safe(lambda: swap_tabletop('Family Lounge – Urli #132', 'Family Lounge glazed bowl', 'glazed bowl', 132))
+    _safe(lambda: family_guard('Family Lounge – Urli #132', lambda: swap_tabletop('Family Lounge – Urli #132', 'Family Lounge glazed bowl', 'glazed bowl', 132)))
     _safe(lambda: swap_tabletop('Living – Urli #17', 'Living books and brass bowl', 'books', 17))
     _safe(lambda: style_family_table())
     # haworthia pot (potted_plant_04) was 10x: keep deck #166 + kitchen #57, vary the rest (deck hero colours saffron / indigo)
-    _safe(lambda: swap_floor_plant('Deck & Terrace Garden – Pot plant #167', 'Deck euphorbia trigona', 'euphorbia', 'reactive #243a7a #8a6a3a', 167))
+    _safe(lambda: cut_item('Deck & Terrace Garden – Pot plant #167', 'Deck euphorbia trigona'))  # r5 CUT (coordinator): read as a toy
     _safe(lambda: swap_floor_plant('Deck & Terrace Garden – Pot plant #168', 'Deck kalanchoe', 'kalanchoe', 'glazed #e0951c', 168))
     _safe(lambda: swap_ph_plant('Deck & Terrace Garden – Pot plant #183', 'Deck syngonium (scanned)', 'potted_plant_02', 0.42))
     _safe(lambda: swap_floor_plant('Deck & Terrace Garden – Pot plant #184', 'Deck jade plant', 'jade', 'bowl #243a7a', 184, pot_r=0.13, pot_h=0.11, exact=(6.85, -3.85, 0.4, 0.5)))
     _safe(lambda: swap_floor_plant('Deck & Terrace Garden – Pot plant #185', 'Deck echeveria bowl', 'echeveria', 'glazed #e0951c', 185, at=(6.3, -3.93, 0.13)))
-    _safe(lambda: swap_pouf('Family Lounge – Pouf #134', 'Family Lounge teak bajot stool', 'teak stool', 134))
+    _safe(lambda: family_guard('Family Lounge – Pouf #134', lambda: swap_pouf('Family Lounge – Pouf #134', 'Family Lounge teak bajot stool', 'teak stool', 134)))
     _safe(lambda: swap_pouf('Deck & Terrace Garden – Pouf #159', 'Deck saffron floor cushion', 'kilim cushion', 159))
     bpy.context.view_layer.update()
     try: after = inventory()
