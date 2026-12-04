@@ -285,11 +285,14 @@ def rug(out, w_m=2.5, d_m=2.0, px=420):
     im = Image.new('RGB', (W, H), (236, 229, 212)); d = ImageDraw.Draw(im, 'RGBA'); s = px * SS
     sage, sage2, ochre, ink = (163, 179, 155), (128, 146, 120), (201, 162, 74), (120, 112, 96)
     for side in (0, 1):                      # stripe bands near both ends (warp runs along x)
-        for (x0, wdt, col) in ((0.05, 0.10, sage), (0.17, 0.025, ochre), (0.215, 0.012, sage2), (0.245, 0.025, ochre), (0.29, 0.06, sage)):
+        for (x0, wdt, col) in ((0.04, 0.12, (52, 70, 122)), (0.18, 0.03, ochre), (0.225, 0.012, sage2), (0.255, 0.03, ochre), (0.30, 0.05, (52, 70, 122))):
             a0 = x0 * s if side == 0 else W - (x0 + wdt) * s
             d.rectangle([a0, 0, a0 + wdt * s, H], fill=col + (255,))
+    for side in (0, 1):                      # indigo + ochre border along the long edges too
+        b0 = 0.04 * s if side == 0 else H - 0.10 * s
+        d.rectangle([0, b0, W, b0 + 0.06 * s], fill=(52, 70, 122, 255)); d.rectangle([0, b0 + (0.075 if side == 0 else -0.025) * s, W, b0 + (0.09 if side == 0 else -0.01) * s], fill=ochre + (255,))
     for k in range(int((w_m - 0.8) / 0.16)):                 # buti grid
-        for j in range(int((d_m - 0.2) / 0.16)):
+        for j in range(1, int((d_m - 0.2) / 0.16) - 1):
             x = (0.40 + k * 0.16 + (0.08 if j % 2 else 0)) * s; y = (0.12 + j * 0.16) * s
             if x > W - 0.40 * s: continue
             col = ochre if (k + j) % 2 else sage2; r = 0.014 * s
@@ -322,4 +325,4 @@ def blockprint(out, n=512):
 
 if __name__ == '__main__':
     od = sys.argv[1] if len(sys.argv) > 1 else os.path.dirname(os.path.abspath(__file__))
-    rug(os.path.join(od, 'v8_nursery_rug.png'), 2.50, 2.0); blockprint(os.path.join(od, 'v8_nursery_blockprint.png'))
+    rug(os.path.join(od, 'v8_nursery_rug.png'), 2.95, 2.0); blockprint(os.path.join(od, 'v8_nursery_blockprint.png'))

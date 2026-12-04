@@ -1,77 +1,100 @@
 """Compose the Bedroom 1 'Indian jungle walk' mural texture from the client-approved artwork.
    python3 v8_nursery_mural_compose.py SRC.png [OUT.png]
-SRC = references/nursery-mural/jungle_walk_2880x1440.png. OUT (default: v8_nursery_mural.png next to this file) is the wall-chain texture
-v8_nursery.make_walls() loads: PX px per metre along the chain u (CHAIN_LEN m), rows = z from 2.90 (top) down to 0.90 m.
+SRC = references/nursery-mural/jungle_walk_2880x1440.png. OUT (default v8_nursery_mural.png next to this file) is the wall-chain
+texture v8_nursery.make_walls() loads: PX px per metre along the chain u (CHAIN_LEN m), rows = z from 2.90 (top) down to 0.90 m.
 
-Scale: the artwork is placed at SRC_PPM px/m, so the mother elephant is ~0.6 m tall and the banyan / mango trees 1.4-1.8 m; its ground
-line sits on the dado cap (0.965 m) and its top at ~2.74 m, under the crown. The chain runs right-to-left for a viewer standing in
-the room, so every block is pasted mirrored to read the right way round (or un-mirrored where a mirror is wanted for variety).
-Blocks are feathered into a cream ground; the lowest 150 mm above the cap fades to cream. Elephants appear once (north / hero wall,
-over the daybed); the south wall uses a mirrored mango + bamboo block, the banyan + langur block and the deer, with parakeets over
-the passage door and clear cream around the sconce; the window wall keeps cream with a bamboo strip."""
+One continuous scene, each motif once:
+- the artwork sits at SRC_PPM px/m (mother elephant ~0.6 m, banyan / mango ~1.6 m); its ground line on the dado cap, top at 2.74 m;
+- a painted landscape band (misty far hills, nearer hills, sandy ground) at the artwork's own horizon heights and colours runs unbroken
+  round all four walls, so the horizon and ground line wrap every corner at one height;
+- north (daybed / hero) wall: the artwork from the banyan to the bamboo (source x 520..2880): banyan + langur, elephants, parakeets,
+  mango, bamboo; its left edge meets the bath-door jamb; the artwork's left section (palms + deer) is NOT repeated here;
+- south (crib) wall: the artwork's left section (palms + deer, source x 0..520) over the crib, then open misty landscape and cream
+  sky (clear around the sconce near the window corner); west (window) and east strips: landscape band only;
+- the block edges are feathered into the landscape band of the same height and colour (no free-floating vignettes);
+- the chain runs right-to-left for a viewer in the room, so blocks are mirrored to read correctly; the lowest 150 mm above the
+  dado cap fades to cream; light paper grain."""
 import math, os, sys
 import numpy as np
-from PIL import Image, ImageFilter, ImageOps
+from PIL import Image, ImageOps, ImageFilter
 
 PX = 720; CHAIN_LEN = 12.24; Z0, Z1 = 0.90, 2.90
-SRC_PPM = 792.0                       # source px per metre
-CAP = 0.965; GROUND_ROW = 1405        # source row of the ground line (the 1-px border below it is dropped)
-JX = -4.15; X0 = -7.869
-def u_n(x): return JX - x             # north wall: u from world x
-def u_s(x): return 7.04 + (x - X0)    # south wall
+SRC_PPM = 792.0; CAP = 0.965; GROUND_ROW = 1405
+X0 = -7.869
+def u_s(x): return 7.04 + (x - X0)
+
+
+def landscape(W, H, cream, rng):
+    """misty hills + sandy ground band at the artwork's horizon heights (z), drawn as soft gouache washes"""
+    img = np.ones((H, W, 3), np.float32) * cream
+    z = Z1 - (np.arange(H) + 0.5) / PX; u = (np.arange(W) + 0.5) / PX
+    def ridge(base, amp, waves, phase):
+        r = np.full(W, base, np.float32)
+        for (lam, a), ph in zip(waves, phase): r += amp * a * np.sin(2 * np.pi * u / lam + ph)
+        return r
+    layers = [  # (ridge base z, amplitude, colour, alpha at ridge, fade depth below the ridge)
+        (1.64, 0.06, (214, 208, 190), 0.55, 0.30, [(2.7, 1.0), (1.1, 0.45), (0.45, 0.15)]),
+        (1.53, 0.04, (206, 203, 186), 0.50, 0.22, [(1.9, 1.0), (0.8, 0.5), (0.33, 0.15)]),
+        (1.43, 0.025, (210, 202, 178), 0.45, 0.12, [(1.4, 1.0), (0.6, 0.4)]),
+    ]
+    for base, amp, col, a0, fade, waves in layers:
+        r = ridge(base, amp, waves, rng.uniform(0, 6.28, len(waves)))
+        dz = r[None, :] - z[:, None]                                   # >0 below the ridge
+        a = np.where(dz > 0, a0 * np.clip(1 - dz / fade, 0.25, 1.0), 0.0)
+        edge = np.clip(1 - np.abs(dz) / 0.004, 0, 1) * 0.25            # faint ink ridge line
+        a = np.clip(a + edge * (dz > -0.004), 0, 1)[..., None]
+        img = img * (1 - a) + np.array(col, np.float32) * a
+    g = np.clip((1.40 - z) / 0.16, 0, 1) ** 1.3 * 0.75                # sandy ground below z 1.40
+    img = img * (1 - g[:, None, None]) + np.array((212, 198, 160), np.float32) * g[:, None, None]
+    im = Image.fromarray(np.clip(img, 0, 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(1.5))
+    out = np.asarray(im).astype(np.float32)
+    # sparse grass ticks on the ground (muted sage), so the band reads painted
+    from PIL import ImageDraw
+    im = Image.fromarray(out.astype(np.uint8)); d = ImageDraw.Draw(im, 'RGBA')
+    for k in range(int(CHAIN_LEN * 70)):
+        uu = rng.uniform(0, CHAIN_LEN); zz = rng.uniform(1.05, 1.32); h = rng.uniform(0.008, 0.025)
+        x, y = uu * PX, (Z1 - zz) * PX
+        d.line([(x, y), (x + rng.uniform(-3, 3), y - h * PX)], fill=(132, 140, 104, int(rng.uniform(60, 130))), width=1)
+    return np.asarray(im).astype(np.float32)
 
 
 def main(src, out):
     S = Image.open(src).convert('RGB').crop((0, 0, 2880, GROUND_ROW))
-    a = np.asarray(S).astype(np.float32)
-    cream = a[30:120, 1950:2250].reshape(-1, 3).mean(0)
-    lum = a.mean(2); pap = a[(lum > np.percentile(lum, 72)) & (a.max(2) - a.min(2) < 60)]
-    cream = np.median(pap, 0)                                            # typical paper colour of the artwork
-    W, H = int(round(CHAIN_LEN * PX)), int(round((Z1 - Z0) * PX))
-    canvas = np.ones((H, W, 3), np.float32) * cream
-    k = PX / SRC_PPM
-    top_row = int(round((Z1 - (CAP + GROUND_ROW / SRC_PPM)) * PX))       # canvas row of the source top
-    def block(x0, x1, rows=(0, GROUND_ROW), erase=()):
-        b = np.asarray(S.crop((x0, rows[0], x1, rows[1]))).astype(np.float32).copy()
-        for (ex0, ey0, ex1, ey1) in erase:            # paint over motifs that must not appear here
-            b[max(0, ey0 - rows[0]):max(0, ey1 - rows[0]), max(0, ex0 - x0):max(0, ex1 - x0)] = cream
-        return b
-    def paste(b, u_left, mirror=True, feather=(0.08, 0.08), row0=0, thr=8.0):
-        """b in viewer orientation; u_left = chain u at the viewer's left edge (the larger u)"""
-        im = Image.fromarray(np.clip(b, 0, 255).astype(np.uint8))
-        im = im.resize((max(1, int(round(im.width * k))), max(1, int(round(im.height * k)))), Image.LANCZOS)
-        if mirror: im = ImageOps.mirror(im)          # chain x grows to the viewer's left
-        arr = np.asarray(im).astype(np.float32); h, w = arr.shape[:2]
-        cx0 = int(round((u_left - w / PX) * PX)); ry = top_row + int(round(row0 * k))
+    a = np.asarray(S).astype(np.float32); cream = a[30:120, 1950:2250].reshape(-1, 3).mean(0)
+    W, H = int(round(CHAIN_LEN * PX)), int(round((Z1 - Z0) * PX)); rng = np.random.default_rng(11)
+    canvas = landscape(W, H, cream, rng)
+    k = PX / SRC_PPM; top_row = int(round((Z1 - (CAP + GROUND_ROW / SRC_PPM)) * PX))
+    def paste(x0, x1, u_left, feather=(0.15, 0.15)):
+        """source columns x0..x1 in viewer orientation, viewer-left edge at chain u_left (mirrored into the chain)"""
+        im = S.crop((x0, 0, x1, GROUND_ROW)); im = im.resize((max(1, round(im.width * k)), max(1, round(im.height * k))), Image.LANCZOS)
+        arr = np.asarray(ImageOps.mirror(im)).astype(np.float32); h, w = arr.shape[:2]
+        cx0 = int(round(u_left * PX)) - w; ry = top_row
         al = np.ones(w, np.float32); fl, fr = int(feather[0] * PX), int(feather[1] * PX)
-        if fl: al[-fl:] = np.minimum(al[-fl:], np.linspace(1, 0, fl))     # viewer-left edge (mirrored -> right in chain)
-        if fr: al[:fr] = np.minimum(al[:fr], np.linspace(0, 1, fr))
+        if fl: al[-fl:] = np.minimum(al[-fl:], np.linspace(1, 0, fl) ** 1.5)     # viewer-left edge
+        if fr: al[:fr] = np.minimum(al[:fr], np.linspace(0, 1, fr) ** 1.5)       # viewer-right edge
+        vt = np.ones(h, np.float32); ft = int(0.12 * PX); vt[:ft] = np.linspace(0, 1, ft)
+        A = (vt[:, None] * al[None, :])[..., None]
         xa, xb = max(0, cx0), min(W, cx0 + w); ya, yb = max(0, ry), min(H, ry + h)
-        if xa >= xb: return
-        # content mask: only paint differs from the artwork's own paper -> blank paper drops out, motifs sit on one even cream
-        dl = np.maximum(cream.mean() - arr.mean(2), 0); sat = np.maximum((arr.max(2) - arr.min(2)) - (cream.max() - cream.min()), 0)
-        diff = dl * 1.6 + sat * 1.3; cm = np.clip((diff - thr) / 40.0, 0, 1)        # darker or more saturated than the paper = paint
-        cm = np.asarray(Image.fromarray((cm * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(2.0))).astype(np.float32) / 255
-        vt = np.ones(h, np.float32); ft = int(0.16 * PX); vt[:ft] = np.linspace(0, 1, ft)             # soft top edge
-        Afull = (al[None, :] * vt[:, None] * cm)[..., None]
-        sub = arr[ya - ry:yb - ry, xa - cx0:xb - cx0]; A = Afull[ya - ry:yb - ry, xa - cx0:xb - cx0]
-        canvas[ya:yb, xa:xb] = canvas[ya:yb, xa:xb] * (1 - A) + sub * A
-    deer = (150, 860, 520, 1300)
-    # NORTH (hero, viewer left = west): the whole scene, banyan trunk just right of the bath door, elephants over the daybed
-    paste(block(0, 2880, erase=(deer,)), 2.90 + 533 / SRC_PPM, feather=(0.0, 0.05))
-    # WEST (window wall): only a bamboo / palm strip north of the balcony door; cream above and south of it
-    paste(block(2560, 2880), 3.72 + 0.43, mirror=True, feather=(0.06, 0.0))
-    # SOUTH (viewer left = east): parakeets over the passage door, mirrored mango + bamboo, banyan + langur, then the deer, then cream
-    paste(block(1650, 2060, rows=(120, 520), erase=((1650, 120, 1700, 260), (1960, 120, 2060, 170))), u_s(-3.80), mirror=False, feather=(0.10, 0.10), row0=120)
-    paste(block(2070, 2880), u_s(-4.62), mirror=False, feather=(0.16, 0.20), thr=48.0)
-    paste(block(500, 1090, erase=((1040, 900, 1090, 1405),)), 9.12, mirror=True, feather=(0.16, 0.16), thr=48.0)
-    paste(block(170, 530), 8.22, mirror=True, feather=(0.12, 0.12), thr=48.0)
-    # EAST strip (mostly behind the open passage door): a palm from the left of the artwork, deer erased
-    paste(block(0, 330, erase=(deer,)), 12.20, mirror=True, feather=(0.0, 0.08))
-    # fade the lowest 150 mm above the cap to cream; light paper / lime grain
+        canvas[ya:yb, xa:xb] = canvas[ya:yb, xa:xb] * (1 - A[ya - ry:yb - ry, xa - cx0:xb - cx0]) + arr[ya - ry:yb - ry, xa - cx0:xb - cx0] * A[ya - ry:yb - ry, xa - cx0:xb - cx0]
+    # north / hero wall: banyan .. bamboo; viewer-left edge on the bath-door jamb (u 2.92), right end runs into the joinery
+    paste(520, 2880, 2.90 + 13 / SRC_PPM + 0.0, feather=(0.10, 0.0))
+    # south / crib wall: palms + deer once, centred over the crib's east half; open landscape either side
+    # small distant tree clumps on the horizon (artwork's background trees, content-keyed so only the trees carry over)
+    def clump(x0, y0, x1, y1, u_c, z_base, scale=1.0, mirror=True, thr=75.0, alpha=0.9):
+        im = S.crop((x0, y0, x1, y1)); im = im.resize((max(1, round(im.width * k * scale)), max(1, round(im.height * k * scale))), Image.LANCZOS)
+        arr = np.asarray(ImageOps.mirror(im) if mirror else im).astype(np.float32); h, w = arr.shape[:2]
+        dl = np.maximum(cream.mean() - arr.mean(2), 0); sat = np.maximum((arr.max(2) - arr.min(2)) - 40, 0); cm = np.clip((dl * 1.6 + sat * 2 - thr) / 40, 0, 1)
+        cm = np.asarray(Image.fromarray((cm * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(1.5))).astype(np.float32)[..., None] / 255
+        cx0 = int(round(u_c * PX)) - w // 2; ry = int(round((Z1 - z_base) * PX)) - h
+        xa, xb = max(0, cx0), min(W, cx0 + w); ya, yb = max(0, ry), min(H, ry + h)
+        fe = np.ones(w, np.float32); fw = max(1, int(0.08 * PX)); fe[:fw] = np.linspace(0, 1, fw); fe[-fw:] = np.linspace(1, 0, fw)
+        cm = cm * fe[None, :, None]
+        A = cm[ya - ry:yb - ry, xa - cx0:xb - cx0] * alpha
+        canvas[ya:yb, xa:xb] = canvas[ya:yb, xa:xb] * (1 - A) + arr[ya - ry:yb - ry, xa - cx0:xb - cx0] * A
+    clump(0, 0, 470, GROUND_ROW, u_s(-5.22), CAP, 1.0, True, thr=50.0, alpha=1.0)   # palms + deer over the crib (keyed onto the band)
+    # lowest 150 mm above the cap fades to cream; paper grain
     z = Z1 - (np.arange(H) + 0.5) / PX; f = np.clip((z - CAP) / 0.15, 0, 1) ** 1.4
     canvas = canvas * f[:, None, None] + cream * (1 - f[:, None, None])
-    rng = np.random.default_rng(3)
     lo = rng.normal(0, 1, (H // 48 + 2, W // 48 + 2)).astype(np.float32); lo = np.array(Image.fromarray(lo).resize((W, H), Image.BICUBIC))
     canvas *= (1 + 0.004 * lo + 0.012 * (rng.random((H, W)).astype(np.float32) - 0.5))[..., None]
     Image.fromarray(np.clip(canvas, 0, 255).astype(np.uint8)).save(out, optimize=True)
