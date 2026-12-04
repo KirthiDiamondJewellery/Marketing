@@ -1,0 +1,729 @@
+{
+ "bed2_from_door": {
+  "wb": 3250,
+  "plaster_rb": 47,
+  "plaster_L": 99.33333333333333,
+  "teak_h": 14.8,
+  "teal_h": null,
+  "teal_frac": 0.0,
+  "pass": true,
+  "ev": 0.0,
+  "ladder": [
+   {
+    "wb": 3000,
+    "plaster_rb": 36,
+    "plaster_L": 101.33333333333333,
+    "teak_h": 12.6,
+    "teal_h": null,
+    "teal_frac": 0.0,
+    "pass": false
+   },
+   {
+    "wb": 3250,
+    "plaster_rb": 47,
+    "plaster_L": 99.33333333333333,
+    "teak_h": 14.8,
+    "teal_h": null,
+    "teal_frac": 0.0,
+    "pass": true
+   },
+   {
+    "wb": 3500,
+    "plaster_rb": 56,
+    "plaster_L": 97.66666666666667,
+    "teak_h": 16.2,
+    "teal_h": null,
+    "teal_frac": 0.0,
+    "pass": true
+   },
+   {
+    "wb": 3800,
+    "plaster_rb": 66,
+    "plaster_L": 96.0,
+    "teak_h": 17.4,
+    "teal_h": null,
+    "teal_frac": 0.0,
+    "pass": true
+   },
+   {
+    "wb": 4200,
+    "plaster_rb": 76,
+    "plaster_L": 94.33333333333333,
+    "teak_h": 18.4,
+    "teal_h": null,
+    "teal_frac": 0.0,
+    "pass": true
+   },
+   {
+    "wb": 5000,
+    "plaster_rb": 90,
+    "plaster_L": 92.0,
+    "teak_h": 19.6,
+    "teal_h": null,
+    "teal_frac": 0.0,
+    "pass": true
+   }
+  ]
+ },
+ "bed2_desk_walkway": {
+  "wb": 3000,
+  "plaster_rb": 36.0,
+  "plaster_L": 168.0,
+  "teak_h": 14.8,
+  "teal_h": null,
+  "teal_frac": 0.0,
+  "pass": true,
+  "ev": 0.0,
+  "ladder": [
+   {
+    "wb": 3000,
+    "plaster_rb": 36.0,
+    "plaster_L": 168.0,
+    "teak_h": 14.8,
+    "teal_h": null,
+    "teal_frac": 0.0,
+    "pass": true
+   },
+   {
+    "wb": 3250,
+    "plaster_rb": 48.0,
+    "plaster_L": 165.66666666666666,
+    "teak_h": 17.0,
+    "teal_h": null,
+    "teal_frac": 0.0,
+    "pass": true
+   },
+   {
+    "wb": 3500,
+    "plaster_rb": 59.0,
+    "plaster_L": 163.0,
+    "teak_h": 18.5,
+    "teal_h": null,
+    "teal_frac": 0.0,
+    "pass": true
+   },
+   {
+    "wb": 3800,
+    "plaster_rb": 70,
+    "plaster_L": 160.66666666666666,
+    "teak_h": 19.7,
+    "teal_h": null,
+    "teal_frac": 0.0,
+    "pass": true
+   },
+   {
+    "wb": 4200,
+    "plaster_rb": 82.0,
+    "plaster_L": 157.66666666666666,
+    "teak_h": 20.7,
+    "teal_h": null,
+    "teal_frac": 0.0,
+    "pass": true
+   },
+   {
+    "wb": 5000,
+    "plaster_rb": 101,
+    "plaster_L": 153.0,
+    "teak_h": 22.0,
+    "teal_h": null,
+    "teal_frac": 0.0,
+    "pass": true
+   }
+  ]
+ },
+ "bed2_slider_path": {
+  "wb": 3250,
+  "plaster_rb": 54,
+  "plaster_L": 141.33333333333334,
+  "teak_h": 15.3,
+  "teal_h": null,
+  "teal_frac": 0.0,
+  "pass": true,
+  "ev": 0.0,
+  "ladder": [
+   {
+    "wb": 3000,
+    "plaster_rb": 42,
+    "plaster_L": 143.66666666666666,
+    "teak_h": 12.7,
+    "teal_h": null,
+    "teal_frac": 0.0,
+    "pass": false
+   },
+   {
+    "wb": 3250,
+    "plaster_rb": 54,
+    "plaster_L": 141.33333333333334,
+    "teak_h": 15.3,
+    "teal_h": null,
+    "teal_frac": 0.0,
+    "pass": true
+   },
+   {
+    "wb": 3500,
+    "plaster_rb": 65,
+    "plaster_L": 139.0,
+    "teak_h": 16.7,
+    "teal_h": null,
+    "teal_frac": 0.0,
+    "pass": true
+   },
+   {
+    "wb": 3800,
+    "plaster_rb": 76,
+    "plaster_L": 136.66666666666666,
+    "teak_h": 17.9,
+    "teal_h": null,
+    "teal_frac": 0.0,
+    "pass": true
+   },
+   {
+    "wb": 4200,
+    "plaster_rb": 88,
+    "plaster_L": 134.0,
+    "teak_h": 18.9,
+    "teal_h": null,
+    "teal_frac": 0.0,
+    "pass": true
+   },
+   {
+    "wb": 5000,
+    "plaster_rb": 106,
+    "plaster_L": 130.0,
+    "teak_h": 20.2,
+    "teal_h": null,
+    "teal_frac": 0.0,
+    "pass": true
+   }
+  ]
+ },
+ "bed2_wide": {
+  "wb": 3250,
+  "plaster_rb": 56.0,
+  "plaster_L": 122.33333333333333,
+  "teak_h": 15.2,
+  "teal_h": null,
+  "teal_frac": 0.0,
+  "pass": true,
+  "ev": 0.0,
+  "ladder": [
+   {
+    "wb": 3000,
+    "plaster_rb": 44.0,
+    "plaster_L": 124.66666666666667,
+    "teak_h": 12.8,
+    "teal_h": null,
+    "teal_frac": 0.0,
+    "pass": false
+   },
+   {
+    "wb": 3250,
+    "plaster_rb": 56.0,
+    "plaster_L": 122.33333333333333,
+    "teak_h": 15.2,
+    "teal_h": null,
+    "teal_frac": 0.0,
+    "pass": true
+   },
+   {
+    "wb": 3500,
+    "plaster_rb": 67.0,
+    "plaster_L": 120.33333333333333,
+    "teak_h": 16.8,
+    "teal_h": null,
+    "teal_frac": 0.0,
+    "pass": true
+   },
+   {
+    "wb": 3800,
+    "plaster_rb": 77.0,
+    "plaster_L": 118.33333333333333,
+    "teak_h": 18.1,
+    "teal_h": null,
+    "teal_frac": 0.0,
+    "pass": true
+   },
+   {
+    "wb": 4200,
+    "plaster_rb": 88.0,
+    "plaster_L": 116.0,
+    "teak_h": 19.2,
+    "teal_h": null,
+    "teal_frac": 0.0,
+    "pass": true
+   },
+   {
+    "wb": 5000,
+    "plaster_rb": 104.0,
+    "plaster_L": 112.66666666666667,
+    "teak_h": 20.5,
+    "teal_h": null,
+    "teal_frac": 0.0,
+    "pass": true
+   }
+  ]
+ },
+ "bed3_from_entry": {
+  "wb": 3250,
+  "plaster_rb": 41,
+  "plaster_L": 112.66666666666667,
+  "teak_h": 15.9,
+  "teal_h": null,
+  "teal_frac": 0.05,
+  "pass": true,
+  "ev": 0.0,
+  "ladder": [
+   {
+    "wb": 3000,
+    "plaster_rb": 28,
+    "plaster_L": 114.66666666666667,
+    "teak_h": 12.9,
+    "teal_h": 176.0,
+    "teal_frac": 0.05,
+    "pass": false
+   },
+   {
+    "wb": 3250,
+    "plaster_rb": 41,
+    "plaster_L": 112.66666666666667,
+    "teak_h": 15.9,
+    "teal_h": null,
+    "teal_frac": 0.05,
+    "pass": true
+   },
+   {
+    "wb": 3500,
+    "plaster_rb": 51,
+    "plaster_L": 111.0,
+    "teak_h": 17.4,
+    "teal_h": null,
+    "teal_frac": 0.05,
+    "pass": true
+   },
+   {
+    "wb": 3800,
+    "plaster_rb": 61,
+    "plaster_L": 109.0,
+    "teak_h": 18.6,
+    "teal_h": null,
+    "teal_frac": 0.05,
+    "pass": true
+   },
+   {
+    "wb": 4200,
+    "plaster_rb": 72,
+    "plaster_L": 107.0,
+    "teak_h": 19.6,
+    "teal_h": null,
+    "teal_frac": 0.05,
+    "pass": true
+   },
+   {
+    "wb": 5000,
+    "plaster_rb": 88,
+    "plaster_L": 104.33333333333333,
+    "teak_h": 20.9,
+    "teal_h": null,
+    "teal_frac": 0.05,
+    "pass": true
+   }
+  ]
+ },
+ "bed3_headboard": {
+  "wb": 3800,
+  "plaster_rb": 69.0,
+  "plaster_L": 126.0,
+  "teak_h": 20.0,
+  "teal_h": 181.7,
+  "teal_frac": 0.377,
+  "pass": true,
+  "ev": 0.0,
+  "ladder": [
+   {
+    "wb": 3000,
+    "plaster_rb": 35.0,
+    "plaster_L": 132.66666666666666,
+    "teak_h": 13.2,
+    "teal_h": 192.7,
+    "teal_frac": 0.377,
+    "pass": false
+   },
+   {
+    "wb": 3250,
+    "plaster_rb": 48.0,
+    "plaster_L": 130.33333333333334,
+    "teak_h": 16.5,
+    "teal_h": 190.3,
+    "teal_frac": 0.377,
+    "pass": false
+   },
+   {
+    "wb": 3500,
+    "plaster_rb": 58.0,
+    "plaster_L": 128.16666666666669,
+    "teak_h": 18.5,
+    "teal_h": 187.1,
+    "teal_frac": 0.377,
+    "pass": false
+   },
+   {
+    "wb": 3800,
+    "plaster_rb": 69.0,
+    "plaster_L": 126.0,
+    "teak_h": 20.0,
+    "teal_h": 181.7,
+    "teal_frac": 0.377,
+    "pass": true
+   },
+   {
+    "wb": 4200,
+    "plaster_rb": 81.0,
+    "plaster_L": 123.66666666666667,
+    "teak_h": 21.6,
+    "teal_h": 175.8,
+    "teal_frac": 0.377,
+    "pass": true
+   },
+   {
+    "wb": 5000,
+    "plaster_rb": 98.0,
+    "plaster_L": 120.33333333333333,
+    "teak_h": 23.2,
+    "teal_h": 156.5,
+    "teal_frac": 0.377,
+    "pass": false
+   }
+  ]
+ },
+ "bed3_slider_path": {
+  "wb": 3000,
+  "plaster_rb": 29,
+  "plaster_L": 112.0,
+  "teak_h": 15.8,
+  "teal_h": null,
+  "teal_frac": 0.0,
+  "pass": true,
+  "ev": 0.0,
+  "ladder": [
+   {
+    "wb": 3000,
+    "plaster_rb": 29,
+    "plaster_L": 112.0,
+    "teak_h": 15.8,
+    "teal_h": null,
+    "teal_frac": 0.0,
+    "pass": true
+   },
+   {
+    "wb": 3250,
+    "plaster_rb": 41,
+    "plaster_L": 110.0,
+    "teak_h": 18.9,
+    "teal_h": null,
+    "teal_frac": 0.0,
+    "pass": true
+   },
+   {
+    "wb": 3500,
+    "plaster_rb": 51,
+    "plaster_L": 108.0,
+    "teak_h": 20.9,
+    "teal_h": null,
+    "teal_frac": 0.0,
+    "pass": true
+   },
+   {
+    "wb": 3800,
+    "plaster_rb": 61,
+    "plaster_L": 106.33333333333333,
+    "teak_h": 22.7,
+    "teal_h": null,
+    "teal_frac": 0.0,
+    "pass": true
+   },
+   {
+    "wb": 4200,
+    "plaster_rb": 71,
+    "plaster_L": 104.66666666666667,
+    "teak_h": 23.1,
+    "teal_h": null,
+    "teal_frac": 0.0,
+    "pass": true
+   },
+   {
+    "wb": 5000,
+    "plaster_rb": 86,
+    "plaster_L": 101.66666666666667,
+    "teak_h": 22.2,
+    "teal_h": null,
+    "teal_frac": 0.0,
+    "pass": true
+   }
+  ]
+ },
+ "bed3_wardrobe_alcove": {
+  "wb": 4200,
+  "plaster_rb": 59.0,
+  "plaster_L": 94.0,
+  "teak_h": 14.0,
+  "teal_h": 180.0,
+  "teal_frac": 0.016,
+  "pass": true,
+  "ev": 0.5,
+  "ladder": [
+   {
+    "wb": 3000,
+    "plaster_rb": 17.0,
+    "plaster_L": 100.66666666666667,
+    "teak_h": 13.2,
+    "teal_h": 201.1,
+    "teal_frac": 0.016,
+    "pass": false
+   },
+   {
+    "wb": 3250,
+    "plaster_rb": 29.0,
+    "plaster_L": 98.66666666666667,
+    "teak_h": 6.0,
+    "teal_h": 199.0,
+    "teal_frac": 0.016,
+    "pass": false
+   },
+   {
+    "wb": 3500,
+    "plaster_rb": 39.0,
+    "plaster_L": 97.33333333333333,
+    "teak_h": 9.4,
+    "teal_h": 196.4,
+    "teal_frac": 0.016,
+    "pass": false
+   },
+   {
+    "wb": 3800,
+    "plaster_rb": 49.0,
+    "plaster_L": 95.66666666666667,
+    "teak_h": 12.0,
+    "teal_h": 190.8,
+    "teal_frac": 0.016,
+    "pass": false
+   },
+   {
+    "wb": 4200,
+    "plaster_rb": 59.0,
+    "plaster_L": 94.0,
+    "teak_h": 14.0,
+    "teal_h": 180.0,
+    "teal_frac": 0.016,
+    "pass": true
+   },
+   {
+    "wb": 5000,
+    "plaster_rb": 74.0,
+    "plaster_L": 91.66666666666667,
+    "teak_h": 15.9,
+    "teal_h": 142.0,
+    "teal_frac": 0.016,
+    "pass": false
+   }
+  ]
+ },
+ "family_curtain_end": {
+  "wb": 3000,
+  "plaster_rb": 32,
+  "plaster_L": 146.33333333333334,
+  "teak_h": 15.0,
+  "teal_h": null,
+  "teal_frac": 0.0,
+  "pass": true,
+  "ev": 0.0,
+  "ladder": [
+   {
+    "wb": 3000,
+    "plaster_rb": 32,
+    "plaster_L": 146.33333333333334,
+    "teak_h": 15.0,
+    "teal_h": null,
+    "teal_frac": 0.0,
+    "pass": true
+   },
+   {
+    "wb": 3250,
+    "plaster_rb": 45,
+    "plaster_L": 143.66666666666666,
+    "teak_h": 17.6,
+    "teal_h": null,
+    "teal_frac": 0.0,
+    "pass": true
+   },
+   {
+    "wb": 3500,
+    "plaster_rb": 56,
+    "plaster_L": 141.66666666666666,
+    "teak_h": 19.2,
+    "teal_h": null,
+    "teal_frac": 0.0,
+    "pass": true
+   },
+   {
+    "wb": 3800,
+    "plaster_rb": 67,
+    "plaster_L": 139.33333333333334,
+    "teak_h": 20.5,
+    "teal_h": null,
+    "teal_frac": 0.0,
+    "pass": true
+   },
+   {
+    "wb": 4200,
+    "plaster_rb": 79,
+    "plaster_L": 137.0,
+    "teak_h": 21.8,
+    "teal_h": null,
+    "teal_frac": 0.0,
+    "pass": true
+   },
+   {
+    "wb": 5000,
+    "plaster_rb": 97,
+    "plaster_L": 133.0,
+    "teak_h": 22.9,
+    "teal_h": null,
+    "teal_frac": 0.0,
+    "pass": true
+   }
+  ]
+ },
+ "west_balcony_frangipani": {
+  "wb": 4200,
+  "plaster_rb": 6,
+  "plaster_L": 167.33333333333334,
+  "teak_h": null,
+  "teal_h": null,
+  "teal_frac": 0.0,
+  "pass": true,
+  "ev": 0.25,
+  "ladder": [
+   {
+    "wb": 3000,
+    "plaster_rb": -7,
+    "plaster_L": 168.66666666666666,
+    "teak_h": null,
+    "teal_h": null,
+    "teal_frac": 0.0,
+    "pass": false
+   },
+   {
+    "wb": 3250,
+    "plaster_rb": 6,
+    "plaster_L": 167.33333333333334,
+    "teak_h": null,
+    "teal_h": null,
+    "teal_frac": 0.0,
+    "pass": true
+   },
+   {
+    "wb": 3500,
+    "plaster_rb": 16,
+    "plaster_L": 165.66666666666666,
+    "teak_h": null,
+    "teal_h": null,
+    "teal_frac": 0.0,
+    "pass": true
+   },
+   {
+    "wb": 3800,
+    "plaster_rb": 27,
+    "plaster_L": 164.0,
+    "teak_h": null,
+    "teal_h": null,
+    "teal_frac": 0.0,
+    "pass": true
+   },
+   {
+    "wb": 4200,
+    "plaster_rb": 38,
+    "plaster_L": 161.66666666666666,
+    "teak_h": null,
+    "teal_h": null,
+    "teal_frac": 0.0,
+    "pass": true
+   },
+   {
+    "wb": 5000,
+    "plaster_rb": 56,
+    "plaster_L": 158.0,
+    "teak_h": null,
+    "teal_h": null,
+    "teal_frac": 0.0,
+    "pass": true
+   }
+  ],
+  "note": "balcony view: the parapet IS the plaster (exterior) -> first-pass pick 4200 K, R-B +9; 3250 turns the parapet blue (-26)"
+ },
+ "master_balustrade": {
+  "wb": 3250,
+  "plaster_rb": 35.0,
+  "plaster_L": 141.5,
+  "teak_h": 14.1,
+  "teal_h": null,
+  "teal_frac": 0.0,
+  "pass": true,
+  "ev": 0.0,
+  "ladder": [
+   {
+    "wb": 3000,
+    "plaster_rb": 22.0,
+    "plaster_L": 143.66666666666666,
+    "teak_h": 13.4,
+    "teal_h": null,
+    "teal_frac": 0.0,
+    "pass": false
+   },
+   {
+    "wb": 3250,
+    "plaster_rb": 35.0,
+    "plaster_L": 141.5,
+    "teak_h": 14.1,
+    "teal_h": null,
+    "teal_frac": 0.0,
+    "pass": true
+   },
+   {
+    "wb": 3500,
+    "plaster_rb": 45.0,
+    "plaster_L": 139.66666666666666,
+    "teak_h": 15.5,
+    "teal_h": null,
+    "teal_frac": 0.0,
+    "pass": true
+   },
+   {
+    "wb": 3800,
+    "plaster_rb": 56.0,
+    "plaster_L": 137.33333333333334,
+    "teak_h": 16.4,
+    "teal_h": null,
+    "teal_frac": 0.0,
+    "pass": true
+   },
+   {
+    "wb": 4200,
+    "plaster_rb": 68.0,
+    "plaster_L": 134.83333333333331,
+    "teak_h": 17.7,
+    "teal_h": null,
+    "teal_frac": 0.0,
+    "pass": true
+   },
+   {
+    "wb": 5000,
+    "plaster_rb": 86.0,
+    "plaster_L": 131.0,
+    "teak_h": 19.7,
+    "teal_h": null,
+    "teal_frac": 0.0,
+    "pass": true
+   }
+  ]
+ }
+}

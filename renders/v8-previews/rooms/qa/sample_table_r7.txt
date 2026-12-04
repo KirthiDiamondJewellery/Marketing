@@ -1,0 +1,59 @@
+camera | WB K | EV | lit plaster R-B | lit teak hue | teal wall hue
+bed2_from_door | 3250 | +0.0 | 47 | 14.8 | None
+bed2_desk_walkway | 3000 | +0.0 | 36.0 | 14.8 | None
+bed2_slider_path | 3250 | +0.0 | 54 | 15.3 | None
+bed2_wide | 3250 | +0.0 | 56.0 | 15.2 | None
+bed3_from_entry | 3250 | +0.0 | 41 | 15.9 | None
+bed3_headboard | 3800 | +0.0 | 69.0 | 20.0 | 181.7
+bed3_slider_path | 3000 | +0.0 | 29 | 15.8 | None
+bed3_wardrobe_alcove | 4200 | +0.5 | 59.0 | 14.0 | 180.0
+family_curtain_end | 3000 | +0.0 | 32 | 15.0 | None
+west_balcony_frangipani | 4200 | +0.25 | 6 | None | None | balcony view: the parapet IS the plaster (exterior) -> first-pass pick 4200 K, R-B +9; 3250 turns the parapet blue (-26)
+master_balustrade | 3250 | +0.0 | 35.0 | 14.1 | None
+
+camera | material | target | sampled lit hex | hue
+bed2_from_door | Plaster Paint Bedroom 2 | #e9dfcf | #876551 | h22
+bed2_from_door | v8 old teak | #7a4e2c | #783b28 | h14
+bed2_from_door | v8_rooms balcony plaster warm | #e9dfcf | #677899 | h220
+bed2_from_door | v8_rooms ikat teal saffron | ikat (teal #1f6f6a ground) | #585943 | h63
+bed2_from_door | v8_rooms ivory linen | #efe8da | #b1947d | h27
+bed2_from_door | v8_rooms terracotta handloom | #b5562f | #a04533 | h10
+bed2_desk_walkway | Plaster Paint Bedroom 2 | #e9dfcf | #baa494 | h25
+bed2_desk_walkway | v8 old teak | #7a4e2c | #7a4737 | h14
+bed2_desk_walkway | v8_rooms ikat teal saffron | ikat (teal #1f6f6a ground) | #a87a6d | h13
+bed2_desk_walkway | v8_rooms stool cushion terracotta | #b5562f | #89392f | h7
+bed2_slider_path | Plaster Paint Bedroom 2 | #e9dfcf | #aa8b71 | h27
+bed2_slider_path | v8 old teak | #7a4e2c | #643627 | h15
+bed2_slider_path | v8_rooms balcony plaster warm | #e9dfcf | #68799b | h220
+bed2_slider_path | v8_rooms ikat teal saffron | ikat (teal #1f6f6a ground) | #7a4d3e | h15
+bed2_slider_path | v8_rooms ivory linen | #efe8da | #b1947e | h26
+bed2_slider_path | v8_rooms terracotta handloom | #b5562f | #994031 | h9
+bed2_wide | Plaster Paint Bedroom 2 | #e9dfcf | #a7856d | h25
+bed2_wide | v8 old teak | #7a4e2c | #6a3726 | h15
+bed2_wide | v8_rooms ikat teal saffron | ikat (teal #1f6f6a ground) | #555741 | h65
+bed2_wide | v8_rooms ivory linen | #efe8da | #b0937d | h26
+bed2_wide | v8_rooms terracotta handloom | #b5562f | #a24533 | h10
+bed3_from_entry | Plaster Paint Bedroom 3 | #e9dfcf | #856b5f | h19
+bed3_from_entry | v8_rooms block print mustard teal | #d4a22a ground | #916e50 | h28
+bed3_from_entry | v8_rooms headboard mustard upholstery | #c9961c | #76482a | h24
+bed3_from_entry | v8_rooms ivory linen | #efe8da | #876a5c | h20
+bed3_from_entry | v8_rooms rani khadi kantha | #b8306e | #854267 | h327
+bed3_from_entry | v8_rooms shade rani linen | rani | #ddbea4 | h27
+bed3_headboard | Plaster Paint Bedroom 3 | #e9dfcf | #a17f5c | h30
+bed3_headboard | v8_rooms block print mustard teal | #d4a22a ground | #a7904e | h44
+bed3_headboard | v8_rooms headboard mustard upholstery | #c9961c | #8c652a | h36
+bed3_headboard | v8_rooms ivory linen | #efe8da | #9c816e | h25
+bed3_headboard | v8_rooms rani khadi kantha | #b8306e | #8a3350 | h340
+bed3_headboard | v8_rooms shade rani linen | rani | #e2bca0 | h25
+bed3_slider_path | Plaster Paint Bedroom 3 | #e9dfcf | #806a67 | h7
+bed3_slider_path | v8_rooms rani khadi kantha | #b8306e | #803966 | h322
+bed3_slider_path | v8_rooms shade rani linen | rani | #dbbfae | h23
+bed3_wardrobe_alcove | Plaster Paint Bedroom 3 | #e9dfcf | #906b50 | h25
+bed3_wardrobe_alcove | v8 old teak | #7a4e2c | #532719 | h14
+bed3_wardrobe_alcove | v8_rooms rani khadi kantha | #b8306e | #7f232d | h353
+bed3_wardrobe_alcove | v8_rooms shade rani linen | rani | #eecbb2 | h25
+family_curtain_end | Plaster Paint Family Lounge | #e9dfcf | #a59183 | h25
+west_balcony_frangipani | v8_rooms aged terracotta | #a65a3c | #5b424a | h341
+west_balcony_frangipani | v8_rooms balcony plaster warm | #e9dfcf | #93858d | h326
+master_balustrade | v8_rooms old teak oiled | #7a4f2c | #503532 | h6
+build final7 sha256[:12]=4497a9a0d40b: v5 -> v8_wallfix ad87e9d -> v8_rooms 4b4de02 -> v8_fullheight -> v8_skirting (helper-a c43aab0) -> v8_cane (helper-v 05cdc53) -> v6_doors; 32 spp
