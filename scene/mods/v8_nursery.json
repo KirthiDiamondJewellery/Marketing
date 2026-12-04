@@ -893,6 +893,10 @@
   "v8_nursery Crib drawer knob +0.3 cap",
   "v8_nursery Crib mattress fitted sheet",
   "v8_nursery Crib mattress fitted sheet welt bottom",
+  "v8_nursery Crib folded quilt",
+  "v8_nursery Crib folded quilt welt top",
+  "v8_nursery Crib folded quilt welt bottom",
+  "v8_nursery Crib peacock muslin",
   "v8_nursery Glider armchair",
   "v8_nursery Glider plinth side -1",
   "v8_nursery Glider plinth side +1",
@@ -923,7 +927,18 @@
   "v8_nursery Glider peacock throw",
   "v8_nursery Glider peacock throw fringe",
   "v8_nursery Knit pouf",
-  "v8_nursery Knit pouf body",
+  "v8_nursery Knit pouf core",
+  "v8_nursery Knit pouf gathered centre",
+  "v8_nursery Knit pouf centre knot",
+  "v8_nursery Knit pouf stitches",
+  "v8_nursery Knit pouf cable 0.0",
+  "v8_nursery Knit pouf cable 0.1",
+  "v8_nursery Knit pouf cable 14.0",
+  "v8_nursery Knit pouf cable 14.1",
+  "v8_nursery Knit pouf cable 28.0",
+  "v8_nursery Knit pouf cable 28.1",
+  "v8_nursery Knit pouf cable 42.0",
+  "v8_nursery Knit pouf cable 42.1",
   "v8_nursery Peacock drum table",
   "v8_nursery Drum body",
   "v8_nursery Drum brass foot ring",
@@ -985,10 +1000,8 @@
   "v8_nursery Daybed mattress welt bottom",
   "v8_nursery Daybed bolster",
   "v8_nursery Daybed bolster piping -1",
-  "v8_nursery Daybed bolster tie -1",
   "v8_nursery Daybed bolster button -1",
   "v8_nursery Daybed bolster piping +1",
-  "v8_nursery Daybed bolster tie +1",
   "v8_nursery Daybed bolster button +1",
   "v8_nursery Daybed knit cushion",
   "v8_nursery Daybed block-print cushion",
@@ -1113,7 +1126,8 @@
   "v8_nursery Drape carrier 1.10",
   "v8_nursery Fill lights",
   "v8_nursery window fill",
-  "v8_nursery ceiling bounce"
+  "v8_nursery ceiling bounce",
+  "v8_nursery window wall warm bounce"
  ],
  "errors": [],
  "openings": {
@@ -1220,5 +1234,13 @@
   "print hero": "Glider seat cushion upholstered in the small indigo-saffron Bagru print matching the daybed cushion (self-piped indigo welts); daybed mattress deepened to #2a3a70.",
   "lows": "glider back raked 14 deg; throw fringe on both ends (seat-side fringe trails on the cushion); passage runner (pink, passage package) hidden in skirting_casing only.",
   "crib_wall": "26 mm, 1.5 m, square, cx -6.96: hall casing and brick excluded; slider ~22 %; whole pouf impossible from this square view (see message)."
+ },
+ "review_round10": {
+  "base": "v5 -> v8_wallfix @ad87e9d -> v8_nursery.",
+  "drapes (HIGH)": "Opaque: translucency 0, roughness 0.8, sheen 0, albedo #9caf94, real second layer (cream lining shell on the window side); 20 mm floor break; +-15 % pleat jitter. Root cause of the mint: the \"window fill\" area light sat 0.30 m from the window wall FACING it (200 W) and washed the drapes and piers; it now faces into the room (90 W, slightly warm) and a 45 W warm bounce returns onto the window wall.",
+  "jamb pier": "Pier panel, frames, cap rail = shared 'Sage paint'; mint was the same window-fill wash (fixed above).",
+  "pouf": "Instanced knit: every stitch is a V of two ~20 mm roving lobes (~28 x 26 mm) on a smooth wool core, rows following the barrel, 4 braided 2-strand cable columns (tubes), top knitted in concentric rounds into a 40 mm gathered centre with an 18 mm dome sag; +-5 % size / tone per stitch; sheen 0.35, roughness 0.8, fibre-fuzz bump. pouf_detail reframed.",
+  "crib": "Fitted indigo-on-cream ticking-stripe cotton sheet with corner tension wrinkles; peacock muslin cloth-simulated over the near rail; folded indigo block-print quilt at the foot.",
+  "lows": "daybed mattress #24336a with no sheen; bolster ties (loop tabs) removed; pitara lid #232d62 (lit target ~#3a4680); glider seat cushion crowned 10 mm and the Bagru repeat at 0.6x, throw re-simulated over the arm with fringe both ends; plinth blocks 30 x 36 mm butted into the reveal edge, shared old teak. The beige panel above the bath door is inside the v8_wallfix door frame (between the 2.1 m leaf and the 2.40 m lining head), so it belongs to v8_wallfix, not this package."
  }
 }
