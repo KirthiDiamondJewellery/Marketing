@@ -43,7 +43,7 @@ c.max_bounces=8; c.diffuse_bounces=4; c.glossy_bounces=4; c.transmission_bounces
 sc.render.resolution_x, sc.render.resolution_y, sc.render.resolution_percentage = 1280, 800, int(os.environ.get('PCT',100))
 sc.render.use_persistent_data=True; sc.render.image_settings.file_format='JPEG'; sc.render.image_settings.quality=90
 cam=sc.camera
-WB_DAY=int(os.environ.get('WB_DAY',5500))
+WB_DAY=int(os.environ.get('WB_DAY',5000)); EV_DAY=float(os.environ.get('EV_DAY',0.4))
 DAYLIGHT=set(SHOTS)
 for n,(eye,tgt,lens,shift) in SHOTS.items():
     if want and n not in want: continue
@@ -52,6 +52,7 @@ for n,(eye,tgt,lens,shift) in SHOTS.items():
     cam.data.lens=lens; cam.data.sensor_width=36; cam.data.sensor_fit='HORIZONTAL'; cam.data.clip_start=0.05; cam.data.shift_x=0; cam.data.shift_y=shift
     if cam.animation_data: cam.animation_data_clear()
     if cam.data.animation_data: cam.data.animation_data_clear()
-    sc.view_settings.white_balance_temperature = WB_DAY if n in DAYLIGHT else 3500   # all current previews are daytime frames -> 5500 K (measured: 3500-4250 K turns daylight-lit true albedos blue)
+    sc.view_settings.white_balance_temperature = WB_DAY if n in DAYLIGHT else 3500   # STYLE @380a094: daylight-lit views 5000 K (+<=0.5 EV if dim); lamp-lit 3500 K
+    sc.view_settings.exposure = EV_DAY if n in DAYLIGHT else 0.0
     sc.render.filepath=p; t=time.time(); bpy.ops.render.render(write_still=True); print('rendered',n,round(time.time()-t),'s',flush=True)
 print('done')

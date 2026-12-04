@@ -215,6 +215,36 @@
     "v8_rooms Master Balcony frangipani trunk"
    ],
    "why": "review r4 (max 2 rule): master balcony gets a different species"
+  },
+  {
+   "name": "Lamp 19",
+   "parts": [],
+   "why": "review r4: stray v5 table-lamp light at (-6.96, -5.11, 0.90) left behind by a moved/removed lamp (wall/panel hotspot)"
+  },
+  {
+   "name": "Lamp 20",
+   "parts": [],
+   "why": "review r4: stray v5 table-lamp light at (-4.53, -5.11, 0.90) left behind by a moved/removed lamp (wall/panel hotspot)"
+  },
+  {
+   "name": "Lamp 21",
+   "parts": [],
+   "why": "review r4: stray v5 table-lamp light at (-6.51, -2.27, 1.12) left behind by a moved/removed lamp (wall/panel hotspot)"
+  },
+  {
+   "name": "Lamp 29",
+   "parts": [],
+   "why": "review r4: stray v5 table-lamp light at (6.49, 2.36, 0.90) left behind by a moved/removed lamp (wall/panel hotspot)"
+  },
+  {
+   "name": "Lamp 30",
+   "parts": [],
+   "why": "review r4: stray v5 table-lamp light at (6.49, 0.26, 0.90) left behind by a moved/removed lamp (wall/panel hotspot)"
+  },
+  {
+   "name": "Lamp 31",
+   "parts": [],
+   "why": "review r4: stray v5 table-lamp light at (6.94, 3.74, 1.12) left behind by a moved/removed lamp (wall/panel hotspot)"
   }
  ],
  "moved": [
@@ -932,6 +962,10 @@
   {
    "name": "v8_rooms Master Balcony tulsi",
    "why": "tulsi in a planter in place of the second frangipani"
+  },
+  {
+   "name": "v8_rooms Bedroom 2 – Nightstand #96 lamp bulb light",
+   "why": "2700 K bulb inside the shade (replaces the stray v5 light)"
   }
  ],
  "modified": [

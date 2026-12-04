@@ -1563,6 +1563,24 @@ def r5_fixes():
             pt = next((q for q in [tu] + list(tu.children_recursive) if 'pot' in q.name.lower() or 'planter' in q.name.lower()), None)
             if pt: _aged_pot(pt)
         except Exception as e: R['skipped'].append(f'master tulsi: {e!r}')
+    # 10. stray table-lamp lights: v5 'Lamp N' point lights stay where their lamp WAS (moved / removed lamps) -> hotspots on walls/panels.
+    #     In Bed 2 / Bed 3 delete every v5 table-lamp light and give each remaining table lamp one 2700 K bulb inside its shade.
+    ROOMS = {'Bedroom 2': ((-7.95, -5.45), (-3.55, -1.45)), 'Bedroom 3': ((6.15, -0.55), (9.65, 4.45))}
+    def _in(p, r): (x0, y0), (x1, y1) = r; return x0 <= p.x <= x1 and y0 <= p.y <= y1
+    for o in [q for q in bpy.data.objects if q.type == 'LIGHT' and q.data.type == 'POINT' and q.name.startswith('Lamp ')]:
+        p = o.matrix_world.translation
+        if p.z < 1.35 and any(_in(p, r) for r in ROOMS.values()):
+            delete(o, f'review r4: stray v5 table-lamp light at ({p.x:.2f}, {p.y:.2f}, {p.z:.2f}) left behind by a moved/removed lamp (wall/panel hotspot)')
+    for sh in [q for q in bpy.data.objects if q.type == 'MESH' and q.name.endswith('lamp shade') and any(_in(q.matrix_world.translation, r) for r in ROOMS.values())]:
+        base = sh.name[:-len(' shade')]; lp = get(base) or sh.parent
+        if get(P + base + ' bulb light'): continue
+        slo, shi = fb(sh); bl = get(base + ' bulb'); c = (sum(fb(bl), Vector()) / 2) if bl else (slo + shi) / 2
+        c.z = max(c.z, slo.z + 0.35 * (shi.z - slo.z))
+        ld = bpy.data.lights.new(P + base + ' bulb light', 'POINT'); ld.energy = 14; ld.color = (1.0, 0.655, 0.34); ld.shadow_soft_size = 0.06
+        lo_ = link(bpy.data.objects.new(P + base + ' bulb light', ld)); lo_.location = c
+        if lp: lo_.parent = lp; lo_.matrix_parent_inverse = lp.matrix_world.inverted()
+        _translucent_shade(sh.active_material, 0.3)
+        created(lo_, '2700 K bulb inside the shade (replaces the stray v5 light)')
     R['notes'] = R.get('notes', []) + [
         'Living curtain-end "bar" behind the sheer = Deck & Terrace Garden - Jhoola swing #154 beam (Pergola teak) on the deck at y -1.5..-1.65, seen through the sheer: real geometry, not a stray head plank (not this package).',
         'Bed 2 ledge-drawers stay 0.24 m wide: the E one sits between the bed (x -5.113) and the hinged wardrobe leaf whose swing reaches x -4.87; 0.45 m would block the door. W matches E as a pair.',
