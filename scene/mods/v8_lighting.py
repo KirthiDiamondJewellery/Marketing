@@ -222,6 +222,15 @@ def fix_foyer(log=print, report=None):
                 old = tuple(round(v, 3) for v in li.matrix_world.translation)
                 li.parent = None; li.location = target
                 rep['moved'].append(dict(name=li.name, old=old, new=tuple(round(v, 3) for v in target), why='inside Pendant lamp #10, at its bulb'))
+            up_name = PREFIX + 'Foyer – lantern up-light'
+            if bpy.data.objects.get(up_name) is None:            # soft 8 W glow onto the ceiling above the open lantern top
+                ld = bpy.data.lights.new(up_name, 'POINT'); ld.energy = 8.0; ld.shadow_soft_size = 0.04
+                ld.use_temperature = True; ld.temperature = WARM_K; ld.color = (1, 1, 1); ld[TAG] = 'created'
+                up = bpy.data.objects.new(up_name, ld); up.location = Vector((target.x, target.y, hi.z + 0.04))
+                try: up.visible_glossy = False
+                except AttributeError: pass
+                (li.users_collection[0] if li.users_collection else bpy.context.scene.collection).objects.link(up)
+                rep['created'].append(up_name); log('v8_lighting: added', up_name)
                 log('v8_lighting: moved Foyer – Light', old, '->', tuple(round(v, 3) for v in target))
     elif li is None:
         log('v8_lighting: Foyer – Light missing, skipped')
@@ -357,6 +366,49 @@ def antique_brass():
     return m
 
 
+def _box(name, lo, hi, mat):
+    import bmesh
+    bm = bmesh.new(); bmesh.ops.create_cube(bm, size=1.0)
+    me = bpy.data.meshes.new(name); bm.to_mesh(me); bm.free(); me.materials.append(mat)
+    o = bpy.data.objects.new(name, me); o.location = (Vector(lo) + Vector(hi)) / 2; o.scale = Vector(hi) - Vector(lo)
+    return o
+
+
+def fix_coves(log=print, report=None):
+    """Bath 2 / Bath 3 ceiling wall-washer: the bare LED strip is hidden behind a 90 mm plaster lip and the slot is closed
+    with an opal diffuser, so the wall gets the wash and the eye sees a soft glowing slot, not a hot line"""
+    out = []
+    plaster = bpy.data.materials.get('Baths sand plaster') or bpy.data.materials.get('Walls')
+    for room in ('Bathroom 2', 'Bathroom 3'):
+        led = bpy.data.objects.get(f'{room} – wall washer LED')
+        name = f'{PREFIX}{room} – cove lip'
+        if led is None or bpy.data.objects.get(name) is not None or plaster is None: continue
+        bpy.context.view_layer.update()
+        lo, hi = _wbounds([led]); c = (lo + hi) / 2
+        rect = dict(ROOMS)[room]; top = _ceiling_z(c.x, c.y, hi.z)
+        along_y = (hi.y - lo.y) > (hi.x - lo.x)
+        if along_y:          # strip runs along y: wall is the nearer x edge of the room
+            wall = rect[2] if abs(rect[2] - c.x) < abs(rect[0] - c.x) else rect[0]; sgn = 1 if wall > c.x else -1
+            lipx = c.x - sgn * 0.05
+            h, loc, *_ = bpy.context.scene.ray_cast(bpy.context.evaluated_depsgraph_get(), Vector((lipx, c.y, 2.839)), Vector((sgn, 0, 0)), distance=0.3)
+            if h: wall = loc.x - sgn * 0.001                 # stop at the brick / plaster face
+            lip = _box(name, (lipx - 0.006, lo.y - 0.02, 2.81), (lipx + 0.006, hi.y + 0.02, top), plaster)
+            dif = _box(PREFIX + room + ' – cove diffuser', (min(lipx, wall), lo.y - 0.02, 2.836), (max(lipx, wall), hi.y + 0.02, 2.842), _opal_mat())
+        else:
+            wall = rect[3] if abs(rect[3] - c.y) < abs(rect[1] - c.y) else rect[1]; sgn = 1 if wall > c.y else -1
+            lipy = c.y - sgn * 0.05
+            h, loc, *_ = bpy.context.scene.ray_cast(bpy.context.evaluated_depsgraph_get(), Vector((c.x, lipy, 2.839)), Vector((0, sgn, 0)), distance=0.3)
+            if h: wall = loc.y - sgn * 0.001
+            lip = _box(name, (lo.x - 0.02, lipy - 0.006, 2.81), (hi.x + 0.02, lipy + 0.006, top), plaster)
+            dif = _box(PREFIX + room + ' – cove diffuser', (lo.x - 0.02, min(lipy, wall), 2.836), (hi.x + 0.02, max(lipy, wall), 2.842), _opal_mat())
+        dif.visible_shadow = False
+        coll = led.users_collection[0] if led.users_collection else bpy.context.scene.collection
+        for o in (lip, dif): coll.objects.link(o); out.append(o.name)
+    if out: log('v8_lighting: bath cove lips + diffusers:', out)
+    if report is not None: report['coves'] = out
+    return out
+
+
 def fix_tracks(log=print, report=None):
     """matte-black track rails / heads / stems in Living and Family -> antique brass (lenses untouched)"""
     brass = antique_brass(); out = []
@@ -465,6 +517,7 @@ def apply(log=print):
     fix_fittings(log, report)
     fix_sconce(log, report)
     fix_tracks(log, report)
+    fix_coves(log, report)
     fix_fans(log, report)
     fix_lights(log, report)
     fix_emissives(log, report)
