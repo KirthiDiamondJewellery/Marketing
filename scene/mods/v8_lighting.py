@@ -617,9 +617,11 @@ def _amber_glass_mat():
     if m: return m
     m = bpy.data.materials.new(PREFIX + 'amber frosted glass'); m.use_nodes = True; m[TAG] = 'created'
     p = next(n for n in m.node_tree.nodes if n.type == 'BSDF_PRINCIPLED')
-    p.inputs['Base Color'].default_value = (0.686, 0.376, 0.117, 1); p.inputs['Roughness'].default_value = 0.45   # amber tint #d8a560
-    if 'Transmission Weight' in p.inputs: p.inputs['Transmission Weight'].default_value = 0.5                    # even glow ~#f0cf98
-    p.inputs['Emission Color'].default_value = (1.0, 0.45, 0.12, 1); p.inputs['Emission Strength'].default_value = 1.0
+    # amber glass reads by its own glow: a dark amber body (so bounce light does not wash it white) and a strong yellow-
+    # amber emission, which the 3000 K lamp-lit grade renders about #f0cf98
+    p.inputs['Base Color'].default_value = (0.50, 0.21, 0.035, 1); p.inputs['Roughness'].default_value = 0.45
+    if 'Transmission Weight' in p.inputs: p.inputs['Transmission Weight'].default_value = 0.0
+    p.inputs['Emission Color'].default_value = (1.0, 0.42, 0.05, 1); p.inputs['Emission Strength'].default_value = 0.9   # ~1900 K chroma: amber after the 3000 K grade
     return m
 
 
