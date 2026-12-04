@@ -684,7 +684,7 @@ def _entrance_doors(R, report):
             report['moved'].append(dict(group=door.name, objects=sorted(k.name for k in movers), delta_m=[round(shift, 4) if ax == 0 else 0.0, round(shift, 4) if ax == 1 else 0.0],
                                         why='door leaf set back inside its lining (it stood proud of the wall face)'))
             log('entrance leaf moved into lining by', round(shift, 4))
-        mat = lining.data.materials[0] if lining.data.materials else None
+        mat = _architrave_material(lining.data.materials[0] if lining.data.materials else None)
         u0, u1, h = llo[ua], lhi[ua], lhi.z
         for face, sgn in ((L0, -1), (L1, 1)):
             c = Vector((0.0, 0.0, 0.0)); c[ax] = face + sgn * 0.2; c[ua] = (u0 + u1) / 2
@@ -703,6 +703,29 @@ def _entrance_doors(R, report):
             made.append(_build_architrave(nm, ax, face, sgn, u0, u1, h, mat, zf))
             report['created'].append(made[-1].name)
     return made
+
+
+def _architrave_material(src):
+    """the lining's own timber, minus its per-vertex colour-attribute tint (the architrave mesh has no such attribute and
+    would render black)"""
+    if src is None: return None
+    nm = PKG + ' ' + src.name
+    m = bpy.data.materials.get(nm)
+    if m: return m
+    m = src.copy(); m.name = nm
+    nt = m.node_tree
+    for nd in list(nt.nodes):
+        if nd.type == 'ATTRIBUTE':
+            for ln in list(nd.outputs['Color'].links) + list(nd.outputs['Fac'].links):
+                to = ln.to_node
+                if to.type == 'MIX':          # Mix(A = timber, B = attribute): pass the timber straight through
+                    a = next((sk for sk in to.inputs if sk.name == 'A' and sk.enabled and sk.links), None)
+                    out = next((sk for sk in to.outputs if sk.enabled and sk.links), None)
+                    if a and out:
+                        src_sock = a.links[0].from_socket
+                        for l2 in list(out.links): nt.links.new(src_sock, l2.to_socket)
+                nt.links.remove(ln)
+    return m
 
 
 _FLOOR_BVH = []
