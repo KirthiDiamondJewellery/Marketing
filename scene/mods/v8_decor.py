@@ -123,7 +123,7 @@ def clear_glass_mat():
     m = bpy.data.materials.get(full)
     if m: return m
     m, nt, p = _new_mat(full)
-    _set(p, 'Transmission Weight', 1.0); _set(p, 'IOR', 1.47); _set(p, 'Roughness', 0.03); _set(p, 'Metallic', 0.0)
+    _set(p, 'Transmission Weight', 1.0); _set(p, 'IOR', 1.5); _set(p, 'Roughness', 0.03); _set(p, 'Metallic', 0.0)
     tc = nt.nodes.new('ShaderNodeTexCoord'); sp = nt.nodes.new('ShaderNodeSeparateXYZ'); nt.links.new(tc.outputs['Object'], sp.inputs[0])
     mr = nt.nodes.new('ShaderNodeMapRange'); mr.inputs['From Min'].default_value = 0.36; mr.inputs['From Max'].default_value = 0.43
     mr.inputs['To Min'].default_value = 0.0; mr.inputs['To Max'].default_value = 0.35; nt.links.new(sp.outputs['Z'], mr.inputs['Value'])
@@ -2190,17 +2190,17 @@ def make_clump(kind, tag, cols, loc, rng):
 
 def mulch_mat():
     """shredded bark mulch: chips (voronoi cells, world space) in four bark tones, recessed gaps between chips, damp darker patches"""
-    full = PFX + 'bark mulch r5'
+    full = PFX + 'bark mulch r6'
     m = bpy.data.materials.get(full)
     if m: return m
     m, nt, p = _new_mat(full)
     geo = nt.nodes.new('ShaderNodeNewGeometry')
     mp = nt.nodes.new('ShaderNodeMapping'); mp.inputs['Scale'].default_value = (1.0, 1.6, 1.0); nt.links.new(geo.outputs['Position'], mp.inputs['Vector'])
-    vo = nt.nodes.new('ShaderNodeTexVoronoi'); vo.inputs['Scale'].default_value = 42.0; nt.links.new(mp.outputs['Vector'], vo.inputs['Vector'])
+    vo = nt.nodes.new('ShaderNodeTexVoronoi'); vo.inputs['Scale'].default_value = 26.0; nt.links.new(mp.outputs['Vector'], vo.inputs['Vector'])
     v2 = nt.nodes.new('ShaderNodeTexVoronoi'); v2.inputs['Scale'].default_value = 95.0; nt.links.new(geo.outputs['Position'], v2.inputs['Vector'])
     r = nt.nodes.new('ShaderNodeValToRGB'); e = r.color_ramp.elements; r.color_ramp.interpolation = 'CONSTANT'
-    e[0].position = 0.0; e[0].color = (*col('#2a1a0f'), 1); e[1].position = 0.96; e[1].color = (*col('#8a6440'), 1)   # r5: warm bark, R>G>B
-    for pos_, cc in ((0.16, '#3b2716'), (0.4, '#4a3322'), (0.66, '#5a3e28'), (0.86, '#6b4a30')): el = e.new(pos_); el.color = (*col(cc), 1)
+    e[0].position = 0.0; e[0].color = (*col('#3b2716'), 1); e[1].position = 0.9; e[1].color = (*col('#8a6440'), 1)   # r6: true bark ~#6e4c33, R>G>B
+    for pos_, cc in ((0.2, '#5a3e28'), (0.45, '#6e4c33'), (0.7, '#7a5638')): el = e.new(pos_); el.color = (*col(cc), 1)
     sp = nt.nodes.new('ShaderNodeSeparateColor'); nt.links.new(vo.outputs['Color'], sp.inputs[0]); nt.links.new(sp.outputs[0], r.inputs['Fac'])
     dn = nt.nodes.new('ShaderNodeTexNoise'); dn.inputs['Scale'].default_value = 1.6; nt.links.new(geo.outputs['Position'], dn.inputs['Vector'])
     dr = nt.nodes.new('ShaderNodeMapRange'); dr.inputs['From Min'].default_value = 0.4; dr.inputs['From Max'].default_value = 0.65
@@ -2209,10 +2209,10 @@ def mulch_mat():
     nt.links.new(r.outputs['Color'], mu.inputs['A']); cr = nt.nodes.new('ShaderNodeCombineColor')
     for k in range(3): nt.links.new(dr.outputs['Result'], cr.inputs[k])
     nt.links.new(cr.outputs[0], mu.inputs['B']); nt.links.new(mu.outputs['Result'], p.inputs['Base Color'])
-    _set(p, 'Roughness', 0.8); _set(p, 'Specular IOR Level', 0.35)
+    _set(p, 'Roughness', 0.9); _set(p, 'Specular IOR Level', 0.3)
     gap = nt.nodes.new('ShaderNodeMath'); gap.operation = 'MULTIPLY_ADD'; gap.inputs[1].default_value = 0.5
     nt.links.new(vo.outputs['Distance'], gap.inputs[0]); nt.links.new(v2.outputs['Distance'], gap.inputs[2])
-    bp = nt.nodes.new('ShaderNodeBump'); bp.inputs['Strength'].default_value = 1.0; bp.inputs['Distance'].default_value = 0.015
+    bp = nt.nodes.new('ShaderNodeBump'); bp.inputs['Strength'].default_value = 1.0; bp.inputs['Distance'].default_value = 0.02
     nt.links.new(gap.outputs[0], bp.inputs['Height']); nt.links.new(bp.outputs['Normal'], p.inputs['Normal'])
     return m
 
@@ -2332,6 +2332,7 @@ def ground_drifts():
         ('Deck', 'periwinkle', 9, (9.15, -3.05), (9.15, -2.0), (0.2, 0), (-0.2, 0)),
         ('Deck', 'lantana orange', 9, (9.15, -1.8), (9.15, -0.75), (0.2, 0), (-0.2, 0)),
         ('W. Balcony', 'lantana orange', 9, (-9.3, -7.6), (-9.3, -6.5), (WB_BACK + 9.3, 0), (WB_FRONT + 9.3, 0)),
+        ('W. Balcony', 'periwinkle', 8, (-8.95, -7.6), (-8.95, -5.95), (0, 0), (0.08, 0)),   # r6: fills the south-bay band to the tile edge
         ('W. Balcony', 'periwinkle', 6, (-9.3, -6.35), (-9.3, -5.95), (WB_BACK + 9.3, 0), (WB_FRONT + 9.3, 0)),
         ('W. Balcony', 'mondo', 8, (-9.3, -4.45), (-9.3, -3.6), (WB_BACK + 9.3, 0), (WB_FRONT + 9.3, 0)),
         ('W. Balcony', 'lantana pink', 8, (-9.3, -3.3), (-9.3, -2.45), (WB_BACK + 9.3, 0), (WB_FRONT + 9.3, 0)),
@@ -2348,11 +2349,11 @@ def ground_drifts():
     for area, kind, n, a, b, back, front in plan:
         cols = dcols if area == 'Deck' else wcols; A = Vector((a[0], a[1], 0)); Bv = Vector((b[0], b[1], 0))
         seen[(area, kind)] = seen.get((area, kind), 0) + 1; sfx = '' if seen[(area, kind)] == 1 else f' {chr(96 + seen[(area, kind)])}'
-        pts = []
+        pts = []; n = 2 * n if kind != 'stones' else n                  # r6: 2x density, three staggered rows
         for k in range(n):
-            row = k % 2                                                    # 0 = back (taller), 1 = front (lower)
-            t = (k + 0.5 * row) / max(n - 0.5, 1) if n > 1 else 0.0
-            off = Vector((*(back if row == 0 else front), 0))
+            row3 = k % 3; row = 0 if row3 == 0 else 1                      # 0 = back (taller), 1 = middle / front (lower)
+            t = (k + 0.33 * row3) / max(n - 0.67, 1) if n > 1 else 0.0
+            bk = Vector((*back, 0)); fr_ = Vector((*front, 0)); off = bk if row3 == 0 else (bk.lerp(fr_, 0.5) if row3 == 1 else fr_)
             pos = A.lerp(Bv, min(t, 1.0)) + off + Vector((rng.uniform(-.03, .03), rng.uniform(-.03, .03), 0))
             pts.append((pos, row))
         if n > 1:
@@ -2506,7 +2507,7 @@ def lamp_body2(B, kind):
         lathe(B, chaikin(prof, 2), mat_teak_carved(), 48)
         lathe(B, [(0, 0.31), (0.02, 0.31), (0.014, 0.34), (0.012, 0.43), (0, 0.43)], mb, 24)
         z0, z1, r0, r1 = 0.36, 0.57, 0.17, 0.12
-        lathe(B, [(r0, z0), (r1, z1), (r1 - 0.002, z1), (r0 - 0.002, z0)], shade_mat('khadi pleat', '#ece3cf'), 96, ribs=40, rib_amp=0.03, rib_from=0)
+        lathe(B, [(r0, z0), (r1, z1), (r1 - 0.002, z1), (r0 - 0.002, z0)], shade_mat('handloom drum', '#ece3cf'), 96)   # r6: plain tapered drum (max-2: pleat only on the B3 pair)
         lathe(B, [(0, z0 + 0.004), (r0 - 0.004, z0 + 0.004), (r0 - 0.004, z0 + 0.006), (0, z0 + 0.006)], shade_mat('diffuser linen', '#efe6d2'), 48)
     elif kind == 'indigo khadi drum':                         # Bedroom 3 desk: indigo-glazed ceramic baluster, khadi drum
         prof = [(0, 0), (0.065, 0), (0.07, 0.012), (0.09, 0.07), (0.095, 0.13), (0.075, 0.2), (0.04, 0.26), (0.03, 0.3), (0.036, 0.32), (0, 0.32)]
@@ -2739,6 +2740,7 @@ def apply():
     _safe(lambda: swap_lamp('Master Bedroom – Bedside lamp W', 'Master Bedroom olive bottle lamp W', 'olive bottle', 'Master Bedroom – Bedside lamp W light', 0.88))
     _safe(lambda: swap_lamp('Bedroom 3 – Table lamp #146', 'Bedroom 3 indigo ceramic desk lamp', 'indigo khadi drum', 'Lamp 31', 0.9))
     _safe(lambda: swap_lamp('Bedroom 1 – Table lamp #83', 'Bedroom 1 teak lamp with khadi pleat', 'teak khadi pleat', 'Lamp 16'))   # gourd lamps: dining pair only
+    _safe(lambda: cut_item('Living – Pouf #24', 'teal ribbed pumpkin pouf'))   # r6 max-2: pumpkin pouf 3x -> mustard living + family #134 (owned)
     _safe(lambda: swap_deck_table())
     _safe(lambda: swap_lantern('Deck & Terrace Garden – Lantern #164', 'Deck diya cluster on brass thali', 'diya'))
     _safe(lambda: swap_lantern('Deck & Terrace Garden – Lantern #165', 'Deck brass hurricane lamp', 'hurricane'))
