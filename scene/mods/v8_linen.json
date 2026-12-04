@@ -56,6 +56,14 @@
   {
    "name": "Door Passage & Linen \u2013 Bed 2 lining",
    "change": "material slot 'Door teak' -> 'v8_linen old teak (object)' (object link)"
+  },
+  {
+   "name": "Bathroom 2 \u2013 downlight 1 spot",
+   "change": "light linking: excludes the v8_linen unit (light leaked through the wall/ceiling seam)"
+  },
+  {
+   "name": "Bathroom 2 \u2013 wall washer",
+   "change": "light linking: excludes the v8_linen unit (light leaked through the wall/ceiling seam)"
   }
  ],
  "created": [
@@ -79,7 +87,11 @@
   "v8_linen shelf LED 0-1",
   "v8_linen shelf LED 2-0",
   "v8_linen shelf LED 2-1",
-  "v8_linen shelf decor"
+  "v8_linen shelf decor",
+  "v8_linen shelf fill 1-0",
+  "v8_linen shelf fill 1-1",
+  "v8_linen shelf fill 3-0",
+  "v8_linen shelf fill 3-1"
  ],
  "warnings": [
   "ladder lean limited by 'Passage & Linen \u2013 Rug #88_body'",
@@ -117,11 +129,11 @@
   "intersections": [],
   "floating": [],
   "supports": {
-   "v8_linen carcass": 92,
-   "v8_linen folded linens": 18,
+   "v8_linen carcass": 96,
+   "v8_linen folded linens": 20,
    "v8_linen books": 6,
    "Floor Passage & Linen": 6
   },
-  "placed_items": 122
+  "placed_items": 128
  }
 }
