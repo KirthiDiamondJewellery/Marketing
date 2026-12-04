@@ -411,11 +411,11 @@ def antique_brass():
     nz.inputs['Detail'].default_value = 2.0; nz.inputs['Roughness'].default_value = 0.4
     L.new(tc.outputs['Object'], nz.inputs['Vector'])
     ramp = N.new('ShaderNodeValToRGB'); ramp.location = (-560, 200); e = ramp.color_ramp.elements
-    e[0].position = 0.30; e[0].color = (0.268, 0.160, 0.048, 1)      # #8e6f3e  slightly darker / browner
-    e[1].position = 0.70; e[1].color = (0.330, 0.200, 0.062, 1)      # #9c7b46  satin brass
+    e[0].position = 0.30; e[0].color = (0.455, 0.286, 0.106, 1)      # #b5925b  (the integration 'brass unify' target is
+    e[1].position = 0.70; e[1].color = (0.503, 0.316, 0.118, 1)      # #bb985f   #b8955e, metallic 1, roughness 0.38)
     L.new(nz.outputs['Fac'], ramp.inputs['Fac']); L.new(ramp.outputs['Color'], p.inputs['Base Color'])
     rr = N.new('ShaderNodeMapRange'); rr.location = (-560, -150)
-    rr.inputs['To Min'].default_value = 0.32; rr.inputs['To Max'].default_value = 0.48
+    rr.inputs['To Min'].default_value = 0.35; rr.inputs['To Max'].default_value = 0.41
     L.new(nz.outputs['Fac'], rr.inputs['Value']); L.new(rr.outputs['Result'], p.inputs['Roughness'])
     return m
 
@@ -550,17 +550,20 @@ def fix_lamps(log=print, report=None):
             o = bpy.data.objects.get(n)
             if o is not None: o.hide_render = True; rep['removed'].append(n + ' (hidden)')
         R, H, z0 = 0.21, 0.23, dhi.z - 0.005
-        prof = [(R, 0.0), (R, -H)]
+        prof = [(R, -0.003), (R, -(H - 0.003))]           # pleats stop 3 mm inside both rings
         drum = _lathe(dname, prof, _linen_mat(), segs=144); drum.modifiers.clear()
         for v in drum.data.vertices:
             a = math.atan2(v.co.y, v.co.x); k = 1 + 0.025 * math.cos(40 * a); v.co.x *= k; v.co.y *= k
         sol = drum.modifiers.new('thickness', 'SOLIDIFY'); sol.thickness = 0.002
         drum.location = Vector((dc.x, dc.y, z0))
-        ringp = [(R + 0.004, 0.002), (R + 0.006, -0.004), (R + 0.004, -0.010), (R - 0.004, -0.010), (R - 0.004, 0.002)]
+        ringp = [(R + 0.009, 0.0), (R + 0.010, -0.0045), (R + 0.009, -0.009), (R - 0.005, -0.009), (R - 0.005, 0.0)]   # 9 mm band wraps the pleat ends
         top = _lathe(PREFIX + 'Bedroom 2 – drum top ring', ringp, brass, segs=96); top.location = drum.location
-        bot = _lathe(PREFIX + 'Bedroom 2 – drum bottom ring', ringp, brass, segs=96); bot.location = drum.location - Vector((0, 0, H - 0.008))
-        disc = _lathe(PREFIX + 'Bedroom 2 – drum opal disc', [(R - 0.006, 0.0), (R * 0.6, -0.006), (0.0, -0.008)], _opal_mat(), segs=96)
-        disc.modifiers.clear(); disc.location = drum.location - Vector((0, 0, H - 0.030)); disc.visible_shadow = False
+        bot = _lathe(PREFIX + 'Bedroom 2 – drum bottom ring', ringp, brass, segs=96); bot.location = drum.location - Vector((0, 0, H - 0.009))
+        dm = bpy.data.materials.get(PREFIX + 'drum diffuser') or _opal_mat().copy(); dm.name = PREFIX + 'drum diffuser'; dm[TAG] = 'created'
+        for n in dm.node_tree.nodes:
+            if n.type == 'BSDF_PRINCIPLED': n.inputs['Base Color'].default_value = (0.896, 0.776, 0.578, 1)   # #f3e4c8 warm
+        disc = _lathe(PREFIX + 'Bedroom 2 – drum opal disc', [(R - 0.006, 0.0), (R * 0.6, -0.004), (0.0, -0.005)], dm, segs=96)
+        disc.modifiers.clear(); disc.location = drum.location - Vector((0, 0, H - 0.018)); disc.visible_shadow = False
         coll = dome.users_collection[0] if dome.users_collection else bpy.context.scene.collection
         for o in (drum, top, bot, disc): coll.objects.link(o); rep['created'].append(o.name)
         li = bpy.data.objects.get('Bedroom 2 – Light')
@@ -614,9 +617,9 @@ def _amber_glass_mat():
     if m: return m
     m = bpy.data.materials.new(PREFIX + 'amber frosted glass'); m.use_nodes = True; m[TAG] = 'created'
     p = next(n for n in m.node_tree.nodes if n.type == 'BSDF_PRINCIPLED')
-    p.inputs['Base Color'].default_value = (0.60, 0.27, 0.06, 1); p.inputs['Roughness'].default_value = 0.42   # deep amber: must
-    if 'Transmission Weight' in p.inputs: p.inputs['Transmission Weight'].default_value = 0.2               # still read amber
-    p.inputs['Emission Color'].default_value = (1.0, 0.28, 0.04, 1); p.inputs['Emission Strength'].default_value = 0.7  # at 3000 K WB
+    p.inputs['Base Color'].default_value = (0.686, 0.376, 0.117, 1); p.inputs['Roughness'].default_value = 0.45   # amber tint #d8a560
+    if 'Transmission Weight' in p.inputs: p.inputs['Transmission Weight'].default_value = 0.5                    # even glow ~#f0cf98
+    p.inputs['Emission Color'].default_value = (1.0, 0.45, 0.12, 1); p.inputs['Emission Strength'].default_value = 1.0
     return m
 
 
