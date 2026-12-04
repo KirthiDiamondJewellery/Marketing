@@ -279,40 +279,47 @@ def mural(out):
     paper(painterly(im)).save(out, optimize=True); print('mural', out, im.size)
 
 
-def rug(out, w_m=2.0, d_m=1.45, px=420):
+def rug(out, w_m=2.5, d_m=2.0, px=420):
+    """flat-weave cotton dhurrie: cream ground, sage and ochre bands toward the ends, small ochre/sage buti grid in the field"""
     rnd = random.Random(5); W, H = int(w_m * px * SS), int(d_m * px * SS)
-    im = Image.new('RGB', (W, H), (238, 230, 214)); d = ImageDraw.Draw(im, 'RGBA'); s = px * SS
-    taupe, blush, sage, line = (176, 152, 128), (214, 170, 160), (170, 178, 150), (150, 128, 108)
-    b = int(0.13 * s); d.rectangle([b, b, W - b, H - b], outline=taupe + (255,), width=int(0.006 * s))
-    b2 = int(0.05 * s); d.rectangle([b2, b2, W - b2, H - b2], outline=taupe + (200,), width=int(0.004 * s))
-    for k in range(int((w_m + d_m) * 2 / 0.09)):     # border vine
-        t = k * 0.09; per = 2 * (w_m + d_m) - 4 * 0.09
-        t = t % per
-        for (x, y) in ():
-            pass
-    def flower(x, y, r, c):
-        for p in range(5):
-            a = p * 2 * math.pi / 5 + rnd.uniform(0, 0.3); d.ellipse([x + r * math.cos(a) - r * 0.6, y + r * math.sin(a) - r * 0.6, x + r * math.cos(a) + r * 0.6, y + r * math.sin(a) + r * 0.6], fill=c + (200,))
-        d.ellipse([x - r * 0.35, y - r * 0.35, x + r * 0.35, y + r * 0.35], fill=(200, 160, 90, 220))
-    # border band flowers
-    bm = int(0.09 * s)
-    for x in range(int(0.12 * s), W - int(0.1 * s), int(0.11 * s)):
-        for y in (bm, H - bm): flower(x, y, 0.018 * s, blush if (x // int(0.11 * s)) % 2 else taupe)
-    for y in range(int(0.12 * s), H - int(0.1 * s), int(0.11 * s)):
-        for x in (bm, W - bm): flower(x, y, 0.018 * s, blush if (y // int(0.11 * s)) % 2 else taupe)
-    # field: scattered vines with small flowers, light and calm
-    for k in range(70):
-        x, y = rnd.uniform(0.2, w_m - 0.2) * s, rnd.uniform(0.2, d_m - 0.2) * s; a = rnd.uniform(0, 6.28); L = rnd.uniform(0.06, 0.12) * s
-        pts = [(x + L * t * math.cos(a) + 0.02 * s * math.sin(t * 5), y + L * t * math.sin(a) + 0.02 * s * math.cos(t * 4)) for t in np.linspace(-1, 1, 12)]
-        d.line(pts, fill=line + (150,), width=int(0.003 * s))
-        for j in (2, 6, 10):
-            px_, py_ = pts[j]; d.ellipse([px_ - 0.012 * s, py_ - 0.006 * s, px_ + 0.012 * s, py_ + 0.006 * s], fill=sage + (190,))
-        flower(*pts[-1], 0.014 * s, blush if k % 3 else taupe)
-    im = im.filter(ImageFilter.GaussianBlur(1.2 * SS)).resize((W // SS, H // SS), Image.LANCZOS)
-    a = np.asarray(im).astype(np.float32); rng = np.random.default_rng(1); a *= (1 + 0.05 * rng.normal(0, 1, a.shape[:2]))[..., None]
-    Image.fromarray(np.clip(a, 0, 255).astype(np.uint8)).save(out, optimize=True); print('rug', out, im.size)
+    im = Image.new('RGB', (W, H), (236, 229, 212)); d = ImageDraw.Draw(im, 'RGBA'); s = px * SS
+    sage, sage2, ochre, ink = (163, 179, 155), (128, 146, 120), (201, 162, 74), (120, 112, 96)
+    for side in (0, 1):                      # stripe bands near both ends (warp runs along x)
+        for (x0, wdt, col) in ((0.05, 0.10, sage), (0.17, 0.025, ochre), (0.215, 0.012, sage2), (0.245, 0.025, ochre), (0.29, 0.06, sage)):
+            a0 = x0 * s if side == 0 else W - (x0 + wdt) * s
+            d.rectangle([a0, 0, a0 + wdt * s, H], fill=col + (255,))
+    for k in range(int((w_m - 0.8) / 0.16)):                 # buti grid
+        for j in range(int((d_m - 0.2) / 0.16)):
+            x = (0.40 + k * 0.16 + (0.08 if j % 2 else 0)) * s; y = (0.12 + j * 0.16) * s
+            if x > W - 0.40 * s: continue
+            col = ochre if (k + j) % 2 else sage2; r = 0.014 * s
+            for p in range(4):
+                a = p * math.pi / 2; d.ellipse([x + r * math.cos(a) - r * 0.55, y + r * math.sin(a) - r * 0.55, x + r * math.cos(a) + r * 0.55, y + r * math.sin(a) + r * 0.55], fill=col + (230,))
+            d.ellipse([x - r * 0.3, y - r * 0.3, x + r * 0.3, y + r * 0.3], fill=ink + (200,))
+    a = np.asarray(im).astype(np.float32); rng = np.random.default_rng(1)
+    weft = (np.sin(np.arange(H) * 2 * np.pi / (0.004 * s)) * 0.04)[:, None]      # flat-weave weft ribs
+    a *= (1 + weft + 0.05 * rng.normal(0, 1, a.shape[:2]))[..., None]
+    im = Image.fromarray(np.clip(a, 0, 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(0.8 * SS)).resize((W // SS, H // SS), Image.LANCZOS)
+    im.save(out, optimize=True); print('rug', out, im.size)
+
+
+def blockprint(out, n=512):
+    """indigo hand-block print tile (one repeat = 0.12 m): ochre buti with small sage-white dots on indigo"""
+    rnd = random.Random(2); im = Image.new('RGB', (n * SS, n * SS), (47, 64, 104)); d = ImageDraw.Draw(im, 'RGBA'); s = n * SS
+    for (cx, cy) in ((0.25, 0.25), (0.75, 0.75)):
+        x, y = cx * s, cy * s; r = 0.09 * s
+        for p in range(6):
+            a = p * math.pi / 3 + rnd.uniform(-0.05, 0.05)
+            d.ellipse([x + r * math.cos(a) - r * 0.5, y + r * math.sin(a) - r * 0.5, x + r * math.cos(a) + r * 0.5, y + r * math.sin(a) + r * 0.5], fill=(201, 162, 74, 235))
+        d.ellipse([x - r * 0.45, y - r * 0.45, x + r * 0.45, y + r * 0.45], fill=(47, 64, 104, 255)); d.ellipse([x - r * 0.2, y - r * 0.2, x + r * 0.2, y + r * 0.2], fill=(201, 162, 74, 255))
+    for (cx, cy) in ((0.75, 0.25), (0.25, 0.75)):
+        for p in range(4):
+            a = p * math.pi / 2 + math.pi / 4; x, y = cx * s + 0.04 * s * math.cos(a), cy * s + 0.04 * s * math.sin(a)
+            d.ellipse([x - 0.012 * s, y - 0.012 * s, x + 0.012 * s, y + 0.012 * s], fill=(226, 222, 204, 220))
+    a = np.asarray(im).astype(np.float32); rng = np.random.default_rng(4); a *= (1 + 0.06 * rng.normal(0, 1, a.shape[:2]))[..., None]
+    Image.fromarray(np.clip(a, 0, 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(1.2)).resize((n, n), Image.LANCZOS).save(out, optimize=True); print('blockprint', out)
 
 
 if __name__ == '__main__':
     od = sys.argv[1] if len(sys.argv) > 1 else os.path.dirname(os.path.abspath(__file__))
-    rug(os.path.join(od, 'v8_nursery_rug.png'), 2.50, 2.0)
+    rug(os.path.join(od, 'v8_nursery_rug.png'), 2.50, 2.0); blockprint(os.path.join(od, 'v8_nursery_blockprint.png'))

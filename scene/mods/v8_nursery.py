@@ -1,26 +1,25 @@
-"""v8 package 'nursery': Bedroom 1 (x -7.869..-3.569, y -0.283..3.067) becomes a baby room following the client references
-references/client/nursery-ref.jpg (+ nursery-daybed-ref.jpg), adapted to the room's real walls, balcony door and doors.
+"""v8 package 'nursery': Bedroom 1 (x -7.869..-3.569, y -0.283..3.067) becomes a baby boy's room after the client references
+(references/client/nursery-ref.jpg, nursery-daybed-ref.jpg) and the approved 'Indian jungle walk' mural artwork
+(references/nursery-mural/jungle_walk_2880x1440.png), adapted to the room's real walls, balcony door and doors.
 
     import v8_nursery; v8_nursery.apply()              # on the open blend (idempotent)
     python3 v8_nursery.py in.blend out.blend            # CLI; also writes v8_nursery.json next to this file
 
-Removed: adult bed, both nightstands (+ lamps and their point lights), desk, desk lamp (+ light), desk chair, cane armchair, floor
-plant, old rug, the wardrobe (it becomes the sage built-in joinery) and the cane ceiling pendant (+ its light; the chandelier replaces it).
-Built (every object named 'v8_nursery ...', all in the collection 'v8_nursery objects'):
-  - herringbone oak floor (0.09 x 0.45 m planks, 4 mm) over the room floor;
-  - hand-painted garden mural (palms, fruit trees, deer, flamingos, blossoms in sage / blush / ochre on cream; texture
-    v8_nursery_mural.png from v8_nursery_tex.py) on every wall that is not joinery, above a sage panelled wainscot (dado cap at
-    0.965 m, picture-frame mouldings). Both run in one continuous band round the corners (u = distance along the wall chain) and stop
-    only at the door / balcony-door openings (audit #12); a deep gilded-ochre crown moulding runs round the whole room, joinery included;
-  - floor-to-ceiling sage joinery on the east wall: drawers, two tall panelled cupboards and a central arched open niche with three
-    LED-lit shelves (teddy, trailing plant, basket, bunny), antique-brass knobs;
-  - natural oak crib with arched slatted sides and an under-drawer, on the north wall;
-  - cream slipcovered glider armchair + matching ottoman + blush lumbar cushion, blush drum side table, sage pleated brass wall sconce;
-  - low walnut daybed (slim legs, cream linen mattress, long bolster, oatmeal knit cushion) along the south wall;
-  - cream painted 5-arm chandelier with small pleated shades (2700 K point lights);
-  - sage linen drapes on a second antique-brass rod in front of the existing sheers;
-  - large cream floral rug with fringed ends (texture v8_nursery_rug.png).
-Clearances: >= 0.8 m in front of the joinery, Bathroom 1 door zone (x -7.84..-7.07, y 2.2..3.07) empty, bedroom door swing empty.
+Removed: adult bed, nightstands (+ lamps and their point lights), desk, desk lamp (+ light), desk chair, cane armchair, floor plant,
+old rug, the wardrobe (it becomes the sage built-in joinery) and the cane ceiling pendant (+ its light; the chandelier replaces it).
+Built (every object named 'v8_nursery ...', collection 'v8_nursery objects'):
+  - herringbone oak floor over the room floor;
+  - jungle-walk mural (v8_nursery_mural.png, composed by v8_nursery_mural_compose.py; u = wall-chain metres, z 0.90..2.90) above a
+    sage panelled wainscot (ogee cap 0.965 m, base rail with shadow gap, picture-frame mouldings), continuous round the corners,
+    stopping at the openings; teak architrave round the passage door; matte ochre stepped-cove crown round the whole room;
+  - floor-to-ceiling sage joinery (east wall) with drawers, panelled cupboards, arched LED-washed niche, antique-brass mushroom knobs;
+  - oak crib (south wall) with arched slatted sides, under-drawer, fitted sheet and a sage muslin over the end rail;
+  - cream slipcovered glider angled to the crib + ottoman on the rug, indigo/ochre block-print lumbar, dusty-blue drum table with an
+    antique teak pitara, sage pleated antique-brass sconce;
+  - walnut platform daybed alone on the north wall (oatmeal linen, bolster, chunky-knit ochre cushion, sage throw);
+  - cream 5-arm chandelier with linen shades and glass drops; sage linen drapes on a 25 mm antique-brass rod under the crown;
+  - sage / ochre cotton dhurrie rug (2.5 x 2.0 m); soft window fill + 2700 K ceiling bounce (camera-invisible area lights).
+Clearances: >= 0.8 m in front of the joinery, Bathroom 1 door zone empty, passage door swing empty, >= 0.9 m walkways.
 Objects are found by name and skipped if missing."""
 import bpy, bmesh, math, os, sys, json, random
 from mathutils import Vector, Matrix
@@ -665,7 +664,7 @@ def make_joinery():
         try: lo.visible_camera = False; lo.visible_glossy = False
         except Exception: pass
         LOG['created'].append(lo.name)
-    make_basket('Niche basket', R, (-3.84, yc, 0.90), 0.40, 0.30, 0.21, '#b08b58', handles=True, fill=[('toy', '#efe6d6'), ('roll', '#d8a99a')])
+    make_basket('Niche basket', R, (-3.84, yc, 0.90), 0.40, 0.30, 0.21, '#b08b58', handles=True, fill=[('toy', '#efe6d6'), ('roll', '#c9a24a')])
     t = new_root('Niche teddy'); t.parent = R; place(t, (-3.86, yc, 1.31), -math.pi / 2); make_bear(t, (0, 0, 0), 1.1, '#c9a27c')
     pot = mat('pot cream', '#e9e0d0', rough=0.5)
     cyl('Niche plant pot', 0.075, 0.13, (-3.82, yc + 0.18, 1.71 + 0.065), pot, R, r_top=0.085, segs=32, bevel=0.006)
@@ -677,9 +676,26 @@ def make_joinery():
         tube(f'Niche plant stem {k}', pts, 0.0025, leafm, R, m=5)
         for j, p in enumerate(pts[1:]):
             sphere(f'Niche plant leaf {k}.{j}', 0.026, (p.x, p.y + rnd.uniform(-0.015, 0.015), p.z), leafm, R, scale=(1, 0.35, 0.8), segs=10)
-    b2 = new_root('Niche bunny'); b2.parent = R; place(b2, (-3.86, yc - 0.15, 2.11), -math.pi / 2); make_bunny(b2, (0, 0, 0), 1.0, '#efe6d6')
-    for k, (c, h) in enumerate((('#a9b796', 0.21), ('#d8a99a', 0.19), ('#e8dfcf', 0.23))):
+    b2 = new_root('Niche wooden elephant'); b2.parent = R; place(b2, (-3.86, yc - 0.13, 2.11), -math.pi / 2); make_wood_elephant(b2)
+    for k, (c, h) in enumerate((('#a9b796', 0.21), ('#8fa3b0', 0.19), ('#e8dfcf', 0.23))):
         box(f'Niche book {k}', (0.16 + 0.01 * k, 0.024, h), (-3.83, yc + 0.12 + k * 0.028, 2.11 + h / 2), mat('book ' + c, c, rough=0.7), R, bevel=0.002)
+    return R
+
+
+def make_wood_elephant(R, s=1.0):
+    """small turned-and-carved oak elephant on four wheels (pull toy), ~0.17 m long, facing -Y"""
+    T = oak(); dark = mat('toy eye', '#2b2420', rough=0.4)
+    box('Toy elephant base', (0.07 * s, 0.15 * s, 0.012 * s), (0, 0, 0.02 * s), T, R, bevel=0.003)
+    for sx in (-1, 1):
+        for sy in (-1, 1): cyl(f'Toy elephant wheel {sx:+d}{sy:+d}', 0.016 * s, 0.008 * s, (sx * 0.04 * s, sy * 0.05 * s, 0.016 * s), T, R, axis='X', segs=20, bevel=0.002)
+    sphere('Toy elephant body', 0.05 * s, (0, 0.01 * s, 0.085 * s), T, R, scale=(0.8, 1.25, 0.95), segs=24)
+    for sx in (-1, 1): cyl(f'Toy elephant leg {sx:+d}', 0.013 * s, 0.05 * s, (sx * 0.022 * s, -0.025 * s, 0.045 * s), T, R, segs=16)
+    for sx in (-1, 1): cyl(f'Toy elephant hind leg {sx:+d}', 0.013 * s, 0.05 * s, (sx * 0.022 * s, 0.045 * s, 0.045 * s), T, R, segs=16)
+    sphere('Toy elephant head', 0.036 * s, (0, -0.06 * s, 0.115 * s), T, R, segs=24)
+    for sx in (-1, 1):
+        sphere(f'Toy elephant ear {sx:+d}', 0.03 * s, (sx * 0.035 * s, -0.05 * s, 0.118 * s), T, R, scale=(0.25, 0.8, 1.0), segs=16)
+        sphere(f'Toy elephant eye {sx:+d}', 0.004 * s, (sx * 0.02 * s, -0.087 * s, 0.128 * s), dark, R, segs=8)
+    tube('Toy elephant trunk', [(0, -0.088 * s, 0.11 * s), (0, -0.105 * s, 0.085 * s), (0, -0.108 * s, 0.06 * s), (0, -0.098 * s, 0.045 * s)], 0.009 * s, T, R, m=10)
     return R
 
 
@@ -719,7 +735,7 @@ def make_crib(loc, yaw):
     sheet = mat('crib fitted sheet', '#f5f1e9', rough=0.85, sheen=0.4, bump=(250, 0.12))
     box('Crib mattress', (W - ps - 0.03, D - ps - 0.03, 0.13), (0, 0, 0.355 + 0.065), sheet, R, bevel=0.035, segs=4)
     # folded muslin draped over the end top rail (inverted U section, extruded along y with a slight wave)
-    muslin = mat('muslin blush', '#e7c7bd', rough=0.9, sheen=0.5, bump=(300, 0.2))
+    muslin = mat('muslin sage', '#bcc6b0', rough=0.9, sheen=0.5, bump=(300, 0.2))
     xr = (W - ps) / 2; sec = [(xr - 0.032, 0.70), (xr - 0.030, 0.86), (xr - 0.028, 0.925)] + \
         [(xr + 0.034 * math.cos(a), 0.93 + 0.034 * math.sin(a)) for a in [math.pi - math.pi * i / 10 for i in range(11)]] + [(xr + 0.036, 0.88), (xr + 0.045, 0.74), (xr + 0.05, 0.64)]
     bm = bmesh.new(); rows = []
@@ -742,8 +758,9 @@ def make_glider(loc, yaw):
     for sx in (-1, 1):
         box(f'Glider arm {sx:+d}', (0.13, D - 0.06, 0.28), (sx * (W / 2 - 0.075), -0.01, 0.46), Lm, R, bevel=0.05, segs=4)
         cyl(f'Glider arm roll {sx:+d}', 0.068, D - 0.08, (sx * (W / 2 - 0.06), -0.02, 0.62), Lm, R, axis='Y', segs=32, bevel=0.03)
-    blush = mat('linen blush', '#e2b3ae', rough=0.85, sheen=0.5, bump=(300, 0.15)); pip = mat('piping rose', '#9c6262', rough=0.7)
-    o, p = pillow('Glider lumbar', 0.50, 0.30, 0.13, blush, R, crease=0.35, piping=pip)
+    bp = img_mat('indigo block print', image(os.path.join(HERE, 'v8_nursery_blockprint.png'), 'v8_nursery_blockprint.png'), rough=0.85, uv=False, scale=8.3, sheen=0.4)
+    pip = mat('piping ochre', '#c9a24a', rough=0.7)
+    o, p = pillow('Glider lumbar', 0.50, 0.30, 0.13, bp, R, crease=0.35, piping=pip)
     M = Matrix.Translation((0, 0.155, 0.635)) @ Matrix.Rotation(math.radians(-14), 4, 'X')
     o.matrix_basis = M; p.matrix_basis = M
     return R
@@ -777,7 +794,7 @@ def make_pitara(parent, loc, yaw):
 
 
 def make_drum_table(loc):
-    R = new_root('Blush drum table', loc); m = mat('blush lacquer', '#dcaea6', rough=0.35)
+    R = new_root('Dusty blue drum table', loc); m = mat('dusty blue lacquer', '#8fa3b0', rough=0.35)
     cyl('Drum body', 0.19, 0.48, (0, 0, 0.24), m, R, segs=64, bevel=0.01)
     cyl('Drum top', 0.192, 0.02, (0, 0, 0.49), m, R, segs=64, bevel=0.008)
     make_pitara(R, (0.0, 0.0, 0.50), math.radians(-30))
@@ -818,6 +835,16 @@ def make_daybed(loc, yaw):
         nt.links.new(v.outputs['Distance'], b.inputs['Height']); nt.links.new(b.outputs['Normal'], p.inputs['Normal'])
         ramp = nt.nodes.new('ShaderNodeValToRGB'); ramp.color_ramp.elements[0].color = (*srgb('#8f6a3a'), 1); ramp.color_ramp.elements[1].color = (*srgb('#d2aa6c'), 1)
         nt.links.new(v.outputs['Distance'], ramp.inputs['Fac']); nt.links.new(ramp.outputs['Color'], p.inputs['Base Color'])
+    thr = mat('throw sage linen', '#a3b39b', rough=0.95, sheen=0.5, bump=(380, 0.3))
+    xe = W / 2 - 0.03; top = 0.42; sec = [(xe - 0.42, top + 0.004), (xe - 0.10, top + 0.006), (xe - 0.03, top - 0.004)] + \
+        [(xe - 0.03 + 0.03 * math.sin(a), top - 0.004 - 0.03 * (1 - math.cos(a))) for a in [math.pi / 2 * i / 6 for i in range(1, 7)]] + [(xe + 0.004, top - 0.09), (xe + 0.010, top - 0.125)]
+    bm = bmesh.new(); rows = []
+    for j in range(13):
+        y = -D / 2 + 0.06 + (D - 0.22) * j / 12; wob = 0.006 * math.sin(j * 1.3)
+        rows.append([bm.verts.new((x + (wob if x > xe - 0.02 else 0), y, z + (0.004 * math.sin(j * 2.1) if x < xe - 0.05 else 0))) for x, z in sec])
+    for a_, b_ in zip(rows, rows[1:]):
+        for i in range(len(sec) - 1): bm.faces.new((a_[i], a_[i + 1], b_[i + 1], b_[i]))
+    o = obj_from_bm('Daybed sage throw', bm, thr, R); solidify_apply(o, 0.008, 1.0)
     o, _ = pillow('Daybed knit cushion', 0.45, 0.45, 0.16, knit, R, crease=0.15, sag=0.035)
     o.matrix_basis = Matrix.Translation((-W / 2 + 0.40, D / 2 - 0.27, 0.42 + 0.215)) @ Matrix.Rotation(math.radians(6), 4, 'Y') @ Matrix.Rotation(math.radians(-16), 4, 'X')
     return R
@@ -890,10 +917,10 @@ def cbez3(p0, p1, p2, p3, n):
 
 
 def make_rug(c, w=2.64, d=2.0):
-    R = new_root('Floral rug', (c[0], c[1], FZ))
+    R = new_root('Dhurrie rug', (c[0], c[1], FZ))
     swap = os.path.join(HERE, 'v8_nursery_rug.png')
     im = image(swap, 'v8_nursery_rug.png')
-    m = img_mat('floral rug', im, rough=0.95, uv=True, sheen=0.4, bump=0.15)
+    m = img_mat('dhurrie rug', im, rough=0.95, uv=True, sheen=0.4, bump=0.15)
     bm = bmesh.new(); bmesh.ops.create_cube(bm, size=1.0); bmesh.ops.scale(bm, vec=(w, d, 0.008), verts=bm.verts)
     bmesh.ops.bevel(bm, geom=list(bm.edges), offset=0.003, segments=2, affect='EDGES', clamp_overlap=True)
     bmesh.ops.translate(bm, vec=(0, 0, 0.004), verts=bm.verts); uvl = bm.loops.layers.uv.verify()

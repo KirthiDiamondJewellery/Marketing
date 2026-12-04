@@ -50,7 +50,7 @@ for k, v in res.items(): print(k, json.dumps(v))
 def box_clear(name, lo, hi):
     hits = []
     for k, objs in list(R.items()) + list(others.items()):
-        if k in ('Wall treatment', 'Sage drapes', 'Chandelier', 'Herringbone floor', 'Floral rug', 'Fill lights') or k.startswith('Bedroom 1 – Curtains') or k == 'Openings': continue
+        if k in ('Wall treatment', 'Sage drapes', 'Chandelier', 'Herringbone floor', 'Dhurrie rug', 'Fill lights') or k.startswith('Bedroom 1 – Curtains') or k == 'Openings': continue
         for o in objs:
             a, b = bb([o])
             if a.x < hi[0] and b.x > lo[0] and a.y < hi[1] and b.y > lo[1] and a.z < 1.8 and b.z > 0.02: hits.append((k, o.name)); break
