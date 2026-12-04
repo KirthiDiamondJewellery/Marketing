@@ -24,11 +24,31 @@ VIEWS = {   # (camera, look-at, lens mm, shift_y): level cameras (straight verti
     'joinery':        ((-7.35, 2.62, 1.50), (-3.8, 2.55), 24, 0.12),
     'glider_corner':  ((-4.95, 2.95, 1.50), (-6.60, 0.20), 24, -0.21),
     'daybed':         ((-4.55, 0.75, 1.45), (-5.90, 2.60), 24, -0.14),
+    'window_wall':    ((-4.60, 1.60, 1.50), (-7.87, 1.45), 24, -0.06),
+    'plan_check':     ((-5.72, 1.39, 2.55), None, 0, 0),
     'from_bath_door': ((-7.35, 2.80, 1.50), (-4.6, 0.6), 24, 0.06),
 }
 os.makedirs(out, exist_ok=True)
 for k, (loc, tgt, lens, sh) in VIEWS.items():
     if want and k not in want: continue
-    cam.location = loc; cam.rotation_euler = (math.pi / 2, 0, math.atan2(tgt[1] - loc[1], tgt[0] - loc[0]) - math.pi / 2)
-    cam.data.lens = lens; cam.data.shift_y = sh; cam.data.sensor_fit = 'HORIZONTAL'
+    if tgt is None:      # orthographic plan from just under the ceiling (chandelier hidden for this view)
+        cam.data.type = 'ORTHO'; cam.data.ortho_scale = 4.7; cam.location = loc; cam.rotation_euler = (0, 0, 0); cam.data.shift_y = 0
+        hid = [o for o in bpy.data.objects if o.name.startswith('v8_nursery Chandelier') or o.name.startswith('v8_nursery Fill')]
+        for o in hid: o.hide_render = True
+    else:
+        cam.data.type = 'PERSP'
+        cam.location = loc; cam.rotation_euler = (math.pi / 2, 0, math.atan2(tgt[1] - loc[1], tgt[0] - loc[0]) - math.pi / 2)
+        cam.data.lens = lens; cam.data.shift_y = sh; cam.data.sensor_fit = 'HORIZONTAL'
+        for o in bpy.data.objects:
+            if o.name.startswith('v8_nursery Chandelier') or o.name.startswith('v8_nursery Fill'): o.hide_render = False
     sc.render.filepath = os.path.join(out, f'nursery_{k}.jpg'); bpy.ops.render.render(write_still=True); print('WROTE', sc.render.filepath, flush=True)
+    if tgt is None:      # annotate the plan: clear path from the daybed's west end to the balcony opening
+        from PIL import Image, ImageDraw
+        im = Image.open(sc.render.filepath); d = ImageDraw.Draw(im); W_, H_ = im.size; ppm = W_ / cam.data.ortho_scale
+        def px(x, y): return (W_ / 2 + (x - loc[0]) * ppm, H_ / 2 - (y - loc[1]) * ppm)
+        db = [o for o in bpy.data.objects if o.name == 'v8_nursery Daybed rim']
+        xw = min((o.matrix_world @ Vector(c)).x for o in db for c in o.bound_box) if db else -6.82
+        a_, b_ = px(xw, 2.30), px(-7.869, 2.30)
+        d.line([a_, b_], fill=(200, 30, 30), width=3); d.line([(a_[0], a_[1] - 10), (a_[0], a_[1] + 10)], fill=(200, 30, 30), width=3); d.line([(b_[0], b_[1] - 10), (b_[0], b_[1] + 10)], fill=(200, 30, 30), width=3)
+        d.text(((a_[0] + b_[0]) / 2 - 60, a_[1] + 8), f'{xw + 7.869:.2f} m clear to balcony', fill=(200, 30, 30))
+        im.save(sc.render.filepath, quality=92)

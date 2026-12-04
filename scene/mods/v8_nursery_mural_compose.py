@@ -72,12 +72,12 @@ def main(src, out):
         al = np.ones(w, np.float32); fl, fr = int(feather[0] * PX), int(feather[1] * PX)
         if fl: al[-fl:] = np.minimum(al[-fl:], np.linspace(1, 0, fl) ** 1.5)     # viewer-left edge
         if fr: al[:fr] = np.minimum(al[:fr], np.linspace(0, 1, fr) ** 1.5)       # viewer-right edge
-        vt = np.ones(h, np.float32); ft = int(0.12 * PX); vt[:ft] = np.linspace(0, 1, ft)
+        vt = np.ones(h, np.float32)                                     # hard edges: the top runs under the crown
         A = (vt[:, None] * al[None, :])[..., None]
         xa, xb = max(0, cx0), min(W, cx0 + w); ya, yb = max(0, ry), min(H, ry + h)
         canvas[ya:yb, xa:xb] = canvas[ya:yb, xa:xb] * (1 - A[ya - ry:yb - ry, xa - cx0:xb - cx0]) + arr[ya - ry:yb - ry, xa - cx0:xb - cx0] * A[ya - ry:yb - ry, xa - cx0:xb - cx0]
     # north / hero wall: banyan .. bamboo; viewer-left edge on the bath-door jamb (u 2.92), right end runs into the joinery
-    paste(520, 2880, 2.90 + 13 / SRC_PPM + 0.0, feather=(0.10, 0.0))
+    paste(520, 2880, 2.92, feather=(0.0, 0.0))
     # south / crib wall: palms + deer once, centred over the crib's east half; open landscape either side
     # small distant tree clumps on the horizon (artwork's background trees, content-keyed so only the trees carry over)
     def clump(x0, y0, x1, y1, u_c, z_base, scale=1.0, mirror=True, thr=75.0, alpha=0.9):
@@ -91,7 +91,8 @@ def main(src, out):
         cm = cm * fe[None, :, None]
         A = cm[ya - ry:yb - ry, xa - cx0:xb - cx0] * alpha
         canvas[ya:yb, xa:xb] = canvas[ya:yb, xa:xb] * (1 - A) + arr[ya - ry:yb - ry, xa - cx0:xb - cx0] * A
-    clump(0, 0, 470, GROUND_ROW, u_s(-5.22), CAP, 1.0, True, thr=50.0, alpha=1.0)   # palms + deer over the crib (keyed onto the band)
+    # framed print for the crib wall (until the companion panel arrives): the artwork's deer / palms section, solid crop
+    S.crop((0, 690, 700, 1210)).resize((1400, 1040), Image.LANCZOS).save(os.path.join(os.path.dirname(os.path.abspath(out)), 'v8_nursery_print_deer.png'))
     # lowest 150 mm above the cap fades to cream; paper grain
     z = Z1 - (np.arange(H) + 0.5) / PX; f = np.clip((z - CAP) / 0.15, 0, 1) ** 1.4
     canvas = canvas * f[:, None, None] + cream * (1 - f[:, None, None])

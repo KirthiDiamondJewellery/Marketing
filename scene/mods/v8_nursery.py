@@ -13,7 +13,7 @@ Built (every object named 'v8_nursery ...', collection 'v8_nursery objects'):
     sage panelled wainscot (ogee cap 0.965 m, base rail with shadow gap, picture-frame mouldings), continuous round the corners,
     stopping at the openings; teak architrave round the passage door; matte ochre stepped-cove crown round the whole room;
   - floor-to-ceiling sage joinery (east wall) with drawers, panelled cupboards, arched LED-washed niche, antique-brass mushroom knobs;
-  - oak crib (south wall) with arched slatted sides, under-drawer, fitted sheet and a sage muslin over the end rail;
+  - oak crib (south wall) with arched slatted sides, under-drawer, fitted sheet;
   - cream slipcovered glider angled to the crib + ottoman on the rug, indigo/ochre block-print lumbar, dusty-blue drum table with an
     antique teak pitara, sage pleated antique-brass sconce;
   - walnut platform daybed alone on the north wall (oatmeal linen, bolster, chunky-knit ochre cushion, sage throw);
@@ -372,9 +372,9 @@ def brass():
     tc = nt.nodes.new('ShaderNodeTexCoord'); n = nt.nodes.new('ShaderNodeTexNoise'); n.inputs['Scale'].default_value = 18; n.inputs['Detail'].default_value = 6
     nt.links.new(tc.outputs['Object'], n.inputs['Vector'])
     ramp = nt.nodes.new('ShaderNodeValToRGB'); e = ramp.color_ramp.elements
-    e[0].position = 0.30; e[0].color = (*srgb('#8c6c36'), 1); e[1].position = 0.70; e[1].color = (*srgb('#cfa75e'), 1)
+    e[0].position = 0.30; e[0].color = (*srgb('#6c5228'), 1); e[1].position = 0.72; e[1].color = (*srgb('#a9864a'), 1)
     nt.links.new(n.outputs['Fac'], ramp.inputs['Fac']); nt.links.new(ramp.outputs['Color'], p.inputs['Base Color'])
-    rr = nt.nodes.new('ShaderNodeMapRange'); rr.inputs['To Min'].default_value = 0.48; rr.inputs['To Max'].default_value = 0.28
+    rr = nt.nodes.new('ShaderNodeMapRange'); rr.inputs['To Min'].default_value = 0.50; rr.inputs['To Max'].default_value = 0.36
     nt.links.new(n.outputs['Fac'], rr.inputs['Value']); nt.links.new(rr.outputs['Result'], p.inputs['Roughness'])
     return m
 def sage():
@@ -892,16 +892,6 @@ def make_crib(loc, yaw):
     for sx in (-0.3, 0.3): knob(f'Crib drawer knob {sx:+.1f}', Vector((sx, -(D - ps) / 2 - 0.016, 0.16)), R, out=(0, -1, 0), d=0.026)
     sheet = mat('crib fitted sheet', '#f5f1e9', rough=0.85, sheen=0.4, bump=(250, 0.12))
     soft_box('Crib mattress', (W - ps - 0.03, D - ps - 0.03, 0.13), (0, 0, 0.355 + 0.065), sheet, R, bevel=0.03, sag=0.008)
-    muslin = mat('muslin sage', '#bcc6b0', rough=0.9, sheen=0.5, bump=(300, 0.2))
-    xr = (W - ps) / 2; sec = [(xr - 0.032, 0.70), (xr - 0.030, 0.86), (xr - 0.028, 0.925)] + \
-        [(xr + 0.034 * math.cos(a), 0.93 + 0.034 * math.sin(a)) for a in [math.pi - math.pi * i / 10 for i in range(11)]] + [(xr + 0.036, 0.88), (xr + 0.045, 0.74), (xr + 0.05, 0.64)]
-    bm = bmesh.new(); rows = []
-    for j in range(9):
-        y = -0.16 + 0.32 * j / 8; wob = 0.004 * math.sin(j * 1.7)
-        rows.append([bm.verts.new((x + wob * (1 if x > xr else -1), y, z)) for x, z in sec])
-    for a_, b_ in zip(rows, rows[1:]):
-        for i in range(len(sec) - 1): bm.faces.new((a_[i], a_[i + 1], b_[i + 1], b_[i]))
-    o = obj_from_bm('Crib muslin', bm, muslin, R); solidify_apply(o, 0.003, 0)
     return R
 
 
@@ -1023,6 +1013,29 @@ def make_daybed(loc, yaw):
     o2, p2 = pillow('Daybed print cushion', 0.40, 0.40, 0.14, bp, R, crease=0.25, sag=0.02, piping=bp, ears=True)
     M = Matrix.Translation((W / 2 - 0.36, D / 2 - 0.26, 0.42 + 0.19)) @ Matrix.Rotation(math.radians(-5), 4, 'Y') @ Matrix.Rotation(math.radians(-17), 4, 'X')
     o2.matrix_basis = M; p2.matrix_basis = M
+    return R
+
+
+def make_crib_art(xc, z0, w=1.20, h=0.90):
+    """hard-edged framed print over the crib (placeholder for the companion mural panel): the artwork's deer / palms section,
+    25 mm walnut moulding with an antique-brass inner bead, hung flat on the south wall (bottom 250 mm above the dado cap)"""
+    R = new_root('Crib wall framed print'); Wd = walnut_uv(); br = brass(); yw = Y0 + 0.004; fw, fd = 0.025, 0.028
+    im = image(os.path.join(HERE, 'v8_nursery_print_deer.png'), 'v8_nursery_print_deer.png')
+    canvas = img_mat('deer print canvas', im, rough=0.85, uv=True, bump=0.02)
+    bm = bmesh.new(); uvl = bm.loops.layers.uv.verify(); iw, ih = w - 2 * fw, h - 2 * fw
+    vs = [bm.verts.new((xc + sx * iw / 2, yw + 0.012, z0 + fw + (ih if sz else 0))) for sx, sz in ((1, 0), (-1, 0), (-1, 1), (1, 1))]
+    f = bm.faces.new(vs)
+    if f.normal.y < 0: f.normal_flip()
+    for l in f.loops:                                  # a viewer facing south sees +x on the left: u runs from +x to -x
+        c = l.vert.co; l[uvl].uv = ((xc + iw / 2 - c.x) / iw, (c.z - z0 - fw) / ih)
+    obj_from_bm('Framed print canvas', bm, canvas, R, smooth=False)
+    parts = []
+    for nm, (cx, cz, sx, sz) in (('top', (xc, z0 + h - fw / 2, w, fw)), ('bottom', (xc, z0 + fw / 2, w, fw)),
+                                  ('left', (xc - w / 2 + fw / 2, z0 + h / 2, fw, h - 2 * fw)), ('right', (xc + w / 2 - fw / 2, z0 + h / 2, fw, h - 2 * fw))):
+        parts.append(box(f'Framed print moulding {nm}', (sx, fd, sz), (cx, yw + fd / 2, cz), Wd, R, bevel=0.004))
+    for i, o in enumerate(parts): grain_uv(o, 1.6, seed=90 + i)
+    tube('Framed print brass bead', [(xc - iw / 2, yw + 0.016, z0 + fw), (xc + iw / 2, yw + 0.016, z0 + fw), (xc + iw / 2, yw + 0.016, z0 + fw + ih),
+                                     (xc - iw / 2, yw + 0.016, z0 + fw + ih), (xc - iw / 2, yw + 0.016, z0 + fw)], 0.0035, br, R, m=8)
     return R
 
 
@@ -1175,6 +1188,7 @@ def apply(log=print):
     make_ottoman((-6.74, 1.20, FZ + 0.008), gy)                           # in front, on the rug
     make_drum_table((-7.38, 1.05, FZ + 0.008))                                    # beside the glider (window side)
     make_daybed((-5.92, YN - 0.050 - 0.42, FZ), 0.0)                      # alone on the north wall, back against the wainscot
+    make_crib_art(-5.60, DADO + 0.25)
     make_sconce((-7.55, Y0 + 0.003), (0, 1), 1.52)
     make_chandelier((-6.00, 1.15, CEIL))
     make_rug((-6.125, 0.92), w=2.95, d=2.30)
