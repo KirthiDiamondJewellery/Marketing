@@ -15,7 +15,7 @@ Plan px → m: x = (px − 1051)/100, y = −(py − 1057)/100.
 | | value |
 |---|---|
 | Corner | SE corner of the living room: the south end of O's 2.2 m cream sofa (it now ends at y 0.712), in front of the exposed-brick east wall (brick face x 4.467) |
-| Hang point | **x 3.940, y 0.800** (plan px 1445, 977) |
+| Hang point | **x 3.940, y 0.720** (plan px 1445, 985). Round 5: 0.08 m south, away from O's gallery. |
 | Below it | The sofa's south arm and first seat (0.53 m clear). This is furniture, not a walkway. |
 | To the brick | **Paper 0.27 m off the brick** (rule ≥ 0.25). The roots drape toward it and end **0.12 m** off it. |
 
@@ -48,15 +48,19 @@ The beam ceiling runs E–W rafters (0.10 × 0.14) at about 0.656 m c/c. The han
 - **Slider walkway:** the 0.9 m strip along the glazing (y −0.38 … 0.52) leads to the open slider half (x 3.0–4.44). **Nothing hangs over it** (r4). The walkway line is y 0.46, the living package's measured slider approach.
 - **Dining/living route:** nothing hangs over it.
 
-## Pose (round 4)
+## Pose (round 5)
 
-- **Face:** the branch's photo face looks to **azimuth 215°** (turned 15° from r3), so the upper hook angles toward the room.
+- **Round 5 changes (review r4 MEDIUMs):**
+  - **Hang point 0.08 m south (y 0.72).** At face 215° that put the shoulder over the slider strip (lowest 1.88 m). The lantern is turned to **azimuth 235°** so the roots splay toward the brick and the strip is clear again (lowest point over it 2.025 m). Further south binds at any rotation (y 0.68 → 1.94 m, y 0.64 → 1.86 m).
+  - **Upper limb tip:** the two pale knot discs are gone (no knot bulges on the upper limb). The rounded head is replaced by a splintered end of three irregular prongs. The limb tapers to **≈17 mm** at the tip (radius 8.5 mm) and is turned **≈20° down**.
+  - **Roots:** root A has a **7 cm S-curve** with its kink at 72 % (the lower, visible half), plus a small vertical wave so no run is straight. Root B is turned **15° toward the foyer** (splay −10°), so the two separate in 04. Both darken toward the ends (to ×0.62 over the lowest 40 %).
+- **Face (r4, superseded by 235° above):** azimuth 215° (turned 15° from r3), so the upper hook angles toward the room.
 - **Upper arm:** the tip is lowered about 0.13 m and brought about 0.15 m toward the room, so it hooks over the collar and shows its length rather than its end. It ends in a split, knobbly tip.
 - **Height:** the whole lantern hangs 0.15 m lower than in r3 (shade tip 1.62 m). Seen from eye height, a branch passing over the shade top otherwise always reads against the wall plate. The geometry leaves no other way to get ≥ 25 px of brick under the plate.
 - **Shoulder:** the branch's south shoulder is pulled in about 0.04 m. It is also turned toward the wall, so nothing hangs over the slider approach.
 - **Roots:** each leaves the fork fairly flat, then falls at **52–54°** over its last 60 %, with one kink each.
   - **Root A:** 0.38 m, splayed **+25°**.
-  - **Root B:** 0.34 m, splayed **−25°**.
+  - **Root B:** 0.34 m, splayed **−10°** (r5; was −25°).
   - **Material and tips:** they use a lighter driftwood (×1.12, same checks and curvature mask). The tips end 0.35 m off the brick, and the lowest is at 1.36 m.
 - **Cane tendril:** a tight curl at the fork, darker split cane (#7a5a3a–#9a7444) with fine striations, bound to the fork by **5 tight cane wraps**. The ribs and collar are now named *dark-stained bamboo splines*, so cane is only the small binding and curl (STYLE).
 - **Ribs:** width varies ±20 % and spacing ±8 %, with a slight wobble along each rib.
@@ -175,7 +179,7 @@ All four previews come from **one build**: v5 → v8_wallfix @c56cdeb → v7 @c5
 
 ## Note for the client
 
-Your driftwood lantern hangs in the brick corner at the end of the sofa. It is fixed to a short teak piece between two of the new ceiling rafters, on an antique-brass rose and a twisted cream cotton cord. The bottom of the paper shade is at about 1.77 m over the sofa end, so nobody walks under it, and the roots hang down toward the brick the way they do in your photo. The paper now glows peach round the bulb and warms to amber at the top and tip, and the lantern throws a warm pool on the brick. We turned down the big paper dome, which also has a soft diffuser underneath now, so the lantern is the statement light in the corner.
+Your driftwood lantern hangs in the brick corner at the end of the sofa. It is fixed to a short teak piece between two of the new ceiling rafters, on an antique-brass rose and a twisted cream cotton cord. The bottom of the paper shade is at about 1.62 m, over the sofa end, so nobody walks under it, and the roots hang down toward the brick the way they do in your photo. The paper now glows peach round the bulb and warms to amber at the top and tip, and the lantern throws a warm pool on the brick. We turned down the big paper dome, which also has a soft diffuser underneath now, so the lantern is the statement light in the corner.
 
 ## Open points
 
