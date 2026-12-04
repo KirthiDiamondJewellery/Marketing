@@ -32,10 +32,21 @@ for o in bpy.data.objects:
         if s.material and s.material.name.startswith('Wallpaper palm'):
             swapped.append((o.name, s.material.name)); s.link = 'OBJECT'; s.material = _teal()
 print('preview teal swap:', swapped, flush=True)
+# EVENING set (coordinator, r2 review): one dusk backplate for all views, no hard sun
+for o in bpy.data.objects:
+    if o.type == 'LIGHT' and o.data.type == 'SUN': o.data.energy = 0.0
+    if o.type == 'LIGHT' and o.name == 'Kitchen v7 – window sun': o.data.energy = 0.0
+_w = sc.world; _nt = _w.node_tree; _bg = next(n for n in _nt.nodes if n.type == 'BACKGROUND')
+if _bg.inputs['Color'].links and not _w.get('dusk'):
+    _src = _bg.inputs['Color'].links[0].from_socket; _mx = _nt.nodes.new('ShaderNodeMix'); _mx.data_type = 'RGBA'; _mx.blend_type = 'MULTIPLY'
+    _mx.inputs[0].default_value = 1.0; _nt.links.new(_src, _mx.inputs[6]); _mx.inputs[7].default_value = (0.95, 0.62, 0.48, 1.0)   # dusk: warm, low
+    _nt.links.new(_mx.outputs[2], _bg.inputs['Color']); _w['dusk'] = 1
+_bg.inputs['Strength'].default_value = 0.22
+print('evening: sun off, sky x0.22 warm dusk tint', flush=True)
 VIEWS = {
     '01_entrance': ((-1.10, 2.00, 1.50), (-0.80, 7.0, 1.30), 24),
-    '02_window_back': ((-2.55, 6.95, 1.50), (-0.35, 4.2, 1.25), 24),
-    '03_range_wall': ((0.25, 4.30, 1.50), (-0.45, 7.6, 1.40), 24),
+    '02_window_back': ((-2.55, 6.95, 1.50), (-0.95, 4.1, 1.25), 24),
+    '03_range_wall': ((0.40, 4.25, 1.50), (-0.40, 7.6, 1.45), 30),
     '04_dresser_island': ((0.50, 6.30, 1.50), (-3.0, 4.9, 1.30), 24),
     '05_wide': ((-2.45, 2.30, 1.50), (-0.20, 7.30, 1.20), 24),
 }
