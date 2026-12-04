@@ -897,13 +897,40 @@ def _rematerial_thresholds(R, specs, report):
 
 
 # ------------------------------------------------------------------------------------------------ main
+def _safe(report, label, fn, *a, **k):
+    """run one optional step; a failure is logged in the report and never stops the chain"""
+    try:
+        return fn(*a, **k)
+    except Exception as e:
+        import traceback
+        report.setdefault('errors', []).append(dict(step=label, error=repr(e), trace=traceback.format_exc()[-1500:]))
+        log('step failed (continuing):', label, repr(e))
+        return None
+
+
 def apply(report_path=None):
+    """defensive entry point: runs in one chain with every package, so it never raises. Whatever went wrong is in
+    report['errors']; any skirting built before a failure stays in the scene."""
     report = dict(package=PKG, created=[], removed=[], moved=[], modified=[], skipped_rooms={}, length_m={}, pieces={}, stops={})
+    try:
+        _apply(report)
+    except Exception as e:
+        import traceback
+        report.setdefault('errors', []).append(dict(step='apply', error=repr(e), trace=traceback.format_exc()[-3000:]))
+        log('v8_skirting failed (scene left as far as it got):', repr(e))
+    report['total_length_m'] = round(sum(report['length_m'].values()), 2)
+    if report_path:
+        try: json.dump(report, open(report_path, 'w'), indent=1, ensure_ascii=False)
+        except Exception as e: log('report not written:', repr(e))
+    return report
+
+
+def _apply(report):
     # idempotent: drop skirting from an earlier run of this package
     for o in list(bpy.data.objects):
         if o.name.startswith(PKG + ' '):
             report['removed'].append(o.name); bpy.data.objects.remove(o, do_unlink=True)
-    _fix_existing_across_doors(report)
+    _safe(report, 'fix existing skirting across doors', _fix_existing_across_doors, report)
     bpy.context.view_layer.update(); dg = bpy.context.evaluated_depsgraph_get()
     R = _rooms(dg)
     # rooms that already have skirting from earlier mods
@@ -919,7 +946,7 @@ def apply(report_path=None):
         if r['outdoor']: report['skipped_rooms'][rn] = 'outdoor'
         elif rn in SKIP_ROOMS or any(w in rn.lower() for w in SKIP_ROOM_WORDS):
             report['skipped_rooms'][rn] = 'own base detail (nursery sage wainscot) - left to its package'
-    _entrance_doors(R, report)
+    _safe(report, 'entrance door architrave', _entrance_doors, R, report)
     bpy.context.view_layer.update(); dg = bpy.context.evaluated_depsgraph_get()
 
     specs = {}
@@ -961,7 +988,7 @@ def apply(report_path=None):
         _compute_joins(pieces)
         return pieces
     pieces = settle(pieces)
-    _arris_blocks(pieces, all_lines, B)
+    _safe(report, 'stop blocks', _arris_blocks, pieces, all_lines, B)
     _compute_joins(pieces)
     # loose furniture is moved off the wall, not cut around; anything too deep in the wall becomes a stop.
     # Stop blocks stand 6 mm prouder and 12 mm taller than the board: their envelope is checked too.
@@ -972,7 +999,7 @@ def apply(report_path=None):
                 u = pc['a'] if e == 0 else pc['b']
                 a, b = sorted((u, u - BLOCK_W if e == 0 else u + BLOCK_W))
                 env.append(dict(pc, a=a, b=b, spec=dict(pc['spec'], H=pc['spec']['H'] + 0.012, T=pc['spec']['T'] + 0.008)))
-    far = _push_loose(env, B, report)
+    far = _safe(report, 'push loose furniture', _push_loose, env, B, report) or []
     if far:
         names = set(b['name'] for b in far)
         for b in B:
@@ -986,10 +1013,10 @@ def apply(report_path=None):
             for a, b in run['segs']:
                 if b - a >= MIN_RUN_JOINED: cut.append(dict(pc, a=a, b=b))
         pieces = settle(cut)
-        _arris_blocks(pieces, all_lines, B)
+        _safe(report, 'stop blocks', _arris_blocks, pieces, all_lines, B)
         _compute_joins(pieces)
-    _rematerial_thresholds(R, specs, report)
-    _flush_thresholds(R, specs, report)
+    _safe(report, 'threshold materials', _rematerial_thresholds, R, specs, report)
+    _safe(report, 'flush thresholds', _flush_thresholds, R, specs, report)
     report['runs'] = [dict(room=pc['room'], n=[round(pc['n'].x, 3), round(pc['n'].y, 3)], d=[round(pc['d'].x, 3), round(pc['d'].y, 3)],
                               off=round(pc['off'], 4), a=round(pc['a'], 4), b=round(pc['b'], 4),
                               ends=['outer' if pc['outer'][e] else ('inner' if pc['join'][e] is not None else ('stop block' if pc.get('block', [0, 0])[e] else 'square')) for e in (0, 1)])
@@ -1004,18 +1031,15 @@ def apply(report_path=None):
             m = tim; nm = f'{PKG} {rn} – teak skirting'
         else:
             m = _stone_material(R[rn]['mat']) or bpy.data.materials.get('Baths sand plaster') or tim; nm = f'{PKG} {rn} – stone skirting'
-        o = _build(nm, ps, spec, m)
+        o = _safe(report, 'build ' + rn, _build, nm, ps, spec, m)
+        if o is None: continue
         report['created'].append(o.name)
         report['length_m'][rn] = round(sum(pc['b'] - pc['a'] for pc in ps), 2)
         report['pieces'][rn] = len(ps)
         report['stops'][rn] = sorted(hits.get(rn, []))[:60]
         log(f'{rn:24s} {spec["kind"]:6s} {len(ps):3d} pieces {report["length_m"][rn]:6.2f} m')
-    report['total_length_m'] = round(sum(report['length_m'].values()), 2)
     report['spec'] = dict(timber=dict(TIMBER, material=tim.name), stone=dict(STONE, material='floor material of the room'))
-    log('total', report['total_length_m'], 'm in', len(report['created']), 'objects; skipped', report['skipped_rooms'])
-    if report_path:
-        json.dump(report, open(report_path, 'w'), indent=1, ensure_ascii=False)
-    return report
+    log('total', round(sum(report['length_m'].values()), 2), 'm in', len(report['created']), 'objects; skipped', report['skipped_rooms'])
 
 
 if __name__ == '__main__':
