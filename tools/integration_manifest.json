@@ -133,25 +133,6 @@
    "min_sha": "68718cf"
   },
   {
-   "module": "v8_fullheight",
-   "branch": "apartment-13c-helper-c",
-   "source": "origin/apartment-13c-helper-c:scene/mods/v8_fullheight.py"
-  },
-  {
-   "module": "v8_master_walkin_a2",
-   "branch": "apartment-13c",
-   "source": "origin/apartment-13c:scene/mods/v8_master_walkin_a2.py",
-   "pre": [
-    "fetch_textures",
-    "delete_fullheight_in_master_walkin"
-   ],
-   "textures": [
-    "teak_veneer"
-   ],
-   "note": "needs the teak_veneer scan in <S>/assets/tex (not in the repo): fetched from Poly Haven (CC0) into the asset cache by the fetch_textures hook; FINAL A2b rev 3 pinned @7795736 (orchestrator 21:32); bed axis -1.04",
-   "sha": "7795736"
-  },
-  {
    "module": "v8_walkin_pantry",
    "branch": "apartment-13c",
    "source": "origin/apartment-13c:scene/mods/v8_walkin_pantry.py",
@@ -166,6 +147,26 @@
     "oak_veneer_01"
    ],
    "min_sha": "b26d8b1"
+  },
+  {
+   "module": "v8_fullheight",
+   "branch": "apartment-13c-helper-c",
+   "source": "origin/apartment-13c-helper-c:scene/mods/v8_fullheight.py",
+   "note": "; ORDER (orchestrator 22:31): AFTER the kitchen / pantry modules (it parks the utility<->wet-kitchen leaf CLOSED + 70 mm filler, overriding X's UPARK=72) and BEFORE A2b (whose pre-hook deletes fullheight pieces in the walk-in)"
+  },
+  {
+   "module": "v8_master_walkin_a2",
+   "branch": "apartment-13c",
+   "source": "origin/apartment-13c:scene/mods/v8_master_walkin_a2.py",
+   "pre": [
+    "fetch_textures",
+    "delete_fullheight_in_master_walkin"
+   ],
+   "textures": [
+    "teak_veneer"
+   ],
+   "note": "needs the teak_veneer scan in <S>/assets/tex (not in the repo): fetched from Poly Haven (CC0) into the asset cache by the fetch_textures hook; FINAL A2b rev 3 pinned @7795736 (orchestrator 21:32); bed axis -1.04",
+   "sha": "7795736"
   },
   {
    "module": "v8_feature_light",
