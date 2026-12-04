@@ -522,9 +522,12 @@ def m_verde(name, tw, th, joint, rough):
     return m
 
 def m_glass_col(name, hexc, rough=0.04):
+    """r4: hero-colour vessels are GLAZED CERAMIC (opaque, true albedo + clear glossy coat). Solid coloured glass absorbed twice and
+    rendered near-black (saffron #f09a1a -> #570f10, rani pink -> #4c060e). Only the neutral smoked glass stays a glass."""
     m = bpy.data.materials.get(name)
     if m: return m
-    return VB.m_clear_glass(name, hexc, rough, 1.5)
+    if 'smoked' in name: return VB.m_clear_glass(name, hexc, rough, 1.5)
+    return C.mat(name, hexc, 0.18, 0.0, Coat_Weight=0.7, Coat_Roughness=0.04)
 
 def m_print(name, base, ink, kind='bagru', ink2=None, scale=0.05):
     """cotton towel / mat with a printed pattern (object space): 'bagru' = hand-block buti flowers + dot grid, 'ikat' = feathered diamonds,
@@ -1622,7 +1625,10 @@ def details4():
     if m:
         p = next(n for n in m.node_tree.nodes if n.type == 'BSDF_PRINCIPLED'); p.inputs['Base Color'].default_value = (*C.col('#fff1dc'), 1)
         for l in list(p.inputs['Emission Strength'].links): m.node_tree.links.remove(l)
-        p.inputs['Emission Strength'].default_value = 0.9
+        p.inputs['Emission Strength'].default_value = 0.35
+        ec = p.inputs['Emission Color']
+        if not ec.links:      # 2700 K blackbody glow, kept low so Filmic does not bleach the globe to grey-white under the 3500 K grade
+            bb = m.node_tree.nodes.new('ShaderNodeBlackbody'); bb.inputs['Temperature'].default_value = 2700.0; m.node_tree.links.new(bb.outputs[0], ec)
     # bath 2 / 3 wall-washer lips taller (no visible tape line)
     for room in ('Bathroom 2', 'Bathroom 3'):
         o = _o(PFX + f'{room} – wall washer lip')
@@ -1651,7 +1657,18 @@ def brick_disp4():
             except Exception: pass
     for o in bpy.data.objects:
         if o.type == 'MESH' and any(mm and mm.name == m.name for mm in o.data.materials):
-            sd = o.modifiers.new('mortar detail', 'SUBSURF'); sd.subdivision_type = 'SIMPLE'; sd.levels = 0; sd.render_levels = 7
+            # r4: pre-cut a 50 mm grid so render subdivision (level 4) gives ~3 mm micro-faces everywhere; a plain level 7 on the big panel
+            # faces left 12-23 mm faces that aliased the 10 mm joints into hook-shaped shadows under the grazing wall-washer
+            bm = bmesh.new(); bm.from_mesh(o.data); step = 0.05
+            for ax in range(3):
+                lo = min(v.co[ax] for v in bm.verts); hi = max(v.co[ax] for v in bm.verts)
+                if hi - lo < 2 * step: continue
+                nrm = Vector([1.0 if i == ax else 0.0 for i in range(3)]); k = 1
+                while lo + k * step < hi - 1e-4:
+                    co = Vector([lo + k * step if i == ax else 0.0 for i in range(3)])
+                    bmesh.ops.bisect_plane(bm, geom=bm.verts[:] + bm.edges[:] + bm.faces[:], plane_co=co, plane_no=nrm); k += 1
+            bm.to_mesh(o.data); bm.free(); o.data.update()
+            sd = o.modifiers.new('mortar detail', 'SUBSURF'); sd.subdivision_type = 'SIMPLE'; sd.levels = 0; sd.render_levels = 4
     REP['changed'].append('r3: brick mortar recessed 4 mm with true displacement (render subdivision), rounded arrises')
 
 

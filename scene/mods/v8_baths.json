@@ -679,7 +679,6 @@
   "Bath 2 vent centring: v8_wallfix owns the openings"
  ],
  "package": "baths",
- "round": 4,
  "chain": "v5 -> v8_wallfix (apartment-13c @c56cdeb) -> v8_baths",
  "audit_items": [
   "#5",
@@ -699,5 +698,7 @@
   "reviews/v8/baths_r2.md",
   "reviews/v8/baths_r3.md"
  ],
- "render_grade": "camera WB 3500 K on every bath view (all lamp-lit: louvres have opaque cream backing, powder room has no window); lamps 2700 K blackbody; albedos true"
+ "round": 4,
+ "render_grade": "STYLE RENDER GRADE (19:58 UTC, 5db0a49+ee9ea2a): lamps 2700 K blackbody, albedos true; per-view WB from the ladder by v8_baths_grade.py (lowest step with lit plaster R-B>=+4 excl. emitters, lit teak >= h14) -> 3000 K on all 14 views, no EV; see renders/v8-previews/baths/grade.json",
+ "build": "v5 -> v8_wallfix (apartment-13c @c56cdeb) -> v8_baths; geometry check 0 problems (263 meshes)"
 }

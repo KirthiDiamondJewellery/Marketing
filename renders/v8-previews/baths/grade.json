@@ -1,0 +1,1334 @@
+{
+ "bath1_shower": {
+  "wb_K": 3000,
+  "ev": 0.0,
+  "ladder": {
+   "3000": {
+    "wall": {
+     "rb": 53,
+     "hue": 23.2,
+     "n": 15153
+    },
+    "teak": null,
+    "verde": null,
+    "teal": null,
+    "pass": true,
+    "mean": 74.7
+   },
+   "3250": {
+    "wall": {
+     "rb": 63,
+     "hue": 24.8,
+     "n": 15153
+    },
+    "teak": null,
+    "verde": null,
+    "teal": null,
+    "pass": true,
+    "mean": 73.4
+   },
+   "3500": {
+    "wall": {
+     "rb": 71,
+     "hue": 25.4,
+     "n": 15153
+    },
+    "teak": null,
+    "verde": null,
+    "teal": null,
+    "pass": true,
+    "mean": 72.3
+   },
+   "3800": {
+    "wall": {
+     "rb": 79,
+     "hue": 25.6,
+     "n": 15153
+    },
+    "teak": null,
+    "verde": null,
+    "teal": null,
+    "pass": true,
+    "mean": 71.2
+   },
+   "4200": {
+    "wall": {
+     "rb": 87,
+     "hue": 26.5,
+     "n": 15153
+    },
+    "teak": null,
+    "verde": null,
+    "teal": null,
+    "pass": true,
+    "mean": 70.1
+   },
+   "5000": {
+    "wall": {
+     "rb": 98,
+     "hue": 27.2,
+     "n": 15153
+    },
+    "teak": null,
+    "verde": null,
+    "teal": null,
+    "pass": true,
+    "mean": 68.5
+   }
+  }
+ },
+ "bath1_vanity": {
+  "wb_K": 3000,
+  "ev": 0.0,
+  "ladder": {
+   "3000": {
+    "wall": {
+     "rb": 53,
+     "hue": 23.8,
+     "n": 13478
+    },
+    "teak": null,
+    "verde": null,
+    "teal": null,
+    "pass": true,
+    "mean": 81.7
+   },
+   "3250": {
+    "wall": {
+     "rb": 64,
+     "hue": 25.3,
+     "n": 13478
+    },
+    "teak": null,
+    "verde": null,
+    "teal": null,
+    "pass": true,
+    "mean": 80.3
+   },
+   "3500": {
+    "wall": {
+     "rb": 73,
+     "hue": 26.5,
+     "n": 13478
+    },
+    "teak": null,
+    "verde": null,
+    "teal": null,
+    "pass": true,
+    "mean": 79.0
+   },
+   "3800": {
+    "wall": {
+     "rb": 82,
+     "hue": 27.4,
+     "n": 13478
+    },
+    "teak": null,
+    "verde": null,
+    "teal": null,
+    "pass": true,
+    "mean": 77.7
+   },
+   "4200": {
+    "wall": {
+     "rb": 92,
+     "hue": 28.3,
+     "n": 13478
+    },
+    "teak": null,
+    "verde": null,
+    "teal": null,
+    "pass": true,
+    "mean": 76.5
+   },
+   "5000": {
+    "wall": {
+     "rb": 105,
+     "hue": 29.1,
+     "n": 13478
+    },
+    "teak": null,
+    "verde": null,
+    "teal": null,
+    "pass": true,
+    "mean": 74.6
+   }
+  }
+ },
+ "bath2_sconce": {
+  "wb_K": 3000,
+  "ev": 0.0,
+  "ladder": {
+   "3000": {
+    "wall": {
+     "rb": 47,
+     "hue": 29.3,
+     "n": 15800
+    },
+    "teak": {
+     "rb": 67,
+     "hue": 17.6,
+     "n": 1626
+    },
+    "verde": null,
+    "teal": null,
+    "pass": true,
+    "mean": 122.4
+   },
+   "3250": {
+    "wall": {
+     "rb": 59,
+     "hue": 30.5,
+     "n": 15800
+    },
+    "teak": {
+     "rb": 76,
+     "hue": 18.9,
+     "n": 1626
+    },
+    "verde": null,
+    "teal": null,
+    "pass": true,
+    "mean": 120.3
+   },
+   "3500": {
+    "wall": {
+     "rb": 71,
+     "hue": 32.0,
+     "n": 15800
+    },
+    "teak": {
+     "rb": 84,
+     "hue": 20.5,
+     "n": 1626
+    },
+    "verde": null,
+    "teal": null,
+    "pass": true,
+    "mean": 118.4
+   },
+   "3800": {
+    "wall": {
+     "rb": 82,
+     "hue": 33.2,
+     "n": 15800
+    },
+    "teak": {
+     "rb": 91,
+     "hue": 21.6,
+     "n": 1626
+    },
+    "verde": null,
+    "teal": null,
+    "pass": true,
+    "mean": 116.5
+   },
+   "4200": {
+    "wall": {
+     "rb": 94,
+     "hue": 35.1,
+     "n": 15800
+    },
+    "teak": {
+     "rb": 100,
+     "hue": 22.4,
+     "n": 1626
+    },
+    "verde": null,
+    "teal": null,
+    "pass": true,
+    "mean": 114.4
+   },
+   "5000": {
+    "wall": {
+     "rb": 112,
+     "hue": 35.9,
+     "n": 15800
+    },
+    "teak": {
+     "rb": 111,
+     "hue": 23.6,
+     "n": 1626
+    },
+    "verde": null,
+    "teal": null,
+    "pass": true,
+    "mean": 111.2
+   }
+  }
+ },
+ "bath2_vanity": {
+  "wb_K": 3000,
+  "ev": 0.0,
+  "ladder": {
+   "3000": {
+    "wall": {
+     "rb": 52,
+     "hue": 26.4,
+     "n": 19204
+    },
+    "teak": {
+     "rb": 65,
+     "hue": 16.6,
+     "n": 976
+    },
+    "verde": null,
+    "teal": null,
+    "pass": true,
+    "mean": 105.5
+   },
+   "3250": {
+    "wall": {
+     "rb": 64,
+     "hue": 28.2,
+     "n": 19204
+    },
+    "teak": {
+     "rb": 73,
+     "hue": 18.5,
+     "n": 976
+    },
+    "verde": null,
+    "teal": null,
+    "pass": true,
+    "mean": 103.5
+   },
+   "3500": {
+    "wall": {
+     "rb": 75,
+     "hue": 29.2,
+     "n": 19204
+    },
+    "teak": {
+     "rb": 81,
+     "hue": 19.5,
+     "n": 976
+    },
+    "verde": null,
+    "teal": null,
+    "pass": true,
+    "mean": 101.9
+   },
+   "3800": {
+    "wall": {
+     "rb": 84,
+     "hue": 30.0,
+     "n": 19204
+    },
+    "teak": {
+     "rb": 88,
+     "hue": 20.2,
+     "n": 976
+    },
+    "verde": null,
+    "teal": null,
+    "pass": true,
+    "mean": 100.2
+   },
+   "4200": {
+    "wall": {
+     "rb": 95,
+     "hue": 30.9,
+     "n": 19204
+    },
+    "teak": {
+     "rb": 96,
+     "hue": 21.4,
+     "n": 976
+    },
+    "verde": null,
+    "teal": null,
+    "pass": true,
+    "mean": 98.5
+   },
+   "5000": {
+    "wall": {
+     "rb": 111,
+     "hue": 32.1,
+     "n": 19204
+    },
+    "teak": {
+     "rb": 106,
+     "hue": 22.4,
+     "n": 976
+    },
+    "verde": null,
+    "teal": null,
+    "pass": true,
+    "mean": 95.8
+   }
+  }
+ },
+ "bath2_vent": {
+  "wb_K": 3000,
+  "ev": 0.0,
+  "ladder": {
+   "3000": {
+    "wall": {
+     "rb": 55,
+     "hue": 25.1,
+     "n": 3132
+    },
+    "teak": null,
+    "verde": null,
+    "teal": null,
+    "pass": true,
+    "mean": 103.1
+   },
+   "3250": {
+    "wall": {
+     "rb": 66,
+     "hue": 26.4,
+     "n": 3132
+    },
+    "teak": null,
+    "verde": null,
+    "teal": null,
+    "pass": true,
+    "mean": 101.3
+   },
+   "3500": {
+    "wall": {
+     "rb": 75,
+     "hue": 28.0,
+     "n": 3132
+    },
+    "teak": null,
+    "verde": null,
+    "teal": null,
+    "pass": true,
+    "mean": 99.7
+   },
+   "3800": {
+    "wall": {
+     "rb": 86,
+     "hue": 28.6,
+     "n": 3132
+    },
+    "teak": null,
+    "verde": null,
+    "teal": null,
+    "pass": true,
+    "mean": 98.1
+   },
+   "4200": {
+    "wall": {
+     "rb": 96,
+     "hue": 29.7,
+     "n": 3132
+    },
+    "teak": null,
+    "verde": null,
+    "teal": null,
+    "pass": true,
+    "mean": 96.4
+   },
+   "5000": {
+    "wall": {
+     "rb": 111,
+     "hue": 30.3,
+     "n": 3132
+    },
+    "teak": null,
+    "verde": null,
+    "teal": null,
+    "pass": true,
+    "mean": 93.9
+   }
+  }
+ },
+ "bath3_shower": {
+  "wb_K": 3000,
+  "ev": 0.0,
+  "ladder": {
+   "3000": {
+    "wall": {
+     "rb": 54,
+     "hue": 21.1,
+     "n": 13618
+    },
+    "teak": null,
+    "verde": null,
+    "teal": null,
+    "pass": true,
+    "mean": 71.2
+   },
+   "3250": {
+    "wall": {
+     "rb": 62,
+     "hue": 22.4,
+     "n": 13618
+    },
+    "teak": null,
+    "verde": null,
+    "teal": null,
+    "pass": true,
+    "mean": 69.9
+   },
+   "3500": {
+    "wall": {
+     "rb": 69,
+     "hue": 22.4,
+     "n": 13618
+    },
+    "teak": null,
+    "verde": null,
+    "teal": null,
+    "pass": true,
+    "mean": 68.9
+   },
+   "3800": {
+    "wall": {
+     "rb": 76,
+     "hue": 23.8,
+     "n": 13618
+    },
+    "teak": null,
+    "verde": null,
+    "teal": null,
+    "pass": true,
+    "mean": 67.9
+   },
+   "4200": {
+    "wall": {
+     "rb": 84,
+     "hue": 24.7,
+     "n": 13618
+    },
+    "teak": null,
+    "verde": null,
+    "teal": null,
+    "pass": true,
+    "mean": 66.8
+   },
+   "5000": {
+    "wall": {
+     "rb": 95,
+     "hue": 25.5,
+     "n": 13618
+    },
+    "teak": null,
+    "verde": null,
+    "teal": null,
+    "pass": true,
+    "mean": 65.3
+   }
+  }
+ },
+ "bath3_vanity": {
+  "wb_K": 3000,
+  "ev": 0.0,
+  "ladder": {
+   "3000": {
+    "wall": {
+     "rb": 52,
+     "hue": 18.8,
+     "n": 20223
+    },
+    "teak": {
+     "rb": 70,
+     "hue": 16.0,
+     "n": 952
+    },
+    "verde": null,
+    "teal": null,
+    "pass": true,
+    "mean": 57.4
+   },
+   "3250": {
+    "wall": {
+     "rb": 60,
+     "hue": 20.4,
+     "n": 20223
+    },
+    "teak": {
+     "rb": 78,
+     "hue": 17.6,
+     "n": 952
+    },
+    "verde": null,
+    "teal": null,
+    "pass": true,
+    "mean": 56.4
+   },
+   "3500": {
+    "wall": {
+     "rb": 66,
+     "hue": 21.8,
+     "n": 20223
+    },
+    "teak": {
+     "rb": 86,
+     "hue": 19.1,
+     "n": 952
+    },
+    "verde": null,
+    "teal": null,
+    "pass": true,
+    "mean": 55.6
+   },
+   "3800": {
+    "wall": {
+     "rb": 73,
+     "hue": 21.7,
+     "n": 20223
+    },
+    "teak": {
+     "rb": 92,
+     "hue": 19.8,
+     "n": 952
+    },
+    "verde": null,
+    "teal": null,
+    "pass": true,
+    "mean": 54.8
+   },
+   "4200": {
+    "wall": {
+     "rb": 80,
+     "hue": 22.8,
+     "n": 20223
+    },
+    "teak": {
+     "rb": 100,
+     "hue": 20.8,
+     "n": 952
+    },
+    "verde": null,
+    "teal": null,
+    "pass": true,
+    "mean": 54.0
+   },
+   "5000": {
+    "wall": {
+     "rb": 91,
+     "hue": 23.4,
+     "n": 20223
+    },
+    "teak": {
+     "rb": 111,
+     "hue": 22.3,
+     "n": 952
+    },
+    "verde": null,
+    "teal": null,
+    "pass": true,
+    "mean": 53.0
+   }
+  }
+ },
+ "master_mosaic": {
+  "wb_K": 3000,
+  "ev": 0.0,
+  "ladder": {
+   "3000": {
+    "wall": null,
+    "teak": {
+     "rb": 71,
+     "hue": 23.8,
+     "n": 5250
+    },
+    "verde": {
+     "rb": -19,
+     "hue": 143.3,
+     "n": 1673
+    },
+    "teal": null,
+    "pass": true,
+    "mean": 120.7
+   },
+   "3250": {
+    "wall": null,
+    "teak": {
+     "rb": 80,
+     "hue": 25.4,
+     "n": 5250
+    },
+    "verde": {
+     "rb": -4,
+     "hue": 126.4,
+     "n": 1673
+    },
+    "teal": null,
+    "pass": true,
+    "mean": 118.6
+   },
+   "3500": {
+    "wall": null,
+    "teak": {
+     "rb": 89,
+     "hue": 25.7,
+     "n": 5250
+    },
+    "verde": {
+     "rb": 7,
+     "hue": 109.2,
+     "n": 1673
+    },
+    "teal": null,
+    "pass": true,
+    "mean": 116.8
+   },
+   "3800": {
+    "wall": null,
+    "teak": {
+     "rb": 96,
+     "hue": 26.9,
+     "n": 5250
+    },
+    "verde": {
+     "rb": 18,
+     "hue": 96.0,
+     "n": 1673
+    },
+    "teal": null,
+    "pass": true,
+    "mean": 114.9
+   },
+   "4200": {
+    "wall": null,
+    "teak": {
+     "rb": 105,
+     "hue": 27.3,
+     "n": 5250
+    },
+    "verde": {
+     "rb": 29,
+     "hue": 85.6,
+     "n": 1673
+    },
+    "teal": null,
+    "pass": true,
+    "mean": 112.7
+   },
+   "5000": {
+    "wall": null,
+    "teak": {
+     "rb": 118,
+     "hue": 28.2,
+     "n": 5250
+    },
+    "verde": {
+     "rb": 45,
+     "hue": 73.8,
+     "n": 1673
+    },
+    "teal": null,
+    "pass": true,
+    "mean": 109.4
+   }
+  }
+ },
+ "master_shower": {
+  "wb_K": 3000,
+  "ev": 0.0,
+  "ladder": {
+   "3000": {
+    "wall": {
+     "rb": 33,
+     "hue": 35.6,
+     "n": 35
+    },
+    "teak": null,
+    "verde": {
+     "rb": -28,
+     "hue": 148.1,
+     "n": 21431
+    },
+    "teal": null,
+    "pass": true,
+    "mean": 93.5
+   },
+   "3250": {
+    "wall": {
+     "rb": 46,
+     "hue": 36.3,
+     "n": 35
+    },
+    "teak": null,
+    "verde": {
+     "rb": -10,
+     "hue": 132.5,
+     "n": 21431
+    },
+    "teal": null,
+    "pass": true,
+    "mean": 93.4
+   },
+   "3500": {
+    "wall": {
+     "rb": 54,
+     "hue": 37.4,
+     "n": 35
+    },
+    "teak": null,
+    "verde": {
+     "rb": 4,
+     "hue": 114.8,
+     "n": 21431
+    },
+    "teal": null,
+    "pass": true,
+    "mean": 93.0
+   },
+   "3800": {
+    "wall": {
+     "rb": 67,
+     "hue": 38.4,
+     "n": 35
+    },
+    "teak": null,
+    "verde": {
+     "rb": 18,
+     "hue": 98.9,
+     "n": 21431
+    },
+    "teal": null,
+    "pass": true,
+    "mean": 92.4
+   },
+   "4200": {
+    "wall": {
+     "rb": 78,
+     "hue": 36.2,
+     "n": 35
+    },
+    "teak": null,
+    "verde": {
+     "rb": 33,
+     "hue": 86.3,
+     "n": 21431
+    },
+    "teal": null,
+    "pass": true,
+    "mean": 91.6
+   },
+   "5000": {
+    "wall": {
+     "rb": 96,
+     "hue": 39.0,
+     "n": 35
+    },
+    "teak": null,
+    "verde": {
+     "rb": 54,
+     "hue": 73.5,
+     "n": 21431
+    },
+    "teal": null,
+    "pass": true,
+    "mean": 90.2
+   }
+  }
+ },
+ "master_vanity": {
+  "wb_K": 3000,
+  "ev": 0.0,
+  "ladder": {
+   "3000": {
+    "wall": {
+     "rb": 68,
+     "hue": 33.2,
+     "n": 101
+    },
+    "teak": null,
+    "verde": {
+     "rb": -20,
+     "hue": 143.3,
+     "n": 12580
+    },
+    "teal": null,
+    "pass": true,
+    "mean": 99.1
+   },
+   "3250": {
+    "wall": {
+     "rb": 81,
+     "hue": 32.9,
+     "n": 101
+    },
+    "teak": null,
+    "verde": {
+     "rb": -3,
+     "hue": 124.5,
+     "n": 12580
+    },
+    "teal": null,
+    "pass": true,
+    "mean": 98.3
+   },
+   "3500": {
+    "wall": {
+     "rb": 90,
+     "hue": 33.7,
+     "n": 101
+    },
+    "teak": null,
+    "verde": {
+     "rb": 10,
+     "hue": 106.0,
+     "n": 12580
+    },
+    "teal": null,
+    "pass": true,
+    "mean": 97.5
+   },
+   "3800": {
+    "wall": {
+     "rb": 100,
+     "hue": 33.5,
+     "n": 101
+    },
+    "teak": null,
+    "verde": {
+     "rb": 24,
+     "hue": 92.2,
+     "n": 12580
+    },
+    "teal": null,
+    "pass": true,
+    "mean": 96.5
+   },
+   "4200": {
+    "wall": {
+     "rb": 112,
+     "hue": 33.5,
+     "n": 101
+    },
+    "teak": null,
+    "verde": {
+     "rb": 37,
+     "hue": 80.7,
+     "n": 12580
+    },
+    "teal": null,
+    "pass": true,
+    "mean": 95.3
+   },
+   "5000": {
+    "wall": {
+     "rb": 128,
+     "hue": 34.5,
+     "n": 101
+    },
+    "teak": null,
+    "verde": {
+     "rb": 57,
+     "hue": 69.7,
+     "n": 12580
+    },
+    "teal": null,
+    "pass": true,
+    "mean": 93.4
+   }
+  }
+ },
+ "master_wide": {
+  "wb_K": 3000,
+  "ev": 0.0,
+  "ladder": {
+   "3000": {
+    "wall": {
+     "rb": 32,
+     "hue": 26.9,
+     "n": 2560
+    },
+    "teak": {
+     "rb": 66,
+     "hue": 21.7,
+     "n": 5240
+    },
+    "verde": {
+     "rb": -20,
+     "hue": 143.5,
+     "n": 7551
+    },
+    "teal": null,
+    "pass": true,
+    "mean": 103.7
+   },
+   "3250": {
+    "wall": {
+     "rb": 44,
+     "hue": 29.0,
+     "n": 2560
+    },
+    "teak": {
+     "rb": 75,
+     "hue": 23.4,
+     "n": 5240
+    },
+    "verde": {
+     "rb": -4,
+     "hue": 125.7,
+     "n": 7551
+    },
+    "teal": null,
+    "pass": true,
+    "mean": 102.3
+   },
+   "3500": {
+    "wall": {
+     "rb": 55,
+     "hue": 30.0,
+     "n": 2560
+    },
+    "teak": {
+     "rb": 82,
+     "hue": 24.1,
+     "n": 5240
+    },
+    "verde": {
+     "rb": 9,
+     "hue": 107.0,
+     "n": 7551
+    },
+    "teal": null,
+    "pass": true,
+    "mean": 101.0
+   },
+   "3800": {
+    "wall": {
+     "rb": 65,
+     "hue": 31.5,
+     "n": 2560
+    },
+    "teak": {
+     "rb": 90,
+     "hue": 24.9,
+     "n": 5240
+    },
+    "verde": {
+     "rb": 21,
+     "hue": 94.3,
+     "n": 7551
+    },
+    "teal": null,
+    "pass": true,
+    "mean": 99.7
+   },
+   "4200": {
+    "wall": {
+     "rb": 76,
+     "hue": 32.0,
+     "n": 2560
+    },
+    "teak": {
+     "rb": 98,
+     "hue": 25.6,
+     "n": 5240
+    },
+    "verde": {
+     "rb": 34,
+     "hue": 82.5,
+     "n": 7551
+    },
+    "teal": null,
+    "pass": true,
+    "mean": 98.1
+   },
+   "5000": {
+    "wall": {
+     "rb": 94,
+     "hue": 32.8,
+     "n": 2560
+    },
+    "teak": {
+     "rb": 109,
+     "hue": 26.4,
+     "n": 5240
+    },
+    "verde": {
+     "rb": 51,
+     "hue": 70.9,
+     "n": 7551
+    },
+    "teal": null,
+    "pass": true,
+    "mean": 95.7
+   }
+  }
+ },
+ "powder_door": {
+  "wb_K": 3000,
+  "ev": 0.0,
+  "ladder": {
+   "3000": {
+    "wall": {
+     "rb": 48,
+     "hue": 26.7,
+     "n": 10361
+    },
+    "teak": {
+     "rb": 63,
+     "hue": 14.8,
+     "n": 7186
+    },
+    "verde": null,
+    "teal": null,
+    "pass": true,
+    "mean": 109.5
+   },
+   "3250": {
+    "wall": {
+     "rb": 60,
+     "hue": 29.0,
+     "n": 10361
+    },
+    "teak": {
+     "rb": 72,
+     "hue": 16.6,
+     "n": 7186
+    },
+    "verde": null,
+    "teal": null,
+    "pass": true,
+    "mean": 107.5
+   },
+   "3500": {
+    "wall": {
+     "rb": 71,
+     "hue": 30.0,
+     "n": 10361
+    },
+    "teak": {
+     "rb": 78,
+     "hue": 17.8,
+     "n": 7186
+    },
+    "verde": null,
+    "teal": null,
+    "pass": true,
+    "mean": 105.8
+   },
+   "3800": {
+    "wall": {
+     "rb": 80,
+     "hue": 31.5,
+     "n": 10361
+    },
+    "teak": {
+     "rb": 86,
+     "hue": 19.1,
+     "n": 7186
+    },
+    "verde": null,
+    "teal": null,
+    "pass": true,
+    "mean": 104.1
+   },
+   "4200": {
+    "wall": {
+     "rb": 91,
+     "hue": 31.6,
+     "n": 10361
+    },
+    "teak": {
+     "rb": 92,
+     "hue": 19.8,
+     "n": 7186
+    },
+    "verde": null,
+    "teal": null,
+    "pass": true,
+    "mean": 102.2
+   },
+   "5000": {
+    "wall": {
+     "rb": 108,
+     "hue": 32.5,
+     "n": 10361
+    },
+    "teak": {
+     "rb": 101,
+     "hue": 21.1,
+     "n": 7186
+    },
+    "verde": null,
+    "teal": null,
+    "pass": true,
+    "mean": 99.4
+   }
+  }
+ },
+ "powder_pier": {
+  "wb_K": 3000,
+  "ev": 0.0,
+  "ladder": {
+   "3000": {
+    "wall": {
+     "rb": 47,
+     "hue": 28.1,
+     "n": 21695
+    },
+    "teak": null,
+    "verde": null,
+    "teal": null,
+    "pass": true,
+    "mean": 106.4
+   },
+   "3250": {
+    "wall": {
+     "rb": 59,
+     "hue": 29.0,
+     "n": 21695
+    },
+    "teak": null,
+    "verde": null,
+    "teal": null,
+    "pass": true,
+    "mean": 104.6
+   },
+   "3500": {
+    "wall": {
+     "rb": 71,
+     "hue": 31.3,
+     "n": 21695
+    },
+    "teak": null,
+    "verde": null,
+    "teal": null,
+    "pass": true,
+    "mean": 102.9
+   },
+   "3800": {
+    "wall": {
+     "rb": 81,
+     "hue": 31.5,
+     "n": 21695
+    },
+    "teak": null,
+    "verde": null,
+    "teal": null,
+    "pass": true,
+    "mean": 101.2
+   },
+   "4200": {
+    "wall": {
+     "rb": 92,
+     "hue": 32.0,
+     "n": 21695
+    },
+    "teak": null,
+    "verde": null,
+    "teal": null,
+    "pass": true,
+    "mean": 99.5
+   },
+   "5000": {
+    "wall": {
+     "rb": 108,
+     "hue": 33.7,
+     "n": 21695
+    },
+    "teak": null,
+    "verde": null,
+    "teal": null,
+    "pass": true,
+    "mean": 96.9
+   }
+  }
+ },
+ "powder_shelf": {
+  "wb_K": 3000,
+  "ev": 0.0,
+  "ladder": {
+   "3000": {
+    "wall": {
+     "rb": 45,
+     "hue": 28.1,
+     "n": 18459
+    },
+    "teak": {
+     "rb": 63,
+     "hue": 15.5,
+     "n": 7154
+    },
+    "verde": null,
+    "teal": null,
+    "pass": true,
+    "mean": 74.2
+   },
+   "3250": {
+    "wall": {
+     "rb": 56,
+     "hue": 29.0,
+     "n": 18459
+    },
+    "teak": {
+     "rb": 72,
+     "hue": 17.3,
+     "n": 7154
+    },
+    "verde": null,
+    "teal": null,
+    "pass": true,
+    "mean": 72.8
+   },
+   "3500": {
+    "wall": {
+     "rb": 66,
+     "hue": 29.2,
+     "n": 18459
+    },
+    "teak": {
+     "rb": 78,
+     "hue": 18.5,
+     "n": 7154
+    },
+    "verde": null,
+    "teal": null,
+    "pass": true,
+    "mean": 71.8
+   },
+   "3800": {
+    "wall": {
+     "rb": 75,
+     "hue": 30.0,
+     "n": 18459
+    },
+    "teak": {
+     "rb": 85,
+     "hue": 19.3,
+     "n": 7154
+    },
+    "verde": null,
+    "teal": null,
+    "pass": true,
+    "mean": 70.6
+   },
+   "4200": {
+    "wall": {
+     "rb": 84,
+     "hue": 30.0,
+     "n": 18459
+    },
+    "teak": {
+     "rb": 92,
+     "hue": 20.2,
+     "n": 7154
+    },
+    "verde": null,
+    "teal": null,
+    "pass": true,
+    "mean": 69.6
+   },
+   "5000": {
+    "wall": {
+     "rb": 97,
+     "hue": 30.9,
+     "n": 18459
+    },
+    "teak": {
+     "rb": 101,
+     "hue": 21.1,
+     "n": 7154
+    },
+    "verde": null,
+    "teal": null,
+    "pass": true,
+    "mean": 67.9
+   }
+  }
+ }
+}
