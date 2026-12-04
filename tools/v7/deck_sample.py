@@ -36,7 +36,8 @@ def patch(img, x, y, r=3):
     h, w = img.shape[:2]; x0, x1 = max(0, x - r), min(w, x + r + 1); y0, y1 = max(0, y - r), min(h, y + r + 1)
     return img[y0:y1, x0:x1, :3].reshape(-1, 3).mean(0)
 cache = {}
-print('| view | object | target albedo | sampled render hex | px |')
+WB = {v: (3500 if v.endswith('_dusk') else 5000) for v in VIEWS}
+print('| view (WB) | object | target albedo | sampled render hex | px |')
 print('|---|---|---|---|---|')
 for view, label, p, tgt in S:
     eye, t, lens = VIEWS[view][:3]
@@ -44,11 +45,11 @@ for view, label, p, tgt in S:
     co = world_to_camera_view(sc, cam, Vector(p)); x = int(co.x * 1280); y = int((1 - co.y) * 800)
     fn = os.path.join(pdir, view + '.jpg')
     if not (0 <= x < 1280 and 0 <= y < 800 and co.z > 0 and os.path.exists(fn)):
-        print(f'| {view} | {label} | {tgt} | (off frame) | {x},{y} |'); continue
+        print(f'| {view} ({WB[view]} K) | {label} | {tgt} | (off frame) | {x},{y} |'); continue
     if fn not in cache:
         im = bpy.data.images.load(fn); im.colorspace_settings.name = 'Non-Color'; a = np.array(im.pixels[:], dtype=np.float32).reshape(im.size[1], im.size[0], 4)[::-1]
         cache[fn] = a
     m = patch(cache[fn], x, y)
     srgb = m                                                           # Non-Color: the JPEG's own (display-referred) values
     hx = '#' + ''.join(f'{int(round(min(1, max(0, v)) * 255)):02x}' for v in srgb)
-    print(f'| {view} | {label} | {tgt} | {hx} | {x},{y} |')
+    print(f'| {view} ({WB[view]} K) | {label} | {tgt} | {hx} | {x},{y} |')

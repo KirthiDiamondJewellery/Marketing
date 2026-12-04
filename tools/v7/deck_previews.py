@@ -1,6 +1,6 @@
 """render deck preview stills: python3 v7/deck_previews.py <blend> <outdir> [spp=64] [res=1280x800] [names...]
 
-House grade (STYLE.md): lamps 2700 K blackbody; camera white balance 4200 K for the daylight views, 3500 K for the dusk / lamp views.
+House grade (STYLE.md @380a094): lamps 2700 K blackbody; camera white balance 5000 K for the daylight views, 3500 K for the dusk / lamp views.
 Dusk = blue hour: the lighting sky at 5 %, no sun, +1.3 EV, and the world's 'deck dusk' switch (v7_deck.river_world) turns the
 camera-ray sky into a deep blue-hour gradient with a warm horizon and dims the river panorama to a blue-grey silhouette.
 """
@@ -10,7 +10,7 @@ blend, outdir = sys.argv[1], sys.argv[2]
 spp = int(sys.argv[3]) if len(sys.argv) > 3 else 64
 rx, ry = (int(v) for v in (sys.argv[4] if len(sys.argv) > 4 else '1280x800').split('x'))
 only = sys.argv[5:]
-WB_DAY, WB_DUSK = 4200.0, 3500.0
+WB_DAY, WB_DUSK = 5000.0, 3500.0   # STYLE.md @380a094: daylight-lit views 5000 K, lamp-lit (dusk) views 3500 K
 VIEWS = {   # name: (eye, target, lens[, shift_y])  - eye 1.45-1.6 m, 24-28 mm, level-ish
     'deck_bar_hero': ((5.00, -5.62, 1.50), (5.55, -1.50, 0.92), 24),          # the whole L, all stools, foot rail, floor, slat head / soffit
     'deck_bar_hero_dusk': ((5.00, -5.62, 1.50), (5.55, -1.50, 0.92), 24),
