@@ -102,6 +102,25 @@
     "Bedroom 2 – Table lamp #101 stem"
    ],
    "why": "brass desk lamp replaced by the saffron ceramic lamp"
+  },
+  {
+   "name": "v8_rooms Bedroom 2 desk stool",
+   "parts": [
+    "v8_rooms Bedroom 2 desk stool_cane",
+    "v8_rooms Bedroom 2 desk stool_ring",
+    "v8_rooms Bedroom 2 desk stool_wood"
+   ],
+   "why": "review r2: replaced by a teak writing chair"
+  },
+  {
+   "name": "Maid's Bathroom – Vanity #65",
+   "parts": [],
+   "why": "review r2: white box vanity -> teak plinth vanity with a stone vessel basin and a round teak mirror"
+  },
+  {
+   "name": "v8_rooms Maid's Bath flush plate",
+   "parts": [],
+   "why": "moved to the wall above the ledge"
   }
  ],
  "moved": [
@@ -418,6 +437,69 @@
     0.0
    ],
    "why": "clear of the new tile wainscot"
+  },
+  {
+   "name": "v8_rooms Bedroom 2 writing chair",
+   "delta": [
+    -5.9,
+    -2.507,
+    0.0
+   ],
+   "why": "seat front tucked under the desk top"
+  },
+  {
+   "name": "Bedroom 3 – Bed #140",
+   "delta": [
+    0.0,
+    -0.098,
+    0.0
+   ],
+   "why": "review r2: bed + nightstands centred on the paisley/teak field"
+  },
+  {
+   "name": "Bedroom 3 – Rug #139",
+   "delta": [
+    0.0,
+    -0.098,
+    0.0
+   ],
+   "why": "review r2: bed + nightstands centred on the paisley/teak field"
+  },
+  {
+   "name": "Bedroom 3 – Nightstand #141",
+   "delta": [
+    0.0,
+    -0.098,
+    0.0
+   ],
+   "why": "review r2: bed + nightstands centred on the paisley/teak field"
+  },
+  {
+   "name": "Bedroom 3 – Nightstand #141 lamp",
+   "delta": [
+    0.0,
+    -0.098,
+    0.0
+   ],
+   "why": "review r2: bed + nightstands centred on the paisley/teak field"
+  },
+  {
+   "name": "Bedroom 3 – Nightstand #142",
+   "delta": [
+    0.0,
+    -0.098,
+    0.0
+   ],
+   "why": "review r2: bed + nightstands centred on the paisley/teak field"
+  },
+  {
+   "name": "Bedroom 3 – Nightstand #142 lamp",
+   "delta": [
+    0.0,
+    -0.098,
+    0.0
+   ],
+   "why": "review r2: bed + nightstands centred on the paisley/teak field"
   }
  ],
  "created": [
@@ -572,9 +654,110 @@
   {
    "name": "v8_rooms Maid's Bath sconce",
    "why": "review r1: antique-brass globe sconce over the mirror (warm)"
+  },
+  {
+   "name": "v8_rooms Bedroom 2 bedside ledge E",
+   "why": "review r2: wall-hung teak bedside ledge 0.24 x 0.30 m under the east sconce (clear of the wardrobe drawers)"
+  },
+  {
+   "name": "v8_rooms Bedroom 2 ledge ceramic",
+   "why": "styling: saffron ceramic on the ledge (mirrors the west side)"
+  },
+  {
+   "name": "v8_rooms Bedroom 2 writing chair",
+   "why": "review r2: teak writing chair, solid terracotta seat; back at y -2.793 (bed foot -3.241: 0.45 m clear behind it)"
+  },
+  {
+   "name": "v8_rooms Bedroom 2 desk ceramic",
+   "why": "review r2: teal glazed ceramic beside the lamp (teal on the desk wall)"
+  },
+  {
+   "name": "v8_rooms Bedroom 3 pier panel",
+   "why": "teak panel across the M11 pier face"
+  },
+  {
+   "name": "v8_rooms Bedroom 3 panel N extension",
+   "why": "recess panel carried to the corner"
+  },
+  {
+   "name": "v8_rooms Bedroom 3 pier panel cap",
+   "why": "teak cap continuous over the pier"
+  },
+  {
+   "name": "v8_rooms Bedroom 3 panel cap N extension",
+   "why": "cap carried to the corner"
+  },
+  {
+   "name": "v8_rooms Bedroom 3 pier paisley",
+   "why": "paisley carried onto the pier face (same pattern space as the wall)"
+  },
+  {
+   "name": "v8_rooms Bedroom 3 pier return paisley",
+   "why": "paisley wrapped round the pier return: the print ends on real corners"
+  },
+  {
+   "name": "v8_rooms Maid's Room cushion",
+   "why": "review r2: indigo hand-block-print cushion against the wall (the room's one print)"
+  },
+  {
+   "name": "v8_rooms Maid's Room lamp light",
+   "why": "review r2: the lamp is lit (2700 K point light in the shade)"
+  },
+  {
+   "name": "v8_rooms Maid's Bath vanity top",
+   "why": "teak vanity top"
+  },
+  {
+   "name": "v8_rooms Maid's Bath vanity drawer",
+   "why": "teak drawer box (wall-hung)"
+  },
+  {
+   "name": "v8_rooms Maid's Bath vanity pull",
+   "why": "antique-brass pull"
+  },
+  {
+   "name": "v8_rooms Maid's Bath basin",
+   "why": "honed stone vessel basin"
+  },
+  {
+   "name": "v8_rooms Maid's Bath tap",
+   "why": "antique-brass wall spout"
+  },
+  {
+   "name": "v8_rooms Maid's Bath mirror frame",
+   "why": "round teak-framed mirror (0.60 m) over the basin"
+  },
+  {
+   "name": "material v8_rooms aged brass satin",
+   "why": "copy of Brass door hardware"
+  },
+  {
+   "name": "v8_rooms Maid's Bath flush plate",
+   "why": "review r2: 150 x 220 mm aged-brass flush plate on the tiled wall above the ledge"
+  },
+  {
+   "name": "material v8_rooms glass edge neutral",
+   "why": "copy of Glass edge"
+  },
+  {
+   "name": "v8_rooms Master balcony shoe channel 0",
+   "why": "review r2: continuous 44 mm antique-brass shoe channel along the glass base (replaces the lone spigot block look)"
+  },
+  {
+   "name": "v8_rooms Master balcony shoe channel 1",
+   "why": "review r2: continuous 44 mm antique-brass shoe channel along the glass base (replaces the lone spigot block look)"
+  },
+  {
+   "name": "v8_rooms Master balcony shoe channel 2",
+   "why": "review r2: continuous 44 mm antique-brass shoe channel along the glass base (replaces the lone spigot block look)"
   }
  ],
  "modified": [
+  {
+   "name": "Walls",
+   "change": "removed 215 leftover old door-head soffit faces (z 2.10) inside the raised openings",
+   "why": "review r2: floating pale plank in door openings (v8_wallfix head cut leftover)"
+  },
   {
    "name": "Bedroom 2 – Wardrobe #98",
    "change": "length 2.239 -> 2.215 m",
@@ -744,6 +927,26 @@
    "name": "Family Lounge – Curtains #138_rings",
    "change": "removed 2204 verts of rings with no fabric under them",
    "why": "review r1: empty rings on bare rod"
+  },
+  {
+   "name": "Bedroom 2 – Bed #95",
+   "change": "foot throw ikat -> solid terracotta wool",
+   "why": "review r2: the botanical wall is the one print"
+  },
+  {
+   "name": "Maid's Room – Bed #61",
+   "change": "turn-down (white throw) -> terracotta",
+   "why": "review r2: hero colours"
+  },
+  {
+   "name": "v8_rooms glazed terracotta tile",
+   "change": "per-tile hue/value jitter +-8 %, glaze roughness 0.14-0.32, softened (bevelled) joints",
+   "why": "review r2"
+  },
+  {
+   "name": "Balustrade Master Balcony glass and rail",
+   "change": "material Glass edge -> v8_rooms glass edge neutral",
+   "why": "review r2: neutral low-tint glass edge (no cyan line)"
   }
  ],
  "skipped": [],
@@ -753,9 +956,12 @@
   "master: v8_wallfix present -> door D, Plant #122, nightstands and curtains #123 are left to its master re-plan",
   "Maid's almirah: footprint x -5.878..-5.124 y 8.578..9.102, front faces south at y 8.578; clear to the S wall 1.080 m",
   "Maid's room: bed x -7.864..-5.914; almirah front zone y 7.978..8.578 at x -5.878..-5.124 is clear; corridor S wall -> bed 0.655 m",
+  "Bedroom 3 r3: field y -0.338..2.753 (centre 1.207); bed y 0.332..2.082; the S side is a bedside (nightstand), not a route",
   "packed generated image art_botanical_s1_a069_v1.png",
   "packed generated image art_miniature_s0_a066_v1.png",
   "packed generated image art_textile_s3_a068_v1.png",
+  "packed generated image print_block_2b3f63_f1eadb_v1.png",
+  "packed generated image weave_plain_v1.png.001",
   "packed generated image wood_grain_v2.png",
   "packed generated image wood_grain_v2_h.png"
  ],

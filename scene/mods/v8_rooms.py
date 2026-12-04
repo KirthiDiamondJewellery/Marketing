@@ -858,6 +858,263 @@ def curtain_rings_tidy():
         bm.free()
 
 
+def soffit_leftovers():
+    """review r2 [high]: a thin pale 'plank' floated in the door openings ~0.3 m under the head. It is the OLD 2.10 m door-head soffit:
+    after v8_wallfix cut the heads up to 2.40 m, flat downward-facing faces of the Walls mesh stayed at z 2.10 inside the openings.
+    Delete Walls faces that are horizontal, between 1.9 and 2.39 m, and whose centre lies inside a rebuilt door/slider footprint."""
+    w = get('Walls')
+    if not w or w.type != 'MESH': return
+    boxes = []
+    for o in bpy.data.objects:
+        if o.type == 'MESH' and o.name.startswith('v8_wallfix ') and (o.name.endswith(' lining') or o.name.endswith(' frame')):
+            lo, hi = bounds([o]); boxes.append((lo, hi))
+    if not boxes: return
+    me = w.data
+    if me.users > 1: me = w.data = me.copy()
+    bm = bmesh.new(); bm.from_mesh(me); mw = w.matrix_world; dead = []
+    for f in bm.faces:
+        vs = [mw @ v.co for v in f.verts]; zs = [v.z for v in vs]
+        if max(zs) - min(zs) > 0.003 or not (1.9 < zs[0] < 2.39): continue
+        c = sum(vs, Vector()) / len(vs)
+        if any(lo.x - 0.005 < c.x < hi.x + 0.005 and lo.y - 0.005 < c.y < hi.y + 0.005 and zs[0] < hi.z - 0.01 for lo, hi in boxes): dead.append(f)
+    if dead:
+        bmesh.ops.delete(bm, geom=dead, context='FACES_ONLY'); bm.to_mesh(me); me.update()
+        R['modified'].append({'name': 'Walls', 'change': f'removed {len(dead)} leftover old door-head soffit faces (z 2.10) inside the raised openings', 'why': 'review r2: floating pale plank in door openings (v8_wallfix head cut leftover)'})
+    bm.free(); _BVH.clear()
+
+
+# ---------------------------------------------------------------- round 3 (review r2)
+def _clad(name, lo, hi, mat, like):
+    """box with the SAME object space as `like` (so Object-coordinate textures such as the wallpapers continue seamlessly)"""
+    o = _box(name, lo, hi, mat); upd(); M = like.matrix_world.copy()
+    o.data.transform(M.inverted() @ o.matrix_world); o.matrix_world = M; upd(); return o
+
+def bedroom2_r3():
+    TERRA, SAFFRON, TEAL = '#b5532f', '#e39b26', '#1f6f6a'
+    bed = get('Bedroom 2 – Bed #95')
+    if not bed: return
+    # the botanical wall is the room's ONE print: the foot throw becomes solid terracotta wool
+    m = bpy.data.materials.get('Bedroom 2 – Bed #95 runner')
+    if m:
+        mx = next((n for n in m.node_tree.nodes if n.type == 'MIX' and n.blend_type == 'MULTIPLY'), None)
+        if mx:
+            for l in list(mx.inputs['B'].links): m.node_tree.links.remove(l)
+            mx.inputs['B'].default_value = (*[v * 1.3 for v in _lin(TERRA)], 1)
+            R['modified'].append({'name': bed.name, 'change': 'foot throw ikat -> solid terracotta wool', 'why': 'review r2: the botanical wall is the one print'})
+    blo, bhi = fb(bed); wr = get('Bedroom 2 – Wardrobe #98'); sc = get(P + 'Bedroom 2 sconce')
+    if sc and wr and not get(P + 'Bedroom 2 bedside ledge E'):         # pair the bedsides: teak ledge under the east sconce
+        wlo, _ = fb(wr); front = wlo.x; slo, shi = fb(sc)
+        x0, x1 = bhi.x + 0.012, min(front - 0.50 - 0.005, bhi.x + 0.26)   # stays clear of drawer pull-out (0.50 m)
+        sw = wall_dist(((x0 + x1) / 2, blo.y + 0.4, 0.55), (0, -1, 0)); wy = blo.y + 0.4 - sw if sw else slo.y
+        led = _teak_box(P + 'Bedroom 2 bedside ledge E', (x1 - x0, 0.30, 0.035), ((x0 + x1) / 2, wy + 0.15 + 0.001, 0.535), _desk_teak())
+        created(led, f'review r2: wall-hung teak bedside ledge {x1 - x0:.2f} x 0.30 m under the east sconce (clear of the wardrobe drawers)')
+        sc.matrix_world = Matrix.Translation(((x0 + x1) / 2 - sc.matrix_world.translation.x, 0, 0)) @ sc.matrix_world; upd()
+        try:
+            import decor
+            vs = decor.make_vase(P + 'Bedroom 2 ledge ceramic', 0.17, 'ceramic', SAFFRON); vl, vh = fb(vs)
+            vs.matrix_world = Matrix.Translation(((x0 + x1) / 2 - (vl.x + vh.x) / 2, wy + 0.16 - (vl.y + vh.y) / 2, 0.5525 - vl.z)) @ vs.matrix_world; upd()
+            created(vs, 'styling: saffron ceramic on the ledge (mirrors the west side)')
+        except Exception as e: R['skipped'].append(f'ledge ceramic: {e!r}')
+    st = get(P + 'Bedroom 2 desk stool'); top = get(P + 'Bedroom 2 wall desk top')
+    if st and top:                                                     # backless stool -> teak writing chair, solid terracotta seat
+        slo, shi = fb(st); tlo, thi = fb(top); delete(st, 'review r2: replaced by a teak writing chair')
+        try:
+            import seating
+            ch = seating.make_dining_chair(P + 'Bedroom 2 writing chair', 'desk', '#8a5a33', TERRA); upd()
+            ch.matrix_world = Matrix.Rotation(math.pi, 4, 'Z') @ ch.matrix_world; upd(); lo, hi = fb(ch)   # face the desk (north)
+            move(ch, (((tlo.x + thi.x) / 2 + 0.05) - (lo.x + hi.x) / 2, (tlo.y + 0.12) - hi.y, 0), 'seat front tucked under the desk top')
+            lo, hi = fb(ch)
+            created(ch, f'review r2: teak writing chair, solid terracotta seat; back at y {lo.y:.3f} (bed foot {bhi.y:.3f}: {lo.y - bhi.y:.2f} m clear behind it)')
+        except Exception as e: R['skipped'].append(f'writing chair: {e!r}')
+        try:
+            import decor
+            lamp = get('Bedroom 2 – Nightstand #96 lamp'); llo, lhi = fb(lamp) if lamp else (tlo, tlo)
+            vs = decor.make_vase(P + 'Bedroom 2 desk ceramic', 0.2, 'ceramic', TEAL); vl, vh = fb(vs)
+            vs.matrix_world = Matrix.Translation((lhi.x + 0.09 - vl.x, (tlo.y + thi.y) / 2 - (vl.y + vh.y) / 2, thi.z - vl.z)) @ vs.matrix_world; upd()
+            created(vs, 'review r2: teal glazed ceramic beside the lamp (teal on the desk wall)')
+        except Exception as e: R['skipped'].append(f'desk ceramic: {e!r}')
+
+def bedroom3_r3():
+    """review r2: centre the bed and nightstands on ONE feature field. The paisley + low teak panel wrap across the M11 pier face and its
+    north return, so the field runs corner to corner (S wall y -0.338 .. bath wall end y 2.755) and the paisley stops on real corners."""
+    bed = get('Bedroom 3 – Bed #140'); pn = get(P + 'Bedroom 3 headboard panel'); w = get('Walls')
+    pier = [o for o in bpy.data.objects if o.parent is None and o.name.startswith('v8_wallfix M11')]
+    if not (bed and pn and w) or get(P + 'Bedroom 3 pier paisley'): return
+    plo, phi = bounds(pier) if pier else (Vector((6.121, -0.4925, 0)), Vector((6.411, 0.94, 2.9)))
+    px, py1 = phi.x, phi.y                                              # pier face x, its north end y
+    sw = wall_dist((px + 0.3, 0.5, 1.2), (0, -1, 0)); ys = (0.5 - sw) if sw else -0.338     # south wall face
+    nlo, nhi = fb(pn); recess = nlo.x - 0.001; yN = 2.7547 - 0.002
+    teak = _desk_teak(); wp = bpy.data.materials.get('Wallpaper buta_teal')
+    ceil = 2.9; cz = wall_dist((px + 0.3, 0.5, 2.0), (0, 0, 1)); ceil = 2.0 + cz if cz else ceil
+    hz = nhi.z
+    # teak panel: carry it across the pier face and to the bath-wall corner in the recess
+    created(_box(P + 'Bedroom 3 pier panel', (px + 0.0005, ys + 0.001, 0.0), (px + 0.018, py1 + 0.004, hz), teak), 'teak panel across the M11 pier face')
+    created(_box(P + 'Bedroom 3 panel N extension', (recess, nhi.y, 0.0), (nhi.x, yN, hz), teak), 'recess panel carried to the corner')
+    created(_box(P + 'Bedroom 3 pier panel cap', (px + 0.0005, ys + 0.001, hz), (px + 0.03, py1 + 0.004, hz + 0.03), teak), 'teak cap continuous over the pier')
+    cap = get(P + 'Bedroom 3 headboard panel cap')
+    if cap:
+        clo, chi = fb(cap); created(_box(P + 'Bedroom 3 panel cap N extension', (clo.x, chi.y, clo.z), (chi.x, yN, chi.z), teak), 'cap carried to the corner')
+    if wp:                                                              # paisley wraps the pier face and its north return above the panel
+        created(_clad(P + 'Bedroom 3 pier paisley', (px + 0.0005, ys + 0.001, hz + 0.03), (px + 0.004, py1 + 0.004, ceil - 0.002), wp, w), 'paisley carried onto the pier face (same pattern space as the wall)')
+        created(_clad(P + 'Bedroom 3 pier return paisley', (recess, py1 + 0.0005, hz + 0.03), (px + 0.004, py1 + 0.004, ceil - 0.002), wp, w), 'paisley wrapped round the pier return: the print ends on real corners')
+    # bed + nightstands centred on the field
+    blo, bhi = fb(bed); cy = (ys + yN) / 2; dy = cy - (blo.y + bhi.y) / 2; dx = (px + 0.02) - blo.x
+    for n in ('Bedroom 3 – Bed #140', 'Bedroom 3 – Rug #139', 'Bedroom 3 – Nightstand #141', 'Bedroom 3 – Nightstand #141 lamp', 'Bedroom 3 – Nightstand #142', 'Bedroom 3 – Nightstand #142 lamp'):
+        o = get(n)
+        if o: move(o, (dx, dy, 0), 'review r2: bed + nightstands centred on the paisley/teak field')
+    blo, bhi = fb(bed)
+    R['notes'].append(f'Bedroom 3 r3: field y {ys:.3f}..{yN:.3f} (centre {cy:.3f}); bed y {blo.y:.3f}..{bhi.y:.3f}; the S side is a bedside (nightstand), not a route')
+
+def maid_r3():
+    INDIGO, TERRA = '#2b3f63', '#b5532f'
+    bed = get("Maid's Room – Bed #61")
+    if bed:
+        _set_mix_b("Maid's Room – Bed #61 cover reverse", TERRA, 1.25)
+        R['modified'].append({'name': bed.name, 'change': 'turn-down (white throw) -> terracotta', 'why': 'review r2: hero colours'})
+        if not get(P + "Maid's Room cushion"):
+            try:
+                import soft
+                c = soft.make_cushion(P + "Maid's Room cushion", 0.42, 0.40, INDIGO, pattern='block', fabric='cotton'); lo, hi = fb(c); blo, bhi = fb(bed)
+                cx_, cy_ = blo.x + 0.75, bhi.y - 0.18
+                dg = bpy.context.evaluated_depsgraph_get(); top = None
+                for q in meshes(bed):
+                    inv = q.matrix_world.inverted(); h, loc, *_ = q.evaluated_get(dg).ray_cast(inv @ Vector((cx_, cy_, 1.5)), inv.to_3x3() @ Vector((0, 0, -1)))
+                    if h: z = (q.matrix_world @ loc).z; top = z if top is None or z > top else top
+                c.matrix_world = Matrix.Translation((cx_ - (lo.x + hi.x) / 2, (bhi.y - 0.06) - hi.y, ((top or 0.55) - 0.01) - lo.z)) @ c.matrix_world; upd()
+                created(c, 'review r2: indigo hand-block-print cushion against the wall (the room\'s one print)')
+            except Exception as e: R['skipped'].append(f'maid cushion: {e!r}')
+    lp = get(P + "Maid's Room lamp")
+    if lp and not get(P + "Maid's Room lamp light"):
+        lo, hi = fb(lp); ld = bpy.data.lights.new(P + "Maid's Room lamp light", 'POINT'); ld.energy = 22; ld.color = (1.0, 0.68, 0.36); ld.shadow_soft_size = 0.04
+        lo_ = link(bpy.data.objects.new(P + "Maid's Room lamp light", ld)); lo_.location = ((lo.x + hi.x) / 2, (lo.y + hi.y) / 2, lo.z + (hi.z - lo.z) * 0.72)
+        lo_.parent = lp; lo_.matrix_parent_inverse = lp.matrix_world.inverted(); created(lo_, 'review r2: the lamp is lit (2700 K point light in the shade)')
+    # maid bath: teak plinth vanity + honed stone vessel basin + round teak mirror; flush plate on the wall; jittered glazed tile
+    va = get("Maid's Bathroom – Vanity #65"); fl = get("Floor Maid's Bathroom")
+    if va and fl and not get(P + "Maid's Bath vanity top"):
+        vlo, vhi = fb(va); delete(va, 'review r2: white box vanity -> teak plinth vanity with a stone vessel basin and a round teak mirror')
+        ex = wall_dist(((vlo.x + vhi.x) / 2, (vlo.y + vhi.y) / 2, 0.9), (1, 0, 0)); face = (vlo.x + vhi.x) / 2 + ex if ex else vhi.x
+        face -= 0.009                                                   # tile wainscot
+        cyv = (vlo.y + vhi.y) / 2; teak = _desk_teak(); stone = bpy.data.materials.get('Stone stone'); br = _antique_brass()
+        D, Wv = 0.44, 0.58
+        created(_box(P + "Maid's Bath vanity top", (face - D, cyv - Wv / 2, 0.80), (face, cyv + Wv / 2, 0.845), teak), 'teak vanity top')
+        created(_box(P + "Maid's Bath vanity drawer", (face - D + 0.03, cyv - Wv / 2 + 0.02, 0.62), (face, cyv + Wv / 2 - 0.02, 0.80), teak), 'teak drawer box (wall-hung)')
+        created(_box(P + "Maid's Bath vanity pull", (face - D + 0.022, cyv - 0.06, 0.70), (face - D + 0.03, cyv + 0.06, 0.715), br), 'antique-brass pull')
+        import common as Cm
+        try:
+            import lamps
+            bs = lamps.lathe(P + "Maid's Bath basin", [(0.0, 0.0), (0.09, 0.002), (0.17, 0.04), (0.19, 0.12), (0.185, 0.125)], stone, segs=48, thick=0.012)
+            bs.location = (face - D / 2 - 0.02, cyv, 0.845); upd(); created(bs, 'honed stone vessel basin')
+        except Exception as e: R['skipped'].append(f'basin: {e!r}')
+        sp = Cm.cyl(P + "Maid's Bath tap", 0.012, 0.16, (face - 0.08, cyv, 1.03), br, segments=16, axis='X'); created(sp, 'antique-brass wall spout')
+        mr = Cm.cyl(P + "Maid's Bath mirror frame", 0.30, 0.028, (face - 0.014, cyv, 1.50), bpy.data.materials.get('bed wood #8a5a33') or teak, segments=64, axis='X', bevel=0.006)
+        mg = bpy.data.materials.get('Decor mirror glass') or Cm.mat(P + 'mirror', '#dfe3e2', 0.02, 1.0)
+        gl = Cm.cyl(P + "Maid's Bath mirror glass", 0.255, 0.006, (face - 0.031, cyv, 1.50), mg, segments=64, axis='X'); gl.parent = mr; gl.matrix_parent_inverse = mr.matrix_world.inverted()
+        created(mr, 'round teak-framed mirror (0.60 m) over the basin')
+        s = get(P + "Maid's Bath sconce")
+        if s: s.matrix_world = Matrix.Translation((0, cyv - s.matrix_world.translation.y, 1.92 - s.matrix_world.translation.z)) @ s.matrix_world; upd()
+    fp = get(P + "Maid's Bath flush plate"); bx = get(P + "Maid's Bath cistern box top")
+    if fp and bx and fp.get('v8_on_wall') is None:
+        blo_, bhi_ = fb(bx); flo_, fhi_ = fb(fp); cx = (flo_.x + fhi_.x) / 2; delete(fp, 'moved to the wall above the ledge')
+        n = _box(P + "Maid's Bath flush plate", (cx - 0.075, bhi_.y - 0.006, bhi_.z + 0.08), (cx + 0.075, bhi_.y, bhi_.z + 0.30), _aged_brass())
+        n['v8_on_wall'] = 1; created(n, 'review r2: 150 x 220 mm aged-brass flush plate on the tiled wall above the ledge')
+    _tile_jitter()
+
+def _aged_brass():
+    m = bpy.data.materials.get(P + 'aged brass satin')
+    if m: return m
+    m = copy_mat('Brass door hardware', P + 'aged brass satin')
+    p = next((n for n in m.node_tree.nodes if n.type == 'BSDF_PRINCIPLED'), None)
+    if p: p.inputs['Roughness'].default_value = 0.55
+    return m
+
+def _tile_jitter():
+    """per-tile value/hue jitter (+-8 %), glaze roughness variation and softer (bevelled) joints on the glazed terracotta tile"""
+    m = bpy.data.materials.get(P + 'glazed terracotta tile')
+    if not m or m.get('v8_jitter'): return
+    nt = m.node_tree; N = nt.nodes.new; L = nt.links.new
+    br = next(n for n in nt.nodes if n.type == 'TEX_BRICK'); cv = br.inputs['Vector'].links[0].from_node
+    p = next(n for n in nt.nodes if n.type == 'BSDF_PRINCIPLED'); mx = next(n for n in nt.nodes if n.type == 'MIX' and n.data_type == 'RGBA')
+    sep = N('ShaderNodeSeparateXYZ'); L(cv.outputs[0], sep.inputs[0])
+    def fl(s):
+        a = N('ShaderNodeMath'); a.operation = 'MULTIPLY'; a.inputs[1].default_value = 10.0; L(s, a.inputs[0])
+        b = N('ShaderNodeMath'); b.operation = 'FLOOR'; L(a.outputs[0], b.inputs[0]); return b.outputs[0]
+    cid = N('ShaderNodeCombineXYZ'); L(fl(sep.outputs['X']), cid.inputs['X']); L(fl(sep.outputs['Y']), cid.inputs['Y'])
+    wn = N('ShaderNodeTexWhiteNoise'); wn.noise_dimensions = '3D'; L(cid.outputs[0], wn.inputs['Vector'])
+    hs = N('ShaderNodeHueSaturation'); L(mx.outputs['Result'], hs.inputs['Color'])
+    hr = N('ShaderNodeMapRange'); L(wn.outputs['Value'], hr.inputs['Value']); hr.inputs['To Min'].default_value = 0.485; hr.inputs['To Max'].default_value = 0.515
+    vr = N('ShaderNodeMapRange'); L(wn.outputs['Color'], vr.inputs['Value']); vr.inputs['To Min'].default_value = 0.92; vr.inputs['To Max'].default_value = 1.08
+    L(hr.outputs['Result'], hs.inputs['Hue']); L(vr.outputs['Result'], hs.inputs['Value'])
+    L(hs.outputs['Color'], p.inputs['Base Color'])
+    rr = N('ShaderNodeMapRange'); L(wn.outputs['Value'], rr.inputs['Value']); rr.inputs['To Min'].default_value = 0.14; rr.inputs['To Max'].default_value = 0.32
+    rm = N('ShaderNodeMath'); rm.operation = 'MAXIMUM'
+    old = p.inputs['Roughness'].links[0].from_node if p.inputs['Roughness'].links else None
+    if old: L(old.outputs['Result'], rm.inputs[0])
+    L(rr.outputs['Result'], rm.inputs[1]); L(rm.outputs[0], p.inputs['Roughness'])
+    br.inputs['Mortar Smooth'].default_value = 0.6
+    m['v8_jitter'] = 1; R['modified'].append({'name': m.name, 'change': 'per-tile hue/value jitter +-8 %, glaze roughness 0.14-0.32, softened (bevelled) joints', 'why': 'review r2'})
+
+def balustrade_r3():
+    bal = get('Balustrade Master Balcony glass and rail')
+    if not bal or get(P + 'Master balcony shoe channel 0'): return
+    ge = bpy.data.materials.get(P + 'glass edge neutral') or copy_mat('Glass edge', P + 'glass edge neutral')
+    if ge:
+        pr = next((n for n in ge.node_tree.nodes if n.type == 'BSDF_PRINCIPLED'), None)
+        if pr and not pr.inputs['Base Color'].links: pr.inputs['Base Color'].default_value = (*_lin('#a9b2a8'), 1)
+        swap_mat(bal, 'Glass edge', ge, 'review r2: neutral low-tint glass edge (no cyan line)')
+    gi = next((i for i, s in enumerate(bal.material_slots) if s.material and s.material.name == 'Glass pane'), None)
+    if gi is None: return
+    mw = bal.matrix_world; me = bal.data; runs = {}
+    for p in me.polygons:                                               # big glass faces only, clustered by plane (5 cm bins)
+        if p.material_index != gi or p.area < 0.05: continue
+        n = (mw.to_3x3() @ p.normal).normalized(); c = mw @ p.center
+        if abs(n.x) > 0.9: key = ('x', round(c.x / 0.05))
+        elif abs(n.y) > 0.9: key = ('y', round(c.y / 0.05))
+        else: continue
+        for v in p.vertices:
+            w = mw @ me.vertices[v].co; r = runs.setdefault(key, [Vector((1e9,) * 3), Vector((-1e9,) * 3)])
+            r[0] = Vector(map(min, r[0], w)); r[1] = Vector(map(max, r[1], w))
+    merged = {}
+    for (ax_, b), (lo, hi) in runs.items():                             # the two faces of one pane -> one run
+        k2 = next((k for k in merged if k[0] == ax_ and abs(k[1] - b) <= 1), (ax_, b))
+        if k2 in merged: merged[k2] = [Vector(map(min, merged[k2][0], lo)), Vector(map(max, merged[k2][1], hi))]
+        else: merged[k2] = [lo, hi]
+    runs = {k[0] + str(i): v for i, (k, v) in enumerate(merged.items())}
+    ab = _antique_brass()
+    for k, (key, (lo, hi)) in enumerate(runs.items()):
+        gz = ground_z((lo.x + hi.x) / 2, (lo.y + hi.y) / 2); z0 = min(lo.z - 0.005, gz if gz is not None else lo.z)
+        if key.startswith('y'): c = (lo.y + hi.y) / 2; a, b = (lo.x, c - 0.022, z0), (hi.x, c + 0.022, lo.z + 0.09)
+        else: c = (lo.x + hi.x) / 2; a, b = (c - 0.022, lo.y, z0), (c + 0.022, hi.y, lo.z + 0.09)
+        created(_box(P + f'Master balcony shoe channel {k}', a, b, ab), 'review r2: continuous 44 mm antique-brass shoe channel along the glass base (replaces the lone spigot block look)')
+
+def curtain_rods_r3(extra=0.15):
+    """review r2: rods ran ~0.5 m past the curtain stack with nothing on them; each rod end now stops `extra` past its outermost stack,
+    finial and bracket brought in with it"""
+    for name in ('Living – Curtains #26', 'Family Lounge – Curtains #138', 'Bedroom 3 – Curtains #148', 'Bedroom 2 – Curtains #103'):
+        root = get(name)
+        if not root: continue
+        parts = meshes(root); rod = next((q for q in parts if q.name.endswith('_rod')), None)
+        cl = [bounds([q]) for q in parts if '_cloth' in q.name]
+        if not rod or not cl: continue
+        rlo, rhi = bounds([rod]); ax = Vector((1, 0, 0)) if (rhi.x - rlo.x) > (rhi.y - rlo.y) else Vector((0, 1, 0))
+        for sign in (1, -1):
+            a = ax * sign; alo, ahi = bounds(parts); ext = max(ahi.dot(a), alo.dot(a))
+            cmax = max(max(lo.dot(a), hi.dot(a)) for lo, hi in cl)
+            rod_end = max(rlo.dot(a), rhi.dot(a))
+            if rod_end - cmax <= extra + 0.05: continue
+            delta = (cmax + extra) - rod_end
+            for q in parts:
+                if q is rod:
+                    me = q.data; inv = q.matrix_world.inverted()
+                    for v in me.vertices:
+                        w = q.matrix_world @ v.co
+                        if w.dot(a) > cmax + extra: v.co = inv @ (w + a * ((cmax + extra) - w.dot(a)))
+                    me.update()
+                elif '_cloth' not in q.name and not q.name.endswith('_rings'):
+                    lo, hi = bounds([q]); c = (lo + hi) / 2
+                    if c.dot(a) > cmax + 0.02: q.matrix_world = Matrix.Translation(a * delta) @ q.matrix_world
+            upd(); R['modified'].append({'name': name, 'change': f"rod {'+' if sign > 0 else '-'}{'x' if ax.x else 'y'} end shortened by {-delta:.2f} m to {extra:.2f} m past the stack, finial/bracket moved in", 'why': 'review r2: bare rod past the curtain'})
+
+
 # ---------------------------------------------------------------- West Balcony tree  (#13)
 def _bark_mat():
     m = bpy.data.materials.get(P + 'frangipani bark')
@@ -1088,7 +1345,7 @@ def apply(log=print):
     sc = bpy.context.scene
     if sc.get('v8_rooms_applied'): log('v8_rooms: already applied'); return R
     upd()
-    for step in (bedroom2, bedroom3, master, maid, maid_almirah, maid_finish, balcony_tree, curtains, colour_story, bedroom2_r2, bedroom3_r2, maid_r2, curtain_rings_tidy):
+    for step in (soffit_leftovers, bedroom2, bedroom3, master, maid, maid_almirah, maid_finish, balcony_tree, curtains, colour_story, bedroom2_r2, bedroom3_r2, maid_r2, curtain_rings_tidy, bedroom2_r3, bedroom3_r3, maid_r3, balustrade_r3, curtain_rods_r3):
         try: step()
         except Exception as e:
             import traceback; traceback.print_exc(); R['skipped'].append(f'{step.__name__}: ERROR {e!r}')

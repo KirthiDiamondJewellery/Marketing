@@ -8,7 +8,7 @@ SHOTS = {   # name: (eye xy, look-at xy, lens mm, shift_y) - level camera at 1.5
  'bed2_wardrobe_clear': ((-7.30,-2.50), (-4.6,-4.7), 24, -0.15),
  'bed2_desk_walkway':   ((-5.20,-4.60), (-6.0,-2.0), 24, -0.10),
  'bed2_slider_path':    ((-5.40,-2.55), (-7.8,-4.6), 24, -0.08),
- 'bed3_from_entry':     ((6.05,3.75), (8.8,1.1), 24, -0.10),
+ 'bed3_from_entry':     ((7.20,3.45), (8.5,-0.3), 24, -0.10),
  'bed3_wardrobe_alcove':((7.60,0.05), (8.5,4.3), 24, -0.02),
  'bed3_headboard':      ((9.10,1.10), (6.4,1.35), 24, -0.10),
  'bed3_slider_path':    ((8.30,3.20), (8.9,-0.3), 24, -0.10),
@@ -20,8 +20,8 @@ SHOTS = {   # name: (eye xy, look-at xy, lens mm, shift_y) - level camera at 1.5
  'master_plant_curtain':((-1.20,-7.00), (0.8,-9.0), 24, -0.05),
  'master_balustrade':   ((-1.10,-7.85), (2.5,-8.3), 28, -0.05),
  'maid_almirah':        ((-7.45,7.75), (-5.4,8.75), 24, -0.05),
- 'maid_room':           ((-5.40,7.80), (-7.6,8.6), 24, -0.12),
- 'maid_bath':           ((-4.55,7.98), (-4.45,9.1), 24, -0.28),
+ 'maid_room':           ((-5.55,7.70), (-7.5,8.55), 24, -0.18),
+ 'maid_bath':           ((-5.10,7.85), (-3.9,8.20), 24, -0.20),
  'bed2_wide':           ((-7.45,-2.30), (-4.6,-4.6), 24, 0.04),
  'west_balcony_frangipani': ((-8.55,4.55), (-8.75,6.7), 24, -0.10),
  'utility_frangipani':  ((-6.60,5.70), (-8.6,6.7), 24, 0.0),
@@ -36,6 +36,7 @@ if ceil: ceil.hide_render=False
 try:
     import detglass; detglass.fix_scene_glass()
 except Exception as e: print('detglass', e)
+sc.view_settings.use_white_balance=True; sc.view_settings.white_balance_temperature=3500   # global render grade (STYLE.md @0db415c)
 sc.render.engine='CYCLES'; c=sc.cycles; c.device='CPU'; c.samples=int(os.environ.get('SPP',64)); c.use_adaptive_sampling=True
 c.use_denoising=True; c.denoiser='OPENIMAGEDENOISE'; c.denoising_input_passes='RGB_ALBEDO_NORMAL'
 c.max_bounces=8; c.diffuse_bounces=4; c.glossy_bounces=4; c.transmission_bounces=8; c.transparent_max_bounces=12; c.sample_clamp_indirect=10
