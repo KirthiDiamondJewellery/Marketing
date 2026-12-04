@@ -1,4 +1,4 @@
-"""render the 4 main-kitchen previews: python3 v7/render_main.py <blend> <outdir> [samples] [views] [scale%]"""
+"""render the 5 main-kitchen previews: python3 v7/render_main.py <blend> <outdir> [samples] [views] [scale%]"""
 import bpy, sys, os, math
 from mathutils import Vector
 a = sys.argv[sys.argv.index('--') + 1:] if '--' in sys.argv else sys.argv[1:]
@@ -7,8 +7,8 @@ pct = int(a[4]) if len(a) > 4 else 100
 bpy.ops.wm.open_mainfile(filepath=blend); os.makedirs(outd, exist_ok=True)
 sc = bpy.context.scene; sc.render.engine = 'CYCLES'; cy = sc.cycles; cy.device = 'CPU'; cy.samples = samples; cy.use_denoising = True
 vs = sc.view_settings; vs.use_white_balance = True
-# STYLE.md grade: lamp-lit views 3500 K, daylight-dominated views 4000-4500 K; every main-kitchen view is lit mainly by the window / sun
-WB = {'01_entrance': 4200.0, '02_window_back': 4200.0, '03_range_wall': 4200.0, '04_dresser_island': 4200.0}
+# STYLE.md grade: lamp-lit views 3500 K, daylight-dominated views 4000-4500 K; the main kitchen's one window is small, so every view is lit mainly by the 2700 K lamps -> 3500 K
+WB = {'01_entrance': 3500.0, '02_window_back': 3500.0, '03_range_wall': 3500.0, '04_dresser_island': 3500.0, '05_wide': 3500.0}
 try: cy.denoiser = 'OPENIMAGEDENOISE'
 except Exception: pass
 cy.use_adaptive_sampling = True; cy.adaptive_threshold = 0.03; cy.max_bounces = 6; cy.diffuse_bounces = 3; cy.glossy_bounces = 3; cy.transmission_bounces = 6
@@ -16,10 +16,11 @@ sc.render.resolution_x, sc.render.resolution_y, sc.render.resolution_percentage 
 sc.render.image_settings.file_format = 'JPEG'; sc.render.image_settings.quality = 90
 sc.render.threads_mode = 'FIXED'; sc.render.threads = 4
 VIEWS = {
-    '01_entrance': ((-1.10, 2.55, 1.55), (-1.10, 7.0, 1.30), 24),
-    '02_window_back': ((-2.55, 6.95, 1.55), (-0.35, 4.2, 1.25), 24),
-    '03_range_wall': ((0.30, 4.40, 1.50), (-0.35, 7.6, 1.50), 26),
-    '04_dresser_island': ((0.50, 6.30, 1.55), (-3.0, 4.9, 1.30), 24),
+    '01_entrance': ((-1.10, 2.00, 1.50), (-1.10, 7.0, 1.30), 24),
+    '02_window_back': ((-2.55, 6.95, 1.50), (-0.35, 4.2, 1.25), 24),
+    '03_range_wall': ((0.20, 4.40, 1.50), (-0.40, 7.6, 1.45), 24),
+    '04_dresser_island': ((0.50, 6.30, 1.50), (-3.0, 4.9, 1.30), 24),
+    '05_wide': ((-2.45, 2.30, 1.50), (-0.20, 7.30, 1.20), 24),
 }
 cd = bpy.data.cameras.new('prev'); cam = bpy.data.objects.new('prev cam', cd); sc.collection.objects.link(cam); sc.camera = cam
 cd.clip_start = 0.05

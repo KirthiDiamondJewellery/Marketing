@@ -1,4 +1,4 @@
-"""v7 MAIN kitchen rebuild (client photo: sage inset-shaker kitchen, terrazzo tops, copper bells, stainless range, glazed dresser).
+"""v7 MAIN kitchen rebuild (client photo: sage inset-shaker kitchen, terrazzo tops, copper bells, cream-enamel range, glazed dresser).
 
     import v7_main_kitchen as MK; MK.apply()          # works on whatever blend is open
     python3 mods/v7_main_kitchen.py <in.blend> <out.blend>
@@ -9,11 +9,16 @@ their two 'Lamp N' lights, the marble waterfall ends, the island stools, the flo
 Kitchen rafters ('Kitchen – rafter*'), the ceiling light and the vase on the window worktop stay.
 
 Layout (Blender metres, room x -3.47..0.78, y 4.02..7.63, ceiling 2.90):
-  north run under the window (x -2.94..0.12) + stainless range at the east end of it, sage plaster hood, oak shelf in the NE corner;
-  short east return (y 6.44..7.63) with a terracotta plant, botanical print and brass sconce on the plain east wall;
+  north run under the window (x -2.94..0.12) + cream-enamel range (antique-brass knobs / rail) at its east end, sage plaster hood,
+  oak shelves in the NE corner; short east return (y 6.44..7.63) with a terracotta plant, botanical print between two brass sconces;
+  white-painted 4 x 3 window frame (client photo) with an oak sill; full-length terrazzo splashback, up to the hood behind the range;
+  east wall: old-teak plate rail (y 4.70..5.36) with an antique-brass and a copper thali; 100 mm old-teak skirting on every exposed
+  wall run, found by ray casts (stops at openings and joinery);
   west wall: tall glazed sage dresser (south) + panelled fridge housing (north), cornice up to the ceiling, notched round the rafter;
-  island 1.38 x 0.99 (x -1.79..-0.41, y 4.95..5.94) with undermount sink + brass tap, 2 oak stools with cream seats on the dining side,
-  3 copper bell pendants, cream flat-weave runner in the work aisle.
+  island (x -1.79..-0.41) centred on the island rafter, fireclay undermount sink + brass tap, jug of white blooms, bowl of lemons,
+  2 oak stools with mustard velvet seats on the dining side; 3 copper bells at 0.58 m centres on the island rafter (brass roses),
+  6 antique-brass spots on the rafters (2700 K), cream flat-weave runner with an indigo woven border in the work aisle.
+  Hero colours: sage + copper/terracotta, mustard (stools, lemons, ochre jar), indigo (dresser bowls, runner border).
 Clearances: island <-> north run 1.09 m, island <-> dresser fronts 1.02 m, island <-> east wall 1.19 m.
 """
 import bpy, bmesh, math, os, sys, random
@@ -48,7 +53,7 @@ def _place_island(cy):
 TALL_Y0, TALL_Y1, TALL_D = 4.22, 5.72, 0.64            # west tall bank
 TALL_TOP = 2.70
 RAFTERS_Y = (5.25, 6.10, 6.90)                         # restyle_v5a kitchen rafters (0.12 wide, z 2.74..2.90)
-PENDANT_DX = (-0.50, 0.0, 0.50)                        # along the island axis
+PENDANT_DX = (-0.58, 0.0, 0.58)                        # along the island axis
 
 # ------------------------------------------------------------------------------------------------ materials
 def _get(name): return bpy.data.materials.get(name)
@@ -133,8 +138,8 @@ def _materials():
     M['frame_wood'] = M['teak_dark']
     M['glass_clear'] = _clear_glass()
     M['enamel_in'] = mat('Kitchen v7 pendant enamel', '#f3eee2', 0.35)
-    M['bulb'] = _warm_emit(mat('Kitchen v7 bulb', '#fff4e0', 0.5), 12.0)
-    M['spot'] = _warm_emit(mat('Kitchen v7 hood spot', '#fff4e0', 0.5), 20.0)
+    M['bulb'] = _warm_emit(mat('Kitchen v7 bulb', '#fff4e0', 0.5), 5.0)                    # frosted 2700 K glow, no white core
+    M['spot'] = _warm_emit(mat('Kitchen v7 hood spot', '#fff4e0', 0.5), 4.0)                # hood LEDs read amber-warm, never white points
     M['cab_led'] = _warm_emit(mat('Kitchen v7 cabinet LED', '#fff4e0', 0.5), 14.0)
     M['cab_in'] = mat('Kitchen v7 cabinet interior', '#ece4d4', 0.7)
     M['flower'] = mat('Kitchen v7 white bloom', '#f4f1ea', 0.6, 0.0, Subsurface_Weight=0.2)
@@ -149,6 +154,9 @@ def _materials():
     M['lemon'] = K.peel_material('Kitchen lemon', '#e6c63c', '#d9b02a', 0.42, 0.25, 900.0)
     M['cream'] = add_bump(mat('Kitchen v7 cream seat', '#ebe3d2', 0.92, 0.0, Sheen_Weight=0.5, Sheen_Roughness=0.4), scale=900.0, strength=0.25, distance=0.0008)
     M['win'] = mat('Kitchen v7 window paint', '#ece8de', 0.45)
+    M['mustard'] = add_bump(mat('Kitchen v7 mustard velvet', '#b3821f', 0.8, 0.0, Sheen_Weight=0.9, Sheen_Roughness=0.35), scale=1100.0, strength=0.2, distance=0.0006)
+    M['glaze_indigo'] = K.glaze_material('Kitchen glaze indigo', '#2c3f73')
+    M['teak'] = K.wood_material('V7 old teak', 'wood_oak_dark', ['oak_veneer_03', 'oak_veneer_01'], '#7a5232', tile=0.9, rough_mul=0.95, rough_add=0.15)
     return M
 
 # ------------------------------------------------------------------------------------------------ cabinet runs
@@ -178,7 +186,7 @@ def _north_run(B):
     B.add('terrazzo', _prism(pts, WT0, WT1, top_r=0.004, bot_r=0.002, exposed=[True, True, True, True, False, False]))
     # terrazzo splashback, full length: 0.6 m high, under the window sill, up to the hood behind the range, returning on the east wall
     t, top = 0.015, 1.50; wx0, wx1 = WIN_X[0] - 0.06, WIN_X[1] + 0.06
-    segs = [(NX0 - K.OVER, wx0, top), (max(NX0 - K.OVER, wx0), wx1, 1.07), (wx1, HOOD_X0, top), (HOOD_X0, HOOD_X1, 1.62), (HOOD_X1, WX1 - t, top)]
+    segs = [(NX0 - K.OVER, wx0, top), (max(NX0 - K.OVER, wx0), wx1, 1.069), (wx1, HOOD_X0, top), (HOOD_X0, HOOD_X1, 1.62), (HOOD_X1, WX1 - t, top)]
     for a, b, zt in segs:
         if b - a > 0.01: B.add('terrazzo', _box(a, b, WY - t, WY, WT1, zt, bevel=0.002))
     B.add('terrazzo', _box(WX1 - t, WX1, EY0 - K.OVER, WY, WT1, top, bevel=0.002))
@@ -325,7 +333,7 @@ def _tall_bank(B, rng):
     plate = [(0.0, 0.0), (0.06, 0.0), (0.065, 0.004), (0.11, 0.012), (0.125, 0.02), (0.122, 0.022), (0.105, 0.016), (0.06, 0.008), (0.0, 0.006)]
     for i in range(5): B.add('glaze_ivory', _lathe(plate, 32), FW @ _T(0.25, -0.30, z0s + i * 0.016) @ _RZ(i * 31))
     bowl = lambda r, hh: [(0.0, 0.0), (r * 0.42, 0.0), (r * 0.45, 0.004), (r * 0.82, hh * 0.55), (r, hh), (r - 0.003, hh + 0.001), (r * 0.80, hh * 0.56), (r * 0.42, 0.008), (0.0, 0.007)]
-    for i in range(3): B.add('glaze_terra', _lathe(bowl(0.075, 0.065), 28), FW @ _T(0.55, -0.30, z0s + i * 0.03))
+    for i in range(3): B.add('glaze_indigo', _lathe(bowl(0.075, 0.065), 28), FW @ _T(0.55, -0.30, z0s + i * 0.03))
     for jx, r, h, g in ((0.17, 0.055, 0.20, 'glaze_ivory'), (0.33, 0.05, 0.16, 'glaze_sage'), (0.58, 0.06, 0.13, 'glaze_ochre')):
         p = FW @ Vector((jx, -0.30, z1s)); K._jar(B, p.x, p.y, p.z, r, h, g)
     for i in range(3): B.add('glaze_sage', _lathe(bowl(0.08, 0.06), 28), FW @ _T(0.30, -0.30, z2s + i * 0.028))
@@ -393,13 +401,22 @@ def _flower_jug(B, x, y, z, rng):
             for j in range(5):
                 r = 0.026 + rng.uniform(-0.004, 0.006)
                 c = path[3] + Vector((rng.uniform(-0.02, 0.02), rng.uniform(-0.02, 0.02), rng.uniform(-0.015, 0.01))) if j else path[3]
-                k_ = r / 0.035; bm = _lathe([(0.0, 0.0), (0.012 * k_, 0.0), (0.026 * k_, 0.006 * k_), (0.036 * k_, 0.016 * k_), (0.038 * k_, 0.024 * k_), (0.031 * k_, 0.031 * k_),
-                                              (0.018 * k_, 0.035 * k_), (0.008 * k_, 0.033 * k_), (0.0, 0.036 * k_)], 14)
-                B.add('flower', bm, T @ _T(*c) @ _RX(rng.uniform(-30, 30)) @ _RY(rng.uniform(-30, 30)))
+                if j: B.add('stem', _sweep([path[3] - (path[3] - path[2]).normalized() * 0.03, c + Vector((0, 0, 0.004))], 0.0015, 6), T)   # pedicel to the side bloom
+                _bloom(B, T @ _T(*c) @ _RX(rng.uniform(-30, 30)) @ _RY(rng.uniform(-30, 30)), r * 1.15, rng)
         else:
             for j in range(6):
                 t = 0.45 + 0.1 * j; seg = min(int(t * 3), 2); f = t * 3 - seg; p = path[seg].lerp(path[seg + 1], f)
                 B.add('euc', K._leaf(0.04, 0.034, droop=0.1, cup=0.1), T @ _T(*p) @ _RZ(rng.uniform(0, 360)) @ _RY(-rng.uniform(5, 35)))
+
+def _bloom(B, T, r, rng):
+    """white chrysanthemum-like bloom: three rings of slim cupped petals round a small cream-green dome, opening upwards (+Z)"""
+    bm = K._uvsphere(r * 0.22, 12, 8); bmesh.ops.scale(bm, vec=(1, 1, 0.6), verts=bm.verts); B.add('stem', bm, T @ _T(0, 0, r * 0.12))
+    for ring, (n, L, tilt) in enumerate(((14, 1.0, 12), (11, 0.78, 38), (8, 0.55, 64))):
+        off = rng.uniform(0, 360)
+        for k in range(n):
+            a = off + 360.0 * k / n + rng.uniform(-6, 6)
+            B.add('flower', K._leaf(r * L * rng.uniform(0.9, 1.08), r * 0.36 * L, droop=0.08 + 0.1 * (ring == 0), cup=0.5, nu=5, nv=1),
+                  T @ _T(0, 0, r * 0.06 * ring) @ _RZ(a) @ _RY(-tilt - rng.uniform(-6, 6)) @ _T(r * 0.08, 0, 0))
 
 def _lota(B, x, y, z):
     """old hand-beaten brass lota on the window counter"""
@@ -417,6 +434,73 @@ def _crock(B, x, y, z):
         B.add('oak', _sweep([Vector((0, 0, 0.03)) + d, top], 0.0065, 8), T)
         bm = K._uvsphere(0.03, 12, 8); bmesh.ops.scale(bm, vec=(0.75, 0.35, 1.25), verts=bm.verts); B.add('oak', bm, T @ _T(*(top + Vector((0, 0, 0.03)))) @ _RZ(a))
 
+
+def _lemon_bowl(B, x, y, z, rng):
+    """footed cream stoneware bowl of lemons on the island (as in the client photo)"""
+    T = _T(x, y, z)
+    B.add('glaze_ivory', _lathe([(0.0, 0.0), (0.055, 0.0), (0.058, 0.004), (0.05, 0.03), (0.06, 0.04), (0.11, 0.075), (0.135, 0.115), (0.138, 0.122), (0.132, 0.123),
+                                 (0.105, 0.085), (0.06, 0.052), (0.0, 0.048)], 40), T)
+    def z_in(r): return 0.048 + 0.004 * r / 0.06 if r <= 0.06 else 0.052 + (r - 0.06) / 0.045 * 0.033      # inner bowl surface
+    ring = [(0.058 * math.cos(math.radians(a)), 0.058 * math.sin(math.radians(a))) for a in (10, 85, 160, 235, 305)]
+    pts = [(px, py, z_in(math.hypot(px, py)) + 0.0295) for px, py in ring]
+    pts.append((0.004, 0.006, z_in(0.0) + 0.0295 + 0.032))                                               # one on top, resting on the ring
+    for k, (px, py, pz) in enumerate(pts):
+        bm = K._uvsphere(0.034, 16, 10); bmesh.ops.scale(bm, vec=(1.0, 0.86, 0.86), verts=bm.verts)
+        tip = [v for v in bm.verts if abs(v.co.x) > 0.031]
+        for v in tip: v.co.x *= 1.12
+        B.add('lemon', bm, T @ _T(px, py, pz) @ _RZ(rng.uniform(0, 180)) @ _RY(rng.uniform(-6, 6)))
+
+def _plate_rail(B, rng, y0=4.70, y1=5.36, z=1.52):
+    """old-teak plate rail on the plain east wall (brass brackets) with two hand-beaten thalis leaning on it (antique brass, copper)"""
+    F = _frame(WX1, y1, -90); L = y1 - y0; d = 0.10
+    B.add('teak', _box(0, L, -d, 0, z - 0.035, z, bevel=0.004), F)                                         # ledge
+    B.add('teak', _box(0, L, -d, -d + 0.018, z, z + 0.03, bevel=0.004), F)                                 # front lip / plate stop
+    B.add('teak', _box(0, L, -0.018, 0, z + 0.12, z + 0.16, bevel=0.004), F)                               # back rail
+    for bx in (0.12, L - 0.12):
+        B.add('brass', _prism([(bx - 0.008, -d + 0.01), (bx + 0.008, -d + 0.01), (bx + 0.008, 0), (bx - 0.008, 0)], z - 0.035 - 0.004, z - 0.035), F)
+        B.add('brass', _sweep([F @ Vector((bx, -0.0075, z - 0.17)), F @ Vector((bx, -d + 0.02, z - 0.04))], 0.006, 8))
+        B.add('brass', _box(bx - 0.012, bx + 0.012, -0.006, 0, z - 0.19, z - 0.03, bevel=0.002), F)
+    for xc, r, key in ((0.165, 0.14, 'brass'), (0.48, 0.17, 'copper')):
+        prof = [(0.0, 0.0), (r * 0.72, 0.0), (r * 0.76, 0.002), (r * 0.94, 0.018), (r, 0.026), (r - 0.004, 0.028), (r * 0.93, 0.021), (r * 0.74, 0.006), (0.0, 0.005)]
+        yb = -d + 0.018 + 0.004; lean = math.asin((-0.004 - yb) / (2 * r)); sl, cl = math.sin(lean), math.cos(lean)
+        D = F @ _T(xc, yb + r * sl, z + 0.003 + r * cl) @ _RX(90 - math.degrees(lean))
+        B.add(key, _lathe(prof, 48), D)
+
+def _skirting(root, M):
+    """100 x 14 mm old-teak skirting on every exposed kitchen wall run (found by ray casts at 5 cm height; stops at openings and joinery)"""
+    bpy.context.view_layer.update(); dg = bpy.context.evaluated_depsgraph_get(); sc = bpy.context.scene
+    walls = [  # (fixed coord, axis along, a, b, inward normal)
+        ('x', WX0, 4.128, WY, (1, 0)), ('x', WX1, 4.128, WY, (-1, 0)), ('y', WY, WX0, WX1, (0, -1)), ('y', 4.128, WX0, WX1, (0, 1))]
+    t, h = 0.014, 0.10; bm = bmesh.new(); runs = []
+    def add(b):
+        me = bpy.data.meshes.new('_t'); b.to_mesh(me); b.free(); bm.from_mesh(me); bpy.data.meshes.remove(me)
+    for ax, c, a, b, n in walls:
+        n = Vector((n[0], n[1], 0)); ok = []
+        ss = [a + 0.005 + i * 0.01 for i in range(int((b - a) / 0.01))]
+        for u in ss:
+            p = Vector((c, u, 0.05)) if ax == 'x' else Vector((u, c, 0.05))
+            src = p + n * 0.10; hit, loc, nn, i, o, m = sc.ray_cast(dg, src, -n, distance=0.2)
+            good = bool(hit) and abs((loc - p).dot(n)) < 0.012 and not o.name.startswith('Kitchen v7')
+            if good:                                                       # nothing built over this strip of floor (joinery carcass / plinth)
+                for q in (p + n * 0.02, p + n * 0.06):
+                    if sc.ray_cast(dg, q, Vector((0, 0, 1)), distance=0.95)[0]: good = False; break
+            ok.append(good)
+        i = 0
+        while i < len(ss):
+            if not ok[i]: i += 1; continue
+            j = i
+            while j + 1 < len(ss) and ok[j + 1]: j += 1
+            u0, u1 = ss[i] - 0.005, ss[j] + 0.005
+            u0 = a + (t if ax == 'x' else 0.0) if u0 - a < 0.02 else u0 + 0.004     # butt the N/S runs at inside corners; open ends stop 4 mm
+            u1 = b - (t if ax == 'x' else 0.0) if b - u1 < 0.02 else u1 - 0.004     # short of the jamb / threshold
+            if u1 - u0 > 0.05:
+                runs.append((ax, round(c, 3), round(u0, 3), round(u1, 3)))
+                if ax == 'x': x0, x1 = sorted((c, c + n.x * t)); add(_box(x0, x1, u0, u1, 0.0, h, bevel=0.002))
+                else: y0, y1 = sorted((c, c + n.y * t)); add(_box(u0, u1, y0, y1, 0.0, h, bevel=0.002))
+            i = j + 1
+    if not runs: bm.free(); return None, runs
+    o = obj_from_bm('Kitchen v7 – teak skirting', bm, M['teak']); smooth(o, 40); adopt(root, o); return o, runs
+
 # ------------------------------------------------------------------------------------------------ stools, pendants, sconce
 def _stool(B, x, y, rot=0.0):
     T = _T(x, y, 0) @ _RZ(rot); zs = 0.60
@@ -431,7 +515,7 @@ def _stool(B, x, y, rot=0.0):
         a0, a1 = math.radians(45 + 90 * k), math.radians(45 + 90 * (k + 1)); r = rr(zs - 0.05)
         B.add('oak', _sweep([(r * math.cos(a0), r * math.sin(a0), zs - 0.04), (r * math.cos(a1), r * math.sin(a1), zs - 0.04)], 0.012, 10), T)
     B.add('oak', _lathe([(0.0, zs - 0.02), (0.168, zs - 0.02), (0.175, zs - 0.012), (0.175, zs + 0.004), (0.170, zs + 0.010), (0.0, zs + 0.010)], 40), T)
-    B.add('cream', _lathe([(0.0, zs + 0.008), (0.160, zs + 0.008), (0.172, zs + 0.016), (0.178, zs + 0.034), (0.172, zs + 0.054), (0.155, zs + 0.064), (0.10, zs + 0.069), (0.0, zs + 0.071)], 48), T)
+    B.add('mustard', _lathe([(0.0, zs + 0.008), (0.160, zs + 0.008), (0.172, zs + 0.016), (0.178, zs + 0.034), (0.172, zs + 0.054), (0.155, zs + 0.064), (0.10, zs + 0.069), (0.0, zs + 0.071)], 48), T)
 
 def _pendant(B, x, y, z_bottom=WT1 + 0.78, z_top=CEIL, rose=True):
     """copper bell: canopy on the ceiling, thin copper rod, bell 26 cm with an ivory enamel inside, warm bulb"""
@@ -494,7 +578,7 @@ def _print_image():
     im.resize((W, H), Image.LANCZOS).save(path); return path
 
 def _rug_image():
-    path = os.path.join(GEN, 'runner_flatweave.png')
+    path = os.path.join(GEN, 'runner_flatweave_indigo.png')
     if os.path.exists(path): return path
     import numpy as np
     from PIL import Image
@@ -506,7 +590,7 @@ def _rug_image():
     img = base[None, None, :] * (1 + rib + slub)[..., None]
     # woven border: two taupe lines with a row of small dashes between, ~7 cm in from the edge
     dx = np.minimum(x, W - 1 - x); dy = np.minimum(y, H - 1 - y); dd = np.minimum(dx, dy)
-    taupe = np.array([150, 138, 118], np.float32); dark = np.array([110, 100, 86], np.float32)
+    taupe = np.array([58, 72, 118], np.float32); dark = np.array([40, 50, 88], np.float32)            # indigo woven border (repeats the dresser's indigo bowls)
     for lo, hi, c in ((40, 46, taupe), (74, 80, taupe)):
         m = (dd >= lo) & (dd < hi); img[m] = c * (1 + slub[m][:, None] * 0.5)
     band = (dd >= 52) & (dd < 68)
@@ -637,11 +721,12 @@ def _light(root, name, loc, energy, color=(1.0, 0.78, 0.55), radius=0.03, kind='
     o = bpy.data.objects.new(name, ld); bpy.context.scene.collection.objects.link(o); o.location = loc; adopt(root, o); return o
 
 def _sun_patch(root):
-    """warm low-angle 'sun' spot outside the kitchen window: throws the glazing-bar pattern onto worktop and floor (kitchen only)"""
-    ld = bpy.data.lights.new('Kitchen v7 – window sun', 'SPOT'); ld.energy = 9000.0; ld.spot_size = math.radians(24); ld.spot_blend = 0.4
+    """warm 'sun' spot outside the kitchen window: throws the glazing-bar pattern onto worktop and floor (kitchen only)"""
+    ld = bpy.data.lights.new('Kitchen v7 – window sun', 'SPOT'); ld.energy = 7500.0; ld.spot_size = math.radians(30); ld.spot_blend = 0.4
     ld.shadow_soft_size = 0.02; ld.use_temperature = True; ld.temperature = 4800.0
     o = bpy.data.objects.new(ld.name, ld); bpy.context.scene.collection.objects.link(o)
-    src, tgt = Vector(((WIN_X[0] + WIN_X[1]) / 2 + 0.5, WY + 3.2, 3.9)), Vector((-1.6, 5.6, 0.0))
+    # high enough (about 63 deg) that the lites land on the window worktop and the aisle floor / runner, never on the island's sage face
+    src, tgt = Vector(((WIN_X[0] + WIN_X[1]) / 2 + 0.6, WY + 2.2, 6.0)), Vector((-2.25, 7.0, 0.4))
     o.location = src; o.rotation_euler = (tgt - src).to_track_quat('-Z', 'Y').to_euler(); adopt(root, o); return o
 
 # beam-mounted antique-brass spots (STYLE: beam-mounted lights over the kitchen), (beam y, x, target) - lights the worktops now the ceiling disc is gone
@@ -676,6 +761,7 @@ def apply(verbose=True):
         K._kettle(B, (RANGE_X0 + RANGE_X1) / 2 - 0.20, 7.399, pan_z, face=-120)
         _crock(B, RANGE_X0 - 0.16, 7.44, WT1)                                                                                 # utensils by the range
         _lota(B, -2.25, 7.42, WT1)                                                                                             # antique brass lota (the room's antique accent)
+        _lemon_bowl(B, IS_X0 + 0.26, TOP_IS[2] + 0.24, WT1, rng); _plate_rail(B, rng)
         _plant(B, _T(0.47, 6.68, WT1), rng, pot_r=0.11, pot_h=0.19, stems=15, hmin=0.18, hmax=0.40, leaf=0.09)                 # terracotta pot on the return
         sy = TOP_IS[2] - 0.22
         for x in (-1.42, -0.78): _stool(B, x, sy, rot=0.0)
@@ -709,12 +795,18 @@ def apply(verbose=True):
         extra.append(K._towel(root, 'Kitchen v7', Matrix.Identity(4), dict(yf=7.017 - 0.045 + 0.032, zs=0.705 + 0.036, xc=cx - 0.27), tm, width=0.22))
     except Exception as ex: print('v7_main_kitchen: towel skipped', ex)
     objs = B.flush(root, 'Kitchen v7', M) + extra
+    sk, sk_runs = _skirting(root, M)
+    if sk: objs.append(sk)
     for i, p in enumerate(pts): objs.append(_light(root, f'Kitchen v7 – pendant light {i + 1}', p, 28.0))
     for i, sc in enumerate(scs): objs.append(_light(root, f'Kitchen v7 – sconce light {i + 1}', sc, 6.0, radius=0.02))
     for i, (loc, d) in enumerate(spots):
         o = _light(root, f'Kitchen v7 – beam spot {i + 1}', loc, 45.0, radius=0.025, kind='SPOT')
         o.data.spot_size = math.radians(48); o.data.spot_blend = 0.55; o.rotation_euler = d.to_track_quat('-Z', 'Y').to_euler(); objs.append(o)
     objs.append(_sun_patch(root))
+    for o in [o for o in bpy.data.objects if o.parent is None and o.name.startswith('Kitchen – Vase')]:     # kept decor: sit it on the new top
+        bpy.context.view_layer.update(); fam = [o] + list(o.children_recursive)
+        zmin = min((c.matrix_world @ Vector(v)).z for c in fam if c.type == 'MESH' for v in c.bound_box)
+        if 0.80 < zmin < WT1 + 0.0015: o.location.z += WT1 + 0.0015 - zmin
     objs += _window(M)
     kc = bpy.data.collections.get('Kitchen')
     if kc:
@@ -726,6 +818,7 @@ def apply(verbose=True):
     if verbose:
         print('v7_main_kitchen: beams', [(round((b[2] + b[3]) / 2, 3), round(b[0], 3), round(b[4], 3)) for b in sorted(allb, key=lambda b: b[2])])
         print('v7_main_kitchen: pendants', [tuple(round(v, 3) for v in p) for p in pts], 'on block canopies' if blk else 'with own roses')
+        print('v7_main_kitchen: skirting runs', sk_runs)
         print('v7_main_kitchen: beam spots', [(tuple(round(v, 3) for v in l), tuple(round(v, 2) for v in d)) for l, d in spots])
     return root
 
