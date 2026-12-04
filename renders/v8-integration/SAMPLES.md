@@ -5,3 +5,4 @@ Sampled = median of the LIT half of the pixels showing that material (ray-cast g
 | material | target | sampled render | hue | view | camera WB (rule) | pixels |
 |---|---|---|---|---|---|---|
 | Door teak | #7a4f2c | #502f24 | 15.0 | 01_bathroom_1.jpg | 3000 K +0.00 EV (lowest warm step) | 960 |
+| Door teak | #7a4f2c | #734533 | 16.9 | 02_bathroom_2.jpg | 3000 K +0.00 EV (lowest warm step) | 960 |
