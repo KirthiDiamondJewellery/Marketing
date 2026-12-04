@@ -597,7 +597,7 @@ def apply(report_path=None):
         if not drop: break
         pieces = [pc for i, pc in enumerate(pieces) if i not in drop]
     _compute_joins(pieces)
-    report['_pieces'] = [dict(room=pc['room'], n=[round(pc['n'].x, 3), round(pc['n'].y, 3)], d=[round(pc['d'].x, 3), round(pc['d'].y, 3)],
+    report['runs'] = [dict(room=pc['room'], n=[round(pc['n'].x, 3), round(pc['n'].y, 3)], d=[round(pc['d'].x, 3), round(pc['d'].y, 3)],
                               off=round(pc['off'], 4), a=round(pc['a'], 4), b=round(pc['b'], 4),
                               ends=['outer' if pc['outer'][e] else ('inner' if pc['join'][e] is not None else 'square') for e in (0, 1)])
                          for pc in pieces]
