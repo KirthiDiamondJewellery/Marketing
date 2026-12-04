@@ -2,7 +2,7 @@
 Cycles CPU, 1280x800, OIDN denoise, the blend's own colour management (Filmic, WB 6600).
 Preview-only light setup (not saved anywhere): every interior light is set to 2700 K blackbody and every plain emissive material
 to a ~2700 K colour, as v8_lighting does flat-wide.
-  evening: sun golden x0.05 and sky x0.10 (low dusk daylight), interior lamps on, exposure +0.1
+  evening: dusk (sun off, sky x0.04), interior lamps on, exposure +0.1
   day:     daylight exactly as in the blend; the lantern and the other lamps are on."""
 import bpy, sys, os, math
 from mathutils import Vector
@@ -13,10 +13,10 @@ os.makedirs(out, exist_ok=True); bpy.ops.wm.open_mainfile(filepath=os.path.abspa
 EYE = 1.5
 EV_EXP = 0.1
 V = {   # name: (camera xyz, look-at xy, lens mm, shift_y, mood). Level cameras (straight verticals), framing by lens shift.
-    '01_hero':    ((1.30, 1.20, 1.60), (6.22, 0.33), 24, -0.015, 'evening'),   # ESE into the brick corner, behind the lounge chairs
-    '02_day':     ((1.30, 1.20, 1.60), (6.22, 0.33), 24, -0.015, 'day'),
+    '01_hero':    ((0.60, 1.85, 1.60), (5.58, 1.41), 24, 0.03, 'evening'),   # ESE into the brick corner from the dining edge
+    '02_day':     ((0.60, 1.85, 1.60), (5.58, 1.41), 24, 0.03, 'day'),
     '03_detail':  ((1.75, -0.05, 1.62), (6.67, 0.82), 35, 0.22, 'evening'),
-    '04_context': ((2.30, 4.85, EYE), (3.70, 1.00), 24, 0.04, 'evening'),
+    '04_context': ((2.30, 4.85, EYE), (3.70, 1.00), 24, 0.04, 'evening'),   # foyer route (walkthrough)
 }
 c = sc.cycles; sc.render.engine = 'CYCLES'; c.device = 'CPU'; c.samples = spp; c.use_adaptive_sampling = True; c.adaptive_threshold = 0.015
 c.use_denoising = True
@@ -51,8 +51,8 @@ cam.data.sensor_width = 36; cam.data.sensor_fit = 'HORIZONTAL'; cam.data.clip_st
 for name, (loc, txy, lens, shift, mood) in V.items():
     if want and name not in want: continue
     ev = mood == 'evening'
-    for o in sun: o.data.energy = sun_e[o.name] * (0.05 if ev else 1.0)
-    if bg: bg.inputs['Strength'].default_value = bg_s * (0.10 if ev else 1.0)
+    for o in sun: o.data.energy = sun_e[o.name] * (0.0 if ev else 1.0)          # dusk: sun below the horizon
+    if bg: bg.inputs['Strength'].default_value = bg_s * (0.04 if ev else 1.0)
     sc.view_settings.exposure = exp0 + (EV_EXP if ev else 0.0)
     cam.data.lens = lens; cam.data.shift_y = shift
     cam.location = loc; tgt = Vector((txy[0], txy[1], loc[2]))

@@ -3,6 +3,7 @@
  "spot": "brick",
  "removed": [],
  "created": [
+  "v8_feature_light dome opal diffuser",
   "v8_feature_light teak noggin (between rafters)",
   "v8_feature_light Driftwood lantern",
   "v8_feature_light shade paper",
@@ -87,6 +88,35 @@
    "why": "the dome pendant's light, moved with it"
   }
  ],
+ "dome_diffuser": {
+  "name": "v8_feature_light dome opal diffuser",
+  "centre": [
+   2.755,
+   2.15,
+   2.324
+  ],
+  "radius": 0.326
+ },
+ "dimmed": [
+  {
+   "name": "Living – gallery spot 0 lamp",
+   "energy_from": 160.0,
+   "energy_to": 80.0,
+   "why": "washes the brick right behind the lantern; dimmed so the lantern owns the corner (review r2)"
+  },
+  {
+   "name": "Living – gallery spot 1 lamp",
+   "energy_from": 160.0,
+   "energy_to": 80.0,
+   "why": "washes the brick right behind the lantern; dimmed so the lantern owns the corner (review r2)"
+  },
+  {
+   "name": "Living – Light",
+   "energy_from": 70.0,
+   "energy_to": 28.0,
+   "why": "dome is now ambient fill, not a second statement light (review r2)"
+  }
+ ],
  "plant": {
   "skipped": true,
   "why": "footprint (4.10, 0.70) r 0.30 is taken by v8_living Sofa; the sofa end anchors the corner"
@@ -105,6 +135,11 @@
   "underside_z": 2.7687,
   "note": "the hang point lies between rafters; the noggin keeps the verified placement and lands both ends on rafters"
  },
+ "root_fork_world": [
+  3.838,
+  0.817,
+  1.7
+ ],
  "lantern": {
   "hang_xy": [
    3.94,
@@ -114,7 +149,7 @@
    1445,
    977
   ],
-  "face_azimuth_deg": 190.0,
+  "face_azimuth_deg": 200.0,
   "hook_underside_z": 2.769,
   "shade": {
    "width": 0.516,
@@ -122,28 +157,28 @@
    "top_z": 2.51,
    "tip_z": 1.766
   },
-  "lowest_point_z": 1.351,
-  "highest_point_z": 2.655,
+  "lowest_point_z": 1.424,
+  "highest_point_z": 2.618,
   "overall_bbox": [
    [
-    3.677,
-    0.421,
-    1.351
+    3.679,
+    0.435,
+    1.424
    ],
    [
-    4.43,
-    1.256,
-    2.655
+    4.198,
+    1.261,
+    2.618
    ]
   ],
-  "branch_extent_tip_to_root_m": 1.304,
-  "branch_path_length_main_limb_m": 1.72,
-  "branch_path_length_with_long_root_m": 2.12,
-  "cord_visible_length_m": 0.196,
+  "branch_extent_tip_to_root_m": 1.195,
+  "branch_path_length_main_limb_m": 1.71,
+  "branch_path_length_with_long_root_m": 2.11,
+  "cord_visible_length_m": 0.197,
   "ribs": 9,
   "light": {
    "type": "point inside shade",
-   "watts_blender": 9.0,
+   "watts_blender": 12.0,
    "kelvin": 2700.0,
    "radius": 0.035,
    "z": 2.244
@@ -169,9 +204,14 @@
     0.0
    ],
    [
+    "v8_feature_light dome opal diffuser",
+    "Living – Ceiling pendant dome",
+    0.54
+   ],
+   [
     "v8_feature_light driftwood branch",
     "v8_feature_light shade paper",
-    1.46
+    0.0
    ],
    [
     "v8_feature_light driftwood branch",
@@ -181,7 +221,7 @@
    [
     "v8_feature_light driftwood branch",
     "v8_feature_light twisted cord",
-    0.77
+    0.23
    ],
    [
     "v8_feature_light shade paper",
@@ -207,32 +247,32 @@
   "clearances": [
    {
     "what": "curtains",
-    "min_m": 0.821,
+    "min_m": 0.835,
     "nearest": "Living – Curtains #26_cloth0"
    },
    {
     "what": "chairs",
-    "min_m": "> 1.0 (nothing within 1 m)",
-    "nearest": null
+    "min_m": 1.786,
+    "nearest": "v8_cane Lounge chair B (petrol velvet barrel) shell"
    },
    {
     "what": "other lamps / pendants / spots",
-    "min_m": 0.413,
-    "nearest": "Living – gallery spot 0"
+    "min_m": 0.358,
+    "nearest": "Living – gallery spot 1"
    },
    {
     "what": "walls (incl. the brick face)",
-    "min_m": 0.04,
+    "min_m": 0.269,
     "nearest": "Walls"
    },
    {
     "what": "plants",
-    "min_m": 0.413,
-    "nearest": "Living – gallery spot 0"
+    "min_m": 0.358,
+    "nearest": "Living – gallery spot 1"
    },
    {
     "what": "sofa",
-    "min_m": 0.482,
+    "min_m": 0.528,
     "nearest": "v8_living Sofa_cushion0"
    },
    {
@@ -242,30 +282,30 @@
    },
    {
     "what": "beams / ceiling",
-    "min_m": 0.122,
+    "min_m": 0.159,
     "nearest": "Dining – ceiling rafter 10"
    }
   ],
   "plan_clearances": {
-   "to_brick_wall_x4.467_m": 0.037,
-   "shade_to_brick_m": 0.27,
-   "branch_or_roots_to_brick_m": 0.037,
-   "to Bedroom 1 – Ceiling pendant": 9.09,
-   "to Bedroom 2 – Ceiling pendant": 9.548,
-   "to Bedroom 3 – Ceiling pendant": 3.378,
-   "to Dining – Pendant lamp #38": 4.794,
-   "to Dining – Pendant lamp #39": 4.763,
-   "to Dining – Pendant lamp #40": 4.763,
-   "to Family Lounge – Ceiling fan": 5.314,
-   "to Foyer – Pendant lamp #10": 3.646,
-   "to Kitchen – globe pendant": 6.098,
-   "to Kitchen – globe pendant.001": 5.353,
-   "to Living – Ceiling pendant": 0.805,
-   "to Living – gallery fancy_picture_frame_02": 0.148,
-   "to Master Bedroom – Ceiling fan": 8.533,
-   "to Master Walk-in – cane pendant": 10.149,
+   "to_brick_wall_x4.467_m": 0.269,
+   "shade_to_brick_m": 0.269,
+   "branch_or_roots_to_brick_m": 0.289,
+   "to Bedroom 1 – Ceiling pendant": 9.091,
+   "to Bedroom 2 – Ceiling pendant": 9.554,
+   "to Bedroom 3 – Ceiling pendant": 3.61,
+   "to Dining – Pendant lamp #38": 4.795,
+   "to Dining – Pendant lamp #39": 4.764,
+   "to Dining – Pendant lamp #40": 4.764,
+   "to Family Lounge – Ceiling fan": 5.324,
+   "to Foyer – Pendant lamp #10": 3.641,
+   "to Kitchen – globe pendant": 6.096,
+   "to Kitchen – globe pendant.001": 5.351,
+   "to Living – Ceiling pendant": 0.803,
+   "to Living – gallery fancy_picture_frame_02": 0.256,
+   "to Master Bedroom – Ceiling fan": 8.546,
+   "to Master Walk-in – cane pendant": 10.16,
    "to Powder Room – glass pendant 0": 8.9,
-   "to Powder Room – glass pendant 1": 8.773
+   "to Powder Room – glass pendant 1": 8.772
   },
   "lowest_point_over_walkways": {
    "slider_strip": 2.042,
@@ -273,14 +313,14 @@
   },
   "lantern_bbox": [
    [
-    3.677,
-    0.421,
-    1.351
+    3.679,
+    0.435,
+    1.424
    ],
    [
-    4.43,
-    1.256,
-    2.706
+    4.198,
+    1.261,
+    2.707
    ]
   ]
  }
