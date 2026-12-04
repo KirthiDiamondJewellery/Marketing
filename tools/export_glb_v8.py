@@ -1,0 +1,40 @@
+"""Per-room light-baked GLBs of the integrated v8 apartment for the phone 3D viewer (model3d/site), via the unchanged model3d/bake3d.py.
+
+    python3.13 tools/export_glb_v8.py --list                                  # prep + room / tri list only
+    python3.13 tools/export_glb_v8.py --rooms kitchen,living --samples 32 --scale 0.5     # test
+    python3.13 tools/export_glb_v8.py --rooms all --samples 96 --scale 1.0 --force          # final (rooms can be split across sessions)
+
+Only the source blend and the cache folder differ from bake3d's defaults (patched in memory; bake3d.py on disk is never edited):
+  SRC_BLEND = $BLEND (default ~/w/out/v8.blend)       CACHE = model3d/cache_v8 (the v5 prep cache must not be reused)
+The camera grade of v8.blend (v8_lighting: use_white_balance, 3500 K) is set before bake3d's save_render writes the atlases, so the baked
+textures carry the same RENDER GRADE as the stills. Every other bake3d.py option passes through unchanged (--site/--work for tests).
+Room ids come from tour/rooms.json (bake3d.load_rooms). Sessions can split the rooms: each writes its own room_<id>.glb and merges
+site/manifest.json per run (run the sessions' outputs through one final `--rooms <id> ...` merge pass, or copy the GLBs + merge manifests).
+"""
+import os, sys
+
+REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+BAKE = os.path.join(REPO, 'model3d', 'bake3d.py')
+BLEND = os.path.expanduser(os.environ.get('BLEND', '~/w/out/v8.blend'))
+WB = float(os.environ.get('WB', '3500'))
+
+src = open(BAKE).read()
+PATCHES = [
+    ("SRC_BLEND = os.path.join(S, 'out', 'v5.blend')", f"SRC_BLEND = {BLEND!r}"),
+    ("CACHE = os.path.join(HERE, 'cache')", "CACHE = os.path.join(HERE, 'cache_v8')"),
+]
+for old, new in PATCHES:
+    assert old in src, f'bake3d.py changed: anchor {old!r} not found'
+    src = src.replace(old, new, 1)
+# grade: every blend bake3d opens gets the v8 camera white balance before anything is baked / saved
+ANCHOR = 'from mathutils import Vector, Matrix\n'
+assert ANCHOR in src and src.count('bpy.ops.wm.open_mainfile(') >= 1
+src = src.replace('bpy.ops.wm.open_mainfile(', '_open_graded(')
+src = src.replace(ANCHOR, ANCHOR + f"""
+def _open_graded(*a, **k):
+    r = bpy.ops.wm.open_mainfile(*a, **k); vs = bpy.context.scene.view_settings
+    vs.use_white_balance = True; vs.white_balance_temperature = {WB}
+    return r
+""", 1)
+sys.argv = [BAKE] + sys.argv[1:]
+exec(compile(src, BAKE, 'exec'), {'__name__': '__main__', '__file__': BAKE})

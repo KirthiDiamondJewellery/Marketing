@@ -1,0 +1,356 @@
+"""Whole-apartment integration build: v5.blend + every v7/v8 package, in manifest order -> v8.blend.
+
+    python3.13 tools/integrate.py [--manifest tools/integration_manifest.json] [--no-fetch] [--from N] [--to N]
+                                  [--checkpoint-every K] [--out PATH] [--workdir ~/w]
+
+1. STAGE (plain git, no bpy): `git fetch origin <branch>` for every branch named in the manifest, then a clean staging tree
+   <workdir>/stage = `git archive <stage_ref> scene plans references` (the shared modules common.py, kitchen.py, decor.py ... and
+   the v7 modules come from stage_ref), overlaid with each module's OWN files from its source commit: <module>.py plus every sibling
+   under scene/mods/ whose name starts with '<module>.' or '<module>_' (json, png textures, *_tex/ dirs, helper scripts) and any
+   extra 'assets' listed for it. Module files are never edited. The committed json of each package is kept in stage/committed/ for
+   the checks. scene/assets -> <workdir>/assets (persistent cache: river panorama, Poly Haven downloads).
+2. BUILD (bpy, one process): opens base_blend (never written), then for each module: sets global_env + its env, runs its 'pre'
+   hooks, imports it fresh from the staging dir (every staged module is purged from sys.modules first, so each package sees the
+   shared modules exactly as they are on disk), calls apply() with only the keyword arguments its signature accepts (log=, a report
+   path, manifest kwargs), runs 'post' hooks (write_log ...). Any exception is caught, logged with its traceback, and the build goes on.
+   Object snapshots before/after each module give created / removed / moved / modified-material lists independent of the packages'
+   own logs. Optional checkpoints (<workdir>/out/ckpt/NN_<module>.blend) allow --from N to resume.
+3. GLOBAL STEPS: door_teak_retune ('Door teak' -> old teak, mean albedo #7a4f2c inside #6b4428..#8a5a30, measured by a Cycles
+   diffuse-colour bake and corrected with a multiply node in front of Base Color).
+4. Saves out_blend and <workdir>/out/integration/build_log.json (+ reports/<module>.json, the per-module apply() return values).
+"""
+import os, sys, json, time, subprocess, shutil, argparse, traceback, importlib, inspect, io, math, tarfile
+
+REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+
+
+def sh(*a, check=True, binary=False):
+    r = subprocess.run(list(a), cwd=REPO, capture_output=True)
+    if check and r.returncode: raise RuntimeError(f'{a}: {r.stderr.decode(errors="replace")}')
+    return r.stdout if binary else r.stdout.decode()
+
+
+# ============================================================================================ 1. staging
+def stage(man, work, fetch=True):
+    st = os.path.join(work, 'stage')
+    branches = sorted({m['branch'] for m in man['modules']} | {man['stage_ref'].split('/', 1)[1]})
+    fetched = {}
+    if fetch:
+        for b in branches:
+            for k in range(4):
+                r = subprocess.run(['git', 'fetch', 'origin', b], cwd=REPO, capture_output=True)
+                if r.returncode == 0: break
+                time.sleep(2 ** (k + 1))
+            fetched[b] = r.returncode == 0
+    if os.path.isdir(st): shutil.rmtree(st)
+    os.makedirs(st)
+    tar = sh('git', 'archive', man['stage_ref'], *man['stage_paths'], binary=True)
+    with tarfile.open(fileobj=io.BytesIO(tar)) as t: t.extractall(st)
+    mods = os.path.join(st, 'scene', 'mods'); com = os.path.join(st, 'committed'); os.makedirs(com)
+    os.makedirs(os.path.join(work, 'assets'), exist_ok=True)
+    if not os.path.exists(os.path.join(st, 'scene', 'assets')): os.symlink(os.path.join(work, 'assets'), os.path.join(st, 'scene', 'assets'))
+    os.makedirs(os.path.join(work, 'assets', 'ph_cache'), exist_ok=True)
+    os.symlink(os.path.join(work, 'assets', 'ph_cache'), os.path.join(mods, 'ph_cache'))
+    info = []
+    for m in man['modules']:
+        ref, path = m['source'].split(':', 1)
+        sha = sh('git', 'rev-parse', m.get('sha') or ref).strip()          # 'sha' pins a commit (final manifest); else latest of ref
+        subj = sh('git', 'log', '-1', '--format=%h %ci %s', sha).strip()
+        files = [f for f in sh('git', 'ls-tree', '-r', '--name-only', sha, 'scene/mods/').split('\n') if f]
+        stem = m['module']
+        mine = [f for f in files if f == path or os.path.relpath(f, 'scene/mods').startswith((stem + '.', stem + '_'))]
+        mine += ['scene/mods/' + a for a in m.get('assets', []) if 'scene/mods/' + a in files]
+        if path not in files: info.append(dict(module=stem, sha=sha, commit=subj, error=f'{path} not found at {ref}')); continue
+        for f in sorted(set(mine)):
+            data = sh('git', 'show', f'{sha}:{f}', binary=True)
+            dst = os.path.join(st, f); os.makedirs(os.path.dirname(dst), exist_ok=True)
+            open(dst, 'wb').write(data)
+            if f.endswith('.json'): open(os.path.join(com, os.path.basename(f)), 'wb').write(data)
+        info.append(dict(module=stem, ref=ref, sha=sha, commit=subj, files=sorted(set(os.path.relpath(f, 'scene/mods') for f in mine))))
+    return st, info, fetched
+
+
+# ============================================================================================ 2. build helpers (bpy)
+def _bpy():
+    import bpy
+    return bpy
+
+
+def snapshot():
+    bpy = _bpy(); s = {}
+    for o in bpy.data.objects:
+        mw = o.matrix_world
+        s[o.name] = dict(t=tuple(round(v, 4) for v in mw.translation), r=tuple(round(v, 3) for v in mw.to_euler()),
+                         sc=tuple(round(v, 3) for v in mw.to_scale()), type=o.type, parent=o.parent.name if o.parent else None,
+                         data=o.data.name if o.data else None,
+                         mats=tuple(sl.material.name if sl.material else '' for sl in o.material_slots) if o.type == 'MESH' else ())
+    return s
+
+
+def diff(a, b):
+    created = [n for n in b if n not in a]; removed = [n for n in a if n not in b]
+    moved, remat, remesh = [], [], []
+    for n in b:
+        if n not in a: continue
+        x, y = a[n], b[n]
+        d = math.dist(x['t'], y['t']); dr = max(abs(p - q) for p, q in zip(x['r'], y['r']))
+        if d > 0.001 or (dr > 0.005 and dr < 6.27) or max(abs(p - q) for p, q in zip(x['sc'], y['sc'])) > 0.002:
+            moved.append(dict(name=n, d=round(d, 4), root=y['parent'] is None or y['parent'] not in a or not _parent_moved(a, b, y['parent'])))
+        if x['mats'] != y['mats']: remat.append(n)
+        if x['data'] != y['data']: remesh.append(n)
+    return dict(created=created, removed=removed, moved=moved, rematerialled=remat, remeshed=remesh)
+
+
+def _parent_moved(a, b, p):
+    if p not in a or p not in b: return False
+    return math.dist(a[p]['t'], b[p]['t']) > 0.001 or a[p]['r'] != b[p]['r']
+
+
+def _purge_staged(stdir):
+    for k, m in list(sys.modules.items()):
+        f = getattr(m, '__file__', None) or ''
+        if f and os.path.abspath(f).startswith(stdir): del sys.modules[k]
+
+
+def _jsonable(x, depth=0):
+    if depth > 6: return str(x)
+    if isinstance(x, dict): return {str(k): _jsonable(v, depth + 1) for k, v in x.items()}
+    if isinstance(x, (list, tuple, set)): return [_jsonable(v, depth + 1) for v in x]
+    if isinstance(x, (str, int, float, bool)) or x is None: return x
+    return str(x)
+
+
+def _world_bounds(o):
+    from mathutils import Vector
+    bb = [o.matrix_world @ Vector(c) for c in o.bound_box]
+    return Vector((min(v.x for v in bb), min(v.y for v in bb), min(v.z for v in bb))), Vector((max(v.x for v in bb), max(v.y for v in bb), max(v.z for v in bb)))
+
+
+# ---- pre / post hooks
+WALKIN = (-4.85, -8.20, -2.70, -5.55)        # master walk-in (v8_wallfix / A2b): x -4.799..-2.769, y -8.1125..-5.6275
+
+
+def hook_delete_fullheight_in_master_walkin(mod_name, ctx, log):
+    bpy = _bpy(); x0, y0, x1, y1 = WALKIN; gone = []
+    for o in list(bpy.data.objects):
+        if o.name not in bpy.data.objects or not o.name.startswith('v8_fullheight '): continue
+        if o.type in ('MESH', 'LIGHT', 'EMPTY', 'CURVE'):
+            lo, hi = _world_bounds(o); cx, cy = (lo.x + hi.x) / 2, (lo.y + hi.y) / 2
+            if x0 <= cx <= x1 and y0 <= cy <= y1:
+                for c in [o] + list(o.children_recursive):
+                    if c.name in bpy.data.objects: gone.append(c.name); bpy.data.objects.remove(c, do_unlink=True)
+    log(f'[pre] deleted {len(gone)} v8_fullheight objects inside the master walk-in {WALKIN}')
+    return dict(deleted_v8_fullheight_in_walkin=gone)
+
+
+def hook_write_log(mod, ctx, log):
+    fn = getattr(mod, 'write_log', None)
+    if fn is None: return {}
+    try:
+        p = fn(os.path.join(ctx['reports'], mod.__name__ + '.module_log.json'))
+        return dict(write_log=p)
+    except TypeError:
+        return dict(write_log=fn())
+
+
+def _river_running():
+    for p in os.listdir('/proc'):
+        if not p.isdigit() or int(p) == os.getpid(): continue
+        try: cmd = open(f'/proc/{p}/cmdline', 'rb').read().split(b'\0')
+        except OSError: continue
+        if any(c.endswith(b'v7_river.py') for c in cmd): return True
+    return False
+
+
+def hook_wait_for_river_pano(mod_name, ctx, log):
+    """a river panorama render already running (started by hand into the asset cache) is waited for instead of started twice."""
+    t = time.time()
+    while _river_running() and time.time() - t < 7200: time.sleep(20)
+    log(f'[pre] waited {time.time() - t:.0f}s for a running v7_river panorama render')
+    return dict(waited_for_river_s=round(time.time() - t))
+
+
+PRE = {'delete_fullheight_in_master_walkin': hook_delete_fullheight_in_master_walkin, 'wait_for_river_pano': hook_wait_for_river_pano}
+POST = {'write_log': hook_write_log}
+
+
+# ---- global step: Door teak -> old teak
+TEAK_LO, TEAK_HI, TEAK_TARGET = '#6b4428', '#8a5a30', '#7a4f2c'
+
+
+def _hex2lin(h):
+    def f(c): c = int(c, 16) / 255; return c / 12.92 if c <= 0.04045 else ((c + 0.055) / 1.055) ** 2.4
+    return [f(h[1:3]), f(h[3:5]), f(h[5:7])]
+
+
+def _lin2hex(c):
+    def g(x): x = max(0.0, min(1.0, x)); return round(255 * (x * 12.92 if x <= 0.0031308 else 1.055 * x ** (1 / 2.4) - 0.055))
+    return '#%02x%02x%02x' % tuple(g(v) for v in c[:3])
+
+
+def bake_albedo(materials, res=48):
+    """mean diffuse albedo (linear RGB) of each material, by a Cycles DIFFUSE/COLOR bake onto a 2 x 2 m plane."""
+    bpy = _bpy(); sc = bpy.context.scene; out = {}
+    eng = sc.render.engine; sc.render.engine = 'CYCLES'; samp = sc.cycles.samples; sc.cycles.samples = 1
+    me = bpy.data.meshes.new('_bake_plane'); me.from_pydata([(-1, -1, 0), (1, -1, 0), (1, 1, 0), (-1, 1, 0)], [], [(0, 1, 2, 3)])
+    me.uv_layers.new(); uv = me.uv_layers[0].data
+    for i, c in enumerate([(0, 0), (1, 0), (1, 1), (0, 1)]): uv[i].uv = c
+    ob = bpy.data.objects.new('_bake_plane', me); sc.collection.objects.link(ob); ob.location = (0, 0, -50)
+    img = bpy.data.images.new('_bake_img', res, res, float_buffer=True)
+    for o in bpy.context.view_layer.objects: o.select_set(False)
+    ob.select_set(True); bpy.context.view_layer.objects.active = ob
+    for m in materials:
+        if not m or not m.use_nodes: continue
+        ob.data.materials.clear(); ob.data.materials.append(m)
+        n = m.node_tree.nodes.new('ShaderNodeTexImage'); n.image = img; m.node_tree.nodes.active = n
+        try:
+            bpy.ops.object.bake(type='DIFFUSE', pass_filter={'COLOR'}, margin=0)
+            px = list(img.pixels); k = len(px) // 4
+            out[m.name] = [sum(px[i::4]) / k for i in range(3)]
+        except Exception as e:
+            out[m.name] = None; print('bake failed', m.name, e)
+        m.node_tree.nodes.remove(n)
+    bpy.data.objects.remove(ob); bpy.data.meshes.remove(me); bpy.data.images.remove(img)
+    sc.render.engine = eng; sc.cycles.samples = samp
+    return out
+
+
+def step_door_teak_retune(log):
+    bpy = _bpy(); m = bpy.data.materials.get('Door teak')
+    if m is None: log('[global] Door teak: material missing'); return dict(error='missing')
+    nt = m.node_tree; bsdf = next((n for n in nt.nodes if n.type == 'BSDF_PRINCIPLED'), None)
+    users = sorted({o.name.split(' – ')[0] for o in bpy.data.objects if o.type == 'MESH' and any(s.material == m for s in o.material_slots)})
+    old = nt.nodes.get('integration teak retune')
+    if old is not None:                                  # idempotent: drop an earlier retune
+        src = old.inputs[6].links[0].from_socket if old.inputs[6].is_linked else None
+        nt.nodes.remove(old)
+        if src is not None: nt.links.new(src, bsdf.inputs['Base Color'])
+    before = bake_albedo([m])[m.name]
+    tgt = _hex2lin(TEAK_TARGET); rep = dict(users=users, before=_lin2hex(before) if before else None, target=TEAK_TARGET, range=[TEAK_LO, TEAK_HI])
+    if not bsdf.inputs['Base Color'].is_linked:
+        bsdf.inputs['Base Color'].default_value = (*tgt, 1.0); rep['method'] = 'flat base colour set'
+    else:
+        src = bsdf.inputs['Base Color'].links[0].from_socket
+        gain = [t / max(b, 1e-4) for t, b in zip(tgt, before)]
+        mx = nt.nodes.new('ShaderNodeMix'); mx.name = mx.label = 'integration teak retune'; mx.data_type = 'RGBA'; mx.blend_type = 'MULTIPLY'
+        mx.inputs[0].default_value = 1.0; mx.inputs[7].default_value = (*gain, 1.0); mx.location = bsdf.location.x - 200, bsdf.location.y + 250
+        nt.links.new(src, mx.inputs[6]); nt.links.new(mx.outputs[2], bsdf.inputs['Base Color'])
+        rep['method'] = 'multiply node in front of Base Color (texture grain kept)'; rep['gain_linear'] = [round(g, 3) for g in gain]
+    after = bake_albedo([m])[m.name]; rep['after'] = _lin2hex(after) if after else None
+    log(f"[global] Door teak retuned: mean albedo {rep['before']} -> {rep['after']} (target {TEAK_TARGET}, range {TEAK_LO}..{TEAK_HI}); {rep['method']}; used by {len(users)} object groups")
+    return rep
+
+
+GLOBAL = {'door_teak_retune': step_door_teak_retune}
+
+
+# ============================================================================================ 3. main
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument('--manifest', default=os.path.join(REPO, 'tools', 'integration_manifest.json'))
+    ap.add_argument('--workdir', default='~/w'); ap.add_argument('--out', default=None)
+    ap.add_argument('--no-fetch', action='store_true'); ap.add_argument('--no-stage', action='store_true')
+    ap.add_argument('--from', dest='frm', type=int, default=1); ap.add_argument('--to', type=int, default=0)
+    ap.add_argument('--checkpoint-every', type=int, default=0)
+    a = ap.parse_args(sys.argv[sys.argv.index('--') + 1:] if '--' in sys.argv else sys.argv[1:])
+    man = json.load(open(a.manifest)); work = os.path.expanduser(a.workdir)
+    out_blend = os.path.expanduser(a.out or man['out_blend']); base = os.path.expanduser(man['base_blend'])
+    idir = os.path.join(work, 'out', 'integration'); rdir = os.path.join(idir, 'reports'); os.makedirs(rdir, exist_ok=True)
+    ckdir = os.path.join(work, 'out', 'ckpt'); os.makedirs(ckdir, exist_ok=True)
+    T0 = time.time()
+    if a.no_stage: st = os.path.join(work, 'stage'); info = json.load(open(os.path.join(idir, 'stage_info.json')))['modules']; fetched = {}
+    else:
+        st, info, fetched = stage(man, work, fetch=not a.no_fetch)
+        json.dump(dict(modules=info, fetched=fetched), open(os.path.join(idir, 'stage_info.json'), 'w'), indent=1)
+    t_stage = time.time() - T0
+    print(f'[integrate] staged {len(info)} modules in {t_stage:.1f}s -> {st}', flush=True)
+
+    bpy = _bpy()
+    mods_dir = os.path.join(st, 'scene', 'mods'); tools_dir = os.path.join(st, 'scene', 'tools')
+    for p in (tools_dir, mods_dir):
+        if p not in sys.path: sys.path.insert(0, p)
+    mlist = man['modules']; to = a.to or len(mlist)
+    start_blend = base
+    if a.frm > 1:
+        ck = sorted(f for f in os.listdir(ckdir) if f.startswith('%02d_' % (a.frm - 1)))
+        if not ck: sys.exit(f'no checkpoint for module {a.frm - 1} in {ckdir}')
+        start_blend = os.path.join(ckdir, ck[0])
+    t = time.time(); bpy.ops.wm.open_mainfile(filepath=start_blend); t_open = time.time() - t
+    print(f'[integrate] opened {start_blend} ({t_open:.1f}s), {len(bpy.data.objects)} objects', flush=True)
+    logp = os.path.join(idir, 'build_log.json')
+    B = json.load(open(logp)) if a.frm > 1 and os.path.exists(logp) else dict(modules=[], owner={})
+    B.update(manifest=os.path.relpath(a.manifest, REPO), base=start_blend, stage=info, stage_seconds=round(t_stage, 1), started=time.strftime('%Y-%m-%d %H:%M:%S UTC', time.gmtime(T0)))
+    B['modules'] = [r for r in B['modules'] if r['index'] < a.frm]
+    owner = B['owner']
+    snap = snapshot()
+    for n in snap: owner.setdefault(n, 'v5')
+    base_env = dict(os.environ)
+    for i, m in enumerate(mlist, 1):
+        if i < a.frm or i > to: continue
+        name = m['module']; rec = dict(index=i, module=name, source=m['source'], sha=next((x.get('sha') for x in info if x['module'] == name), None))
+        if m.get('enabled', True) is False:
+            rec.update(status='disabled', note=m.get('note')); B['modules'].append(rec); continue
+        lines = []
+        def log(*args, _n=name, _l=lines):
+            s = ' '.join(str(x) for x in args); _l.append(s); print(f'[{_n}] {s}', flush=True)
+        os.environ.clear(); os.environ.update(base_env); os.environ.update(man.get('global_env', {})); os.environ.update(m.get('env', {}))
+        repf = os.path.join(rdir, name + '.json')
+        if m.get('log_env'): os.environ[m['log_env']] = os.path.join(rdir, name + '.module_log.json')
+        print(f'\n[integrate] ===== {i:02d} {name}  ({m["source"]} @ {(rec["sha"] or "?")[:9]})', flush=True)
+        t = time.time(); status = 'ok'; ret = None; hooks = {}
+        try:
+            for h in m.get('pre', []): hooks.update(PRE[h](name, dict(reports=rdir), log) or {})
+            _purge_staged(st)
+            mod = importlib.import_module(name)
+            fn = mod.apply; sig = inspect.signature(fn).parameters
+            kw = {k: v for k, v in m.get('kwargs', {}).items() if k in sig}
+            if 'log' in sig: kw['log'] = log
+            elif 'log_' in sig: kw['log_'] = log
+            if m.get('report_kwarg') in sig: kw[m['report_kwarg']] = os.path.join(rdir, name + '.module_log.json')
+            rec['apply_kwargs'] = sorted(kw)
+            ret = fn(**kw)
+            for h in m.get('post', []): hooks.update(POST[h](mod, dict(reports=rdir), log) or {})
+        except Exception as e:
+            status = 'raised'; tb = traceback.format_exc(); rec['exception'] = repr(e); rec['traceback'] = tb
+            print(tb, flush=True)
+        dt = time.time() - t
+        try: bpy.context.view_layer.update()
+        except Exception: pass
+        new = snapshot(); d = diff(snap, new)
+        for n in d['created']: owner[n] = name
+        events = dict(removed=[dict(name=n, owner=owner.get(n, '?')) for n in d['removed']],
+                      moved=[dict(mv, owner=owner.get(mv['name'], '?')) for mv in d['moved']],
+                      rematerialled=[dict(name=n, owner=owner.get(n, '?')) for n in d['rematerialled']])
+        rec.update(status=status, seconds=round(dt, 1), created=len(d['created']), removed=len(d['removed']), moved=len(d['moved']),
+                   rematerialled=len(d['rematerialled']), hooks=hooks, note=m.get('note'),
+                   log_flags=[s for s in lines if any(w in s.lower() for w in ('skip', 'missing', 'not found', 'warning', 'error', 'failed', 'cannot', "can't", 'no such'))][:80])
+        json.dump(dict(module=name, status=status, seconds=round(dt, 1), apply_return=_jsonable(ret), diff=dict(created=d['created'], **events),
+                       log=lines), open(repf, 'w'), indent=1, ensure_ascii=False)
+        print(f'[integrate] ===== {i:02d} {name}: {status} in {dt:.1f}s | +{len(d["created"])} -{len(d["removed"])} ~{len(d["moved"])} moved', flush=True)
+        B['modules'].append(rec); snap = new
+        json.dump(B, open(logp, 'w'), indent=1, ensure_ascii=False)
+        if a.checkpoint_every and (i % a.checkpoint_every == 0 or i == to) and i < len(mlist):
+            t = time.time(); p = os.path.join(ckdir, '%02d_%s.blend' % (i, name))
+            for f in os.listdir(ckdir):
+                if f.startswith('%02d_' % i): os.remove(os.path.join(ckdir, f))
+            bpy.ops.wm.save_as_mainfile(filepath=p, compress=False, copy=True); print(f'[integrate] checkpoint {p} ({time.time() - t:.1f}s)', flush=True)
+    os.environ.clear(); os.environ.update(base_env)
+    if to >= len(mlist):
+        B['global'] = {}
+        for g in man.get('global_steps', []):
+            t = time.time()
+            try: B['global'][g] = dict(GLOBAL[g](lambda *x: print(*x, flush=True)), seconds=round(time.time() - t, 1))
+            except Exception as e: B['global'][g] = dict(error=repr(e), traceback=traceback.format_exc()); traceback.print_exc()
+        t = time.time(); os.makedirs(os.path.dirname(out_blend), exist_ok=True)
+        try: bpy.ops.file.pack_all()
+        except Exception as e: print('pack_all:', e)
+        bpy.ops.wm.save_as_mainfile(filepath=out_blend, compress=True, copy=True); B['save_seconds'] = round(time.time() - t, 1); B['out_blend'] = out_blend
+    B['owner'] = owner
+    B['module_seconds'] = round(sum(r.get('seconds', 0) for r in B['modules']), 1); B['total_seconds'] = round(time.time() - T0, 1)
+    B['finished'] = time.strftime('%Y-%m-%d %H:%M:%S UTC', time.gmtime())
+    json.dump(B, open(logp, 'w'), indent=1, ensure_ascii=False)
+    print(f"[integrate] done: modules {B['module_seconds']}s, total {B['total_seconds']}s -> {out_blend if to >= len(mlist) else '(partial)'}", flush=True)
+
+
+if __name__ == '__main__':
+    main()

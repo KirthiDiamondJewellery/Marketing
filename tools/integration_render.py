@@ -1,0 +1,95 @@
+"""One eye-level overview still per room of the integrated blend, so cross-package conflicts are visible.
+
+    python3.13 tools/integration_render.py [--blend ~/w/out/v8.blend] [--out renders/v8-integration] [--spp 48] [--res 1280x800]
+                                           [--rooms 'Living,Dining'] [--list]
+
+Rooms = every 'Floor <Room>' object (20). Camera: 1.50 m eye height, verticals straight (pitch 0, lens shift -0.08), placed 0.30 m in from
+one of the room's four corners and aimed at the opposite corner; the corner is picked by a ray fan (largest median free distance inside the
+camera's field of view, camera not inside any object). Lens 16-20 mm by room size. Cycles CPU + OIDN, 2700 K lamps as built; camera grade
+use_white_balance on, 3500 K for lamp-lit rooms, 4250 K for the daylight-dominated outdoor views (Deck, West Balcony).
+"""
+import bpy, os, sys, math, json, time, argparse
+from mathutils import Vector, Euler
+
+REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+OUTDOOR = ('Deck & Terrace Garden', 'West Balcony')
+
+
+def args():
+    ap = argparse.ArgumentParser(); ap.add_argument('--blend', default='~/w/out/v8.blend')
+    ap.add_argument('--out', default=os.path.join(REPO, 'renders', 'v8-integration')); ap.add_argument('--spp', type=int, default=48)
+    ap.add_argument('--res', default='1280x800'); ap.add_argument('--rooms', default=''); ap.add_argument('--list', action='store_true')
+    ap.add_argument('--threads', type=int, default=0)
+    return ap.parse_args(sys.argv[sys.argv.index('--') + 1:] if '--' in sys.argv else sys.argv[1:])
+
+
+def rooms():
+    out = []
+    for o in bpy.data.objects:
+        if o.type == 'MESH' and o.name.startswith('Floor ') and o.name not in ('Floor slab',):
+            bb = [o.matrix_world @ Vector(c) for c in o.bound_box]
+            out.append((o.name[6:], (min(v.x for v in bb), min(v.y for v in bb), max(v.x for v in bb), max(v.y for v in bb), max(v.z for v in bb))))
+    return sorted(out, key=lambda r: r[0])
+
+
+def pick_camera(name, r, dg, lens):
+    x0, y0, x1, y1, fz = r; z = fz + 1.50; ins = 0.30
+    if x1 - x0 < 2 * ins + 0.2: ins = (x1 - x0) / 3
+    best = None
+    hfov = 2 * math.atan(36 / 2 / lens)
+    for cx, cy, tx, ty in ((x0, y0, x1, y1), (x1, y0, x0, y1), (x1, y1, x0, y0), (x0, y1, x1, y0)):
+        p = Vector((cx + (ins if cx == x0 else -ins), cy + (ins if cy == y0 else -ins), z))
+        t = Vector((tx, ty, z)); d = (t - p).normalized(); yaw = math.atan2(d.y, d.x)
+        # camera inside something? (upward + downward rays both hit very close)
+        up = bpy.context.scene.ray_cast(dg, p, Vector((0, 0, 1)))
+        dn = bpy.context.scene.ray_cast(dg, p, Vector((0, 0, -1)))
+        if (up[0] and (up[1] - p).length < 0.05) or (dn[0] and (dn[1] - p).length < 0.05): continue
+        free = []
+        for k in range(15):
+            a = yaw - hfov / 2 + hfov * k / 14
+            for el in (-0.25, 0.0, 0.2):
+                v = Vector((math.cos(a) * math.cos(el), math.sin(a) * math.cos(el), math.sin(el)))
+                h = bpy.context.scene.ray_cast(dg, p, v)
+                free.append((h[1] - p).length if h[0] else 8.0)
+        free.sort(); med = free[len(free) // 2]; near = free[int(len(free) * 0.15)]
+        score = med + 0.5 * min(near, 1.5)
+        if best is None or score > best[0]: best = (score, p, yaw)
+    if best is None: p = Vector(((x0 + x1) / 2, (y0 + y1) / 2, z)); best = (0, p, 0.0)
+    return best[1], best[2]
+
+
+def main():
+    a = args(); bpy.ops.wm.open_mainfile(filepath=os.path.expanduser(a.blend))
+    sc = bpy.context.scene; R = rooms()
+    if a.list: print('\n'.join(f'{n}: {r}' for n, r in R)); return
+    want = [s.strip() for s in a.rooms.split(',') if s.strip()]
+    if want: R = [x for x in R if x[0] in want]
+    os.makedirs(a.out, exist_ok=True)
+    rx, ry = (int(v) for v in a.res.split('x'))
+    sc.render.engine = 'CYCLES'; c = sc.cycles; c.device = 'CPU'; c.samples = a.spp; c.use_adaptive_sampling = True; c.adaptive_threshold = 0.03
+    c.use_denoising = True
+    try: c.denoiser = 'OPENIMAGEDENOISE'
+    except Exception: pass
+    if a.threads: sc.render.threads_mode = 'FIXED'; sc.render.threads = a.threads
+    sc.render.resolution_x, sc.render.resolution_y, sc.render.resolution_percentage = rx, ry, 100
+    sc.render.image_settings.file_format = 'JPEG'; sc.render.image_settings.quality = 90
+    sc.view_settings.use_white_balance = True
+    cd = bpy.data.cameras.new('integration cam'); cam = bpy.data.objects.new('integration cam', cd); sc.collection.objects.link(cam); sc.camera = cam
+    cd.sensor_width = 36; cd.clip_start = 0.05; cd.shift_y = -0.08
+    dg = bpy.context.evaluated_depsgraph_get(); meta = {}
+    for i, (name, r) in enumerate(R, 1):
+        area = (r[2] - r[0]) * (r[3] - r[1]); cd.lens = 16 if min(r[2] - r[0], r[3] - r[1]) < 2.6 else 18 if area < 14 else 20
+        p, yaw = pick_camera(name, r, dg, cd.lens)
+        cam.location = p; cam.rotation_euler = Euler((math.pi / 2, 0, yaw - math.pi / 2))
+        sc.view_settings.white_balance_temperature = 4250 if name in OUTDOOR else 3500
+        fn = '%02d_%s.jpg' % (i, name.lower().replace(' & ', '_').replace(' / ', '_').replace("'", '').replace(' ', '_'))
+        sc.render.filepath = os.path.join(a.out, fn); t = time.time()
+        bpy.ops.render.render(write_still=True)
+        meta[fn] = dict(room=name, cam=[round(v, 3) for v in p], yaw_deg=round(math.degrees(yaw), 1), lens=cd.lens, wb=sc.view_settings.white_balance_temperature,
+                        spp=a.spp, seconds=round(time.time() - t, 1))
+        print(f'[render] {fn} {meta[fn]}', flush=True)
+        json.dump(meta, open(os.path.join(a.out, 'views.json'), 'w'), indent=1)
+
+
+if __name__ == '__main__':
+    main()

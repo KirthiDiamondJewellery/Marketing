@@ -1,0 +1,157 @@
+{
+ "about": "Apply order for the whole-apartment integration build (tools/integrate.py). source = <git ref>:<path>; the ref is fetched first, its LATEST commit is used and recorded in the build log. 'branch' is what gets fetched. env = extra environment for that module only. kwargs = extra keyword args for apply(). pre = integrate.py hooks run before apply(). enabled=false keeps the entry documented but skips it.",
+ "base_blend": "~/w/out/v5.blend",
+ "base_sha256": "76cee8f9d52f3a1fd6d0a6727f2c69128c6e1bf92b16ebe51524fd1af9deda64",
+ "out_blend": "~/w/out/v8.blend",
+ "stage_ref": "origin/apartment-13c",
+ "stage_paths": [
+  "scene",
+  "plans",
+  "references"
+ ],
+ "global_env": {
+  "V8_NO_ASSETS": "1"
+ },
+ "global_steps": [
+  "door_teak_retune"
+ ],
+ "modules": [
+  {
+   "module": "v7_kitchen",
+   "branch": "apartment-13c",
+   "source": "origin/apartment-13c:scene/mods/v7_kitchen.py",
+   "note": "helper-x has not pushed scene/mods/v7_kitchen.py (no apartment-13c-helper-x branch on origin) -> apartment-13c"
+  },
+  {
+   "module": "v7_dining_ceiling",
+   "branch": "apartment-13c",
+   "source": "origin/apartment-13c:scene/mods/v7_dining_ceiling.py"
+  },
+  {
+   "module": "v7_main_kitchen",
+   "branch": "apartment-13c",
+   "source": "origin/apartment-13c:scene/mods/v7_main_kitchen.py",
+   "kwargs": {
+    "verbose": true
+   }
+  },
+  {
+   "module": "v7_deck",
+   "branch": "apartment-13c",
+   "source": "origin/apartment-13c:scene/mods/v7_deck.py",
+   "assets": [
+    "v7_river.py"
+   ],
+   "note": "the river panorama is rendered once (v7_river.py, 6144 px / 32 spp) into the persistent asset cache ~/w/assets/river and reused",
+   "pre": [
+    "wait_for_river_pano"
+   ]
+  },
+  {
+   "module": "v8_wallfix",
+   "branch": "apartment-13c",
+   "source": "origin/apartment-13c:scene/mods/v8_wallfix.py",
+   "log_env": "V8_LOGF"
+  },
+  {
+   "module": "v8_nursery",
+   "branch": "apartment-13c-helper-l",
+   "source": "origin/apartment-13c-helper-l:scene/mods/v8_nursery.py"
+  },
+  {
+   "module": "v8_baths",
+   "branch": "apartment-13c-helper-m",
+   "source": "origin/apartment-13c-helper-m:scene/mods/v8_baths.py"
+  },
+  {
+   "module": "v8_family",
+   "branch": "apartment-13c-helper-n",
+   "source": "origin/apartment-13c-helper-n:scene/mods/v8_family.py"
+  },
+  {
+   "module": "v8_living",
+   "branch": "apartment-13c-helper-o",
+   "source": "origin/apartment-13c-helper-o:scene/mods/v8_living.py",
+   "post": [
+    "write_log"
+   ]
+  },
+  {
+   "module": "v8_diningwall",
+   "branch": "apartment-13c-helper-p",
+   "source": "origin/apartment-13c-helper-p:scene/mods/v8_diningwall.py",
+   "env": {
+    "V8DW_VARIANT": "teal"
+   },
+   "kwargs": {
+    "variant": "teal"
+   },
+   "note": "client chose option B (peacock-teal limewash + reeded teak pilaster)"
+  },
+  {
+   "module": "v8_linen",
+   "branch": "apartment-13c-helper-q",
+   "source": "origin/apartment-13c-helper-q:scene/mods/v8_linen.py"
+  },
+  {
+   "module": "v8_rooms",
+   "branch": "apartment-13c-helper-r",
+   "source": "origin/apartment-13c-helper-r:scene/mods/v8_rooms.py"
+  },
+  {
+   "module": "v8_fullheight",
+   "branch": "apartment-13c-helper-c",
+   "source": "origin/apartment-13c-helper-c:scene/mods/v8_fullheight.py"
+  },
+  {
+   "module": "v8_master_walkin_a2",
+   "branch": "apartment-13c",
+   "source": "origin/apartment-13c:scene/mods/v8_master_walkin_a2.py",
+   "pre": [
+    "delete_fullheight_in_master_walkin"
+   ]
+  },
+  {
+   "module": "v8_walkin_pantry",
+   "branch": "apartment-13c",
+   "source": "origin/apartment-13c:scene/mods/v8_walkin_pantry.py",
+   "note": "NOT superseded: v8_walkin_pantry imports v7_kitchen and replaces v7_kitchen's N-wall pantry dresser ('Wet kitchen pantry' root) with the step-in pantry, so it must run after v7_kitchen"
+  },
+  {
+   "module": "v8_feature_light",
+   "branch": "apartment-13c-helper-u",
+   "source": "origin/apartment-13c-helper-u:scene/mods/v8_feature_light.py"
+  },
+  {
+   "module": "v8_cane",
+   "branch": "apartment-13c-helper-v",
+   "source": "origin/apartment-13c-helper-v:scene/mods/v8_cane.py",
+   "post": [
+    "write_log"
+   ]
+  },
+  {
+   "module": "v8_decor",
+   "branch": "apartment-13c-helper-s",
+   "source": "origin/apartment-13c-helper-s:scene/mods/v8_decor.py"
+  },
+  {
+   "module": "v8_settle",
+   "branch": "apartment-13c-helper-t",
+   "source": "origin/apartment-13c-helper-t:scene/mods/v8_settle.py",
+   "report_kwarg": "report_path"
+  },
+  {
+   "module": "v8_skirting",
+   "branch": "apartment-13c-helper-a",
+   "source": "origin/apartment-13c-helper-a:scene/mods/v8_skirting.py",
+   "report_kwarg": "report_path"
+  },
+  {
+   "module": "v8_lighting",
+   "branch": "apartment-13c-helper-b",
+   "source": "origin/apartment-13c-helper-b:scene/mods/v8_lighting.py",
+   "log_env": "V8_LIGHTING_REPORT"
+  }
+ ]
+}
