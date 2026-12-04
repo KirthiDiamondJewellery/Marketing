@@ -78,7 +78,9 @@ def room_of(p):
 # old room level. (Gains were re-measured after the 3500 K view white balance, which by itself lifts lamp-lit Y.)
 LIGHT_GAIN = {'Foyer – Light': 0.8,
               # Bedroom 2: pendant -30 %, bedside + table lamps +30 % (relative to the room gain 0.95) -> layered, not one hot dome
-              'Bedroom 2 – Light': 0.665, 'Lamp 19': 1.235, 'Lamp 20': 1.235, 'Lamp 21': 1.235}
+              'Bedroom 2 – Light': 0.665, 'Lamp 19': 1.235, 'Lamp 20': 1.235, 'Lamp 21': 1.235,
+              # fan light-kit lights moved inside the opal lose output to the fan housing: x1.5 restores the room level
+              'Master Bedroom – Light': 1.5, 'Family Lounge – Light': 0.84 * 1.5}
 
 
 def gain_for(room, light_name=''):
