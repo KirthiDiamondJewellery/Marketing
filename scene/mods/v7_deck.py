@@ -96,15 +96,14 @@ def _place(name, cx, cy, rot=None):
     bpy.context.view_layer.update(); return o
 
 LAYOUT = [  # name, bbox centre x, y, rotation (deg, None = keep)  -- the whole terrace is decked now (see deck_garden())
-    ('Jhoola swing #154', 3.30, -2.70, None),            # faces S; 0.6 m nearer the balustrade, 0.25 m west to open the sight line to the bar
-    ('Round table #157', 3.42, -3.85, None),
-    ('Urli #158', 3.42, -3.85, None),
-    ('Armchair #155', 2.28, -4.25, 10.0),                # front (-Y) faces the river, a shallow V either side of the table
-    ('Armchair #156', 4.45, -4.25, -10.0),
-    ('Rug #153', 3.40, -3.50, None),
-    ('Pouf #159', 1.78, -3.45, None),                    # beside the jhoola's west end, clear of the armchair and of the bar approach
-    ('Plant #160', 1.66, -1.01, None),                   # was standing through the family-lounge slider glass
-    ('Lantern #162', 3.18, -3.72, None),                 # onto the jhoola side table (lifted in relayout, 2200 K candle light)
+    ('Jhoola swing #154', 2.70, -2.70, None),            # faces S; 0.6 m nearer the balustrade; west of the bar sight line (hero shot)
+    ('Round table #157', 2.82, -3.85, None),
+    ('Urli #158', 2.88, -3.85, None),
+    ('Armchair #155', 1.75, -4.25, 10.0),                # front (-Y) faces the river, a shallow V either side of the table
+    ('Armchair #156', 3.90, -4.25, -10.0),
+    ('Rug #153', 2.80, -3.50, None),
+    ('Pouf #159', 1.80, -3.43, None),                    # with the seating group: between the jhoola and the west armchair
+    ('Lantern #162', 2.62, -3.76, None),                 # onto the jhoola side table (lifted in relayout, 2200 K candle light)
     ('Lantern #165', 6.80, -0.78, None),
     ('Tree #170 planter', 7.20, -4.74, None),            # the two big tree pots stand south of the bar's sight line east to the river bend
     ('Tree #169 planter', 8.85, -4.40, None),
@@ -605,7 +604,7 @@ def build_beds():
     while x < 9.25:
         for y in (-5.88, -5.77, -5.66, -5.55, -5.46):
             xx, yy = x + rng.uniform(-0.04, 0.04), y + rng.uniform(-0.03, 0.03)
-            if x > 8.5 and yy > -5.40 - (x - 8.5) * 0.9: continue
+            if x > 8.45 and (yy > -5.40 - (x - 8.5) * 0.9 or yy < -5.80 + (x - 8.45) * 0.6): continue   # inside the chamfered east end
             if in_bed(xx): _blades(gb, (xx, yy, zs), rng.randint(14, 22), rng.uniform(0.09, 0.16), 0.08, mondo_m, rng, w=0.004, arch=0.4)
         x += 0.11
     # 2. drifts along the bed: species changes every 0.5-1.4 m, plants placed at random within the drift
@@ -616,19 +615,19 @@ def build_beds():
     for d0, d1, kd in drifts:
         n = max(2, int((d1 - d0) / rng.uniform(0.22, 0.32)))
         for k in range(n):
-            xx = rng.uniform(d0, d1); yy = rng.uniform(-5.84, -5.52) if xx < 8.5 else rng.uniform(-5.70, -5.40)
+            xx = rng.uniform(d0, d1); yy = rng.uniform(-5.78, -5.54) if xx < 8.5 else rng.uniform(-5.62 + (xx - 8.5) * 0.4, -5.46 + (xx - 8.5) * 0.3)
             if not in_bed(xx): continue
             sc_ = rng.uniform(0.7, 1.3); spots.append((xx, yy))
             if kd == 'grass':
-                _blades(gb, (xx, yy, zs), rng.randint(50, 80), rng.uniform(0.40, 0.90) * (0.85 + 0.15 * sc_), 0.13 * sc_, grass_m, rng, w=0.006, arch=0.30)
-            elif kd == 'fern' and nf < min(6, len(ferns)):
+                _blades(gb, (xx, yy, zs), rng.randint(50, 80), rng.uniform(0.40, 0.90) * (0.85 + 0.15 * sc_), 0.10 * sc_, grass_m, rng, w=0.006, arch=0.30)
+            elif kd == 'fern' and nf < min(6, len(ferns)) and any(r0 + 0.26 < xx < r1 - 0.26 for r0, r1 in runs):
                 o = ferns[nf]; nf += 1; bb = _bbox(o); w0 = max(bb[1].x - bb[0].x, bb[1].y - bb[0].y)
                 s_ = rng.uniform(0.30, 0.40) * sc_ ** 0.3 / w0
                 o.rotation_euler = (0, 0, o.rotation_euler.z + rng.uniform(0, 2 * math.pi)); o.scale = tuple(v * s_ for v in o.scale); bpy.context.view_layer.update()
                 bb = _bbox(o); c = (bb[0] + bb[1]) / 2; o.location.x += xx - c.x; o.location.y += max(-5.72, min(-5.58, yy)) - c.y; o.location.z += zs - bb[0].z + 0.01
             elif kd in ('alocasia', 'fern'):
                 for q in range(rng.randint(3, 5)):                       # arrow leaves on stems, 0.35-0.6 m
-                    a_ = rng.uniform(0, 2 * math.pi); h = rng.uniform(0.25, 0.42) * sc_; tilt = rng.uniform(0.2, 0.5)
+                    a_ = rng.uniform(0.15, math.pi - 0.15); h = rng.uniform(0.25, 0.42) * sc_; tilt = rng.uniform(0.2, 0.5)   # leaves lean to the deck side (+y), never into the glass
                     dv = Vector((math.cos(a_) * tilt, math.sin(a_) * tilt * 0.6, 1)).normalized(); b0 = Vector((xx, yy, zs)); b1 = b0 + dv * h
                     b1.y = max(-5.86, min(-5.47, b1.y))
                     parts.append(VB._tube(PFX + f'Planter alocasia stem {len(parts)}', [tuple(b0), tuple(b1)], 0.005, stem_m, 6))
@@ -639,9 +638,9 @@ def build_beds():
                     a_ = rng.uniform(0, 2 * math.pi); h = rng.uniform(0.32, 0.55) * sc_; base = Vector((xx + 0.04 * math.cos(a_), yy + 0.04 * math.sin(a_), zs))
                     ax = Vector((0.2 * math.cos(a_), 0.2 * math.sin(a_), 1)).normalized(); lb.leaf(base, ax, Vector((math.cos(a_), math.sin(a_), 0)), h, 0.05, sans_m, fold=0.3, bend=0.06)
     # 3. one bird-of-paradise accent (~1.1 m) in the east run
-    bx, by = 7.45, -5.70
+    bx, by = 7.45, -5.62
     for k in range(9):
-        a_ = 2 * math.pi * k / 9 + rng.uniform(-0.3, 0.3); tilt = rng.uniform(0.06, 0.18); L_ = rng.uniform(0.55, 0.85)
+        a_ = -0.5 + (math.pi + 1.0) * k / 8 + rng.uniform(-0.15, 0.15); tilt = rng.uniform(0.06, 0.18); L_ = rng.uniform(0.55, 0.85)
         dv = Vector((math.cos(a_) * tilt, math.sin(a_) * tilt * 0.5, 1)).normalized(); b0 = Vector((bx + 0.03 * math.cos(a_), by + 0.02 * math.sin(a_), zs)); b1 = b0 + dv * L_
         parts.append(VB._tube(PFX + f'Planter strelitzia stem {k}', [tuple(b0), tuple(b1)], 0.007, stem_m, 8))
         lb.leaf(b1, (dv + Vector((math.cos(a_), math.sin(a_) * 0.4, 0)) * 0.25).normalized(), Vector((math.cos(a_ + 1.57), math.sin(a_ + 1.57), 0)), rng.uniform(0.32, 0.45), 0.11, bop_m, fold=0.15, bend=0.12)
@@ -652,7 +651,7 @@ def build_beds():
         if not in_bed(x): continue
         m_ = jenny_m if rng.random() < 0.55 else fig_m
         for k in range(rng.randint(3, 7)):
-            xs = x + rng.uniform(-0.10, 0.10); drop = rng.uniform(0.18, 0.58); y0 = rng.uniform(-5.56, -5.47); pts_ = []
+            xs = x + rng.uniform(-0.10, 0.10); drop = rng.uniform(0.16, 0.34); y0 = rng.uniform(-5.56, -5.47); pts_ = []   # <= 0.34 m: the box is 0.42 m tall
             for t in [i / 12 for i in range(13)]:
                 if t < 0.3: pts_.append(Vector((xs, y0 + (-5.384 - y0) * t / 0.3, zs + 0.025 + 0.02 * t)))
                 else: pts_.append(Vector((xs + 0.03 * math.sin(6 * t + k), -5.384 + 0.004 * (t - 0.3), FLOOR_Z + BED_H + 0.012 - drop * (t - 0.3) / 0.7)))
