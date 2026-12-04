@@ -789,6 +789,55 @@ def build_decor(u, sc, dg, log, removed, modified):
                 created=[root.name] + [x.name for x in B.objs]), None
 
 
+# ------------------------------------------------------------------------------------------------ utility door clearance
+def utility_door_clearance(log=print, need=0.90):
+    """Function fix (client: utility side only has to work): the drying rack inside 'Utility / Drying – Decor' stood across the
+    maid's-room -> utility door (0.12 m clear). Keep >= need m clear in front of every door opening into the utility room by
+    shortening the rack to end beside the opening: rails cut back, the post moved onto the new rail end, hanging garments
+    re-hung along the shortened rails. Edits only loose parts of that Decor mesh; logged. Idempotent (nothing to do once clear)."""
+    deco = bpy.data.objects.get('Utility / Drying – Decor'); flo = bpy.data.objects.get('Floor Utility / Drying')
+    if not deco or not flo: return []
+    rlo, rhi = _wbbox([flo]); out = []
+    doors = [o for o in bpy.data.objects if o.type == 'MESH' and re.search(r'Door .*Utility / Drying.* lining$', o.name)]
+    for dl in doors:
+        dlo, dhi = _wbbox([dl])
+        if abs(dlo.y - rhi.y) < 0.15: zone = (dlo.x, dhi.x, rhi.y - need, rhi.y)        # door in the north wall
+        elif abs(dhi.y - rlo.y) < 0.15: zone = (dlo.x, dhi.x, rlo.y, rlo.y + need)    # south wall
+        else: continue
+        parts = _loose_parts(deco); mw = deco.matrix_world; mi = mw.inverted()
+        hit = [p for p in parts if p['hi'].x > zone[0] and p['lo'].x < zone[1] and p['hi'].y > zone[2] and p['lo'].y < zone[3] and p['hi'].z > 0.02]
+        if not hit: out.append(f'{dl.name}: already {need:.2f} m clear'); continue
+        west = zone[0] - 0.025                                              # new east end of the rack, 25 mm beside the opening
+        rails = [p for p in hit if (p['hi'].x - p['lo'].x) > 0.6 and (p['hi'].z - p['lo'].z) < 0.05]
+        posts = [p for p in hit if (p['hi'].z - p['lo'].z) > 1.0 and (p['hi'].x - p['lo'].x) < 0.05]
+        hang = [p for p in parts if p['mat'] is not None and 'fabric' in p['mat'].name.lower() and p['lo'].z > 0.5 and
+                p['hi'].y > zone[2] - 0.5 and p['lo'].y < zone[3]]
+        bm = bmesh.new(); bm.from_mesh(deco.data); bm.verts.ensure_lookup_table()
+        def xform(p, f):
+            for i in p['idx']:
+                v = bm.verts[i]; w = mw @ v.co; v.co = mi @ f(w)
+        x0r = min(p['lo'].x for p in rails) if rails else west - 0.6
+        for p in rails:                                                     # cut back: scale x about the west end
+            k = (west - p['lo'].x) / (p['hi'].x - p['lo'].x); a = p['lo'].x
+            xform(p, lambda w, k=k, a=a: Vector((a + (w.x - a) * k, w.y, w.z)))
+        for p in posts:
+            dx = west - p['hi'].x; xform(p, lambda w, dx=dx: Vector((w.x + dx, w.y, w.z)))
+        # re-hang the garments along the shortened rails, side by side from the west post, one per rail where possible
+        ys = sorted({round((p['lo'].y + p['hi'].y) / 2, 3) for p in rails}) or [None]
+        x = x0r + 0.04; slots = []
+        for j, p in enumerate(sorted(hang, key=lambda p: p['lo'].x)):
+            w_ = p['hi'].x - p['lo'].x
+            if x + w_ > west - 0.02: x = x0r + 0.04 + 0.06 * j               # overlap gently on another rail if the run is full
+            ry = ys[j % len(ys)]
+            dx = x - p['lo'].x; dy = (ry - (p['lo'].y + p['hi'].y) / 2) if ry is not None else 0
+            xform(p, lambda w, dx=dx, dy=dy: Vector((w.x + dx, w.y + dy, w.z))); slots.append(round(x, 3)); x += w_ + 0.03
+        bm.to_mesh(deco.data); bm.free(); deco.data.update()
+        out.append(f'{dl.name}: drying rack shortened to end at x {west:.3f} ({len(rails)} rails cut, {len(posts)} post moved, '
+                   f'{len(hang)} garments re-hung) -> zone x {zone[0]:.3f}..{zone[1]:.3f}, y {zone[2]:.3f}..{zone[3]:.3f} clear')
+        log('v8_fullheight: ' + out[-1])
+    return out
+
+
 # --------------------------------------------------------------------------------------------------------------- apply
 def clear(log=print):
     n = 0
@@ -815,6 +864,7 @@ def apply(log=print):
         else: notdone.append((u['name'], why)); log(f"v8_fullheight: {u['name']}: skipped ({why})")
         bpy.context.view_layer.update()
     for s in skipped: log(f'v8_fullheight: not extended: {s[0]} ({s[1]})')
+    for msg in utility_door_clearance(log): modified.append(f'Utility / Drying – Decor: {msg}')
     return dict(extended=done, removed=removed, modified=modified,
                 not_extended=[dict(unit=a, reason=b) for a, b in notdone] + [dict(unit=a, reason=b, top=c) for a, b, c in skipped],
                 removed_previous_v8_objects=removed_prev)

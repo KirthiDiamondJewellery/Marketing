@@ -71,8 +71,9 @@
   "Bedroom 3 \u2013 Wardrobe #143 foot.002: material Wood #8a5a33 -> v8 old teak",
   "Bedroom 3 \u2013 Wardrobe #143 foot.003: material Wood #8a5a33 -> v8 old teak",
   "Bedroom 3 \u2013 Wardrobe #143 skirt: material Wood #8a5a33 -> v8 old teak",
-  "Maid's Room \u2013 Decor: loose part(s) removed - Maid's Room \u2013 Decor: loose part (Wood oak light, 0.51 x 0.75 x 2.00 m) + dark grip line",
-  "Utility / Drying \u2013 Decor: loose part(s) removed - Utility / Drying \u2013 Decor: loose part (Plaster neutral, 0.97 x 0.37 x 2.20 m)"
+  "Maid's Room \u2013 Decor: loose part(s) removed - Maid's Room \u2013 Decor: loose part (Wood oak light, 0.75 x 0.51 x 2.00 m) + dark grip line",
+  "Utility / Drying \u2013 Decor: loose part(s) removed - Utility / Drying \u2013 Decor: loose part (Plaster neutral, 0.97 x 0.37 x 2.20 m)",
+  "Utility / Drying \u2013 Decor: v8_wallfix Door Maid's Room \u2013 Utility / Drying lining: drying rack shortened to end at x -7.077 (3 rails cut, 1 post moved, 3 garments re-hung) -> zone x -7.052..-6.389, y 6.497..7.397 clear"
  ],
  "created": [
   {
@@ -1316,7 +1317,7 @@
    "unit": "Maid's Room almirah"
   },
   {
-   "name": "v8_fullheight Maid's Room almirah filler L",
+   "name": "v8_fullheight Maid's Room almirah filler R",
    "unit": "Maid's Room almirah"
   },
   {
@@ -2082,7 +2083,7 @@
   {
    "unit": "Maid's Room almirah",
    "kind": "peacock-teal painted shaker almirah (re-made, same footprint)",
-   "source": "Maid's Room \u2013 Decor: loose part (Wood oak light, 0.51 x 0.75 x 2.00 m)",
+   "source": "Maid's Room \u2013 Decor: loose part (Wood oak light, 0.75 x 0.51 x 2.00 m)",
    "rooms": [
     "Maid's Room"
    ],
@@ -2117,27 +2118,25 @@
     ]
    ],
    "walls": {
-    "L": 0.04129227447509766,
-    "R": null,
-    "B": 0.020000064849811827
+    "L": null,
+    "R": 0.005000198364257812,
+    "B": 0.005000198364257812
    },
    "fillers": {
-    "L": 0.04129227447509766,
+    "L": null,
     "L_part": null,
-    "R": null,
+    "R": 0.005000198364257812,
     "R_part": null
    },
    "filler_blocked_by_furniture": {},
-   "door_swing_blocked_by": [
-    "Maid's Room \u2013 Bed #61"
-   ],
+   "door_swing_blocked_by": [],
    "obstructions": [],
    "created": [
     "v8_fullheight Maid's Room almirah",
     "v8_fullheight Maid's Room almirah plinth",
     "v8_fullheight Maid's Room almirah carcass",
     "v8_fullheight Maid's Room almirah waist bead",
-    "v8_fullheight Maid's Room almirah filler L",
+    "v8_fullheight Maid's Room almirah filler R",
     "v8_fullheight Maid's Room almirah body leaf0 stile L",
     "v8_fullheight Maid's Room almirah body leaf0 stile R",
     "v8_fullheight Maid's Room almirah body leaf0 rail T",
