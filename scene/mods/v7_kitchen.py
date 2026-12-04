@@ -332,7 +332,7 @@ def _brass_cylinder(nm, x, y, energy=18.0, spot=60, ztop=None):
     cp = [C.cyl(nm + ' body', 0.042, 0.10, (x, y, zt - 0.05), ab, segments=40, bevel=0.002),
           C.cyl(nm + ' baffle', 0.035, 0.002, (x, y, zt - 0.060), blk, segments=32),
           C.cyl(nm + ' lens', 0.016, 0.002, (x, y, zt - 0.058), led, segments=24)]
-    li = VB._light(nm + ' spot', 'SPOT', (x, y, zt - 0.101), energy, aim=(x, y, 0.0), size=0.02, spot=spot)
+    li = VB._light(nm + ' spot', 'SPOT', (x, y, zt - 0.101), energy, aim=(x, y, 0.0), size=0.02, spot=spot); li.visible_camera = False
     li.data.use_temperature = True; li.data.temperature = 2700; li.data.color = (1, 1, 1); cp.append(li)
     return VB._root(nm, cp)
 
@@ -550,6 +550,7 @@ def build_wet_kitchen():
         if q.type == 'LIGHT':
             q.data.color = (1, 1, 1); q.data.use_temperature = True; q.data.temperature = 2700
             if not q.visible_camera: q.visible_transmission = False      # hidden strips stay hidden behind the cabinet glass
+            if q.data.type in ('SPOT', 'POINT'): q.visible_camera = False   # the warm lens / opal glows; never a white LED point
     _link(root, coll); _link(proot, coll)
     LOG('v7: pantry root has %d objects, fitout root %d' % (len(C.family(proot)), len(C.family(root))))
     LOG('v7: wet kitchen built:', len(objs), 'batch objects +', len(parts), 'pieces; aisle %.2f m (worktop edge %.3f -> pantry %.3f)' % (PYF - YT, YT, PYF))

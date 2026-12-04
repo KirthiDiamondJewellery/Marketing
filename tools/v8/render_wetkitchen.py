@@ -4,7 +4,7 @@ from mathutils import Vector
 S = os.environ.get('V8_WORK', os.path.expanduser('~/w'))   # work dir holding out/v8.blend
 CAMS = {   # (eye, target at the same height -> straight verticals, lens mm, lens shift_y)
     'wet_kitchen_a': ((-3.12, 6.22, 1.5), (-6.29, 5.95, 1.5), 24, -0.025),   # just behind the east opening: floor, skirting and rafters in frame
-    'wet_kitchen_b': ((-5.03, 6.28, 1.5), (-5.03, 4.80, 1.5), 24, 0.02),
+    'wet_kitchen_b': ((-5.03, 6.28, 1.5), (-5.03, 4.80, 1.5), 24, -0.05),
     'pantry':        ((-3.95, 5.55, 1.5), (-5.75, 7.10, 1.5), 24, -0.02),    # the walk-in pantry partition + arch and the NE tall unit
     'walkin_pantry': ((-5.479, 5.50, 1.5), (-5.479, 7.30, 1.5), 24, -0.02),   # from the sink run, through the pantry arch
     'kitchen_arch_from_dining': ((0.15, 0.35, 1.5), (-1.17, 4.0, 1.5), 24, 0.10),

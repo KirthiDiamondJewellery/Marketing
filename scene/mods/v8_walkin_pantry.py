@@ -483,6 +483,8 @@ def build_wet_uppers(M, root):
         B.add('sage', K._box(a + 0.003, b_ - 0.003, yu - 0.02, yu + 0.002, WU0 - 0.028, WU0 + 0.001, bevel=0.002, seg=1))  # 28 mm LED lip (both units)
         xe = b_ - 0.018 if a == WX0 else a                                                                                # hood-side end
         B.add('sage', K._box(xe, xe + 0.018, WY0, yu + 0.002, WU0 - 0.028, WU0 + 0.001, bevel=0.002, seg=1))              # lip return closes the LED pocket
+        xc0, xc1 = (b_ - 0.018, b_ + 0.001) if a == WX0 else (a - 0.001, a + 0.018)                                     # solid sage end cap: no dark
+        B.add('sage', K._box(xc0, xc1, WY0, yu + 0.003, WU0 - 0.028, WU0 + 0.06, bevel=0.0015, seg=1))                   # slot at the hood-side ends
         m_ = (a + b_) / 2; zb = WU0 + 0.018
         for c, d, hg in ((a, m_, 'L'), (m_, b_, 'R')):
             fr(c, d, zb, zt2 - GAP, hg, 0.07); fr(c, d, zt2, zc - GAP, hg, 0.06)
@@ -514,7 +516,7 @@ def build_wet_uppers(M, root):
         B.add('bronze', K._box(x - 0.03, x + 0.03, y - 0.03, y + 0.03, RFZ - 0.004, RFZ, bevel=0.001, seg=1))               # mounting plate
         B.add('graphite', K._lathe([(0.0, 0.0), (0.034, 0.0), (0.034, 0.002), (0.0, 0.002)], 32), _T(x, y, RFZ - 0.097))     # dark baffle
         B.add('spot', K._lathe([(0.0, 0.0), (0.014, 0.0), (0.014, 0.002), (0.0, 0.002)], 24), _T(x, y, RFZ - 0.096))
-        li = VB._light(PFX + 'rafter spot %d' % i, 'SPOT', (x, y, RFZ - 0.102), 18.0, aim=(x, y, 0.0), size=0.02, spot=55); lights.append(li)
+        li = VB._light(PFX + 'rafter spot %d' % i, 'SPOT', (x, y, RFZ - 0.102), 18.0, aim=(x, y, 0.0), size=0.02, spot=55); li.visible_camera = False; lights.append(li)
     objs = B.flush(root, PFX + 'wet uppers', M); adopt(root, *lights)
     pd = bpy.data.objects.get(PENDANT)
     if pd and not beams:
@@ -822,6 +824,7 @@ def apply(log=print):
     V7._link(root, coll); REP['created'].insert(0, root.name)
     for q in C.family(root):
         if q.type == 'LIGHT': q.data.use_temperature = True; q.data.temperature = 2700; q.data.color = (1, 1, 1)
+        if q.type == 'LIGHT' and q.data.type in ('SPOT', 'POINT'): q.visible_camera = False      # glow from lenses / globes, never an LED point
     bpy.context.view_layer.update(); sc['v8_walkin_pantry_applied'] = 1
     REP['created'] = sorted(set(REP['created']))
     LOG('v8wp: created %d objects' % len(REP['created']))
