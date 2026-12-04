@@ -35,12 +35,24 @@
    "why": "redundant low brass table next to the new coffee chest; it stood in the walkway along the slider"
   },
   {
+   "name": "Living – Pouf #23",
+   "why": "pumpkin mesh x3 in one sightline (review r3): solid madder-rust velvet drum pouf 50 x 40 with self piping"
+  },
+  {
+   "name": "Living – Pouf #24",
+   "why": "pumpkin mesh x3 in one sightline (review r3): low round peacock-teal velvet pouf 45 x 38, piped waist seam + covered button"
+  },
+  {
    "name": "Living – gallery fancy_picture_frame_01",
-   "why": "near-duplicate European cottage landscape (review r2): replaced by two different Indian pieces"
+   "why": "near-duplicate European cottage landscape (review r2): replaced by Indian pieces"
   },
   {
    "name": "Living – gallery fancy_picture_frame_01.001",
-   "why": "near-duplicate European cottage landscape (review r2): replaced by two different Indian pieces"
+   "why": "near-duplicate European cottage landscape (review r2): replaced by Indian pieces"
+  },
+  {
+   "name": "Living – gallery botanical",
+   "why": "stray banana-leaf print hanging alone by the curtain (review r3); plain brick behind the lantern (coordinator)"
   },
   {
    "name": "Living – gallery ornate_mirror_01",
@@ -126,34 +138,8 @@
    "why": "moved north and turned toward the chest: >= 25 cm from the lounge chair"
   },
   {
-   "name": "Living – Pouf #23",
-   "from_": [
-    3.0,
-    2.349,
-    0.0
-   ],
-   "to": [
-    2.8,
-    2.62,
-    0.0
-   ],
-   "lights": [],
-   "why": "at the chest's north end; re-covered in an Ajrakh hand-block print (the room's one patterned hero upholstery piece)"
-  },
-  {
-   "name": "Living – Pouf #24",
-   "from_": [
-    2.2,
-    2.449,
-    0.0
-   ],
-   "to": [
-    2.6,
-    0.78,
-    0.0
-   ],
-   "lights": [],
-   "why": "beside the lounge chair, clear of the chest and Armchair #13 (audit #41)"
+   "name": "Living – Ceiling pendant",
+   "why": "canopy / rod / cord re-finished in antique brass (2 slots, object-level), shape and position untouched"
   },
   {
    "name": "Foyer – Plant #9",
@@ -172,7 +158,7 @@
   },
   {
    "name": "Living – gallery fancy_picture_frame_02",
-   "why": "Pichwai (art_miniature_s4) in the one gilt frame; 50 mm deep, 7 mm off the brick; centred on the sofa (y 1.85), bottom 0.95 m"
+   "why": "Pichwai (art_miniature_s4) in the one gilt frame, scaled 0.85, 50 mm deep, 7 mm off the brick, regrouped north of the lantern"
   }
  ],
  "created": [
@@ -193,8 +179,15 @@
   "v8_living Lounge chair (teak + cane)_cushion",
   "v8_living Lounge chair (teak + cane)_wood",
   "v8_living Lounge chair_lumbar",
-  "v8_living Art Company School botanical",
-  "v8_living Art Company School botanical frame",
+  "v8_living Pouf drum madder velvet",
+  "v8_living Pouf drum madder velvet_body",
+  "v8_living Pouf drum madder velvet_piping",
+  "v8_living Pouf round teal velvet",
+  "v8_living Pouf round teal velvet_body",
+  "v8_living Pouf round teal velvet_seam",
+  "v8_living Art kalamkari tree of life",
+  "v8_living Art kalamkari tree of life_frame",
+  "v8_living Art kalamkari tree of life_textile",
   "v8_living Art block-print kantha panel",
   "v8_living Art block-print kantha panel frame",
   "v8_living Arched antique mirror",
@@ -204,10 +197,69 @@
  "notes": [
   "old sofa Living – Sofa #12 bounds [3.53, 0.4, 0.0]..[4.46, 2.73, 0.88]",
   "sofa: 590 arm pieces slimmed x0.74; overall length 2.204 m",
-  "sofa plinth 2.069 x 0.900 m, set 20 mm inside the upholstered underside",
-  "COLOUR (client: colour and clash of colours): hero colours rust #a4462a, peacock teal #0f6f74, mustard #d6a31c on the warm base (cream sofa, brick, teak, brass). Rust: kantha cushion, Ajrakh pouf ground, rug outer border, lumbar ink. Teal: dabu cushion, throw, rug band, pouf #24, Ajrakh trellis. Mustard: lumbar, throw stripes, rug pin-stripe, Ajrakh stars, block-print art panel. Walls, ceiling and floor are left calm; the miniature brings rani pink and leaf green.",
-  "PRINTS: the sofa stays solid cream. The room's one patterned hero upholstery piece is Pouf #23 in an Ajrakh-style hand-block print (madder-rust ground, peacock-teal trellis, mustard stars); if v8_cane gives the statement chair a hero print, the pouf can drop back to a solid. Accents: 60 cm rust kantha with raised running stitch, 50 cm teal dabu print with a misregistered rust second impression, 35x55 mustard bagru lumbar, teal handloom throw. Prints are UV-mapped at real scale (motifs about 3.5-6 cm, uneven ink density).",
+  "sofa plinth 2.127 x 0.908 x 0.070 m, 45 mm inside the outer upholstery faces, ebonised teak #3a2414; arm lower edge radius 40 mm",
+  "living slider panes: object-level glass copy with IOR 1.12 / specular 0.25 (2 slots) to soften reflections of the lights",
+  "COLOUR (client: colour and clash of colours): hero colours rust #a4462a, peacock teal #0f6f74, mustard #d6a31c on the warm base (cream sofa, brick, teak, brass). Rust: kantha cushion, velvet drum pouf, kalamkari ground, rug border, lumbar ink. Teal: dabu cushion, throw, round velvet pouf, rug band. Mustard: lumbar, throw stripes, rug pin-stripe, block-print panel, kalamkari flowers. Walls, ceiling and floor are left calm; the miniature brings rani pink and leaf green.",
+  "PRINTS: the sofa and both poufs are solid (velvet). The living room's one patterned hero is the ikat lumbar on v8_cane's barrel lounge chairs (coordinator decision). Accents: 55 cm rust kantha with 1.5 mm raised running stitch, thread sheen and quilting pucker; 50 cm teal dabu with mud-resist crackle and a misregistered rust impression, about 30 mm motif; 35x55 mustard bagru lumbar with small sprigs; teal handloom throw; kalamkari tree of life on the wall.",
   "COORDINATION v8_feature_light (applied after this package): the floor lamp is removed; the only lamp left in the chair corner is the small table lamp #20. This package adds no pendant, sconce or art and nothing taller than 1.5 m in the living corners (the bird of paradise is 1.27 m); the ceiling above the corners is untouched.",
   "COORDINATION v8_cane (applied after this package): this package adds no other cane, rattan or woven pieces. The lounge chair 'v8_living Lounge chair (teak + cane)' keeps its round-2 position and footprint (centre 1.95, 1.15; rot 137 deg) so v8_cane can swap it; it is not re-styled here."
- ]
+ ],
+ "gallery_bboxes": {
+  "v8_living Art kalamkari tree of life": {
+   "x": [
+    4.431,
+    4.461
+   ],
+   "y": [
+    1.3,
+    1.66
+   ],
+   "z": [
+    1.12,
+    1.62
+   ]
+  },
+  "v8_living Art block-print kantha panel": {
+   "x": [
+    4.431,
+    4.46
+   ],
+   "y": [
+    1.3,
+    1.66
+   ],
+   "z": [
+    1.685,
+    2.004
+   ]
+  },
+  "Living – gallery fancy_picture_frame_02": {
+   "x": [
+    4.41,
+    4.46
+   ],
+   "y": [
+    1.725,
+    2.483
+   ],
+   "z": [
+    1.12,
+    2.005
+   ]
+  },
+  "v8_living Arched antique mirror": {
+   "x": [
+    4.425,
+    4.459
+   ],
+   "y": [
+    2.548,
+    3.008
+   ],
+   "z": [
+    1.12,
+    1.86
+   ]
+  }
+ }
 }

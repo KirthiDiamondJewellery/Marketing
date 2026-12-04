@@ -16,7 +16,7 @@ def bvh_of(objs):
     return (BVHTree.FromPolygons(V, F), np.array(V)) if F else (None, None)
 def hb(o):
     _, V = bvh_of(fam(o)); return (V.min(0), V.max(0)) if V is not None else (None, None)
-mine = list(dict.fromkeys([n for n in log['created'] if bpy.data.objects.get(n) and bpy.data.objects[n].parent is None] + [m['name'] for m in log['moved'] if bpy.data.objects.get(m['name']) and 'gallery' not in m['name']]))
+mine = list(dict.fromkeys([n for n in log['created'] if bpy.data.objects.get(n) and bpy.data.objects[n].parent is None and not bpy.data.objects[n].get('v8_cane_solid')] + [m['name'] for m in log['moved'] if bpy.data.objects.get(m['name']) and 'gallery' not in m['name']]))
 roots = [o for o in bpy.data.objects if o.parent is None]
 skip = ('Floor', 'Ceilings', 'Openings', 'Walls', 'Floor slab')
 others = []
@@ -43,7 +43,7 @@ for n in mine:
     lo, hi = B[n][1].min(0), B[n][1].max(0)
     for o, olo, ohi in others:
         if (ohi[:2] < lo[:2] - 0.02).any() or (olo[:2] > hi[:2] + 0.02).any(): continue
-        if 'Rug' in o.name: continue
+        if 'Rug' in o.name or 'Rug' in n: continue                 # legs stand in the rug pile
         k = ov(b, bvh_of(fam(o))[0])
         if k: print(f'  !! {n} x {o.name}: {k} tri pairs'); ok = False
 for i, a in enumerate(mine):
@@ -55,6 +55,7 @@ print('== floating (bottom vs floor 0 or the surface directly below)')
 allb = [walls] + [bvh_of(fam(o))[0] for o, _, _ in others] + [B[n][0] for n in mine]
 for n in mine:
     V = B[n][1]; zmin = V[:, 2].min()
+    if 'pendant' in n.lower(): print(f'  {n}: ceiling-hung (from the living beam), not a floor piece'); continue
     if zmin < 0.012: print(f'  {n}: on floor (zmin {zmin:.4f})'); continue
     if V[:, 0].max() > 4.40 and zmin > 0.5:                                    # wall-hung on the brick (face x 4.467)
         gap = 4.467 - V[:, 0].max(); st = 'OK' if 0.0 <= gap <= 0.012 else '!! OFF THE WALL'

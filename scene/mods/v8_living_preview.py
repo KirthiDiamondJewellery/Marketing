@@ -7,7 +7,7 @@ os.makedirs(out, exist_ok=True); bpy.ops.wm.open_mainfile(filepath=os.path.abspa
 V = {   # name: (camera xy, look-at xy, lens mm, shift_y). Eye height 1.5 m, level camera (straight verticals), framing by lens shift.
     'top':          ((2.76, 1.76), (2.76, 1.7601), 'ORTHO', 0.0),
     'from_foyer':   ((2.25, 4.75), (3.20, 1.20), 24, -0.16),
-    'from_dining':  ((0.10, 3.45), (4.00, 2.30), 24, 0.0),
+    'from_dining':  ((-0.45, 3.80), (4.00, 1.95), 28, 0.0),
     'sofa':         ((1.45, 1.55), (4.30, 1.85), 26, -0.10),
     'antique_chest':((1.55, 3.80), (3.00, 1.70), 28, -0.30),
     'lounge_chair': ((3.25, 2.80), (1.45, 1.15), 26, -0.10),
