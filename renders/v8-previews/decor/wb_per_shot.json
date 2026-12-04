@@ -1,450 +1,1584 @@
 {
  "bed2_bolster": {
-  "rb_3500": -0.039,
-  "rb_5000": 0.122,
-  "neutral_px": 10742,
-  "teal_frac": 0.0,
-  "wb": 5000,
+  "wb": 3250,
   "ev": 0.0,
-  "rule": "neutral",
-  "Lmed": 0.51
- },
- "bed3_cushions": {
-  "rb_3500": -0.055,
-  "rb_5000": 0.086,
-  "neutral_px": 3650,
-  "teal_frac": 0.32,
-  "wb": 5000,
-  "ev": 0.25,
-  "rule": "teal paisley wall: hue 167 at 5000 K (in 165-185), 191 at 3500 K (out) -> 5000 K",
-  "Lmed": 0.344,
+  "rule": "lowest step passing plaster R-B, teal, teak, sofa",
+  "rb8": 12.0,
+  "teal_h": null,
+  "teak_h": 17,
+  "sofa_h": null,
+  "rb_source": "plaster",
+  "teal_share": 0.0,
+  "notes": [],
   "ladder": {
    "3000": {
-    "rb8": -35.0,
-    "teal_hue": 194.6
+    "rb": -2.0,
+    "teal_h": null,
+    "teak_h": 14,
+    "sofa_h": null,
+    "ok": false
    },
    "3250": {
-    "rb8": -23.0,
-    "teal_hue": 192.7
+    "rb": 12.0,
+    "teal_h": null,
+    "teak_h": 17,
+    "sofa_h": null,
+    "ok": true
    },
    "3500": {
-    "rb8": -13.0,
-    "teal_hue": 190.9
+    "rb": 23.0,
+    "teal_h": null,
+    "teak_h": 18,
+    "sofa_h": null,
+    "ok": true
+   },
+   "3800": {
+    "rb": 34.0,
+    "teal_h": null,
+    "teak_h": 20,
+    "sofa_h": null,
+    "ok": true
+   },
+   "4200": {
+    "rb": 47.0,
+    "teal_h": null,
+    "teak_h": 21,
+    "sofa_h": null,
+    "ok": true
    },
    "5000": {
-    "rb8": 23.0,
-    "teal_hue": 167.3
+    "rb": 65.0,
+    "teal_h": null,
+    "teak_h": 22,
+    "sofa_h": null,
+    "ok": true
+   }
+  }
+ },
+ "bed3_cushions": {
+  "wb": 3800,
+  "ev": 0.0,
+  "rule": "lowest step passing plaster R-B, teal, teak, sofa",
+  "rb8": 40.0,
+  "teal_h": 184,
+  "teak_h": 17,
+  "sofa_h": null,
+  "rb_source": "plaster",
+  "teal_share": 0.228,
+  "notes": [],
+  "ladder": {
+   "3000": {
+    "rb": 5.0,
+    "teal_h": 195,
+    "teak_h": 10,
+    "sofa_h": null,
+    "ok": false
+   },
+   "3250": {
+    "rb": 18.0,
+    "teal_h": 193,
+    "teak_h": 13,
+    "sofa_h": null,
+    "ok": false
+   },
+   "3500": {
+    "rb": 29.0,
+    "teal_h": 190,
+    "teak_h": 14,
+    "sofa_h": null,
+    "ok": false
+   },
+   "3800": {
+    "rb": 40.0,
+    "teal_h": 184,
+    "teak_h": 17,
+    "sofa_h": null,
+    "ok": true
+   },
+   "4200": {
+    "rb": 52.0,
+    "teal_h": 172,
+    "teak_h": 19,
+    "sofa_h": null,
+    "ok": true
+   },
+   "5000": {
+    "rb": 69.0,
+    "teal_h": 144,
+    "teak_h": 22,
+    "sofa_h": null,
+    "ok": false
    }
   }
  },
  "bed3_desk_lamp": {
-  "rb_3500": 0.078,
-  "rb_5000": 0.165,
-  "neutral_px": 161,
-  "teal_frac": 0.0,
-  "wb": 5000,
+  "wb": 4200,
   "ev": 0.0,
-  "rule": "lamp ladder 6b23080: neutral R-B < +4 at 3000/3250/3500 K -> 5000 K",
-  "Lmed": 0.4,
+  "rule": "lowest step passing plaster R-B, teal, teak, sofa",
+  "rb8": 49.0,
+  "teal_h": null,
+  "teak_h": 17,
+  "sofa_h": null,
+  "rb_source": "plaster",
+  "teal_share": 0.0,
+  "notes": [],
   "ladder": {
    "3000": {
-    "rb8": -42.0,
-    "teal_hue": 197.4
+    "rb": 3.0,
+    "teal_h": null,
+    "teak_h": 0,
+    "sofa_h": null,
+    "ok": false
    },
    "3250": {
-    "rb8": -27.0,
-    "teal_hue": 191.4
+    "rb": 16.0,
+    "teal_h": null,
+    "teak_h": 7,
+    "sofa_h": null,
+    "ok": false
    },
    "3500": {
-    "rb8": -15.0,
-    "teal_hue": null
+    "rb": 26.0,
+    "teal_h": null,
+    "teak_h": 7,
+    "sofa_h": null,
+    "ok": false
+   },
+   "3800": {
+    "rb": 38.0,
+    "teal_h": null,
+    "teak_h": 13,
+    "sofa_h": null,
+    "ok": false
+   },
+   "4200": {
+    "rb": 49.0,
+    "teal_h": null,
+    "teak_h": 17,
+    "sofa_h": null,
+    "ok": true
    },
    "5000": {
-    "rb8": 30.0,
-    "teal_hue": null
+    "rb": 66.0,
+    "teal_h": null,
+    "teak_h": 21,
+    "sofa_h": null,
+    "ok": true
    }
   }
  },
- "bed3_rubber": {
-  "rb_3500": -0.098,
-  "rb_5000": 0.063,
-  "neutral_px": 3780,
-  "teal_frac": 0.002,
-  "wb": 5000,
-  "ev": 0.0,
-  "rule": "neutral",
-  "Lmed": 0.461
- },
  "deck_areca": {
-  "rb_3500": -0.118,
-  "rb_5000": 0.039,
-  "neutral_px": 4410,
-  "teal_frac": 0.036,
   "wb": 5000,
   "ev": 0.25,
-  "rule": "neutral",
-  "Lmed": 0.331
- },
- "deck_cushion": {
-  "rb_3500": -0.094,
-  "rb_5000": 0.067,
-  "neutral_px": 5896,
-  "teal_frac": 0.02,
-  "wb": 5000,
-  "ev": 0.0,
-  "rule": "neutral",
-  "Lmed": 0.38
- },
- "deck_ground": {
-  "rb_3500": -0.165,
-  "rb_5000": 0.008,
-  "neutral_px": 18275,
-  "teal_frac": 0.053,
-  "wb": 5000,
-  "ev": 0.5,
-  "rule": "neutral",
-  "Lmed": 0.217
- },
- "deck_succulents_a": {
-  "rb_3500": -0.102,
-  "rb_5000": 0.063,
-  "neutral_px": 3615,
-  "teal_frac": 0.032,
-  "wb": 5000,
-  "ev": 0.0,
-  "rule": "neutral",
-  "Lmed": 0.414
- },
- "deck_succulents_b": {
-  "rb_3500": -0.161,
-  "rb_5000": 0.0,
-  "neutral_px": 13834,
-  "teal_frac": 0.16,
-  "wb": 5000,
-  "ev": 0.5,
-  "rule": "neutral (teal_frac 0.16 = dark foliage/mulch false positive, no teal wall in view)",
-  "Lmed": 0.142
- },
- "deck_wide": {
-  "rb_3500": -0.176,
-  "rb_5000": -0.051,
-  "neutral_px": 142,
-  "teal_frac": 0.03,
-  "wb": 5000,
-  "ev": 0.25,
-  "rule": "neutral",
-  "Lmed": 0.349
- },
- "dining_console": {
-  "rb_3500": -0.067,
-  "rb_5000": 0.047,
-  "neutral_px": 1342,
-  "teal_frac": 0.609,
-  "wb": 3500,
-  "ev": 0.25,
-  "rule": "teal wall: hue 184 at 3500 K (in), 152 at 5000 K (green) -> 3500 K",
-  "Lmed": 0.277,
+  "rule": "lowest step passing plaster R-B, teal, teak, sofa",
+  "rb8": 16.0,
+  "teal_h": null,
+  "teak_h": 20,
+  "sofa_h": null,
+  "rb_source": "plaster",
+  "teal_share": 0.008,
+  "notes": [
+   "teal check off: teal share 0.8% (< 2%: wall shadow / glass, no teal wall)"
+  ],
   "ladder": {
    "3000": {
-    "rb8": -36.0,
-    "teal_hue": 190.6
+    "rb": -54.0,
+    "teal_h": 202,
+    "teak_h": -12,
+    "sofa_h": null,
+    "ok": false
    },
    "3250": {
-    "rb8": -25.0,
-    "teal_hue": 187.8
+    "rb": -39.0,
+    "teal_h": 200,
+    "teak_h": -2,
+    "sofa_h": null,
+    "ok": false
    },
    "3500": {
-    "rb8": -17.0,
-    "teal_hue": 184.2
+    "rb": -28.0,
+    "teal_h": 194,
+    "teak_h": 8,
+    "sofa_h": null,
+    "ok": false
+   },
+   "3800": {
+    "rb": -16.0,
+    "teal_h": 183,
+    "teak_h": 13,
+    "sofa_h": null,
+    "ok": false
+   },
+   "4200": {
+    "rb": -3.0,
+    "teal_h": 146,
+    "teak_h": 17,
+    "sofa_h": null,
+    "ok": false
    },
    "5000": {
-    "rb8": 12.0,
-    "teal_hue": 151.6
+    "rb": 16.0,
+    "teal_h": 79,
+    "teak_h": 20,
+    "sofa_h": null,
+    "ok": false
+   }
+  }
+ },
+ "deck_cushion": {
+  "wb": 5000,
+  "ev": 0.0,
+  "rule": "lowest step passing plaster R-B, teal, teak, sofa",
+  "rb8": 18.0,
+  "teal_h": null,
+  "teak_h": 23,
+  "sofa_h": 18,
+  "rb_source": "plaster",
+  "teal_share": 0.001,
+  "notes": [
+   "family sofa renders tan (h18 at 5000 K) at every step: not emerald, other package, check not satisfiable"
+  ],
+  "ladder": {
+   "3000": {
+    "rb": -47.0,
+    "teal_h": null,
+    "teak_h": -11,
+    "sofa_h": 334,
+    "ok": false
+   },
+   "3250": {
+    "rb": -33.0,
+    "teal_h": null,
+    "teak_h": 0,
+    "sofa_h": 331,
+    "ok": false
+   },
+   "3500": {
+    "rb": -22.0,
+    "teal_h": null,
+    "teak_h": 5,
+    "sofa_h": 11,
+    "ok": false
+   },
+   "3800": {
+    "rb": -11.0,
+    "teal_h": null,
+    "teak_h": 13,
+    "sofa_h": 12,
+    "ok": false
+   },
+   "4200": {
+    "rb": 1.0,
+    "teal_h": null,
+    "teak_h": 18,
+    "sofa_h": 14,
+    "ok": false
+   },
+   "5000": {
+    "rb": 18.0,
+    "teal_h": null,
+    "teak_h": 23,
+    "sofa_h": 18,
+    "ok": false
+   }
+  }
+ },
+ "deck_ground": {
+  "wb": 5000,
+  "ev": 0.25,
+  "rule": "lowest step passing plaster R-B, teal, teak, sofa",
+  "rb8": 7.0,
+  "teal_h": null,
+  "teak_h": null,
+  "sofa_h": null,
+  "rb_source": "plaster",
+  "teal_share": 0.004,
+  "notes": [],
+  "ladder": {
+   "3000": {
+    "rb": -64.0,
+    "teal_h": null,
+    "teak_h": null,
+    "sofa_h": null,
+    "ok": false
+   },
+   "3250": {
+    "rb": -49.0,
+    "teal_h": null,
+    "teak_h": null,
+    "sofa_h": null,
+    "ok": false
+   },
+   "3500": {
+    "rb": -36.0,
+    "teal_h": null,
+    "teak_h": null,
+    "sofa_h": null,
+    "ok": false
+   },
+   "3800": {
+    "rb": -24.0,
+    "teal_h": null,
+    "teak_h": null,
+    "sofa_h": null,
+    "ok": false
+   },
+   "4200": {
+    "rb": -11.0,
+    "teal_h": null,
+    "teak_h": null,
+    "sofa_h": null,
+    "ok": false
+   },
+   "5000": {
+    "rb": 7.0,
+    "teal_h": null,
+    "teak_h": null,
+    "sofa_h": null,
+    "ok": true
+   }
+  }
+ },
+ "deck_succulents_a": {
+  "wb": 5000,
+  "ev": 0.0,
+  "rule": "lowest step passing plaster R-B, teal, teak, sofa",
+  "rb8": 19.0,
+  "teal_h": null,
+  "teak_h": null,
+  "sofa_h": null,
+  "rb_source": "bright low-chroma pixels (no plaster or neutral object in view)",
+  "teal_share": 0.004,
+  "notes": [],
+  "ladder": {
+   "3000": {
+    "rb": -52.0,
+    "teal_h": null,
+    "teak_h": null,
+    "sofa_h": null,
+    "ok": false
+   },
+   "3250": {
+    "rb": -37.0,
+    "teal_h": null,
+    "teak_h": null,
+    "sofa_h": null,
+    "ok": false
+   },
+   "3500": {
+    "rb": -25.0,
+    "teal_h": null,
+    "teak_h": null,
+    "sofa_h": null,
+    "ok": false
+   },
+   "3800": {
+    "rb": -13.0,
+    "teal_h": null,
+    "teak_h": null,
+    "sofa_h": null,
+    "ok": false
+   },
+   "4200": {
+    "rb": 0.0,
+    "teal_h": null,
+    "teak_h": null,
+    "sofa_h": null,
+    "ok": false
+   },
+   "5000": {
+    "rb": 19.0,
+    "teal_h": null,
+    "teak_h": null,
+    "sofa_h": null,
+    "ok": true
+   }
+  }
+ },
+ "deck_succulents_b": {
+  "wb": 5000,
+  "ev": 0.5,
+  "rule": "lowest step passing plaster R-B, teal, teak, sofa",
+  "rb8": 5.0,
+  "teal_h": null,
+  "teak_h": null,
+  "sofa_h": null,
+  "rb_source": "plaster",
+  "teal_share": 0.005,
+  "notes": [
+   "teal check off: teal share 0.5% (< 2%: wall shadow / glass, no teal wall)"
+  ],
+  "ladder": {
+   "3000": {
+    "rb": -60.0,
+    "teal_h": 204,
+    "teak_h": null,
+    "sofa_h": null,
+    "ok": false
+   },
+   "3250": {
+    "rb": -46.0,
+    "teal_h": 203,
+    "teak_h": null,
+    "sofa_h": null,
+    "ok": false
+   },
+   "3500": {
+    "rb": -35.0,
+    "teal_h": 199,
+    "teak_h": null,
+    "sofa_h": null,
+    "ok": false
+   },
+   "3800": {
+    "rb": -24.0,
+    "teal_h": 193,
+    "teak_h": null,
+    "sofa_h": null,
+    "ok": false
+   },
+   "4200": {
+    "rb": -12.0,
+    "teal_h": 160,
+    "teak_h": null,
+    "sofa_h": null,
+    "ok": false
+   },
+   "5000": {
+    "rb": 5.0,
+    "teal_h": 74,
+    "teak_h": null,
+    "sofa_h": null,
+    "ok": false
+   }
+  }
+ },
+ "deck_wide": {
+  "wb": 5000,
+  "ev": 0.25,
+  "rule": "lowest step passing plaster R-B, teal, teak, sofa",
+  "rb8": 8.0,
+  "teal_h": null,
+  "teak_h": 18,
+  "sofa_h": null,
+  "rb_source": "plaster",
+  "teal_share": 0.003,
+  "notes": [],
+  "ladder": {
+   "3000": {
+    "rb": -62.0,
+    "teal_h": null,
+    "teak_h": 250,
+    "sofa_h": null,
+    "ok": false
+   },
+   "3250": {
+    "rb": -47.0,
+    "teal_h": null,
+    "teak_h": 215,
+    "sofa_h": null,
+    "ok": false
+   },
+   "3500": {
+    "rb": -35.0,
+    "teal_h": null,
+    "teak_h": -6,
+    "sofa_h": null,
+    "ok": false
+   },
+   "3800": {
+    "rb": -23.0,
+    "teal_h": null,
+    "teak_h": 5,
+    "sofa_h": null,
+    "ok": false
+   },
+   "4200": {
+    "rb": -10.0,
+    "teal_h": null,
+    "teak_h": 12,
+    "sofa_h": null,
+    "ok": false
+   },
+   "5000": {
+    "rb": 8.0,
+    "teal_h": null,
+    "teak_h": 18,
+    "sofa_h": null,
+    "ok": true
+   }
+  }
+ },
+ "dining_console": {
+  "wb": 4200,
+  "ev": 0.5,
+  "rule": "lowest step passing plaster R-B, teal, teak, sofa",
+  "rb8": null,
+  "teal_h": 184,
+  "teak_h": 23,
+  "sofa_h": null,
+  "rb_source": "bright low-chroma pixels (no plaster or neutral object in view)",
+  "teal_share": 0.59,
+  "notes": [],
+  "ladder": {
+   "3000": {
+    "rb": null,
+    "teal_h": 197,
+    "teak_h": 5,
+    "sofa_h": null,
+    "ok": false
+   },
+   "3250": {
+    "rb": null,
+    "teal_h": 195,
+    "teak_h": 16,
+    "sofa_h": null,
+    "ok": false
+   },
+   "3500": {
+    "rb": null,
+    "teal_h": 192,
+    "teak_h": 19,
+    "sofa_h": null,
+    "ok": false
+   },
+   "3800": {
+    "rb": null,
+    "teal_h": 189,
+    "teak_h": 22,
+    "sofa_h": null,
+    "ok": false
+   },
+   "4200": {
+    "rb": null,
+    "teal_h": 184,
+    "teak_h": 23,
+    "sofa_h": null,
+    "ok": true
+   },
+   "5000": {
+    "rb": null,
+    "teal_h": 177,
+    "teak_h": 25,
+    "sofa_h": null,
+    "ok": true
    }
   }
  },
  "dining_table": {
-  "rb_3500": -0.106,
-  "rb_5000": 0.067,
-  "neutral_px": 1192,
-  "teal_frac": 0.131,
-  "wb": 5000,
-  "ev": 0.0,
-  "rule": "neutral",
-  "Lmed": 0.356
- },
- "dining_table_close": {
-  "rb_3500": -0.098,
-  "rb_5000": 0.063,
-  "neutral_px": 249,
-  "teal_frac": 0.087,
-  "wb": 5000,
-  "ev": 0.0,
-  "rule": "neutral",
-  "Lmed": 0.437
- },
- "family_bowl": {
-  "rb_3500": -0.086,
-  "rb_5000": 0.086,
-  "neutral_px": 4091,
-  "teal_frac": 0.011,
   "wb": 5000,
   "ev": 0.25,
-  "rule": "neutral",
-  "Lmed": 0.263
- },
- "family_lamp": {
-  "rb_3500": -0.059,
-  "rb_5000": 0.071,
-  "neutral_px": 413,
-  "teal_frac": 0.047,
-  "wb": 5000,
-  "ev": 0.0,
-  "rule": "neutral",
-  "Lmed": 0.465
- },
- "family_monstera": {
-  "rb_3500": -0.035,
-  "rb_5000": 0.094,
-  "neutral_px": 148,
-  "teal_frac": 0.103,
-  "wb": 5000,
-  "ev": 0.0,
-  "rule": "neutral",
-  "Lmed": 0.395
- },
- "family_stool": {
-  "rb_3500": -0.118,
-  "rb_5000": 0.063,
-  "neutral_px": 151,
-  "teal_frac": 0.001,
-  "wb": 5000,
-  "ev": 0.25,
-  "rule": "neutral",
-  "Lmed": 0.303
- },
- "foyer_console": {
-  "rb_3500": -0.047,
-  "rb_5000": 0.078,
-  "neutral_px": 818,
-  "teal_frac": 0.299,
-  "wb": 5000,
-  "ev": 0.5,
-  "rule": "teal wall: hue 172 at 5000 K (in 165-185), 193 at 3500 K (out) -> 5000 K",
-  "Lmed": 0.241,
+  "rule": "lowest step passing plaster R-B, teal, teak, sofa",
+  "rb8": 20.0,
+  "teal_h": 173,
+  "teak_h": 26,
+  "sofa_h": null,
+  "rb_source": "plaster",
+  "teal_share": 0.128,
+  "notes": [],
   "ladder": {
    "3000": {
-    "rb8": -34.0,
-    "teal_hue": 197.3
+    "rb": -54.0,
+    "teal_h": 197,
+    "teak_h": 7,
+    "sofa_h": null,
+    "ok": false
    },
    "3250": {
-    "rb8": -23.0,
-    "teal_hue": 194.8
+    "rb": -38.0,
+    "teal_h": 193,
+    "teak_h": 15,
+    "sofa_h": null,
+    "ok": false
    },
    "3500": {
-    "rb8": -13.0,
-    "teal_hue": 193.3
+    "rb": -25.0,
+    "teal_h": 190,
+    "teak_h": 19,
+    "sofa_h": null,
+    "ok": false
+   },
+   "3800": {
+    "rb": -13.0,
+    "teal_h": 186,
+    "teak_h": 22,
+    "sofa_h": null,
+    "ok": false
+   },
+   "4200": {
+    "rb": 1.0,
+    "teal_h": 182,
+    "teak_h": 24,
+    "sofa_h": null,
+    "ok": false
    },
    "5000": {
-    "rb8": 20.0,
-    "teal_hue": 172.0
+    "rb": 20.0,
+    "teal_h": 173,
+    "teak_h": 26,
+    "sofa_h": null,
+    "ok": true
+   }
+  }
+ },
+ "dining_table_close": {
+  "wb": 4200,
+  "ev": 0.25,
+  "rule": "lowest step passing plaster R-B, teal, teak, sofa",
+  "rb8": 15.0,
+  "teal_h": 177,
+  "teak_h": 21,
+  "sofa_h": 16,
+  "rb_source": "plaster",
+  "teal_share": 0.055,
+  "notes": [
+   "family sofa renders tan (h16 at 4200 K) at every step: not emerald, other package, check not satisfiable"
+  ],
+  "ladder": {
+   "3000": {
+    "rb": -36.0,
+    "teal_h": 194,
+    "teak_h": -26,
+    "sofa_h": 308,
+    "ok": false
+   },
+   "3250": {
+    "rb": -21.0,
+    "teal_h": 191,
+    "teak_h": -3,
+    "sofa_h": 325,
+    "ok": false
+   },
+   "3500": {
+    "rb": -9.5,
+    "teal_h": 187,
+    "teak_h": 10,
+    "sofa_h": 14,
+    "ok": false
+   },
+   "3800": {
+    "rb": 2.5,
+    "teal_h": 183,
+    "teak_h": 17,
+    "sofa_h": 11,
+    "ok": false
+   },
+   "4200": {
+    "rb": 15.0,
+    "teal_h": 177,
+    "teak_h": 21,
+    "sofa_h": 16,
+    "ok": false
+   },
+   "5000": {
+    "rb": 34.0,
+    "teal_h": 163,
+    "teak_h": 25,
+    "sofa_h": 21,
+    "ok": false
+   }
+  }
+ },
+ "foyer_console": {
+  "wb": 5000,
+  "ev": 0.5,
+  "rule": "lowest step passing plaster R-B, teal, teak, sofa",
+  "rb8": 30.0,
+  "teal_h": 172,
+  "teak_h": 23,
+  "sofa_h": null,
+  "rb_source": "plaster",
+  "teal_share": 0.393,
+  "notes": [],
+  "ladder": {
+   "3000": {
+    "rb": -37.0,
+    "teal_h": 198,
+    "teak_h": 229,
+    "sofa_h": null,
+    "ok": false
+   },
+   "3250": {
+    "rb": -23.0,
+    "teal_h": 195,
+    "teak_h": 13,
+    "sofa_h": null,
+    "ok": false
+   },
+   "3500": {
+    "rb": -12.0,
+    "teal_h": 193,
+    "teak_h": 8,
+    "sofa_h": null,
+    "ok": false
+   },
+   "3800": {
+    "rb": -1.0,
+    "teal_h": 191,
+    "teak_h": 13,
+    "sofa_h": null,
+    "ok": false
+   },
+   "4200": {
+    "rb": 12.0,
+    "teal_h": 186,
+    "teak_h": 19,
+    "sofa_h": null,
+    "ok": false
+   },
+   "5000": {
+    "rb": 30.0,
+    "teal_h": 172,
+    "teak_h": 23,
+    "sofa_h": null,
+    "ok": true
    }
   }
  },
  "foyer_console_close": {
-  "rb_3500": -0.055,
-  "rb_5000": 0.071,
-  "neutral_px": 626,
-  "teal_frac": 0.266,
   "wb": 5000,
   "ev": 0.5,
-  "rule": "teal wall: hue 171 at 5000 K (in 165-185), 194 at 3500 K (out) -> 5000 K",
-  "Lmed": 0.212,
+  "rule": "lowest step passing plaster R-B, teal, teak, sofa",
+  "rb8": 25.5,
+  "teal_h": 171,
+  "teak_h": 23,
+  "sofa_h": null,
+  "rb_source": "plaster",
+  "teal_share": 0.314,
+  "notes": [],
   "ladder": {
    "3000": {
-    "rb8": -32.0,
-    "teal_hue": 198.2
+    "rb": -34.5,
+    "teal_h": 198,
+    "teak_h": 254,
+    "sofa_h": null,
+    "ok": false
    },
    "3250": {
-    "rb8": -22.0,
-    "teal_hue": 195.6
+    "rb": -20.0,
+    "teal_h": 196,
+    "teak_h": -13,
+    "sofa_h": null,
+    "ok": false
    },
    "3500": {
-    "rb8": -14.0,
-    "teal_hue": 193.8
+    "rb": -9.5,
+    "teal_h": 194,
+    "teak_h": 0,
+    "sofa_h": null,
+    "ok": false
+   },
+   "3800": {
+    "rb": 0.0,
+    "teal_h": 191,
+    "teak_h": 12,
+    "sofa_h": null,
+    "ok": false
+   },
+   "4200": {
+    "rb": 10.5,
+    "teal_h": 186,
+    "teak_h": 19,
+    "sofa_h": null,
+    "ok": false
    },
    "5000": {
-    "rb8": 15.0,
-    "teal_hue": 171.0
+    "rb": 25.5,
+    "teal_h": 171,
+    "teak_h": 23,
+    "sofa_h": null,
+    "ok": true
    }
   }
  },
  "foyer_palm": {
-  "rb_3500": -0.094,
-  "rb_5000": 0.059,
-  "neutral_px": 1679,
-  "teal_frac": 0.062,
   "wb": 5000,
   "ev": 0.25,
-  "rule": "neutral",
-  "Lmed": 0.256
- },
- "living_books": {
-  "rb_3500": -0.09,
-  "rb_5000": 0.059,
-  "neutral_px": 4587,
-  "teal_frac": 0.055,
-  "wb": 5000,
-  "ev": 0.0,
-  "rule": "neutral",
-  "Lmed": 0.444
- },
- "living_lamp": {
-  "rb_3500": -0.075,
-  "rb_5000": 0.078,
-  "neutral_px": 3021,
-  "teal_frac": 0.002,
-  "wb": 5000,
-  "ev": 0.0,
-  "rule": "neutral",
-  "Lmed": 0.37
- },
- "master_balcony": {
-  "rb_3500": -0.122,
-  "rb_5000": 0.059,
-  "neutral_px": 8251,
-  "teal_frac": 0.018,
-  "wb": 5000,
-  "ev": 0.0,
-  "rule": "neutral",
-  "Lmed": 0.499
- },
- "master_lamps": {
-  "rb_3500": -0.043,
-  "rb_5000": 0.078,
-  "neutral_px": 1632,
-  "teal_frac": 0.001,
-  "wb": 5000,
-  "ev": 0.0,
-  "rule": "neutral",
-  "Lmed": 0.456
- },
- "master_snake": {
-  "rb_3500": -0.114,
-  "rb_5000": 0.067,
-  "neutral_px": 3684,
-  "teal_frac": 0.001,
-  "wb": 5000,
-  "ev": 0.0,
-  "rule": "neutral",
-  "Lmed": 0.417
- },
- "walkin_box": {
-  "rb_3500": -0.047,
-  "rb_5000": 0.09,
-  "neutral_px": 74,
-  "teal_frac": 0.0,
-  "wb": 5000,
-  "ev": 0.25,
-  "rule": "neutral",
-  "Lmed": 0.282
- },
- "wbal_areca": {
-  "rb_3500": -0.098,
-  "rb_5000": 0.067,
-  "neutral_px": 381,
-  "teal_frac": 0.026,
-  "wb": 5000,
-  "ev": 0.25,
-  "rule": "neutral",
-  "Lmed": 0.316
- },
- "wbal_cluster_north": {
-  "rb_3500": -0.11,
-  "rb_5000": 0.071,
-  "neutral_px": 814,
-  "teal_frac": 0.13,
-  "wb": 5000,
-  "ev": 0.5,
-  "rule": "neutral",
-  "Lmed": 0.145
- },
- "wbal_cluster_south": {
-  "rb_3500": -0.118,
-  "rb_5000": 0.063,
-  "neutral_px": 1104,
-  "teal_frac": 0.043,
-  "wb": 5000,
-  "ev": 0.25,
-  "rule": "neutral",
-  "Lmed": 0.293
- },
- "wbal_row": {
-  "rb_3500": -0.125,
-  "rb_5000": 0.055,
-  "neutral_px": 232,
-  "teal_frac": 0.033,
-  "wb": 5000,
-  "ev": 0.25,
-  "rule": "neutral",
-  "Lmed": 0.319
- },
- "deck_diya": {
-  "rb_3500": -0.094,
-  "rb_5000": 0.071,
-  "neutral_px": 703,
-  "teal_frac": 0.0,
-  "wb": 5000,
-  "ev": 0.0,
-  "rule": "neutral",
-  "Lmed": 0.448
- },
- "deck_hurricane": {
-  "rb_3500": -0.094,
-  "rb_5000": 0.067,
-  "neutral_px": 4270,
-  "teal_frac": 0.019,
-  "wb": 5000,
-  "ev": 0.25,
-  "rule": "neutral",
-  "Lmed": 0.311
- },
- "family_monstera_close": {
-  "rb_3500": -0.071,
-  "rb_5000": 0.102,
-  "neutral_px": 8737,
-  "teal_frac": 0.378,
-  "wb": 3250,
-  "ev": 0.25,
-  "rule": "teal wall: hue 163 at 3500 K (just out), 174 at 3250 K (in) -> 3250 K",
-  "Lmed": 0.322,
+  "rule": "lowest step passing plaster R-B, teal, teak, sofa",
+  "rb8": 9.5,
+  "teal_h": 167,
+  "teak_h": 19,
+  "sofa_h": null,
+  "rb_source": "plaster",
+  "teal_share": 0.062,
+  "notes": [],
   "ladder": {
    "3000": {
-    "rb8": -45.0,
-    "teal_hue": 182.7
+    "rb": -62.0,
+    "teal_h": 198,
+    "teak_h": 223,
+    "sofa_h": null,
+    "ok": false
    },
    "3250": {
-    "rb8": -30.0,
-    "teal_hue": 173.7
+    "rb": -47.0,
+    "teal_h": 196,
+    "teak_h": -13,
+    "sofa_h": null,
+    "ok": false
    },
    "3500": {
-    "rb8": -18.0,
-    "teal_hue": 163.4
+    "rb": -34.5,
+    "teal_h": 194,
+    "teak_h": 0,
+    "sofa_h": null,
+    "ok": false
+   },
+   "3800": {
+    "rb": -22.0,
+    "teal_h": 190,
+    "teak_h": 9,
+    "sofa_h": null,
+    "ok": false
+   },
+   "4200": {
+    "rb": -9.0,
+    "teal_h": 184,
+    "teak_h": 14,
+    "sofa_h": null,
+    "ok": false
    },
    "5000": {
-    "rb8": 27.0,
-    "teal_hue": null
+    "rb": 9.5,
+    "teal_h": 167,
+    "teak_h": 19,
+    "sofa_h": null,
+    "ok": true
+   }
+  }
+ },
+ "living_books": {
+  "wb": 4200,
+  "ev": 0.0,
+  "rule": "lowest step passing plaster R-B, teal, teak, sofa",
+  "rb8": 5.0,
+  "teal_h": null,
+  "teak_h": 19,
+  "sofa_h": null,
+  "rb_source": "plaster",
+  "teal_share": 0.001,
+  "notes": [],
+  "ladder": {
+   "3000": {
+    "rb": -45.0,
+    "teal_h": null,
+    "teak_h": 19,
+    "sofa_h": null,
+    "ok": false
+   },
+   "3250": {
+    "rb": -31.0,
+    "teal_h": null,
+    "teak_h": 6,
+    "sofa_h": null,
+    "ok": false
+   },
+   "3500": {
+    "rb": -19.0,
+    "teal_h": null,
+    "teak_h": 4,
+    "sofa_h": null,
+    "ok": false
+   },
+   "3800": {
+    "rb": -8.0,
+    "teal_h": null,
+    "teak_h": 13,
+    "sofa_h": null,
+    "ok": false
+   },
+   "4200": {
+    "rb": 5.0,
+    "teal_h": null,
+    "teak_h": 19,
+    "sofa_h": null,
+    "ok": true
+   },
+   "5000": {
+    "rb": 24.0,
+    "teal_h": null,
+    "teak_h": 24,
+    "sofa_h": null,
+    "ok": true
+   }
+  }
+ },
+ "living_lamp": {
+  "wb": 5000,
+  "ev": 0.0,
+  "rule": "lowest step passing plaster R-B, teal, teak, sofa",
+  "rb8": 8.0,
+  "teal_h": null,
+  "teak_h": 20,
+  "sofa_h": null,
+  "rb_source": "plaster",
+  "teal_share": 0.001,
+  "notes": [],
+  "ladder": {
+   "3000": {
+    "rb": -63.0,
+    "teal_h": null,
+    "teak_h": 10,
+    "sofa_h": null,
+    "ok": false
+   },
+   "3250": {
+    "rb": -48.0,
+    "teal_h": null,
+    "teak_h": 11,
+    "sofa_h": null,
+    "ok": false
+   },
+   "3500": {
+    "rb": -36.0,
+    "teal_h": null,
+    "teak_h": 12,
+    "sofa_h": null,
+    "ok": false
+   },
+   "3800": {
+    "rb": -23.0,
+    "teal_h": null,
+    "teak_h": 15,
+    "sofa_h": null,
+    "ok": false
+   },
+   "4200": {
+    "rb": -10.0,
+    "teal_h": null,
+    "teak_h": 17,
+    "sofa_h": null,
+    "ok": false
+   },
+   "5000": {
+    "rb": 8.0,
+    "teal_h": null,
+    "teak_h": 20,
+    "sofa_h": null,
+    "ok": true
+   }
+  }
+ },
+ "master_balcony": {
+  "wb": 5000,
+  "ev": 0.0,
+  "rule": "lowest step passing plaster R-B, teal, teak, sofa",
+  "rb8": 8.0,
+  "teal_h": null,
+  "teak_h": null,
+  "sofa_h": null,
+  "rb_source": "plaster",
+  "teal_share": 0.0,
+  "notes": [],
+  "ladder": {
+   "3000": {
+    "rb": -57.0,
+    "teal_h": null,
+    "teak_h": null,
+    "sofa_h": null,
+    "ok": false
+   },
+   "3250": {
+    "rb": -43.0,
+    "teal_h": null,
+    "teak_h": null,
+    "sofa_h": null,
+    "ok": false
+   },
+   "3500": {
+    "rb": -32.0,
+    "teal_h": null,
+    "teak_h": null,
+    "sofa_h": null,
+    "ok": false
+   },
+   "3800": {
+    "rb": -21.0,
+    "teal_h": null,
+    "teak_h": null,
+    "sofa_h": null,
+    "ok": false
+   },
+   "4200": {
+    "rb": -9.0,
+    "teal_h": null,
+    "teak_h": null,
+    "sofa_h": null,
+    "ok": false
+   },
+   "5000": {
+    "rb": 8.0,
+    "teal_h": null,
+    "teak_h": null,
+    "sofa_h": null,
+    "ok": true
+   }
+  }
+ },
+ "master_lamps": {
+  "wb": 3500,
+  "ev": 0.0,
+  "rule": "lowest step passing plaster R-B, teal, teak, sofa",
+  "rb8": 55.0,
+  "teal_h": null,
+  "teak_h": 15,
+  "sofa_h": null,
+  "rb_source": "plaster",
+  "teal_share": 0.0,
+  "notes": [],
+  "ladder": {
+   "3000": {
+    "rb": 32.0,
+    "teal_h": null,
+    "teak_h": -5,
+    "sofa_h": null,
+    "ok": false
+   },
+   "3250": {
+    "rb": 45.0,
+    "teal_h": null,
+    "teak_h": 5,
+    "sofa_h": null,
+    "ok": false
+   },
+   "3500": {
+    "rb": 55.0,
+    "teal_h": null,
+    "teak_h": 15,
+    "sofa_h": null,
+    "ok": true
+   },
+   "3800": {
+    "rb": 66.0,
+    "teal_h": null,
+    "teak_h": 21,
+    "sofa_h": null,
+    "ok": true
+   },
+   "4200": {
+    "rb": 78.0,
+    "teal_h": null,
+    "teak_h": 26,
+    "sofa_h": null,
+    "ok": true
+   },
+   "5000": {
+    "rb": 96.0,
+    "teal_h": null,
+    "teak_h": 30,
+    "sofa_h": null,
+    "ok": true
+   }
+  }
+ },
+ "master_snake": {
+  "wb": 3800,
+  "ev": 0.0,
+  "rule": "lowest step passing plaster R-B, teal, teak, sofa",
+  "rb8": 45.0,
+  "teal_h": null,
+  "teak_h": 14,
+  "sofa_h": null,
+  "rb_source": "plaster",
+  "teal_share": 0.0,
+  "notes": [],
+  "ladder": {
+   "3000": {
+    "rb": 12.0,
+    "teal_h": null,
+    "teak_h": 6,
+    "sofa_h": null,
+    "ok": false
+   },
+   "3250": {
+    "rb": 24.0,
+    "teal_h": null,
+    "teak_h": 10,
+    "sofa_h": null,
+    "ok": false
+   },
+   "3500": {
+    "rb": 34.0,
+    "teal_h": null,
+    "teak_h": 12,
+    "sofa_h": null,
+    "ok": false
+   },
+   "3800": {
+    "rb": 45.0,
+    "teal_h": null,
+    "teak_h": 14,
+    "sofa_h": null,
+    "ok": false
+   },
+   "4200": {
+    "rb": 56.0,
+    "teal_h": null,
+    "teak_h": 15,
+    "sofa_h": null,
+    "ok": true
+   },
+   "5000": {
+    "rb": 71.0,
+    "teal_h": null,
+    "teak_h": 17,
+    "sofa_h": null,
+    "ok": true
+   }
+  }
+ },
+ "walkin_box": {
+  "wb": 3500,
+  "ev": 0.0,
+  "rule": "lowest step passing plaster R-B, teal, teak, sofa",
+  "rb8": 69.0,
+  "teal_h": null,
+  "teak_h": 15,
+  "sofa_h": null,
+  "rb_source": "plaster",
+  "teal_share": 0.0,
+  "notes": [],
+  "ladder": {
+   "3000": {
+    "rb": 45.0,
+    "teal_h": null,
+    "teak_h": 10,
+    "sofa_h": null,
+    "ok": false
+   },
+   "3250": {
+    "rb": 58.0,
+    "teal_h": null,
+    "teak_h": 13,
+    "sofa_h": null,
+    "ok": false
+   },
+   "3500": {
+    "rb": 69.0,
+    "teal_h": null,
+    "teak_h": 15,
+    "sofa_h": null,
+    "ok": true
+   },
+   "3800": {
+    "rb": 80.0,
+    "teal_h": null,
+    "teak_h": 17,
+    "sofa_h": null,
+    "ok": true
+   },
+   "4200": {
+    "rb": 92.0,
+    "teal_h": null,
+    "teak_h": 18,
+    "sofa_h": null,
+    "ok": true
+   },
+   "5000": {
+    "rb": 110.0,
+    "teal_h": null,
+    "teak_h": 20,
+    "sofa_h": null,
+    "ok": true
+   }
+  }
+ },
+ "wbal_areca": {
+  "wb": 5000,
+  "ev": 0.25,
+  "rule": "lowest step passing plaster R-B, teal, teak, sofa",
+  "rb8": 7.0,
+  "teal_h": null,
+  "teak_h": null,
+  "sofa_h": null,
+  "rb_source": "plaster",
+  "teal_share": 0.002,
+  "notes": [],
+  "ladder": {
+   "3000": {
+    "rb": -61.5,
+    "teal_h": null,
+    "teak_h": null,
+    "sofa_h": null,
+    "ok": false
+   },
+   "3250": {
+    "rb": -47.0,
+    "teal_h": null,
+    "teak_h": null,
+    "sofa_h": null,
+    "ok": false
+   },
+   "3500": {
+    "rb": -35.0,
+    "teal_h": null,
+    "teak_h": null,
+    "sofa_h": null,
+    "ok": false
+   },
+   "3800": {
+    "rb": -23.0,
+    "teal_h": null,
+    "teak_h": null,
+    "sofa_h": null,
+    "ok": false
+   },
+   "4200": {
+    "rb": -11.0,
+    "teal_h": null,
+    "teak_h": null,
+    "sofa_h": null,
+    "ok": false
+   },
+   "5000": {
+    "rb": 7.0,
+    "teal_h": null,
+    "teak_h": null,
+    "sofa_h": null,
+    "ok": true
+   }
+  }
+ },
+ "wbal_cluster_north": {
+  "wb": 5000,
+  "ev": 0.5,
+  "rule": "no step passes all checks: smallest total miss (6.0)",
+  "rb8": -2.0,
+  "teal_h": null,
+  "teak_h": null,
+  "sofa_h": null,
+  "rb_source": "plaster",
+  "teal_share": 0.006,
+  "notes": [
+   "teal check off: teal share 0.6% (< 2%: wall shadow / glass, no teal wall)"
+  ],
+  "ladder": {
+   "3000": {
+    "rb": -72.0,
+    "teal_h": 205,
+    "teak_h": null,
+    "sofa_h": null,
+    "ok": false
+   },
+   "3250": {
+    "rb": -57.0,
+    "teal_h": 203,
+    "teak_h": null,
+    "sofa_h": null,
+    "ok": false
+   },
+   "3500": {
+    "rb": -44.0,
+    "teal_h": 201,
+    "teak_h": null,
+    "sofa_h": null,
+    "ok": false
+   },
+   "3800": {
+    "rb": -32.0,
+    "teal_h": 197,
+    "teak_h": null,
+    "sofa_h": null,
+    "ok": false
+   },
+   "4200": {
+    "rb": -20.0,
+    "teal_h": 185,
+    "teak_h": null,
+    "sofa_h": null,
+    "ok": false
+   },
+   "5000": {
+    "rb": -2.0,
+    "teal_h": 132,
+    "teak_h": null,
+    "sofa_h": null,
+    "ok": false
+   }
+  }
+ },
+ "wbal_cluster_south": {
+  "wb": 5000,
+  "ev": 0.25,
+  "rule": "lowest step passing plaster R-B, teal, teak, sofa",
+  "rb8": 4.0,
+  "teal_h": null,
+  "teak_h": null,
+  "sofa_h": null,
+  "rb_source": "plaster",
+  "teal_share": 0.003,
+  "notes": [
+   "teal check off: teal share 0.3% (< 2%: wall shadow / glass, no teal wall)"
+  ],
+  "ladder": {
+   "3000": {
+    "rb": -66.0,
+    "teal_h": 203,
+    "teak_h": null,
+    "sofa_h": null,
+    "ok": false
+   },
+   "3250": {
+    "rb": -51.0,
+    "teal_h": 201,
+    "teak_h": null,
+    "sofa_h": null,
+    "ok": false
+   },
+   "3500": {
+    "rb": -39.0,
+    "teal_h": 197,
+    "teak_h": null,
+    "sofa_h": null,
+    "ok": false
+   },
+   "3800": {
+    "rb": -27.0,
+    "teal_h": 192,
+    "teak_h": null,
+    "sofa_h": null,
+    "ok": false
+   },
+   "4200": {
+    "rb": -14.0,
+    "teal_h": 173,
+    "teak_h": null,
+    "sofa_h": null,
+    "ok": false
+   },
+   "5000": {
+    "rb": 4.0,
+    "teal_h": 110,
+    "teak_h": null,
+    "sofa_h": null,
+    "ok": false
+   }
+  }
+ },
+ "wbal_row": {
+  "wb": 5000,
+  "ev": 0.25,
+  "rule": "no step passes all checks: smallest total miss (11.0)",
+  "rb8": -7.0,
+  "teal_h": null,
+  "teak_h": null,
+  "sofa_h": null,
+  "rb_source": "plaster",
+  "teal_share": 0.003,
+  "notes": [
+   "teal check off: teal share 0.3% (< 2%: wall shadow / glass, no teal wall)"
+  ],
+  "ladder": {
+   "3000": {
+    "rb": -77.0,
+    "teal_h": 205,
+    "teak_h": null,
+    "sofa_h": null,
+    "ok": false
+   },
+   "3250": {
+    "rb": -61.0,
+    "teal_h": 204,
+    "teak_h": null,
+    "sofa_h": null,
+    "ok": false
+   },
+   "3500": {
+    "rb": -49.0,
+    "teal_h": 201,
+    "teak_h": null,
+    "sofa_h": null,
+    "ok": false
+   },
+   "3800": {
+    "rb": -37.0,
+    "teal_h": 197,
+    "teak_h": null,
+    "sofa_h": null,
+    "ok": false
+   },
+   "4200": {
+    "rb": -25.0,
+    "teal_h": 180,
+    "teak_h": null,
+    "sofa_h": null,
+    "ok": false
+   },
+   "5000": {
+    "rb": -7.0,
+    "teal_h": 120,
+    "teak_h": null,
+    "sofa_h": null,
+    "ok": false
+   }
+  }
+ },
+ "deck_diya": {
+  "wb": 5000,
+  "ev": 0.0,
+  "rule": "lowest step passing plaster R-B, teal, teak, sofa",
+  "rb8": 17.0,
+  "teal_h": null,
+  "teak_h": null,
+  "sofa_h": null,
+  "rb_source": "bright low-chroma pixels (no plaster or neutral object in view)",
+  "teal_share": 0.0,
+  "notes": [],
+  "ladder": {
+   "3000": {
+    "rb": -55.0,
+    "teal_h": null,
+    "teak_h": null,
+    "sofa_h": null,
+    "ok": false
+   },
+   "3250": {
+    "rb": -40.0,
+    "teal_h": null,
+    "teak_h": null,
+    "sofa_h": null,
+    "ok": false
+   },
+   "3500": {
+    "rb": -27.0,
+    "teal_h": null,
+    "teak_h": null,
+    "sofa_h": null,
+    "ok": false
+   },
+   "3800": {
+    "rb": -15.0,
+    "teal_h": null,
+    "teak_h": null,
+    "sofa_h": null,
+    "ok": false
+   },
+   "4200": {
+    "rb": -2.0,
+    "teal_h": null,
+    "teak_h": null,
+    "sofa_h": null,
+    "ok": false
+   },
+   "5000": {
+    "rb": 17.0,
+    "teal_h": null,
+    "teak_h": null,
+    "sofa_h": null,
+    "ok": true
+   }
+  }
+ },
+ "deck_hurricane": {
+  "wb": 5000,
+  "ev": 0.25,
+  "rule": "lowest step passing plaster R-B, teal, teak, sofa",
+  "rb8": 19.0,
+  "teal_h": null,
+  "teak_h": 23,
+  "sofa_h": null,
+  "rb_source": "plaster",
+  "teal_share": 0.0,
+  "notes": [],
+  "ladder": {
+   "3000": {
+    "rb": -46.0,
+    "teal_h": null,
+    "teak_h": -14,
+    "sofa_h": null,
+    "ok": false
+   },
+   "3250": {
+    "rb": -32.0,
+    "teal_h": null,
+    "teak_h": 4,
+    "sofa_h": null,
+    "ok": false
+   },
+   "3500": {
+    "rb": -21.0,
+    "teal_h": null,
+    "teak_h": 12,
+    "sofa_h": null,
+    "ok": false
+   },
+   "3800": {
+    "rb": -10.0,
+    "teal_h": null,
+    "teak_h": 17,
+    "sofa_h": null,
+    "ok": false
+   },
+   "4200": {
+    "rb": 2.0,
+    "teal_h": null,
+    "teak_h": 20,
+    "sofa_h": null,
+    "ok": false
+   },
+   "5000": {
+    "rb": 19.0,
+    "teal_h": null,
+    "teak_h": 23,
+    "sofa_h": null,
+    "ok": true
    }
   }
  },
  "bed1_lamp": {
-  "rb_3500": -0.165,
-  "rb_5000": 0.012,
-  "neutral_px": 400,
-  "teal_frac": 0.0,
-  "wb": 5000,
+  "wb": 3500,
   "ev": 0.0,
-  "rule": "neutral",
-  "Lmed": 0.507
+  "rule": "lowest step passing plaster R-B, teal, teak, sofa",
+  "rb8": 4.0,
+  "teal_h": null,
+  "teak_h": 14,
+  "sofa_h": null,
+  "rb_source": "plaster",
+  "teal_share": 0.0,
+  "notes": [],
+  "ladder": {
+   "3000": {
+    "rb": -22.0,
+    "teal_h": null,
+    "teak_h": -9,
+    "sofa_h": null,
+    "ok": false
+   },
+   "3250": {
+    "rb": -8.0,
+    "teal_h": null,
+    "teak_h": 8,
+    "sofa_h": null,
+    "ok": false
+   },
+   "3500": {
+    "rb": 4.0,
+    "teal_h": null,
+    "teak_h": 14,
+    "sofa_h": null,
+    "ok": false
+   },
+   "3800": {
+    "rb": 16.0,
+    "teal_h": null,
+    "teak_h": 18,
+    "sofa_h": null,
+    "ok": true
+   },
+   "4200": {
+    "rb": 29.0,
+    "teal_h": null,
+    "teak_h": 21,
+    "sofa_h": null,
+    "ok": true
+   },
+   "5000": {
+    "rb": 48.0,
+    "teal_h": null,
+    "teak_h": 23,
+    "sofa_h": null,
+    "ok": true
+   }
+  }
  }
 }
