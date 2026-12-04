@@ -1,60 +1,101 @@
-"""render the 5 main-kitchen previews: python3 v7/render_main.py <blend> <outdir> [samples] [views] [scale%]"""
-import bpy, sys, os, math
+"""main-kitchen previews: python3 render_main2.py <blend> <outdir> [samples] [views] [scale%]
+One render per view; the view transform is graded twice from the same render (WB 3000 K and 5000 K, STYLE @f118c6a). Neutral test: median
+R-B of the cream wall-plaster pixels (fallback: bright low-saturation pixels); keep 3000 K if they stay warm (R-B >= +4) else 5000 K (+0.25/0.5 EV if dim). Writes <view>.jpg,
+grade.json (per-camera WB + neutral R-B) and samples.json (per material family: median sampled render hex in lit areas)."""
+import bpy, sys, os, math, json
 from mathutils import Vector
 a = sys.argv[sys.argv.index('--') + 1:] if '--' in sys.argv else sys.argv[1:]
-blend, outd = a[0], a[1]; samples = int(a[2]) if len(a) > 2 else 48; only = a[3].split(',') if len(a) > 3 and a[3] != 'all' else None
+blend, outd = a[0], a[1]; samples = int(a[2]) if len(a) > 2 else 64; only = a[3].split(',') if len(a) > 3 and a[3] != 'all' else None
 pct = int(a[4]) if len(a) > 4 else 100
 bpy.ops.wm.open_mainfile(filepath=blend); os.makedirs(outd, exist_ok=True)
 sc = bpy.context.scene; sc.render.engine = 'CYCLES'; cy = sc.cycles; cy.device = 'CPU'; cy.samples = samples; cy.use_denoising = True
-vs = sc.view_settings; vs.use_white_balance = True
-# STYLE.md grade: lamp-lit views 3500 K, daylight-dominated views 4000-4500 K; the main kitchen's one window is small, so every view is lit mainly by the 2700 K lamps -> 3500 K
-WB = {'01_entrance': 3500.0, '02_window_back': 3500.0, '03_range_wall': 3500.0, '04_dresser_island': 3500.0, '05_wide': 3500.0}
 try: cy.denoiser = 'OPENIMAGEDENOISE'
 except Exception: pass
 cy.use_adaptive_sampling = True; cy.adaptive_threshold = 0.03; cy.max_bounces = 6; cy.diffuse_bounces = 3; cy.glossy_bounces = 3; cy.transmission_bounces = 6
+vs = sc.view_settings; vs.use_white_balance = True; EV0 = vs.exposure
 sc.render.resolution_x, sc.render.resolution_y, sc.render.resolution_percentage = 1280, 800, pct
 sc.render.image_settings.file_format = 'JPEG'; sc.render.image_settings.quality = 90
 sc.render.threads_mode = 'FIXED'; sc.render.threads = 4
+# previews only: the dining feature wall is shown in the agreed Option B peacock-teal limewash (#0f5a60), not the old palm paper
+def _teal():
+    m = bpy.data.materials.get('Preview teal limewash')
+    if m: return m
+    m = bpy.data.materials.new('Preview teal limewash'); m.use_nodes = True; p = m.node_tree.nodes['Principled BSDF']
+    h = '0f5a60'; c = [int(h[i:i + 2], 16) / 255 for i in (0, 2, 4)]; c = [x / 12.92 if x <= 0.04045 else ((x + 0.055) / 1.055) ** 2.4 for x in c]
+    p.inputs['Base Color'].default_value = (*c, 1); p.inputs['Roughness'].default_value = 0.9; return m
+swapped = []
+for o in bpy.data.objects:
+    if o.type != 'MESH': continue
+    for s in o.material_slots:
+        if s.material and s.material.name.startswith('Wallpaper palm'):
+            swapped.append((o.name, s.material.name)); s.link = 'OBJECT'; s.material = _teal()
+print('preview teal swap:', swapped, flush=True)
 VIEWS = {
-    '01_entrance': ((-1.10, 2.00, 1.50), (-1.10, 7.0, 1.30), 24),
+    '01_entrance': ((-1.10, 2.00, 1.50), (-0.80, 7.0, 1.30), 24),
     '02_window_back': ((-2.55, 6.95, 1.50), (-0.35, 4.2, 1.25), 24),
-    '03_range_wall': ((0.20, 4.40, 1.50), (-0.40, 7.6, 1.45), 24),
+    '03_range_wall': ((0.25, 4.30, 1.50), (-0.45, 7.6, 1.40), 24),
     '04_dresser_island': ((0.50, 6.30, 1.50), (-3.0, 4.9, 1.30), 24),
     '05_wide': ((-2.45, 2.30, 1.50), (-0.20, 7.30, 1.20), 24),
 }
-cd = bpy.data.cameras.new('prev'); cam = bpy.data.objects.new('prev cam', cd); sc.collection.objects.link(cam); sc.camera = cam
-cd.clip_start = 0.05
-import json
-FAM = {'sage': ('Sage paint',), 'terrazzo': ('Terrazzo worktop',), 'brass': ('Antique brass',)}
-samp = {}
-def _material_pixels(stride=4):
-    """camera ray per pixel (stride) -> material family of the first hit; keeps pixels whose 4 neighbours hit the same family"""
+cd = bpy.data.cameras.new('prev'); cam = bpy.data.objects.new('prev cam', cd); sc.collection.objects.link(cam); sc.camera = cam; cd.clip_start = 0.05
+FAM = {'sage': ('Sage paint',), 'terrazzo': ('Terrazzo worktop',), 'brass': ('Antique brass',), 'copper': ('Kitchen v7 copper',),
+       'teak skirting': ('V7 old teak',), 'runner': ('Kitchen v7 runner rug',), 'range enamel': ('Kitchen v7 range cream enamel',),
+       'mustard velvet': ('Kitchen v7 mustard velvet',), 'wall plaster': ('Plaster Paint Kitchen',)}
+def _fam_pixels(stride=6):
     bpy.context.view_layer.update(); dg = bpy.context.evaluated_depsgraph_get(); mw = cam.matrix_world
     fr = [mw @ v for v in cd.view_frame(scene=sc)]; tr, br, bl, tl = fr; o = mw.translation
-    W, H = sc.render.resolution_x * pct // 100, sc.render.resolution_y * pct // 100
-    def fam(px, py):
-        u, v = (px + 0.5) / W, (py + 0.5) / H; p = tl + (tr - tl) * u + (bl - tl) * v
-        h, loc, n, i, ob, m = sc.ray_cast(dg, o, (p - o).normalized(), distance=30)
-        if not h or ob.type != 'MESH': return None
-        try:
-            me = ob.evaluated_get(dg).data; mi = me.polygons[i].material_index; mat = ob.material_slots[mi].material
-        except Exception: return None
-        if not mat: return None
-        for f, names in FAM.items():
-            if mat.name in names: return f
-        return None
-    out = {f: [] for f in FAM}
+    W, H = sc.render.resolution_x * pct // 100, sc.render.resolution_y * pct // 100; out = {f: [] for f in FAM}
     for py in range(stride, H - stride, stride):
         for px in range(stride, W - stride, stride):
-            f = fam(px, py)
-            if f and all(fam(px + dx, py + dy) == f for dx, dy in ((2, 0), (-2, 0), (0, 2), (0, -2))): out[f].append((px, py))
+            u, v = (px + 0.5) / W, (py + 0.5) / H; p = tl + (tr - tl) * u + (bl - tl) * v
+            h, loc, n, i, ob, m = sc.ray_cast(dg, o, (p - o).normalized(), distance=30)
+            if not h or ob.type != 'MESH': continue
+            try: mat = ob.material_slots[ob.evaluated_get(dg).data.polygons[i].material_index].material
+            except Exception: continue
+            for f, names in FAM.items():
+                if mat and mat.name in names: out[f].append((px, py))
     return out
+def _load(path):
+    img = bpy.data.images.load(path); w, h = img.size; px = list(img.pixels); bpy.data.images.remove(img)
+    return w, h, px
+def _rgb(w, h, px, x, y):
+    i = ((h - 1 - y) * w + x) * 4; return px[i] * 255, px[i + 1] * 255, px[i + 2] * 255
+def _neutral(path):
+    w, h, px = _load(path); vals = []; lum = []
+    for y in range(0, h, 4):
+        for x in range(0, w, 4):
+            r, g, b = _rgb(w, h, px, x, y); mx, mn = max(r, g, b), min(r, g, b); lum.append(mx)
+            if mx > 150 and (mx - mn) / mx < 0.18: vals.append(r - b)
+    vals.sort(); lum.sort()
+    return (vals[len(vals) // 2] if vals else None), len(vals), lum[len(lum) // 2]
+grade, samp = {}, {}
 for k, (loc, tgt, lens) in VIEWS.items():
     if only and k not in only: continue
-    # level camera (straight verticals): yaw towards the target, pitch replaced by lens shift
     d = Vector(tgt) - Vector(loc); flat = Vector((d.x, d.y, 0)); pitch = math.atan2(d.z, flat.length)
     cam.location = loc; cam.rotation_euler = flat.to_track_quat('-Z', 'Y').to_euler(); cd.lens = lens; cd.sensor_fit = 'HORIZONTAL'; cd.sensor_width = 36
     cd.shift_y = max(-0.3, min(0.3, math.tan(pitch) * lens / 36))
-    vs.white_balance_temperature = WB.get(k, 3500.0)
-    sc.render.filepath = os.path.join(outd, f'{k}.jpg'); bpy.ops.render.render(write_still=True); print('wrote', sc.render.filepath, 'WB', vs.white_balance_temperature, flush=True)
-    samp[k] = _material_pixels(); json.dump(samp, open(os.path.join(outd, 'material_pixels.json'), 'w'))
+    vs.white_balance_temperature = 3000.0; vs.exposure = EV0
+    bpy.ops.render.render(); rr = bpy.data.images['Render Result']; fp = _fam_pixels()
+    res, wall = {}, {}
+    for wb in (3000.0, 5000.0):
+        vs.white_balance_temperature = wb; p = os.path.join(outd, f'_{k}_{int(wb)}.jpg'); rr.save_render(filepath=p); res[wb] = _neutral(p)
+        w_, h_, px_ = _load(p); rb = sorted(r - b for r, g, b in (_rgb(w_, h_, px_, x, y) for x, y in fp['wall plaster']))
+        wall[wb] = rb[len(rb) // 2] if rb else None
+    rb3, n3, med3 = res[3000.0]
+    # warm-neutral = the cream plaster keeps R-B >= +4 at 3000 K (it renders lavender, R<B, when daylight lights the room)
+    ok3 = (wall[3000.0] >= 4) if wall[3000.0] is not None else (rb3 is not None and rb3 >= 4)
+    wb = 3000.0 if ok3 else 5000.0; ev = EV0
+    if wb == 5000.0 and res[5000.0][2] < 95: ev = EV0 + (0.5 if res[5000.0][2] < 75 else 0.25)
+    vs.white_balance_temperature = wb; vs.exposure = ev; final = os.path.join(outd, f'{k}.jpg'); rr.save_render(filepath=final)
+    grade[k] = dict(wb=wb, ev=round(ev - EV0, 2), wall_RminusB_3000=wall[3000.0], wall_RminusB_5000=wall[5000.0], neutral_RminusB_3000=rb3, n3000=n3, neutral_RminusB_5000=res[5000.0][0], median_lum5000=res[5000.0][2])
+    print('wrote', final, grade[k], flush=True)
+    w, h, px = _load(final); sk = {}
+    for f, pts in fp.items():
+        if len(pts) < 6: continue
+        cs = sorted((_rgb(w, h, px, x, y) for x, y in pts), key=lambda c: sum(c)); n = len(cs)
+        def hexm(lo, hi):
+            sub = cs[int(n * lo):max(int(n * hi), int(n * lo) + 1)]; m = [sorted(c[i] for c in sub)[len(sub) // 2] for i in range(3)]
+            return '#%02x%02x%02x' % tuple(int(v) for v in m)
+        sk[f] = dict(n=n, lit=hexm(0.75, 1.0), shaded=hexm(0.0, 0.25), median=hexm(0.25, 0.75))
+    samp[k] = sk
+    json.dump(grade, open(os.path.join(outd, 'grade.json'), 'w'), indent=1); json.dump(samp, open(os.path.join(outd, 'samples.json'), 'w'), indent=1)

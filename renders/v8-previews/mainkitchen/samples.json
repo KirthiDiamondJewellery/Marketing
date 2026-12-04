@@ -1,0 +1,246 @@
+{
+ "01_entrance": {
+  "sage": {
+   "n": 6608,
+   "lit": "#91875f",
+   "shaded": "#45361e",
+   "median": "#665533"
+  },
+  "terrazzo": {
+   "n": 1885,
+   "lit": "#bc9e70",
+   "shaded": "#694a2c",
+   "median": "#91704c"
+  },
+  "brass": {
+   "n": 415,
+   "lit": "#6c421f",
+   "shaded": "#331805",
+   "median": "#45250d"
+  },
+  "copper": {
+   "n": 387,
+   "lit": "#764226",
+   "shaded": "#4a210e",
+   "median": "#5d2f18"
+  },
+  "teak skirting": {
+   "n": 252,
+   "lit": "#331a0d",
+   "shaded": "#241105",
+   "median": "#281408"
+  },
+  "runner": {
+   "n": 367,
+   "lit": "#8c6d52",
+   "shaded": "#664c33",
+   "median": "#7e6549"
+  },
+  "range enamel": {
+   "n": 199,
+   "lit": "#88653e",
+   "shaded": "#644428",
+   "median": "#7b5935"
+  },
+  "mustard velvet": {
+   "n": 282,
+   "lit": "#bd966a",
+   "shaded": "#8d5e21",
+   "median": "#a46d33"
+  },
+  "wall plaster": {
+   "n": 7419,
+   "lit": "#75573d",
+   "shaded": "#563c28",
+   "median": "#5e432d"
+  }
+ },
+ "02_window_back": {
+  "sage": {
+   "n": 2028,
+   "lit": "#5b4c2c",
+   "shaded": "#4a3c22",
+   "median": "#50442a"
+  },
+  "terrazzo": {
+   "n": 1798,
+   "lit": "#9e7c59",
+   "shaded": "#74573b",
+   "median": "#876647"
+  },
+  "brass": {
+   "n": 316,
+   "lit": "#532d13",
+   "shaded": "#321706",
+   "median": "#3f210c"
+  },
+  "copper": {
+   "n": 585,
+   "lit": "#784123",
+   "shaded": "#4c220f",
+   "median": "#5e2e17"
+  },
+  "teak skirting": {
+   "n": 311,
+   "lit": "#341b0d",
+   "shaded": "#271307",
+   "median": "#2c1609"
+  },
+  "mustard velvet": {
+   "n": 8,
+   "lit": "#a5794a",
+   "shaded": "#67381d",
+   "median": "#6c4331"
+  },
+  "wall plaster": {
+   "n": 7781,
+   "lit": "#6e4f35",
+   "shaded": "#5a3f29",
+   "median": "#624731"
+  }
+ },
+ "03_range_wall": {
+  "sage": {
+   "n": 5314,
+   "lit": "#66522c",
+   "shaded": "#40331d",
+   "median": "#503f21"
+  },
+  "terrazzo": {
+   "n": 5075,
+   "lit": "#be9e71",
+   "shaded": "#67482b",
+   "median": "#866645"
+  },
+  "brass": {
+   "n": 308,
+   "lit": "#976331",
+   "shaded": "#351a07",
+   "median": "#4d280d"
+  },
+  "copper": {
+   "n": 709,
+   "lit": "#703c1c",
+   "shaded": "#401b0a",
+   "median": "#502410"
+  },
+  "range enamel": {
+   "n": 1223,
+   "lit": "#856138",
+   "shaded": "#5d3f23",
+   "median": "#73512e"
+  },
+  "wall plaster": {
+   "n": 9779,
+   "lit": "#7c593b",
+   "shaded": "#5d422c",
+   "median": "#664a30"
+  }
+ },
+ "04_dresser_island": {
+  "sage": {
+   "n": 5804,
+   "lit": "#8e7c4c",
+   "shaded": "#45371f",
+   "median": "#655331"
+  },
+  "terrazzo": {
+   "n": 2914,
+   "lit": "#ac8a57",
+   "shaded": "#6c4d2f",
+   "median": "#7f5d39"
+  },
+  "brass": {
+   "n": 321,
+   "lit": "#603919",
+   "shaded": "#351b08",
+   "median": "#4b260c"
+  },
+  "copper": {
+   "n": 795,
+   "lit": "#713d21",
+   "shaded": "#431d0c",
+   "median": "#5a2a14"
+  },
+  "teak skirting": {
+   "n": 480,
+   "lit": "#6b4931",
+   "shaded": "#371c0a",
+   "median": "#522810"
+  },
+  "runner": {
+   "n": 234,
+   "lit": "#a08e76",
+   "shaded": "#7b6346",
+   "median": "#866d50"
+  },
+  "mustard velvet": {
+   "n": 78,
+   "lit": "#a0642e",
+   "shaded": "#502305",
+   "median": "#985820"
+  },
+  "wall plaster": {
+   "n": 4345,
+   "lit": "#816955",
+   "shaded": "#614733",
+   "median": "#765d48"
+  }
+ },
+ "05_wide": {
+  "sage": {
+   "n": 6193,
+   "lit": "#908569",
+   "shaded": "#4e3d21",
+   "median": "#635131"
+  },
+  "terrazzo": {
+   "n": 2001,
+   "lit": "#bfa27a",
+   "shaded": "#6a4b2c",
+   "median": "#93714a"
+  },
+  "brass": {
+   "n": 394,
+   "lit": "#764c26",
+   "shaded": "#341a06",
+   "median": "#46250c"
+  },
+  "copper": {
+   "n": 369,
+   "lit": "#6c3d22",
+   "shaded": "#49210e",
+   "median": "#582b15"
+  },
+  "teak skirting": {
+   "n": 317,
+   "lit": "#2e180b",
+   "shaded": "#1f0e05",
+   "median": "#261308"
+  },
+  "runner": {
+   "n": 576,
+   "lit": "#866d51",
+   "shaded": "#70573b",
+   "median": "#7d6447"
+  },
+  "range enamel": {
+   "n": 149,
+   "lit": "#8f6a41",
+   "shaded": "#5e3e23",
+   "median": "#7d5834"
+  },
+  "mustard velvet": {
+   "n": 273,
+   "lit": "#b39061",
+   "shaded": "#754316",
+   "median": "#a26c34"
+  },
+  "wall plaster": {
+   "n": 7485,
+   "lit": "#71553b",
+   "shaded": "#533824",
+   "median": "#5a402c"
+  }
+ }
+}

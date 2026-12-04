@@ -12,7 +12,7 @@ Layout (Blender metres, room x -3.47..0.78, y 4.02..7.63, ceiling 2.90):
   north run under the window (x -2.94..0.12) + cream-enamel range (antique-brass knobs / rail) at its east end, sage plaster hood,
   oak shelves in the NE corner; short east return (y 6.44..7.63) with a terracotta plant, botanical print between two brass sconces;
   white-painted 4 x 3 window frame (client photo) with an oak sill; full-length terrazzo splashback, up to the hood behind the range;
-  east wall: old-teak plate rail (y 4.70..5.36) with an antique-brass and a copper thali; 100 mm old-teak skirting on every exposed
+  east wall: old-teak plate rail (y 4.43..5.09) with an antique-brass and a copper thali; 100 mm old-teak skirting on every exposed
   wall run, found by ray casts (stops at openings and joinery);
   west wall: tall glazed sage dresser (south) + panelled fridge housing (north), cornice up to the ceiling, notched round the rafter;
   island (x -1.79..-0.41) centred on the island rafter, fireclay undermount sink + brass tap, jug of white blooms, bowl of lemons,
@@ -142,7 +142,7 @@ def _materials():
     M['spot'] = _warm_emit(mat('Kitchen v7 hood spot', '#fff4e0', 0.5), 4.0)                # hood LEDs read amber-warm, never white points
     M['cab_led'] = _warm_emit(mat('Kitchen v7 cabinet LED', '#fff4e0', 0.5), 14.0)
     M['cab_in'] = mat('Kitchen v7 cabinet interior', '#ece4d4', 0.7)
-    M['flower'] = mat('Kitchen v7 white bloom', '#f4f1ea', 0.6, 0.0, Subsurface_Weight=0.2)
+    M['flower'] = mat('Kitchen v7 white bloom', '#f3e8d2', 0.6, 0.0, Subsurface_Weight=0.35, Subsurface_Radius=(0.9, 0.6, 0.35))   # warm cream petals, warm translucency
     M['euc'] = mat('Kitchen v7 eucalyptus', '#7f9584', 0.55, 0.0, Sheen_Weight=0.3)
     M['frosted'] = _warm_emit(mat('Kitchen v7 frosted glass', '#f6efe2', 0.45, 0.0, Transmission_Weight=0.6), 1.5)
     for k, c in (('ivory', '#f1eadb'), ('terra', '#c17a58'), ('ochre', '#cb9a3f'), ('sage', '#8f9c7c')): M['glaze_' + k] = K.glaze_material('Kitchen glaze ' + k, c)
@@ -185,8 +185,8 @@ def _north_run(B):
     pts = [(RANGE_X1 + 0.005, WY), (RANGE_X1 + 0.005, yf), (xs, yf), (xs, EY0 - K.OVER), (WX1, EY0 - K.OVER), (WX1, WY)]
     B.add('terrazzo', _prism(pts, WT0, WT1, top_r=0.004, bot_r=0.002, exposed=[True, True, True, True, False, False]))
     # terrazzo splashback, full length: 0.6 m high, under the window sill, up to the hood behind the range, returning on the east wall
-    t, top = 0.015, 1.50; wx0, wx1 = WIN_X[0] - 0.06, WIN_X[1] + 0.06
-    segs = [(NX0 - K.OVER, wx0, top), (max(NX0 - K.OVER, wx0), wx1, 1.069), (wx1, HOOD_X0, top), (HOOD_X0, HOOD_X1, 1.62), (HOOD_X1, WX1 - t, top)]
+    t, top = 0.015, 1.50; wx0, wx1 = WIN_X[0] - 0.06, WIN_X[1] + 0.06; wb = _win_box(); zsill = (wb[4] if wb else 1.10) - 0.001   # up to the sill nosing
+    segs = [(NX0 - K.OVER, wx0, top), (max(NX0 - K.OVER, wx0), wx1, zsill), (wx1, HOOD_X0, top), (HOOD_X0, HOOD_X1, 1.62), (HOOD_X1, WX1 - t, top)]
     for a, b, zt in segs:
         if b - a > 0.01: B.add('terrazzo', _box(a, b, WY - t, WY, WT1, zt, bevel=0.002))
     B.add('terrazzo', _box(WX1 - t, WX1, EY0 - K.OVER, WY, WT1, top, bevel=0.002))
@@ -450,7 +450,7 @@ def _lemon_bowl(B, x, y, z, rng):
         for v in tip: v.co.x *= 1.12
         B.add('lemon', bm, T @ _T(px, py, pz) @ _RZ(rng.uniform(0, 180)) @ _RY(rng.uniform(-6, 6)))
 
-def _plate_rail(B, rng, y0=4.70, y1=5.36, z=1.52):
+def _plate_rail(B, rng, y0=4.43, y1=5.09, z=1.52):
     """old-teak plate rail on the plain east wall (brass brackets) with two hand-beaten thalis leaning on it (antique brass, copper)"""
     F = _frame(WX1, y1, -90); L = y1 - y0; d = 0.10
     B.add('teak', _box(0, L, -d, 0, z - 0.035, z, bevel=0.004), F)                                         # ledge
@@ -640,9 +640,19 @@ def _rug(root):
     md = o.modifiers.new('bev', 'BEVEL'); md.width = 0.003; md.segments = 2; finish(o); smooth(o, 50); adopt(root, o); return o
 
 # ------------------------------------------------------------------------------------------------ window glazing
+def _win_box():
+    """(x0, x1, y0, y1, z0, z1) of the kitchen window's outer frame (v5 name, v8_wallfix name, or the box kept on a previous v7 frame)"""
+    o = bpy.data.objects.get('Window Kitchen – outside frame') or bpy.data.objects.get('v8_wallfix Window Kitchen – outside frame')
+    if o and o.type == 'MESH':
+        vs = [o.matrix_world @ v.co for v in o.data.vertices]
+        return (min(v.x for v in vs), max(v.x for v in vs), min(v.y for v in vs), max(v.y for v in vs), min(v.z for v in vs), max(v.z for v in vs))
+    prev = bpy.data.objects.get('Kitchen v7 – window frame')
+    return tuple(prev['box']) if prev and 'box' in prev else None
+
 def _window(M):
     """replace the black frame of 'Window Kitchen – outside' by a painted multi-pane frame (4 x 3 lites) in the same opening"""
-    old = bpy.data.objects.get('Window Kitchen – outside frame'); emp = bpy.data.objects.get('Window Kitchen – outside')
+    _get_o = lambda n: bpy.data.objects.get(n) or bpy.data.objects.get('v8_wallfix ' + n)                # v8_wallfix rebuilds changed openings
+    old = _get_o('Window Kitchen – outside frame'); emp = _get_o('Window Kitchen – outside')
     glass_mat = None; box = None
     if old and old.type == 'MESH':
         mw = old.matrix_world; vs = [mw @ v.co for v in old.data.vertices]
@@ -672,12 +682,14 @@ def _window(M):
         add(_box(x - w / 2, x + w / 2, y0 + 0.006, y1 - 0.006, iz0 - 0.001, iz1 + 0.001, bevel=0.003))
     for j in (1, 2):
         z = iz0 + (iz1 - iz0) * j / 3; add(_box(ix0 - 0.001, ix1 + 0.001, y0 + 0.012, y1 - 0.012, z - bw / 2, z + bw / 2, bevel=0.003))
-    wy, cw, ct = 7.627, 0.055, 0.016                                                         # interior casing (architrave) + reveal lining
-    add(_box(x0 - cw, x1 + cw, wy - ct, wy + 0.002, z1, z1 + cw, bevel=0.004))
-    add(_box(x0 - cw, x0, wy - ct, wy + 0.002, z0 - 0.03, z1, bevel=0.004)); add(_box(x1, x1 + cw, wy - ct, wy + 0.002, z0 - 0.03, z1, bevel=0.004))
-    sill = _box(x0 - 0.06, x1 + 0.06, wy - 0.045, y0 + 0.004, z0 - 0.03, z0, bevel=0.005)
-    for a_, b_, c_, d_ in ((x0, x1, z0, z0 + 0.012), (x0, x1, z1 - 0.012, z1), (x0, x0 + 0.012, z0, z1), (x1 - 0.012, x1, z0, z1)):
-        add(_box(a_, b_, wy, y0 + 0.002, c_, d_))
+    wy, cw, ct, st = 7.627, 0.055, 0.016, 0.025                                              # interior casing (architrave) + reveal lining, 25 mm oak sill
+    add(_box(x0 - cw, x1 + cw, wy - ct, wy, z1, z1 + cw, bevel=0.004))
+    add(_box(x0 - cw, x0, wy - ct, wy, z0 + st, z1, bevel=0.004)); add(_box(x1, x1 + cw, wy - ct, wy, z0 + st, z1, bevel=0.004))   # legs stand on the sill
+    # sill: a room-side nosing proud of the wall face + a board in the reveal that sits ON the opening's bottom (nothing inside the wall)
+    sill = _box(x0 - 0.06, x1 + 0.06, wy - 0.045, wy, z0, z0 + st, bevel=0.005)
+    sb = _box(x0 + 0.001, x1 - 0.001, wy - 0.002, y0 - 0.001, z0, z0 + st, bevel=0.003); me_ = bpy.data.meshes.new('_s'); sb.to_mesh(me_); sb.free(); sill.from_mesh(me_); bpy.data.meshes.remove(me_)
+    for a_, b_, c_, d_ in ((x0, x1, z1 - 0.012, z1), (x0, x0 + 0.012, z0 + st, z1), (x1 - 0.012, x1, z0 + st, z1)):
+        add(_box(a_, b_, wy, y0 - 0.001, c_, d_))
     fr = obj_from_bm('Kitchen v7 – window frame', bm, M['win']); smooth(fr, 40); fr['box'] = list(box)
     sl = obj_from_bm('Kitchen v7 – window sill', sill, M['oak']); smooth(sl, 40)
     gl = _uv_plane('Kitchen v7 – window glass', [(ix0, yc, iz0), (ix1, yc, iz0), (ix1, yc, iz1), (ix0, yc, iz1)], ((0, 0), (1, 0), (1, 1), (0, 1)), glass_mat)
@@ -734,7 +746,8 @@ def _sun_patch(root):
 SPOT_PLAN = (('north', -2.55, (-2.55, 7.33, WT1)), ('north', -1.75, (-1.75, 7.33, WT1)), ('north', -0.98, (-1.05, 7.33, WT1)),   # north worktop
              ('north', 0.40, (0.48, 6.95, WT1)),                                                                                 # east return
              (5.90, -2.42, (-2.86, 5.35, 1.20)),                                                                                  # fridge
-             (4.60, -2.42, (-2.86, 4.55, 1.30)))                                                                                  # dresser
+             (4.60, -2.42, (-2.86, 4.55, 1.30)),                                                                                  # dresser
+             (4.60, -1.10, (-1.10, 4.55, 0.0)))                                                                                   # stools + floor pool: warm bounce onto the island's south face
 def _beam_spot(B, x, y, zb, tgt):
     """brass mount plate under the beam, short stem, knuckle and a 68 mm brass can aimed at tgt; returns (light loc, direction)"""
     B.add('brass', _lathe([(0.0, 0.0), (0.035, 0.0), (0.035, -0.006), (0.03, -0.01), (0.0, -0.01)], 28), _T(x, y, zb - 0.0005))
