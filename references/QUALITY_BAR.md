@@ -1,5 +1,5 @@
 # Quality bar for every package (client: "increase the taste score and consistency score everywhere")
-A package's previews are only accepted when the independent reviewers give TASTE >= 8.5/10 and CONSISTENCY >= 9/10 with no high or medium issues left. Rework rounds repeat until then.
+A package's previews are only accepted when the independent reviewers give TASTE above 9/10 and CONSISTENCY above 9/10 with no high or medium issues left. Rework rounds repeat until then.
 
 Recurring problems the reviewers punish (fix these BEFORE you render):
 1. CG materials: flat single-colour wood, identical grain, wrong species colour. Use one consistent material per family (old teak #8a5a30-#6b4423 satin; sage paint; terrazzo with varied fleck sizes; antique brass with patina variation, not mirror gold), with board-to-board variation, micro bevels (2-3 mm) on every edge, roughness variation, subtle wear in recesses.
