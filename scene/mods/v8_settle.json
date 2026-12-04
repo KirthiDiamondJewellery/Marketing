@@ -6,48 +6,136 @@
   "Family Lounge – Plant #137"
  ],
  "hidden": [
-  "Bedroom 1 – Armchair #84"
+  "Bedroom 1 – Armchair #84",
+  "Living – Pouf #24",
+  "Bedroom 1 – Plant #85"
  ],
  "scaled": [
-  "Dining – Rug #27 (x1.259, y1.262: 0.65 m past the table each side)",
-  "Master Bedroom – Plant #122 (pot 38 -> 35 cm)"
+  {
+   "name": "Master Bedroom – Plant #122",
+   "why": "pot reduced to 35 cm (was 38 cm)"
+  },
+  {
+   "name": "Maid's Room – Table #62",
+   "why": "narrowed to 0.65 m so it stays 3 cm outside the utility door opening"
+  },
+  {
+   "name": "Maid's Room – Bed #61",
+   "why": "made a 0.95 m single (was 1.10 m wide)"
+  },
+  {
+   "name": "Dining – Rug #27",
+   "why": "resized to run 0.65 m past the table on every side (x1.259, y1.262) and centred on it"
+  }
  ],
  "moved": [
   {
-   "name": "Living – Pouf #24",
+   "name": "Bedroom 2 – Pouf #102",
    "delta": [
-    0.36,
-    -0.36,
-    0.0041
+    2.3806,
+    -0.346,
+    0.0054
    ],
-   "why": "moved 12-16 cm clear of the lounge chair, toward the coffee table, on the rug; seated 1.5 mm into the pile of Living – Rug #11 (was 0.6 cm deep)"
+   "why": "moved to the foot of the bed (5 cm off it), out of the Bath 2 door approach; seated 1.5 mm into the pile of Bedroom 2 – Rug #94 (was 0.7 cm deep)"
+  },
+  {
+   "name": "Maid's Bathroom – brass towel shelf",
+   "delta": [
+    0.7038,
+    0.9582,
+    0.0
+   ],
+   "why": "turned 90 deg and re-hung on the maid bath east wall (between vanity and bidet spray), out of the door approach"
+  },
+  {
+   "name": "West Balcony – Chair #188",
+   "delta": [
+    0.0,
+    0.9359,
+    -0.02
+   ],
+   "why": "moved to the north side of the slider (0.9 m+ clear in front of the opening); dropped onto Floor West Balcony (2.0 cm gap)"
+  },
+  {
+   "name": "West Balcony – Chair #186",
+   "delta": [
+    0.0,
+    0.9358,
+    -0.02
+   ],
+   "why": "moved to the north side of the slider (0.9 m+ clear in front of the opening); dropped onto Floor West Balcony (2.0 cm gap)"
+  },
+  {
+   "name": "Kitchen – Pot plant #57",
+   "delta": [
+    -0.18,
+    0.0,
+    0.9
+   ],
+   "why": "moved out of Kitchen fitout to the nearest free flat spot"
+  },
+  {
+   "name": "West Balcony – Chair #187",
+   "delta": [
+    0.0,
+    -0.8349,
+    -0.02
+   ],
+   "why": "moved to the south side of the slider (0.9 m+ clear in front of the opening); dropped onto Floor West Balcony (2.0 cm gap)"
+  },
+  {
+   "name": "West Balcony – Chair #189",
+   "delta": [
+    0.0,
+    -0.835,
+    -0.02
+   ],
+   "why": "moved to the south side of the slider (0.9 m+ clear in front of the opening); dropped onto Floor West Balcony (2.0 cm gap)"
+  },
+  {
+   "name": "West Balcony – Plant #192",
+   "delta": [
+    0.0,
+    -0.7122,
+    -0.03
+   ],
+   "why": "moved along the balcony to make room for the chair; dropped onto Floor West Balcony (3.0 cm gap)"
+  },
+  {
+   "name": "Deck & Terrace Garden – Plant #161",
+   "delta": [
+    -0.25,
+    0.6,
+    -0.03
+   ],
+   "why": "moved out of Deck & Terrace Garden – Shrub #177 to the nearest free flat spot"
+  },
+  {
+   "name": "West Balcony – Pot plant #195",
+   "delta": [
+    0.0,
+    0.3443,
+    -0.02
+   ],
+   "why": "moved along the balcony to make room for the chair; dropped onto Floor West Balcony (2.0 cm gap)"
   },
   {
    "name": "Master Bedroom – Plant #122",
    "delta": [
-    -0.0931,
+    -0.1931,
     0.2028,
     0.0
    ],
-   "why": "pot reduced to 35 cm (was 38 cm); placed on the window-wall side of the corner, 4 cm off the wall, 8 cm clear of the curtains"
+   "why": "pot reduced to 35 cm (was 38 cm); placed on the window-wall side of the corner, 4 cm off the wall, leaves 18 cm clear of the curtain stack"
   },
   {
-   "name": "Living – Pouf #23",
+   "name": "Maid's Room – Table #62",
    "delta": [
-    0.0571,
-    0.0338,
-    0.0033
-   ],
-   "why": "eased off Pouf #24 so the pair sits 15 cm apart (was 8.9 cm); seated 1.5 mm into the pile of Living – Rug #11 (was 0.5 cm deep)"
-  },
-  {
-   "name": "Maid's Room – Bed #61",
-   "delta": [
+    -0.0813,
     0.0,
-    -0.0562,
     0.0
    ],
-   "why": "pushed out of wall (4.6 cm deep, +1 cm clearance); blocks door approach (clear 0.47 m of 0.63 m), log only; blocks door approach (clear 0.02 m of 0.66 m), log only"
+   "why": "narrowed to 0.65 m so it stays 3 cm outside the utility door opening"
   },
   {
    "name": "Bedroom 1 – Nightstand #78",
@@ -275,15 +363,6 @@
    "why": "dropped onto Floor West Balcony (2.0 cm gap)"
   },
   {
-   "name": "West Balcony – Pot plant #195",
-   "delta": [
-    0.0,
-    0.0,
-    -0.02
-   ],
-   "why": "dropped onto Floor West Balcony (2.0 cm gap)"
-  },
-  {
    "name": "Deck & Terrace Garden – Pot plant #168",
    "delta": [
     0.0,
@@ -338,42 +417,6 @@
    "why": "dropped onto Floor (2.0 cm gap)"
   },
   {
-   "name": "West Balcony – Chair #186",
-   "delta": [
-    0.0,
-    0.0,
-    -0.02
-   ],
-   "why": "dropped onto Floor West Balcony (2.0 cm gap); blocks door approach (clear 0.43 m of 2.02 m), log only"
-  },
-  {
-   "name": "West Balcony – Chair #187",
-   "delta": [
-    0.0,
-    0.0,
-    -0.02
-   ],
-   "why": "dropped onto Floor West Balcony (2.0 cm gap); blocks door approach (clear 0.43 m of 2.02 m), log only"
-  },
-  {
-   "name": "West Balcony – Chair #188",
-   "delta": [
-    0.0,
-    0.0,
-    -0.02
-   ],
-   "why": "dropped onto Floor West Balcony (2.0 cm gap); blocks door approach (clear 0.43 m of 2.02 m), log only"
-  },
-  {
-   "name": "West Balcony – Chair #189",
-   "delta": [
-    0.0,
-    0.0,
-    -0.02
-   ],
-   "why": "dropped onto Floor West Balcony (2.0 cm gap); blocks door approach (clear 0.43 m of 2.02 m), log only"
-  },
-  {
    "name": "West Balcony – Plant #190",
    "delta": [
     0.0,
@@ -390,15 +433,6 @@
     -0.02
    ],
    "why": "dropped onto Floor West Balcony (2.0 cm gap)"
-  },
-  {
-   "name": "West Balcony – Plant #192",
-   "delta": [
-    0.0,
-    0.0,
-    -0.02
-   ],
-   "why": "dropped onto Floor West Balcony (2.0 cm gap); blocks door approach (clear 0.43 m of 2.02 m), log only"
   },
   {
    "name": "Deck & Terrace Garden – Plant #160",
@@ -581,6 +615,15 @@
    "why": "carried (dropped onto Deck & Terrace Garden – Rug #153 (0.7 cm gap) of Deck & Terrace Garden – Round table #157)"
   },
   {
+   "name": "Maid's Room – Bed #61",
+   "delta": [
+    0.0,
+    0.0058,
+    0.0
+   ],
+   "why": "made a 0.95 m single (was 1.10 m wide); quilt set 2.5 cm off the north wall"
+  },
+  {
    "name": "Family Lounge – Pouf #134",
    "delta": [
     0.0,
@@ -597,6 +640,15 @@
     0.0048
    ],
    "why": "seated 1.5 mm into the pile of Dining – Rug #27 (was 0.6 cm deep)"
+  },
+  {
+   "name": "Living – Pouf #23",
+   "delta": [
+    0.0,
+    0.0,
+    0.0036
+   ],
+   "why": "seated 1.5 mm into the pile of Living – Rug #11 (was 0.5 cm deep)"
   },
   {
    "name": "Living – Round table #16",
@@ -627,307 +679,130 @@
   },
   {
    "name": "Lamp 14",
-   "delta": [
-    0.0064
-   ],
+   "delta": null,
    "why": "carried with Bedroom 1 – Nightstand #78; carried with Bedroom 1 – Nightstand #78; carried with Bedroom 1 – Nightstand #78"
   },
   {
    "name": "Lamp 15",
-   "delta": [
-    0.0
-   ],
+   "delta": null,
    "why": "carried with Bedroom 1 – Nightstand #79; carried with Bedroom 1 – Nightstand #79"
   },
   {
    "name": "Lamp 19",
-   "delta": [
-    0.0
-   ],
+   "delta": null,
    "why": "carried with Bedroom 2 – Nightstand #96"
   },
   {
    "name": "Lamp 20",
-   "delta": [
-    0.0
-   ],
+   "delta": null,
    "why": "carried with Bedroom 2 – Nightstand #97"
   },
   {
    "name": "Lamp 29",
-   "delta": [
-    0.0
-   ],
+   "delta": null,
    "why": "carried with Bedroom 3 – Nightstand #141"
   },
   {
    "name": "Lamp 30",
-   "delta": [
-    0.0
-   ],
+   "delta": null,
    "why": "carried with Bedroom 3 – Nightstand #142"
   }
  ],
  "open_issues_logged": [
   {
-   "name": "Maid's Room – Bed #61",
-   "issue": "blocks door approach (clear 0.47 m of 0.63 m), log only",
-   "other": "Door Maid's Room – Maid's Bath"
-  },
-  {
-   "name": "Maid's Room – Bed #61",
-   "issue": "blocks door approach (clear 0.02 m of 0.66 m), log only",
-   "other": "Door Maid's Room – Utility / Drying"
-  },
-  {
    "name": "Deck & Terrace Garden – Plant #160",
-   "issue": "overlaps opening/door (log only)",
-   "other": "Sliding door Family Lounge – Deck & Terrace Garden"
-  },
-  {
-   "name": "West Balcony – Chair #186",
-   "issue": "blocks door approach (clear 0.43 m of 2.02 m), log only",
-   "other": "Sliding door West Balcony – Bed 1"
-  },
-  {
-   "name": "West Balcony – Chair #187",
-   "issue": "blocks door approach (clear 0.43 m of 2.02 m), log only",
-   "other": "Sliding door West Balcony – Bed 1"
-  },
-  {
-   "name": "West Balcony – Chair #188",
-   "issue": "blocks door approach (clear 0.43 m of 2.02 m), log only",
-   "other": "Sliding door West Balcony – Bed 2"
-  },
-  {
-   "name": "West Balcony – Chair #189",
-   "issue": "blocks door approach (clear 0.43 m of 2.02 m), log only",
-   "other": "Sliding door West Balcony – Bed 2"
-  },
-  {
-   "name": "West Balcony – Plant #192",
-   "issue": "blocks door approach (clear 0.43 m of 2.02 m), log only",
-   "other": "Sliding door West Balcony – Bed 2"
+   "actions": [
+    "overlaps opening/door (log only)"
+   ]
   },
   {
    "name": "Bedroom 1 – Bed #77",
-   "issue": "straddles a rug edge (some feet on the rug, some off), log only",
-   "rug": "Bedroom 1 – Rug #76",
-   "on": 96,
-   "of": 128
+   "actions": [
+    "straddles a rug edge (some feet on the rug, some off), log only"
+   ]
   },
   {
    "name": "Bedroom 1 – Chair #82",
-   "issue": "straddles a rug edge (some feet on the rug, some off), log only",
-   "rug": "Bedroom 1 – Rug #76",
-   "on": 60,
-   "of": 152
-  },
-  {
-   "name": "Bedroom 1 – Plant #85",
-   "issue": "blocks door approach (clear 0.66 m of 0.80 m), log only",
-   "other": "Door Bed 1 – Passage & Linen"
+   "actions": [
+    "straddles a rug edge (some feet on the rug, some off), log only"
+   ]
   },
   {
    "name": "Bedroom 2 – Bed #95",
-   "issue": "straddles a rug edge (some feet on the rug, some off), log only",
-   "rug": "Bedroom 2 – Rug #94",
-   "on": 32,
-   "of": 64
+   "actions": [
+    "straddles a rug edge (some feet on the rug, some off), log only"
+   ]
   },
   {
    "name": "Bedroom 2 – Chair #100",
-   "issue": "straddles a rug edge (some feet on the rug, some off), log only",
-   "rug": "Bedroom 2 – Rug #94",
-   "on": 120,
-   "of": 152
-  },
-  {
-   "name": "Bedroom 2 – Pouf #102",
-   "issue": "blocks door approach (clear 0.30 m of 0.77 m), log only",
-   "other": "Door Bath 2 – Bed 2"
+   "actions": [
+    "straddles a rug edge (some feet on the rug, some off), log only"
+   ]
   },
   {
    "name": "Bedroom 2 – Table #99",
-   "issue": "straddles a rug edge (some feet on the rug, some off), log only",
-   "rug": "Bedroom 2 – Rug #94",
-   "on": 56,
-   "of": 112
+   "actions": [
+    "straddles a rug edge (some feet on the rug, some off), log only"
+   ]
   },
   {
    "name": "Bedroom 3 – Bed #140",
-   "issue": "straddles a rug edge (some feet on the rug, some off), log only",
-   "rug": "Bedroom 3 – Rug #139",
-   "on": 96,
-   "of": 128
-  },
-  {
-   "name": "Deck & Terrace Garden – Plant #161",
-   "issue": "interpenetration logged",
-   "other": "Deck & Terrace Garden – Shrub #177",
-   "depth": null
+   "actions": [
+    "straddles a rug edge (some feet on the rug, some off), log only"
+   ]
   },
   {
    "name": "Family Lounge – Armchair #133",
-   "issue": "straddles a rug edge (some feet on the rug, some off), log only",
-   "rug": "Family Lounge – Rug #124",
-   "on": 81,
-   "of": 162
-  },
-  {
-   "name": "Kitchen – Pot plant #57",
-   "issue": "interpenetration logged",
-   "other": "Kitchen fitout",
-   "depth": null
-  },
-  {
-   "name": "Kitchen – Pot plant #57",
-   "issue": "embedded in a built-in/fixture, support not adjusted (log only)",
-   "sink": 0.0991
-  },
-  {
-   "name": "Kitchen – Vase #58",
-   "issue": "interpenetration logged",
-   "other": "Kitchen fitout",
-   "depth": 0.1712
+   "actions": [
+    "straddles a rug edge (some feet on the rug, some off), log only"
+   ]
   },
   {
    "name": "Living – Armchair #13",
-   "issue": "straddles a rug edge (some feet on the rug, some off), log only",
-   "rug": "Living – Rug #11",
-   "on": 143,
-   "of": 162
-  },
-  {
-   "name": "Living – Plant #22",
-   "issue": "wall push blocked (would collide), log only",
-   "tried": [
-    {
-     "dir": [
-      -1.0,
-      0.0,
-      0.0
-     ],
-     "depth": 0.1159,
-     "blocked_by": [
-      "Living – Round table #19"
-     ]
-    }
+   "actions": [
+    "straddles a rug edge (some feet on the rug, some off), log only"
    ]
   },
   {
    "name": "Living – Plant #22",
-   "issue": "wall push blocked (would collide), log only",
-   "tried": [
-    {
-     "dir": [
-      -1.0,
-      0.0,
-      0.0
-     ],
-     "depth": 0.1159,
-     "blocked_by": [
-      "Living – Round table #19"
-     ]
-    }
+   "actions": [
+    "wall push blocked (would collide), log only",
+    "wall push blocked (would collide), log only",
+    "overlaps opening/door (log only)"
    ]
-  },
-  {
-   "name": "Living – Plant #22",
-   "issue": "overlaps opening/door (log only)",
-   "other": "Sliding door Living – Deck & Terrace Garden"
   },
   {
    "name": "Maid's Bathroom – WC #64",
-   "issue": "fixture/built-in in wall (log only, never moved)",
-   "depth": 0.1206
-  },
-  {
-   "name": "Maid's Bathroom – brass towel shelf",
-   "issue": "blocks door approach (clear 0.37 m of 0.63 m), log only",
-   "other": "Door Maid's Room – Maid's Bath"
-  },
-  {
-   "name": "Maid's Room – Table #62",
-   "issue": "blocks door approach (clear 0.02 m of 0.66 m), log only",
-   "other": "Door Maid's Room – Utility / Drying"
+   "actions": [
+    "fixture/built-in in wall (log only, never moved)"
+   ]
   },
   {
    "name": "Master Bedroom – Decor",
-   "issue": "fixture/built-in in wall (log only, never moved)",
-   "depth": 0.2313
+   "actions": [
+    "fixture/built-in in wall (log only, never moved)"
+   ]
   },
   {
    "name": "Master Bedroom – King bed (antique teak)",
-   "issue": "straddles a rug edge (some feet on the rug, some off), log only",
-   "rug": "Master Bedroom – Jaipur rug",
-   "on": 32,
-   "of": 64
-  },
-  {
-   "name": "Powder Room – olive branches",
-   "issue": "interpenetration logged",
-   "other": "Powder Room – marble vanity",
-   "depth": 0.1591
+   "actions": [
+    "straddles a rug edge (some feet on the rug, some off), log only"
+   ]
   },
   {
    "name": "Utility / Drying – Decor",
-   "issue": "blocks door approach (clear 0.12 m of 0.66 m), log only",
-   "other": "Door Maid's Room – Utility / Drying"
-  },
-  {
-   "name": "West Balcony – Decor",
-   "issue": "blocks door approach (clear 0.43 m of 2.02 m), log only",
-   "other": "Sliding door West Balcony – Bed 1"
-  },
-  {
-   "name": "West Balcony – Decor",
-   "issue": "blocks door approach (clear 0.43 m of 2.02 m), log only",
-   "other": "Sliding door West Balcony – Bed 2"
+   "actions": [
+    "blocks door approach (clear 0.12 m of 0.66 m), log only"
+   ]
   },
   {
    "name": "Wet Kitchen – Counter #59",
-   "issue": "fixture/built-in in wall (log only, never moved)",
-   "depth": 0.0064
+   "actions": [
+    "fixture/built-in in wall (log only, never moved)"
+   ]
   }
  ],
  "doorway_blockers": [
-  {
-   "door": "Door Bath 2 – Bed 2",
-   "side": "a",
-   "opening_m": 0.766,
-   "clear_m": 0.304,
-   "pieces": [
-    "Bedroom 2 – Pouf #102"
-   ]
-  },
-  {
-   "door": "Door Bed 1 – Passage & Linen",
-   "side": "b",
-   "opening_m": 0.8,
-   "clear_m": 0.66,
-   "pieces": [
-    "Bedroom 1 – Plant #85"
-   ]
-  },
-  {
-   "door": "Door Maid's Room – Maid's Bath",
-   "side": "a",
-   "opening_m": 0.628,
-   "clear_m": 0.465,
-   "pieces": [
-    "Maid's Room – Bed #61"
-   ]
-  },
-  {
-   "door": "Door Maid's Room – Maid's Bath",
-   "side": "b",
-   "opening_m": 0.628,
-   "clear_m": 0.372,
-   "pieces": [
-    "Maid's Bathroom – brass towel shelf"
-   ]
-  },
   {
    "door": "Door Maid's Room – Utility / Drying",
    "side": "a",
@@ -936,40 +811,13 @@
    "pieces": [
     "Utility / Drying – Decor"
    ]
-  },
-  {
-   "door": "Door Maid's Room – Utility / Drying",
-   "side": "b",
-   "opening_m": 0.663,
-   "clear_m": 0.02,
-   "pieces": [
-    "Maid's Room – Bed #61",
-    "Maid's Room – Table #62"
-   ]
-  },
-  {
-   "door": "Sliding door West Balcony – Bed 1",
-   "side": "a",
-   "opening_m": 2.018,
-   "clear_m": 0.426,
-   "pieces": [
-    "West Balcony – Chair #186",
-    "West Balcony – Chair #187",
-    "West Balcony – Decor"
-   ]
-  },
-  {
-   "door": "Sliding door West Balcony – Bed 2",
-   "side": "a",
-   "opening_m": 2.018,
-   "clear_m": 0.426,
-   "pieces": [
-    "West Balcony – Chair #188",
-    "West Balcony – Chair #189",
-    "West Balcony – Decor",
-    "West Balcony – Plant #192"
-   ]
   }
  ],
- "note": "Moves are computed from geometry at run time, so on a blend other v7/v8 mods have changed the list will differ. v8_settle_report.json lists every object checked with its action and distance. A second run on the output moves 0 objects."
+ "note": "Moves are computed from geometry at run time, so on a blend other v7/v8 mods have changed the list will differ. v8_settle_report.json lists every object checked with its action and distance. A second run on the output moves 0 objects.",
+ "rotated": [
+  {
+   "name": "Maid's Bathroom – brass towel shelf",
+   "why": "turned 90 deg and re-hung on the maid bath east wall (between vanity and bidet spray), out of the door approach"
+  }
+ ]
 }

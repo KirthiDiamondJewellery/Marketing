@@ -1,11 +1,19 @@
 {
  "pkg": "v8_settle",
- "objects_checked": 341,
+ "objects_checked": 339,
  "moved": [
-  "Living \u2013 Pouf #24",
+  "Bedroom 2 \u2013 Pouf #102",
+  "Maid's Bathroom \u2013 brass towel shelf",
+  "West Balcony \u2013 Chair #188",
+  "West Balcony \u2013 Chair #186",
+  "Kitchen \u2013 Pot plant #57",
+  "West Balcony \u2013 Chair #187",
+  "West Balcony \u2013 Chair #189",
+  "West Balcony \u2013 Plant #192",
+  "Deck & Terrace Garden \u2013 Plant #161",
+  "West Balcony \u2013 Pot plant #195",
   "Master Bedroom \u2013 Plant #122",
-  "Living \u2013 Pouf #23",
-  "Maid's Room \u2013 Bed #61",
+  "Maid's Room \u2013 Table #62",
   "Bedroom 1 \u2013 Nightstand #78",
   "Bedroom 1 \u2013 Nightstand #78 lamp",
   "Bedroom 1 \u2013 Nightstand #79",
@@ -31,20 +39,14 @@
   "Deck & Terrace Garden \u2013 Pot plant #167",
   "West Balcony \u2013 Pot plant #193",
   "West Balcony \u2013 Pot plant #194",
-  "West Balcony \u2013 Pot plant #195",
   "Deck & Terrace Garden \u2013 Pot plant #168",
   "Master Balcony \u2013 Plant #216",
   "Deck & Terrace Garden \u2013 Lantern #162",
   "Deck & Terrace Garden \u2013 Lantern #163",
   "Deck & Terrace Garden \u2013 Lantern #164",
   "Master Balcony \u2013 Chair #215",
-  "West Balcony \u2013 Chair #186",
-  "West Balcony \u2013 Chair #187",
-  "West Balcony \u2013 Chair #188",
-  "West Balcony \u2013 Chair #189",
   "West Balcony \u2013 Plant #190",
   "West Balcony \u2013 Plant #191",
-  "West Balcony \u2013 Plant #192",
   "Deck & Terrace Garden \u2013 Plant #160",
   "Bedroom 1 \u2013 Bed #77",
   "Living \u2013 Round table #18",
@@ -65,8 +67,10 @@
   "Deck & Terrace Garden \u2013 Pouf #159",
   "Deck & Terrace Garden \u2013 Round table #157",
   "Deck & Terrace Garden \u2013 Urli #158",
+  "Maid's Room \u2013 Bed #61",
   "Family Lounge \u2013 Pouf #134",
   "Dining \u2013 Bench #32",
+  "Living \u2013 Pouf #23",
   "Living \u2013 Round table #16",
   "Living \u2013 Urli #17",
   "Dining \u2013 Rug #27",
@@ -78,41 +82,289 @@
   "Lamp 30"
  ],
  "hidden": [
-  "Bedroom 1 \u2013 Armchair #84"
+  "Bedroom 1 \u2013 Armchair #84",
+  "Living \u2013 Pouf #24",
+  "Bedroom 1 \u2013 Plant #85"
  ],
  "removed": [
   "Family Lounge \u2013 Plant #137"
  ],
  "objects": [
   {
-   "name": "Living \u2013 Pouf #24",
+   "name": "Bedroom 2 \u2013 Pouf #102",
    "kind": "movable",
    "class": "free-standing",
    "actions": [
     {
-     "action": "moved 12-16 cm clear of the lounge chair, toward the coffee table, on the rug",
-     "dx": 0.36,
-     "dy": -0.36,
+     "action": "moved to the foot of the bed (5 cm off it), out of the Bath 2 door approach",
+     "dx": 2.3806,
+     "dy": -0.346,
      "dz": 0.0,
-     "dist": 0.5091
+     "dist": 2.4056
     },
     {
-     "action": "seated 1.5 mm into the pile of Living \u2013 Rug #11 (was 0.6 cm deep)",
+     "action": "seated 1.5 mm into the pile of Bedroom 2 \u2013 Rug #94 (was 0.7 cm deep)",
      "dx": 0.0,
      "dy": 0.0,
-     "dz": 0.0041,
-     "dist": 0.0041
+     "dz": 0.0054,
+     "dist": 0.0054
     }
    ],
-   "support": "Floor Living",
-   "gap": 0.0,
-   "sink": -0.0,
+   "support": "Floor Bedroom 2",
+   "gap": -0.0,
+   "sink": 0.0,
    "moved": [
-    0.36,
-    -0.36,
-    0.0041
+    2.3806,
+    -0.346,
+    0.0054
    ],
-   "dist": 0.5091
+   "dist": 2.4056
+  },
+  {
+   "name": "Maid's Bathroom \u2013 brass towel shelf",
+   "kind": "static",
+   "class": "wall-mounted/hung/light",
+   "actions": [
+    {
+     "action": "turned 90 deg and re-hung on the maid bath east wall (between vanity and bidet spray), out of the door approach",
+     "dx": 0.7038,
+     "dy": 0.9582,
+     "dz": 0.0,
+     "dist": 1.1889
+    }
+   ],
+   "moved": [
+    0.7038,
+    0.9582,
+    0.0
+   ],
+   "dist": 1.1889
+  },
+  {
+   "name": "West Balcony \u2013 Chair #188",
+   "kind": "movable",
+   "class": "free-standing",
+   "actions": [
+    {
+     "action": "moved to the north side of the slider (0.9 m+ clear in front of the opening)",
+     "dx": 0.0,
+     "dy": 0.9359,
+     "dz": 0.0,
+     "dist": 0.9359
+    },
+    {
+     "action": "dropped onto Floor West Balcony (2.0 cm gap)",
+     "dx": 0.0,
+     "dy": 0.0,
+     "dz": -0.02,
+     "dist": 0.02
+    }
+   ],
+   "support": "Floor West Balcony",
+   "gap": 0.02,
+   "sink": 0.0,
+   "moved": [
+    0.0,
+    0.9359,
+    -0.02
+   ],
+   "dist": 0.9361
+  },
+  {
+   "name": "West Balcony \u2013 Chair #186",
+   "kind": "movable",
+   "class": "free-standing",
+   "actions": [
+    {
+     "action": "moved to the north side of the slider (0.9 m+ clear in front of the opening)",
+     "dx": 0.0,
+     "dy": 0.9358,
+     "dz": 0.0,
+     "dist": 0.9358
+    },
+    {
+     "action": "dropped onto Floor West Balcony (2.0 cm gap)",
+     "dx": 0.0,
+     "dy": 0.0,
+     "dz": -0.02,
+     "dist": 0.02
+    }
+   ],
+   "support": "Floor West Balcony",
+   "gap": 0.02,
+   "sink": 0.0,
+   "moved": [
+    0.0,
+    0.9358,
+    -0.02
+   ],
+   "dist": 0.936
+  },
+  {
+   "name": "Kitchen \u2013 Pot plant #57",
+   "kind": "movable",
+   "class": "free-standing",
+   "actions": [
+    {
+     "action": "moved out of Kitchen fitout to the nearest free flat spot",
+     "dx": -0.18,
+     "dy": 0.0,
+     "dz": 0.9,
+     "dist": 0.9178
+    }
+   ],
+   "support": "Kitchen fitout",
+   "gap": 0.0,
+   "sink": 0.0,
+   "moved": [
+    -0.18,
+    0.0,
+    0.9
+   ],
+   "dist": 0.9178
+  },
+  {
+   "name": "West Balcony \u2013 Chair #187",
+   "kind": "movable",
+   "class": "free-standing",
+   "actions": [
+    {
+     "action": "moved to the south side of the slider (0.9 m+ clear in front of the opening)",
+     "dx": 0.0,
+     "dy": -0.8349,
+     "dz": 0.0,
+     "dist": 0.8349
+    },
+    {
+     "action": "dropped onto Floor West Balcony (2.0 cm gap)",
+     "dx": 0.0,
+     "dy": 0.0,
+     "dz": -0.02,
+     "dist": 0.02
+    }
+   ],
+   "support": "Floor West Balcony",
+   "gap": 0.02,
+   "sink": 0.0,
+   "moved": [
+    0.0,
+    -0.8349,
+    -0.02
+   ],
+   "dist": 0.8352
+  },
+  {
+   "name": "West Balcony \u2013 Chair #189",
+   "kind": "movable",
+   "class": "free-standing",
+   "actions": [
+    {
+     "action": "moved to the south side of the slider (0.9 m+ clear in front of the opening)",
+     "dx": 0.0,
+     "dy": -0.835,
+     "dz": 0.0,
+     "dist": 0.835
+    },
+    {
+     "action": "dropped onto Floor West Balcony (2.0 cm gap)",
+     "dx": 0.0,
+     "dy": 0.0,
+     "dz": -0.02,
+     "dist": 0.02
+    }
+   ],
+   "support": "Floor West Balcony",
+   "gap": 0.02,
+   "sink": 0.0,
+   "moved": [
+    0.0,
+    -0.835,
+    -0.02
+   ],
+   "dist": 0.8352
+  },
+  {
+   "name": "West Balcony \u2013 Plant #192",
+   "kind": "movable",
+   "class": "free-standing",
+   "actions": [
+    {
+     "action": "moved along the balcony to make room for the chair",
+     "dx": 0.0,
+     "dy": -0.7122,
+     "dz": 0.0,
+     "dist": 0.7122
+    },
+    {
+     "action": "dropped onto Floor West Balcony (3.0 cm gap)",
+     "dx": 0.0,
+     "dy": 0.0,
+     "dz": -0.03,
+     "dist": 0.03
+    }
+   ],
+   "support": "Floor West Balcony",
+   "gap": 0.03,
+   "sink": 0.0,
+   "moved": [
+    0.0,
+    -0.7122,
+    -0.03
+   ],
+   "dist": 0.7128
+  },
+  {
+   "name": "Deck & Terrace Garden \u2013 Plant #161",
+   "kind": "movable",
+   "class": "free-standing",
+   "actions": [
+    {
+     "action": "moved out of Deck & Terrace Garden \u2013 Shrub #177 to the nearest free flat spot",
+     "dx": -0.25,
+     "dy": 0.6,
+     "dz": -0.03,
+     "dist": 0.6507
+    }
+   ],
+   "support": "Floor Deck & Terrace Garden",
+   "gap": -0.0,
+   "sink": 0.0,
+   "moved": [
+    -0.25,
+    0.6,
+    -0.03
+   ],
+   "dist": 0.6507
+  },
+  {
+   "name": "West Balcony \u2013 Pot plant #195",
+   "kind": "movable",
+   "class": "free-standing",
+   "actions": [
+    {
+     "action": "moved along the balcony to make room for the chair",
+     "dx": 0.0,
+     "dy": 0.3443,
+     "dz": 0.0,
+     "dist": 0.3443
+    },
+    {
+     "action": "dropped onto Floor West Balcony (2.0 cm gap)",
+     "dx": 0.0,
+     "dy": 0.0,
+     "dz": -0.02,
+     "dist": 0.02
+    }
+   ],
+   "support": "Floor West Balcony",
+   "gap": 0.02,
+   "sink": 0.0,
+   "moved": [
+    0.0,
+    0.3443,
+    -0.02
+   ],
+   "dist": 0.3448
   },
   {
    "name": "Master Bedroom \u2013 Plant #122",
@@ -123,83 +375,45 @@
      "action": "pot reduced to 35 cm (was 38 cm)"
     },
     {
-     "action": "placed on the window-wall side of the corner, 4 cm off the wall, 8 cm clear of the curtains",
-     "dx": -0.0931,
+     "action": "placed on the window-wall side of the corner, 4 cm off the wall, leaves 18 cm clear of the curtain stack",
+     "dx": -0.1931,
      "dy": 0.2028,
      "dz": 0.0,
-     "dist": 0.2232
+     "dist": 0.2801
     }
    ],
    "support": "Floor Master Bedroom",
    "gap": -0.0,
    "sink": 0.0,
    "moved": [
-    -0.0931,
+    -0.1931,
     0.2028,
     0.0
    ],
-   "dist": 0.2232
+   "dist": 0.2801
   },
   {
-   "name": "Living \u2013 Pouf #23",
+   "name": "Maid's Room \u2013 Table #62",
    "kind": "movable",
    "class": "free-standing",
    "actions": [
     {
-     "action": "eased off Pouf #24 so the pair sits 15 cm apart (was 8.9 cm)",
-     "dx": 0.0571,
-     "dy": 0.0338,
-     "dz": 0.0,
-     "dist": 0.0664
-    },
-    {
-     "action": "seated 1.5 mm into the pile of Living \u2013 Rug #11 (was 0.5 cm deep)",
-     "dx": 0.0,
+     "action": "narrowed to 0.65 m so it stays 3 cm outside the utility door opening",
+     "dx": -0.0813,
      "dy": 0.0,
-     "dz": 0.0033,
-     "dist": 0.0033
-    }
-   ],
-   "support": "Floor Living",
-   "gap": 0.0,
-   "sink": -0.0,
-   "moved": [
-    0.0571,
-    0.0338,
-    0.0033
-   ],
-   "dist": 0.0664
-  },
-  {
-   "name": "Maid's Room \u2013 Bed #61",
-   "kind": "movable",
-   "class": "free-standing",
-   "actions": [
-    {
-     "action": "pushed out of wall (4.6 cm deep, +1 cm clearance)",
-     "dx": 0.0,
-     "dy": -0.0562,
      "dz": 0.0,
-     "dist": 0.0562
-    },
-    {
-     "action": "blocks door approach (clear 0.47 m of 0.63 m), log only",
-     "other": "Door Maid's Room \u2013 Maid's Bath"
-    },
-    {
-     "action": "blocks door approach (clear 0.02 m of 0.66 m), log only",
-     "other": "Door Maid's Room \u2013 Utility / Drying"
+     "dist": 0.0813
     }
    ],
    "support": "Floor Maid's Room",
    "gap": 0.0,
    "sink": -0.0,
    "moved": [
+    -0.0813,
     0.0,
-    -0.0562,
     0.0
    ],
-   "dist": 0.0562
+   "dist": 0.0813
   },
   {
    "name": "Bedroom 1 \u2013 Nightstand #78",
@@ -952,114 +1166,6 @@
    "dist": 0.02
   },
   {
-   "name": "West Balcony \u2013 Chair #186",
-   "kind": "movable",
-   "class": "free-standing",
-   "actions": [
-    {
-     "action": "dropped onto Floor West Balcony (2.0 cm gap)",
-     "dx": 0.0,
-     "dy": 0.0,
-     "dz": -0.02,
-     "dist": 0.02
-    },
-    {
-     "action": "blocks door approach (clear 0.43 m of 2.02 m), log only",
-     "other": "Sliding door West Balcony \u2013 Bed 1"
-    }
-   ],
-   "support": "Floor West Balcony",
-   "gap": 0.02,
-   "sink": 0.0,
-   "moved": [
-    0.0,
-    0.0,
-    -0.02
-   ],
-   "dist": 0.02
-  },
-  {
-   "name": "West Balcony \u2013 Chair #187",
-   "kind": "movable",
-   "class": "free-standing",
-   "actions": [
-    {
-     "action": "dropped onto Floor West Balcony (2.0 cm gap)",
-     "dx": 0.0,
-     "dy": 0.0,
-     "dz": -0.02,
-     "dist": 0.02
-    },
-    {
-     "action": "blocks door approach (clear 0.43 m of 2.02 m), log only",
-     "other": "Sliding door West Balcony \u2013 Bed 1"
-    }
-   ],
-   "support": "Floor West Balcony",
-   "gap": 0.02,
-   "sink": 0.0,
-   "moved": [
-    0.0,
-    0.0,
-    -0.02
-   ],
-   "dist": 0.02
-  },
-  {
-   "name": "West Balcony \u2013 Chair #188",
-   "kind": "movable",
-   "class": "free-standing",
-   "actions": [
-    {
-     "action": "dropped onto Floor West Balcony (2.0 cm gap)",
-     "dx": 0.0,
-     "dy": 0.0,
-     "dz": -0.02,
-     "dist": 0.02
-    },
-    {
-     "action": "blocks door approach (clear 0.43 m of 2.02 m), log only",
-     "other": "Sliding door West Balcony \u2013 Bed 2"
-    }
-   ],
-   "support": "Floor West Balcony",
-   "gap": 0.02,
-   "sink": 0.0,
-   "moved": [
-    0.0,
-    0.0,
-    -0.02
-   ],
-   "dist": 0.02
-  },
-  {
-   "name": "West Balcony \u2013 Chair #189",
-   "kind": "movable",
-   "class": "free-standing",
-   "actions": [
-    {
-     "action": "dropped onto Floor West Balcony (2.0 cm gap)",
-     "dx": 0.0,
-     "dy": 0.0,
-     "dz": -0.02,
-     "dist": 0.02
-    },
-    {
-     "action": "blocks door approach (clear 0.43 m of 2.02 m), log only",
-     "other": "Sliding door West Balcony \u2013 Bed 2"
-    }
-   ],
-   "support": "Floor West Balcony",
-   "gap": 0.02,
-   "sink": 0.0,
-   "moved": [
-    0.0,
-    0.0,
-    -0.02
-   ],
-   "dist": 0.02
-  },
-  {
    "name": "West Balcony \u2013 Plant #190",
    "kind": "movable",
    "class": "free-standing",
@@ -1106,33 +1212,6 @@
    "dist": 0.02
   },
   {
-   "name": "West Balcony \u2013 Plant #192",
-   "kind": "movable",
-   "class": "free-standing",
-   "actions": [
-    {
-     "action": "dropped onto Floor West Balcony (2.0 cm gap)",
-     "dx": 0.0,
-     "dy": 0.0,
-     "dz": -0.02,
-     "dist": 0.02
-    },
-    {
-     "action": "blocks door approach (clear 0.43 m of 2.02 m), log only",
-     "other": "Sliding door West Balcony \u2013 Bed 2"
-    }
-   ],
-   "support": "Floor West Balcony",
-   "gap": 0.02,
-   "sink": 0.0,
-   "moved": [
-    0.0,
-    0.0,
-    -0.02
-   ],
-   "dist": 0.02
-  },
-  {
    "name": "West Balcony \u2013 Pot plant #193",
    "kind": "movable",
    "class": "free-standing",
@@ -1157,29 +1236,6 @@
   },
   {
    "name": "West Balcony \u2013 Pot plant #194",
-   "kind": "movable",
-   "class": "free-standing",
-   "actions": [
-    {
-     "action": "dropped onto Floor West Balcony (2.0 cm gap)",
-     "dx": 0.0,
-     "dy": 0.0,
-     "dz": -0.02,
-     "dist": 0.02
-    }
-   ],
-   "support": "Floor West Balcony",
-   "gap": 0.02,
-   "sink": 0.0,
-   "moved": [
-    0.0,
-    0.0,
-    -0.02
-   ],
-   "dist": 0.02
-  },
-  {
-   "name": "West Balcony \u2013 Pot plant #195",
    "kind": "movable",
    "class": "free-standing",
    "actions": [
@@ -1645,6 +1701,32 @@
    "dist": 0.0073
   },
   {
+   "name": "Maid's Room \u2013 Bed #61",
+   "kind": "movable",
+   "class": "free-standing",
+   "actions": [
+    {
+     "action": "made a 0.95 m single (was 1.10 m wide)"
+    },
+    {
+     "action": "quilt set 2.5 cm off the north wall",
+     "dx": 0.0,
+     "dy": 0.0058,
+     "dz": 0.0,
+     "dist": 0.0058
+    }
+   ],
+   "support": "Floor Maid's Room",
+   "gap": 0.0,
+   "sink": -0.0,
+   "moved": [
+    0.0,
+    0.0058,
+    0.0
+   ],
+   "dist": 0.0058
+  },
+  {
    "name": "Family Lounge \u2013 Pouf #134",
    "kind": "movable",
    "class": "free-standing",
@@ -1689,6 +1771,29 @@
     0.0048
    ],
    "dist": 0.0048
+  },
+  {
+   "name": "Living \u2013 Pouf #23",
+   "kind": "movable",
+   "class": "free-standing",
+   "actions": [
+    {
+     "action": "seated 1.5 mm into the pile of Living \u2013 Rug #11 (was 0.5 cm deep)",
+     "dx": 0.0,
+     "dy": 0.0,
+     "dz": 0.0036,
+     "dist": 0.0036
+    }
+   ],
+   "support": "Floor Living",
+   "gap": 0.0,
+   "sink": -0.0,
+   "moved": [
+    0.0,
+    0.0,
+    0.0036
+   ],
+   "dist": 0.0036
   },
   {
    "name": "Living \u2013 Round table #16",
@@ -2573,19 +2678,11 @@
    "class": "free-standing",
    "actions": [
     {
-     "action": "blocks door approach (clear 0.66 m of 0.80 m), log only",
-     "other": "Door Bed 1 \u2013 Passage & Linen"
+     "action": "hidden (kept in file): in the passage door approach; no spot in Bedroom 1 keeps the 0.9 m route to Bath 1 and the balcony"
     }
    ],
-   "support": "Floor Bedroom 1",
-   "gap": -0.0,
-   "sink": 0.0,
-   "moved": [
-    0.0,
-    0.0,
-    0.0
-   ],
-   "dist": 0.0
+   "dist": 0,
+   "hidden": true
   },
   {
    "name": "Bedroom 1 \u2013 Rug #76",
@@ -2729,26 +2826,6 @@
      "action": "checked (not movable)"
     }
    ],
-   "moved": [
-    0.0,
-    0.0,
-    0.0
-   ],
-   "dist": 0.0
-  },
-  {
-   "name": "Bedroom 2 \u2013 Pouf #102",
-   "kind": "movable",
-   "class": "free-standing",
-   "actions": [
-    {
-     "action": "blocks door approach (clear 0.30 m of 0.77 m), log only",
-     "other": "Door Bath 2 \u2013 Bed 2"
-    }
-   ],
-   "support": "Floor Bedroom 2",
-   "gap": -0.0,
-   "sink": 0.0,
    "moved": [
     0.0,
     0.0,
@@ -3022,27 +3099,6 @@
      "action": "checked (not movable)"
     }
    ],
-   "moved": [
-    0.0,
-    0.0,
-    0.0
-   ],
-   "dist": 0.0
-  },
-  {
-   "name": "Deck & Terrace Garden \u2013 Plant #161",
-   "kind": "movable",
-   "class": "free-standing",
-   "actions": [
-    {
-     "action": "interpenetration logged",
-     "other": "Deck & Terrace Garden \u2013 Shrub #177",
-     "depth": null
-    }
-   ],
-   "support": "Deck & Terrace Garden \u2013 Shrub #177",
-   "gap": -0.0009,
-   "sink": 0.0009,
    "moved": [
     0.0,
     0.0,
@@ -4021,31 +4077,6 @@
    "dist": 0.0
   },
   {
-   "name": "Kitchen \u2013 Pot plant #57",
-   "kind": "movable",
-   "class": "free-standing",
-   "actions": [
-    {
-     "action": "interpenetration logged",
-     "other": "Kitchen fitout",
-     "depth": null
-    },
-    {
-     "action": "embedded in a built-in/fixture, support not adjusted (log only)",
-     "sink": 0.0991
-    }
-   ],
-   "support": "Kitchen fitout",
-   "gap": -0.0,
-   "sink": 0.0991,
-   "moved": [
-    0.0,
-    0.0,
-    0.0
-   ],
-   "dist": 0.0
-  },
-  {
    "name": "Kitchen \u2013 Stool #52",
    "kind": "movable",
    "class": "free-standing",
@@ -4108,9 +4139,7 @@
    "class": "free-standing",
    "actions": [
     {
-     "action": "interpenetration logged",
-     "other": "Kitchen fitout",
-     "depth": 0.1712
+     "action": "ok"
     }
    ],
    "support": "Kitchen fitout",
@@ -4466,6 +4495,18 @@
    "dist": 0.0
   },
   {
+   "name": "Living \u2013 Pouf #24",
+   "kind": "movable",
+   "class": "free-standing",
+   "actions": [
+    {
+     "action": "hidden (kept in file): no spot on the rug 15 cm off the chairs and 8-45 cm off the coffee table with Pouf #23 kept; declutters the seating group (twin of #23)"
+    }
+   ],
+   "dist": 0,
+   "hidden": true
+  },
+  {
    "name": "Living \u2013 Round table #19",
    "kind": "movable",
    "class": "free-standing",
@@ -4735,23 +4776,6 @@
    "dist": 0.0
   },
   {
-   "name": "Maid's Bathroom \u2013 brass towel shelf",
-   "kind": "static",
-   "class": "wall-mounted/hung/light",
-   "actions": [
-    {
-     "action": "blocks door approach (clear 0.37 m of 0.63 m), log only",
-     "other": "Door Maid's Room \u2013 Maid's Bath"
-    }
-   ],
-   "moved": [
-    0.0,
-    0.0,
-    0.0
-   ],
-   "dist": 0.0
-  },
-  {
    "name": "Maid's Room \u2013 Decor",
    "kind": "static",
    "class": "built-in",
@@ -4795,26 +4819,6 @@
    "support": "Floor Maid's Room",
    "gap": 0.004,
    "sink": 0.0,
-   "moved": [
-    0.0,
-    0.0,
-    0.0
-   ],
-   "dist": 0.0
-  },
-  {
-   "name": "Maid's Room \u2013 Table #62",
-   "kind": "movable",
-   "class": "free-standing",
-   "actions": [
-    {
-     "action": "blocks door approach (clear 0.02 m of 0.66 m), log only",
-     "other": "Door Maid's Room \u2013 Utility / Drying"
-    }
-   ],
-   "support": "Floor Maid's Room",
-   "gap": 0.0,
-   "sink": -0.0,
    "moved": [
     0.0,
     0.0,
@@ -5994,9 +5998,7 @@
    "class": "free-standing",
    "actions": [
     {
-     "action": "interpenetration logged",
-     "other": "Powder Room \u2013 marble vanity",
-     "depth": 0.1591
+     "action": "ok"
     }
    ],
    "support": "Powder Room \u2013 marble vanity",
@@ -6160,12 +6162,7 @@
    "class": "built-in",
    "actions": [
     {
-     "action": "blocks door approach (clear 0.43 m of 2.02 m), log only",
-     "other": "Sliding door West Balcony \u2013 Bed 1"
-    },
-    {
-     "action": "blocks door approach (clear 0.43 m of 2.02 m), log only",
-     "other": "Sliding door West Balcony \u2013 Bed 2"
+     "action": "checked (not movable)"
     }
    ],
    "moved": [
@@ -6553,12 +6550,6 @@
    "action": "ok (<= 1 cm)"
   },
   {
-   "a": "Deck & Terrace Garden \u2013 Plant #161",
-   "b": "Deck & Terrace Garden \u2013 Shrub #177",
-   "depth": null,
-   "action": "logged, not simple (depth > 15 cm)"
-  },
-  {
    "a": "Dining \u2013 Chair #33",
    "b": "Dining \u2013 Table #28",
    "depth": 0.0317,
@@ -6569,18 +6560,6 @@
    "b": "Dining \u2013 Table #28",
    "depth": 0.0317,
    "action": "nudged Dining \u2013 Chair #34 by 0.0417 m"
-  },
-  {
-   "a": "Kitchen fitout",
-   "b": "Kitchen \u2013 Pot plant #57",
-   "depth": null,
-   "action": "logged, not simple (depth > 15 cm)"
-  },
-  {
-   "a": "Kitchen fitout",
-   "b": "Kitchen \u2013 Vase #58",
-   "depth": 0.1712,
-   "action": "logged, not simple (depth > 15 cm)"
   },
   {
    "a": "Master Bedroom \u2013 Bedside lamp E",
@@ -6599,51 +6578,9 @@
    "b": "Master Bedroom \u2013 terracotta arch panel",
    "depth": 0.0045,
    "action": "ok (<= 1 cm)"
-  },
-  {
-   "a": "Powder Room \u2013 marble vanity",
-   "b": "Powder Room \u2013 olive branches",
-   "depth": 0.1591,
-   "action": "logged, not simple (depth > 15 cm)"
   }
  ],
  "doorway_blockers": [
-  {
-   "door": "Door Bath 2 \u2013 Bed 2",
-   "side": "a",
-   "opening_m": 0.766,
-   "clear_m": 0.304,
-   "pieces": [
-    "Bedroom 2 \u2013 Pouf #102"
-   ]
-  },
-  {
-   "door": "Door Bed 1 \u2013 Passage & Linen",
-   "side": "b",
-   "opening_m": 0.8,
-   "clear_m": 0.66,
-   "pieces": [
-    "Bedroom 1 \u2013 Plant #85"
-   ]
-  },
-  {
-   "door": "Door Maid's Room \u2013 Maid's Bath",
-   "side": "a",
-   "opening_m": 0.628,
-   "clear_m": 0.465,
-   "pieces": [
-    "Maid's Room \u2013 Bed #61"
-   ]
-  },
-  {
-   "door": "Door Maid's Room \u2013 Maid's Bath",
-   "side": "b",
-   "opening_m": 0.628,
-   "clear_m": 0.372,
-   "pieces": [
-    "Maid's Bathroom \u2013 brass towel shelf"
-   ]
-  },
   {
    "door": "Door Maid's Room \u2013 Utility / Drying",
    "side": "a",
@@ -6651,39 +6588,6 @@
    "clear_m": 0.122,
    "pieces": [
     "Utility / Drying \u2013 Decor"
-   ]
-  },
-  {
-   "door": "Door Maid's Room \u2013 Utility / Drying",
-   "side": "b",
-   "opening_m": 0.663,
-   "clear_m": 0.02,
-   "pieces": [
-    "Maid's Room \u2013 Bed #61",
-    "Maid's Room \u2013 Table #62"
-   ]
-  },
-  {
-   "door": "Sliding door West Balcony \u2013 Bed 1",
-   "side": "a",
-   "opening_m": 2.018,
-   "clear_m": 0.426,
-   "pieces": [
-    "West Balcony \u2013 Chair #186",
-    "West Balcony \u2013 Chair #187",
-    "West Balcony \u2013 Decor"
-   ]
-  },
-  {
-   "door": "Sliding door West Balcony \u2013 Bed 2",
-   "side": "a",
-   "opening_m": 2.018,
-   "clear_m": 0.426,
-   "pieces": [
-    "West Balcony \u2013 Chair #188",
-    "West Balcony \u2013 Chair #189",
-    "West Balcony \u2013 Decor",
-    "West Balcony \u2013 Plant #192"
    ]
   }
  ],

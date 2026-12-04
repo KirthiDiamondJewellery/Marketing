@@ -28,7 +28,7 @@ apply() is idempotent: after one run every residual is below the thresholds, so 
 """
 import bpy, json, math, os, re, sys, time
 import numpy as np
-from mathutils import Vector
+from mathutils import Matrix, Vector
 from mathutils.bvhtree import BVHTree
 
 LOG = print
@@ -355,7 +355,12 @@ class Scene:
             for b in pool[i + 1:]:
                 if a.kind == 'static' and b.kind == 'static': continue
                 if not _aabb_hit(a, b, 0.0) or self._stacked(a, b): continue
-                if _hits(a.tree(), b.tree()): pairs.append((a, b))
+                if _hits(a.tree(), b.tree()):
+                    # resting contact, not interpenetration: lifting the smaller (movable) piece 4 mm clears it (e.g. a vase standing on a
+                    # worktop that is part of one big fit-out object). Any sink is handled by the support pass.
+                    up, dn = (a, b) if (b.kind == 'static' or (a.vol <= b.vol and a.kind != 'static')) else (b, a)
+                    if not _hits(up.tree((0, 0, 0.004)), dn.tree()): continue
+                    pairs.append((a, b))
         self.pairs = []
         cnt = {}
         for a, b in pairs: cnt[a.name] = cnt.get(a.name, 0) + 1; cnt[b.name] = cnt.get(b.name, 0) + 1
@@ -538,40 +543,141 @@ def targeted(S):
         if wh:
             wy = min(wh, key=lambda h: h[3])[0].y
             dy = max(wy + 0.04 - pmn[1], wy + 0.015 - pl.mn[1])
-            dx = (cu.mn[0] - 0.08) - pl.mx[0]
-            if abs(dx) > 0.003 or abs(dy) > 0.003: S.move(pl, Vector((dx, dy, 0)), 'placed on the window-wall side of the corner, 4 cm off the wall, 8 cm clear of the curtains')
+            dx = (cu.mn[0] - 0.18) - pl.mx[0]
+            if abs(dx) > 0.003 or abs(dy) > 0.003: S.move(pl, Vector((dx, dy, 0)), 'placed on the window-wall side of the corner, 4 cm off the wall, leaves 18 cm clear of the curtain stack')
     # 4. Family lounge plant wedged between the TV unit, the brick return and the lounge chair: removed, the corner stays calm
     if I('Family Lounge – Plant #137'): _remove(S, 'Family Lounge – Plant #137', 'wedged between TV unit #125, the brick return and the lounge chair (review: leave the corner empty)')
-    # 5. Living pouf tight against the lounge chair: best spot on the rug 12-16 cm clear of the chair (toward the coffee table / rug centre),
-    #    then the twin pouf #23 is eased off it so the pair sits 15 cm apart (it stays on the rug, 10 cm+ off the sofa and tables).
-    pf, ch, rg, p2 = I('Living – Pouf #24'), I('Living – Armchair #13'), I('Living – Rug #11'), I('Living – Pouf #23')
-    if pf and ch and rg:
-        others = [o for o in S.items if o is not pf and o is not ch and o.kind != 'soft' and not o.flat and _aabb_hit(o, pf, 1.2) and o.mn[2] < 0.5]
-        fixed = [o for o in others if o is not p2]
-        good = lambda: 0.115 <= _xy_clear(pf, ch) <= 0.165 and all(_xy_clear(pf, o) >= 0.10 for o in fixed)
-        if not good():
-            best = None
-            for dx in np.arange(-0.6, 0.601, 0.04):
-                for dy in np.arange(-0.6, 0.601, 0.04):
-                    d = np.array([dx, dy, 0.0]); mn, mx = pf.mn + d, pf.mx + d
-                    if mn[0] < rg.mn[0] + 0.1 or mn[1] < rg.mn[1] + 0.1 or mx[0] > rg.mx[0] - 0.1 or mx[1] > rg.mx[1] - 0.1: continue
-                    pf.v = pf.v + d; c = _xy_clear(pf, ch); oc = min([_xy_clear(pf, o) for o in others] + [9.0]); fc = min([_xy_clear(pf, o) for o in fixed] + [9.0]); pf.v = pf.v - d
-                    if 0.12 <= c <= 0.16 and fc >= 0.10:
-                        key = (round(oc, 2), -np.hypot(dx, dy))
-                        if best is None or key > best[0]: best = (key, d)
-            if best is not None: S.move(pf, Vector(best[1]), 'moved 12-16 cm clear of the lounge chair, toward the coffee table, on the rug')
-            else: S.rec(pf, action='no spot 12-16 cm clear of the lounge chair found on the rug, log only')
-        if p2:
-            gap = _xy_clear(pf, p2)
-            if gap < 0.145:
-                c1 = (pf.mn + pf.mx) / 2; c2 = (p2.mn + p2.mx) / 2; u = (c2 - c1)[:2]; u = u / (np.linalg.norm(u) + 1e-9)
-                d = np.array([u[0], u[1], 0.0]) * (0.15 - gap + 0.005)
-                p2.v = p2.v + d
-                ok = (p2.mn[0] >= rg.mn[0] + 0.08 and p2.mx[0] <= rg.mx[0] - 0.08 and p2.mn[1] >= rg.mn[1] + 0.08 and p2.mx[1] <= rg.mx[1] - 0.08
-                      and all(_xy_clear(p2, o) >= 0.10 for o in S.items if o not in (p2, pf) and o.kind != 'soft' and not o.flat and _aabb_hit(o, p2, 0.5) and o.mn[2] < 0.5))
-                p2.v = p2.v - d
-                if ok: S.move(p2, Vector(d), f'eased off Pouf #24 so the pair sits 15 cm apart (was {gap * 100:.1f} cm)')
-                else: S.rec(p2, action=f'Pouf #24 only {gap * 100:.1f} cm away, no room to ease off (log only)')
+    # 5. Living pouf #24 (round 2 review): with Pouf #23 kept where it is, no spot on the rug gives >=15 cm to the chair legs, 8-45 cm to the
+    #    coffee table and >=12 cm to everything else (best is 10-13 cm in the north gap). The group carries 2 chairs, sofa, 2 tables, 2 poufs on a
+    #    2.0 x 2.7 m rug, so the second (identical) pouf leaves the group: hidden (kept in the file), the rug front stays an open approach.
+    if I('Living – Pouf #24'): _hide(S, 'Living – Pouf #24', 'no spot on the rug 15 cm off the chairs and 8-45 cm off the coffee table with Pouf #23 kept; declutters the seating group (twin of #23)')
+    round3(S)
+
+
+def _wall_hit(S, p, d, maxd=3.0):
+    hs = [w.tree().ray_cast(Vector(p), Vector(d), maxd) for w in S.walls]; hs = [h for h in hs if h[0] is not None]
+    return min(hs, key=lambda h: h[3])[0] if hs else None
+
+
+def _scale_world(S, it, f, axis):
+    """scale a root (and its cached verts) by f along a WORLD axis (0 = x, 1 = y) about its bbox centre; safe for 90-degree rotations"""
+    c = (it.mn + it.mx) / 2; sv = [1.0, 1.0, 1.0]; sv[axis] = f
+    M = Matrix.Translation(Vector(c)) @ Matrix.Diagonal(Vector(sv + [1.0])) @ Matrix.Translation(Vector(-c))
+    it.root.matrix_world = M @ it.root.matrix_world
+    it.v = it.v.copy(); it.v[:, axis] = c[axis] + (it.v[:, axis] - c[axis]) * f; it._tree = None; it._aabb()
+
+
+def _turn(S, it, ang):
+    """rotate a root (and its cached verts) about the world z axis through its bbox centre"""
+    c = (it.mn + it.mx) / 2
+    M = Matrix.Translation(Vector(c)) @ Matrix.Rotation(ang, 4, 'Z') @ Matrix.Translation(Vector(-c))
+    it.root.matrix_world = M @ it.root.matrix_world
+    ca, sa = math.cos(ang), math.sin(ang); x, y = it.v[:, 0] - c[0], it.v[:, 1] - c[1]
+    it.v = it.v.copy(); it.v[:, 0] = c[0] + ca * x - sa * y; it.v[:, 1] = c[1] + sa * x + ca * y; it._tree = None; it._aabb()
+
+
+def _threshold(name):
+    op = bpy.data.objects.get(name)
+    th = [c for c in op.children_recursive if c.type == 'MESH' and re.search(r'threshold|sill', c.name, re.I)] if op else []
+    if not th: return None
+    ws = np.array([list(th[0].matrix_world @ Vector(b)) for b in th[0].bound_box]); return ws.min(0), ws.max(0)
+
+
+def _try_move(S, it, d, why):
+    """move only when it creates no new collision; else log"""
+    d = Vector(d)
+    if d.length < 0.003: return False
+    hits = S.new_hits(it, d)
+    if hits: S.rec(it, action=f'{why}: blocked by {", ".join(hits)} (log only)'); return False
+    S.move(it, d, why); return True
+
+
+def _relocate(S, it, why, ztop, max_r=0.6, step=0.03, clear_of=None, min_clear=0.10):
+    """nearest spot (within max_r in plan) where every base point lands on one flat surface (<=4 mm spread) and the piece hits nothing"""
+    pool = S.supports_for(it); base = S.contacts(it, 40)
+    if not len(base): return False
+    cols = S.colliders(it)
+    cands = sorted(((dx, dy) for dx in np.arange(-max_r, max_r + 1e-6, step) for dy in np.arange(-max_r, max_r + 1e-6, step)), key=lambda t: np.hypot(*t))
+    for dx, dy in cands:
+        if np.hypot(dx, dy) > max_r: continue
+        zs = []
+        for p in base:
+            h = S._ray(it, Vector((p[0] + dx, p[1] + dy, ztop)), Vector((0, 0, -1)), ztop + 0.2, pool)
+            if not h: break
+            zs.append(h[0].z)
+        if len(zs) < len(base) or max(zs) - min(zs) > 0.004: continue
+        dz = max(zs) - it.mn[2]
+        if S._overlapping(it, cols, (dx, dy, dz + 0.003)): continue
+        if clear_of is not None:
+            it.v = it.v + np.array([dx, dy, dz]); ok = _xy_clear(it, clear_of) >= min_clear; it.v = it.v - np.array([dx, dy, dz])
+            if not ok: continue
+        S.move(it, Vector((dx, dy, dz)), why); return True
+    S.rec(it, action=f'{why}: no free spot within {max_r} m (log only)'); return False
+
+
+def round3(S):
+    I = S.by_name.get
+    # 6. Maid's room (2.75 x 1.61 m): bed to a 0.95 m single along the solid north wall, quilt 2.5 cm off it; writing table narrowed so it stays
+    #    clear of the utility door opening; the maid's-bath towel shelf re-hung on the bath's free east wall, out of the door approach.
+    bed, tab = I("Maid's Room – Bed #61"), I("Maid's Room – Table #62")
+    if bed:
+        w = bed.mx[1] - bed.mn[1]
+        if w > 0.96: _scale_world(S, bed, 0.95 / w, 1); S.rec(bed, action=f'made a 0.95 m single (was {w:.2f} m wide)')
+        c = (bed.mn + bed.mx) / 2; h = _wall_hit(S, (c[0], c[1], 0.5), (0, 1, 0))
+        if h is not None and abs((h.y - 0.025) - bed.mx[1]) > 0.003: S.move(bed, Vector((0, (h.y - 0.025) - bed.mx[1], 0)), 'quilt set 2.5 cm off the north wall')
+    th = _threshold("Door Maid's Room – Utility / Drying")
+    if tab and th is not None:
+        xmax = th[0][0] - 0.03
+        if tab.mx[0] > xmax + 0.003 and tab.mn[0] < th[0][0]:
+            f = (xmax - tab.mn[0]) / (tab.mx[0] - tab.mn[0]); x0 = tab.mn[0]
+            _scale_world(S, tab, f, 0); S.move(tab, Vector((x0 - tab.mn[0], 0, 0)), f'narrowed to {tab.mx[0] - tab.mn[0]:.2f} m so it stays 3 cm outside the utility door opening')
+    sh = I("Maid's Bathroom – brass towel shelf")
+    if sh and (sh.mx[0] - sh.mn[0]) > (sh.mx[1] - sh.mn[1]):     # still on the south wall beside the door
+        _turn(S, sh, math.pi / 2)
+        h = _wall_hit(S, (sh.mx[0], 8.6, 1.0), (1, 0, 0))
+        if h is not None:
+            c = (sh.mn + sh.mx) / 2
+            S.move(sh, Vector((h.x - 0.002 - sh.mx[0], 8.60 - c[1], 0)), 'turned 90 deg and re-hung on the maid bath east wall (between vanity and bidet spray), out of the door approach')
+    # 7. Bedroom 2 pouf #102 out of the Bath 2 door approach: to the foot of the bed, on the rug, on the east side (desk chair stays free)
+    pf, bd = I('Bedroom 2 – Pouf #102'), I('Bedroom 2 – Bed #95')
+    if pf and bd:
+        c = (pf.mn + pf.mx) / 2; tx, ty_min = bd.mx[0] - 0.05 - (pf.mx[0] - pf.mn[0]) / 2, bd.mx[1] + 0.05
+        d = Vector((tx - c[0], ty_min - pf.mn[1], 0))
+        if d.length > 0.003: _try_move(S, pf, d, 'moved to the foot of the bed (5 cm off it), out of the Bath 2 door approach')
+    # 8. Bedroom 1 plant #85 in the passage door approach: the only route from that door to Bath 1 and the balcony runs along the bed foot,
+    #    so there is no spot that keeps 0.9 m (same as Armchair #84) -> hidden (kept for the nursery package)
+    if I('Bedroom 1 – Plant #85'): _hide(S, 'Bedroom 1 – Plant #85', 'in the passage door approach; no spot in Bedroom 1 keeps the 0.9 m route to Bath 1 and the balcony')
+    # 9. West balcony: chairs pair to the sides of each slider (5 cm past the opening), pots moved to make room
+    for door, north, south, fix in (('Sliding door West Balcony – Bed 1', 'West Balcony – Chair #186', 'West Balcony – Chair #187', []),
+                                    ('Sliding door West Balcony – Bed 2', 'West Balcony – Chair #188', 'West Balcony – Chair #189',
+                                     [('West Balcony – Pot plant #195', 'n'), ('West Balcony – Plant #192', 's')])):
+        th = _threshold(door)
+        if th is None: continue
+        y0, y1 = th[0][1], th[1][1]
+        cn, cs = I(north), I(south)
+        if cn and cn.mn[1] < y1 + 0.045:
+            for nm, side in fix:     # clear the pot first
+                pt = I(nm)
+                if pt and side == 'n' and pt.mn[1] < y1 + 0.05 + (cn.mx[1] - cn.mn[1]) + 0.2:
+                    _try_move(S, pt, Vector((0, (y1 + 0.05 + (cn.mx[1] - cn.mn[1]) + 0.2) - pt.mn[1], 0)), 'moved along the balcony to make room for the chair')
+            _try_move(S, cn, Vector((0, y1 + 0.05 - cn.mn[1], 0)), 'moved to the north side of the slider (0.9 m+ clear in front of the opening)')
+        if cs and cs.mx[1] > y0 - 0.045:
+            for nm, side in fix:
+                pt = I(nm)
+                if pt and side == 's' and pt.mx[1] > y0 - 0.05 - (cs.mx[1] - cs.mn[1]) - 0.08:
+                    _try_move(S, pt, Vector((0, (y0 - 0.05 - (cs.mx[1] - cs.mn[1]) - 0.08) - pt.mx[1], 0)), 'moved along the balcony to make room for the chair')
+            _try_move(S, cs, Vector((0, y0 - 0.05 - cs.mx[1], 0)), 'moved to the south side of the slider (0.9 m+ clear in front of the opening)')
+    # 10. Deep penetrations: decor sitting inside cabinetry / on a planted bed -> nearest free spot on a real flat surface
+    for nm, host, ztop, kw in (('Kitchen – Pot plant #57', 'Kitchen fitout', 1.2, {}),
+                               ('Kitchen – Vase #58', 'Kitchen fitout', 1.2, {}),
+                               ('Powder Room – olive branches', 'Powder Room – marble vanity', 1.0, {'max_r': 0.5, 'step': 0.02}),
+                               ('Deck & Terrace Garden – Plant #161', 'Deck & Terrace Garden – Shrub #177', 0.6, {'clear_of': 'Deck & Terrace Garden – Shrub #177', 'max_r': 1.2, 'step': 0.05})):
+        it, ho = I(nm), I(host)
+        if not (it and ho): continue
+        co = I(kw.pop('clear_of')) if 'clear_of' in kw else None
+        bad = bool(S._overlapping(it, [ho], (0, 0, 0.004))) if co is None else _xy_clear(it, co) < 0.10   # 4 mm lift: ignore resting contact
+        if bad:
+            _relocate(S, it, f'moved out of {host} to the nearest free flat spot', ztop, clear_of=co, **kw)
 
 def apply(log=print, report_path=None):
     global LOG; LOG = log
