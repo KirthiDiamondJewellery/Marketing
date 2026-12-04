@@ -157,15 +157,19 @@ def teak():
         t = N('ShaderNodeTexImage'); t.image = img; t.projection = 'BOX'; t.projection_blend = 0.15
         L(p, t.inputs['Vector']); return t
     d = tex(imgs['diff'], 'sRGB')
-    hs = N('ShaderNodeHueSaturation'); L(d.outputs['Color'], hs.inputs['Color']); hs.inputs['Saturation'].default_value = 0.9
+    hs = N('ShaderNodeHueSaturation'); L(d.outputs['Color'], hs.inputs['Color']); hs.inputs['Saturation'].default_value = 1.0
     r2 = _math(N, L, 'FRACT', _math(N, L, 'MULTIPLY', rnd, 17.31))
     L(_math(N, L, 'ADD', _math(N, L, 'MULTIPLY', _math(N, L, 'SUBTRACT', r2, 0.5), 0.03), 0.5), hs.inputs['Hue'])
     L(_math(N, L, 'ADD', _math(N, L, 'MULTIPLY', _math(N, L, 'SUBTRACT', rnd, 0.5), 0.12), 1.0), hs.inputs['Value'])
     ao = N('ShaderNodeAmbientOcclusion'); ao.only_local = True; ao.inputs['Distance'].default_value = 0.025
     grime = N('ShaderNodeMix'); grime.data_type = 'RGBA'; grime.blend_type = 'MULTIPLY'
     L(_math(N, L, 'SUBTRACT', 1.0, ao.outputs['AO']), grime.inputs['Factor'])
-    L(hs.outputs['Color'], grime.inputs['A']); grime.inputs['B'].default_value = (0.62, 0.55, 0.48, 1)
+    tint = N('ShaderNodeMix'); tint.data_type = 'RGBA'; tint.blend_type = 'MULTIPLY'; tint.inputs['Factor'].default_value = 1.0
+    L(hs.outputs['Color'], tint.inputs['A']); tint.inputs['B'].default_value = (0.636, 0.49, 0.39, 1)   # the doors' own teak tint
+    L(tint.outputs['Result'], grime.inputs['A']); grime.inputs['B'].default_value = (0.62, 0.55, 0.48, 1)
     L(grime.outputs['Result'], bs.inputs['Base Color'])
+    try: bs.inputs['Coat Weight'].default_value = 0.1; bs.inputs['Coat Roughness'].default_value = 0.22
+    except Exception: pass
     if 'rough' in imgs:
         rt = tex(imgs['rough'], 'Non-Color')
         L(_math(N, L, 'ADD', _math(N, L, 'MULTIPLY', rt.outputs['Color'], 0.15), 0.45), bs.inputs['Roughness'])
