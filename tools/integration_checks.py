@@ -29,7 +29,8 @@ ARCH = ('Walls', 'Ceilings', 'Structure')
 
 def args():
     ap = argparse.ArgumentParser(); ap.add_argument('--blend', default='~/w/out/v8.blend'); ap.add_argument('--workdir', default='~/w')
-    ap.add_argument('--only', default='abcdefghi'); ap.add_argument('--md', default=os.path.join(REPO, 'audit', 'integration_report.md'))
+    ap.add_argument('--only', default='abcdefghi'); ap.add_argument('--md', default=os.path.join(REPO, 'audit', 'integration_report.md')); ap.add_argument('--idir', default='')
+    ap.add_argument('--json', default=os.path.join(REPO, 'audit', 'integration_checks.json'))
     return ap.parse_args(sys.argv[sys.argv.index('--') + 1:] if '--' in sys.argv else sys.argv[1:])
 
 
@@ -482,7 +483,7 @@ def md_table(rows, cols, limit=60):
 
 
 def main():
-    a = args(); work = os.path.expanduser(a.workdir); idir = os.path.join(work, 'out', 'integration')
+    a = args(); work = os.path.expanduser(a.workdir); idir = os.path.expanduser(a.idir) if a.idir else os.path.join(work, 'out', 'integration')
     B = json.load(open(os.path.join(idir, 'build_log.json'))); owner = B['owner']
     t = time.time(); bpy.ops.wm.open_mainfile(filepath=os.path.expanduser(a.blend)); print('opened', round(time.time() - t, 1), flush=True)
     dg = bpy.context.evaluated_depsgraph_get(); geo = Geo(dg)
@@ -490,14 +491,14 @@ def main():
     def run(k, f):
         if k not in a.only: return
         t = time.time(); R[k] = f(); T[k] = round(time.time() - t, 1); print(f'check {k}: {T[k]}s', flush=True)
-        json.dump(R, open(os.path.join(REPO, 'audit', 'integration_checks.json'), 'w'), indent=1, ensure_ascii=False, default=str)
+        json.dump(R, open(a.json, 'w'), indent=1, ensure_ascii=False, default=str)
     run('a', lambda: None)
     ab = check_ab(B, os.path.join(idir, 'reports'), os.path.join(work, 'stage', 'committed')) if ('a' in a.only or 'b' in a.only) else (None, None, None)
     R['a'], R['b'], R['b_multi'] = ab
     run('c', lambda: check_c(owner, geo)); run('d', lambda: check_d(owner, geo)); run('e', lambda: check_e(owner, geo))
     run('f', lambda: check_f(geo)); run('g', check_g); run('h', check_h); run('i', lambda: check_i(owner, geo))
     R['timings'] = T
-    json.dump(R, open(os.path.join(REPO, 'audit', 'integration_checks.json'), 'w'), indent=1, ensure_ascii=False, default=str)
+    json.dump(R, open(a.json, 'w'), indent=1, ensure_ascii=False, default=str)
     write_md(a.md, B, R)
 
 
