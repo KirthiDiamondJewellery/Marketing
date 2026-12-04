@@ -12,14 +12,15 @@ rx, ry = (int(v) for v in (sys.argv[4] if len(sys.argv) > 4 else '1280x800').spl
 only = sys.argv[5:]
 WB_DAY, WB_DUSK = 5000.0, 3500.0   # STYLE.md @380a094: daylight-lit views 5000 K, lamp-lit (dusk) views 3500 K
 VIEWS = {   # name: (eye, target, lens[, shift_y])  - eye 1.45-1.6 m, 24-28 mm, level-ish
-    'deck_bar_hero': ((4.55, -5.92, 1.50), (6.06, -1.89, 0.89), 26),          # the whole L, all stools + feet, foot rail, floor, slat head / soffit; clear foreground
-    'deck_bar_hero_dusk': ((4.55, -5.92, 1.50), (6.06, -1.89, 0.95), 26),     # a little more sky / river bend top right
-    'deck_bar': ((4.85, -3.80, 1.45), (5.35, -1.00, 1.30), 28),
-    'deck_bar_dusk': ((4.60, -3.90, 1.45), (6.60, -1.20, 1.40), 24),          # the lit backbar + return, the dusk sky over the east parapet
+    'deck_bar_hero': ((4.55, -5.92, 1.50), (6.00, -1.87, 0.89), 26),          # the whole L, all stools + feet, foot rail, floor, slat head / soffit; clear foreground
+    'deck_bar_hero_dusk': ((4.55, -5.92, 1.50), (6.00, -1.87, 0.95), 26),     # a little more sky / river bend top right
+    'deck_bar': ((4.85, -3.80, 1.50), (5.35, -1.00, 1.58), 28),                # tilted up: no stool pad at the bottom edge
+    'deck_bar_dusk': ((4.60, -3.90, 1.50), (6.60, -1.20, 1.62), 24),          # the lit backbar + return, the dusk sky over the east parapet
     'deck_bar_seat': ((5.40, -2.60, 1.45), (12.0, -3.0, 1.50), 24),          # counter <= ~10 % of the frame
     'deck_from_living': ((3.45, 2.05, 1.50), (3.45, -4.5, 1.10), 24),
-    'deck_outward': ((4.85, -1.95, 1.50), (2.90, -6.60, 0.62), 24),           # north of the group, beside the jhoola: both chairs, table, jhoola edge, river; column at the left edge
-    'river_from_railing': ((4.4, -5.35, 1.60), (5.0, -12.0, 1.05), 24),          # west of the WD-04 terrace column
+    'deck_outward': ((6.15, -4.65, 1.55), (1.70, -4.10, 0.70), 24),           # from the column side: the whole group (jhoola, both chairs, table) with the planter + river on the left
+    'deck_column': ((4.25, -3.70, 1.50), (6.10, -5.75, 1.20), 26),            # the WD-04 column as a feature: lime render, brass cable trellis, jasmine, planter, river
+    'river_from_railing': ((4.4, -5.35, 1.60), (6.0, -12.0, 1.05), 24),          # west of the WD-04 terrace column
     'master_window': ((-2.2, -6.0, 1.50), (2.6, -12.5, 1.10), 24),
     'bed1_window': ((-4.4, 1.56, 1.50), (-12.0, 1.4, 1.30), 24),
 }
