@@ -83,6 +83,7 @@
   "v8_linen library rail",
   "v8_linen passage semi-flush",
   "v8_linen passage skirting",
+  "v8_linen rail reflection card",
   "v8_linen shelf LED 0-0",
   "v8_linen shelf LED 0-1",
   "v8_linen shelf LED 2-0",
@@ -132,10 +133,10 @@
   "floating": [],
   "supports": {
    "v8_linen carcass": 87,
-   "v8_linen folded linens": 18,
-   "v8_linen books": 7,
+   "v8_linen folded linens": 14,
+   "v8_linen books": 8,
    "Floor Passage & Linen": 6
   },
-  "placed_items": 118
+  "placed_items": 115
  }
 }
