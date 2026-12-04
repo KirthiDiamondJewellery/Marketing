@@ -1725,6 +1725,13 @@ def r6_fixes():
                 c = mw @ p.center
                 if x0 <= c.x <= x1 and y0 <= c.y <= y1 and -0.1 <= c.z <= 3.2: p.material_index = si; k += 1
         R['modified'].append({'name': 'Walls', 'change': f'{k} West Balcony parapet / balcony-wall faces: Plaster ext -> warm exterior plaster (true #e9dfcf)', 'why': 'review r5 M4: parapet read blue-grey'})
+    # linen review: Bed 3 headboard infill read as cane webbing from the passage (velour grain inside the bentwood frame) ->
+    #   plain upholstered mustard panel: flat true albedo #c9961c, velvet sheen, no image grain
+    hb = get('Bedroom 3 – Bed #140 cane')
+    if hb and not bpy.data.materials.get(P + 'headboard mustard upholstery'):
+        um, tc = _fabric(P + 'headboard mustard upholstery', '#c9961c', 0.62, 0.02, sheen=0.6)
+        pr = next(n for n in um.node_tree.nodes if n.type == 'BSDF_PRINCIPLED'); _bump(um, pr, tc, 'noise', 900.0, 0.08, 0.0008)
+        _slot_set(hb, um, 'linen review: no cane anywhere in Bed 3 - headboard infill is a plain upholstered mustard panel (flat albedo, velvet sheen, no woven grain)')
     # LOW: throw weave bump x2; rani shades get an ivory liner (warm-white transmitted light) and matte linen
     tm = bpy.data.materials.get(P + 'terracotta handloom')
     if tm:

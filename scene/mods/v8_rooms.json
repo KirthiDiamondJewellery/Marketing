@@ -1447,6 +1447,11 @@
    "why": "review r5 M4: parapet read blue-grey"
   },
   {
+   "name": "Bedroom 3 – Bed #140 cane",
+   "change": "material -> v8_rooms headboard mustard upholstery",
+   "why": "linen review: no cane anywhere in Bed 3 - headboard infill is a plain upholstered mustard panel (flat albedo, velvet sheen, no woven grain)"
+  },
+  {
    "name": "v8_rooms shade rani linen",
    "change": "ivory liner (transmitted colour #f2e6cf), matte linen 0.95",
    "why": "review r5 low: pink spill"
