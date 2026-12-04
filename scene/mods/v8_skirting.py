@@ -279,7 +279,7 @@ def _blockers(dg, skip_names, floor_z=0.0):
         own = low.split(' – ', 1)[1] if ' – ' in low else low          # judge by the object's own name, not its room prefix
         floor_level = any(w in own for w in FLOOR_LEVEL)
         joinery = any(w in own for w in JOINERY_WORDS)
-        stop = joinery or nm.startswith(STOP_PREFIX) or any(w in own for w in STOP_WORDS) or inst.is_instance
+        stop = joinery or _v5(nm).startswith(STOP_PREFIX) or any(w in own for w in STOP_WORDS) or inst.is_instance
         B.append(dict(name=nm, lo=lo, hi=hi, ob=ob, M=M, verts=None, polys=None, joinery=joinery, stop=stop, floor_level=floor_level,
                       root=None if (stop or inst.is_instance) else _root(orig)))
         r = B[-1]['root']
@@ -672,7 +672,7 @@ def _entrance_doors(R, report):
     run into the leaf. Set the leaf (and its hinges / hardware) back inside the lining, and add a 70 x 20 mm architrave,
     mitred at the head, on both faces; the skirting then stops square against the architrave foot."""
     made = []
-    for door in [o for o in bpy.data.objects if o.name.startswith('Door ') and o.name.endswith('– outside') and o.type == 'EMPTY']:
+    for door in [o for o in bpy.data.objects if _v5(o.name).startswith('Door ') and o.name.endswith('– outside') and o.type in ('EMPTY', 'MESH')]:
         kids = list(door.children)
         lining = next((k for k in kids if k.name.endswith(' lining') and k.type == 'MESH'), None)
         leaf = next((k for k in kids if k.name.endswith(' leaf') and k.type == 'MESH'), None)
@@ -814,7 +814,7 @@ def _fix_existing_across_doors(report):
     bpy.context.view_layer.update()
     doors = []
     for o in bpy.data.objects:
-        if o.type == 'MESH' and o.name.startswith('Door ') and (o.name.endswith(' lining') or o.name.endswith(' threshold')):
+        if o.type == 'MESH' and _v5(o.name).startswith('Door ') and (o.name.endswith(' lining') or o.name.endswith(' threshold')):
             bb = [o.matrix_world @ Vector(c) for c in o.bound_box]
             doors.append((o.name.rsplit(' ', 1)[0], min(v.x for v in bb), min(v.y for v in bb), max(v.x for v in bb), max(v.y for v in bb)))
     for o in list(bpy.data.objects):
@@ -869,8 +869,9 @@ def _flush_thresholds(R, specs, report):
     """a door threshold between two timber rooms stands 4 mm proud in teak and reads as a stray strip across the floor:
     set it flush with the finished floor (still exactly the lining's width and depth)"""
     for o in bpy.data.objects:
-        if o.type != 'MESH' or not o.name.startswith('Door ') or not o.name.endswith(' threshold'): continue
-        body = o.name[5:-10]
+        nm = _v5(o.name)
+        if o.type != 'MESH' or not nm.startswith('Door ') or not nm.endswith(' threshold'): continue
+        body = nm[5:-10]
         rooms = [rn for rn in R if rn in body or rn.replace('Bedroom ', 'Bed ') in body.split(' – ')]
         if len(rooms) < 2 or any(specs.get(rn) is not TIMBER for rn in rooms): continue
         zt = max((o.matrix_world @ v.co).z for v in o.data.vertices)
@@ -885,7 +886,7 @@ def _rematerial_thresholds(R, specs, report):
     """a stand-alone threshold slab between a timber room and a stone room takes the stone room's floor material, so the
     floor change reads as one stone (not a third, unrelated cream stone)"""
     for o in bpy.data.objects:
-        if o.type != 'MESH' or not o.name.startswith('Threshold '): continue
+        if o.type != 'MESH' or not _v5(o.name).startswith('Threshold '): continue
         stone_rooms = [rn for rn in R if rn in o.name and specs.get(rn) is STONE and R[rn]['mat'] is not None]
         if not stone_rooms: continue
         fm = R[stone_rooms[0]]['mat']
@@ -897,6 +898,11 @@ def _rematerial_thresholds(R, specs, report):
 
 
 # ------------------------------------------------------------------------------------------------ main
+def _v5(name):
+    """v8_wallfix (first in the shipped chain) rebuilds changed openings as 'v8_wallfix <v5 name>': match by the v5 name"""
+    return name[len('v8_wallfix '):] if name.startswith('v8_wallfix ') else name
+
+
 def _safe(report, label, fn, *a, **k):
     """run one optional step; a failure is logged in the report and never stops the chain"""
     try:
