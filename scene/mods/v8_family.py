@@ -100,12 +100,12 @@ def m_velvet():
     L = nt.links.new; ob = decor._uvw(nt)
     crush = _noise(nt, ob, 6.0, 4.0, 0.62, 0.9, stretch=(1.0, 3.0, 1.0)); pile = _noise(nt, ob, 40.0, 3.0, 0.6, 0.5, stretch=(1.0, 6.0, 1.0)); fine = _noise(nt, ob, 220.0, 2.0)
     face = _N(nt, 'LayerWeight'); face.inputs['Blend'].default_value = 0.40
-    base = _ramp(nt, crush, [(0.25, col('#044e5e')), (0.55, col('#055a6b')), (0.85, col('#076678'))])
-    base = _mixc(nt, _math(nt, 'MULTIPLY', pile, 0.25), base, col('#024555'))
-    c = _mixc(nt, _math(nt, 'MULTIPLY', face.outputs['Facing'], 0.30), base, col('#04707f'))
+    base = _ramp(nt, crush, [(0.25, col('#0b5040')), (0.55, col('#0d5c48')), (0.85, col('#12664f'))])
+    base = _mixc(nt, _math(nt, 'MULTIPLY', pile, 0.25), base, col('#094a3a'))
+    c = _mixc(nt, _math(nt, 'MULTIPLY', face.outputs['Facing'], 0.30), base, col('#1b6b4f'))
     L(c, p.inputs['Base Color'])
     L(_math(nt, 'MULTIPLY_ADD', pile, 0.10, 0.66, clamp=True), p.inputs['Roughness']); p.inputs['Specular IOR Level'].default_value = 0.05
-    p.inputs['Sheen Weight'].default_value = 0.8; p.inputs['Sheen Roughness'].default_value = 0.40; p.inputs['Sheen Tint'].default_value = (*col('#05707f'), 1)
+    p.inputs['Sheen Weight'].default_value = 0.8; p.inputs['Sheen Roughness'].default_value = 0.40; p.inputs['Sheen Tint'].default_value = (*col('#3a8f78'), 1)
     L(_bump(nt, fine, 0.05, 0.0004, _bump(nt, pile, 0.06, 0.0012)), p.inputs['Normal']); return m
 def m_teak(along='X', pale=False):
     """old teak #6b4423-#8a5a30 satin: per-plank grain offset (Object-Info random), grime in recesses (AO), worn lighter arrises (Bevel normal).
@@ -119,7 +119,7 @@ def m_teak(along='X', pale=False):
     g1 = _noise(nt, ob, 1.3, 5.0, 0.62, 1.6, stretch=st); g2 = _noise(nt, ob, 10.0, 3.0, 0.5, 0.0, stretch=st)
     rays = _noise(nt, ob, 22.0, 2.0, 0.5, 0.0, stretch=tuple(v * 0.25 for v in st)); mot = _noise(nt, ob, 3.0, 3.0, 0.6, 0.0)
     if pale: k = [(0.22, col('#6e5a44')), (0.50, col('#7d6345')), (0.80, col('#94795c'))]; dark = '#4f3f2e'; edge = '#b8ad9c'
-    else: k = [(0.22, col('#7a6246')), (0.50, col('#8c7252')), (0.80, col('#9e815e'))]; dark = '#5e4834'; edge = '#b89c76'     # partly pre-compensated for the 2700 K blackbody lighting
+    else: k = [(0.22, col('#6b4423')), (0.50, col('#7d5530')), (0.80, col('#8a5a30'))]; dark = '#4e321b'; edge = '#a27648'     # true colour (renders are graded at 3500 K WB)
     c = _ramp(nt, g1, k)
     c = _mixc(nt, _math(nt, 'MULTIPLY', g2, 0.32), c, col(dark))
     c = _mixc(nt, _math(nt, 'MULTIPLY', _math(nt, 'SMOOTHSTEP', 0.62, 0.8, rays), 0.25), c, col(edge))
@@ -454,6 +454,7 @@ def bracket_shelf(name, cx, z_top, W=0.70, D=0.22):
     objs.append(box(name + ' back rail', (W - 0.06, 0.020, 0.085), (cx, y0 + 0.010, zb - 0.0425), tk, bevel=0.004))
     objs.append(box(name + ' gallery', (W - 0.02, 0.016, 0.026), (cx, y0 + 0.012, z_top + 0.013), tk, bevel=0.005))
     Hb, Db, th = 0.30, D - 0.03, 0.040
+    cl = 0.019                                                    # solid teak back cleat, flush to the brick, behind each bracket
     for x, sgn in ((cx - W / 2 + 0.10, -1), (cx + W / 2 - 0.10, 1)):
         pts = [(0.0, 0.0), (Db, 0.0)]
         for i in range(1, 41):
@@ -462,7 +463,8 @@ def bracket_shelf(name, cx, z_top, W=0.70, D=0.22):
             pts.append((max(0.0, yy), -Hb * math.sin(ang) ** 0.75))
         for i in range(1, 13):                       # curl at the foot
             a_ = math.pi * i / 12; pts.append((0.022 + 0.022 * math.cos(a_ + math.pi / 2) * -1 * 0 + 0.020 * math.sin(a_), -Hb - 0.020 + 0.020 * math.cos(a_)))
-        poly = [(y0 + 0.001 + p[0] * (Db - 0.001) / Db, zb + p[1]) for p in pts]
+        objs.append(box(name + ' back cleat', (th + 0.03, cl, Hb + 0.07), (x, y0 + cl / 2, zb - (Hb + 0.07) / 2 + 0.005), tk, bevel=0.003))
+        poly = [(y0 + cl + 0.0005 + p[0] * (Db - cl) / Db, zb + p[1]) for p in pts]
         br_ = prism(name + ' bracket', poly, 'YZ', x - th / 2, x + th / 2, tk); br_.modifiers.clear()
         for pl_ in br_.data.polygons: pl_.use_smooth = abs(pl_.normal.x) < 0.5          # flat sides: no shading artefacts on the triangulated caps
         br_.visible_shadow = False     # the TV-wall spot right above grazes the brick: the bracket's hard shadow read as a black hole in the wall
@@ -734,7 +736,7 @@ def swaps(log):
     if po:
         loc = po.matrix_world.translation.copy(); _delete(_family(po)[::-1])
         ot = ikat_ottoman(PFX + 'Ikat ottoman'); ot.location = (loc.x - 0.04, loc.y, 0.0); _created(ot)
-    pink = soft._plain_cloth('#cc3090', 'velvet')
+    pink = soft._plain_cloth('#b51f5c', 'velvet')
     ac = _find(RP + 'Armchair #133')
     if ac:      # no cane: the woven cane seat and back are replaced by padded rani-pink velvet panels in the same planes
         for o in _family(ac):
@@ -953,10 +955,10 @@ def m_rug_abrash(Wc, Lc):
     d = _math(nt, 'MINIMUM', _math(nt, 'MINIMUM', u, _math(nt, 'SUBTRACT', Wc, u)), _math(nt, 'MINIMUM', v, _math(nt, 'SUBTRACT', Lc, v)))
     vv = _N(nt, 'CombineXYZ'); L(_math(nt, 'MULTIPLY', v, 1.0), vv.inputs[0]); L(_math(nt, 'MULTIPLY', u, 0.08), vv.inputs[1])
     ab = _noise(nt, vv.outputs[0], 3.5, 3.0, 0.55, 0.3)          # abrash: bands across the rug as each dye lot ran out
-    field = _ramp(nt, ab, [(0.30, col('#29334e')), (0.55, col('#2f3a5c')), (0.75, col('#36426b'))])
+    field = _ramp(nt, ab, [(0.30, col('#1f2f6a')), (0.55, col('#263673')), (0.75, col('#2c3d7f'))])
     soft_ = 0.004
     def band(a_, b_): return _math(nt, 'MULTIPLY', _math(nt, 'SMOOTHSTEP', a_ - soft_, a_ + soft_, d), _math(nt, 'SUBTRACT', 1.0, _math(nt, 'SMOOTHSTEP', b_ - soft_, b_ + soft_, d)))
-    c = _mixc(nt, band(0.0, 0.035), field, col('#26304a'))
+    c = _mixc(nt, band(0.0, 0.035), field, col('#1c2a5e'))
     c = _mixc(nt, band(0.035, 0.045), c, col('#e6d8bc'))
     c = _mixc(nt, band(0.045, 0.125), c, _ramp(nt, ab, [(0.3, col('#93412a')), (0.7, col('#a64c2d'))]))
     c = _mixc(nt, band(0.125, 0.135), c, col('#e6d8bc'))
