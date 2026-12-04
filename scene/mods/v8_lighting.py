@@ -115,6 +115,9 @@ def fix_lights(log=print, report=None):
         done.add(ld)
         if is_daylight(o): continue
         if ld.get(TAG): continue                                        # already converted by an earlier run
+        if o.name.endswith(' – wall washer') and any(x.name.startswith('v8_baths') and re.search(r'cove|washer|lip', x.name, re.I)
+                                                     and o.name.split(' – ')[0] in x.name for x in bpy.data.objects):
+            log(f'v8_lighting: {o.name}: owned by v8_baths -> colour / energy left alone'); continue
         k = FLAME_K if FLAME_RE.search(o.name) else WARM_K
         room = room_of(o.matrix_world.translation)
         g = gain_for(room, o.name)
@@ -438,6 +441,8 @@ def fix_coves(log=print, report=None):
     out = []
     ceil = bpy.data.materials.get('Ceiling flat white') or bpy.data.materials.get('Baths sand plaster')
     for room in ('Bathroom 2', 'Bathroom 3'):
+        if any(o.name.startswith('v8_baths') and room in o.name and re.search(r'cove|washer|lip', o.name, re.I) for o in bpy.data.objects):
+            log(f'v8_lighting: {room} cove is owned by v8_baths -> left alone'); continue
         led = bpy.data.objects.get(f'{room} – wall washer LED')
         name = f'{PREFIX}{room} – cove lip'
         if led is None or bpy.data.objects.get(name) is not None or ceil is None: continue
@@ -667,6 +672,10 @@ def fix_fans(log=print, report=None):
     for opal in [o for o in bpy.data.objects if o.name.endswith(' – Ceiling fan opal')]:
         name = PREFIX + opal.name.replace(' opal', ' brass trim')
         if bpy.data.objects.get(name): continue
+        motor = bpy.data.objects.get(opal.name.replace(' opal', ' motor'))
+        if motor is not None and motor.material_slots and motor.material_slots[0].material \
+                and motor.material_slots[0].material.name not in ('Fan matte black', PREFIX + 'antique brass'):
+            log(f'v8_lighting: {opal.name}: fan re-finished upstream (e.g. v7_dining_ceiling) -> left alone'); continue
         lo, hi = _wbounds([opal]); c = (lo + hi) / 2; r = max(hi.x - lo.x, hi.y - lo.y) / 2
         prof = [(r + 0.0008, hi.z - c.z), (r + 0.007, hi.z - c.z), (r + 0.009, -0.004), (r + 0.006, -0.012), (r + 0.0008, -0.011)]   # bezel just outside the glass
         ring = _lathe(name, prof, antique_brass(), segs=64); ring.location = c
