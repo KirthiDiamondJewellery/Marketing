@@ -78,13 +78,18 @@ def room_of(p):
 # old room level. (Gains were re-measured after the 3500 K view white balance, which by itself lifts lamp-lit Y.)
 LIGHT_GAIN = {'Foyer – Light': 0.8,
               # Bedroom 2: pendant -30 %, bedside + table lamps +30 % (relative to the room gain 0.95) -> layered, not one hot dome
-              'Bedroom 2 – Light': 0.665, 'Lamp 19': 1.235, 'Lamp 20': 1.235, 'Lamp 21': 1.235,
+              'Bedroom 2 – Light': 0.665,
               # fan light-kit lights moved inside the opal lose output to the fan housing: x1.5 restores the room level
               'Master Bedroom – Light': 1.5, 'Family Lounge – Light': 0.84 * 1.5}
 
 
+# lamp layer (every non-ceiling light in the room, found by position, not by build-order name): Bedroom 2 +30 %
+ROOM_LAMP_GAIN = {'Bedroom 2': 1.235}
+
+
 def gain_for(room, light_name=''):
     if light_name in LIGHT_GAIN: return LIGHT_GAIN[light_name]
+    if room in ROOM_LAMP_GAIN and not light_name.endswith(' – Light'): return ROOM_LAMP_GAIN[room]
     if light_name.startswith(MASTER_KEEP) or room == 'Master Bedroom': return 1.0
     if room in ROOM_GAIN: return ROOM_GAIN[room]
     if room in SIMILAR and SIMILAR[room] in ROOM_GAIN: return ROOM_GAIN[SIMILAR[room]]
@@ -472,7 +477,8 @@ def fix_sconce(log=print, report=None):
     shade = _fluted_shade(name, _opal_mat()); shade.location = c; shade.visible_shadow = False
     (root.users_collection[0] if root.users_collection else bpy.context.scene.collection).objects.link(shade)
     rep['created'].append(shade.name)
-    li = bpy.data.objects.get('Lamp 17')
+    li = min((o for o in bpy.data.objects if o.type == 'LIGHT' and (o.matrix_world.translation - c).length < 0.35),
+             key=lambda o: (o.matrix_world.translation - c).length, default=None)      # the sconce's own lamp, by position
     if li is not None and li.type == 'LIGHT':
         old = tuple(round(v, 3) for v in li.matrix_world.translation)
         li.parent = None; li.location = c + Vector((0, 0, 0.005)); li.data.shadow_soft_size = 0.02
@@ -535,17 +541,17 @@ def fix_grade(log=print, report=None):
 
 
 def apply(log=print):
-    report = {}
-    fix_kitchen(log, report)
-    fix_foyer(log, report)
-    fix_fittings(log, report)
-    fix_sconce(log, report)
-    fix_tracks(log, report)
-    fix_coves(log, report)
-    fix_fans(log, report)
-    fix_lights(log, report)
-    fix_emissives(log, report)
-    fix_grade(log, report)
+    """runs every step independently: a failure in one step is logged in report['errors'] and never stops the chain"""
+    report = {'errors': []}
+    for step in (fix_kitchen, fix_foyer, fix_fittings, fix_sconce, fix_tracks, fix_coves, fix_fans, fix_lights,
+                 fix_emissives, fix_grade):
+        try:
+            step(log, report)
+        except Exception as e:                                   # defensive: other packages may have renamed / removed things
+            import traceback
+            report['errors'].append(dict(step=step.__name__, error=repr(e)))
+            log(f'v8_lighting: {step.__name__} skipped after error: {e!r}')
+            traceback.print_exc()
     return report
 
 
