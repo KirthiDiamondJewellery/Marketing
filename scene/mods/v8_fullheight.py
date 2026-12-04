@@ -76,11 +76,9 @@ def _board_coords(N, L, jitter=(13.1, 7.7, 5.3)):
     return ad.outputs[0], oi.outputs['Random']
 
 
-def teak():
-    """the one shared old teak: straight real-scale grain along local Z (rails rotated), per-board offset and tone (+-3 % hue),
+def _teak_procedural(n='v8 old teak'):
+    """fallback procedural old teak: straight real-scale grain along local Z (rails rotated), per-board offset and tone (+-3 % hue),
     satin roughness 0.44-0.62, slightly darker / drier in recesses (AO), fine pore bump"""
-    n = 'v8 old teak'; m = bpy.data.materials.get(n)
-    if m: return m
     m = bpy.data.materials.new(n); nt, N, L = _nodes(m)
     out = N('ShaderNodeOutputMaterial'); bs = N('ShaderNodeBsdfPrincipled'); L(bs.outputs[0], out.inputs[0])
     p, rnd = _board_coords(N, L)
@@ -129,7 +127,56 @@ def teak():
     return m
 
 
-def darker(m, k=0.6):
+def _veneer_images():
+    """the teak veneer image set already used by the flat's doors ('Door teak' / 'Master teak'), if present in the blend"""
+    out = {}
+    for m in (bpy.data.materials.get('Door teak'), bpy.data.materials.get('Master teak')):
+        if not m or not m.use_nodes: continue
+        for nd in m.node_tree.nodes:
+            if nd.type == 'TEX_IMAGE' and nd.image:
+                nn = nd.image.name.lower()
+                k = 'diff' if 'diff' in nn else 'rough' if 'rough' in nn else 'nor' if 'nor' in nn else None
+                if k and k not in out: out[k] = nd.image
+        if 'diff' in out: break
+    return out
+
+
+def teak():
+    """the one shared old teak. Uses the flat's real teak-veneer images (same species and grain as the doors), box-projected on
+    per-board coordinates: every board gets its own patch of the veneer (Object Info random offset), rails turned 90 deg, +-3 % hue and
+    +-6 % value per board, saturation x0.9, roughness from the veneer map (0.45-0.6), slightly darker in recesses (AO).
+    Falls back to the procedural grain when the images are not in the blend."""
+    n = 'v8 old teak'; m = bpy.data.materials.get(n)
+    if m: return m
+    imgs = _veneer_images()
+    if 'diff' not in imgs: return _teak_procedural(n)
+    m = bpy.data.materials.new(n); nt, N, L = _nodes(m)
+    out = N('ShaderNodeOutputMaterial'); bs = N('ShaderNodeBsdfPrincipled'); L(bs.outputs[0], out.inputs[0])
+    p, rnd = _board_coords(N, L, jitter=(3.1, 2.3, 4.7))
+    def tex(img, cs):
+        t = N('ShaderNodeTexImage'); t.image = img; t.projection = 'BOX'; t.projection_blend = 0.15
+        L(p, t.inputs['Vector']); return t
+    d = tex(imgs['diff'], 'sRGB')
+    hs = N('ShaderNodeHueSaturation'); L(d.outputs['Color'], hs.inputs['Color']); hs.inputs['Saturation'].default_value = 0.9
+    r2 = _math(N, L, 'FRACT', _math(N, L, 'MULTIPLY', rnd, 17.31))
+    L(_math(N, L, 'ADD', _math(N, L, 'MULTIPLY', _math(N, L, 'SUBTRACT', r2, 0.5), 0.03), 0.5), hs.inputs['Hue'])
+    L(_math(N, L, 'ADD', _math(N, L, 'MULTIPLY', _math(N, L, 'SUBTRACT', rnd, 0.5), 0.12), 1.0), hs.inputs['Value'])
+    ao = N('ShaderNodeAmbientOcclusion'); ao.only_local = True; ao.inputs['Distance'].default_value = 0.025
+    grime = N('ShaderNodeMix'); grime.data_type = 'RGBA'; grime.blend_type = 'MULTIPLY'
+    L(_math(N, L, 'SUBTRACT', 1.0, ao.outputs['AO']), grime.inputs['Factor'])
+    L(hs.outputs['Color'], grime.inputs['A']); grime.inputs['B'].default_value = (0.62, 0.55, 0.48, 1)
+    L(grime.outputs['Result'], bs.inputs['Base Color'])
+    if 'rough' in imgs:
+        rt = tex(imgs['rough'], 'Non-Color')
+        L(_math(N, L, 'ADD', _math(N, L, 'MULTIPLY', rt.outputs['Color'], 0.15), 0.45), bs.inputs['Roughness'])
+    else: bs.inputs['Roughness'].default_value = 0.52
+    if 'nor' in imgs:
+        nm_ = tex(imgs['nor'], 'Non-Color'); nmap = N('ShaderNodeNormalMap'); nmap.inputs['Strength'].default_value = 0.6
+        L(nm_.outputs['Color'], nmap.inputs['Color']); L(nmap.outputs['Normal'], bs.inputs['Normal'])
+    return m
+
+
+def darker(m, k=0.45):
     """copy of material m with its base colour multiplied by k (scribe fillets: a readable shadow line at the ceiling)"""
     n = m.name + ' (fillet)'; d = bpy.data.materials.get(n)
     if d: return d
@@ -641,8 +688,9 @@ def build_almirah(u, sc, dg, log, removed, modified):
         sx = -1 if side == 'L' else 1; xf = xl if side == 'L' else xh         # carcass side face
         X = lambda a, b: (xf + sx * a, xf + sx * b) if sx > 0 else (xf + sx * b, xf + sx * a)
         ya, yb2 = yf + 0.004, yb - 0.004
-        for tier, za, zb in (('body', 0.142, ct - 0.0005), ('loft', ct + bead_h + 0.001, top - crown_h - 0.001)):
-            w_ = 0.06; tr_ = 0.07 if tier == 'body' else 0.055
+        zmid = ((drawers[0]['z1'] + doors[0]['z0']) / 2) if drawers else 0.9
+        for tier, za, zb in (('lower', 0.142, zmid - 0.0005), ('body', zmid + 0.0005, ct - 0.0005), ('loft', ct + bead_h + 0.001, top - crown_h - 0.001)):
+            w_ = 0.06; tr_ = 0.06
             B.box(f'end {side} {tier} stile F', X(0.0005, SP), (ya, ya + w_), (za, zb), wood, bevel=0.0025, segments=2)
             B.box(f'end {side} {tier} stile B', X(0.0005, SP), (yb2 - w_, yb2), (za, zb), wood, bevel=0.0025, segments=2)
             B.box(f'end {side} {tier} rail T', X(0.0005, SP), (ya + w_ - 0.001, yb2 - w_ + 0.001), (zb - tr_, zb), wood, bevel=0.0025, segments=2)
@@ -668,9 +716,16 @@ def build_almirah(u, sc, dg, log, removed, modified):
     swing = _vol_hits(F, (xl, xh), (yf - 0.45, yf - 0.03), (0.15, 2.0), skip)
     # 5. hardware: antique brass, one pull per leaf on its meeting stile, same heights in every tier; Bed 3 butterfly hinges on
     #    the hinge-side stile face (inside the leaf, never past the carcass): 2 per tall leaf, 1 per loft leaf
-    hp = []; n = len(doors)
+    hp = []; n = len(doors); rehinged = []
     for (tier, k), g in info.items():
         meet_right = (k % 2 == 0) if n % 2 == 0 else (k < n // 2)
+        if k in (0, n - 1):                                             # end leaf hinged at the carcass end: does its 90 deg swing hit a
+            w_ = g['x1'] - g['x0']                                      # wall fixture (sconce, switch...)? then hinge it on its inner side
+            ex0, ex1 = ((g['x0'] - 0.0, g['x0'] + 0.12) if (k == 0 and meet_right) else (g['x1'] - 0.12, xR + 0.03) if (k == n - 1 and not meet_right) else (None, None))
+            if k == 0 and meet_right: ex0, ex1 = xL - 0.03, g['x0'] + 0.12
+            if ex0 is not None:
+                hits = _vol_hits(F, (ex0, ex1), (yf - w_ - 0.10, yf - 0.01), (g['z0'] + 0.02, g['z1'] - 0.02), skip)   # +60 mm: hand / shade clearance
+                if hits: meet_right = not meet_right; rehinged.append((tier, k, hits))
         x = g['x1'] - g['sw'] / 2 if meet_right else g['x0'] + g['sw'] / 2
         zz = {'lower': g['z1'] - g['tr'] - 0.10, 'door': 1.10, 'loft': g['z0'] + g['br'] / 2}[tier]
         if style == 'fielded':
@@ -699,7 +754,7 @@ def build_almirah(u, sc, dg, log, removed, modified):
     return dict(unit=base, kind=('two-stage antique almirah: raised-and-fielded, dentil frieze, bracket feet, drop rings, escutcheons' if style == 'fielded'
                                  else 'two-stage antique almirah: 2+2 leaves either side of a centre pilaster, flat panels, 6 mm chamfered frames, cavetto crown, butterfly hinges, ring pulls'),
                 rooms=_rooms_of(r), old_top=round(spec['old_top'], 4), ceiling=round(zc, 4), ceiling_by=cn, beam=(zmax - zc) > 0.005,
-                new_top=round(top, 4), leaves=len(info), hardware_heights=hp, walls=walls, fillers=fill, filler_blocked_by_furniture=blocked, door_swing_blocked_by=swing, obstructions=obs,
+                new_top=round(top, 4), leaves=len(info), hardware_heights=hp, walls=walls, fillers=fill, filler_blocked_by_furniture=blocked, door_swing_blocked_by=swing, rehinged_for_wall_fixture=rehinged, obstructions=obs,
                 created=[o.name for o in B.objs]), None
 
 
@@ -770,7 +825,12 @@ def build_decor(u, sc, dg, log, removed, modified):
         B.box('waist quirk', (xL - (min(0.004, cap['L']) if exL else 0), xR + (min(0.004, cap['R']) if exR else 0)), (yf - 0.004, yb), (split_z, split_z + 0.006), darker(mat, 0.8), bevel=0.001, rot=ROT90)
         B.box('waist bead', (xL - (min(0.011, cap['L']) if exL else 0), xR + (min(0.011, cap['R']) if exR else 0)), (yf - 0.011, yb), (split_z + 0.006, split_z + bead_h), mat, bevel=0.002, segments=2, rot=ROT90)
     for side, (a0, a1) in (('L', (xL, xl - 0.0005)), ('R', (xh + 0.0005, xR))):
-        if fill[side] and a1 - a0 > 0.003:
+        if fill[side] and a1 - a0 > 0.12:                              # wide gap: a fixed shaker bay (frames, field, recessed plinth)
+            B.box(f'fixed bay {side} carcass', (a0, a1), (cy0, yb), (plinth, top - crown_h), mat, bevel=0.003)
+            B.box(f'fixed bay {side} plinth', (a0 + (0.03 if side == 'R' else 0.0), a1 - (0.03 if side == 'L' else 0.0)) if False else (a0, a1), (yf + 0.03, yb - 0.002), (0.0005, plinth), mat, bevel=0.002, rot=ROT90)
+            for tier, z0, z1 in tiers:
+                leaf(B, f'fixed bay {side} {tier}', a0 + 0.0015, a1 - 0.0015, z0, z1, yf, cy0, 'shaker', mat)
+        elif fill[side] and a1 - a0 > 0.003:
             B.box(f'filler {side}', (a0, a1), (yf, yb), (0.0005, top - crown_h), mat, bevel=0.002)
     for side in 'LR':
         pt = fill.get(side + '_part')

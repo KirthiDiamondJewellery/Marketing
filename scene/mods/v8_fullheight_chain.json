@@ -385,6 +385,30 @@
    "unit": "Bedroom 2 \u2013 Wardrobe #98"
   },
   {
+   "name": "v8_fullheight Bedroom 2 \u2013 Wardrobe #98 end L lower stile F",
+   "unit": "Bedroom 2 \u2013 Wardrobe #98"
+  },
+  {
+   "name": "v8_fullheight Bedroom 2 \u2013 Wardrobe #98 end L lower stile B",
+   "unit": "Bedroom 2 \u2013 Wardrobe #98"
+  },
+  {
+   "name": "v8_fullheight Bedroom 2 \u2013 Wardrobe #98 end L lower rail T",
+   "unit": "Bedroom 2 \u2013 Wardrobe #98"
+  },
+  {
+   "name": "v8_fullheight Bedroom 2 \u2013 Wardrobe #98 end L lower rail B",
+   "unit": "Bedroom 2 \u2013 Wardrobe #98"
+  },
+  {
+   "name": "v8_fullheight Bedroom 2 \u2013 Wardrobe #98 end L lower panel",
+   "unit": "Bedroom 2 \u2013 Wardrobe #98"
+  },
+  {
+   "name": "v8_fullheight Bedroom 2 \u2013 Wardrobe #98 end L lower field",
+   "unit": "Bedroom 2 \u2013 Wardrobe #98"
+  },
+  {
    "name": "v8_fullheight Bedroom 2 \u2013 Wardrobe #98 end L body stile F",
    "unit": "Bedroom 2 \u2013 Wardrobe #98"
   },
@@ -686,14 +710,6 @@
   },
   {
    "name": "v8_fullheight Bedroom 2 \u2013 Wardrobe #98 door pull3 ring",
-   "unit": "Bedroom 2 \u2013 Wardrobe #98"
-  },
-  {
-   "name": "v8_fullheight Bedroom 2 \u2013 Wardrobe #98 door escutcheon3",
-   "unit": "Bedroom 2 \u2013 Wardrobe #98"
-  },
-  {
-   "name": "v8_fullheight Bedroom 2 \u2013 Wardrobe #98 door keyhole3",
    "unit": "Bedroom 2 \u2013 Wardrobe #98"
   },
   {
@@ -1062,6 +1078,26 @@
   },
   {
    "name": "v8_fullheight Bedroom 3 \u2013 Wardrobe #143 loft scribe strip L",
+   "unit": "Bedroom 3 \u2013 Wardrobe #143"
+  },
+  {
+   "name": "v8_fullheight Bedroom 3 \u2013 Wardrobe #143 end L lower stile F",
+   "unit": "Bedroom 3 \u2013 Wardrobe #143"
+  },
+  {
+   "name": "v8_fullheight Bedroom 3 \u2013 Wardrobe #143 end L lower stile B",
+   "unit": "Bedroom 3 \u2013 Wardrobe #143"
+  },
+  {
+   "name": "v8_fullheight Bedroom 3 \u2013 Wardrobe #143 end L lower rail T",
+   "unit": "Bedroom 3 \u2013 Wardrobe #143"
+  },
+  {
+   "name": "v8_fullheight Bedroom 3 \u2013 Wardrobe #143 end L lower rail B",
+   "unit": "Bedroom 3 \u2013 Wardrobe #143"
+  },
+  {
+   "name": "v8_fullheight Bedroom 3 \u2013 Wardrobe #143 end L lower panel",
    "unit": "Bedroom 3 \u2013 Wardrobe #143"
   },
   {
@@ -1461,7 +1497,51 @@
    "unit": "Utility / Drying tall cupboard"
   },
   {
-   "name": "v8_fullheight Utility / Drying tall cupboard filler R",
+   "name": "v8_fullheight Utility / Drying tall cupboard fixed bay R carcass",
+   "unit": "Utility / Drying tall cupboard"
+  },
+  {
+   "name": "v8_fullheight Utility / Drying tall cupboard fixed bay R plinth",
+   "unit": "Utility / Drying tall cupboard"
+  },
+  {
+   "name": "v8_fullheight Utility / Drying tall cupboard fixed bay R body stile L",
+   "unit": "Utility / Drying tall cupboard"
+  },
+  {
+   "name": "v8_fullheight Utility / Drying tall cupboard fixed bay R body stile R",
+   "unit": "Utility / Drying tall cupboard"
+  },
+  {
+   "name": "v8_fullheight Utility / Drying tall cupboard fixed bay R body rail T",
+   "unit": "Utility / Drying tall cupboard"
+  },
+  {
+   "name": "v8_fullheight Utility / Drying tall cupboard fixed bay R body rail B",
+   "unit": "Utility / Drying tall cupboard"
+  },
+  {
+   "name": "v8_fullheight Utility / Drying tall cupboard fixed bay R body panel",
+   "unit": "Utility / Drying tall cupboard"
+  },
+  {
+   "name": "v8_fullheight Utility / Drying tall cupboard fixed bay R loft stile L",
+   "unit": "Utility / Drying tall cupboard"
+  },
+  {
+   "name": "v8_fullheight Utility / Drying tall cupboard fixed bay R loft stile R",
+   "unit": "Utility / Drying tall cupboard"
+  },
+  {
+   "name": "v8_fullheight Utility / Drying tall cupboard fixed bay R loft rail T",
+   "unit": "Utility / Drying tall cupboard"
+  },
+  {
+   "name": "v8_fullheight Utility / Drying tall cupboard fixed bay R loft rail B",
+   "unit": "Utility / Drying tall cupboard"
+  },
+  {
+   "name": "v8_fullheight Utility / Drying tall cupboard fixed bay R loft panel",
    "unit": "Utility / Drying tall cupboard"
   },
   {
@@ -1674,6 +1754,23 @@
    },
    "filler_blocked_by_furniture": {},
    "door_swing_blocked_by": [],
+   "rehinged_for_wall_fixture": [
+    [
+     "lower",
+     3,
+     [
+      "v8_rooms Bedroom 2 bedside ledge E",
+      "v8_rooms Bedroom 2 ledge ceramic"
+     ]
+    ],
+    [
+     "door",
+     3,
+     [
+      "v8_rooms Bedroom 2 sconce"
+     ]
+    ]
+   ],
    "obstructions": [],
    "created": [
     "v8_fullheight Bedroom 2 \u2013 Wardrobe #98 lower leaf0 stile L",
@@ -1753,6 +1850,12 @@
     "v8_fullheight Bedroom 2 \u2013 Wardrobe #98 filler R",
     "v8_fullheight Bedroom 2 \u2013 Wardrobe #98 scribe strip L",
     "v8_fullheight Bedroom 2 \u2013 Wardrobe #98 loft scribe strip L",
+    "v8_fullheight Bedroom 2 \u2013 Wardrobe #98 end L lower stile F",
+    "v8_fullheight Bedroom 2 \u2013 Wardrobe #98 end L lower stile B",
+    "v8_fullheight Bedroom 2 \u2013 Wardrobe #98 end L lower rail T",
+    "v8_fullheight Bedroom 2 \u2013 Wardrobe #98 end L lower rail B",
+    "v8_fullheight Bedroom 2 \u2013 Wardrobe #98 end L lower panel",
+    "v8_fullheight Bedroom 2 \u2013 Wardrobe #98 end L lower field",
     "v8_fullheight Bedroom 2 \u2013 Wardrobe #98 end L body stile F",
     "v8_fullheight Bedroom 2 \u2013 Wardrobe #98 end L body stile B",
     "v8_fullheight Bedroom 2 \u2013 Wardrobe #98 end L body rail T",
@@ -1829,8 +1932,6 @@
     "v8_fullheight Bedroom 2 \u2013 Wardrobe #98 door pull2 ring",
     "v8_fullheight Bedroom 2 \u2013 Wardrobe #98 door pull3 rosette",
     "v8_fullheight Bedroom 2 \u2013 Wardrobe #98 door pull3 ring",
-    "v8_fullheight Bedroom 2 \u2013 Wardrobe #98 door escutcheon3",
-    "v8_fullheight Bedroom 2 \u2013 Wardrobe #98 door keyhole3",
     "v8_fullheight Bedroom 2 \u2013 Wardrobe #98 loft pull0 rosette",
     "v8_fullheight Bedroom 2 \u2013 Wardrobe #98 loft pull0 ring",
     "v8_fullheight Bedroom 2 \u2013 Wardrobe #98 loft pull1 rosette",
@@ -1939,6 +2040,7 @@
    },
    "filler_blocked_by_furniture": {},
    "door_swing_blocked_by": [],
+   "rehinged_for_wall_fixture": [],
    "obstructions": [],
    "created": [
     "v8_fullheight Bedroom 3 \u2013 Wardrobe #143 lower leaf0 stile L",
@@ -2019,6 +2121,11 @@
     "v8_fullheight Bedroom 3 \u2013 Wardrobe #143 filler R",
     "v8_fullheight Bedroom 3 \u2013 Wardrobe #143 scribe strip L",
     "v8_fullheight Bedroom 3 \u2013 Wardrobe #143 loft scribe strip L",
+    "v8_fullheight Bedroom 3 \u2013 Wardrobe #143 end L lower stile F",
+    "v8_fullheight Bedroom 3 \u2013 Wardrobe #143 end L lower stile B",
+    "v8_fullheight Bedroom 3 \u2013 Wardrobe #143 end L lower rail T",
+    "v8_fullheight Bedroom 3 \u2013 Wardrobe #143 end L lower rail B",
+    "v8_fullheight Bedroom 3 \u2013 Wardrobe #143 end L lower panel",
     "v8_fullheight Bedroom 3 \u2013 Wardrobe #143 end L body stile F",
     "v8_fullheight Bedroom 3 \u2013 Wardrobe #143 end L body stile B",
     "v8_fullheight Bedroom 3 \u2013 Wardrobe #143 end L body rail T",
@@ -2233,7 +2340,18 @@
     "v8_fullheight Utility / Drying tall cupboard waist quirk",
     "v8_fullheight Utility / Drying tall cupboard waist bead",
     "v8_fullheight Utility / Drying tall cupboard filler L",
-    "v8_fullheight Utility / Drying tall cupboard filler R",
+    "v8_fullheight Utility / Drying tall cupboard fixed bay R carcass",
+    "v8_fullheight Utility / Drying tall cupboard fixed bay R plinth",
+    "v8_fullheight Utility / Drying tall cupboard fixed bay R body stile L",
+    "v8_fullheight Utility / Drying tall cupboard fixed bay R body stile R",
+    "v8_fullheight Utility / Drying tall cupboard fixed bay R body rail T",
+    "v8_fullheight Utility / Drying tall cupboard fixed bay R body rail B",
+    "v8_fullheight Utility / Drying tall cupboard fixed bay R body panel",
+    "v8_fullheight Utility / Drying tall cupboard fixed bay R loft stile L",
+    "v8_fullheight Utility / Drying tall cupboard fixed bay R loft stile R",
+    "v8_fullheight Utility / Drying tall cupboard fixed bay R loft rail T",
+    "v8_fullheight Utility / Drying tall cupboard fixed bay R loft rail B",
+    "v8_fullheight Utility / Drying tall cupboard fixed bay R loft panel",
     "v8_fullheight Utility / Drying tall cupboard body leaf0 stile L",
     "v8_fullheight Utility / Drying tall cupboard body leaf0 stile R",
     "v8_fullheight Utility / Drying tall cupboard body leaf0 rail T",
@@ -2296,6 +2414,21 @@
    "unit": "Passage & Linen \u2013 Wardrobe #87",
    "reason": "excluded package / room",
    "top": 2.6
+  },
+  {
+   "unit": "v8_rooms Master balcony shoe channel 0",
+   "reason": "excluded package / room",
+   "top": 0.108
+  },
+  {
+   "unit": "v8_rooms Master balcony shoe channel 1",
+   "reason": "excluded package / room",
+   "top": 0.108
+  },
+  {
+   "unit": "v8_rooms Master balcony shoe channel 2",
+   "reason": "excluded package / room",
+   "top": 0.108
   },
   {
    "unit": "v8_wallfix Master Walk-in \u2013 shoes",
