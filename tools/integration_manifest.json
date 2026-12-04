@@ -15,6 +15,7 @@
  "global_steps": [
   "door_teak_retune",
   "finish_family_retune",
+  "door_leaf_heights",
   "lights_2700"
  ],
  "modules": [

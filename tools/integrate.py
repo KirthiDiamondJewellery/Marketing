@@ -449,7 +449,45 @@ def step_lights_2700(log):
     for d in rep['emissive']: log(f"[global] emissive -> 2700 K: {d['material']} (was {d['before']} K)")
     return rep
 
-GLOBAL = {'door_teak_retune': step_door_teak_retune, 'finish_family_retune': step_finish_family_retune, 'lights_2700': step_lights_2700}
+def step_door_leaf_heights(log):
+    """orchestrator (21:28): v8_wallfix raised every door head / lining to 2.40 but some LEAVES stayed 2.10 -> a plain infill above the leaf.
+    Every hinged leaf whose top is > 40 mm under its own lining head (the lowest down-facing lining face above the leaf, inside the leaf's
+    footprint) is scaled in z about its bottom to 3 mm under the head; its handle is re-seated at 1.025 m. Sliders / French doors skipped."""
+    bpy = _bpy(); from mathutils import Matrix, Vector
+    dg = bpy.context.evaluated_depsgraph_get(); rep = dict(changed=[], skipped=[])
+    for r in bpy.data.objects:
+        if r.type != 'EMPTY' or 'Door' not in r.name or any(w in r.name.lower() for w in ('sliding', 'slider', 'french')): continue
+        fam = [r] + list(r.children_recursive)
+        leaf = next((o for o in fam if o.type == 'MESH' and o.name.endswith('leaf')), None)
+        lin = next((o for o in fam if o.type == 'MESH' and o.name.endswith('lining')), None)
+        if leaf is None or lin is None: continue
+        lo, hi = _world_bounds(leaf)
+        me = lin.evaluated_get(dg).to_mesh(); mw = lin.matrix_world; n3 = mw.to_3x3().inverted().transposed(); head = None
+        for f in me.polygons:
+            nz = (n3 @ f.normal).normalized().z; c = mw @ f.center
+            if nz < -0.9 and c.z > hi.z - 0.005 and lo.x - 0.05 <= c.x <= hi.x + 0.05 and lo.y - 0.05 <= c.y <= hi.y + 0.05:
+                head = c.z if head is None else min(head, c.z)
+        lin.evaluated_get(dg).to_mesh_clear()
+        if head is None: rep['skipped'].append(dict(door=r.name, why='no lining head found above the leaf')); continue
+        gap = head - hi.z
+        if gap <= 0.040: continue
+        k = (head - 0.003 - lo.z) / max(hi.z - lo.z, 1e-3)
+        S = Matrix.Translation((0, 0, lo.z)) @ Matrix.Diagonal((1, 1, k, 1)) @ Matrix.Translation((0, 0, -lo.z))
+        kids = [c for c in leaf.children_recursive]; keep = {c.name: c.matrix_world.copy() for c in kids}
+        leaf.matrix_world = S @ leaf.matrix_world
+        for c in kids: c.matrix_world = keep[c.name]                        # handles parented to the leaf keep their shape
+        moved = []
+        for h in [o for o in fam if o.type == 'MESH' and 'handle' in o.name.lower()]:
+            hlo, hhi = _world_bounds(h); cz = (hlo.z + hhi.z) / 2
+            if not (1.00 <= cz <= 1.05): h.matrix_world = Matrix.Translation((0, 0, 1.025 - cz)) @ h.matrix_world; moved.append(f'{h.name} {cz:.3f}->1.025')
+        rep['changed'].append(dict(door=r.name, leaf=leaf.name, old_height=round(hi.z - lo.z, 3), new_height=round(head - 0.003 - lo.z, 3),
+                                   head=round(head, 3), gap_mm=round(gap * 1000), handles=moved))
+        log(f'[global] door leaf {leaf.name}: {hi.z - lo.z:.3f} -> {head - 0.003 - lo.z:.3f} m (head {head:.3f}, gap was {gap * 1000:.0f} mm){" ; " + ", ".join(moved) if moved else ""}')
+    bpy.context.view_layer.update()
+    log(f"[global] door leaves: {len(rep['changed'])} stretched to their lining heads, {len(rep['skipped'])} skipped")
+    return rep
+
+GLOBAL = {'door_teak_retune': step_door_teak_retune, 'finish_family_retune': step_finish_family_retune, 'lights_2700': step_lights_2700, 'door_leaf_heights': step_door_leaf_heights}
 
 
 # ============================================================================================ 3. main
@@ -462,6 +500,7 @@ def main():
     ap.add_argument('--from', dest='frm', type=int, default=1); ap.add_argument('--to', type=int, default=0)
     ap.add_argument('--checkpoint-every', type=int, default=0)
     ap.add_argument('--global-only', action='store_true', help='re-run only the global steps on out_blend (idempotent) and save it')
+    ap.add_argument('--steps', default='', help='with --global-only: comma list of global steps (default: all in the manifest)')
     a = ap.parse_args(sys.argv[sys.argv.index('--') + 1:] if '--' in sys.argv else sys.argv[1:])
     man = json.load(open(a.manifest)); work = os.path.expanduser(a.workdir)
     WORKDIR = work
@@ -472,7 +511,7 @@ def main():
     if a.global_only:
         bpy = _bpy(); WORKDIR = work
         bpy.ops.wm.open_mainfile(filepath=out_blend); logp = os.path.join(idir, 'build_log.json'); B = json.load(open(logp))
-        for g in man.get('global_steps', []):
+        for g in ([x for x in a.steps.split(',') if x] or man.get('global_steps', [])):
             t = time.time()
             try: B['global'][g] = dict(GLOBAL[g](lambda *x: print(*x, flush=True)), seconds=round(time.time() - t, 1), rerun='--global-only')
             except Exception as e: B['global'][g] = dict(error=repr(e), traceback=traceback.format_exc()); traceback.print_exc()

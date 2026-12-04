@@ -387,6 +387,8 @@ def main():
     cd.sensor_width = 36; cd.clip_start = 0.05; cd.shift_y = -0.08; ev0 = sc.view_settings.exposure
     dg = bpy.context.evaluated_depsgraph_get()
     W = watchlist(os.path.expanduser(a.build_log))
+    try: DOOR_LOG = json.load(open(os.path.expanduser(a.build_log)))['global'].get('door_leaf_heights', {})
+    except Exception: DOOR_LOG = {}
     vp = os.path.join(a.out, 'views.json'); meta = json.load(open(vp)) if os.path.exists(vp) else {}
     for i, (name, r) in enumerate(R, 1):
         area = (r[2] - r[0]) * (r[3] - r[1]); cd.lens = 16 if min(r[2] - r[0], r[3] - r[1]) < 2.6 else 18 if area < 14 else 20
@@ -411,8 +413,9 @@ def main():
         try: meta[fn]['samples'] = sample_materials(sc, cam, dg, sc.render.filepath, W)
         except Exception as e: meta[fn]['samples_error'] = repr(e)
         print(f'[render] {fn} {meta[fn]}', flush=True)
+        meta['_door_leaves'] = DOOR_LOG          # leaves stretched to their 2.40 lining heads (integrate.py door_leaf_heights)
         json.dump(meta, open(os.path.join(a.out, 'views.json'), 'w'), indent=1)
-        rows = [(m, d['target_albedo'], d['sampled_render'], d.get('hue_deg', ''), f, '%d K %+.2f EV (%s)' % (v['wb'], v.get('grade', {}).get('ev', 0), v.get('grade', {}).get('test', '')), d['pixels']) for f, v in sorted(meta.items()) for m, d in v.get('samples', {}).items()]
+        rows = [(m, d['target_albedo'], d['sampled_render'], d.get('hue_deg', ''), f, '%d K %+.2f EV (%s)' % (v['wb'], v.get('grade', {}).get('ev', 0), v.get('grade', {}).get('test', '')), d['pixels']) for f, v in sorted(meta.items()) if not f.startswith('_') for m, d in v.get('samples', {}).items()]
         with open(os.path.join(a.out, 'SAMPLES.md'), 'w') as fh:
             fh.write('# Integration colour changes: target albedo -> sampled render (median sRGB of the pixels showing that material, 3500 K grade)\n\n'
                      'Sampled = median of the LIT half of the pixels showing that material (ray-cast grid). Teal limewash must sit at hue 165-185.\n\n| material | target | sampled render | hue | view | camera WB (rule) | pixels |\n|---|---|---|---|---|---|---|\n')
