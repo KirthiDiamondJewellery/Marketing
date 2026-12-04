@@ -655,12 +655,14 @@ def _image_value(mat):
 
 
 def _stone_material(floor_mat):
-    """the room's own floor material cut as an 80 mm skirting tile, gentle per-piece variation. A vertical face gets far
-    less light than the floor, so a dark floor tile (granite / kota) is lifted to read at the floor's value."""
+    """the room's own floor material cut as a 100 x 12 mm honed skirting, gentle per-piece variation. Albedo stays the
+    floor's true albedo (STYLE.md: no pre-compensation); the only change is the honed finish: matte (roughness 0.60-0.72
+    instead of the floor's polish) and, for a dark polished stone (granite / kota), the honed face's lighter tone (x1.6,
+    a honed dark granite reads about half a step lighter than the polished tile)."""
     if floor_mat is None: return None
     v = _image_value(floor_mat)
-    lift = 4.8 if (v is not None and v < 0.35) else 1.0
-    return _vary(floor_mat, PKG + ' ' + floor_mat.name, value=(0.96 * lift, 1.03 * lift), hue=0.004)
+    honed = 1.6 if (v is not None and v < 0.35) else 1.0
+    return _vary(floor_mat, PKG + ' ' + floor_mat.name, value=(0.96 * honed, 1.03 * honed), hue=0.004, rough=(0.60, 0.72))
 
 
 # ------------------------------------------------------------------------------------------------ entrance door: lining + architrave
