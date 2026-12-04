@@ -51,6 +51,21 @@ re-seated by a downward ray cast so nothing floats; footprints that clipped a wa
   - W. balcony pots regrouped into two clusters on the soil strip by the parapet (tiles stay 1.0 m clear), hero glazes saffron / indigo
     / peacock; family coffee table: 34 cm peacock-to-rust bowl + scanned brass pot; prints: dabu (indigo, crackle, ochre/ivory buti) on the
     bed 2 bolster, soft teal/mustard/rust ikat in bed 3, the deck floor cushion is now solid saffron with indigo piping.
+  Round 3 (reviews/v8/decor_r2.md + coordinator print decisions):
+  - monstera: fine-grid leaves with a heart-shaped sinus, deep marginal splits and holes cut THROUGH the mesh, 1.6 mm solidify,
+    11 leaves (25-45 cm) on arching petioles from 4 crowns, coir pole, aerial roots, older yellowing leaves.
+  - lamps audited by geometry: the gourd silhouette stays only on the dining pair (+ nursery #83, nursery package); Bedroom 3 bedside
+    pair -> turned-brass candlestick + mustard pleat, Bedroom 2 pair -> ribbed ochre stoneware + linen drum, Master pair -> olive
+    bottle + sand linen, Bedroom 3 desk lamp -> limewashed stone column + mustard drum; lights moved into the bulbs.
+  - deck: brass X-tray table #157 (3rd copy) -> carved teak chowki with the urli on it; drifts are now 5-7 plants against the
+    parapets on dark bark mulch; grey-brown river stones partly sunk; W. balcony: one continuous staggered band over mulch;
+    cartoon lollipop tree faces deleted from 'West Balcony – Decor'; strelitzia fans (midrib, tears, splayed petioles); ZZ 8 arching
+    stems; pots in a triangle 12-14 cm apart; barrel cactus -> Euphorbia trigona in a cobalt reactive glaze.
+  - pomegranates: graded maroon->ochre matte skin, 6-point calyx crowns, one split fruit with arils, bowl 32 cm off the centreline;
+    jharokha: 7-lobe cusped arch, spandrel vine relief, stepped chhajja with hanging bud finials, scroll corbels, board-to-board teak;
+    family table: true round-belly antique brass lota on 2 books (rust / indigo), bowl with speckle + unglazed foot ring.
+  - prints: bed 2 bolster solid ochre, bed 3 cushions solid teal + mustard, living shade solid rani pink with leaf-green trim
+    (each room keeps its one patterned hero: wallpaper / paisley wall / V's ikat lumbars).
 Every created object is named 'v8_decor ...'; the run log (removed / moved / created / modified) is written next to this file as
 v8_decor.json when run from the CLI (apply() returns the same dict).
 """
@@ -141,7 +156,9 @@ def leaf_mat2(name, base, var=None, edge=None, edge_w=0.35, old=None, old_frac=0
     if 'snake' in name:                                   # irregular mottled cross-banding (distorted waves broken by noise)
         w = nt.nodes.new('ShaderNodeTexWave'); w.bands_direction = 'Z'; w.inputs['Scale'].default_value = 11.0
         w.inputs['Distortion'].default_value = 14.0; w.inputs['Detail'].default_value = 6.0; w.inputs['Detail Roughness'].default_value = 0.7
-        nt.links.new(tc.outputs['Object'], w.inputs['Vector'])
+        off = nt.nodes.new('ShaderNodeVectorMath'); off.operation = 'MULTIPLY_ADD'; off.inputs[1].default_value = (0.0, 0.0, 0.37)
+        nt.links.new(sp.outputs['Blue'], off.inputs[0]); nt.links.new(tc.outputs['Object'], off.inputs[2])
+        nt.links.new(off.outputs[0], w.inputs['Vector'])                # each blade's bands start at its own phase
         mm_ = nt.nodes.new('ShaderNodeMath'); mm_.operation = 'MULTIPLY'; nt.links.new(w.outputs['Fac'], mm_.inputs[0]); nt.links.new(nz.outputs[0], mm_.inputs[1])
         rr = nt.nodes.new('ShaderNodeMapRange'); rr.inputs['From Min'].default_value = 0.15; rr.inputs['From Max'].default_value = 0.45
         nt.links.new(mm_.outputs[0], rr.inputs['Value']); c = mix(col(base), var or base, rr.outputs['Result'])
@@ -326,7 +343,28 @@ def reactive_glaze(c1, c2, rim_z0, rim_z1, name=None):
     mx = nt.nodes.new('ShaderNodeMix'); mx.data_type = 'RGBA'; mx.inputs['B'].default_value = (*col(c2), 1)
     nt.links.new(rim.outputs['Result'], mx.inputs['Factor']); nt.links.new(mot.outputs['Color'], mx.inputs['A'])
     nt.links.new(mx.outputs['Result'], p.inputs['Base Color'])
-    _set(p, 'Roughness', 0.15); _set(p, 'Coat Weight', 0.6); _set(p, 'Coat Roughness', 0.05); _noise_bump(nt, p, 25.0, 0.1, 0.002)
+    sp = nt.nodes.new('ShaderNodeTexVoronoi'); sp.inputs['Scale'].default_value = 420.0; nt.links.new(tc.outputs['Object'], sp.inputs['Vector'])
+    spk = nt.nodes.new('ShaderNodeMath'); spk.operation = 'LESS_THAN'; spk.inputs[1].default_value = 0.08; nt.links.new(sp.outputs['Distance'], spk.inputs[0])
+    spm = nt.nodes.new('ShaderNodeMix'); spm.data_type = 'RGBA'; spm.inputs['B'].default_value = (*col('#2a1a10'), 1)
+    sf = nt.nodes.new('ShaderNodeMath'); sf.operation = 'MULTIPLY'; sf.inputs[1].default_value = 0.6; nt.links.new(spk.outputs[0], sf.inputs[0])
+    nt.links.new(sf.outputs[0], spm.inputs['Factor']); nt.links.new(mx.outputs['Result'], spm.inputs['A']); nt.links.new(spm.outputs['Result'], p.inputs['Base Color'])
+    rg = nt.nodes.new('ShaderNodeMapRange'); rg.inputs['To Min'].default_value = 0.1; rg.inputs['To Max'].default_value = 0.32
+    nt.links.new(nz.outputs[0], rg.inputs['Value']); nt.links.new(rg.outputs['Result'], p.inputs['Roughness'])
+    _set(p, 'Coat Weight', 0.6); _set(p, 'Coat Roughness', 0.05); _noise_bump(nt, p, 25.0, 0.1, 0.002)
+    return m
+
+def mat_lota_brass():
+    """antique brass for the lota: hammer facets, darker patina collecting in the recesses (AO), warm satin highlights"""
+    full = PFX + 'lota antique brass'
+    m = bpy.data.materials.get(full)
+    if m: return m
+    m = mat_hammered_brass().copy(); m.name = full; nt = m.node_tree; p = P_(m)
+    src = p.inputs['Base Color'].links[0].from_socket
+    ao = nt.nodes.new('ShaderNodeAmbientOcclusion'); ao.inputs['Distance'].default_value = 0.03; nt.links.new(src, ao.inputs['Color'])
+    inv = nt.nodes.new('ShaderNodeMath'); inv.operation = 'SUBTRACT'; inv.inputs[0].default_value = 1.0; nt.links.new(ao.outputs['AO'], inv.inputs[1])
+    mx = nt.nodes.new('ShaderNodeMix'); mx.data_type = 'RGBA'; mx.inputs['B'].default_value = (*col('#3a2c14'), 1)
+    nt.links.new(inv.outputs[0], mx.inputs['Factor']); nt.links.new(src, mx.inputs['A']); nt.links.new(mx.outputs['Result'], p.inputs['Base Color'])
+    _set(p, 'Roughness', 0.42)
     return m
 
 def mat_hammered_brass():
@@ -334,9 +372,9 @@ def mat_hammered_brass():
     m = bpy.data.materials.get(full)
     if m: return m
     m, nt, p = _new_mat(full)
-    tc = nt.nodes.new('ShaderNodeTexCoord'); v = nt.nodes.new('ShaderNodeTexVoronoi'); v.inputs['Scale'].default_value = 55.0
+    tc = nt.nodes.new('ShaderNodeTexCoord'); v = nt.nodes.new('ShaderNodeTexVoronoi'); v.inputs['Scale'].default_value = 32.0
     nt.links.new(tc.outputs['Object'], v.inputs['Vector'])
-    b = nt.nodes.new('ShaderNodeBump'); b.inputs['Strength'].default_value = 0.6; b.inputs['Distance'].default_value = 0.002
+    b = nt.nodes.new('ShaderNodeBump'); b.inputs['Strength'].default_value = 1.0; b.inputs['Distance'].default_value = 0.004
     nt.links.new(v.outputs['Distance'], b.inputs['Height']); nt.links.new(b.outputs['Normal'], p.inputs['Normal'])
     nz = nt.nodes.new('ShaderNodeTexNoise'); nz.inputs['Scale'].default_value = 6.0; nt.links.new(tc.outputs['Object'], nz.inputs['Vector'])
     r = nt.nodes.new('ShaderNodeValToRGB'); e = r.color_ramp.elements
@@ -384,10 +422,16 @@ def mat_teak():
     w = nt.nodes.new('ShaderNodeTexWave'); w.wave_type = 'BANDS'; w.bands_direction = 'X'
     w.inputs['Scale'].default_value = 42.0; w.inputs['Distortion'].default_value = 1.6; w.inputs['Detail'].default_value = 4.0; w.inputs['Detail Scale'].default_value = 1.5
     nt.links.new(tc.outputs['Object'], w.inputs['Vector'])
-    _ramp_mix(nt, p, w.outputs['Fac'], '#6b4423', '#7e5230', (0.3, 0.8))
+    _ramp_mix(nt, p, w.outputs['Fac'], '#6b4423', '#7a4c2b', (0.3, 0.8))
     n = nt.nodes.new('ShaderNodeTexNoise'); n.inputs['Scale'].default_value = 30.0; nt.links.new(tc.outputs['Object'], n.inputs['Vector'])
     mr = nt.nodes.new('ShaderNodeMapRange'); mr.inputs['To Min'].default_value = 0.38; mr.inputs['To Max'].default_value = 0.55
     nt.links.new(n.outputs[0], mr.inputs['Value']); nt.links.new(mr.outputs['Result'], p.inputs['Roughness'])
+    # board-to-board variation: a coarse per-region value shift so planks/pieces differ slightly in tone
+    v = nt.nodes.new('ShaderNodeTexVoronoi'); v.inputs['Scale'].default_value = 3.0; nt.links.new(tc.outputs['Object'], v.inputs['Vector'])
+    hsv = nt.nodes.new('ShaderNodeHueSaturation'); src = p.inputs['Base Color'].links[0].from_socket
+    vm = nt.nodes.new('ShaderNodeMapRange'); vm.inputs['To Min'].default_value = 0.85; vm.inputs['To Max'].default_value = 1.1
+    nt.links.new(v.outputs['Distance'], vm.inputs['Value']); nt.links.new(vm.outputs['Result'], hsv.inputs['Value'])
+    nt.links.new(src, hsv.inputs['Color']); nt.links.new(hsv.outputs['Color'], p.inputs['Base Color'])
     _noise_bump(nt, p, 400.0, 0.15, 0.0008)
     return m
 def mat_mango():
@@ -625,23 +669,23 @@ def areca(B, R, H, z0, rng, n=14):
                     ld = (d * 0.55 + s * sg * 0.8 + Vector((0, 0, -0.15))).normalized()
                     blade(B, p, ld, d, ll, 0.013, m1, 6, droop=ll * .35, fold=.35, shape='lance')
 
-def zz_plant(B, R, H, z0, rng, n=9):
-    """ZZ plant: upright arching stems with paired glossy oval leaflets"""
+def zz_plant(B, R, H, z0, rng, n=8):
+    """ZZ: 6-9 arching pinnate stems of 30-70 cm from the soil, swollen bases, glossy leaflets in opposite pairs"""
     ml = leaf_mat2('zz leaflet', '#1b361c', var='#2a4c25', edge='#2f5428', edge_w=0.2, rough=0.15, trans=0.08, coat=0.6)
     ms = M('zz petiole', '#3e5a2a', 0.35, var=('#6a7a3a', 20.0))
     Ht = H - z0
     for i in range(n):
-        az = 2 * math.pi * i / n + rng.uniform(-.3, .3); out = rng.uniform(.15, .5); L = Ht * rng.uniform(.6, 1.0)
+        az = 2 * math.pi * i / n + rng.uniform(-.35, .35); L = rng.uniform(.3, .7) * min(Ht, .75) / .75; out = rng.uniform(.25, .7)
         dirv = Vector((math.cos(az), math.sin(az), 0)); base = Vector((0.02 * math.cos(az), 0.02 * math.sin(az), z0 - .01))
-        pts = [base + dirv * (R * out * (k / 9) ** 1.5) + Vector((0, 0, L * k / 9)) for k in range(10)]
-        tube(B, pts, [0.016 * (1 - 0.75 * (k / 9) ** 0.6) for k in range(10)], ms, 7)       # swollen at the base
+        pts = [base + dirv * (L * out * (k / 9) ** 1.6) + Vector((0, 0, L * math.sin(k / 9 * math.pi * 0.5))) for k in range(10)]
+        tube(B, pts, [0.014 * (1 - 0.7 * (k / 9) ** 0.6) for k in range(10)], ms, 7)
         for k in range(3, 10):
-            p = pts[k]; d = (pts[min(k + 1, 9)] - pts[k - 1]).normalized(); s, u = frame_of(d)
-            ll = 0.095 * (1.1 - 0.3 * k / 9)
+            p = pts[k]; d = (pts[min(k + 1, 9)] - pts[k - 1]).normalized(); s_, u = frame_of(d)
+            ll = 0.085 * (1.1 - 0.35 * k / 9) * rng.uniform(.9, 1.1)
             for sg in (-1, 1):
-                ld = (s * sg + d * 0.5).normalized()
-                blade(B, p, ld, d, ll, ll * 0.5, ml, 4, droop=ll * .1, fold=.15, shape='oval')
-        blade(B, pts[-1], d, s, 0.06, 0.03, ml, 4, fold=.15, shape='oval')
+                ld = (s_ * sg * 0.9 + d * 0.55 + Vector((0, 0, 0.1))).normalized()
+                blade(B, p, ld, d, ll, ll * 0.5, ml, 5, droop=ll * .12, fold=.15, shape='oval')
+        blade(B, pts[-1], (pts[-1] - pts[-2]).normalized(), frame_of(pts[-1] - pts[-2])[0], 0.07, 0.035, ml, 5, fold=.15, shape='oval')
 
 def jade(B, R, H, z0, rng):
     """jade plant (crassula): a stout little tree, forked branches densely clad in fleshy oval leaves in opposite pairs"""
@@ -713,47 +757,64 @@ def dracaena(B, R, H, z0, rng):
                   droop=L * (0.1 + 0.35 * k / 63), fold=.3, shape='lance')
 
 def monstera_leaf(B, base, d, side, L, m, rng, cup=0.12, droop=0.25):
-    """fenestrated split leaf on a (u along midrib, v across) grid; faces inside the slits / holes are left out"""
+    """Monstera deliciosa leaf on a fine (u along the midrib, v across) grid: heart-shaped base with a sinus, 5-8 deep marginal splits
+    per side running in towards the midrib, a row of elongated holes between them; cut cells are simply not built (real holes)"""
     d = Vector(d).normalized(); side = Vector(side).normalized(); nrm = side.cross(d).normalized()
     if nrm.z < 0: nrm = -nrm
-    NU, NV = 36, 14; lr = B.leaf_rng.random()
-    slits = sorted(rng.uniform(.18, .9) for _ in range(rng.randint(5, 7)))
-    holes = [(rng.uniform(.25, .75), rng.choice((-1, 1)) * rng.uniform(.22, .32)) for _ in range(rng.randint(2, 4))]
+    NU, NV = 72, 40; lr = B.leaf_rng.random(); u0 = -0.16
+    splits = {sg: sorted(rng.uniform(.2, .9) for _ in range(rng.randint(5, 8))) for sg in (-1, 1)}
+    holes = []
+    for sg in (-1, 1):
+        sp = splits[sg]
+        for a_, b_ in zip(sp[:-1], sp[1:]):
+            if rng.random() < .75: holes.append(((a_ + b_) / 2, sg * rng.uniform(.2, .3), (b_ - a_) * .22))
+    def width(u):
+        t = (u - u0) / (1 - u0); return L * 0.5 * math.sin(math.pi * min(t * 0.95 + 0.05, 1.0)) ** 0.5
     grid = []
     for i in range(NU + 1):
-        u = i / NU; w = L * 0.47 * math.sin(math.pi * (0.06 + 0.94 * u)) ** 0.55
-        row = []
+        u = u0 + (1 - u0) * i / NU; w = width(u); row = []
         for j in range(NV + 1):
             v = -1 + 2 * j / NV
-            c = base + d * (L * u) + side * (v * w) + nrm * (cup * w * v * v) + Vector((0, 0, -droop * L * u * u))
-            vv = B.v(c); B.vc[vv] = (abs(v), u, lr); row.append(vv)
+            wave = 0.006 * math.sin(u * 40 + v * 3) * abs(v)
+            c = base + d * (L * u) + side * (v * w) + nrm * (cup * w * v * v + wave) + Vector((0, 0, -droop * L * max(u, 0) ** 2))
+            vv = B.v(c); B.vc[vv] = (abs(v), max(u, 0), lr); row.append(vv)
         grid.append(row)
     for i in range(NU):
         for j in range(NV):
-            u = (i + .5) / NU; v = -1 + 2 * (j + .5) / NV
+            u = u0 + (1 - u0) * (i + .5) / NU; v = -1 + 2 * (j + .5) / NV; av = abs(v); sg = 1 if v > 0 else -1
+            if u < 0 and av < (-u / -u0) * 0.55: continue                       # the sinus between the two basal lobes
             cut = False
-            for us in slits:                                  # slits run from the margin in towards the midrib, angled to the tip
-                if abs(v) > 0.42 and abs(u - (us + 0.1 * (abs(v) - 0.42))) < 0.018: cut = True
-            for (uh, vh) in holes:
-                if ((u - uh) / 0.035) ** 2 + ((v - vh) / 0.08) ** 2 < 1: cut = True
+            for us in splits[sg]:                                               # split: from the margin in to ~25 % of the half-width
+                if av > 0.25 and abs(u - (us + 0.12 * (av - 0.25))) < 0.011 + 0.006 * av: cut = True; break
+            if not cut:
+                for (uh, vh, hl) in holes:
+                    if ((u - uh) / max(hl, .012)) ** 2 + ((v - vh) / 0.05) ** 2 < 1: cut = True; break
             if not cut: B.face([grid[i][j], grid[i + 1][j], grid[i + 1][j + 1], grid[i][j + 1]], m)
 
-def monstera(B, R, H, z0, rng, n=10):
-    """Monstera deliciosa on a moss pole: 10 split, fenestrated leaves of 25-45 cm on arching petioles, 1-2 older yellowing leaves"""
-    ml = leaf_mat2('monstera leaf', '#1d4a25', var='#2a5a2c', old='#a6a542', old_frac=0.15, edge='#264f27', edge_w=0.2, rough=0.3, trans=0.15, coat=0.2)
-    ms = M('monstera petiole', '#4f6a35', 0.45, var=('#6b7f45', 20.0))
-    mm = M('moss pole', '#4c4a2c', 0.95, var=('#6a6a3a', 30.0), bump=(120.0, 0.8))
+def monstera(B, R, H, z0, rng, n=11):
+    """Monstera deliciosa on a coir pole: 11 leaves of 25-45 cm on arching petioles (30-60 cm) rising from 4 crowns in the soil,
+    a few aerial roots, 1-2 older yellowing leaves"""
+    ml = leaf_mat2('monstera leaf', '#1c4423', var='#27542b', old='#9a9b3c', old_frac=0.12, edge='#225026', edge_w=0.25, tip='#2e5c2c',
+                   rough=0.28, trans=0.12, coat=0.3)
+    ms = M('monstera petiole', '#4d6a33', 0.45, var=('#6b7f45', 20.0))
+    mc = M('coir pole', '#6b4f33', 0.95, var=('#8a6a45', 90.0), bump=(260.0, 1.0, 0.003))
+    mr = M('aerial root', '#5e4a35', 0.8)
     Ht = H - z0
-    tube(B, [Vector((0, 0.01, z0 - .02)), Vector((0, 0.01, z0 + Ht * .78))], 0.03, mm, 10)
+    tube(B, [Vector((0, 0.0, z0 - .03)), Vector((0, 0.0, z0 + Ht * .8))], 0.032, mc, 12)
+    crowns = [Vector((0.06 * math.cos(a), 0.06 * math.sin(a), z0 - .01)) for a in (0.4, 2.0, 3.6, 5.1)]
     for i in range(n):
-        a = 2 * math.pi * i / n * 1.3 + rng.uniform(-.25, .25); f = i / (n - 1)
-        L = rng.uniform(.25, .45); h = Ht * (0.35 + 0.55 * f) * rng.uniform(.9, 1.05)
-        dirv = Vector((math.cos(a), math.sin(a), 0)); reach = R * rng.uniform(.12, .3)
-        base = Vector((0.02 * math.cos(a), 0.02 * math.sin(a), z0 - .01))
-        pts = [base + dirv * (reach * (k / 6) ** 1.6) + Vector((0, 0, h * math.sin(k / 6 * math.pi * .5))) for k in range(7)]
-        tube(B, pts, [0.009 - 0.003 * k / 6 for k in range(7)], ms, 6)
-        d = (dirv * 0.75 + Vector((0, 0, rng.uniform(.25, .65)))).normalized()
-        monstera_leaf(B, pts[-1], d, Vector((-math.sin(a), math.cos(a), 0)), L, ml, rng, cup=0.1, droop=rng.uniform(.1, .3))
+        cr = crowns[i % 4]; a = math.atan2(cr.y, cr.x) + rng.uniform(-.6, .6); f = i / (n - 1)
+        L = rng.uniform(.25, .45); pl = rng.uniform(.3, .6) * Ht / 1.0
+        dirv = Vector((math.cos(a), math.sin(a), 0)); reach = rng.uniform(.12, .3) * R / 0.4
+        pts = [cr + dirv * (reach * (k / 8) ** 1.7) + Vector((0, 0, (pl + Ht * .35 * f) * math.sin(k / 8 * math.pi * .55))) for k in range(9)]
+        tube(B, pts, [0.008 - 0.003 * k / 8 for k in range(9)], ms, 6)
+        tilt = rng.uniform(-.75, -.2)                                           # blade hangs from the petiole tip, facing out
+        d = (dirv * math.cos(tilt) + Vector((0, 0, math.sin(tilt)))).normalized()
+        d = (d + Vector((0, 0, 0.55))).normalized()
+        monstera_leaf(B, pts[-1], d, Vector((-math.sin(a), math.cos(a), 0)), L, ml, rng, cup=0.1, droop=rng.uniform(.05, .2))
+    for k in range(3):                                                           # aerial roots dropping to the pole / soil
+        a = rng.uniform(0, 6.28); top = Vector((0.05 * math.cos(a), 0.05 * math.sin(a), z0 + Ht * rng.uniform(.25, .45)))
+        tube(B, [top, top.lerp(Vector((0.03 * math.cos(a), 0.03 * math.sin(a), z0)), .5) + Vector((0.02, 0, 0)), Vector((0.035 * math.cos(a), 0.035 * math.sin(a), z0 - .01))], 0.004, mr, 5)
 
 def olive(B, R, H, z0, rng):
     """small olive tree: twisted grey trunk, a few branches, an airy canopy of narrow silver-green leaves"""
@@ -839,6 +900,30 @@ def peperomia(B, R, H, z0, rng):
         d = Vector((math.cos(a) * .6, math.sin(a) * .6, 0.5)).normalized(); L = rng.uniform(.045, .06)
         blade(B, top, d, Vector((-math.sin(a), math.cos(a), 0)), L, L * 0.9, ml, 5, fold=.25, shape='oval', curl=-L * .15)
 
+def euphorbia(B, R, H, z0, rng):
+    """Euphorbia trigona: 6 upright three-angled columns of staggered height, marbled green, small reddish leaves along the ridges"""
+    mc = M('euphorbia skin', '#2f5a2c', 0.45, var=('#8fae6a', 22.0), bump=(80.0, 0.25))
+    ml = leaf_mat2('euphorbia leaf', '#5a7a3a', var='#8e3a2a', rough=0.4, trans=0.2)
+    Ht = H - z0
+    for i in range(6):
+        a = 2 * math.pi * i / 6 + rng.uniform(-.3, .3); rr = R * rng.uniform(.1, .45); h = Ht * rng.uniform(.5, 1.0)
+        bx, by = rr * math.cos(a), rr * math.sin(a); rw = rng.uniform(.018, .026); tw = rng.uniform(-.4, .4)
+        prof_rings = []
+        for k in range(12):
+            t = k / 11; z = z0 - .01 + h * t; ring = []
+            for j in range(9):                                  # triangular section with concave faces
+                ang = 2 * math.pi * j / 9 + tw * t; rad = rw * (1.0 if j % 3 == 0 else 0.62) * (1 - 0.35 * t ** 3)
+                ring.append(B.v((bx + rad * math.cos(ang) + 0.01 * t * math.cos(a), by + rad * math.sin(ang) + 0.01 * t * math.sin(a), z)))
+            prof_rings.append(ring)
+        for r0, r1 in zip(prof_rings[:-1], prof_rings[1:]):
+            for j in range(9): B.face([r0[j], r0[(j + 1) % 9], r1[(j + 1) % 9], r1[j]], mc)
+        top = B.v((bx + 0.01 * math.cos(a), by + 0.01 * math.sin(a), z0 + h + .01))
+        for j in range(9): B.face([prof_rings[-1][j], prof_rings[-1][(j + 1) % 9], top], mc)
+        for k in range(4, 12, 2):                               # little paddle leaves at the ridge tips
+            for j in (0, 3, 6):
+                v = prof_rings[k][j].co; d = Vector((v.x - bx, v.y - by, 0.5)).normalized()
+                blade(B, Vector(v), d, frame_of(d)[0], 0.02, 0.011, ml, 3, fold=.2, shape='oval')
+
 def rubber(B, R, H, z0, rng):
     """Ficus elastica: 3 canes (1.2 m), 11-12 large glossy leaves each 20-30 cm, oxblood young leaves greening with age, red sheaths"""
     ml = leaf_mat2('rubber leaf', '#1a2e1a', var='#253a20', tip='#3b1a1a', old='#4a1f22', old_frac=0.3, rough=0.22, trans=0.1, coat=0.35)
@@ -867,11 +952,11 @@ def snake(B, R, H, z0, rng, n=13):
     for i in range(n):
         r = R * rng.uniform(0, .6); a = rng.uniform(0, 2 * math.pi)
         base = Vector((r * math.cos(a), r * math.sin(a), z0 - 0.01))
-        tilt = Vector((math.cos(a), math.sin(a), 0)) * rng.uniform(0.03, 0.2)
+        tilt = Vector((math.cos(a), math.sin(a), 0)) * rng.uniform(0.08, 0.32)
         d = (Vector((0, 0, 1)) + tilt).normalized()
         L = min((H - z0), rng.uniform(.4, .9)); side = Vector((-math.sin(a + 1.0), math.cos(a + 1.0), 0))
-        blade(B, base, d, side, L, rng.uniform(0.055, 0.08), m if rng.random() < .45 else plain, 12, droop=0.0, fold=0.4, shape='strap',
-              twist=rng.uniform(-.9, .9), curl=rng.uniform(-.03, .03))
+        blade(B, base, d, side, L, rng.uniform(0.05, 0.085), m if rng.random() < .4 else plain, 12, droop=L * rng.uniform(0, .08), fold=0.4, shape='strap',
+              twist=rng.uniform(-1.4, 1.4), curl=rng.uniform(-.06, .06))
 
 def bougainvillea(B, R, H, z0, rng):
     """bougainvillea standard: a twisted woody trunk, arching canes, foliage + papery two-tone translucent bract clusters"""
@@ -902,23 +987,45 @@ def bougainvillea(B, R, H, z0, rng):
             else:
                 blade(B, q, d, s_, rng.uniform(.045, .065), 0.032, ml, 3, droop=.012, fold=.2, shape='oval')
 
+def paddle_leaf(B, base, d, side, L, Wd, m, rng, tears=3, midrib=0.004, curl=0.0, droop=0.1):
+    """banana-like paddle leaf on a grid: raised midrib, slight curl, 2-4 lateral wind tears cut from the margin to the midrib"""
+    d = Vector(d).normalized(); side = Vector(side).normalized(); nrm = side.cross(d).normalized()
+    if nrm.z < 0: nrm = -nrm
+    NU, NV = 40, 16; lr = B.leaf_rng.random()
+    tl = {sg: [rng.uniform(.2, .85) for _ in range(rng.randint(1, max(1, tears // 2 + 1)))] for sg in (-1, 1)}
+    grid = []
+    for i in range(NU + 1):
+        u = i / NU; w = Wd * 0.5 * (math.sin(math.pi * u) ** 0.35) * (0.25 if u < 0.03 else 1.0); row = []
+        for j in range(NV + 1):
+            v = -1 + 2 * j / NV
+            c = base + d * (L * u) + side * (v * w) + nrm * (midrib * (1 - abs(v)) ** 6 + curl * v * v * w) + Vector((0, 0, -droop * L * u * u))
+            vv = B.v(c); B.vc[vv] = (abs(v), u, lr); row.append(vv)
+        grid.append(row)
+    for i in range(NU):
+        for j in range(NV):
+            u = (i + .5) / NU; v = -1 + 2 * (j + .5) / NV; sg = 1 if v > 0 else -1
+            if abs(v) > 0.06 and any(abs(u - (t + 0.05 * abs(v))) < 0.009 for t in tl[sg]): continue
+            B.face([grid[i][j], grid[i + 1][j], grid[i + 1][j + 1], grid[i][j + 1]], m)
+
 def strelitzia(B, R, H, z0, rng, n=12):
-    """bird of paradise: fan of long arching petioles, big folded paddle blades with a pale midrib, a few split edges"""
-    ml = leaf_mat('strelitzia leaf', '#2f5a37', 0.4, 0.25, var='#4c7448'); ms = M('strelitzia petiole', '#6a7d48', 0.5, var=('#4f6338', 15))
+    """Strelitzia: 3 fans of leaves of varied age; petioles splayed 10-30 deg, blades with a raised midrib, tears and a slight curl"""
+    ml = leaf_mat2('strelitzia leaf', '#2c5634', var='#3f6c45', tip='#4f7a4a', old='#6a7a40', old_frac=0.15, rough=0.38, trans=0.25)
+    ms = M('strelitzia petiole', '#6a7d48', 0.5, var=('#4f6338', 15))
     Ht = H - z0
-    for i in range(n):
-        a = math.pi * (i / (n - 1) - 0.5) * 1.6 + rng.uniform(-.15, .15)      # leaves fan out in one plane, like the real plant
-        a += math.pi * (i % 2)                                                 # alternate sides of the fan
-        lean = rng.uniform(0.06, 0.26); L = Ht * rng.uniform(.36, .6)
-        base = Vector((0.015 * math.cos(a), 0.015 * math.sin(a), z0 - .01))
-        dirv = Vector((math.cos(a), math.sin(a), 0))
-        pts = [base + dirv * (L * lean * (k / 6) ** 1.4) + Vector((0, 0, L * k / 6)) for k in range(7)]
-        tube(B, pts, [0.010 - 0.004 * k / 6 for k in range(7)], ms, 6)
-        bl = min((H - pts[-1].z) * .95, 0.46) * rng.uniform(.8, 1.0)
-        if bl < 0.12: continue
-        bd = ((pts[-1] - pts[-2]).normalized() + dirv * 0.15).normalized()
-        blade(B, pts[-1], bd, Vector((-math.sin(a), math.cos(a), 0)), bl, bl * 0.38, ml, 14, droop=bl * .22,
-              fold=.32, shape='paddle', twist=rng.uniform(-.35, .35), curl=bl * rng.uniform(-.12, .12))
+    for fan in range(3):
+        fa = 2 * math.pi * fan / 3 + rng.uniform(-.3, .3); base0 = Vector((0.03 * math.cos(fa), 0.03 * math.sin(fa), z0 - .01))
+        k_n = rng.randint(3, 5)
+        for k in range(k_n):
+            spread = math.radians(rng.uniform(10, 30)) * (k - (k_n - 1) / 2)
+            dirv = Vector((math.cos(fa + spread), math.sin(fa + spread), 0)); lean = rng.uniform(.15, .45)
+            L = Ht * rng.uniform(.35, .55); d = (dirv * lean + Vector((0, 0, 1))).normalized()
+            pts = [base0 + d * (L * t / 6) + dirv * (0.03 * (t / 6) ** 2) for t in range(7)]
+            tube(B, pts, [0.009 - 0.004 * t / 6 for t in range(7)], ms, 6)
+            bl = min((H - pts[-1].z) * .95, 0.45) * rng.uniform(.75, 1.0)
+            if bl < 0.12: continue
+            bd = ((pts[-1] - pts[-2]).normalized() + dirv * 0.25).normalized()
+            paddle_leaf(B, pts[-1], bd, Vector((-dirv.y, dirv.x, 0)), bl, bl * 0.36, ml, rng, tears=rng.randint(2, 4),
+                        curl=rng.uniform(-.08, .12), droop=rng.uniform(.05, .18))
 
 def echeveria(B, R, z0, rng, rosettes=((0, 0, 1.0),)):
     ml = leaf_mat('echeveria leaf', '#7f9c84', 0.55, 0.2, var='#c49aa0')
@@ -1088,6 +1195,7 @@ def swap_floor_plant(src, tag, species, potkind, seed, pot_r=None, pot_h=None, a
     if species == 'kalanchoe': hp = min(Hh, 0.34)
     if species == 'monstera': hp = min(Hh, 1.25)
     if species == 'peperomia': hp = min(Hh, 0.32)
+    if species == 'euphorbia': hp = max(min(Hh, 0.55), 0.45)
     if species == 'jade': hp = min(Hh, 0.55)                       # ZZ stays knee-high; a 1.4 m ZZ reads as a stick bundle
     if species == 'areca': areca(B, W * 0.5, hp, zs, rng)
     elif species == 'rubber': rubber(B, W * 0.5, hp, zs, rng)
@@ -1097,6 +1205,7 @@ def swap_floor_plant(src, tag, species, potkind, seed, pot_r=None, pot_h=None, a
     elif species == 'echeveria': echeveria(B, R * 1.05, zs, rng, ((-R * .3, -R * .15, 1.0), (R * .38, R * .2, 0.8), (-R * .05, R * .45, 0.65)))
     elif species == 'aloe': aloe(B, R, hp, zs, rng)
     elif species == 'cactus': barrel_cactus(B, R, hp, zs, rng)
+    elif species == 'euphorbia': euphorbia(B, R, hp, zs, rng)
     elif species == 'kalanchoe': kalanchoe(B, R * 1.1, hp, zs, rng)
     elif species == 'peperomia': peperomia(B, R * 1.1, hp, zs, rng)
     elif species == 'monstera': monstera(B, W * 0.5, hp, zs, rng)
@@ -1107,8 +1216,8 @@ def swap_floor_plant(src, tag, species, potkind, seed, pot_r=None, pot_h=None, a
     elif species == 'jade': jade(B, R * 1.3, hp, zs, rng)
     elif species == 'grass': grass(B, W * 0.5, hp, zs, rng)
     elif species == 'lantana': lantana(B, W * 0.5, hp, zs, rng)
-    o = B.emit(tag, solidify={'snake': 0.005, 'jade': 0.004, 'zz': 0.0025, 'echeveria': 0.004, 'aloe': 0.005}.get(species, 0.0)); remove_tree(r)
-    small = species in ('cactus', 'kalanchoe', 'peperomia', 'jade', 'echeveria', 'aloe')
+    o = B.emit(tag, solidify={'snake': 0.005, 'jade': 0.004, 'zz': 0.0025, 'echeveria': 0.004, 'aloe': 0.005, 'monstera': 0.0016, 'strelitzia': 0.0018, 'rubber': 0.0015}.get(species, 0.0)); remove_tree(r)
+    small = species in ('cactus', 'euphorbia', 'kalanchoe', 'peperomia', 'jade', 'echeveria', 'aloe')
     if small:                                    # little pots: never stretch tall-and-thin; allow 6 cm more footprint each side
         place(o, lo - Vector((0.06, 0.06, 0)), hi + Vector((0.06, 0.06, 0)), like, max_h=Hh * 1.2)
     else:
@@ -1235,6 +1344,48 @@ def settle(p, x, y, z_top, others, step=0.002):
         if any(tp.overlap(t) for t in trees): p.location = (x, y, z + step); return
         z -= step
 
+def pom_skin(src):
+    """matte-satin pomegranate skin: the scan's own texture graded from maroon to ochre blush, roughness 0.55"""
+    full = PFX + 'pomegranate skin graded'
+    m = bpy.data.materials.get(full)
+    if m: return m
+    base = src.material_slots[0].material; m = base.copy(); m.name = full; nt = m.node_tree; p = P_(m)
+    _set(p, 'Roughness', 0.55); _set(p, 'Coat Weight', 0.0)
+    if p.inputs['Base Color'].links:
+        srcs = p.inputs['Base Color'].links[0].from_socket
+        tc = nt.nodes.new('ShaderNodeTexCoord'); nz = nt.nodes.new('ShaderNodeTexNoise'); nz.inputs['Scale'].default_value = 18.0
+        nt.links.new(tc.outputs['Object'], nz.inputs['Vector'])
+        r = nt.nodes.new('ShaderNodeValToRGB'); e = r.color_ramp.elements
+        e[0].position = 0.4; e[0].color = (*col('#5e1018'), 1); e[1].position = 0.75; e[1].color = (*col('#b9772f'), 1)
+        nt.links.new(nz.outputs[0], r.inputs['Fac'])
+        mx = nt.nodes.new('ShaderNodeMix'); mx.data_type = 'RGBA'; mx.blend_type = 'MULTIPLY'; mx.inputs['Factor'].default_value = 0.55
+        nt.links.new(srcs, mx.inputs['A']); nt.links.new(r.outputs['Color'], mx.inputs['B'])
+        nt.links.new(mx.outputs['Result'], p.inputs['Base Color'])
+    return m
+
+def calyx(B, r0, h, rng):
+    """pomegranate crown: a short tube flaring into 6 pointed sepals (~1.5-2 cm)"""
+    mc = M('pomegranate calyx', '#6a2a1c', 0.6, var=('#8a4a2a', 20.0))
+    lathe(B, [(0, 0), (r0, 0), (r0 * .85, h * .55), (r0 * .95, h * .6), (0, h * .55)], mc, 18)
+    for k in range(6):
+        a = 2 * math.pi * k / 6 + rng.uniform(-.1, .1); d = Vector((math.cos(a) * .7, math.sin(a) * .7, 0.7)).normalized()
+        blade(B, Vector((r0 * .9 * math.cos(a), r0 * .9 * math.sin(a), h * .55)), d, Vector((-math.sin(a), math.cos(a), 0)), h * .55, r0 * .9, mc, 3, fold=.3, shape='lance')
+
+def half_pomegranate(B, R, rng):
+    """one split fruit: half shell, white pith walls, the cut face packed with translucent ruby arils"""
+    ms = M('pomegranate rind', '#7a1a1e', 0.55, var=('#b06a34', 10.0), bump=(60.0, 0.15)); mp = M('pomegranate pith', '#efe2c6', 0.7)
+    ma = M('pomegranate aril', '#a3121f', 0.15, Transmission_Weight=0.6, Subsurface_Weight=0.3)
+    prof = [(0, -R)] + [(R * math.sin(math.pi / 2 * k / 8), -R * math.cos(math.pi / 2 * k / 8)) for k in range(1, 9)] + [(R * .9, 0.0), (0, 0.0)]
+    lathe(B, prof, ms, 36)
+    lathe(B, [(R * .9, 0.0005), (R * .97, 0.0005), (R * .97, 0.002), (R * .9, 0.002)], mp, 36)
+    for k in range(5):
+        a = 2 * math.pi * k / 5; rbox(B, (0, -0.0015, 0), (R * .88, 0.0015, 0.003), mp)
+        B.bm.verts.ensure_lookup_table()
+        for v in B.bm.verts[-8:]: v.co = Matrix.Rotation(a, 3, 'Z') @ v.co
+    for i in range(70):
+        a = rng.uniform(0, 2 * math.pi); r = R * .85 * math.sqrt(rng.random())
+        ellipsoid(B, (r * math.cos(a), r * math.sin(a), 0.003), (0.0045, 0.0045, 0.0055), ma, 6, 4)
+
 def swap_dining_bowl():
     tag = 'Dining mango-wood bowl with pomegranates'
     if already(tag): return
@@ -1244,15 +1395,22 @@ def swap_dining_bowl():
     rng = random.Random(35); B = Builder(); R = 0.16; H = 0.075
     prof = [(0, 0), (R * .45, 0), (R * .5, .008), (R * .88, H * .55), (R, H), (R * .94, H), (R * .82, H * .55), (R * .4, H * .25), (0, H * .25)]
     lathe(B, chaikin(prof, 1), mat_mango(), 72)
-    o = B.emit(tag, bevel=0.0015); c = (lo + hi) / 2; remove_tree(r); link(o, like)
+    o = B.emit(tag, bevel=0.0015); c = (lo + hi) / 2 + Vector((0.0, -0.32, 0)); remove_tree(r); link(o, like)
     zt = support_z(c.x, c.y, 0.05, 0.05, lo.z); o.location = (c.x, c.y, zt + 0.001); LOG['created'].append(o.name); _tag_src(o)
+    LOG['moved'].append(f'{tag}: 32 cm off the table centre (towards the window end), not on the centreline')
     src = ph_objects('food_pomegranate_01')[0]
+    skin = pom_skin(src)
     placed = [o]
-    for i, (x, y, s_, rx) in enumerate(((-0.05, -0.03, 0.9, 0.3), (0.055, -0.03, 0.78, -0.5), (0.0, 0.06, 0.95, 0.9), (0.01, 0.0, 0.72, 2.0))):
-        p = bpy.data.objects.new(f'{PFX}Dining pomegranate {i + 1}', src.data); link(p, like)
-        p.rotation_euler = (rng.uniform(-.4, .4), rng.uniform(-.4, .4), rx); p.scale = (s_,) * 3
-        settle(p, c.x + x, c.y + y, zt + 0.25, placed); placed.append(p)
-        LOG['created'].append(p.name)
+    for i, (x, y, s_, rx) in enumerate(((-0.05, -0.03, 0.82, 0.3), (0.058, -0.028, 0.72, -0.5), (0.0, 0.062, 0.9, 0.9))):
+        p = bpy.data.objects.new(f'{PFX}Dining pomegranate {i + 1}', src.data.copy()); link(p, like)
+        for sl in p.material_slots: sl.link = 'OBJECT'; sl.material = skin
+        p.rotation_euler = (rng.uniform(-.25, .25), rng.uniform(-.25, .25), rx); p.scale = (s_,) * 3
+        settle(p, c.x + x, c.y + y, zt + 0.25, placed); placed.append(p); LOG['created'].append(p.name)
+        bpy.context.view_layer.update(); top = max((p.matrix_world @ Vector(cc)).z for cc in p.bound_box)
+        cB = Builder(); calyx(cB, 0.009 * s_ / 0.8, 0.022 * s_ / 0.8, rng); co = cB.emit(f'Dining pomegranate {i + 1} crown'); link(co, like)
+        co.location = (p.matrix_world.translation.x, p.matrix_world.translation.y, top - 0.006); LOG['created'].append(co.name)
+    hB = Builder(); half_pomegranate(hB, 0.046, rng); h = hB.emit('Dining pomegranate split'); link(h, like)
+    h.rotation_euler = (0.35, 0.1, 0.6); settle(h, c.x - 0.03, c.y + 0.0, zt + 0.3, placed); LOG['created'].append(h.name)
 
 def swap_dining_console_urli():
     tag = 'Dining brass candle stands'
@@ -1313,13 +1471,13 @@ def swap_foyer_mirror():
     # cusped (multifoil) arch opening: straight jambs, 5 lobes over the springing line
     xs, z_sp, z_bot, apex = 0.19, 0.55, 0.2, 0.79
     inner = [(-xs, z_bot), (-xs, z_sp)]
-    lobes = 5
+    lobes = 7
     for k in range(lobes):                                       # lobes along a pointed-arch path, each bulging inward
         t0, t1 = k / lobes, (k + 1) / lobes
         for j in range(1, 9):
             t = t0 + (t1 - t0) * j / 8; ang = math.pi * (1 - t)
             x = xs * math.cos(ang); z = z_sp + (apex - z_sp) * math.sin(ang) ** 0.85
-            bulge = 0.022 * math.sin(math.pi * j / 8)
+            bulge = 0.034 * math.sin(math.pi * j / 8)
             x -= bulge * math.cos(ang); z -= bulge * math.sin(ang)
             inner.append((x, z))
     inner += [(xs, z_sp), (xs, z_bot)]
@@ -1357,7 +1515,19 @@ def swap_foyer_mirror():
             a = 2 * math.pi * k / 8
             ellipsoid(B, (px + rr * .55 * math.cos(a), -T - .006, pz + rr * .55 * math.sin(a)), (rr * .38, .007, rr * .2), mt, 8, 5)
         ellipsoid(B, (px, -T - .009, pz), (rr * .3, .009, rr * .3), mb, 10, 6)
-    # chhajja: sloped projecting canopy on a dentil course, with a small brass kalash finial
+    # carved spandrel vine: small relief leaves following the arch outside the bead, 4-6 mm proud
+    for i in range(2, len(bead) - 2, 3):
+        x, z = bead[i]
+        if z < z_sp + .02: continue
+        nx_, nz_ = x * 1.12, z_bot + (z - z_bot) * 1.06
+        for sg in (-1, 1):
+            ellipsoid(B, (nx_ + sg * .01, -T - .005, nz_ + .006), (0.011, 0.005, 0.006), mt, 7, 4)
+    # stepped chhajja: three projecting steps, a row of hanging bud finials under the eave
+    for k, (pz, py) in enumerate(((zt + .03, .045), (zt + .045, .06), (zt + .06, .075))):
+        rbox(B, (-W / 2 - .02 - .012 * k, -T - py, pz - .015), (W / 2 + .02 + .012 * k, 0, pz), mt)
+    for k in range(9):
+        x = -W / 2 + .02 + k * (W - .04) / 8
+        lathe(B, chaikin([(0, zt - .004), (.006, zt - .004), (.009, zt - .016), (.005, zt - .028), (0, zt - .034)], 1), mt, 10, cx=x, cy=-T - .02)
     rbox(B, (-W / 2 - .02, -T - .03, zt), (W / 2 + .02, 0, zt + .025), mt)
     for k in range(13):
         x = -W / 2 + .02 + k * (W - .04) / 12; rbox(B, (x - .011, -T - .028, zt - .018), (x + .011, -T, zt), mt)
@@ -1365,9 +1535,14 @@ def swap_foyer_mirror():
     lathe(B, chaikin([(0, zt + .1), (.02, zt + .1), (.028, zt + .13), (.015, zt + .16), (.008, zt + .175), (0, zt + .19)], 1), mb, 20, cy=-0.035)
     # sill + two S-bracket corbels
     rbox(B, (-W / 2 - .015, -T - .035, zb - .035), (W / 2 + .015, 0, zb), mt)
-    for sx in (-1, 1):
-        extrude_profile(B, [(0, 0), (0, zb - .035), (-.07, zb - .035), (-.07, zb - .05), (-.04, .05), (-.025, .02), (-.012, 0)],
-                        sx * 0.22 - .022, sx * 0.22 + .022, mt)
+    for sx in (-1, 1):                                       # carved scroll corbels (S-curve ending in a volute)
+        prof = [(0, 0), (0, zb - .035), (-.075, zb - .035), (-.078, zb - .045)]
+        for k in range(9):
+            t = k / 8; prof.append((-.075 + .05 * t - .012 * math.sin(math.pi * t), zb - .045 - (zb - .06) * t * .9))
+        prof += [(-.02, .02), (-.03, .012), (-.026, .002), (-.012, 0)]
+        extrude_profile(B, prof, sx * 0.22 - .022, sx * 0.22 + .022, mt)
+        for sg in (-1, 1):
+            ellipsoid(B, (sx * 0.22 + sg * .023, -.026, .02), (0.004, 0.012, 0.012), mt, 8, 5)
     # mirror glass behind the opening, backing board
     gl = [(x * 1.04, z) for x, z in inner]
     vs = [B.v((x, -0.016, z)) for x, z in gl]; B.face(list(reversed(vs)), mg)
@@ -1415,13 +1590,13 @@ def swap_pouf(src, tag, kind, seed):
         tube(B, pts, 0.006, mi, 6)
         o = B.emit(tag)
     else:                                            # family fallback (only if the family package has not replaced #134): plain solid-teak bajot
-        mt = mat_teak(); top = 0.40; th = 0.045; legh = top - th
-        rbox(B, (-0.21, -0.21, legh), (0.21, 0.21, top), mt)
-        rbox(B, (-0.18, -0.18, legh - 0.06), (0.18, 0.18, legh), mt)                       # apron
+        mt = mat_teak_carved(); top = 0.2; th = 0.045; legh = top - th          # a true bajot: low, top thicker than the frame
+        rbox(B, (-0.23, -0.17, legh), (0.23, 0.17, top), mt)
+        rbox(B, (-0.2, -0.14, legh - 0.035), (0.2, 0.14, legh), mt)                       # apron
         for sx in (-1, 1):
             for sy in (-1, 1):
-                prof = [(0, 0), (0.02, 0), (0.024, 0.02), (0.017, 0.06), (0.022, 0.1), (0.016, 0.16), (0.02, legh - 0.03), (0.024, legh), (0, legh)]
-                lathe(B, chaikin(prof, 1), mt, 20, cx=sx * 0.165, cy=sy * 0.165)
+                prof = [(0, 0), (0.02, 0), (0.026, 0.02), (0.018, 0.05), (0.024, 0.08), (0.02, legh - 0.02), (0.024, legh), (0, legh)]
+                lathe(B, chaikin(prof, 1), mt, 20, cx=sx * 0.185, cy=sy * 0.125)
         o = B.emit(tag, bevel=0.0025)
     remove_tree(r); place(o, lo - Vector((0.03, 0.03, 0)), hi + Vector((0.03, 0.03, 0)), like)
 
@@ -1474,8 +1649,12 @@ def swap_walkin_basket():
 def retexture(obj_name, kind):
     o = bpy.data.objects.get(obj_name)
     if o is None or o.name.startswith(('v7', 'v8')): LOG['skipped'].append(obj_name + ' (missing)'); return
-    m = {'dabu indigo': lambda: tex_mat('dabu indigo', 'dabu_indigo', (2.0, 1.0)),
-         'ikat rust': lambda: tex_mat('ikat teal mustard', 'ikat_teal_mustard', (1.4, 1.4))}.get(kind, lambda: textile_mat(kind))()
+    solids = {'solid ochre': '#c98f2a', 'solid teal': '#1f6f6c', 'solid mustard': '#d4a12a'}   # one patterned hero per room (STYLE PRINTS)
+    if kind in solids:
+        m = M('linen ' + kind, solids[kind], 0.85, var=(solids[kind], 50.0), bump=(320.0, 0.35, 0.001), Sheen_Weight=0.4)
+    else:
+        m = {'dabu indigo': lambda: tex_mat('dabu indigo', 'dabu_indigo', (2.0, 1.0)),
+             'ikat rust': lambda: tex_mat('ikat teal mustard', 'ikat_teal_mustard', (1.4, 1.4))}.get(kind, lambda: textile_mat(kind))()
     for s in o.material_slots: s.material = m
     LOG['modified'].append(f'{obj_name}: material -> {m.name}')
 
@@ -1627,20 +1806,22 @@ def lantana_mound(B, rng, h=0.4, r=0.21, cols=('#e8742a', '#f2c84b')):
             ellipsoid(B, (c.x + ring * math.cos(a), c.y + ring * math.sin(a), c.z + (0.002 if ring < .01 else 0)), (0.004, 0.004, 0.0025),
                       mf1 if ring > .01 else mf2, 6, 3)
 
-def stones(B, rng, n=7):
-    ms = M('river stone', '#8d877c', 0.55, var=('#b2aa9a', 6.0), bump=(60.0, 0.25))
+def stones(B, rng, n=9):
+    """grey-brown river-washed stones of mixed size, partly sunk 1-2 cm into the bed, beside a low terracotta saucer"""
+    ms = M('river stone grey-brown', '#76695a', 0.6, var=('#9a8c78', 5.0), bump=(70.0, 0.3))
     for i in range(n):
-        a = rng.uniform(0, 2 * math.pi); r = rng.uniform(0, .18); s = rng.uniform(.035, .07)
-        ellipsoid(B, (r * math.cos(a), r * math.sin(a), s * .32), (s, s * rng.uniform(.6, .85), s * .38), ms, 14, 8)
+        a = rng.uniform(0, 2 * math.pi); r = rng.uniform(0, .2); s_ = rng.uniform(.03, .085)
+        ellipsoid(B, (r * math.cos(a), r * math.sin(a), s_ * .38 - rng.uniform(.01, .02)), (s_, s_ * rng.uniform(.6, .85), s_ * .4), ms, 16, 9)
     mt = M('saucer terracotta', '#a8603c', 0.85, var=('#c9b29a', 4.0), bump=(40.0, 0.25))
-    cx, cy = rng.uniform(.15, .22), rng.uniform(-.1, .1)
-    lathe(B, chaikin([(0, 0), (0.11, 0), (0.13, 0.025), (0.14, 0.03), (0.128, 0.03), (0.11, 0.008), (0, 0.008)], 1), mt, 40, cx=cx, cy=cy)
+    cx, cy = rng.uniform(.2, .26), rng.uniform(-.1, .1)
+    lathe(B, chaikin([(0, -0.008), (0.11, -0.008), (0.13, 0.02), (0.14, 0.025), (0.128, 0.025), (0.11, 0.004), (0, 0.004)], 1), mt, 40, cx=cx, cy=cy)
 
-# ---------------------------------------------------------------- ground drifts replacing the repeated fern_02 clumps
 def _root_pos(n):
     o = bpy.data.objects.get(n)
     return (o, o.matrix_world.translation.copy()) if o else (None, None)
 
+USED_VARIANTS = {}
+CLUMP_SCALE = {'periwinkle': 1.2, 'anthurium': 1.5, 'calathea': 1.7, 'sorrel': 2.2, 'iceplant': 1.0}
 def make_clump(kind, tag, cols, loc, rng):
     """one clump of a drift; returns the root object"""
     yaw = rng.uniform(0, 2 * math.pi)
@@ -1648,11 +1829,13 @@ def make_clump(kind, tag, cols, loc, rng):
         asset = {'periwinkle': 'periwinkle_plant', 'iceplant': 'crystalline_iceplant', 'sorrel': 'shrub_sorrel_01',
                  'anthurium': 'anthurium_botany_01', 'calathea': 'calathea_orbifolia_01'}[kind]
         var = ph_variants(asset, lod=1 if kind in ('periwinkle', 'iceplant') else None)
-        keys = sorted(var); pick = keys[rng.randrange(len(keys))]
+        keys = sorted(var); used = USED_VARIANTS.setdefault(kind, [])
+        free = [k for k in keys if k not in used] or keys                         # sample without replacement within the flat
+        pick = free[rng.randrange(len(free))]; used.append(pick)
         names = var[pick]
         if kind == 'sorrel':                                  # sorrel sprigs are tiny: three sprigs make one clump
             names = sum((var[keys[(keys.index(pick) + k) % len(keys)]] for k in range(3)), [])
-        root, parts, dims = ph_copy(asset, names, PFX + tag, cols, loc, yaw, 1.0)
+        root, parts, dims = ph_copy(asset, names, PFX + tag, cols, loc, yaw, CLUMP_SCALE.get(kind, 1.0) * rng.uniform(.8, 1.25))
         if kind == 'sorrel':                                  # spread the three sprigs into a small mat
             for k, o in enumerate(parts):
                 a = 2 * math.pi * k / max(len(parts), 1)
@@ -1665,42 +1848,54 @@ def make_clump(kind, tag, cols, loc, rng):
     elif kind == 'lantana pink': lantana_mound(B, rng, cols=('#d6497c', '#f2c84b'))
     elif kind == 'stones': stones(B, rng)
     o = B.emit(tag); o.location = loc; o.rotation_euler = (0, 0, yaw)
+    if kind != 'stones': k_ = rng.uniform(.8, 1.3); o.scale = (k_, k_, k_)
+    for c in (cols or [bpy.context.scene.collection]): c.objects.link(o)
+    LOG['created'].append(o.name); return o
+
+def mulch_bed(tag, cols, x0, y0, x1, y1, z):
+    """dark bark mulch over the bed under a drift so it reads tended, not patchy dirt"""
+    B = Builder(); mm = M('bark mulch', '#2a1d14', 0.95, var=('#4a3424', 45.0), bump=(140.0, 1.0, 0.004))
+    n0 = len(B.bm.verts); rbox(B, (x0, y0, z - 0.006), (x1, y1, z + 0.006), mm)
+    B.bm.verts.ensure_lookup_table(); rng = random.Random(int(abs(x0 * 100 + y0 * 10)))
+    for v in B.bm.verts[n0:]:                                         # soft, irregular outline
+        v.co.x += rng.uniform(-.03, .03); v.co.y += rng.uniform(-.03, .03)
+    o = B.emit(tag, bevel=0.01)
     for c in (cols or [bpy.context.scene.collection]): c.objects.link(o)
     LOG['created'].append(o.name); return o
 
 def ground_drifts():
-    """fern_02 x30 (11 deck + 19 W. balcony) -> 2 ferns kept + odd-numbered drifts of 8 different low plantings"""
+    """fern_02 x30 -> 2 kept (deck #176, W. balcony #204); the beds become continuous staggered bands of 5-7-plant drifts against the
+    parapets over dark mulch, 9 different plantings, each in one drift only (scanned variants sampled without replacement)"""
     if bpy.data.objects.get(PFX + 'W. Balcony drift periwinkle 1'): return
     rng = random.Random(2024)
-    plan = [  # (area, keep fern, delete, [(kind, anchor shrub ids, along-axis)])
-        ('Deck & Terrace Garden', 176, [177], [('anthurium', (172, 181), 'y'), ('calathea', (173, 182, 175), 'y'), ('sorrel', (174, 180, 179), 'x'),
-                                               ('stones', (178,), 'x')]),
-        ('West Balcony', 204, [], [('periwinkle', (207, 208, 209), 'y'), ('lantana orange', (210, 211, 196), 'y'), ('mondo', (197, 198, 199), 'y'),
-                                   ('rain lily', (200, 201, 202), 'y'), ('iceplant', (203, 205, 206), 'y'), ('lantana pink', (212, 213, 214), 'y')]),
-    ]
-    for area, keep, delete, drifts in plan:
-        for i in delete:
-            o, p = _root_pos(f'{area} – Shrub #{i}')
-            if o: remove_tree(o)
-        for kind, ids, axis in drifts:
-            objs = [_root_pos(f'{area} – Shrub #{i}') for i in ids]
-            objs = [(o, p) for o, p in objs if o]
-            if not objs: LOG['skipped'].append(f'drift {kind}: anchors missing'); continue
-            cols = cols_of(objs[0][0]); ctr = sum((p for o, p in objs), Vector()) / len(objs)
-            if area == 'West Balcony' and -5.4 < ctr.y < 4.75: ctr.x = -9.27          # the 0.42 m soil strip along the parapet
-            for o, p in objs: remove_tree(o)
-            n = 1 if kind == 'stones' else 3
-            for k in range(n):                            # a tight odd-numbered drift: one clump + two satellites
-                sp_ = 0.48 if kind.startswith('lantana') else 0.32
-                a_, c_ = [(0, 0), (sp_, 0.05), (-sp_ * 0.85, -0.06)][k]       # (along, across) offsets
-                pos = Vector((ctr.x + c_, ctr.y + a_, 0)) if axis == 'y' else Vector((ctr.x + a_, ctr.y + c_, 0))
-                pos.z = support_z(pos.x, pos.y, 0.05, 0.05, ctr.z)
-                make_clump(kind, f'{area.split(" ")[0] if area.startswith("Deck") else "W. Balcony"} drift {kind} {k + 1}', cols, pos, rng)
-            LOG['modified'].append(f'{area}: ferns {list(ids)} -> {n} x {kind} drift at ({ctr.x:.2f}, {ctr.y:.2f})')
-        LOG['modified'].append(f'{area}: fern #{keep} kept (fern_02 now 2 flat-wide)')
-    # the W. balcony stone group replaces nothing: it sits at the south end with the pot cluster
+    deck = [f'Deck & Terrace Garden – Shrub #{i}' for i in range(172, 183) if i != 176]
+    wbal = [f'West Balcony – Shrub #{i}' for i in range(196, 215) if i != 204]
+    dcols = cols_of(bpy.data.objects[deck[0]]) if bpy.data.objects.get(deck[0]) else None
+    wcols = cols_of(bpy.data.objects[wbal[0]]) if bpy.data.objects.get(wbal[0]) else None
+    for n in deck + wbal:
+        o = bpy.data.objects.get(n)
+        if o: remove_tree(o)
+    plan = [  # (area, kind, n, start(x,y), end(x,y), across jitter)
+        ('Deck', 'anthurium', 5, (5.95, -5.38), (7.3, -5.38), 0.08), ('Deck', 'calathea', 5, (9.05, -4.65), (9.05, -3.35), 0.07),
+        ('Deck', 'sorrel', 7, (3.25, -5.42), (4.6, -5.42), 0.06), ('Deck', 'stones', 1, (2.65, -5.42), (2.65, -5.42), 0.0),
+        ('W. Balcony', 'mondo', 5, (-9.27, -4.6), (-9.27, -3.75), 0.07), ('W. Balcony', 'rain lily', 5, (-9.27, -3.05), (-9.27, -2.0), 0.07),
+        ('W. Balcony', 'iceplant', 5, (-9.27, -1.75), (-9.27, -0.55), 0.06), ('W. Balcony', 'periwinkle', 5, (-9.27, -0.3), (-9.27, 0.95), 0.06),
+        ('W. Balcony', 'lantana orange', 5, (-9.27, 1.15), (-9.27, 2.95), 0.05), ('W. Balcony', 'lantana pink', 5, (-9.28, 5.05), (-9.28, 6.8), 0.06),
+        ('W. Balcony', 'stones', 1, (-9.3, -6.5), (-9.3, -6.5), 0.0)]
+    for area, kind, n, a, b, jit in plan:
+        cols = dcols if area == 'Deck' else wcols; A = Vector((a[0], a[1], 0)); Bv = Vector((b[0], b[1], 0))
+        along = (Bv - A).normalized() if (Bv - A).length > 1e-6 else Vector((0, 1, 0)); across = Vector((-along.y, along.x, 0))
+        if n > 1:
+            pad = 0.18 if kind != 'sorrel' else 0.12
+            mulch_bed(f'{area} mulch {kind}', cols, min(a[0], b[0]) - pad, min(a[1], b[1]) - pad, max(a[0], b[0]) + pad, max(a[1], b[1]) + pad,
+                      support_z(A.x, A.y, 0.02, 0.02, 0.0) + 0.002)
+        for k in range(n):
+            t = k / max(n - 1, 1); pos = A.lerp(Bv, t) + across * (jit * (1 if k % 2 else -1) * rng.uniform(.5, 1.0)) + along * rng.uniform(-.05, .05)
+            pos.z = support_z(pos.x, pos.y, 0.03, 0.03, 0.0) + (0.0 if kind == 'stones' else -0.004)
+            make_clump(kind, f'{area} drift {kind} {k + 1}', cols, pos, rng)
+        LOG['modified'].append(f'{area}: {n} x {kind} drift from {a} to {b}')
+    LOG['modified'].append('fern_02 kept only at Deck #176 and West Balcony #204 (2 flat-wide)')
 
-# ---------------------------------------------------------------- table lamps (white gourd lamp x4 -> dining pair kept)
 def shade_mat(name, base, kind=None):
     """lamp shade: glowing translucent fabric; kind 'pleat' (mustard silk) or 'block' (Sanganeri block print)"""
     full = PFX + 'shade ' + name
@@ -1744,23 +1939,53 @@ def lamp_body(B, kind):
         lathe(B, chaikin(prof, 1), mat_teak(), 48)
         lathe(B, [(0, 0.33), (0.03, 0.33), (0.03, 0.345), (0.012, 0.35), (0.012, 0.43), (0, 0.43)], mb, 24)
         z0, z1, r0, r1 = 0.39, 0.61, 0.17, 0.15
-        lathe(B, [(r0, z0), (r1, z1)], tex_mat('block print shade', 'block_print_rani', glow=True), 72, uv=True)
-        lathe(B, [(r1 - 0.002, z1), (r0 - 0.002, z0)], tex_mat('block print shade', 'block_print_rani', glow=True), 72, uv=True)
-        lathe(B, [(r0 + .001, z0 - .002), (r0 + .003, z0 - .002), (r0 + .003, z0 + .008), (r0 + .001, z0 + .008)], M('shade trim rani', '#c43c6e', 0.6), 64)
+        lathe(B, [(r0, z0), (r1, z1), (r1 - 0.002, z1), (r0 - 0.002, z0)], shade_mat('rani pink', '#c43c6e'), 72)   # living's print = V's ikat lumbars
+        for zz, rr in ((z0, r0), (z1, r1)):                    # leaf-green cotton trim top and bottom
+            lathe(B, [(rr + .001, zz - .004), (rr + .003, zz - .004), (rr + .003, zz + .006), (rr + .001, zz + .006)], M('shade trim leaf green', '#4f7a3c', 0.6), 72)
     lathe(B, [(0, 0.44), (0.012, 0.44), (0.016, 0.47), (0.012, 0.51), (0, 0.51)], existing('Lamp bulb', lambda: M('bulb', '#fff4e0', 0.2)), 16)
     return z0, z1
 
-def swap_lamp(src, tag, kind, light_name):
+def lamp_body2(B, kind):
+    """bedside lamps (each room its own silhouette): built on z=0, bulb at ~0.475"""
+    mb = mat_brass()
+    if kind == 'brass candlestick':                         # Bedroom 3: turned antique-brass candlestick column, mustard pleated shade
+        prof = [(0, 0), (0.07, 0), (0.07, 0.012), (0.055, 0.02), (0.03, 0.035), (0.022, 0.06), (0.032, 0.08), (0.016, 0.1), (0.014, 0.2),
+                (0.026, 0.22), (0.014, 0.24), (0.013, 0.33), (0.028, 0.345), (0.03, 0.36), (0.012, 0.37), (0.012, 0.43), (0, 0.43)]
+        lathe(B, chaikin(prof, 1), mb, 40)
+        z0, z1, r0, r1 = 0.37, 0.58, 0.17, 0.11
+        lathe(B, [(r0, z0), (r1, z1), (r1 - 0.002, z1), (r0 - 0.002, z0)], shade_mat('mustard pleat', '#d49a2a'), 96, ribs=48, rib_amp=0.035, rib_from=0)
+    elif kind == 'olive bottle':                             # Master: hand-thrown olive-glazed bottle (master palette olive / terracotta), sand linen drum
+        prof = [(0, 0), (0.06, 0), (0.07, 0.015), (0.095, 0.08), (0.1, 0.15), (0.085, 0.22), (0.045, 0.27), (0.03, 0.3), (0.034, 0.32), (0, 0.32)]
+        lathe(B, chaikin(prof, 2), reactive_glaze('#5f6b33', '#a9522e', 0.24, 0.32, 'olive bottle'), 64)
+        lathe(B, [(0, 0.32), (0.02, 0.32), (0.014, 0.35), (0.012, 0.43), (0, 0.43)], mb, 24)
+        z0, z1, r0, r1 = 0.38, 0.6, 0.165, 0.14
+        lathe(B, [(r0, z0), (r1, z1), (r1 - 0.002, z1), (r0 - 0.002, z0)], shade_mat('sand linen', '#dccaa4'), 72)
+    elif kind == 'stone column':                             # Bedroom 3 desk: limewashed stone column, brass stem, mustard drum (room repeats mustard)
+        prof = [(0, 0), (0.07, 0), (0.07, 0.03), (0.05, 0.04), (0.045, 0.28), (0.055, 0.3), (0.055, 0.32), (0, 0.32)]
+        lathe(B, prof, mat_stone(), 40)
+        lathe(B, [(0, 0.32), (0.015, 0.32), (0.012, 0.43), (0, 0.43)], mb, 20)
+        z0, z1, r0, r1 = 0.38, 0.58, 0.14, 0.14
+        lathe(B, [(r0, z0), (r1, z1), (r1 - 0.002, z1), (r0 - 0.002, z0)], shade_mat('mustard drum', '#d4a12a'), 72)
+    else:                                                    # Bedroom 2: hand-thrown ribbed ochre stoneware cylinder, natural linen drum
+        prof = [(0, 0), (0.075, 0), (0.08, 0.01), (0.085, 0.05), (0.085, 0.27), (0.075, 0.3), (0.03, 0.31), (0, 0.31)]
+        lathe(B, thrown_profile(chaikin(prof, 1), 0.012, 0.0025, 0.02, 0.28), reactive_glaze('#c98a2a', '#6b4a1e', 0.22, 0.31, 'ochre stoneware'), 64)
+        lathe(B, [(0, 0.31), (0.02, 0.31), (0.014, 0.34), (0.012, 0.43), (0, 0.43)], mb, 24)
+        z0, z1, r0, r1 = 0.38, 0.6, 0.16, 0.16
+        lathe(B, [(r0, z0), (r1, z1), (r1 - 0.002, z1), (r0 - 0.002, z0)], shade_mat('natural linen', '#e9dcc0'), 72)
+    lathe(B, [(0, 0.44), (0.012, 0.44), (0.016, 0.47), (0.012, 0.51), (0, 0.51)], existing('Lamp bulb', lambda: M('bulb', '#fff4e0', 0.2)), 16)
+    return z0, z1
+
+def swap_lamp(src, tag, kind, light_name, scale=1.0):
     if already(tag): return
     r = get_root(src)
     if r is None: return
     lo, hi = world_bb([r] + list(r.children_recursive)); like = cols_of(r)
-    B = Builder(); lamp_body(B, kind); o = B.emit(tag, bevel=0.0015)
-    c = (lo + hi) / 2; remove_tree(r); link(o, like)
+    B = Builder(); (lamp_body2 if kind in ('brass candlestick', 'ribbed ochre', 'olive bottle', 'stone column') else lamp_body)(B, kind); o = B.emit(tag, bevel=0.0015)
+    c = (lo + hi) / 2; remove_tree(r); link(o, like); o.scale = (scale,) * 3
     o.location = (c.x, c.y, support_z(c.x, c.y, 0.05, 0.05, lo.z) + 0.001); LOG['created'].append(o.name); _tag_src(o)
     L = bpy.data.objects.get(light_name)
     if L and L.type == 'LIGHT':                               # the room's lamp light moves into the new bulb
-        L.location = (c.x, c.y, o.location.z + 0.475); LOG['moved'].append(f'{light_name}: into the bulb of {o.name}')
+        L.location = (c.x, c.y, o.location.z + 0.475 * scale); LOG['moved'].append(f'{light_name}: into the bulb of {o.name}')
 
 def swap_ph_plant(src, tag, asset, target_h):
     """a whole scanned potted plant (Poly Haven, CC0) in the old footprint, scaled to target height"""
@@ -1787,56 +2012,129 @@ def style_family_table():
     for dx in (0.26, -0.26, 0.0):                            # brass pot a third along the table, on whichever side the top continues
         zt = support_z(c.x + dx, c.y + 0.12, 0.02, 0.02, c.z - 0.05)
         if abs(zt - c.z) < 0.03: break
-    root, parts, dims = ph_copy('brass_pot_01', ['brass_pot_01', 'brass_pot_01_lid'], PFX + 'Family Lounge brass lota pot', cols_of(b),
-                                Vector((c.x + dx, c.y + 0.12, zt + 0.001)), 0.6, 0.5)
-    b.location.x -= dx * 0.25
+    LB = Builder(); mb = mat_lota_brass()
+    for i, (cc, w, d_, t) in enumerate((('#a63c22', 0.26, 0.19, 0.03), ('#243a7a', 0.23, 0.17, 0.026))):
+        mc = M('book cloth ' + cc, cc, 0.7, var=(cc, 30.0), bump=(200.0, 0.3)); z0_ = 0.03 * i; a_ = 0.12 * (1 if i else -1)
+        n0 = len(LB.bm.verts); rbox(LB, (-w / 2, -d_ / 2, z0_), (w / 2, d_ / 2, z0_ + t), mc)
+        LB.bm.verts.ensure_lookup_table()
+        for v in LB.bm.verts[n0:]: v.co = Matrix.Rotation(a_, 3, 'Z') @ v.co
+    zl = 0.056
+    prof = [(0, zl), (0.03, zl), (0.045, zl + .012), (0.072, zl + .055), (0.075, zl + .075), (0.06, zl + .11), (0.032, zl + .128), (0.026, zl + .15),
+            (0.03, zl + .175), (0.04, zl + .185), (0.036, zl + .188), (0.024, zl + .175), (0.02, zl + .15), (0, zl + .14)]
+    lathe(LB, chaikin(prof, 2), mb, 64)
+    lo_ = LB.emit('Family Lounge brass lota on books', bevel=0.0015); link(lo_, cols_of(b))
+    lo_.location = (c.x + dx, c.y + 0.12, zt + 0.001); lo_.rotation_euler = (0, 0, 0.5); LOG['created'].append(lo_.name)
+    fr = Builder(); lathe(fr, [(0, 0), (0.06, 0), (0.06, 0.004), (0, 0.004)], mat_fired_clay(), 48); ring = fr.emit('Family Lounge bowl foot ring')
+    link(ring, cols_of(b)); ring.location = (b.location.x - dx * 0.25, b.location.y, b.location.z - 0.0005); LOG['created'].append(ring.name)
+    b.location.x -= dx * 0.25; ring.location.x = b.location.x
     LOG['modified'].append('Family Lounge glazed bowl: 34 cm, peacock glaze breaking to rust at the rim; paired with a brass lota pot')
+
+def swap_deck_table():
+    """the hammered-brass tray table on an X stand is 3x in the flat (2 living + deck): the deck one -> carved teak chowki, urli moved onto it"""
+    tag = 'Deck carved teak chowki'
+    if already(tag): return
+    r = get_root('Deck & Terrace Garden – Round table #157')
+    if r is None: return
+    lo, hi = world_bb([r] + list(r.children_recursive)); like = cols_of(r); c = (lo + hi) / 2
+    B = Builder(); mt = mat_teak_carved(); mb = mat_brass(); W = 0.62; Hh = 0.32; t = 0.05
+    rbox(B, (-W / 2, -W / 2, Hh - t), (W / 2, W / 2, Hh), mt)
+    rbox(B, (-W / 2 + .03, -W / 2 + .03, Hh - t - .07), (W / 2 - .03, W / 2 - .03, Hh - t), mt)              # carved apron
+    for sx in (-1, 1):
+        for k in range(7):
+            x = -W / 2 + .07 + k * (W - .14) / 6
+            ellipsoid(B, (x, sx * (W / 2 - .03 + .004), Hh - t - .035), (0.018, 0.006, 0.022), mt, 8, 5)        # apron rosette relief
+            ellipsoid(B, (sx * (W / 2 - .03 + .004), x, Hh - t - .035), (0.006, 0.018, 0.022), mt, 8, 5)
+    for sx in (-1, 1):
+        for sy in (-1, 1):
+            prof = [(0, 0), (.03, 0), (.034, .02), (.024, .05), (.03, .09), (.02, .14), (.026, Hh - t - .07), (0, Hh - t - .07)]
+            lathe(B, chaikin(prof, 1), mt, 20, cx=sx * (W / 2 - .06), cy=sy * (W / 2 - .06))
+            ellipsoid(B, (sx * (W / 2 - .005), sy * (W / 2 - .005), Hh - t / 2), (0.012, 0.012, 0.012), mb, 8, 5)  # brass corner bosses
+    o = B.emit(tag, bevel=0.002); remove_tree(r); link(o, like)
+    o.location = (c.x, c.y, support_z(c.x, c.y, 0.2, 0.2, lo.z) + 0.001); LOG['created'].append(o.name); _tag_src(o)
+    u = bpy.data.objects.get('Deck & Terrace Garden – Urli #158')
+    if u:
+        bpy.context.view_layer.update(); ulo, uhi = world_bb([u] + list(u.children_recursive))
+        u.location.z += (o.location.z + Hh + 0.001) - ulo.z; LOG['moved'].append('Deck & Terrace Garden – Urli #158: onto the teak chowki')
+
+def remove_cartoon_tree():
+    """West Balcony – Decor carries a low-poly lollipop tree (materials 'Wood trunk', 'leaf', 'leaf2'): delete those faces"""
+    o = bpy.data.objects.get('West Balcony – Decor')
+    if o is None or o.type != 'MESH' or o.get('v8_tree_removed'): return
+    names = [sl.material.name if sl.material else '' for sl in o.material_slots]
+    bad = {i for i, n in enumerate(names) if n in ('Wood trunk', 'leaf', 'leaf2')}
+    if not bad: return
+    me = o.data.copy(); o.data = me; bm = bmesh.new(); bm.from_mesh(me)
+    kill = [f for f in bm.faces if f.material_index in bad]
+    bmesh.ops.delete(bm, geom=kill, context='FACES'); bm.to_mesh(me); bm.free(); o['v8_tree_removed'] = 1
+    LOG['modified'].append(f'West Balcony – Decor: removed {len(kill)} faces of the cartoon lollipop tree (Wood trunk / leaf / leaf2)')
+
+def _safe(fn):
+    """this module runs in one chain with every package: a failing swap is logged and skipped, never fatal"""
+    try: fn()
+    except Exception as e:
+        import traceback; LOG['skipped'].append(f'ERROR {type(e).__name__}: {e}'); traceback.print_exc()
 
 def apply():
     for k in LOG: LOG[k].clear()
-    before = inventory()
-    swap_foyer_vase(); swap_foyer_mirror()
-    swap_floor_plant('Foyer – Plant #9', 'Foyer dracaena', 'dracaena', 'brass hammered', 9, pot_r=0.15, pot_h=0.30, adjust=(0.02, -0.16, -0.03, -0.16), grow=0.05)
-    swap_dining_bowl(); swap_dining_vase(); swap_dining_console_urli()
+    try: before = inventory()
+    except Exception: before = {}
+    _safe(lambda: swap_foyer_vase())
+    _safe(lambda: swap_foyer_mirror())
+    _safe(lambda: swap_floor_plant('Foyer – Plant #9', 'Foyer dracaena', 'dracaena', 'brass hammered', 9, pot_r=0.15, pot_h=0.30, adjust=(0.02, -0.16, -0.03, -0.16), grow=0.05))
+    _safe(lambda: swap_dining_bowl())
+    _safe(lambda: swap_dining_vase())
+    _safe(lambda: swap_dining_console_urli())
     r = get_root('Dining – Candle #37')                    # review: a lone unlit taper on the long table looks forgotten -> removed
     if r is not None: remove_tree(r); LOG['modified'].append('Dining – Candle #37: removed (lone unlit taper)')
-    retexture('Bedroom 2 – Bed #95 bolster', 'dabu indigo')
-    swap_floor_plant('Bedroom 3 – Plant #147', 'Bedroom 3 rubber plant', 'rubber', 'reactive #c99a22 #6b4a1e', 147, pot_r=0.14, pot_h=0.28, adjust=(-0.16, -0.04, -0.2, 0.04), grow=0.06)
-    retexture('Bedroom 3 – Bed #140 cushion 1', 'ikat rust'); retexture('Bedroom 3 – Bed #140 cushion 2', 'kantha ochre')
-    swap_floor_plant('Master Bedroom – Plant #122', 'Master snake plant', 'snake', 'reactive #b4532a #5e3a20', 122, adjust=(0.0, 0.24, 0.0, 0.06))
-    swap_floor_plant('Master Balcony – Plant #216', 'Master Balcony bougainvillea', 'bougainvillea', 'ph clay', 216, pot_r=0.15)
-    swap_walkin_basket()
-    swap_floor_plant('West Balcony – Plant #190', 'West Balcony bird of paradise', 'strelitzia', 'reactive #e0951c #6b3a1a', 190, pot_r=0.17, pot_h=0.32, at=(-9.27, 4.35, 0.27))
-    swap_floor_plant('West Balcony – Plant #192', 'West Balcony areca palm', 'areca', 'reactive #243a7a #b8862a', 192, pot_r=0.18, pot_h=0.34, at=(-9.15, -5.75, 0.3))
-    swap_floor_plant('West Balcony – Pot plant #194', 'West Balcony echeveria bowl', 'echeveria', 'celadon bowl', 194, at=(-9.27, -5.2, 0.17))
-    swap_floor_plant('West Balcony – Pot plant #195', 'West Balcony aloe bowl', 'aloe', 'glazed #e0951c', 195, at=(-9.27, -4.8, 0.17))
-    swap_floor_plant('West Balcony – Plant #191', 'West Balcony ZZ plant', 'zz', 'glazed #16707a', 191, pot_r=0.15, pot_h=0.3, at=(-9.27, 3.85, 0.2))
-    swap_floor_plant('West Balcony – Pot plant #193', 'West Balcony jade plant', 'jade', 'glazed #243a7a', 193, at=(-9.27, 3.42, 0.16))
-    swap_lamp('Family Lounge – Table lamp #128', 'Family Lounge rust stoneware lamp', 'rust stoneware', 'Lamp 27')
-    swap_lamp('Living – Table lamp #20', 'Living teak lamp with block-print shade', 'teak block print', 'Lamp 2')
-    ground_drifts()                               # round 2: fern_02 x30 -> 2 + drifts of 8 different low plantings
+    _safe(lambda: retexture('Bedroom 2 – Bed #95 bolster', 'solid ochre'))  # bed 2's one print is the botanical wallpaper
+    _safe(lambda: swap_floor_plant('Bedroom 3 – Plant #147', 'Bedroom 3 rubber plant', 'rubber', 'reactive #c99a22 #6b4a1e', 147, pot_r=0.14, pot_h=0.28, adjust=(-0.16, -0.04, -0.2, 0.04), grow=0.06))
+    _safe(lambda: retexture('Bedroom 3 – Bed #140 cushion 1', 'solid teal'))
+    _safe(lambda: retexture('Bedroom 3 – Bed #140 cushion 2', 'solid mustard'))  # paisley wall = the print
+    _safe(lambda: swap_floor_plant('Master Bedroom – Plant #122', 'Master snake plant', 'snake', 'reactive #b4532a #5e3a20', 122, adjust=(0.0, 0.24, 0.0, 0.06)))
+    _safe(lambda: swap_floor_plant('Master Balcony – Plant #216', 'Master Balcony bougainvillea', 'bougainvillea', 'ph clay', 216, pot_r=0.15))
+    _safe(lambda: swap_walkin_basket())
+    _safe(lambda: swap_floor_plant('West Balcony – Plant #190', 'West Balcony bird of paradise', 'strelitzia', 'reactive #e0951c #6b3a1a', 190, pot_r=0.17, pot_h=0.32, at=(-9.31, 4.3, 0.27)))
+    _safe(lambda: swap_floor_plant('West Balcony – Plant #192', 'West Balcony areca palm', 'areca', 'reactive #243a7a #b8862a', 192, pot_r=0.18, pot_h=0.34, at=(-9.15, -5.75, 0.3)))
+    _safe(lambda: swap_floor_plant('West Balcony – Pot plant #194', 'West Balcony echeveria bowl', 'echeveria', 'celadon bowl', 194, at=(-9.27, -5.2, 0.17)))
+    _safe(lambda: swap_floor_plant('West Balcony – Pot plant #195', 'West Balcony aloe bowl', 'aloe', 'glazed #e0951c', 195, at=(-9.27, -4.8, 0.17)))
+    _safe(lambda: swap_floor_plant('West Balcony – Plant #191', 'West Balcony ZZ plant', 'zz', 'glazed #16707a', 191, pot_r=0.15, pot_h=0.3, at=(-9.21, 3.88, 0.2)))
+    _safe(lambda: swap_floor_plant('West Balcony – Pot plant #193', 'West Balcony jade plant', 'jade', 'glazed #243a7a', 193, at=(-9.35, 3.52, 0.14)))
+    _safe(lambda: swap_lamp('Family Lounge – Table lamp #128', 'Family Lounge rust stoneware lamp', 'rust stoneware', 'Lamp 27'))
+    _safe(lambda: swap_lamp('Living – Table lamp #20', 'Living teak lamp with rani-pink shade', 'teak block print', 'Lamp 2'))
+    # round 3: one gourd silhouette only (the dining pair); each bedroom gets its own bedside form (pairs match within a room)
+    _safe(lambda: swap_lamp('Bedroom 3 – Nightstand #141 lamp', 'Bedroom 3 brass candlestick lamp N', 'brass candlestick', 'Lamp 29', 0.85))
+    _safe(lambda: swap_lamp('Bedroom 3 – Nightstand #142 lamp', 'Bedroom 3 brass candlestick lamp S', 'brass candlestick', 'Lamp 30', 0.85))
+    _safe(lambda: swap_lamp('Bedroom 2 – Nightstand #96 lamp', 'Bedroom 2 ribbed ochre lamp W', 'ribbed ochre', 'Lamp 19', 0.85))
+    _safe(lambda: swap_lamp('Bedroom 2 – Nightstand #97 lamp', 'Bedroom 2 ribbed ochre lamp E', 'ribbed ochre', 'Lamp 20', 0.85))
+    _safe(lambda: swap_lamp('Master Bedroom – Bedside lamp E', 'Master Bedroom olive bottle lamp E', 'olive bottle', 'Master Bedroom – Bedside lamp E light', 0.88))
+    _safe(lambda: swap_lamp('Master Bedroom – Bedside lamp W', 'Master Bedroom olive bottle lamp W', 'olive bottle', 'Master Bedroom – Bedside lamp W light', 0.88))
+    _safe(lambda: swap_lamp('Bedroom 3 – Table lamp #146', 'Bedroom 3 stone column desk lamp', 'stone column', 'Lamp 31', 0.9))
+    _safe(lambda: swap_deck_table())
+    _safe(lambda: remove_cartoon_tree())
+    _safe(lambda: ground_drifts())  #round 2: fern_02 x30 -> 2 + drifts of 8 different low plantings
     # coordinator request (settle-package review): urn plant at most 2x (deck #160 + bedroom 1 remain), pumpkin pouf only as the living pair
-    swap_floor_plant('Family Lounge – Plant #136', 'Family Lounge monstera', 'monstera', 'reactive #16707a #6b3a1e', 136, pot_r=0.18, pot_h=0.34, grow=0.1)
-    swap_floor_plant('Family Lounge – Plant #137', 'Family Lounge olive tree', 'olive', 'glazed #a63c22', 137, pot_r=0.15, pot_h=0.32)
+    _safe(lambda: swap_floor_plant('Family Lounge – Plant #136', 'Family Lounge monstera', 'monstera', 'reactive #16707a #6b3a1e', 136, pot_r=0.18, pot_h=0.34, grow=0.1))
+    _safe(lambda: swap_floor_plant('Family Lounge – Plant #137', 'Family Lounge olive tree', 'olive', 'glazed #a63c22', 137, pot_r=0.15, pot_h=0.32))
     # Living #22 sits wedged behind the corner side table + lamp + curtain: a replacement only reads as a pot peeking out, so the corner is
     # left clear instead (calm = uncluttered; decor count goes down by one)
     r = get_root('Living – Plant #22')
     if r is not None and not r.get('v8_decor_cleared'):
         remove_tree(r); LOG['modified'].append('Living – Plant #22: removed (cramped corner behind side table #19 / lamp / curtain)')
-    swap_floor_plant('Deck & Terrace Garden – Plant #161', 'Deck areca palm', 'areca', 'glazed #e0951c', 161, pot_r=0.19, pot_h=0.38)
-    swap_tabletop('Family Lounge – Urli #132', 'Family Lounge glazed bowl', 'glazed bowl', 132)
-    swap_tabletop('Living – Urli #17', 'Living books and brass bowl', 'books', 17)
-    style_family_table()
+    _safe(lambda: swap_floor_plant('Deck & Terrace Garden – Plant #161', 'Deck areca palm', 'areca', 'glazed #e0951c', 161, pot_r=0.19, pot_h=0.38))
+    _safe(lambda: swap_tabletop('Family Lounge – Urli #132', 'Family Lounge glazed bowl', 'glazed bowl', 132))
+    _safe(lambda: swap_tabletop('Living – Urli #17', 'Living books and brass bowl', 'books', 17))
+    _safe(lambda: style_family_table())
     # haworthia pot (potted_plant_04) was 10x: keep deck #166 + kitchen #57, vary the rest (deck hero colours saffron / indigo)
-    swap_floor_plant('Deck & Terrace Garden – Pot plant #167', 'Deck barrel cactus', 'cactus', 'glazed #243a7a', 167)
-    swap_floor_plant('Deck & Terrace Garden – Pot plant #168', 'Deck kalanchoe', 'kalanchoe', 'glazed #e0951c', 168)
-    swap_ph_plant('Deck & Terrace Garden – Pot plant #183', 'Deck syngonium (scanned)', 'potted_plant_02', 0.42)
-    swap_floor_plant('Deck & Terrace Garden – Pot plant #184', 'Deck jade plant', 'jade', 'glazed #243a7a', 184)
-    swap_floor_plant('Deck & Terrace Garden – Pot plant #185', 'Deck echeveria bowl', 'echeveria', 'glazed #e0951c', 185, at=(6.3, -3.93, 0.13))
-    swap_pouf('Family Lounge – Pouf #134', 'Family Lounge teak bajot stool', 'teak stool', 134)
-    swap_pouf('Deck & Terrace Garden – Pouf #159', 'Deck saffron floor cushion', 'kilim cushion', 159)
+    _safe(lambda: swap_floor_plant('Deck & Terrace Garden – Pot plant #167', 'Deck euphorbia trigona', 'euphorbia', 'reactive #243a7a #8a6a3a', 167))
+    _safe(lambda: swap_floor_plant('Deck & Terrace Garden – Pot plant #168', 'Deck kalanchoe', 'kalanchoe', 'glazed #e0951c', 168))
+    _safe(lambda: swap_ph_plant('Deck & Terrace Garden – Pot plant #183', 'Deck syngonium (scanned)', 'potted_plant_02', 0.42))
+    _safe(lambda: swap_floor_plant('Deck & Terrace Garden – Pot plant #184', 'Deck jade plant', 'jade', 'glazed #243a7a', 184))
+    _safe(lambda: swap_floor_plant('Deck & Terrace Garden – Pot plant #185', 'Deck echeveria bowl', 'echeveria', 'glazed #e0951c', 185, at=(6.3, -3.93, 0.13)))
+    _safe(lambda: swap_pouf('Family Lounge – Pouf #134', 'Family Lounge teak bajot stool', 'teak stool', 134))
+    _safe(lambda: swap_pouf('Deck & Terrace Garden – Pouf #159', 'Deck saffron floor cushion', 'kilim cushion', 159))
     bpy.context.view_layer.update()
-    after = inventory()
+    try: after = inventory()
+    except Exception: after = {}
     def table(g): return {(' / '.join(k[:1]) if len(k) == 1 else f'{k[0]} [{"; ".join(map(str, k[1:]))[:90]}]'): len(v) for k, v in g.items()}
     tb, ta = table(before), table(after)
     LOG['duplication'] = {k: {'before': tb.get(k, 0), 'after': ta.get(k, 0)} for k in sorted(set(tb) | set(ta), key=lambda k: -tb.get(k, 0))}
