@@ -23,7 +23,7 @@ def args():
     ap.add_argument('--res', default='1280x800'); ap.add_argument('--rooms', default=''); ap.add_argument('--list', action='store_true')
     ap.add_argument('--threads', type=int, default=0); ap.add_argument('--force', action='store_true')
     ap.add_argument('--build-log', default='~/w/out/integration/build_log.json')
-    ap.add_argument('--grade', default='auto', help="'auto' (daylight vs lamp probe) or a fixed WB in K")
+    ap.add_argument('--grade', default='auto', help="'auto' (neutral R-B test, coordinator 18:49), 'energy' (daylight vs lamp luminance), or a fixed WB in K")
     return ap.parse_args(sys.argv[sys.argv.index('--') + 1:] if '--' in sys.argv else sys.argv[1:])
 
 
@@ -105,6 +105,43 @@ def probe_wb(sc, tmp, room='', spp=8, res=(160, 100)):
 DIM_LUM = 0.12      # mean linear luminance below which a daylight view gets up to +0.5 EV
 
 
+def _neutral_rb(path):
+    """median R-B (8-bit) of the bright, low-saturation pixels of a display-referred image, + mean luma"""
+    from PIL import Image
+    a = np.asarray(Image.open(path).convert('RGB')).astype(np.float32).reshape(-1, 3)
+    mx = a.max(1); mn = a.min(1); sat = (mx - mn) / np.maximum(mx, 1); luma = a @ np.array([0.2126, 0.7152, 0.0722])
+    sel = (luma > np.percentile(luma, 60)) & (sat < 0.18)
+    if sel.sum() < 30: sel = luma > np.percentile(luma, 70)
+    return float(np.median(a[sel, 0] - a[sel, 2])), float(luma.mean())
+
+
+WARM_RB = 4.0       # neutrals count as warm when the median R-B of bright neutrals is >= this (8-bit)
+DIM_LUMA = 105.0    # mean display luma (0-255) under which a 5000 K view gets +0.25 EV (+0.5 under DIM_LUMA - 25)
+
+
+def probe_wb2(sc, tmp, room='', spp=16, res=(320, 200)):
+    """RENDER GRADE (coordinator 18:49, helper T's classify2 test): render one small denoised probe, grade it at 3500 K (3000 K for the
+    lamp-lit sage kitchens) and at 5000 K, and judge the median R-B of bright low-saturation pixels: neutrals still warm at the lamp
+    WB -> keep it; else 5000 K (+0.25 / +0.5 EV if dim). Daylit skylight share turns neutrals blue at 3500 K even when lamps carry more energy."""
+    r = sc.render; c = sc.cycles; vs = sc.view_settings
+    keep = (r.resolution_x, r.resolution_y, c.samples, r.filepath, vs.white_balance_temperature, vs.exposure)
+    r.resolution_x, r.resolution_y = res; c.samples = spp
+    try:
+        bpy.ops.render.render()
+        rr = bpy.data.images['Render Result']; out = {}
+        lamp_wb = 3000.0 if room in SAGE_ROOMS else 3500.0
+        for wb in (lamp_wb, 5000.0):
+            vs.white_balance_temperature = wb; pth = os.path.join(tmp, f'_probe_{int(wb)}.png')
+            rr.save_render(filepath=pth, scene=sc); out[wb] = _neutral_rb(pth)
+    finally:
+        r.resolution_x, r.resolution_y, c.samples, r.filepath, vs.white_balance_temperature, vs.exposure = keep
+    rb_l, luma_l = out[lamp_wb]; rb_d, luma_d = out[5000.0]
+    if rb_l >= WARM_RB: wb, ev = lamp_wb, 0.0
+    else:
+        wb = 5000.0; ev = 0.5 if luma_d < DIM_LUMA - 25 else 0.25 if luma_d < DIM_LUMA else 0.0
+    return dict(wb=wb, ev=ev, test='neutral R-B', rb_at_lamp_wb=round(rb_l, 1), lamp_wb=lamp_wb, rb_at_5000=round(rb_d, 1), luma_5000=round(luma_d, 1))
+
+
 def watchlist(build_log):
     """materials whose colour the integration changed (global retunes), with their target albedo"""
     W = {}
@@ -174,7 +211,9 @@ def main():
         cam.location = p; cam.rotation_euler = Euler((math.pi / 2, 0, yaw - math.pi / 2))
         if os.path.exists(os.path.join(a.out, '%02d_%s.jpg' % (i, name.lower().replace(' & ', '_').replace(' / ', '_').replace("'", '').replace(' ', '_')))) and not a.force:
             print(f'[render] {name}: exists, skipped', flush=True); continue
-        g = probe_wb(sc, tempfile.gettempdir(), room=name) if a.grade == 'auto' else dict(wb=float(a.grade), ev=0.0)
+        if a.grade == 'auto': g = probe_wb2(sc, tempfile.gettempdir(), room=name)
+        elif a.grade == 'energy': g = probe_wb(sc, tempfile.gettempdir(), room=name)
+        else: g = dict(wb=float(a.grade), ev=0.0)
         sc.view_settings.white_balance_temperature = g['wb']; sc.view_settings.exposure = ev0 + g['ev']
         fn = '%02d_%s.jpg' % (i, name.lower().replace(' & ', '_').replace(' / ', '_').replace("'", '').replace(' ', '_'))
         sc.render.filepath = os.path.join(a.out, fn); t = time.time()
