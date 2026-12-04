@@ -62,6 +62,25 @@ def _lin(h):
     return tuple(((v + 0.055) / 1.055) ** 2.4 if v > 0.04045 else v / 12.92 for v in c) + (1.0,)
 
 
+def _ob(name):
+    """v8_wallfix (runs first in the shipped chain) rebuilds changed openings as 'v8_wallfix <name>'"""
+    return bpy.data.objects.get(name) or bpy.data.objects.get('v8_wallfix ' + name)
+
+
+POWDER_DOOR = 'Door Powder Room – Dining'
+
+
+def _door_geometry():
+    """read the powder-room door opening from its lining (v5 or v8_wallfix rebuild: head 2.10 -> 2.40); falls back to the v5 numbers"""
+    global DOOR_Y0, DOOR_Y1, DOOR_H, LIN_IN_S, LIN_IN_N, LIN_HEAD
+    lin = _ob(POWDER_DOOR + ' lining')
+    if not lin: return
+    lo, hi = _bounds([lin])
+    DOOR_Y0, DOOR_Y1, DOOR_H = round(lo.y, 3), round(hi.y, 3), round(hi.z, 3)
+    LIN_IN_S, LIN_IN_N, LIN_HEAD = DOOR_Y0 + 0.021, DOOR_Y1 - 0.023, DOOR_H - 0.040
+    REPORT['notes'].append(f'powder-room door from {lin.name}: y {DOOR_Y0}..{DOOR_Y1}, head {DOOR_H}')
+
+
 def _bounds(objs):
     lo = Vector((1e9, 1e9, 1e9)); hi = -lo
     for o in objs:
@@ -459,8 +478,19 @@ def _architrave(yn, m_teak):
     yn1 = min(LIN_IN_N + ARCH_REVEAL + ARCH_W, yn); north = yn1 - (LIN_IN_N + ARCH_REVEAL) >= 0.012
     made.append(_bevel_box(PFX + 'door architrave head', XF, XF + ARCH_T, ys1, yn1 if north else yn, zh0, zh1, m_teak, off=0.0025))
     if north:
-        made.append(_bevel_box(PFX + 'door architrave north', XF, XF + ARCH_T, LIN_IN_N + ARCH_REVEAL, yn1, PB_H, zh0, m_teak, off=0.002))
-        made.append(_bevel_box(PFX + 'door plinth block north', XF, XF + PB_T, LIN_IN_N + ARCH_REVEAL, yn1, 0.0, PB_H, m_teak, off=0.002))
+        # another package's skirting may already run into this corner (v7 'Kitchen arch – teak skirting W'): then the slim north jamb
+        # stands on that skirting instead of on a plinth block of its own
+        y_a, y_b = LIN_IN_N + ARCH_REVEAL, yn1; zb = PB_H; plinth = True
+        for o in bpy.data.objects:
+            if o.type != 'MESH' or o.name.startswith(PFX) or 'skirting' not in o.name.lower(): continue
+            lo, hi = _bounds([o])
+            if lo.x < XF + PB_T and hi.x > XF - 0.001 and lo.y < y_b + 0.03 and hi.y > y_a - 0.001 and lo.z < 0.05:
+                plinth = False; zb = min(zb, hi.z) if not plinth else zb; zb = hi.z
+                REPORT['notes'].append(f'north door jamb stands on {o.name} (top z {hi.z:.3f}); no north plinth block')
+                break
+        made.append(_bevel_box(PFX + 'door architrave north', XF, XF + ARCH_T, y_a, y_b, zb, zh0, m_teak, off=0.002))
+        if plinth:
+            made.append(_bevel_box(PFX + 'door plinth block north', XF, XF + PB_T, y_a, y_b, 0.0, PB_H, m_teak, off=0.002))
     return made, ys0 - PB_X, (yn1 if north else None)
 
 
@@ -490,7 +520,7 @@ def _skirt_run(name, a, b, n, end_a, end_b, m):
 def _skirting(y0, pb_s, pb_n, m_teak):
     """100 x 18 old-teak skirting on the dining side: west wall (+ return round the passage-arch pier) and the kitchen-arch wall piers
     (+ returns on the arch jambs). A run is skipped where a 'v8_skirting' object (skirting package) already covers it."""
-    others = [o for o in bpy.data.objects if o.name.startswith('v8_skirting') and o.type == 'MESH']
+    others = [o for o in bpy.data.objects if o.type == 'MESH' and not o.name.startswith(PFX) and 'skirting' in o.name.lower()]   # any package's skirting (v8_skirting, v7 kitchen arch, ...)
     runs = []
     pa = bpy.data.objects.get('Passage arch wall'); ka = bpy.data.objects.get('Kitchen arch wall')
     if pa:
@@ -863,12 +893,13 @@ def _powder_bulbs():
 # ------------------------------------------------------------------------------------------------ 7. powder-room door leaf
 def _door_ajar(open_deg=30.0):
     """the powder-room leaf (teak, antique-brass lever) stood 90 deg open against the powder-room wall: set it ~30 deg ajar"""
-    door = 'Door Powder Room – Dining'; leaf = bpy.data.objects.get(f'{door} leaf')
+    door = POWDER_DOOR; leaf = _ob(f'{door} leaf')
+    root = _ob(door); pref = root.name if root else door
     if not leaf: return
     bpy.context.view_layer.update()
-    hg = bpy.data.objects.get(f'{door} hinge 1'); hp = (hg or leaf).matrix_world.translation.copy(); hp.z = 0
+    hg = _ob(f'{door} hinge 1'); hp = (hg or leaf).matrix_world.translation.copy(); hp.z = 0
     ll, lh = _bounds([leaf]); far = Vector(((ll.x + lh.x) / 2, (ll.y + lh.y) / 2, 0)) - hp
-    lin = bpy.data.objects.get(f'{door} lining'); li_l, li_h = _bounds([lin]) if lin else (None, None)
+    lin = _ob(f'{door} lining'); li_l, li_h = _bounds([lin]) if lin else (None, None)
     cur = math.atan2(far.y, far.x)
     closed = math.atan2(1.0, 0.0) if (li_h and (li_l.y + li_h.y) / 2 > hp.y) else math.atan2(-1.0, 0.0)
     # the leaf opens into the powder room (-x side): target = closed direction rotated towards -x by open_deg
@@ -877,7 +908,7 @@ def _door_ajar(open_deg=30.0):
     R = Matrix.Translation(hp) @ Matrix.Rotation(ang, 4, 'Z') @ Matrix.Translation(-hp)
     moved = []
     for o in bpy.data.objects:
-        if o.name.startswith(door) and o.parent and o.parent.name == door and any(k in o.name for k in ('leaf', 'handle')):
+        if o.name.startswith(pref) and o.parent and o.parent.name == pref and any(k in o.name for k in ('leaf', 'handle')):
             o.matrix_world = R @ o.matrix_world; moved.append(o.name)
     REPORT['moved'].append(f'{door}: leaf + handle rotated {math.degrees(ang):+.1f} deg about the hinge -> {open_deg:.0f} deg ajar ({", ".join(moved)})')
 
@@ -954,6 +985,8 @@ def _apply(log=print, door_ajar=True):
     sc = bpy.context.scene
     if sc.get('v8_diningwall_applied'): log('v8_diningwall: already applied'); return REPORT
     bpy.context.view_layer.update()
+    try: _door_geometry()
+    except Exception as e: REPORT.setdefault('errors', []).append(f'door geometry: {e}')
     pa = bpy.data.objects.get('Passage arch wall'); ka = bpy.data.objects.get('Kitchen arch wall')
     y0 = _bounds([pa])[1].y if pa else -0.283                     # v7: the passage-arch pier's north end; v5: the old post (kept: v5's sconce is on it)
     yn = _bounds([ka])[0].y if ka else DY1 - 0.003               # v7: the kitchen-arch wall's dining face; v5: room edge (4.017)
