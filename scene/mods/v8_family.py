@@ -483,7 +483,7 @@ def lamp(name, H, R=None):
         a = TAU * i / 5 + 0.3; ca, sa = math.cos(a), math.sin(a)
         b.lathe([(0, -0.010), (0.008, -0.006), (0.010, 0.0), (0.006, 0.004), (0, 0.005)], br, seg=10, M=_T(ca * rr, sa * rr, zr))
         wick_top = (ca * (rr + 0.006), sa * (rr + 0.006), zr + 0.010)
-        f.tube([(ca * (rr - 0.004), sa * (rr - 0.004), zr + 0.002), wick_top], 0.0018, decor._m_plain('Decor cotton wick', '#e9e1cf', 0.9), seg=6)
+        f.tube([(ca * (rr - 0.004), sa * (rr - 0.004), zr + 0.002), wick_top], 0.0018, decor._m_plain(PFX + 'charred wick', '#3e3026', 0.9), seg=6)
         import random as _rnd; _fr = _rnd.Random(int(H * 1000) + i); bulbs.append(decor._flame(f, wick_top, h=0.038 * _fr.uniform(0.9, 1.1), rng=_fr))     # 1.3x, +-10 % size, random lean
     fo = f.obj(name + ' flames', angle=60)
     for i, sl in enumerate(fo.material_slots):
@@ -496,10 +496,11 @@ def m_oil_flame():
     if m: return m
     m = bpy.data.materials.new(PFX + 'oil flame'); m.use_nodes = True; nt = m.node_tree; nt.nodes.remove(P(m)); out = next(n for n in nt.nodes if n.type == 'OUTPUT_MATERIAL')
     v = decor._sep(nt, decor._uvw(nt, 'UV'), 'Y')
-    c = _ramp(nt, v, [(0.0, (0.15, 0.20, 0.9)), (0.08, (1.0, 0.43, 0.10)), (0.35, col('#ffb060')), (0.7, col('#ff7a30')), (1.0, (0.9, 0.12, 0.02))])
+    c = _ramp(nt, v, [(0.0, (0.15, 0.20, 0.9)), (0.08, (1.0, 0.24, 0.03)), (0.35, (1.0, 0.30, 0.045)), (0.7, (1.0, 0.14, 0.015)), (1.0, (0.8, 0.07, 0.01))])     # ~1600-1900 K emission: reads amber #ffb060 / #ff7a30 after the 3250-3500 K camera grade
     lp = _N(nt, 'LightPath'); k = _math(nt, 'MAXIMUM', lp.outputs['Is Camera Ray'], _math(nt, 'MULTIPLY', lp.outputs['Is Glossy Ray'], 0.3))
     body = _ramp(nt, v, [(0.0, 0.3), (0.2, 1.0), (0.65, 0.8), (1.0, 0.25)]); e = _N(nt, 'Emission'); nt.links.new(c, e.inputs['Color'])
-    nt.links.new(_math(nt, 'MULTIPLY', _math(nt, 'MULTIPLY', k, body), 0.30), e.inputs['Strength'])     # camera-ray strength low enough that the core stays amber; nt.links.new(e.outputs[0], out.inputs['Surface'])
+    nt.links.new(_math(nt, 'MULTIPLY', _math(nt, 'MULTIPLY', k, body), 0.35), e.inputs['Strength'])     # camera-ray strength low enough that the core stays amber
+    nt.links.new(e.outputs[0], out.inputs['Surface'])
     try: m.cycles.emission_sampling = 'NONE'
     except Exception: pass
     return m
@@ -653,7 +654,7 @@ def tv_wall(log):
     # one tall lamp and a smaller companion, 30-40 cm in from the right end; both stay below the screen (bottom z %.2f)
     for nm, H, dx in (('lamp tall', min(0.34, lo.z - top_z - 0.02), 0.52), ('lamp small', 0.25, 0.37)):
         l = lamp(PFX + 'Kuthuvilakku ' + nm, H); l.location = (x_end - dx, BRICK_Y + 0.024 + 0.20 + (0.03 if dx < 0.45 else 0.0), top_z)
-        g = decor.add_glow(l, power=1.2, color=(1.0, 0.50, 0.14), radius=0.005)     # ~1900 K oil-flame point light; g.name = PFX + 'Kuthuvilakku ' + nm + ' glow'
+        g = decor.add_glow(l, power=1.2, color=(1.0, 0.50, 0.14), radius=0.005); g.name = PFX + 'Kuthuvilakku ' + nm + ' glow'     # ~1900 K oil-flame point light
         _created(l); [REPORT['created'].append(o.name) for o in _family(l)[1:]]
     wall_x0 = -3.30; lx = (wall_x0 + tvx0) / 2
     sh = bracket_shelf(PFX + 'Chettinad bracket shelf', lx, 1.30); _created(sh); [REPORT['created'].append(o.name) for o in _family(sh)[1:]]
@@ -833,7 +834,7 @@ def swaps(log):
     p = _find(RP + 'Plant #137')
     if p:
         _delete(_family(p)[::-1])
-        sp = snake_plant(PFX + 'Snake plant'); sp.location = (-2.96, -4.88, 0.0)     # 150 mm out of the brick/plaster corner: the skirting mitre shows; _created(sp); [REPORT['created'].append(o.name) for o in _family(sp)[1:]]
+        sp = snake_plant(PFX + 'Snake plant'); sp.location = (-2.96, -4.88, 0.0); _created(sp); [REPORT['created'].append(o.name) for o in _family(sp)[1:]]     # 150 mm out of the brick/plaster corner: the skirting mitre shows
     tl = _find(RP + 'Table lamp #128')
     if tl:
         loc = tl.matrix_world.translation.copy(); _delete(_family(tl)[::-1])
