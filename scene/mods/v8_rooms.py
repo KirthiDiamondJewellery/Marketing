@@ -1403,7 +1403,7 @@ def _aged_pot(pot):
         nz = N('ShaderNodeTexNoise'); nz.inputs['Scale'].default_value = 9.0; nz.inputs['Detail'].default_value = 6.0; L(tc.outputs['Object'], nz.inputs['Vector'])
         sep = N('ShaderNodeSeparateXYZ'); L(tc.outputs['Object'], sep.inputs[0])
         ad = N('ShaderNodeMath'); ad.operation = 'ADD'; L(nz.outputs['Fac'], ad.inputs[0]); L(sep.outputs['Z'], ad.inputs[1])
-        rp = N('ShaderNodeMapRange'); rp.inputs['From Min'].default_value = 0.78; rp.inputs['From Max'].default_value = 0.95; L(ad.outputs[0], rp.inputs['Value'])
+        rp = N('ShaderNodeMapRange'); rp.inputs['From Min'].default_value = 0.92; rp.inputs['From Max'].default_value = 1.08; rp.inputs['To Max'].default_value = 0.35; L(ad.outputs[0], rp.inputs['Value'])
         bl = N('ShaderNodeMix'); bl.data_type = 'RGBA'; L(rp.outputs['Result'], bl.inputs[0]); L(mx.outputs['Result'], bl.inputs['A'])
         bl.inputs['B'].default_value = (*_lin('#d9d2c3'), 1); L(bl.outputs['Result'], pr.inputs['Base Color'])
         pr.inputs['Roughness'].default_value = 0.92; pr.inputs['Specular IOR Level'].default_value = 0.25
@@ -1414,10 +1414,6 @@ def _aged_pot(pot):
             names = [s.material.name.lower() if s.material else '' for s in q.material_slots]
             for i, s in enumerate(q.material_slots):
                 if 'soil' not in names[i] and 'earth' not in names[i] and 'mulch' not in names[i]: s.material = m
-    # rim chip: a small dark notch box on the rim
-    lo, hi = fb(pot); c = (lo + hi) / 2; r = (hi.x - lo.x) / 2
-    ch = _box(P + pot.name + ' rim chip', (c.x + r * 0.62, c.y - r * 0.80, hi.z - 0.018), (c.x + r * 0.62 + 0.03, c.y - r * 0.80 + 0.014, hi.z + 0.001), bpy.data.materials.get(P + 'aged terracotta'))
-    ch.parent = pot; ch.matrix_parent_inverse = pot.matrix_world.inverted()
 
 
 def r5_fixes():
