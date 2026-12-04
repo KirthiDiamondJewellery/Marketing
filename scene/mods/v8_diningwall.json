@@ -1,6 +1,6 @@
 {
  "package": "v8_diningwall",
- "round": "8.1",
+ "round": "8.2",
  "option": "B (client choice): teal limewash + reeded teak pilasters, run to the family-lounge brick TV wall",
  "render_grade": {
   "lamps": "2700 K blackbody (preview)",
@@ -17,9 +17,10 @@
    "brick_return": "potted_plant_01_*.009 (family), Family Lounge – Armchair #133 + its v8_cane panel (they stand in front of the return)"
   },
   "note": "all 13 views at 3500 K (teal-wall rule); every non-sun light 2700 K blackbody incl. the new dining fill",
-  "sun_rotation_x_deg": "68 (preview; was 78): lands on the floor instead of a hard cyan patch on the teal under the vitrine"
+  "sun_rotation_x_deg": "68 (preview; was 78): lands on the floor instead of a hard cyan patch on the teal under the vitrine",
+  "spp": 28
  },
- "teal_albedo": "#176680 (h195; base2 #186781), value-only cloud +-8 % / arcs +-4 % / chalk value-only. #196f74 (h183, r7) and #186b78 (h188, r8 test) both rendered jade h169-172 under the 3500 K grade + 2700 K lamps; h195 lands the lit dining field at h176-177 (low-res test)",
+ "teal_albedo": "#186b78 (h188, true peacock, no pre-compensation; base2 #196c79), value-only cloud +-8 % / arcs +-4 % / chalk value-only; renders h169-172 under the 3500 K grade + 2700 K lamps",
  "run": [
   "start: kitchen-arch inside corner (-3.444, 3.948), over the powder-room door head (z 2.10..2.633) and down to the floor beside it",
   "dining west wall x -3.444: y 3.948 -> -0.283 (door y 3.199..3.943 framed by its architrave)",
@@ -71,7 +72,7 @@
   "MATERIAL OVERRIDE (object-linked, keep): dining pendant bulbs -> 2700 K blackbody 2.2, cone linings -> warm opal: Dining – Pendant lamp #38 bulb, Dining – Pendant lamp #38 cone, Dining – Pendant lamp #39 bulb, Dining – Pendant lamp #39 cone, Dining – Pendant lamp #40 bulb, Dining – Pendant lamp #40 cone",
   "MATERIAL OVERRIDE (object-linked, keep): Dining – Candle #37 candle, Dining – Table lamp #43 base, Dining – Table lamp #44 base, Dining – Vase #36 vase -> burnt-orange glaze / teal glass",
   "MATERIAL OVERRIDE (object-linked, keep): Dining – Table lamp #43 shade, Dining – Table lamp #44 shade -> warm linen #efe4cf, translucent",
-  "sideboard lamps: v8_diningwall lamp diffuser 43, Lamp 7 x0.27 2700 K r 6.5 cm, v8_diningwall lamp diffuser 44, Lamp 8 x0.27 2700 K r 6.5 cm",
+  "sideboard lamps: v8_diningwall lamp diffuser 43, Lamp 7 x0.18 2700 K r 6.5 cm, v8_diningwall lamp diffuser 44, Lamp 8 x0.18 2700 K r 6.5 cm",
   "MATERIAL OVERRIDE (object-linked, keep): pendant cones -> translucent linen + opal diffuser discs: Dining – Pendant lamp #38 cone, Dining – Pendant lamp #39 cone, Dining – Pendant lamp #40 cone",
   "Baths filament: emission -> blackbody 2700 K (feeds Emission Color), strength 25 -> 1.2",
   "Powder Room – glass pendant 0 lamp: 2700 K, 2.5 W",
@@ -96,7 +97,7 @@
   "dining pendants raised 15 cm (shade, bulb, light; rods shortened to the canopy): Lamp 4, Dining – Pendant lamp #38, Lamp 5, Dining – Pendant lamp #39, Lamp 6, Dining – Pendant lamp #40"
  ],
  "created": [
-  "material v8_diningwall old teak (ONE old teak for mandir, pilasters, vitrine carcass, architrave, skirting: copy of 'Door teak', hue +0.035 (+12.6 deg out of red toward #7a4e30), sat x1.10, value x1.12, specular x0.6, coat x0.4)",
+  "material v8_diningwall old teak (ONE old teak for mandir, pilasters, vitrine carcass, architrave, skirting: copy of 'Door teak' at the shared old-teak albedo #7a4e2c (hue -0.001, sat x1.01, value x0.97), specular x0.6, coat x0.4)",
   "v8_diningwall wall finish",
   "v8_diningwall pilaster north plinth",
   "v8_diningwall pilaster north board",
@@ -196,7 +197,8 @@
   "r6: one 'Peacock teal limewash' #196f74 on the whole run (hue spread 164-166 deg); carved old-teak mandir rebuilt (wall-plate teak) with 154 mm clear each side; vitrine valance + glass IOR 1.5 / rough 0.03; linen shades #efe4cf; pendants +15 cm, lighter antique brass; family skirting to the brick; v8_wallfix-safe door lookup; defensive apply",
   "r7: limewash varies value only; sideboard group +0.20 m; mandir 165 mm clear of the pilaster shaft, 329 mm from the sideboard, terracotta back #a8482a; one old-teak tone 0.72 ('Door teak' veneer) on mandir / vitrine / pilasters; pendants -> translucent linen cones + opal diffusers, brass #9a7a48-#b08d57; table lamps 2700 K x0.6 with linen diffuser tops",
   "r8: (1) sideboard lamps x0.27 of r6 power, 2700 K, 6.5 cm radius; shade transmission/subsurface 0.07; diffuser disc inside the shade 35 mm below its top. (2) ONE 'v8_diningwall old teak' (copy of 'Door teak', hue +0.035, sat x1.10, val x1.12, spec x0.6, coat x0.4; tone 0.82) on mandir, pilasters, vitrine carcass, architrave, skirting; shared 'Door teak' untouched. (3) teal albedo #196f74 -> #176680 (h195; h188 tested at h169-172), ramps verified value-only; 2700 K 60 W soft area fill high in the dining bay aimed at the west wall (camera/glossy invisible). (4) preview sun 10 deg higher, 4 deg disc: no daylight patch on the teal. (5) brick_return reframed 1.2 m eye / ~38 deg / 26 mm. (6) shikhara tiers 0.40/0.33/0.26/0.19, lintel/capital inside the 0.42 m footprint; arch_junction 15 deg squarer. (7) pendant cones on own translucent linen with weave bump; antique-brass rim and collar galleries. glass roughness 0.06.",
-  "r8.1: 'v8_diningwall old teak' re-authored to the shared old-teak albedo #7a4e2c (W build-8 rehearsal measured r8 at #83621b): HueSat hue 0.535->0.499, sat 1.10->1.01, value 1.12->0.97 on the 'Door teak' copy; specular x0.6 / coat x0.4 kept (no teal mirror). Previews re-rendered from one build at 40 spp."
+  "r8.1: 'v8_diningwall old teak' re-authored to the shared old-teak albedo #7a4e2c (W build-8 rehearsal measured r8 at #83621b): HueSat hue 0.535->0.499, sat 1.10->1.01, value 1.12->0.97 on the 'Door teak' copy; specular x0.6 / coat x0.4 kept (no teal mirror). Previews re-rendered from one build at 40 spp.",
+  "r8.2: teal albedo back to true #186b78 (STYLE: no pre-compensation); mandir 70 mm further south (~235 mm to the pilaster plinth, ~259 mm to the sideboard); Lamp 7/8 x0.18; old teak grain mapping 3x finer, roughness satin 0.45 (contrast / per-board offset not done); previews from one build at 28 spp"
  ],
  "geometry": {
   "wall_run_y": [
@@ -233,7 +235,7 @@
   "finish: flat slab x -3.469..-3.444, y -0.283..3.948, no recess / boolean; carried over the door head to the kitchen-arch inside corner",
   "pilaster north: shaft y -0.363..-0.233, 43 mm proud; plinth -0.373..-0.223 x 50 mm; capital to -3.386, top z 2.733 (west plate underside)",
   "pilaster south: shaft y -2.063..-1.933, 43 mm proud; plinth -2.073..-1.923 x 50 mm; capital to -3.386, top z 2.733 (west plate underside)",
-  "mandir rebuilt: y -0.044..0.376 (clear 0.189 m to the pilaster plinth, 0.329 m to the sideboard), x -3.424..-3.004, top z 1.896",
+  "mandir rebuilt: y 0.026..0.446 (clear 0.259 m to the pilaster plinth, 0.259 m to the sideboard), x -3.424..-3.004, top z 1.896",
   "north door jamb stands on Kitchen arch – teak skirting W (top z 0.100); no north plinth block",
   "skirting kitchen arch west pier: skipped, already covered by Kitchen arch – teak skirting W",
   "skirting kitchen arch west jamb: skipped, already covered by Kitchen arch – teak skirting W",
@@ -323,8 +325,10 @@
   "rug_min_margin_beyond_any_leg_m": 0.19
  },
  "open": [
-  "brick_return: the 147 mm return face reads only as a thin strip at 35 deg (same teal both faces, no lit arris); a squarer framing hides the floor behind the TV unit",
-  "limewash arcs: the spherical ring-wave brush arcs read as faint vertical bands on the far family-lounge wall (rings far from their centre are near-parallel); fix ready (arcs centred per wall / stroke 0.02) but not in this build"
+  "powder-room doorway: grey bar at z 2.10 = the shared 'Walls' mesh's old door-head soffit inside the opening (x -3.47..-3.58), under the 2.40 m lining; wallfix owner (packages do not cut Walls)",
+  "brick_return: the 147 mm return reads only as a thin strip at 35 deg",
+  "limewash arc banding on the far lounge face (spherical ring arcs far from centre)",
+  "teak figure contrast -50 % and per-board offset not done"
  ],
  "options": {
   "apply(door_ajar=False)": "leaves the powder-room leaf at its original 90 deg (walkthrough route passes through this door)"

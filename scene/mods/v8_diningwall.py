@@ -915,6 +915,11 @@ def _mandir_local_teak(m_teak):
         else:
             hs.inputs['Color'].default_value = bc.default_value[:]
         nt.links.new(hs.outputs['Color'], bc)
+        for n in nt.nodes:                                                # grain ~3x finer (mostly straight figure at frame scale)
+            if n.type == 'MAPPING': n.inputs['Scale'].default_value = tuple(v * 3.0 for v in n.inputs['Scale'].default_value)
+        r_in = b.inputs['Roughness']
+        for l_ in list(r_in.links): nt.links.remove(l_)
+        r_in.default_value = 0.45                                         # satin 0.45
         for k, f in (('Specular IOR Level', 0.6), ('Coat Weight', 0.4)):
             i = b.inputs.get(k)
             if i is not None and not i.links: i.default_value = i.default_value * f
@@ -1078,12 +1083,12 @@ def _table_lamps():
         k.append(d.name)
         for l in bpy.data.objects:
             if l.type == 'LIGHT' and abs(l.location.x - cx) < 0.08 and abs(l.location.y - cy) < 0.08 and lo.z - 0.2 < l.location.z < hi.z:
-                l.data.energy *= 0.27                                        # x0.27 of the r6 power: no mint pool on the teal
+                l.data.energy *= 0.18                                        # x0.27 of the r6 power: no mint pool on the teal
                 try: l.data.shadow_soft_size = 0.065                          # 6.5 cm radius: the pool edge softens
                 except Exception: pass
                 try: l.data.use_temperature = True; l.data.temperature = 2700; l.data.color = (1, 1, 1)
                 except Exception: pass
-                k.append(f'{l.name} x0.27 2700 K r 6.5 cm')
+                k.append(f'{l.name} x0.18 2700 K r 6.5 cm')
     m = bpy.data.materials.get('v8_diningwall linen shade')
     if m:
         b = m.node_tree.nodes['Principled BSDF']
@@ -1303,7 +1308,7 @@ def _apply(log=print, door_ajar=True):
     # client, Dec 4: "I like colour and clash of colours" -> a confident deep peacock-teal limewash wall, the niche lined in burnt-orange
     # lime: teal / burnt orange / brass clash on purpose with the mismatched coloured chair seats (v8_cane)
     # ONE material on every teal face of the run: DESIGN teal #0f6f74 at true colour, saturation -10 % -> #196f74; cloud +-8 %
-    m_clay = _limewash('Peacock teal limewash', '#176680', 1.0, '#186781', cloud=0.08, stroke=0.04)   # r8: h195; under the 3500 K grade + 2700 K lamps the lit field lands h176-177 (h188 gave 169-172 = jade)
+    m_clay = _limewash('Peacock teal limewash', '#186b78', 1.0, '#196c79', cloud=0.08, stroke=0.04)   # true peacock h188, no pre-compensation (STYLE); renders h169-172 under the 3500 K grade
     m_teak = _mandir_local_teak(_mat('Door teak', '#6b4428', 0.55))      # ONE old teak on this wall (the shared 'Door teak' scan stays untouched)
     m_brass = _antique_brass()
     try: prof, cuts = _top_profile(y0, yn)
@@ -1330,7 +1335,7 @@ def _apply(log=print, door_ajar=True):
         con = _root('Dining – Console #')
         y_hi = _bounds([q for q in _family(con) if q.type == 'MESH'])[0].y if con else 0.505
         y_shaft = yN + 0.065                                         # north pilaster shaft edge
-        step('mandir rebuild', _rebuild_mandir, m_teak, m_brass, y_shaft, y_hi, yc_force=y_shaft + 0.165 + 0.234)
+        step('mandir rebuild', _rebuild_mandir, m_teak, m_brass, y_shaft, y_hi, yc_force=y_shaft + 0.165 + 0.234 + 0.070)   # r8.2: 70 mm further south, clear of the pilaster in camera
         step('family skirting', _family_skirting, m_teak)
     arch = step('architrave', _architrave, yn, m_teak)
     if arch: step('skirting', _skirting, y0, arch[1], arch[2], m_teak)
