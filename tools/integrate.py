@@ -454,6 +454,7 @@ GLOBAL = {'door_teak_retune': step_door_teak_retune, 'finish_family_retune': ste
 
 # ============================================================================================ 3. main
 def main():
+    global WORKDIR
     ap = argparse.ArgumentParser()
     ap.add_argument('--manifest', default=os.path.join(REPO, 'tools', 'integration_manifest.json'))
     ap.add_argument('--workdir', default='~/w'); ap.add_argument('--out', default=None)
@@ -463,13 +464,13 @@ def main():
     ap.add_argument('--global-only', action='store_true', help='re-run only the global steps on out_blend (idempotent) and save it')
     a = ap.parse_args(sys.argv[sys.argv.index('--') + 1:] if '--' in sys.argv else sys.argv[1:])
     man = json.load(open(a.manifest)); work = os.path.expanduser(a.workdir)
-    global WORKDIR; WORKDIR = work
+    WORKDIR = work
     out_blend = os.path.expanduser(a.out or man['out_blend']); base = os.path.expanduser(man['base_blend'])
     idir = os.path.join(work, 'out', 'integration'); rdir = os.path.join(idir, 'reports'); os.makedirs(rdir, exist_ok=True)
     ckdir = os.path.join(work, 'out', 'ckpt'); os.makedirs(ckdir, exist_ok=True)
     T0 = time.time()
     if a.global_only:
-        bpy = _bpy(); global WORKDIR; WORKDIR = work
+        bpy = _bpy(); WORKDIR = work
         bpy.ops.wm.open_mainfile(filepath=out_blend); logp = os.path.join(idir, 'build_log.json'); B = json.load(open(logp))
         for g in man.get('global_steps', []):
             t = time.time()
