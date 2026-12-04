@@ -1,30 +1,31 @@
-"""v8 FULL-HEIGHT FITTINGS: every cupboard / wardrobe / built-in storage unit is carried up to the ceiling (no dust-collecting tops).
+"""v8 FULL-HEIGHT FITTINGS (round 2): storage carried up to the ceiling as proper two-stage antique pieces.
 
 Client (flat-wide rule): "All fittings such as cupboards, wall fittings and kitchen cupboards should be extended to the ceiling".
+Review round 1 fixes: moulding hierarchy (waist bead at the loft line, the full crown at the ceiling), one shared old-teak
+material with real-scale straight grain, per-board variation and wear, the two bedroom wardrobes differentiated, the maid's
+flat-pack slab almirah re-made as a framed teak almirah, the utility tower re-made as a sage painted shaker cupboard.
 
-What it does, on whatever blend is open (other v7/v8 mods may already have run):
-  * finds the units at run time, by name AND by geometry (never by fixed coordinates):
-      - root hierarchies built by mods/storage.py & co. whose name says wardrobe / cupboard / cabinet / almirah / storage /
-        shoe / linen / wall unit / closet / loft (keyed on the objects wherever they stand, so a moved wardrobe is followed)
-      - the master walk-in's open shelving and hanging-rail units ('Master Walk-in – shelves and drawers' / '– hanging rails')
-      - tall boxes standing against a wall inside the merged '<room> – Decor' meshes (e.g. the maid's room almirah and the
-        utility's tall plaster unit), found as loose parts by size / position / material
-  * measures the real ceiling above each unit by upward ray casts over its footprint (ceilings differ: 2.900 .. 2.909) and
-    stops under a beam / plate soffit if one crosses the footprint
-  * builds a matching top box ("loft") on the unit, in the host object's own frame so object-mapped wood grain continues:
-      antique wardrobes  carcass + raised-panel doors aligned with the doors below + brass knobs, the old cornice stays as a
-                         transom band, and a frieze + cornice (same profile) is repeated at the top, scribed to the ceiling
-      modern / shaker    carcass + doors in the same style + a scribe fillet
-      open shelving      hollow loft: side panels and dividers carried up, top panel, overlay teak doors (2 per bay) with
-                         aged-brass knobs, scribe strip; what already sat on the top shelf ends up inside the loft
-      slab almirah       box + continued door split line + a dark joint reveal + scribe strip (same oak / plaster)
-  * crown / cornice projections are dropped on sides that are against a wall; faces next to a wall stay 1 mm off it.
-EXCLUDED (owned by other packages or low by design): main kitchen and wet kitchen, the passage linen/library unit, everything in
-Bedroom 1 (nursery), bathroom vanities / washstands, anything named v7* / v8*, and free-standing low furniture (sideboards,
-consoles, TV units, dressers, chests, nightstands, the dining console, the mandir).
+Units (found at run time, never by fixed coordinates; the measured originals are stored on the unit ('v8fh_spec' /
+'v8fh_cut') so a re-run rebuilds the same thing after the originals were replaced):
+  * Bedroom 2 – Wardrobe #* (storage.py antique almirah): re-fronted in old teak, raised-and-FIELDED frame-and-panel leaves,
+    carved (dentil) frieze, bracket feet, antique-brass drop-ring pulls and escutcheons.
+  * Bedroom 3 – Wardrobe #*: re-fronted in old teak, plain CHAMFERED frame-and-panel leaves, exposed brass butterfly hinges,
+    ring pulls on plates; square feet kept (re-materialled).
+    Both: the old mid cornice + frieze are replaced by a 35 mm waist bead at the loft line; a loft with the SAME leaf
+    construction sits on it, aligned with the leaves below; the crown (frieze, bed mould, cornice, 15 mm scribe fillet) sits
+    at the ceiling and returns on free ends only. One pull per leaf on its meeting stile at the same heights in every tier.
+  * the maid's room almirah (a loose oak box + dark grip line inside "Maid's Room – Decor"): those loose parts are cut out of
+    the Decor mesh and the almirah is rebuilt at the same footprint as a framed teak almirah: 100 mm recessed plinth, 2 leaves
+    on one split line, waist bead at the old 2.0 m top, 2-leaf loft, 60 mm crown scribed to the ceiling, a brass knob per leaf.
+  * the utility tall unit (a loose 0.97 x 0.36 x 2.2 m plaster box inside "Utility / Drying – Decor"; plan.json and the build
+    scripts have no duct, shaft or column there and it is cupboard depth, so it is storage): cut out and rebuilt as a sage
+    (#9caf94) painted shaker broom cupboard, 2 leaves on a vertical split with 3 mm reveals, loft split at the old 2.2 m line,
+    recessed plinth, crown with scribe, antique-brass knobs.
+EXCLUDED: the master walk-in (package A2), kitchens, the passage linen/library unit, Bedroom 1, bathroom vanities, v7*/v8*
+objects, low free-standing furniture.
 
-Every created object is prefixed 'v8_fullheight ' and parented to (and linked into the collections of) the unit it extends.
-Re-running first deletes all 'v8_fullheight ' objects, so the module is idempotent.  Nothing existing is moved or removed.
+Every created object is prefixed 'v8_fullheight ' and parented to its unit (maid / utility: a new 'v8_fullheight ...' empty) and
+linked into the unit's room collection(s). Re-running deletes all 'v8_fullheight ' objects first and rebuilds (idempotent).
 
     python3 mods/v8_fullheight.py <in.blend> <out.blend>        # also writes mods/v8_fullheight.json
     import v8_fullheight; rep = v8_fullheight.apply(log=print); v8_fullheight.check()
@@ -34,14 +35,134 @@ from mathutils import Vector, Matrix
 from mathutils.bvhtree import BVHTree
 
 PREFIX = 'v8_fullheight '
-GAP = 0.001                       # clearance kept to the ceiling and to walls
+GAP = 0.001
 KW = re.compile(r'wardrobe|cupboard|cabinet|almirah|storage|shoe|linen|wall unit|closet|\bloft\b', re.I)
-WALKIN = re.compile(r'walk-?in\s*[–-]\s*(shelves|hanging|wardrobe|shelving|rails)', re.I)
-EXCL_NAME = re.compile(r'^(v7|v8)|Bedroom 1|Kitchen|Passage|nursery|vanity|washstand|basin', re.I)
+EXCL_NAME = re.compile(r'^(v7|v8)|Bedroom 1|Kitchen|Passage|nursery|vanity|washstand|basin|walk-?in', re.I)
 LOW = re.compile(r'sideboard|console|tv unit|\btv\b|dresser|chest|nightstand|bedside|mandir|vanity|washstand|bench|desk|table', re.I)
 EXCL_COLL = re.compile(r'^(Bedroom 1|Kitchen|Wet Kitchen|Passage & Linen)$')
 STRUCT = re.compile(r'wall|ceiling|beam|rafter|plate|header|ledger|roof|soffit|column|slab', re.I)
 SOFT_MAT = re.compile(r'glass|steel|metal|chrome|leaf|trunk|fabric|linen|cotton|velvet|water|ceramic|mirror|brass', re.I)
+ROT90 = math.pi / 2
+
+
+def _lin(h):
+    h = h.lstrip('#'); c = [int(h[i:i + 2], 16) / 255 for i in (0, 2, 4)]
+    return tuple(x / 12.92 if x <= 0.04045 else ((x + 0.055) / 1.055) ** 2.4 for x in c)
+
+
+# ------------------------------------------------------------------------------------------------------------ materials
+def _nodes(m):
+    m.use_nodes = True; nt = m.node_tree; nt.nodes.clear(); return nt, nt.nodes.new, nt.links.new
+
+
+def _math(N, L, op, a, b=None):
+    n = N('ShaderNodeMath'); n.operation = op
+    for i, x in enumerate((a, b)):
+        if x is None: continue
+        if isinstance(x, (int, float)): n.inputs[i].default_value = x
+        else: L(x, n.inputs[i])
+    return n.outputs[0]
+
+
+def _board_coords(N, L, jitter=(13.1, 7.7, 5.3)):
+    """object coords rotated by the object's 'v8_grain_rot' (about local Y = the front normal), plus a per-object offset"""
+    tc = N('ShaderNodeTexCoord'); oi = N('ShaderNodeObjectInfo')
+    at = N('ShaderNodeAttribute'); at.attribute_type = 'OBJECT'; at.attribute_name = 'v8_grain_rot'
+    vr = N('ShaderNodeVectorRotate'); vr.rotation_type = 'Y_AXIS'; L(tc.outputs['Object'], vr.inputs['Vector']); L(at.outputs['Fac'], vr.inputs['Angle'])
+    cr = N('ShaderNodeCombineXYZ')
+    for i in range(3): L(oi.outputs['Random'], cr.inputs[i])
+    off = N('ShaderNodeVectorMath'); off.operation = 'MULTIPLY'; off.inputs[1].default_value = jitter; L(cr.outputs[0], off.inputs[0])
+    ad = N('ShaderNodeVectorMath'); ad.operation = 'ADD'; L(vr.outputs[0], ad.inputs[0]); L(off.outputs[0], ad.inputs[1])
+    return ad.outputs[0], oi.outputs['Random']
+
+
+def teak():
+    """the one shared old teak: straight real-scale grain along local Z (rails rotated), per-board offset and tone (+-3 % hue),
+    satin roughness 0.44-0.62, slightly darker / drier in recesses (AO), fine pore bump"""
+    n = 'v8 old teak'; m = bpy.data.materials.get(n)
+    if m: return m
+    m = bpy.data.materials.new(n); nt, N, L = _nodes(m)
+    out = N('ShaderNodeOutputMaterial'); bs = N('ShaderNodeBsdfPrincipled'); L(bs.outputs[0], out.inputs[0])
+    p, rnd = _board_coords(N, L)
+    st = N('ShaderNodeVectorMath'); st.operation = 'MULTIPLY'; st.inputs[1].default_value = (1.0, 1.0, 0.07); L(p, st.inputs[0])
+    wv = N('ShaderNodeTexWave'); wv.wave_type = 'BANDS'; wv.bands_direction = 'X'; wv.wave_profile = 'SIN'
+    wv.inputs['Scale'].default_value = 14.0; wv.inputs['Distortion'].default_value = 2.2; wv.inputs['Detail'].default_value = 3.0
+    wv.inputs['Detail Scale'].default_value = 1.2; L(st.outputs[0], wv.inputs['Vector'])
+    st2 = N('ShaderNodeVectorMath'); st2.operation = 'MULTIPLY'; st2.inputs[1].default_value = (1.0, 1.0, 0.03); L(p, st2.inputs[0])
+    fn = N('ShaderNodeTexNoise'); fn.inputs['Scale'].default_value = 260.0; fn.inputs['Detail'].default_value = 2.0; L(st2.outputs[0], fn.inputs['Vector'])
+    bn = N('ShaderNodeTexNoise'); bn.inputs['Scale'].default_value = 1.6; bn.inputs['Detail'].default_value = 1.0; L(p, bn.inputs['Vector'])
+    wr = N('ShaderNodeValToRGB'); r = wr.color_ramp; r.interpolation = 'EASE'
+    r.elements[0].position = 0.0; r.elements[0].color = (*_lin('#5a371b'), 1)
+    r.elements[1].position = 0.55; r.elements[1].color = (*_lin('#7a4e2a'), 1)
+    e = r.elements.new(0.85); e.color = (*_lin('#8a5a30'), 1)
+    fine = _math(N, L, 'MULTIPLY', fn.outputs['Fac'], 0.35)
+    tot = _math(N, L, 'ADD', _math(N, L, 'MULTIPLY', wv.outputs['Fac'], 0.75), fine)
+    tot = _math(N, L, 'ADD', tot, _math(N, L, 'MULTIPLY', _math(N, L, 'SUBTRACT', bn.outputs['Fac'], 0.5), 0.5))
+    L(tot, wr.inputs['Fac'])
+    hs = N('ShaderNodeHueSaturation'); L(wr.outputs['Color'], hs.inputs['Color'])
+    r2 = _math(N, L, 'FRACT', _math(N, L, 'MULTIPLY', rnd, 17.31))
+    L(_math(N, L, 'ADD', _math(N, L, 'MULTIPLY', _math(N, L, 'SUBTRACT', r2, 0.5), 0.03), 0.5), hs.inputs['Hue'])
+    L(_math(N, L, 'ADD', _math(N, L, 'MULTIPLY', _math(N, L, 'SUBTRACT', rnd, 0.5), 0.10), 1.0), hs.inputs['Value'])
+    ao = N('ShaderNodeAmbientOcclusion'); ao.only_local = True; ao.inputs['Distance'].default_value = 0.025
+    grime = N('ShaderNodeMix'); grime.data_type = 'RGBA'; grime.blend_type = 'MULTIPLY'
+    L(_math(N, L, 'SUBTRACT', 1.0, ao.outputs['AO']), grime.inputs['Factor'])
+    L(hs.outputs['Color'], grime.inputs['A']); grime.inputs['B'].default_value = (0.62, 0.55, 0.48, 1)
+    L(grime.outputs['Result'], bs.inputs['Base Color'])
+    rn = N('ShaderNodeTexNoise'); rn.inputs['Scale'].default_value = 9.0; L(p, rn.inputs['Vector'])
+    rough = _math(N, L, 'ADD', _math(N, L, 'MULTIPLY', rn.outputs['Fac'], 0.13), 0.44)
+    rough = _math(N, L, 'ADD', rough, _math(N, L, 'MULTIPLY', _math(N, L, 'SUBTRACT', 1.0, ao.outputs['AO']), 0.08))
+    L(_math(N, L, 'MINIMUM', rough, 0.62), bs.inputs['Roughness'])
+    bp = N('ShaderNodeBump'); bp.inputs['Strength'].default_value = 0.08; bp.inputs['Distance'].default_value = 0.0004
+    L(_math(N, L, 'ADD', wv.outputs['Fac'], fine), bp.inputs['Height']); L(bp.outputs[0], bs.inputs['Normal'])
+    return m
+
+
+def brass():
+    """antique brass with patina variation, darker in recesses, not mirror gold"""
+    n = 'v8 antique brass'; m = bpy.data.materials.get(n)
+    if m: return m
+    m = bpy.data.materials.new(n); nt, N, L = _nodes(m)
+    out = N('ShaderNodeOutputMaterial'); bs = N('ShaderNodeBsdfPrincipled'); L(bs.outputs[0], out.inputs[0])
+    tc = N('ShaderNodeTexCoord'); nz = N('ShaderNodeTexNoise'); nz.inputs['Scale'].default_value = 70.0; nz.inputs['Detail'].default_value = 6.0
+    L(tc.outputs['Object'], nz.inputs['Vector'])
+    ao = N('ShaderNodeAmbientOcclusion'); ao.only_local = True; ao.inputs['Distance'].default_value = 0.006
+    cr = N('ShaderNodeValToRGB'); r = cr.color_ramp
+    r.elements[0].position = 0.35; r.elements[0].color = (*_lin('#5c4628'), 1)
+    r.elements[1].position = 0.75; r.elements[1].color = (*_lin('#a98450'), 1)
+    L(_math(N, L, 'MULTIPLY', nz.outputs['Fac'], ao.outputs['AO']), cr.inputs['Fac'])
+    L(cr.outputs['Color'], bs.inputs['Base Color']); bs.inputs['Metallic'].default_value = 1.0
+    L(_math(N, L, 'ADD', _math(N, L, 'MULTIPLY', _math(N, L, 'SUBTRACT', 1.0, nz.outputs['Fac']), 0.25), 0.3), bs.inputs['Roughness'])
+    return m
+
+
+def paint(hexc, name):
+    """satin painted joinery, faint brush streaks along the board, slightly darker in recesses, per-board +-2 % value"""
+    m = bpy.data.materials.get(name)
+    if m: return m
+    m = bpy.data.materials.new(name); nt, N, L = _nodes(m)
+    out = N('ShaderNodeOutputMaterial'); bs = N('ShaderNodeBsdfPrincipled'); L(bs.outputs[0], out.inputs[0])
+    p, rnd = _board_coords(N, L)
+    st = N('ShaderNodeVectorMath'); st.operation = 'MULTIPLY'; st.inputs[1].default_value = (1.0, 1.0, 0.05); L(p, st.inputs[0])
+    nz = N('ShaderNodeTexNoise'); nz.inputs['Scale'].default_value = 90.0; L(st.outputs[0], nz.inputs['Vector'])
+    ao = N('ShaderNodeAmbientOcclusion'); ao.only_local = True; ao.inputs['Distance'].default_value = 0.02
+    mx = N('ShaderNodeMix'); mx.data_type = 'RGBA'; mx.blend_type = 'MULTIPLY'
+    L(_math(N, L, 'SUBTRACT', 1.0, ao.outputs['AO']), mx.inputs['Factor']); mx.inputs['A'].default_value = (*_lin(hexc), 1)
+    mx.inputs['B'].default_value = (0.7, 0.68, 0.62, 1)
+    hs = N('ShaderNodeHueSaturation'); L(mx.outputs['Result'], hs.inputs['Color'])
+    L(_math(N, L, 'ADD', _math(N, L, 'MULTIPLY', _math(N, L, 'SUBTRACT', rnd, 0.5), 0.04), 1.0), hs.inputs['Value'])
+    L(hs.outputs['Color'], bs.inputs['Base Color'])
+    L(_math(N, L, 'ADD', _math(N, L, 'MULTIPLY', nz.outputs['Fac'], 0.12), 0.42), bs.inputs['Roughness'])
+    bp = N('ShaderNodeBump'); bp.inputs['Strength'].default_value = 0.03; bp.inputs['Distance'].default_value = 0.0003
+    L(nz.outputs['Fac'], bp.inputs['Height']); L(bp.outputs[0], bs.inputs['Normal'])
+    return m
+
+
+def shadow():
+    m = bpy.data.materials.get('v8 plinth shadow')
+    if m: return m
+    m = bpy.data.materials.new('v8 plinth shadow'); m.use_nodes = True
+    p = next(n for n in m.node_tree.nodes if n.type == 'BSDF_PRINCIPLED'); p.inputs['Base Color'].default_value = (*_lin('#2b241e'), 1)
+    p.inputs['Roughness'].default_value = 0.8; return m
 
 
 # ----------------------------------------------------------------------------------------------------------------- helpers
@@ -73,47 +194,36 @@ def _wbbox(objs):
 
 
 def _lbbox(o, Finv):
-    """bbox of object o's vertices in frame F (Finv = F.inverted())"""
     M = Finv @ o.matrix_world; ps = [M @ v.co for v in o.data.vertices]
-    return Vector([min(p[i] for p in ps) for i in range(3)]), Vector([max(p[i] for p in ps) for i in range(3)])
+    return [min(p[i] for p in ps) for i in range(3)], [max(p[i] for p in ps) for i in range(3)]
 
 
 def _frame(center, front):
-    """frame with origin at center, local -Y = world front direction (horizontal), Z up"""
     th = math.atan2(front.x, -front.y)
     return Matrix.Translation(center) @ Matrix.Rotation(th, 4, 'Z')
 
 
-def _grain_offset(name):
-    """deterministic per-board offset (host-local metres) so object-mapped wood grain differs board to board"""
-    import hashlib
-    h = hashlib.md5(name.encode()).digest()
-    return Vector((0.35 + 1.3 * h[0] / 255, 0.35 + 1.3 * h[1] / 255, 0.35 + 1.3 * h[2] / 255))
-
-
-def _mkobj(name, bm, mat, host, M, grain=False):
-    """bm verts are in unit-frame coords; M maps frame -> host local. object sits at host.matrix_world, parented to host.
-    grain=True: the mesh is stored shifted by a per-object offset (and the object moved back by it), so the texture
-    (Object-coordinate mapped) samples a different board while the geometry stays exactly where it is."""
-    off = _grain_offset(name) if grain else Vector((0, 0, 0))
-    bmesh.ops.transform(bm, matrix=Matrix.Translation(off) @ M, verts=bm.verts)
-    me = bpy.data.meshes.new(name); bm.to_mesh(me); bm.free()
-    if mat: me.materials.append(mat)
-    for p in me.polygons: p.use_smooth = True
-    try: me.set_sharp_from_angle(angle=math.radians(40))
-    except Exception: pass
-    o = bpy.data.objects.new(name, me)
-    for c in _coll_of(host): c.objects.link(o)
-    o.parent = host; o.matrix_parent_inverse = Matrix.Identity(4); o.matrix_basis = Matrix.Translation(-off)
-    return o
-
-
 class Builder:
-    def __init__(self, unit_name, host, F):
-        self.name = unit_name; self.host = host; self.F = F
+    """geometry in a unit frame F (x = width, front = -Y, z = world up); objects parented to host, verts in host-local coords"""
+    def __init__(self, unit_name, host, F, coll_host=None):
+        self.name = unit_name; self.host = host; self.F = F; self.coll = coll_host or host
         self.M = host.matrix_world.inverted() @ F; self.objs = []
 
-    def box(self, part, xr, yr, zr, mat, bevel=0.0025, segments=3, grain=False):
+    def _obj(self, part, bm, mat, rot=0.0):
+        bmesh.ops.transform(bm, matrix=self.M, verts=bm.verts)
+        nm = f'{PREFIX}{self.name} {part}'
+        me = bpy.data.meshes.new(nm); bm.to_mesh(me); bm.free()
+        o = bpy.data.objects.new(nm, me)
+        if mat: me.materials.append(mat)
+        for p in me.polygons: p.use_smooth = True
+        try: me.set_sharp_from_angle(angle=math.radians(35))
+        except Exception: pass
+        for c in _coll_of(self.coll): c.objects.link(o)
+        o.parent = self.host; o.matrix_parent_inverse = Matrix.Identity(4); o.matrix_basis = Matrix.Identity(4)
+        if rot: o['v8_grain_rot'] = rot
+        self.objs.append(o); return o
+
+    def box(self, part, xr, yr, zr, mat, bevel=0.0025, segments=3, rot=0.0):
         sx, sy, sz = xr[1] - xr[0], yr[1] - yr[0], zr[1] - zr[0]
         if min(sx, sy, sz) <= 1e-5: return None
         bm = bmesh.new(); bmesh.ops.create_cube(bm, size=1.0); bmesh.ops.scale(bm, vec=(sx, sy, sz), verts=bm.verts)
@@ -121,22 +231,56 @@ class Builder:
             bmesh.ops.bevel(bm, geom=list(bm.edges), offset=min(bevel, min(sx, sy, sz) * 0.45), segments=segments, profile=0.5,
                             affect='EDGES', clamp_overlap=True)
         bmesh.ops.translate(bm, vec=((xr[0] + xr[1]) / 2, (yr[0] + yr[1]) / 2, (zr[0] + zr[1]) / 2), verts=bm.verts)
-        o = _mkobj(f'{PREFIX}{self.name} {part}', bm, mat, self.host, self.M, grain); self.objs.append(o); return o
+        return self._obj(part, bm, mat, rot)
 
-    def knob(self, part, x, y_face, z, r, depth, mat):
-        """round knob on a face at y=y_face (front = -Y), sticking out by depth"""
-        bm = bmesh.new()
-        bmesh.ops.create_cone(bm, cap_ends=True, cap_tris=False, segments=20, radius1=r, radius2=r, depth=depth)
+    def disc(self, part, x, y_face, z, r, depth, mat, segs=24):
+        bm = bmesh.new(); bmesh.ops.create_cone(bm, cap_ends=True, cap_tris=False, segments=segs, radius1=r, radius2=r, depth=depth)
         edges = [e for e in bm.edges if len(e.link_faces) == 2 and e.calc_face_angle(0) > 0.6]
-        bmesh.ops.bevel(bm, geom=edges, offset=min(0.005, r * 0.3), segments=3, profile=0.5, affect='EDGES', clamp_overlap=True)
-        bmesh.ops.rotate(bm, cent=(0, 0, 0), matrix=Matrix.Rotation(math.radians(90), 3, 'X'), verts=bm.verts)
-        bmesh.ops.translate(bm, vec=(x, y_face - depth / 2 - 0.0005, z), verts=bm.verts)
-        o = _mkobj(f'{PREFIX}{self.name} {part}', bm, mat, self.host, self.M); self.objs.append(o); return o
+        bmesh.ops.bevel(bm, geom=edges, offset=min(0.0018, depth * 0.4), segments=3, profile=0.5, affect='EDGES', clamp_overlap=True)
+        bmesh.ops.rotate(bm, cent=(0, 0, 0), matrix=Matrix.Rotation(ROT90, 3, 'X'), verts=bm.verts)
+        bmesh.ops.translate(bm, vec=(x, y_face - depth / 2 - 0.0003, z), verts=bm.verts)
+        return self._obj(part, bm, mat)
+
+    def knob(self, part, x, y_face, z, mat):
+        """mushroom knob on a small rose: neck + domed head, ~30 mm"""
+        bm = bmesh.new()
+        bmesh.ops.create_cone(bm, cap_ends=True, cap_tris=False, segments=20, radius1=0.013, radius2=0.013, depth=0.002, matrix=Matrix.Translation((0, 0, 0.001)))
+        bmesh.ops.create_cone(bm, cap_ends=True, cap_tris=False, segments=20, radius1=0.007, radius2=0.009, depth=0.014, matrix=Matrix.Translation((0, 0, 0.009)))
+        bmesh.ops.create_uvsphere(bm, u_segments=20, v_segments=10, radius=0.015, matrix=Matrix.Translation((0, 0, 0.022)) @ Matrix.Diagonal((1, 1, 0.55, 1)))
+        bmesh.ops.rotate(bm, cent=(0, 0, 0), matrix=Matrix.Rotation(ROT90, 3, 'X'), verts=bm.verts)        # +Z -> -Y
+        bmesh.ops.translate(bm, vec=(x, y_face - 0.0003, z), verts=bm.verts)
+        return self._obj(part, bm, mat)
+
+    def ring(self, part, x, y_face, z, R, r, mat, tilt=-10):
+        """pull ring hanging from its top point in front of a face, bottom tipped out by tilt degrees"""
+        bm = bmesh.new(); seg, rs = 28, 8; rings = []
+        for i in range(seg):
+            t = 2 * math.pi * i / seg; c = Vector((R * math.cos(t), 0, R * math.sin(t))); radial = Vector((math.cos(t), 0, math.sin(t)))
+            rings.append([bm.verts.new(c + radial * r * math.cos(2 * math.pi * j / rs) + Vector((0, r * math.sin(2 * math.pi * j / rs), 0))) for j in range(rs)])
+        for i in range(seg):
+            A, Bn = rings[i], rings[(i + 1) % seg]
+            for j in range(rs): bm.faces.new((A[j], A[(j + 1) % rs], Bn[(j + 1) % rs], Bn[j]))
+        bmesh.ops.translate(bm, vec=(0, 0, -R), verts=bm.verts)
+        bmesh.ops.rotate(bm, cent=(0, 0, 0), matrix=Matrix.Rotation(math.radians(tilt), 3, 'X'), verts=bm.verts)
+        bmesh.ops.translate(bm, vec=(x, y_face - r - 0.0035, z), verts=bm.verts)
+        return self._obj(part, bm, mat)
+
+    def butterfly(self, part, x, y_face, z, mat, s=1.0):
+        """exposed butterfly hinge plate (2 mm) centred on x, with a knuckle"""
+        pts = [(-0.034, -0.024), (-0.004, -0.011), (0.004, -0.011), (0.034, -0.024), (0.034, 0.024), (0.004, 0.011), (-0.004, 0.011), (-0.034, 0.024)]
+        bm = bmesh.new(); vs = [bm.verts.new((px * s, 0, pz * s)) for px, pz in pts]; f = bm.faces.new(vs)
+        ex = bmesh.ops.extrude_face_region(bm, geom=[f]); nv = [g for g in ex['geom'] if isinstance(g, bmesh.types.BMVert)]
+        bmesh.ops.translate(bm, vec=(0, -0.002, 0), verts=nv)
+        bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+        bmesh.ops.bevel(bm, geom=list(bm.edges), offset=0.0006, segments=1, affect='EDGES', clamp_overlap=True)
+        bmesh.ops.create_cone(bm, cap_ends=True, cap_tris=False, segments=12, radius1=0.0032, radius2=0.0032, depth=0.026 * s,
+                              matrix=Matrix.Translation((0, -0.0028, 0)))
+        bmesh.ops.translate(bm, vec=(x, y_face - 0.0003, z), verts=bm.verts)
+        return self._obj(part, bm, mat)
 
 
 # ---------------------------------------------------------------------------------------------------------- ray probing
 def _ray_up(sc, dg, p, skip, dist=3.0):
-    """first structural hit straight up from p; returns (z, name, obstructions[list of names])"""
     d = Vector((0, 0, 1)); t = Vector(p); obs = []
     for _ in range(12):
         h, loc, n, i, o, m = sc.ray_cast(dg, t, d, distance=dist)
@@ -148,7 +292,6 @@ def _ray_up(sc, dg, p, skip, dist=3.0):
 
 
 def _ceiling(sc, dg, F, xr, yr, z_from, skip):
-    """min / max structural ceiling z over a 4x4 grid of the frame-footprint; obstructions found under it"""
     zs, names, obs = [], set(), []
     for i in range(4):
         for j in range(4):
@@ -161,7 +304,6 @@ def _ceiling(sc, dg, F, xr, yr, z_from, skip):
 
 
 def _clear(sc, dg, F, p_local, d_local, dist, skip):
-    """distance from frame point along frame direction to the first non-skipped surface (None if > dist)"""
     p = F @ Vector(p_local); d = (F.to_3x3() @ Vector(d_local)).normalized(); t = p.copy()
     for _ in range(8):
         h, loc, n, i, o, m = sc.ray_cast(dg, t, d, distance=dist)
@@ -172,9 +314,8 @@ def _clear(sc, dg, F, p_local, d_local, dist, skip):
 
 
 def _wall_limits(sc, dg, F, xr, yr, zs, skip, reach=0.06):
-    """for each side of the frame footprint: distance to whatever is beyond it (wall, neighbour) within reach, else None"""
-    out = {}
-    cx, cy = (xr[0] + xr[1]) / 2, (yr[0] + yr[1]) / 2
+    """distance from each side (L = -x, R = +x, B = back) of the frame footprint to whatever is beyond it, None if > reach"""
+    out = {}; cx, cy = (xr[0] + xr[1]) / 2, (yr[0] + yr[1]) / 2
     for side, p, d, span in (('L', (xr[0] + 0.012, cy, 0), (-1, 0, 0), 'y'), ('R', (xr[1] - 0.012, cy, 0), (1, 0, 0), 'y'),
                              ('B', (cx, yr[1] - 0.012, 0), (0, 1, 0), 'x')):
         best = None
@@ -185,20 +326,21 @@ def _wall_limits(sc, dg, F, xr, yr, zs, skip, reach=0.06):
                 else: q[0] = cx + f * (xr[1] - xr[0])
                 r = _clear(sc, dg, F, q, d, reach + 0.012, skip)
                 if r is not None:
-                    r -= 0.012
-                    best = r if best is None else min(best, r)
+                    r -= 0.012; best = r if best is None else min(best, r)
         out[side] = best
     return out
 
 
-# ---------------------------------------------------------------------------------------------------------- discovery
-def _family(root):
-    return [root] + list(root.children_recursive)
+def _inset(lo, hi, walls):
+    """footprint kept 1 mm off adjacent walls; returns xl, xh, exposedL, exposedR"""
+    xl = lo if walls['L'] is None or walls['L'] >= GAP else lo - walls['L'] + GAP
+    xh = hi if walls['R'] is None or walls['R'] >= GAP else hi + walls['R'] - GAP
+    return xl, xh, (walls['L'] is None or walls['L'] > 0.05), (walls['R'] is None or walls['R'] > 0.05)
 
 
+# ---------------------------------------------------------------------------------------------------------- loose parts
 def _loose_parts(o):
-    me = o.data; bm = bmesh.new(); bm.from_mesh(me); bm.verts.ensure_lookup_table(); seen = set(); parts = []
-    mw = o.matrix_world
+    me = o.data; bm = bmesh.new(); bm.from_mesh(me); bm.verts.ensure_lookup_table(); seen = set(); parts = []; mw = o.matrix_world
     for v in bm.verts:
         if v.index in seen: continue
         st = [v]; seen.add(v.index); vs = []
@@ -213,241 +355,258 @@ def _loose_parts(o):
         for x in vs:
             for f in x.link_faces: mi[f.material_index] = mi.get(f.material_index, 0) + 1
         m = max(mi, key=mi.get) if mi else 0
-        parts.append(dict(lo=lo, hi=hi, mat=me.materials[m] if m < len(me.materials) else None, nv=len(vs)))
+        parts.append(dict(lo=lo, hi=hi, mat=me.materials[m] if m < len(me.materials) else None, nv=len(vs), idx=[x.index for x in vs]))
     bm.free(); return parts
 
 
+def _cut_parts(o, boxes):
+    """delete the loose parts of mesh o whose world bbox matches one of boxes ((lo, hi) lists) within 2 mm"""
+    kill = set()
+    for p in _loose_parts(o):
+        for lo, hi in boxes:
+            if all(abs(p['lo'][i] - lo[i]) < 0.002 and abs(p['hi'][i] - hi[i]) < 0.002 for i in range(3)): kill.update(p['idx'])
+    if not kill: return 0
+    bm = bmesh.new(); bm.from_mesh(o.data); bm.verts.ensure_lookup_table()
+    bmesh.ops.delete(bm, geom=[bm.verts[i] for i in kill], context='VERTS'); bm.to_mesh(o.data); bm.free(); o.data.update()
+    return len(kill)
+
+
 def _front_from_walls(sc, dg, lo, hi, skip):
-    """depth axis = shorter horizontal side; back = the end with a wall closer; returns world front unit vector"""
     c = (lo + hi) / 2; c.z = min(1.0, (lo.z + hi.z) / 2)
     ax = 0 if (hi.x - lo.x) < (hi.y - lo.y) else 1
-    dists = {}
+    dists = {}; wa = 1 - ax
     for s in (-1, 1):
-        d = Vector((0, 0, 0)); d[ax] = s
-        p = c.copy(); p[ax] = (hi[ax] if s > 0 else lo[ax]) - s * 0.004
-        r = _clear(sc, dg, Matrix.Identity(4), p, d, 0.5, skip)
-        dists[s] = r if r is not None else 9
+        d = Vector((0, 0, 0)); d[ax] = s; rs = []
+        for f in (-0.3, 0.0, 0.3):                         # a wall is hit at every offset, a grip line or knob only at one
+            p = c.copy(); p[ax] = (hi[ax] if s > 0 else lo[ax]) + s * 0.002; p[wa] += f * (hi[wa] - lo[wa])
+            r = _clear(sc, dg, Matrix.Identity(4), p, d, 0.5, skip); rs.append(r if r is not None else 9)
+        dists[s] = max(rs)
     back = -1 if dists[-1] < dists[1] else 1
     f = Vector((0, 0, 0)); f[ax] = -back; return f, min(dists.values())
 
 
+# ---------------------------------------------------------------------------------------------------------- discovery
 def discover(log=print):
     sc = bpy.context.scene; dg = bpy.context.evaluated_depsgraph_get()
     units, skipped = [], []
-    # A) storage.py-style root hierarchies (front = local -Y of the root)
-    for r in bpy.data.objects:
-        if r.parent or r.name.startswith(PREFIX): continue
-        kids = [o for o in _family(r) if o.type == 'MESH']
+    for r in bpy.data.objects:                                         # A) storage.py almirahs (root empties, front = local -Y)
+        if r.parent or r.name.startswith(PREFIX) or not KW.search(r.name): continue
+        kids = [o for o in [r] + list(r.children_recursive) if o.type == 'MESH']
         if not kids: continue
-        names = ' '.join(o.name for o in _family(r)[:4])
-        if not (KW.search(r.name) or (r.type == 'EMPTY' and any(re.search(r' door\d', o.name) for o in kids) and not LOW.search(r.name))):
-            continue
         lo, hi = _wbbox(kids)
-        why = _excluded(r) or (LOW.search(r.name) and 'low furniture by design') or \
-            ((hi.z - lo.z) < 1.2 and lo.z < 0.3 and 'low furniture by design') or None
+        why = _excluded(r) or (LOW.search(r.name) and 'low furniture by design') or ((hi.z - lo.z) < 1.2 and lo.z < 0.3 and 'low furniture by design')
         if why: skipped.append((r.name, why, round(hi.z, 3))); continue
-        units.append(dict(kind='case', name=r.name, host=r, parts=kids))
-    # B) the master walk-in's open units (single meshes)
-    for o in bpy.data.objects:
-        if o.type == 'MESH' and not o.parent and WALKIN.search(o.name) and not o.name.startswith(PREFIX):
-            why = _excluded(o)
-            if why: skipped.append((o.name, why, None)); continue
-            units.append(dict(kind='open', name=o.name, host=o))
-    # C) tall boxes against a wall inside merged '<room> – Decor' meshes
-    for o in bpy.data.objects:
-        if o.type != 'MESH' or o.parent or not re.search(r'–\s*Decor$', o.name): continue
-        if _excluded(o): continue
-        for k, p in enumerate(_loose_parts(o)):
+        if not ('v8fh_spec' in r or any(o.name.endswith(' carcass') for o in kids)): skipped.append((r.name, 'no carcass', None)); continue
+        units.append(dict(kind='almirah', name=r.name, host=r, parts=kids))
+    for o in bpy.data.objects:                                         # B) tall boxes inside merged '<room> – Decor' meshes
+        if o.type != 'MESH' or o.parent or not re.search(r'–\s*Decor$', o.name) or _excluded(o): continue
+        done = json.loads(o.get('v8fh_cut', '[]'))
+        for spec in done: units.append(dict(kind='decor', name=spec['unit'], host=o, spec=spec))
+        if done: continue
+        parts = _loose_parts(o)
+        for k, p in enumerate(parts):
             lo, hi = p['lo'], p['hi']; dx, dy, dz = hi - lo
             if dz < 1.6 or lo.z > 0.05 or not (0.25 <= min(dx, dy) <= 0.8) or max(dx, dy) > 1.6 or p['nv'] > 240: continue
             if p['mat'] is None or SOFT_MAT.search(p['mat'].name): continue
             front, wd = _front_from_walls(sc, dg, lo, hi, set())
             if wd > 0.08: skipped.append((f'{o.name} part{k}', 'tall box not against a wall', round(hi.z, 3))); continue
-            units.append(dict(kind='slab', name=f'{o.name} part{k}', host=o, part=p, front=front))
+            c = (lo + hi) / 2; c.z = 0; Fi = _frame(c, front).inverted()
+            b = [Fi @ Vector((x, y, z)) for x in (lo.x, hi.x) for y in (lo.y, hi.y) for z in (lo.z, hi.z)]
+            by0 = min(v[1] for v in b)
+            cut = [[list(lo), list(hi)]]; split = False
+            for q in parts:                                            # the dark grip / split line standing on its front
+                if q is p or q['mat'] is None: continue
+                a = [Fi @ Vector((x, y, z)) for x in (q['lo'].x, q['hi'].x) for y in (q['lo'].y, q['hi'].y) for z in (q['lo'].z, q['hi'].z)]
+                a0 = [min(v[i] for v in a) for i in range(3)]; a1 = [max(v[i] for v in a) for i in range(3)]
+                if a1[0] - a0[0] < 0.03 and a1[2] - a0[2] > 1.0 and abs(a1[1] - by0) < 0.02 and lo.z - 0.01 <= q['lo'].z and q['hi'].z <= hi.z + 0.01:
+                    cut.append([list(q['lo']), list(q['hi'])]); split = True
+            room = re.sub(r'\s*–\s*Decor$', '', o.name)
+            kind = 'maid' if (split or 'oak' in p['mat'].name.lower()) else 'sage'
+            spec = dict(unit=f"{room} {'almirah' if kind == 'maid' else 'tall cupboard'}", style=kind, lo=list(lo), hi=list(hi),
+                        front=list(front), cut=cut, source=f"{o.name}: loose part ({p['mat'].name}, {dx:.2f} x {dy:.2f} x {dz:.2f} m)")
+            units.append(dict(kind='decor', name=spec['unit'], host=o, spec=spec, fresh=True))
     return units, skipped
 
 
-# --------------------------------------------------------------------------------------------------------- builders
-def _rid(name):
-    return re.sub(r'\s+', ' ', name).strip()
+# --------------------------------------------------------------------------------------------------------- leaves
+def leaf(B, tag, x0, x1, z0, z1, yf, yb, style, wood):
+    """frame-and-panel leaf, front face at yf (-Y side), back at yb. style: 'fielded' | 'chamfer' | 'shaker'"""
+    w, h = x1 - x0, z1 - z0
+    sw = min(0.062, w * 0.2); tr = min(0.062, h * 0.18); br = min(0.08, h * 0.2)
+    if h < 0.6: tr = br = min(0.058, h * 0.16)
+    bev, seg = (0.0045, 1) if style == 'chamfer' else (0.0025, 2)
+    B.box(f'{tag} stile L', (x0, x0 + sw), (yf, yb), (z0, z1), wood, bevel=bev, segments=seg)
+    B.box(f'{tag} stile R', (x1 - sw, x1), (yf, yb), (z0, z1), wood, bevel=bev, segments=seg)
+    B.box(f'{tag} rail T', (x0 + sw - 0.001, x1 - sw + 0.001), (yf, yb), (z1 - tr, z1), wood, bevel=bev, segments=seg, rot=ROT90)
+    B.box(f'{tag} rail B', (x0 + sw - 0.001, x1 - sw + 0.001), (yf, yb), (z0, z0 + br), wood, bevel=bev, segments=seg, rot=ROT90)
+    px0, px1, pz0, pz1 = x0 + sw - 0.006, x1 - sw + 0.006, z0 + br - 0.006, z1 - tr + 0.006
+    B.box(f'{tag} panel', (px0, px1), (yf + 0.009, yb - 0.003), (pz0, pz1), wood, bevel=0.002)
+    if style == 'fielded':                                  # raised & fielded: a chamfered field standing proud of the panel
+        B.box(f'{tag} field', (px0 + 0.028, px1 - 0.028), (yf + 0.002, yf + 0.0095), (pz0 + 0.028, pz1 - 0.028), wood, bevel=0.0065, segments=1)
+    return dict(x0=x0, x1=x1, z0=z0, z1=z1, sw=sw, br=br, tr=tr)
 
 
-def build_case(u, sc, dg, log):
-    """storage.py hierarchy (wardrobe / cupboard): local frame of the root, front -Y"""
-    r = u['host']; F = r.matrix_world.normalized(); Fi = F.inverted(); kids = u['parts']
+# --------------------------------------------------------------------------------------------------------- almirahs
+def _spec_almirah(r, kids):
+    if 'v8fh_spec' in r: return json.loads(r['v8fh_spec'])
+    F = r.matrix_world.normalized(); Fi = F.inverted(); base = r.name
     bb = {o.name: _lbbox(o, Fi) for o in kids}
-    base = r.name
-    def part(suffix):
-        return next((o for o in kids if o.name == f'{base} {suffix}'), None)
-    car = part('carcass') or max(kids, key=lambda o: (lambda a: (a[1] - a[0]).x * (a[1] - a[0]).y * (a[1] - a[0]).z)(bb[o.name]))
-    clo, chi = bb[car.name]
-    old_top = max(bb[o.name][1].z for o in kids)
-    leaves = sorted([o for o in kids if re.search(r' door\d+$', o.name)], key=lambda o: bb[o.name][0].x)
-    if not leaves:
-        leaves = sorted([o for o in kids if re.search(r' (door|drawer)\d+$', o.name)], key=lambda o: -bb[o.name][1].z)
-        top_row = bb[leaves[0].name][1].z if leaves else None
-        leaves = sorted([o for o in leaves if abs(bb[o.name][1].z - top_row) < 0.01], key=lambda o: bb[o.name][0].x)
-    wood = car.data.materials[0] if car.data.materials else None
+    leaves = []
+    for o in kids:
+        m = re.search(r' (door|drawer)(\d+)$', o.name)
+        if m: lo, hi = bb[o.name]; leaves.append(dict(row=m.group(1), i=int(m.group(2)), x0=lo[0], x1=hi[0], z0=lo[2], z1=hi[2], yf=lo[1], yb=hi[1]))
+    spec = dict(carcass=bb.get(f'{base} carcass'), leaves=sorted(leaves, key=lambda l: (l['z0'], l['x0'])), old_top=max(bb[o.name][1][2] for o in kids),
+                feet=[bb[o.name] for o in kids if re.search(r' foot(\.\d+)?$', o.name)])
+    r['v8fh_spec'] = json.dumps(spec)
+    return spec
+
+
+def build_almirah(u, sc, dg, log, removed, modified):
+    r = u['host']; kids = u['parts']; base = r.name
+    spec = _spec_almirah(r, kids)
+    style = 'fielded' if 'Bedroom 2' in base else 'chamfer'
+    F = r.matrix_world.normalized()
+    clo, chi = Vector(spec['carcass'][0]), Vector(spec['carcass'][1]); ct = chi.z
+    wood = teak(); br = brass()
+    # 1. originals the new design replaces: fronts, old cornice / frieze (mid band), hardware, (Bed 2) square feet
+    kill = [o for o in kids if re.search(r' (door|drawer)\d+( panel)?$| (knob|dknob|pull)\d+$| cornice$| frieze$', o.name)
+            or (style == 'fielded' and re.search(r' foot(\.\d+)?$', o.name))]
+    for o in kill:
+        removed.append(o.name); me = o.data; bpy.data.objects.remove(o, do_unlink=True)
+        if me.users == 0: bpy.data.meshes.remove(me)
+    kids = [o for o in [r] + list(r.children_recursive) if o.type == 'MESH' and not o.name.startswith(PREFIX)]
+    for o in kids:                                                   # kept carcass, skirt, feet -> the shared old teak
+        if o.data.materials and o.data.materials[0] != wood:
+            modified.append(f'{o.name}: material {o.data.materials[0].name} -> {wood.name}'); o.data.materials[0] = wood
+    bpy.context.view_layer.update(); dg = bpy.context.evaluated_depsgraph_get()
     skip = {o.name for o in kids}
-    # ceiling
-    xr, yr = (clo.x, chi.x), (clo.y, chi.y)
-    zc, zmax, cn, obs = _ceiling(sc, dg, F, xr, yr, old_top + 0.002, skip)
-    if zc is None: return None, 'no ceiling found above'
-    beam = (zmax - zc) > 0.005 or any(re.search(r'beam|rafter|plate|header|ledger', n, re.I) for n in cn)
+    zc, zmax, cn, obs = _ceiling(sc, dg, F, (clo.x, chi.x), (clo.y, chi.y), ct + 0.002, skip)
+    if zc is None: return None, 'no ceiling found'
     top = zc - GAP
-    if top - old_top < 0.06: return None, f'already at ceiling (gap {top - old_top:.3f})'
-    walls = _wall_limits(sc, dg, F, xr, yr, (old_top - 0.15, (old_top + top) / 2), skip)
-    B = Builder(_rid(base), r, F)
-    # sides against a wall: keep 1 mm off it, no projections there
-    xl = clo.x if walls['L'] is None else clo.x - walls['L'] + GAP if walls['L'] < GAP else clo.x
-    xh = chi.x if walls['R'] is None else chi.x + walls['R'] - GAP if walls['R'] < GAP else chi.x
+    walls = _wall_limits(sc, dg, F, (clo.x, chi.x), (clo.y, chi.y), (ct - 0.15, (ct + top) / 2), skip)
+    xl, xh, exL, exR = _inset(clo.x, chi.x, walls)
     yb = chi.y if walls['B'] is None else min(chi.y, chi.y + walls['B'] - GAP)
-    expL = walls['L'] is None or walls['L'] > 0.05
-    expR = walls['R'] is None or walls['R'] > 0.05
-    cor, fri = part('cornice'), part('frieze')
-    z0 = old_top + GAP
-    if cor is not None:
-        clo2, chi2 = bb[cor.name]; ch = chi2.z - clo2.z
-        fh = (bb[fri.name][1].z - bb[fri.name][0].z) if fri is not None else 0.0
-        top_h = ch + fh; zb = top - top_h
-        pc = (clo.x - clo2.x, chi2.x - chi.x, clo.y - clo2.y)                   # cornice projections L, R, front
-        pf = ((clo.x - bb[fri.name][0].x, bb[fri.name][1].x - chi.x, clo.y - bb[fri.name][0].y) if fri is not None else (0, 0, 0))
-        B.box('loft carcass', (xl, xh), (clo.y, yb), (z0, zb), wood, bevel=0.006)
-        if fri is not None:
-            B.box('loft frieze', (xl - (pf[0] if expL else 0), xh + (pf[1] if expR else 0)), (clo.y - pf[2], yb), (zb, zb + fh), wood, bevel=0.008)
-        B.box('loft cornice', (xl - (pc[0] if expL else 0), xh + (pc[1] if expR else 0)), (clo.y - pc[2], yb), (zb + fh, top), wood, bevel=0.012)
-        dz1 = zb
-    else:
-        sh = 0.04; zb = top - sh
-        fy = min(bb[o.name][0].y for o in leaves) if leaves else clo.y
-        B.box('loft carcass', (xl, xh), (clo.y, yb), (z0, zb), wood, bevel=0.006)
-        B.box('loft scribe', (xl - (0.012 if expL else 0), xh + (0.012 if expR else 0)), (fy - 0.012, yb), (zb, top), wood, bevel=0.006)
-        dz1 = zb
-    # doors aligned with the leaves below, same construction (raised panel / insert / slab), knobs from the unit's hardware
-    hw = next((o for o in kids if re.search(r' dknob\d*$', o.name)), None) or next((o for o in kids if re.search(r' (knob|pull)\d*$', o.name)), None)
-    dz0 = z0 + 0.002; dz1 -= 0.003
-    for i, lf in enumerate(leaves):
-        llo, lhi = bb[lf.name]; lm = lf.data.materials[0] if lf.data.materials else wood
-        h = dz1 - dz0
-        B.box(f'loft door{i}', (llo.x, lhi.x), (llo.y, lhi.y), (dz0, dz1), lm, bevel=0.004, grain=True)
-        pan = part(f'{lf.name[len(base) + 1:]} panel'); ins = part(f'{lf.name[len(base) + 1:]} insert'); kz = dz0 + 0.05
-        if pan is not None:
-            plo, phi = bb[pan.name]; mx = ((plo.x - llo.x) + (lhi.x - phi.x)) / 2; mz = min(mx, h * 0.2)
-            B.box(f'loft door{i} panel', (plo.x, phi.x), (plo.y, phi.y), (dz0 + mz, dz1 - mz), lm, bevel=0.01, segments=2, grain=True)
-            kz = dz0 + mz / 2                                                       # knob centred on the bottom rail
-        elif ins is not None:
-            ilo, ihi = bb[ins.name]; mx = ((ilo.x - llo.x) + (lhi.x - ihi.x)) / 2; mz = min(mx, h * 0.2)
-            B.box(f'loft door{i} insert', (ilo.x, ihi.x), (ilo.y, ihi.y), (dz0 + mz, dz1 - mz), ins.data.materials[0], bevel=0.002, grain=True)
-            ry = (ilo.y - 0.006, ilo.y + 0.006); kz = dz0 + (mz - 0.023) / 2
-            for zz in (dz0 + mz - 0.008, dz1 - mz + 0.008):
-                B.box(f'loft door{i} rail', (ilo.x - 0.015, ihi.x + 0.015), ry, (zz - 0.015, zz + 0.015), lm, bevel=0.004, grain=True)
-            for xx in (ilo.x - 0.008, ihi.x + 0.008):
-                B.box(f'loft door{i} stile', (xx - 0.015, xx + 0.015), ry, (dz0 + mz - 0.023, dz1 - mz + 0.023), lm, bevel=0.004, grain=True)
-        if hw is not None:
-            hlo, hhi = bb[hw.name]; rad = max(0.008, min(hhi.x - hlo.x, hhi.z - hlo.z) / 2); dep = max(0.015, hhi.y - hlo.y) if hhi.y - hlo.y < 0.06 else 0.025
-            B.knob(f'loft knob{i}', (llo.x + lhi.x) / 2, llo.y, kz, min(rad, 0.016, (kz - dz0) * 0.8), dep, hw.data.materials[0])
-    return dict(unit=base, kind='wardrobe/cupboard', rooms=_rooms_of(r), old_top=round(old_top, 4), ceiling=round(zc, 4),
-                ceiling_by=cn, beam=beam, new_top=round(top, 4), doors=len(leaves), walls=walls, obstructions=obs,
+    B = Builder(re.sub(r'\s+', ' ', base), r, F)
+    doors = sorted([l for l in spec['leaves'] if l['row'] == 'door'], key=lambda l: l['x0'])
+    drawers = sorted([l for l in spec['leaves'] if l['row'] == 'drawer'], key=lambda l: l['x0'])
+    yf = min(l['yf'] for l in doors)
+    info = {}
+    # 2. rebuilt fronts, lower two tiers, on the original leaf lines
+    for tier, ls in (('lower', drawers), ('door', doors)):
+        for k, l in enumerate(ls):
+            info[(tier, k)] = leaf(B, f'{tier} leaf{k}', l['x0'], l['x1'], l['z0'], l['z1'], l['yf'], l['yb'], style, wood)
+    # 3. waist bead at the loft line, loft carcass, loft leaves on the same lines as the doors below
+    bead_h = 0.035
+    B.box('waist bead', (xl - (0.012 if exL else 0), xh + (0.012 if exR else 0)), (yf - 0.012, yb), (ct + 0.0005, ct + bead_h), wood, bevel=0.011, segments=4, rot=ROT90)
+    crown = [('frieze', 0.045, 0.000, 0.012), ('bed mould', 0.012, 0.012, 0.024), ('cornice', 0.035, 0.030, 0.042), ('scribe fillet', 0.015, 0.018, 0.030)]
+    crown_h = sum(c[1] for c in crown)
+    lz0, lz1 = ct + bead_h + 0.003, top - crown_h - 0.003
+    B.box('loft carcass', (xl, xh), (clo.y, yb), (ct + bead_h + 0.0005, top - crown_h), wood, bevel=0.004)
+    for k, l in enumerate(doors):
+        info[('loft', k)] = leaf(B, f'loft leaf{k}', l['x0'], l['x1'], lz0, lz1, l['yf'], l['yb'], style, wood)
+    # 4. crown at the ceiling: frieze (Bed 2: carved dentils), bed mould, cornice, scribe fillet; returns on free ends only
+    z = top - crown_h
+    for nm, hh, pf, ps in crown:
+        zz = top if nm == 'scribe fillet' else z + hh
+        B.box(f'crown {nm}', (xl - (ps if exL else 0), xh + (ps if exR else 0)), (yf - pf, yb), (z + 0.0003, zz),
+              wood, bevel=0.012 if nm == 'cornice' else 0.003, segments=4 if nm == 'cornice' else 2, rot=ROT90)
+        if nm == 'frieze' and style == 'fielded':
+            n = int((xh - xl - 0.04) / 0.05); x0 = (xl + xh) / 2 - (n - 1) * 0.025
+            for i in range(n):
+                B.box(f'crown dentil{i}', (x0 + i * 0.05 - 0.011, x0 + i * 0.05 + 0.011), (yf - 0.011, yf - 0.0003), (z + 0.010, z + 0.033), wood, bevel=0.002)
+        z += hh
+    # 5. hardware: antique brass, one pull per leaf on its meeting stile, same heights in every tier
+    hp = []; n = len(doors)
+    for (tier, k), g in info.items():
+        meet_right = (k % 2 == 0) if n % 2 == 0 else (k < n // 2)
+        x = g['x1'] - g['sw'] / 2 if meet_right else g['x0'] + g['sw'] / 2
+        zz = {'lower': g['z1'] - g['tr'] - 0.10, 'door': 1.10, 'loft': g['z0'] + g['br'] / 2}[tier]
+        if style == 'fielded':
+            B.disc(f'{tier} pull{k} rosette', x, yf, zz, 0.016, 0.005, br)
+            B.ring(f'{tier} pull{k} ring', x, yf - 0.005, zz, 0.021 if tier != 'loft' else 0.016, 0.0028, br)
+            if tier == 'door' and not meet_right:
+                B.box(f'door escutcheon{k}', (x - 0.011, x + 0.011), (yf - 0.0025, yf - 0.0003), (0.975, 1.025), br, bevel=0.0015)
+                B.box(f'door keyhole{k}', (x - 0.0025, x + 0.0025), (yf - 0.0030, yf - 0.0024), (0.990, 1.008), shadow(), bevel=0.0)
+        else:
+            B.box(f'{tier} pull{k} plate', (x - 0.014, x + 0.014), (yf - 0.0025, yf - 0.0003), (zz - 0.016, zz + 0.012), br, bevel=0.0015)
+            B.ring(f'{tier} pull{k} ring', x, yf - 0.0025, zz, 0.018 if tier != 'loft' else 0.014, 0.0028, br)
+            hx = g['x0'] + 0.004 if meet_right else g['x1'] - 0.004               # hinges on the far edge of the leaf
+            for hz in ((g['z0'] + 0.11, g['z1'] - 0.11) if (g['z1'] - g['z0']) > 0.6 else ((g['z0'] + g['z1']) / 2,)):
+                B.butterfly(f'{tier} leaf{k} hinge{hz:.2f}', hx, yf, hz, br, s=0.85)
+        hp.append((tier, k, round(zz, 3)))
+    # 6. Bed 2: bracket feet in place of the square feet
+    if style == 'fielded':
+        fz = min(f[0][2] for f in spec['feet']) if spec['feet'] else 0.0
+        fh = (max(f[1][2] for f in spec['feet']) if spec['feet'] else 0.14) - 0.0505                 # just under the skirt
+        for sx, x0 in ((-1, clo.x), (1, chi.x)):
+            xa, xb = (x0, x0 + 0.13) if sx < 0 else (x0 - 0.13, x0)
+            B.box(f'bracket foot front{sx:+d}', (xa, xb), (clo.y - 0.004, clo.y + 0.022), (fz + 0.0005, fh), wood, bevel=0.006, segments=2, rot=ROT90)
+            xs = (x0, x0 + 0.026) if sx < 0 else (x0 - 0.026, x0)
+            B.box(f'bracket foot side{sx:+d}', xs, (clo.y + 0.022, clo.y + 0.13), (fz + 0.0005, fh), wood, bevel=0.006, segments=2)
+            B.box(f'bracket foot back{sx:+d}', xs, (yb - 0.08, yb - 0.002), (fz + 0.0005, fh), wood, bevel=0.004)
+    return dict(unit=base, kind=('two-stage antique almirah: raised-and-fielded, dentil frieze, bracket feet, drop rings, escutcheons' if style == 'fielded'
+                                 else 'two-stage antique almirah: chamfered frame-and-panel, butterfly hinges, ring pulls'),
+                rooms=_rooms_of(r), old_top=round(spec['old_top'], 4), ceiling=round(zc, 4), ceiling_by=cn, beam=(zmax - zc) > 0.005,
+                new_top=round(top, 4), leaves=len(info), hardware_heights=hp, walls=walls, obstructions=obs,
                 created=[o.name for o in B.objs]), None
 
 
-def build_open(u, sc, dg, log):
-    """walk-in open shelving / hanging unit (one mesh): hollow loft with dividers carried up, overlay doors, scribe strip"""
-    o = u['host']; parts = _loose_parts(o)
-    car = [p for p in parts if p['mat'] is not None and not SOFT_MAT.search(p['mat'].name) and 'shadow' not in p['mat'].name.lower()
-           and 'led' not in p['mat'].name.lower()]
-    lo = Vector([min(p['lo'][i] for p in car) for i in range(3)]); hi = Vector([max(p['hi'][i] for p in car) for i in range(3)])
-    front, _ = _front_from_walls(sc, dg, lo, hi, {o.name})
-    c = (lo + hi) / 2; c.z = 0; F = _frame(c, front); Fi = F.inverted()
-    def fb(a, b):
-        ps = [Fi @ Vector((x, y, z)) for x in (a.x, b.x) for y in (a.y, b.y) for z in (a.z, b.z)]
-        return Vector([min(p[i] for p in ps) for i in range(3)]), Vector([max(p[i] for p in ps) for i in range(3)])
-    flo, fhi = fb(lo, hi); old_top = fhi.z
-    wood = max(car, key=lambda p: (p['hi'] - p['lo']).z)['mat']
-    brass = next((m for m in o.data.materials if m and 'brass' in m.name.lower()), None)
-    # vertical panels (ends + dividers): tall and thin across the width axis
-    panels = []
-    for p in car:
-        a, b = fb(p['lo'], p['hi'])
-        if (b.z - a.z) > 1.5 and (b.x - a.x) < 0.04: panels.append((a.x, b.x))
-    panels = sorted(set((round(a, 4), round(b, 4)) for a, b in panels))
-    stuff_top = max(p['hi'].z for p in parts)
-    skip = {o.name}
-    xr, yr = (flo.x, fhi.x), (flo.y, fhi.y)
-    zc, zmax, cn, obs = _ceiling(sc, dg, F, xr, yr, max(old_top, stuff_top) + 0.002, skip)
-    if zc is None: return None, 'no ceiling found above'
-    beam = (zmax - zc) > 0.005 or any(re.search(r'beam|rafter|plate|header|ledger', n, re.I) for n in cn)
-    top = zc - GAP
-    if top - old_top < 0.06: return None, 'already at ceiling'
-    walls = _wall_limits(sc, dg, F, xr, yr, (old_top - 0.15, (old_top + top) / 2), skip)
-    yb = fhi.y if walls['B'] is None else min(fhi.y, fhi.y + walls['B'] - GAP)
-    xl = flo.x if walls['L'] is None or walls['L'] >= GAP else flo.x - walls['L'] + GAP
-    xh = fhi.x if walls['R'] is None or walls['R'] >= GAP else fhi.x + walls['R'] - GAP
-    panels = [(max(a, xl), min(b, xh)) for a, b in panels]
-    B = Builder(_rid(o.name), o, F)
-    t = 0.018; sh = 0.05; z0 = old_top + GAP
-    for k, (a, b) in enumerate(panels):
-        B.box(f'loft side{k}', (a, b), (flo.y, yb), (z0, top - t - 0.0005), wood, bevel=0.0025)
-    B.box('loft top', (xl, xh), (flo.y, yb), (top - t, top), wood, bevel=0.0025)
-    # overlay doors: 2 per bay, split at the divider centre lines, 3 mm joints
-    cuts = [xl] + [(a + b) / 2 for a, b in panels[1:-1]] + [xh]
-    dy0, dy1 = flo.y - 0.021, flo.y - 0.001
-    dz0, dz1 = z0 + 0.002, top - sh - 0.003
-    k = 0
-    for a, b in zip(cuts[:-1], cuts[1:]):
-        m = (a + b) / 2
-        for x0, x1 in ((a, m), (m, b)):
-            B.box(f'loft door{k}', (x0 + 0.0015, x1 - 0.0015), (dy0, dy1), (dz0, dz1), wood, bevel=0.003, grain=True)
-            if brass: B.knob(f'loft knob{k}', (x0 + x1) / 2, dy0, dz0 + 0.06, 0.012, 0.022, brass)
-            k += 1
-    exL = walls['L'] is None or walls['L'] > 0.05; exR = walls['R'] is None or walls['R'] > 0.05
-    B.box('loft scribe', (xl - (0.01 if exL else 0), xh + (0.01 if exR else 0)),
-          (dy0 - 0.012, dy1), (top - sh, top), wood, bevel=0.004)
-    return dict(unit=o.name, kind='walk-in open unit', rooms=_rooms_of(o), old_top=round(old_top, 4), contents_top=round(stuff_top, 4),
-                ceiling=round(zc, 4), ceiling_by=cn, beam=beam, new_top=round(top, 4), doors=k, bays=len(cuts) - 1, walls=walls,
-                obstructions=obs, created=[x.name for x in B.objs]), None
-
-
-def build_slab(u, sc, dg, log):
-    """tall plain box inside a merged Decor mesh (slab almirah / utility tower)"""
-    o = u['host']; p = u['part']; lo, hi = p['lo'], p['hi']; front = u['front']
+# --------------------------------------------------------------------------------------------------------- decor units
+def build_decor(u, sc, dg, log, removed, modified):
+    o = u['host']; spec = u['spec']
+    if u.get('fresh'):
+        _cut_parts(o, spec['cut'])
+        o['v8fh_cut'] = json.dumps(json.loads(o.get('v8fh_cut', '[]')) + [spec])
+        bpy.context.view_layer.update(); dg = bpy.context.evaluated_depsgraph_get()
+    modified.append(f"{o.name}: loose part(s) removed - {spec['source']}" + (' + dark grip line' if len(spec['cut']) > 1 else ''))
+    lo, hi, front = Vector(spec['lo']), Vector(spec['hi']), Vector(spec['front'])
     c = (lo + hi) / 2; c.z = 0; F = _frame(c, front); Fi = F.inverted()
     ps = [Fi @ Vector((x, y, z)) for x in (lo.x, hi.x) for y in (lo.y, hi.y) for z in (lo.z, hi.z)]
     flo = Vector([min(q[i] for q in ps) for i in range(3)]); fhi = Vector([max(q[i] for q in ps) for i in range(3)])
-    old_top = fhi.z; mat = p['mat']; skip = {o.name}
-    # door split lines: thin dark verticals standing just proud of the front face
-    splits, dark = [], None
-    for q in _loose_parts(o):
-        a = [Fi @ Vector((x, y, z)) for x in (q['lo'].x, q['hi'].x) for y in (q['lo'].y, q['hi'].y) for z in (q['lo'].z, q['hi'].z)]
-        a0 = Vector([min(v[i] for v in a) for i in range(3)]); a1 = Vector([max(v[i] for v in a) for i in range(3)])
-        if q is p or q['mat'] is None: continue
-        if (a1.x - a0.x) < 0.03 and flo.x < a0.x and a1.x < fhi.x and a1.y <= flo.y + 0.005 and a0.y > flo.y - 0.03 and (a1.z - a0.z) > 1.0:
-            splits.append((a0.x, a1.x, a0.y, a1.y)); dark = q['mat']
-    xr, yr = (flo.x, fhi.x), (flo.y, fhi.y)
-    zc, zmax, cn, obs = _ceiling(sc, dg, F, xr, yr, old_top + 0.002, skip)
-    if zc is None: return None, 'no ceiling found above'
-    beam = (zmax - zc) > 0.005 or any(re.search(r'beam|rafter|plate|header|ledger', n, re.I) for n in cn)
+    old_top = fhi.z
+    zc, zmax, cn, obs = _ceiling(sc, dg, F, (flo.x, fhi.x), (flo.y, fhi.y), 0.5, {o.name})
+    if zc is None: return None, 'no ceiling found'
     top = zc - GAP
-    if top - old_top < 0.06: return None, 'already at ceiling'
-    walls = _wall_limits(sc, dg, F, xr, yr, (old_top - 0.15, (old_top + top) / 2), skip)
-    xl = flo.x if walls['L'] is None or walls['L'] >= GAP else flo.x - walls['L'] + GAP
-    xh = fhi.x if walls['R'] is None or walls['R'] >= GAP else fhi.x + walls['R'] - GAP
+    walls = _wall_limits(sc, dg, F, (flo.x, fhi.x), (flo.y, fhi.y), (1.2, 2.5), {o.name})
+    xl, xh, exL, exR = _inset(flo.x, fhi.x, walls)
     yb = fhi.y if walls['B'] is None else min(fhi.y, fhi.y + walls['B'] - GAP)
-    exL = walls['L'] is None or walls['L'] > 0.05; exR = walls['R'] is None or walls['R'] > 0.05
-    room = _rooms_of(o)[0] if _rooms_of(o) else ''
-    nm = re.sub(r'\s*–\s*Decor$', '', o.name) + (' almirah' if splits else ' tall unit')
-    B = Builder(_rid(nm), o, F)
-    sh = 0.04; z0 = old_top + GAP
-    B.box('loft', (xl, xh), (flo.y, yb), (z0, top - sh), mat, bevel=0.004)
-    B.box('loft scribe', (xl - (0.01 if exL else 0), xh + (0.01 if exR else 0)), (flo.y - 0.012, yb), (top - sh, top), mat, bevel=0.004)
-    for k, (a0, a1, b0, b1) in enumerate(splits):
-        B.box(f'loft split{k}', (a0, a1), (b0, b1), (z0 + 0.0065, top - sh - 0.001), dark, bevel=0.001)
-    if dark is not None:
-        B.box('loft joint reveal', (xl + 0.002, xh - 0.002), (flo.y - 0.006, flo.y - 0.0005), (z0, z0 + 0.006), dark, bevel=0.001)
-    return dict(unit=nm, source=f"{o.name} (loose part, {p['mat'].name}, {fhi.x - flo.x:.2f} x {fhi.y - flo.y:.2f} x {old_top:.2f} m)",
-                kind='slab almirah' if splits else 'tall plain unit', rooms=_rooms_of(o), old_top=round(old_top, 4),
-                ceiling=round(zc, 4), ceiling_by=cn, beam=beam, new_top=round(top, 4), doors=len(splits) + 1 if splits else 0,
-                walls=walls, obstructions=obs, created=[x.name for x in B.objs]), None
+    root = bpy.data.objects.new(f"{PREFIX}{spec['unit']}", None); root.empty_display_size = 0.2
+    for cl in _coll_of(o): cl.objects.link(root)
+    root.matrix_world = F
+    B = Builder(spec['unit'], root, F, coll_host=o)
+    maid = spec['style'] == 'maid'
+    mat = teak() if maid else paint('#9caf94', 'v8 sage paint'); br = brass()
+    yf = flo.y; t = 0.022; cy0 = yf + t                                   # leaves in the old front plane, carcass behind them
+    plinth = 0.10
+    crown = ([('cornice', 0.045, 0.026, 0.036), ('scribe fillet', 0.015, 0.014, 0.024)] if maid else
+             [('cornice', 0.040, 0.024, 0.032), ('scribe fillet', 0.015, 0.012, 0.022)])
+    crown_h = sum(c_[1] for c_ in crown)
+    B.box('plinth', (xl + 0.03, xh - 0.03), (yf + 0.045, yb - 0.002), (0.0005, plinth), shadow(), bevel=0.002)
+    B.box('carcass', (xl, xh), (cy0, yb), (plinth, top - crown_h), mat, bevel=0.003)
+    mid = (xl + xh) / 2; rv = 0.0015                                       # 3 mm reveal on the split
+    split_z = old_top
+    if maid:
+        tiers = [('body', plinth + 0.003, split_z - 0.002), ('loft', split_z + 0.035 + 0.003, top - crown_h - 0.003)]
+        B.box('waist bead', (xl - (0.012 if exL else 0), xh + (0.012 if exR else 0)), (yf - 0.012, yb), (split_z, split_z + 0.035), mat, bevel=0.011, segments=4, rot=ROT90)
+    else:
+        tiers = [('body', plinth + 0.003, split_z - rv), ('loft', split_z + rv, top - crown_h - 0.003)]
+    hp = []
+    for tier, z0, z1 in tiers:
+        for k, (x0, x1) in enumerate(((xl + 0.0015, mid - rv), (mid + rv, xh - 0.0015))):
+            g = leaf(B, f'{tier} leaf{k}', x0, x1, z0, z1, yf, cy0, 'chamfer' if maid else 'shaker', mat)
+            x = (x1 - g['sw'] / 2) if k == 0 else (x0 + g['sw'] / 2)
+            zz = 1.05 if tier == 'body' else z0 + g['br'] / 2
+            B.knob(f'{tier} knob{k}', x, yf, zz, br); hp.append((tier, k, round(zz, 3)))
+    z = top - crown_h
+    for nm, hh, pf, ps_ in crown:
+        zz = top if nm == 'scribe fillet' else z + hh
+        B.box(f'crown {nm}', (xl - (ps_ if exL else 0), xh + (ps_ if exR else 0)), (yf - pf, yb), (z + 0.0003, zz), mat,
+              bevel=0.012 if nm == 'cornice' else 0.003, segments=4 if nm == 'cornice' else 2, rot=ROT90)
+        z += hh
+    return dict(unit=spec['unit'], kind='framed teak almirah (re-made, same footprint)' if maid else 'sage painted shaker tall cupboard (re-made, same footprint)',
+                source=spec['source'], rooms=_rooms_of(o), old_top=round(old_top, 4), ceiling=round(zc, 4), ceiling_by=cn,
+                beam=(zmax - zc) > 0.005, new_top=round(top, 4), leaves=4, hardware_heights=hp, walls=walls, obstructions=obs,
+                created=[root.name] + [x.name for x in B.objs]), None
 
 
 # --------------------------------------------------------------------------------------------------------------- apply
@@ -463,21 +622,22 @@ def clear(log=print):
 def apply(log=print):
     removed_prev = clear(log)
     bpy.context.view_layer.update()
-    sc = bpy.context.scene; dg = bpy.context.evaluated_depsgraph_get()
+    sc = bpy.context.scene
     units, skipped = discover(log)
-    done, notdone = [], []
+    done, notdone, removed, modified = [], [], [], []
     for u in units:
-        fn = {'case': build_case, 'open': build_open, 'slab': build_slab}[u['kind']]
-        try:
-            rep, why = fn(u, sc, dg, log)
+        dg = bpy.context.evaluated_depsgraph_get()
+        fn = build_almirah if u['kind'] == 'almirah' else build_decor
+        try: rep, why = fn(u, sc, dg, log, removed, modified)
         except Exception as e:
             import traceback; traceback.print_exc(); rep, why = None, f'error: {e}'
-        if rep: done.append(rep); log(f"v8_fullheight: {rep['unit']}: top {rep['old_top']:.3f} -> {rep['new_top']:.3f} (ceiling {rep['ceiling']:.3f} {rep['ceiling_by']}) +{len(rep['created'])} objs")
+        if rep: done.append(rep); log(f"v8_fullheight: {rep['unit']}: top {rep['old_top']:.3f} -> {rep['new_top']:.3f} (ceiling {rep['ceiling']:.3f}) +{len(rep['created'])} objs")
         else: notdone.append((u['name'], why)); log(f"v8_fullheight: {u['name']}: skipped ({why})")
+        bpy.context.view_layer.update()
     for s in skipped: log(f'v8_fullheight: not extended: {s[0]} ({s[1]})')
-    bpy.context.view_layer.update()
-    return dict(extended=done, not_extended=[dict(unit=a, reason=b) for a, b in notdone] +
-                [dict(unit=a, reason=b, top=c) for a, b, c in skipped], removed_previous_v8_objects=removed_prev)
+    return dict(extended=done, removed=removed, modified=modified,
+                not_extended=[dict(unit=a, reason=b) for a, b in notdone] + [dict(unit=a, reason=b, top=c) for a, b, c in skipped],
+                removed_previous_v8_objects=removed_prev)
 
 
 # --------------------------------------------------------------------------------------------------------------- check
@@ -487,48 +647,50 @@ def _bvh_world(o, dg):
     return BVHTree.FromPolygons(vs, ps) if ps else None
 
 
+def _unit_root(o):
+    while o.parent and o.parent.name.startswith(PREFIX): o = o.parent
+    return o.parent.name if o.parent else o.name
+
+
 def check(rep=None, log=print):
-    """every extended unit's top within 5 mm of the ceiling / soffit (re-probed), and no new part intersects anything"""
+    """each unit's top within 5 mm of the ceiling / soffit above it; no new part intersects anything outside its unit, nor the
+    unit's own kept carcass / skirt / feet"""
     bpy.context.view_layer.update(); sc = bpy.context.scene; dg = bpy.context.evaluated_depsgraph_get()
     new = [o for o in bpy.data.objects if o.name.startswith(PREFIX) and o.type == 'MESH']
     groups = {}
-    for o in new: groups.setdefault(o.parent.name if o.parent else '', []).append(o)
+    for o in new: groups.setdefault(_unit_root(o), []).append(o)
     out = dict(units=[], clashes=[])
     others = [o for o in bpy.data.objects if o.type == 'MESH' and not o.name.startswith(PREFIX) and o.visible_get()]
-    obb = {o.name: _wbbox([o]) for o in others}
-    cache = {}
+    obb = {o.name: _wbbox([o]) for o in others}; cache = {}
+    bv = {o.name: _bvh_world(o, dg) for o in new}
     for host, objs in groups.items():
-        lo, hi = _wbbox(objs)
-        # top gap: rays from inside the top-most parts up to the first structural hit
-        gaps = []
+        lo, hi = _wbbox(objs); gaps = []
         for o in objs:
             olo, ohi = _wbbox([o])
             if ohi.z < hi.z - 0.002: continue
             for fx in (0.2, 0.5, 0.8):
                 for fy in (0.2, 0.5, 0.8):
-                    p = Vector((olo.x + (ohi.x - olo.x) * fx, olo.y + (ohi.y - olo.y) * fy, ohi.z - 0.0005))
-                    z, n, _ = _ray_up(sc, dg, p, set())
+                    z, n, _ = _ray_up(sc, dg, Vector((olo.x + (ohi.x - olo.x) * fx, olo.y + (ohi.y - olo.y) * fy, ohi.z - 0.0005)), set())
                     if z is not None: gaps.append(z - ohi.z)
         for o in objs:
-            bo = _bvh_world(o, dg); olo, ohi = _wbbox([o])
+            bo = bv[o.name]; olo, ohi = _wbbox([o])
             if bo is None: continue
             for t in others:
                 tlo, thi = obb[t.name]
                 if any(olo[i] > thi[i] + 1e-4 or ohi[i] < tlo[i] - 1e-4 for i in range(3)): continue
                 if t.name not in cache: cache[t.name] = _bvh_world(t, dg)
-                bt = cache[t.name]
-                if bt is not None and bo.overlap(bt): out['clashes'].append((o.name, t.name))
-        out['units'].append(dict(host=host, top=round(hi.z, 4), max_gap_to_ceiling=round(max(gaps), 4) if gaps else None,
+                if cache[t.name] is not None and bo.overlap(cache[t.name]): out['clashes'].append((o.name, t.name))
+        out['units'].append(dict(host=host, top=round(hi.z, 4), max_gap=round(max(gaps), 4) if gaps else None,
                                  min_gap=round(min(gaps), 4) if gaps else None, ok=bool(gaps) and max(gaps) <= 0.005 and min(gaps) >= 0))
-    # new-vs-new between different units
-    bv = {o.name: _bvh_world(o, dg) for o in new}
-    for i, a in enumerate(new):
-        for b in new[i + 1:]:
-            if a.parent == b.parent: continue
-            if bv[a.name] and bv[b.name] and bv[a.name].overlap(bv[b.name]): out['clashes'].append((a.name, b.name))
+    keys = list(groups)
+    for i, a in enumerate(keys):
+        for b in keys[i + 1:]:
+            for x in groups[a]:
+                for y in groups[b]:
+                    if bv[x.name] and bv[y.name] and bv[x.name].overlap(bv[y.name]): out['clashes'].append((x.name, y.name))
     out['all_ok'] = all(u['ok'] for u in out['units']) and not out['clashes']
-    for u in out['units']: log(f"check: {u['host']}: top {u['top']:.4f}, gap to ceiling {u['min_gap']}..{u['max_gap_to_ceiling']} {'OK' if u['ok'] else 'FAIL'}")
-    log(f"check: clashes: {len(out['clashes'])} {out['clashes'][:10]}")
+    for u in out['units']: log(f"check: {u['host']}: top {u['top']:.4f}, gap to ceiling {u['min_gap']}..{u['max_gap']} {'OK' if u['ok'] else 'FAIL'}")
+    log(f"check: clashes: {len(out['clashes'])} {out['clashes'][:12]}")
     return out
 
 
@@ -540,8 +702,13 @@ if __name__ == '__main__':
     chk = check(rep)
     bpy.ops.wm.save_as_mainfile(filepath=dst, compress=True)
     created = [dict(name=n, unit=u['unit']) for u in rep['extended'] for n in u['created']]
-    js = dict(module='v8_fullheight', rule='All fittings such as cupboards, wall fittings and kitchen cupboards should be extended to the ceiling',
-              source=os.path.basename(src), removed=[], moved=[], created=created, units=rep['extended'], not_extended=rep['not_extended'],
+    js = dict(module='v8_fullheight', round=2,
+              rule='All fittings such as cupboards, wall fittings and kitchen cupboards should be extended to the ceiling',
+              source=os.path.basename(src), removed=rep['removed'], moved=[], modified=rep['modified'], created=created,
+              units=rep['extended'], not_extended=rep['not_extended'],
+              notes=['Bedroom 2: the bed foot and Nightstand #97 stand in front of the lower leaves of Wardrobe #98 (audit #19) - for the rooms package; furniture not moved here.',
+                     'Master walk-in units are handled by package A2 (not by this module).',
+                     'Utility tall unit: no duct / shaft / column at that position in plan.json walls/rooms or the build scripts; 0.36 m deep = cupboard depth -> treated as storage.'],
               check=dict(all_ok=chk['all_ok'], units=chk['units'], clashes=chk['clashes']))
     with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'v8_fullheight.json'), 'w') as f:
         json.dump(js, f, indent=1, default=str)
