@@ -234,10 +234,11 @@ BEAM_ROOMS = ('Dining', 'Living', 'Family Lounge', 'Kitchen')     # their fittin
 # diameter with a thin 7 mm rolled rim; open underneath, closed by a shallow opal dome -> 75 mm overall drop
 BODY_PROFILE = [(0.0, 0.0), (0.050, 0.0), (0.050, -0.009), (0.046, -0.013), (0.024, -0.015), (0.024, -0.020),
                 (0.060, -0.026), (0.105, -0.038), (0.140, -0.049), (0.157, -0.055), (0.160, -0.059), (0.157, -0.062),
-                (0.153, -0.060)]
-OPAL_PROFILE = [(0.154, -0.0595), (0.150, -0.063), (0.130, -0.068), (0.090, -0.072), (0.0, -0.075)]
-FITTING_DROP = 0.075
-LIGHT_IN_FITTING = 0.064      # point light sits inside the opal, below the dish -> ceiling is lit by bounce, no shadow disc
+                (0.148, -0.0615), (0.110, -0.0595), (0.105, -0.0575)]          # 7 mm rolled rim + 45 mm brass gallery ring
+# small opal dome (210 mm) seated in the gallery: from below the fitting reads brass-with-glass, not a white disc
+OPAL_PROFILE = [(0.1065, -0.0590), (0.104, -0.065), (0.092, -0.073), (0.065, -0.079), (0.0, -0.082)]
+FITTING_DROP = 0.082
+LIGHT_IN_FITTING = 0.0695     # point light sits inside the opal dome, under the brass gallery -> ceiling lit by bounce, no shadow disc
 
 
 def _lathe(name, prof, mat, segs=48):
@@ -263,10 +264,10 @@ def _opal_mat():
     if m: return m
     m = bpy.data.materials.new(PREFIX + 'opal glass'); m.use_nodes = True
     nt = m.node_tree; p = next(n for n in nt.nodes if n.type == 'BSDF_PRINCIPLED')
-    p.inputs['Base Color'].default_value = (0.93, 0.86, 0.74, 1); p.inputs['Roughness'].default_value = 0.35
-    for k, v in (('Transmission Weight', 0.25), ('Subsurface Weight', 0.15)):
+    p.inputs['Base Color'].default_value = (0.92, 0.84, 0.70, 1); p.inputs['Roughness'].default_value = 0.5
+    for k, v in (('Transmission Weight', 0.08), ('Subsurface Weight', 0.3)):
         if k in p.inputs: p.inputs[k].default_value = v
-    p.inputs['Emission Strength'].default_value = 1.2
+    p.inputs['Emission Strength'].default_value = 0.8
     _blackbody_into(nt, p.inputs['Emission Color'], WARM_K, (1.0, 1.0, 1.0), p.location.x, p.location.y - 300)
     m[TAG] = 'created'
     return m
@@ -303,7 +304,7 @@ def fix_fittings(log=print, report=None):
         if li is not None and li.type == 'LIGHT':
             old = tuple(round(v, 3) for v in li.matrix_world.translation)
             li.parent = None; li.location = (cx, cy, cz - LIGHT_IN_FITTING)
-            li.data.shadow_soft_size = 0.025
+            li.data.shadow_soft_size = 0.008
             try: li.visible_glossy = False
             except AttributeError: pass
             rep['moved'].append(dict(name=li.name, old=old, new=tuple(round(v, 3) for v in li.location), why='inside the new semi-flush fitting'))
