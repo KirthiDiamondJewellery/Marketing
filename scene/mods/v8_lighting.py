@@ -73,7 +73,13 @@ def room_of(p):
     return None
 
 
+# Per-light overrides (take precedence). 'Foyer – Light' lost the glowing white disc that used to add
+# light to the foyer, and now sits inside the lantern, so it is raised to restore the room's level.
+LIGHT_GAIN = {'Foyer – Light': 1.5}
+
+
 def gain_for(room, light_name=''):
+    if light_name in LIGHT_GAIN: return LIGHT_GAIN[light_name]
     if light_name.startswith(MASTER_KEEP) or room == 'Master Bedroom': return 1.0
     if room in ROOM_GAIN: return ROOM_GAIN[room]
     if room in SIMILAR and SIMILAR[room] in ROOM_GAIN: return ROOM_GAIN[SIMILAR[room]]
