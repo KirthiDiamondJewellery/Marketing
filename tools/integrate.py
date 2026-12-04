@@ -51,6 +51,10 @@ def stage(man, work, fetch=True):
     if not os.path.exists(os.path.join(st, 'scene', 'assets')): os.symlink(os.path.join(work, 'assets'), os.path.join(st, 'scene', 'assets'))
     os.makedirs(os.path.join(work, 'assets', 'ph_cache'), exist_ok=True)
     os.symlink(os.path.join(work, 'assets', 'ph_cache'), os.path.join(mods, 'ph_cache'))
+    # S/out: v8_master_walkin_a2 (PLAN1) and v5_baths read plan json from scene/out only; v8_wallfix looks there first, then plans/.
+    os.makedirs(os.path.join(st, 'scene', 'out'), exist_ok=True)
+    for src, dst in (('plans/plan.json', 'plan.json'), ('plans/corrected/plan_corrected.json', 'plan_corrected.json')):
+        if os.path.exists(os.path.join(st, src)): shutil.copy(os.path.join(st, src), os.path.join(st, 'scene', 'out', dst))
     info = []
     for m in man['modules']:
         ref, path = m['source'].split(':', 1)
