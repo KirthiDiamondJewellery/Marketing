@@ -34,9 +34,9 @@ def landscape(W, H, cream, rng):
         for (lam, a), ph in zip(waves, phase): r += amp * a * np.sin(2 * np.pi * u / lam + ph)
         return r
     layers = [  # (ridge base z, amplitude, colour, alpha at ridge, fade depth below the ridge)
-        (1.64, 0.06, (214, 208, 190), 0.55, 0.30, [(2.7, 1.0), (1.1, 0.45), (0.45, 0.15)]),
-        (1.53, 0.04, (206, 203, 186), 0.50, 0.22, [(1.9, 1.0), (0.8, 0.5), (0.33, 0.15)]),
-        (1.43, 0.025, (210, 202, 178), 0.45, 0.12, [(1.4, 1.0), (0.6, 0.4)]),
+        (1.74, 0.05, (214, 208, 190), 0.55, 0.30, [(2.7, 1.0), (1.1, 0.45), (0.45, 0.15)]),
+        (1.62, 0.04, (206, 203, 186), 0.50, 0.22, [(1.9, 1.0), (0.8, 0.5), (0.33, 0.15)]),
+        (1.50, 0.025, (210, 202, 178), 0.45, 0.12, [(1.4, 1.0), (0.6, 0.4)]),
     ]
     for base, amp, col, a0, fade, waves in layers:
         r = ridge(base, amp, waves, rng.uniform(0, 6.28, len(waves)))
@@ -45,7 +45,7 @@ def landscape(W, H, cream, rng):
         edge = np.clip(1 - np.abs(dz) / 0.004, 0, 1) * 0.25            # faint ink ridge line
         a = np.clip(a + edge * (dz > -0.004), 0, 1)[..., None]
         img = img * (1 - a) + np.array(col, np.float32) * a
-    g = np.clip((1.40 - z) / 0.16, 0, 1) ** 1.3 * 0.75                # sandy ground below z 1.40
+    g = np.clip((1.44 - z) / 0.12, 0, 1) ** 1.3 * 0.8                 # sandy ground below z 1.44
     img = img * (1 - g[:, None, None]) + np.array((212, 198, 160), np.float32) * g[:, None, None]
     im = Image.fromarray(np.clip(img, 0, 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(1.5))
     out = np.asarray(im).astype(np.float32)
@@ -63,7 +63,7 @@ def main(src, out):
     S = Image.open(src).convert('RGB').crop((0, 0, 2880, GROUND_ROW))
     a = np.asarray(S).astype(np.float32); cream = a[30:120, 1950:2250].reshape(-1, 3).mean(0)
     W, H = int(round(CHAIN_LEN * PX)), int(round((Z1 - Z0) * PX)); rng = np.random.default_rng(11)
-    canvas = landscape(W, H, cream, rng)
+    canvas = landscape(W, H, cream, rng); band0 = canvas.copy()
     k = PX / SRC_PPM; top_row = int(round((Z1 - (CAP + GROUND_ROW / SRC_PPM)) * PX))
     def paste(x0, x1, u_left, feather=(0.15, 0.15)):
         """source columns x0..x1 in viewer orientation, viewer-left edge at chain u_left (mirrored into the chain)"""
@@ -77,26 +77,67 @@ def main(src, out):
         A = (vt[:, None] * al[None, :])[..., None]
         xa, xb = max(0, cx0), min(W, cx0 + w); ya, yb = max(0, ry), min(H, ry + h)
         canvas[ya:yb, xa:xb] = canvas[ya:yb, xa:xb] * (1 - A[ya - ry:yb - ry, xa - cx0:xb - cx0]) + arr[ya - ry:yb - ry, xa - cx0:xb - cx0] * A[ya - ry:yb - ry, xa - cx0:xb - cx0]
-    # north / hero wall: banyan .. bamboo; viewer-left edge on the bath-door jamb (u 2.92), right end runs into the joinery
-    paste(520, 2880, 2.92, feather=(0.0, 0.0))
-    # south / crib wall = continuous WALLPAPER from the cap rail to the crown, room corner to the passage-door casing and over the
-    # door head (client decision r5). Different arrangement from the hero wall, every column a real artwork column (no alpha):
-    #   s 0..2.70 (window corner -> just past the crib): artwork x 2138..0 read left-to-right as 0..2138: palms + DEER centred over
-    #     the crib (deer src x 340 at s 2.27 = crib centre x -5.60), banyan + langur, the elephant pair and the parakeets toward the
-    #     window corner (the sconce sits in the misty-hill band above the calf);
-    #   s 2.70..3.71: artwork x 2880..2080 (bamboo + mango), joined at s 2.70 on the artwork's own wrap seam (x 2880 | 0);
-    #   s 3.71..4.30: mango canopy mirrored about x 2080 (over the door head and the 130 mm pier: no animals).
-    # one deer, one langur, two elephants, two parakeets on this wall; horizon and ground line identical to the hero wall
-    Sr = np.asarray(S.resize((round(S.width * k), round(S.height * k)), Image.LANCZOS)).astype(np.float32); hS = Sr.shape[0]
-    def src_x(sw):
-        if sw >= 3.71: return 2080 + (sw - 3.71) * SRC_PPM
-        if sw >= 2.70: return 2880 - (sw - 2.70) * SRC_PPM
-        return (2.70 - sw) * SRC_PPM
-    u_s0, L_s = 7.04, 4.30
+    # Wallpaper mapping, column by column along the wall chain (every art column is a real artwork column, hard stops only at the
+    # room's real stops: window linings, door openings / casing, the joinery). src(u) = artwork x for chain u, or None = landscape span.
+    #  north (hero) wall u 0..3.577: x 2833..0 (bamboo, mango, parakeets, elephants, langur on the banyan) up to the bath-door opening,
+    #    over the door head (palm crowns) and on round the NW corner onto the window pier: u 3.577..4.186 = x 2880..2398 (artwork wrap
+    #    seam x 0|2880 on the 31 mm pier) -> horizon continuous round the corner;
+    #  west piers: north pier = art (above); south pier u 6.204..7.04 = landscape span;
+    #  south (crib) wall, s = u - 7.04: s 0..2.043 landscape span (open misty hills, sandy ground, fern foreground) -> the art fades in
+    #    over 30 mm from x 520; s 2.043..2.70 = x 520..0 palms + DEER centred over the crib (x 340 at s 2.27); s 2.70..3.71 =
+    #    x 2880..2080 bamboo + mango (wrap seam); s >= 3.71 mango canopy reflected about x 2080 over the door head, the pier and on
+    #    round the SE corner along the east strip to the joinery (reflected again at x 2880).
+    #  -> elephants, langur, parakeets only on the hero wall; deer only on the crib wall.
+    Sr = np.asarray(S.resize((round(S.width * k), round(S.height * k)), Image.LANCZOS)).astype(np.float32); hS, wS = Sr.shape[:2]
+    def refl(x):
+        x = x % (2 * 2880); return x if x <= 2880 else 2 * 2880 - x
+    def src_of(u):
+        if u < 3.577: return 520 + (2.92 - u) * SRC_PPM, 1.0
+        if u < 4.19: return 2880 - (u - 3.577) * SRC_PPM, 1.0
+        if u < 7.04: return None, 0.0
+        sw = u - 7.04
+        if sw >= 3.71: return refl(2080 + (sw - 3.71) * SRC_PPM), 1.0
+        if sw >= 2.70: return 2880 - (sw - 2.70) * SRC_PPM, 1.0
+        if sw >= 2.0625: return (2.70 - sw) * SRC_PPM, 1.0
+        a_ = max(0.0, 1 - (2.0625 - sw) / 0.03)
+        return (505 + (2.0625 - sw) * SRC_PPM, a_) if a_ > 0 else (None, 0.0)
     ya, yb = max(0, top_row), min(H, top_row + hS)
-    for cx in range(int(round(u_s0 * PX)), min(W, int(round((u_s0 + L_s) * PX)))):
-        sw = (cx + 0.5) / PX - u_s0; sx = int(round(src_x(sw) * k)) % Sr.shape[1]
-        canvas[ya:yb, cx] = Sr[ya - top_row:yb - top_row, sx]
+    # fern foreground for the landscape spans: the artwork's own fern strip (z < 1.135, under the elephants' feet, x 1100..2000),
+    # reflected-tiled, blended in over 25 mm so the spans land on the cap with the same foreground as the art
+    zrow = lambda z: int(round((Z1 - z) * PX))
+    r0 = zrow(1.135); fx0, fx1 = int(1100 * k), int(2000 * k)
+    def fern_col(n):
+        m = n % (2 * (fx1 - fx0)); m = m if m < (fx1 - fx0) else 2 * (fx1 - fx0) - 1 - m
+        return Sr[r0 - top_row:yb - top_row, fx0 + m]
+    fa = np.clip((np.arange(r0, yb) - (r0 - 0.025 * PX)) / (0.025 * PX), 0, 1)[:, None]
+    for cx in range(W):
+        u = (cx + 0.5) / PX; sx, a_ = src_of(u)
+        band_col = canvas[ya:yb, cx].copy()
+        if a_ < 1.0 and not (4.19 <= u < 6.204):                       # landscape span (not the window opening): fern foreground
+            band_col[r0 - ya:] = band_col[r0 - ya:] * (1 - fa) + fern_col(cx) * fa
+        if sx is None: canvas[ya:yb, cx] = band_col; continue
+        col = Sr[ya - top_row:yb - top_row, int(round(sx * k)) % wS]
+        canvas[ya:yb, cx] = col * a_ + band_col * (1 - a_)
+    # the banyan canopy reaches over the deer (x > 280, z > 2.40): it belongs to the hero wall, so here it dissolves into the sky
+    def ss(x, e0, e1): t = np.clip((x - e0) / (e1 - e0), 0, 1); return t * t * (3 - 2 * t)
+    ca, cb = int(round((7.04 + 2.0325) * PX)), int(round((7.04 + 2.70 - 280 / SRC_PPM) * PX)); rz = zrow(2.40)
+    zz = Z1 - (np.arange(rz) + 0.5) / PX; srcx = (2.70 - ((np.arange(ca, cb) + 0.5) / PX - 7.04)) * SRC_PPM
+    A = (ss(zz, 2.40, 2.53)[:, None] * ss(srcx, 280, 350)[None, :])[..., None]
+    canvas[:rz, ca:cb] = canvas[:rz, ca:cb] * (1 - A) + band0[:rz, ca:cb] * A
+    # seam tone match: at each seam the per-row colour step (median of 40 px each side, clamped, smoothed in z) is spread as a linear ramp over
+    # `span` m on one side, so skies, hills and ground meet without a visible step
+    def tone_match(u_seam, side, span):
+        c = int(round(u_seam * PX)); L = np.median(canvas[:, c - 44:c - 3], 1); Rr_ = np.median(canvas[:, c + 3:c + 44], 1)
+        d = np.clip((Rr_ - L) if side < 0 else (L - Rr_), -18, 18)
+        from scipy.ndimage import gaussian_filter1d
+        d = gaussian_filter1d(d, 22, axis=0)
+        n = int(span * PX)
+        for i in range(n):
+            w_ = 1 - i / n; x = c - 1 - i if side < 0 else c + i
+            canvas[:, x] += d * w_
+    tone_match(7.04 + 2.0625, -1, 0.60)            # landscape span (lower chain u) toward the deer block
+    tone_match(7.04 + 2.70, +1, 0.35)             # artwork wrap seam x 0|2880 on the crib wall
+    tone_match(3.577, -1, 0.35)                   # artwork wrap seam over the bath door
     # no fade at the bottom: the ground band runs at full strength down onto the cap rail
     lo = rng.normal(0, 1, (H // 48 + 2, W // 48 + 2)).astype(np.float32); lo = np.array(Image.fromarray(lo).resize((W, H), Image.BICUBIC))
     canvas *= (1 + 0.004 * lo + 0.012 * (rng.random((H, W)).astype(np.float32) - 0.5))[..., None]

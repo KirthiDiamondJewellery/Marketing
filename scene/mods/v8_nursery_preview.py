@@ -16,19 +16,25 @@ c.max_bounces = 8; c.diffuse_bounces = 4; c.glossy_bounces = 4; c.sample_clamp_i
 sc.render.resolution_x, sc.render.resolution_y, sc.render.resolution_percentage = 1280, 800, int(os.environ.get('PCT', 100))
 sc.render.image_settings.file_format = 'JPEG'; sc.render.image_settings.quality = 90
 sc.render.use_compositing = False
+sc.view_settings.use_white_balance = True            # STYLE render grade: 2700 K lamps, 3500 K camera white balance
+sc.view_settings.white_balance_temperature = 3500
 cam = bpy.data.objects.new('v8prev cam', bpy.data.cameras.new('v8prev cam')); sc.collection.objects.link(cam); sc.camera = cam
 cam.data.sensor_width = 36; cam.data.clip_start = 0.05
 VIEWS = {   # (camera, look-at, lens mm, shift_y): level cameras (straight verticals), 1.45-1.55 m eye height, 24 mm
     'door_view':      ((-4.35, 0.78, 1.50), (-6.2, 3.3), 24, -0.04),
-    'crib_wall':      ((-6.55, 3.00, 1.45), (-6.55, 0.00), 26, -0.13),
+    'crib_wall':      ((-6.95, 3.00, 1.50), (-6.95, 0.00), 24, -0.15),
     'joinery':        ((-7.35, 2.62, 1.50), (-3.8, 2.55), 24, 0.12),
     'glider_corner':  ((-4.95, 2.95, 1.50), (-6.30, 0.00), 26, -0.12),
     'daybed':         ((-4.55, 0.75, 1.45), (-5.90, 2.60), 24, -0.14),
-    'window_wall':    ((-5.85, 1.56, 1.55), (-7.87, 1.56), 24, 0.10),
+    'window_wall':    ((-4.18, 1.50, 1.40), (-7.87, 1.50), 24, -0.034),
     'plan_check':     ((-5.72, 1.39, 2.55), None, 0, 0),
     'from_bath_door': ((-7.35, 2.80, 1.50), (-4.6, 0.6), 24, 0.06),
     'glider_detail':  ((-6.30, 1.80, 1.20), (-7.15, 0.28), 28, -0.36),
     'skirting_detail': ((-6.75, 1.25, 0.50), (-7.869, -0.283), 26, 0.0),
+    'skirting_casing': ((-4.30, 0.70, 0.40), (-4.75, -0.28), 26, 0.0),
+    'skirting_jamb':  ((-7.00, 1.95, 0.35), (-7.87, 2.57), 26, 0.0),
+    'niche_detail':   ((-5.00, 1.81, 1.55), (-3.62, 1.81), 32, 0.0),
+    'chandelier_rose': ((-4.60, 2.60, 1.50), (-6.00, 1.15), 28, 0.42),
     'daybed_detail':  ((-5.00, 1.00, 1.25), (-5.95, 2.60), 30, -0.30),
 }
 os.makedirs(out, exist_ok=True)
@@ -47,7 +53,8 @@ for k, (loc, tgt, lens, sh) in VIEWS.items():
     def root(o):
         while o.parent: o = o.parent
         return o.name
-    HIDE = {'skirting_detail': ('v8_nursery Glider armchair', 'v8_nursery Peacock drum table', 'v8_nursery Knit pouf')}   # detail only
+    HIDE = {'skirting_detail': ('v8_nursery Glider armchair', 'v8_nursery Peacock drum table', 'v8_nursery Knit pouf'),     # detail views only
+            'skirting_jamb': ('v8_nursery Sage drapes', 'Bedroom 1 – Curtains #86')}
     hid2 = [o for o in bpy.data.objects if root(o) in HIDE.get(k, ())]
     for o in hid2: o.hide_render = True
     sc.render.filepath = os.path.join(out, f'nursery_{k}.jpg'); bpy.ops.render.render(write_still=True); print('WROTE', sc.render.filepath, flush=True)

@@ -17,10 +17,10 @@ Built (every object named 'v8_nursery ...', collection 'v8_nursery objects'):
   - floor-to-ceiling sage joinery (east wall) with drawers, panelled cupboards, arched LED-washed niche, antique-brass mushroom knobs;
   - pale oak crib (south wall) with arched slatted sides, under-drawer, fitted sheet;
   - oatmeal boucle nursery glider (rounded track arms, crushed seat cushion, raked tight back) on a walnut glider base, saffron lumbar,
-    cloth-draped peacock chunky-knit throw; round saffron chunky-knit pouf; peacock drum table with a painted pitara; saffron
-    pleated antique-brass sconce;
+    cloth-draped peacock chunky-knit throw, indigo cotton lumbar; round saffron chunky-knit pouf; peacock drum table with a
+    painted pitara and a turned wooden-bead lamp;
   - walnut platform daybed alone on the north wall (indigo linen mattress, saffron bolster, saffron chunky-knit + indigo linen cushions);
-  - cream 5-arm chandelier with linen shades, frosted diffusers and glass drops; sage linen drapes on a 25 mm antique-brass rod;
+  - cream 5-arm chandelier with linen shades, frosted diffusers and glass drops; cloth-sim sage linen drapes on a brass rod;
   - flat-weave rug (2.95 x 2.30 m): plain cream wool field, indigo / saffron / peacock striped border; soft window fill + 2700 K
     ceiling bounce (camera-invisible area lights).
 Clearances: >= 0.8 m in front of the joinery, Bathroom 1 door zone empty, passage door swing empty, >= 0.9 m walkways.
@@ -556,10 +556,6 @@ def make_walls():
                 for nm2, (s0, s1, z0, z1) in (('L', (a - CASING, a, 0.0, h + CASING)), ('R', (b, b + CASING, 0.0, h + CASING)), ('head', (a, b, h, h + CASING))):
                     x, y = _wall_pt(wall, (s0 + s1) / 2, 0.010)
                     grain_uv(box(f'Passage architrave {nm2}', (s1 - s0, 0.020, z1 - z0), (x, y, (z0 + z1) / 2), old_teak_uv(), R, bevel=0.003), 1.5)
-    # the hero-wall artwork ends on the bath-door jamb line: a 20 mm antique-brass bead from the cap rail to the crown finishes it
-    # (no printed field meets cream on a bare cut)
-    w = next(w for w in WALLS if w[0] == 'N'); x, y = _wall_pt(w, 2.92 - 0.010, 0.004)
-    box('Mural end bead N', (0.020, 0.008, 2.73 - (DADO + 0.002)), (x, y, (2.73 + DADO + 0.002) / 2), brass(), R, bevel=0.002)
     make_crown(R)
     return R
 
@@ -658,9 +654,9 @@ def wood_uv(name, img_name, tint, rough=0.45, fallback='#8a5a30', ao_dirt=0.0):
     return m
 
 
-def oak_uv(): return wood_uv('oak pale natural', 'oak_veneer_01_diff_2k.jpg', (1.8, 1.85, 2.5), rough=0.5, fallback='#c4a67a')   # lifted to read pale oak (#c9a777-#b8935f) under 2700 K
-def walnut_uv(): return wood_uv('walnut dark satin', 'walnut_veneer_diff_2k.jpg', (0.20, 0.125, 0.075), rough=0.35, fallback='#5f3e26')
-def old_teak_uv(dirt=0.0): return wood_uv('old teak' + (' worn' if dirt else ''), 'teak_veneer_diff_2k.jpg', (0.28, 0.15, 0.07), rough=0.45, fallback='#7a4d2a', ao_dirt=dirt)
+def oak_uv(): return wood_uv('oak pale natural', 'oak_veneer_01_diff_2k.jpg', (0.873, 0.771, 0.569), rough=0.5, fallback='#c4a67a')   # true albedo: texture mean -> #c4a67a pale oak
+def walnut_uv(): return wood_uv('walnut dark satin', 'walnut_veneer_diff_2k.jpg', (0.212, 0.116, 0.060), rough=0.35, fallback='#5f3e26')   # true albedo -> #5f3e26
+def old_teak_uv(dirt=0.0): return wood_uv('old teak' + (' worn' if dirt else ''), 'teak_veneer_diff_2k.jpg', (0.283, 0.151, 0.074), rough=0.45, fallback='#7a4e2c', ao_dirt=dirt)
 def linen_weave(name, hexcol, scale=420.0, strength=0.25):
     full = PFX + name; m = bpy.data.materials.get(full)
     if m: return m
@@ -677,7 +673,7 @@ def linen_weave(name, hexcol, scale=420.0, strength=0.25):
 def blockprint_mat(repeat_m=0.30):
     return img_mat('blockprint %.2f' % repeat_m, image(os.path.join(HERE, 'v8_nursery_blockprint.png'), 'v8_nursery_blockprint.png'),
                    rough=0.85, uv=False, scale=1.0 / repeat_m, sheen=0.4)
-INDIGO, SAFFRON, PEACOCK = '#0b2680', '#d39a35', '#2f6f78'   # indigo base renders ~#3b4f80 under the 2700 K light
+INDIGO, SAFFRON, PEACOCK = '#34477a', '#d39a35', '#2f6f78'   # TRUE albedos (STYLE render grade: 2700 K lamps, 3500 K camera WB; no pre-compensation)
 
 
 
@@ -845,17 +841,48 @@ def make_joinery():
     box('Niche book sage', (0.22, 0.16, 0.030), (-3.84, yc + 0.12, 1.31 + 0.015), bk('#a9b796'), R, bevel=0.003)
     box('Niche book cream', (0.20, 0.15, 0.024), (-3.845, yc + 0.12, 1.34 + 0.012), bk('#e6d9bd'), R, bevel=0.003, rot=Matrix.Rotation(0.12, 3, 'Z'))
     b2 = new_root('Niche wooden elephant'); b2.parent = R; place(b2, (-3.86, yc + 0.12, 1.364), -math.pi / 2); make_wood_elephant(b2, 1.25)
-    pot = mat('terracotta pot', '#b0603a', rough=0.75, noise_var=0.12)
-    cyl('Niche plant pot', 0.085, 0.17, (-3.83, yc, 1.71 + 0.085), pot, R, r_top=0.10, segs=36, bevel=0.006)
-    cyl('Niche plant pot rim', 0.104, 0.025, (-3.83, yc, 1.71 + 0.17), pot, R, segs=36, bevel=0.004)
-    leafm = mat('trailing leaf', '#5f7a45', rough=0.5); rnd = random.Random(4)
-    for k in range(18):
-        a = (k / 18 - 0.5) * 2.4; p0 = Vector((-3.83, yc, 1.89)); ln = rnd.uniform(0.15, 0.42)
-        pts = [p0 + Vector((-0.06 * math.cos(a) * i - (0.0 if i < 3 else 0.02 * (i - 2)), 0.07 * math.sin(a) * i, 0.03 * i if i < 2 else 0.06 - 0.06 * (i - 2) ** 1.25)) for i in range(int(ln / 0.06) + 3)]
-        pts = [Vector((max(p.x, xd + 0.015) if p.z < 1.71 else max(p.x, xf + 0.02), p.y, p.z)) for p in pts]
-        tube(f'Niche plant stem {k}', pts, 0.0025, leafm, R, m=5)
-        for j, p in enumerate(pts[1:]):
-            sphere(f'Niche plant leaf {k}.{j}', 0.03, (p.x, p.y + rnd.uniform(-0.015, 0.015), p.z), leafm, R, scale=(1, 0.35, 0.8), segs=10)
+    # string-of-pearls in a terracotta pot set forward on the middle shelf: 7 irregular strands (160..450 mm) spill over the rim,
+    # lie on the shelf and the longer ones curl over the nosing lip and hang in front of it; nothing passes through wood
+    pot = mat('terracotta pot', '#b0603a', rough=0.75, noise_var=0.12); soil = mat('potting soil', '#3b2a1e', rough=0.95)
+    px_, py_, zsh = -3.95, yc + 0.05, 1.71
+    cyl('Niche plant pot', 0.085, 0.17, (px_, py_, zsh + 0.085), pot, R, r_top=0.10, segs=36, bevel=0.006)
+    cyl('Niche plant pot rim', 0.104, 0.025, (px_, py_, zsh + 0.17), pot, R, segs=36, bevel=0.004)
+    cyl('Niche plant soil', 0.094, 0.01, (px_, py_, zsh + 0.172), soil, R, segs=36)
+    leafm = mat('pearl leaf', '#6f8a4a', rough=0.45, subsurf=0.1); stem = mat('pearl stem', '#5b6b3a', rough=0.6); rnd = random.Random(11)
+    lip_x = xf - 0.006 - 0.0095; z_on = zsh + 0.0085; z_rim = zsh + 0.183
+    def pearls(name, path):
+        tube(name + ' stem', path, 0.0013, stem, R, m=5)
+        acc = 0.0; nxt = 0.0
+        for a_, b_ in zip(path, path[1:]):
+            seg = (b_ - a_).length
+            while nxt <= acc + seg:
+                q = a_ + (b_ - a_) * ((nxt - acc) / seg if seg else 0); r_ = rnd.uniform(0.0065, 0.0085)
+                sphere(name + f' pearl {nxt:.3f}', r_, (q.x, q.y + rnd.uniform(-0.004, 0.004), q.z + (0.0 if q.z < z_on + 0.002 else rnd.uniform(-0.003, 0.003))), leafm, R, segs=10)
+                nxt += rnd.uniform(0.014, 0.019)
+            acc += seg
+    for k, L in enumerate((0.16, 0.21, 0.26, 0.30, 0.34, 0.41, 0.45)):
+        th = math.pi + rnd.uniform(-1.0, 1.0); d_ = Vector((math.cos(th), math.sin(th), 0))
+        p0 = Vector((px_, py_, z_rim)) + d_ * 0.095; path = [p0.copy()]; left = L; p = p0.copy()
+        for t in range(1, 6):                                       # over the rim and down the pot side onto the shelf
+            a = math.pi / 2 * t / 5; q = Vector((px_, py_, 0)) + d_ * (0.103 + 0.03 * math.sin(a)); q.z = z_rim - (z_rim - z_on) * (1 - math.cos(a))
+            left -= (q - p).length; path.append(q); p = q
+        hd = Vector((-1.0, rnd.uniform(-0.5, 0.5) + 0.6 * d_.y, 0)).normalized()
+        while left > 0.0 and p.x > lip_x + 0.002:                   # along the shelf toward the lip, wandering
+            hd = (hd + Vector((0, rnd.uniform(-0.25, 0.25), 0))).normalized(); q = p + hd * 0.02
+            q.y = min(max(q.y, ya + 0.04), yb - 0.04); q.z = z_on; q.x = max(q.x, lip_x)
+            left -= (q - p).length; path.append(q); p = q
+        if left > 0.02:                                             # over the nosing and hanging in front of it
+            for t in range(1, 5):
+                a = math.pi / 2 * t / 4; q = Vector((lip_x - 0.012 * math.sin(a), p.y, z_on - 0.012 * (1 - math.cos(a)) - 0.004 * t))
+                left -= (q - path[-1]).length; path.append(q)
+            p = path[-1]; sw_ = rnd.uniform(-1, 1)
+            while left > 0.0:
+                q = Vector((p.x, p.y + 0.004 * sw_, p.z - 0.02)); sw_ = 0.6 * sw_ + rnd.uniform(-0.6, 0.6)
+                left -= 0.02; path.append(q); p = q
+        pearls(f'Niche plant strand {k}', path)
+    for k in range(26):                                             # pearl mound on the soil
+        a = rnd.uniform(0, 2 * math.pi); r_ = rnd.uniform(0, 0.085)
+        sphere(f'Niche plant crown pearl {k}', rnd.uniform(0.007, 0.009), (px_ + r_ * math.cos(a), py_ + r_ * math.sin(a), zsh + 0.186 + rnd.uniform(0, 0.02)), leafm, R, segs=10)
     make_basket('Niche basket', R, (-3.85, yc, 2.11), 0.24, 0.26, 0.20, col='#b08a55', handles=True,
                 fill=[('roll', '#f1ead9'), ('roll', '#c9d3c0'), ('roll', '#f1ead9')])
     return R
@@ -1130,13 +1157,16 @@ def make_glider(loc, yaw):
     seat = cushion('Glider seat cushion', W - 2 * aw - 0.006, D - 0.25, 0.13, B, R, M=Matrix.Translation((0, -0.085, zb + 0.17)),
                    r_plan=0.04, r_edge=0.03, crown=-0.018, bulge=0.008, piping=B)
     # saffron lumbar: ears, sag, crease, no contrast outline
-    saf = linen_weave('saffron linen', SAFFRON, 380, 0.2)
-    o, _ = pillow('Glider lumbar', 0.42, 0.28, 0.13, saf, R, crease=0.35, sag=0.014, ears=True)
+    cot = bpy.data.materials.get(PFX + 'indigo cotton')
+    if not cot:
+        cot = mat('indigo cotton', INDIGO, rough=0.9, bump=(520, 0.3), noise_var=0.04); cp_ = _P(cot)
+        if 'Specular IOR Level' in cp_.inputs: cp_.inputs['Specular IOR Level'].default_value = 0.2
+    o, _ = pillow('Glider lumbar', 0.42, 0.28, 0.13, cot, R, crease=0.35, sag=0.014, ears=True)
     o.matrix_basis = Matrix.Translation((0.0, 0.13, zb + 0.17 + 0.11 + 0.15)) @ Matrix.Rotation(math.radians(-17), 4, 'X') @ Matrix.Rotation(math.radians(4), 4, 'Y')
     # peacock chunky-knit throw: cloth-sim drape over the +x arm onto the seat, knit loops displaced, fringe on the hanging edge
     kn = knit_mat('peacock chunky knit', PEACOCK); fr = mat('peacock fringe', PEACOCK, rough=0.95)
     ax = W / 2 - aw / 2
-    th, edge = cloth_drape('Glider peacock throw', R, ax - 0.30, ax + 0.38, -0.34, 0.02, 0.665, arms + [seat], kn, res=0.012, frames=90)
+    th, edge = cloth_drape('Glider peacock throw', R, ax - 0.40, ax + 0.20, -0.36, 0.0, 0.665, arms + [seat], kn, res=0.012, frames=90)
     subsurf_apply(th, 2); knit_displace(th, 0.009, 0.026, 0.020, 'knit'); solidify_apply(th, 0.007, 0.0)
     bm = bmesh.new(); rnd = random.Random(5)
     edge.sort(key=lambda p: p.y)
@@ -1207,8 +1237,8 @@ def make_pitara(parent, loc, yaw):
         else: mx.inputs['A'].default_value = p.inputs['Base Color'].default_value
         nt.links.new(mul.outputs[0], mx.inputs['Factor']); nt.links.new(mx.outputs['Result'], p.inputs['Base Color'])
         return m
-    body = painted('pitara saffron lac', '#c98a2e'); lid = painted('pitara indigo lid', INDIGO); crm = mat('pitara cream paint', '#e8dcc0', rough=0.5)
-    L, Wt, Hb, Hl = 0.28, 0.18, 0.12, 0.03
+    body = painted('pitara saffron lac', '#c98a2e'); lid = painted('pitara indigo lid 2f3a6e', '#2f3a6e'); crm = mat('pitara cream paint', '#e8dcc0', rough=0.5)
+    L, Wt, Hb, Hl = 0.24, 0.16, 0.104, 0.026
     box('Pitara body', (L, Wt, Hb), (0, 0, Hb / 2), body, P, bevel=0.004, segs=3)
     box('Pitara lid', (L + 0.008, Wt + 0.008, Hl), (0, 0, Hb + Hl / 2), lid, P, bevel=0.005, segs=3)
     for sy in (-1, 1):                                              # painted cream border panels on the long faces
@@ -1267,11 +1297,16 @@ def make_drum_table(loc):
         nt.links.new(w.outputs['Fac'], b.inputs['Height']); nt.links.new(b.outputs['Normal'], p.inputs['Normal'])
         rr = nt.nodes.new('ShaderNodeMapRange'); rr.inputs['To Min'].default_value = 0.26; rr.inputs['To Max'].default_value = 0.42
         nt.links.new(w.outputs['Fac'], rr.inputs['Value']); nt.links.new(rr.outputs['Result'], p.inputs['Roughness'])
-    cyl('Drum body', 0.215, 0.46, (0, 0, 0.02 + 0.23), m, R, segs=72, bevel=0.01)
-    cyl('Drum top', 0.225, 0.02, (0, 0, 0.49), m, R, segs=72, bevel=0.008)
-    torus_arc('Drum brass foot ring', 0.212, 0.010, 0, 2 * math.pi, (0, 0, 0.010), brass(), R, n=72, m=10, plane='XY')
-    make_pitara(R, (0.05, -0.045, 0.50), math.radians(-24))
-    make_bead_lamp(R, (-0.12, 0.115, 0.50))
+    bm = bmesh.new(); segs = 96; Rd, Hd, bv = 0.21, 0.50, 0.003             # clean level drum, 420 x 500, 3 mm top bevel
+    prof = [(0.0, 0.004), (Rd - 0.004, 0.004), (Rd, 0.008), (Rd, Hd - bv), (Rd - bv * 0.3, Hd - bv * 0.3), (Rd - bv, Hd), (0.0, Hd)]
+    rings = [[bm.verts.new((max(r, 1e-4) * math.cos(2 * math.pi * j / segs), max(r, 1e-4) * math.sin(2 * math.pi * j / segs), z)) for j in range(segs)] for r, z in prof]
+    for a_, b_ in zip(rings, rings[1:]):
+        for j in range(segs): bm.faces.new((a_[j], a_[(j + 1) % segs], b_[(j + 1) % segs], b_[j]))
+    bmesh.ops.remove_doubles(bm, verts=bm.verts, dist=1e-6); bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    obj_from_bm('Drum body', bm, m, R)
+    torus_arc('Drum brass foot ring', Rd + 0.002, 0.008, 0, 2 * math.pi, (0, 0, 0.012), brass(), R, n=96, m=10, plane='XY')
+    make_pitara(R, (0.06, -0.05, 0.50), math.radians(-24))
+    make_bead_lamp(R, (-0.11, 0.105, 0.50))
     return R
 
 
@@ -1429,29 +1464,62 @@ def make_rug(c, w=2.64, d=2.0):
 
 
 def make_drapes():
-    """sage linen drapes on a 25 mm antique-brass rod with finials just under the crown, stacked open beside the balcony door"""
-    R = new_root('Sage drapes'); br = brass(); rx, rz, ya, yb = X0 + 0.17, 2.685, 0.25, 2.88
+    """sage linen dress drapes (~#a3b39b, weave normal) on a 25 mm antique-brass rod with finials just under the crown: ripple-fold
+    headings at 2.2x fullness on carriers, stacked open on the two piers clear of the balcony jambs; each panel is a Blender cloth
+    sim (pinned heading, gravity, floor collision) from an irregular ripple start, so the folds vary in depth and width, swell
+    toward the hem and the weighted hem breaks ~10 mm onto the floor"""
+    R = new_root('Sage drapes'); br = brass(); rx, rz, ya, yb = X0 + 0.17, 2.685, 0.04, 2.98
     cyl('Drape rod', 0.0125, yb - ya, (rx, (ya + yb) / 2, rz), br, R, axis='Y', segs=20)
-    for y, s in ((ya, -1), (yb, 1)):
-        sphere(f'Drape finial {s:+d}', 0.03, (rx, y + s * 0.025, rz), br, R)
-        cyl(f'Drape finial collar {s:+d}', 0.016, 0.012, (rx, y + s * 0.004, rz), br, R, axis='Y', segs=16)
-    for y in (ya + 0.08, yb - 0.08):
+    for y, s_ in ((ya, -1), (yb, 1)):
+        sphere(f'Drape finial {s_:+d}', 0.026, (rx, y + s_ * 0.022, rz), br, R)
+        cyl(f'Drape finial collar {s_:+d}', 0.016, 0.012, (rx, y + s_ * 0.004, rz), br, R, axis='Y', segs=16)
+    for y in (ya + 0.10, yb - 0.10):
         cyl(f'Drape bracket {y:.2f}', 0.007, 0.17, (X0 + 0.085, y, rz), br, R, axis='X', segs=10)
         cyl(f'Drape rose {y:.2f}', 0.025, 0.012, (X0 + 0.009, y, rz), br, R, axis='X', segs=20)
-    lin = mat('drape sage linen', '#a3b39b', rough=0.92, sheen=0.45, bump=(260, 0.25), noise_var=0.07)
-    for k, (y0, y1) in enumerate(((ya + 0.03, ya + 0.46), (yb - 0.46, yb - 0.03))):
-        bm = bmesh.new(); nx, nz = 40, 26; zb, zt = FZ + 0.008, rz - 0.035; rows = []
-        for j in range(nz + 1):
-            z = zb + (zt - zb) * j / nz; row = []
-            for i in range(nx + 1):
-                u = i / nx; y = y0 + (y1 - y0) * u; amp = 0.036 * (1.0 + 0.3 * (1 - z / zt))
-                row.append(bm.verts.new((rx + amp * math.sin(u * 2 * math.pi * 6.5), y, z)))
-            rows.append(row)
-        for j in range(nz):
-            for i in range(nx): bm.faces.new((rows[j][i], rows[j][i + 1], rows[j + 1][i + 1], rows[j + 1][i]))
-        o = obj_from_bm(f'Drape {k}', bm, lin, R); solidify_apply(o, 0.006, 0)
-        for i in range(7):
-            torus_arc(f'Drape ring {k}.{i}', 0.021, 0.003, 0, 2 * math.pi, (rx, y0 + (y1 - y0) * i / 6, rz), br, R, n=20, m=6)
+    lin = linen_weave('drape sage linen', '#a3b39b', 300, 0.35)
+    floor = None
+    bmf = bmesh.new(); bmesh.ops.create_grid(bmf, x_segments=1, y_segments=1, size=2.0)
+    bmesh.ops.translate(bmf, vec=(rx, 1.5, FZ + 0.001), verts=bmf.verts); floor = obj_from_bm('Drape floor collider (temp)', bmf, None, None, smooth=False)
+    rnd = random.Random(7)
+    for k, (y0, y1) in enumerate(((0.07, 0.50), (2.585, 2.95))):        # stack widths on the piers, both clear of the jambs (0.555 / 2.573)
+        top = rz - 0.03; L = top - FZ + 0.012                              # hem breaks ~10 mm on the floor
+        nfold = 5; lam = (y1 - y0) / nfold; res_y = 0.012; nv = int(round(L / 0.025))
+        # ripple fold at ~2.2x: per-fold depth irregular, swelling toward the hem
+        amps = [rnd.uniform(0.85, 1.2) for _ in range(nfold * 2 + 2)]
+        ny = int(round((y1 - y0) * 2.2 / res_y)); bm = bmesh.new(); grid = {}; pins = []
+        for jv in range(nv + 1):
+            z = top - L * jv / nv; zf = jv / nv
+            for iu in range(ny + 1):
+                t = iu / ny; y = y0 + (y1 - y0) * t; ph = t * nfold * 2 * math.pi
+                fi = min(int(t * nfold * 2), len(amps) - 1)
+                A = 0.052 * amps[fi] * (1 + 0.35 * zf) * (1 + 0.08 * math.sin(3.1 * zf + fi))
+                x = rx + A * math.sin(ph + 0.25 * math.sin(zf * 2.3 + fi)) + 0.004 * math.sin(zf * 9 + iu * 0.3)
+                v = bm.verts.new((x, y + 0.006 * math.sin(zf * 5 + fi) * zf, max(z, FZ + 0.004))); grid[jv, iu] = v
+                if jv == 0: pins.append(v.index if False else (jv, iu))
+        for jv in range(nv):
+            for iu in range(ny): bm.faces.new((grid[jv, iu], grid[jv, iu + 1], grid[jv + 1, iu + 1], grid[jv + 1, iu]))
+        bm.verts.index_update(); pin_idx = [grid[0, iu].index for iu in range(ny + 1)]
+        o = obj_from_bm(f'Drape {k}', bm, lin, R)
+        vg = o.vertex_groups.new(name='pin'); vg.add(pin_idx, 1.0, 'REPLACE')
+        cm = floor.modifiers.new('v8n_collision', 'COLLISION'); floor.collision.thickness_outer = 0.003; floor.collision.cloth_friction = 15
+        cl = o.modifiers.new('v8n_cloth', 'CLOTH'); st = cl.settings
+        st.quality = 6; st.mass = 0.35; st.air_damping = 3.0; st.vertex_group_mass = 'pin'
+        st.tension_stiffness = 25; st.compression_stiffness = 25; st.shear_stiffness = 10; st.bending_stiffness = 0.6
+        cl.collision_settings.distance_min = 0.004; cl.collision_settings.use_self_collision = False
+        sc = bpy.context.scene; fs, fe, fc = sc.frame_start, sc.frame_end, sc.frame_current
+        sc.frame_start, sc.frame_end = 1, max(fe, 50); cl.point_cache.frame_start = 1; cl.point_cache.frame_end = 50
+        for f in range(1, 51): sc.frame_set(f)
+        dg = bpy.context.evaluated_depsgraph_get(); me = bpy.data.meshes.new_from_object(o.evaluated_get(dg), depsgraph=dg)
+        old = o.data; o.modifiers.clear(); o.data = me; me.name = old.name
+        if old.users == 0: bpy.data.meshes.remove(old)
+        for p_ in me.polygons: p_.use_smooth = True
+        floor.modifiers.remove(floor.modifiers['v8n_collision']); sc.frame_start, sc.frame_end = fs, fe; sc.frame_set(fc)
+        solidify_apply(o, 0.004, 0.0)
+        for i_ in range(nfold * 2 + 1):                                    # ripple-fold carriers at the heading
+            y = y0 + (y1 - y0) * i_ / (nfold * 2)
+            torus_arc(f'Drape carrier {k}.{i_}', 0.018, 0.0028, 0, 2 * math.pi, (rx, y, rz), br, R, n=18, m=6)
+    bpy.data.objects.remove(floor, do_unlink=True)
+    if 'v8_nursery Drape floor collider (temp)' in LOG['created']: LOG['created'].remove('v8_nursery Drape floor collider (temp)')
     return R
 
 
@@ -1479,10 +1547,9 @@ def apply(log=print):
     make_crib((-5.60, Y0 + 0.050 + 0.39, FZ + 0.008), math.pi)                  # south wall, back clear of the ogee cap
     gy = math.pi - math.radians(15)
     make_glider((-7.12, 0.30, FZ + 0.008), gy)                                    # SW corner, angled 15 deg toward the crib
-    make_pouf((-6.78, 1.12, FZ + 0.008), 0.3)                              # round knit footstool in front of the glider, on the rug
+    make_pouf((-6.90, 1.18, FZ + 0.008), 0.3)                              # round knit footstool in front of the glider, on the rug
     make_drum_table((-7.38, 1.05, FZ + 0.008))                                    # beside the glider (window side)
     make_daybed((-5.92, YN - 0.050 - 0.42, FZ), 0.0)                      # alone on the north wall, back against the wainscot
-    make_sconce((-7.55, Y0 + 0.003), (0, 1), 1.52)
     make_chandelier((-6.00, 1.15, CEIL))
     make_rug((-6.125, 0.92), w=2.95, d=2.30)
     make_drapes()
@@ -1592,9 +1659,37 @@ REVIEW_R5 = {
 }
 
 
+REVIEW_R7 = {
+    'trailing plant': 'Rebuilt: string-of-pearls in a terracotta pot set forward on the middle shelf, 7 irregular strands (160..450 mm) over '
+                      'the rim, lying on the shelf with wander, the longer ones curling over the nosing and hanging just in front of it; '
+                      'BVH check: 0 intersections with any joinery part, lowest pearl z 1.547 (none past the shelf below).',
+    'wallpaper corner to corner': 'Daybed wall paper now runs over the bath-door head and on round the NW corner across the window pier to '
+                                  'the lining (horizon continuous round the corner, door_view); the full-height brass bead is removed. '
+                                  'The crib-wall paper also runs round the SE corner along the east strip to the joinery.',
+    'no repeated figures': 'Elephants, langur/banyan and parakeets only on the daybed wall. Crib wall: open misty landscape span (artwork '
+                           'fern foreground, hills retuned to the artwork horizon, tone-matched at the joint) from the window corner, then '
+                           'palms + deer over the crib, bamboo + mango, mango canopy over the door head; the banyan canopy dissolves into '
+                           'sky above the deer.',
+    'drum table': 'Rebuilt as one clean lathe: level 420 x 500 drum, 3 mm top bevel, antique-brass foot ring; no booleans.',
+    'drapes': 'Cloth-sim sage linen (#a3b39b, weave normal): ripple-fold headings at 2.2x on carriers, irregular per-fold depth swelling '
+              'toward the hem, weighted hem breaking ~10 mm on the floor; stacked on the piers clear of both balcony jambs; rod with finials.',
+    'framing': 'crib_wall 24 mm, 1.5 m, square, door casing <= 3%. Crown + whole pouf cannot both fit square at 24 mm from the room depth '
+               '(crown needs +24 deg, pouf base -42 deg vs 50 deg vertical FOV); furniture kept whole, crown shown in chandelier_rose / '
+               'window_wall. window_wall: 24 mm vignette, rod + finials, both drapes, glider corner, whole pouf and lamp, nothing cut at '
+               'the bottom.',
+    'skirting colour': 'Old teak authored at its true albedo (texture mean x tint 0.283/0.151/0.074 = #7a4e2c) on skirting, architrave '
+                       'and joinery plinth; the red read came from the 2700 K light, now judged under the 3500 K grade; stop views skirting_casing (passage casing) and skirting_jamb (balcony jamb + bath opening; sheers and '
+                       'drapes hidden for that detail).',
+    'render grade': 'Previews use the global grade: 2700 K lamps, camera white balance 3500 K. All albedos are true colour: oak #c4a67a, '
+                    'walnut #5f3e26, old teak #7a4e2c, indigo #34477a (was pre-compensated #0b2680), saffron #d39a35, peacock #2f6f78.',
+    'low': 'Wall sconce removed (less saffron in the glider corner); lumbar is indigo cotton (bump, low specular); throw re-simulated onto '
+           'the seat with fringe; pitara 240 x 160 x 130 with #2f3a6e lid, off-centre; plaster rose + canopy shown in chandelier_rose.',
+}
+
+
 def write_json(path):
     roots = [n for n in LOG['created'] if bpy.data.objects.get(n) and bpy.data.objects[n].parent is None]
-    json.dump({**LOG, 'created_roots': roots, 'review_round1': REVIEW_NOTES, 'review_round2': REVIEW_R2, 'review_round5': REVIEW_R5}, open(path, 'w'), indent=1, ensure_ascii=False)
+    json.dump({**LOG, 'created_roots': roots, 'review_round1': REVIEW_NOTES, 'review_round2': REVIEW_R2, 'review_round5': REVIEW_R5, 'review_round7': REVIEW_R7}, open(path, 'w'), indent=1, ensure_ascii=False)
 
 
 if __name__ == '__main__':
