@@ -439,7 +439,7 @@ def fix_fans(log=print, report=None):
 # camera grade: the 2700 K lamps were being viewed through a ~6600 K (daylight) white balance, which turned white
 # lime-plaster ochre and the foyer's emerald limewash grass-green. Lamps stay 2700 K; the view is balanced for a warm
 # interior instead, so whites read cream and pigments hold their hue (daylight in the windows reads slightly cool).
-VIEW_WB_K = 4000.0
+VIEW_WB_K = 3500.0
 
 
 def fix_grade(log=print, report=None):
