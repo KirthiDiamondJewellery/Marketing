@@ -84,9 +84,19 @@ def _frame(center, front):
     return Matrix.Translation(center) @ Matrix.Rotation(th, 4, 'Z')
 
 
-def _mkobj(name, bm, mat, host, M):
-    """bm verts are in unit-frame coords; M maps frame -> host local. object sits at host.matrix_world, parented to host."""
-    bmesh.ops.transform(bm, matrix=M, verts=bm.verts)
+def _grain_offset(name):
+    """deterministic per-board offset (host-local metres) so object-mapped wood grain differs board to board"""
+    import hashlib
+    h = hashlib.md5(name.encode()).digest()
+    return Vector((0.35 + 1.3 * h[0] / 255, 0.35 + 1.3 * h[1] / 255, 0.35 + 1.3 * h[2] / 255))
+
+
+def _mkobj(name, bm, mat, host, M, grain=False):
+    """bm verts are in unit-frame coords; M maps frame -> host local. object sits at host.matrix_world, parented to host.
+    grain=True: the mesh is stored shifted by a per-object offset (and the object moved back by it), so the texture
+    (Object-coordinate mapped) samples a different board while the geometry stays exactly where it is."""
+    off = _grain_offset(name) if grain else Vector((0, 0, 0))
+    bmesh.ops.transform(bm, matrix=Matrix.Translation(off) @ M, verts=bm.verts)
     me = bpy.data.meshes.new(name); bm.to_mesh(me); bm.free()
     if mat: me.materials.append(mat)
     for p in me.polygons: p.use_smooth = True
@@ -94,7 +104,7 @@ def _mkobj(name, bm, mat, host, M):
     except Exception: pass
     o = bpy.data.objects.new(name, me)
     for c in _coll_of(host): c.objects.link(o)
-    o.parent = host; o.matrix_parent_inverse = Matrix.Identity(4); o.matrix_basis = Matrix.Identity(4)
+    o.parent = host; o.matrix_parent_inverse = Matrix.Identity(4); o.matrix_basis = Matrix.Translation(-off)
     return o
 
 
@@ -103,7 +113,7 @@ class Builder:
         self.name = unit_name; self.host = host; self.F = F
         self.M = host.matrix_world.inverted() @ F; self.objs = []
 
-    def box(self, part, xr, yr, zr, mat, bevel=0.0, segments=3):
+    def box(self, part, xr, yr, zr, mat, bevel=0.0025, segments=3, grain=False):
         sx, sy, sz = xr[1] - xr[0], yr[1] - yr[0], zr[1] - zr[0]
         if min(sx, sy, sz) <= 1e-5: return None
         bm = bmesh.new(); bmesh.ops.create_cube(bm, size=1.0); bmesh.ops.scale(bm, vec=(sx, sy, sz), verts=bm.verts)
@@ -111,7 +121,7 @@ class Builder:
             bmesh.ops.bevel(bm, geom=list(bm.edges), offset=min(bevel, min(sx, sy, sz) * 0.45), segments=segments, profile=0.5,
                             affect='EDGES', clamp_overlap=True)
         bmesh.ops.translate(bm, vec=((xr[0] + xr[1]) / 2, (yr[0] + yr[1]) / 2, (zr[0] + zr[1]) / 2), verts=bm.verts)
-        o = _mkobj(f'{PREFIX}{self.name} {part}', bm, mat, self.host, self.M); self.objs.append(o); return o
+        o = _mkobj(f'{PREFIX}{self.name} {part}', bm, mat, self.host, self.M, grain); self.objs.append(o); return o
 
     def knob(self, part, x, y_face, z, r, depth, mat):
         """round knob on a face at y=y_face (front = -Y), sticking out by depth"""
@@ -319,20 +329,20 @@ def build_case(u, sc, dg, log):
     for i, lf in enumerate(leaves):
         llo, lhi = bb[lf.name]; lm = lf.data.materials[0] if lf.data.materials else wood
         h = dz1 - dz0
-        B.box(f'loft door{i}', (llo.x, lhi.x), (llo.y, lhi.y), (dz0, dz1), lm, bevel=0.004)
+        B.box(f'loft door{i}', (llo.x, lhi.x), (llo.y, lhi.y), (dz0, dz1), lm, bevel=0.004, grain=True)
         pan = part(f'{lf.name[len(base) + 1:]} panel'); ins = part(f'{lf.name[len(base) + 1:]} insert'); kz = dz0 + 0.05
         if pan is not None:
             plo, phi = bb[pan.name]; mx = ((plo.x - llo.x) + (lhi.x - phi.x)) / 2; mz = min(mx, h * 0.2)
-            B.box(f'loft door{i} panel', (plo.x, phi.x), (plo.y, phi.y), (dz0 + mz, dz1 - mz), lm, bevel=0.01, segments=2)
+            B.box(f'loft door{i} panel', (plo.x, phi.x), (plo.y, phi.y), (dz0 + mz, dz1 - mz), lm, bevel=0.01, segments=2, grain=True)
             kz = dz0 + mz / 2                                                       # knob centred on the bottom rail
         elif ins is not None:
             ilo, ihi = bb[ins.name]; mx = ((ilo.x - llo.x) + (lhi.x - ihi.x)) / 2; mz = min(mx, h * 0.2)
-            B.box(f'loft door{i} insert', (ilo.x, ihi.x), (ilo.y, ihi.y), (dz0 + mz, dz1 - mz), ins.data.materials[0], bevel=0.002)
+            B.box(f'loft door{i} insert', (ilo.x, ihi.x), (ilo.y, ihi.y), (dz0 + mz, dz1 - mz), ins.data.materials[0], bevel=0.002, grain=True)
             ry = (ilo.y - 0.006, ilo.y + 0.006); kz = dz0 + (mz - 0.023) / 2
             for zz in (dz0 + mz - 0.008, dz1 - mz + 0.008):
-                B.box(f'loft door{i} rail', (ilo.x - 0.015, ihi.x + 0.015), ry, (zz - 0.015, zz + 0.015), lm, bevel=0.004)
+                B.box(f'loft door{i} rail', (ilo.x - 0.015, ihi.x + 0.015), ry, (zz - 0.015, zz + 0.015), lm, bevel=0.004, grain=True)
             for xx in (ilo.x - 0.008, ihi.x + 0.008):
-                B.box(f'loft door{i} stile', (xx - 0.015, xx + 0.015), ry, (dz0 + mz - 0.023, dz1 - mz + 0.023), lm, bevel=0.004)
+                B.box(f'loft door{i} stile', (xx - 0.015, xx + 0.015), ry, (dz0 + mz - 0.023, dz1 - mz + 0.023), lm, bevel=0.004, grain=True)
         if hw is not None:
             hlo, hhi = bb[hw.name]; rad = max(0.008, min(hhi.x - hlo.x, hhi.z - hlo.z) / 2); dep = max(0.015, hhi.y - hlo.y) if hhi.y - hlo.y < 0.06 else 0.025
             B.knob(f'loft knob{i}', (llo.x + lhi.x) / 2, llo.y, kz, min(rad, 0.016, (kz - dz0) * 0.8), dep, hw.data.materials[0])
@@ -377,8 +387,8 @@ def build_open(u, sc, dg, log):
     B = Builder(_rid(o.name), o, F)
     t = 0.018; sh = 0.05; z0 = old_top + GAP
     for k, (a, b) in enumerate(panels):
-        B.box(f'loft side{k}', (a, b), (flo.y, yb), (z0, top - t - 0.0005), wood, bevel=0.002)
-    B.box('loft top', (xl, xh), (flo.y, yb), (top - t, top), wood, bevel=0.002)
+        B.box(f'loft side{k}', (a, b), (flo.y, yb), (z0, top - t - 0.0005), wood, bevel=0.0025)
+    B.box('loft top', (xl, xh), (flo.y, yb), (top - t, top), wood, bevel=0.0025)
     # overlay doors: 2 per bay, split at the divider centre lines, 3 mm joints
     cuts = [xl] + [(a + b) / 2 for a, b in panels[1:-1]] + [xh]
     dy0, dy1 = flo.y - 0.021, flo.y - 0.001
@@ -387,7 +397,7 @@ def build_open(u, sc, dg, log):
     for a, b in zip(cuts[:-1], cuts[1:]):
         m = (a + b) / 2
         for x0, x1 in ((a, m), (m, b)):
-            B.box(f'loft door{k}', (x0 + 0.0015, x1 - 0.0015), (dy0, dy1), (dz0, dz1), wood, bevel=0.003)
+            B.box(f'loft door{k}', (x0 + 0.0015, x1 - 0.0015), (dy0, dy1), (dz0, dz1), wood, bevel=0.003, grain=True)
             if brass: B.knob(f'loft knob{k}', (x0 + x1) / 2, dy0, dz0 + 0.06, 0.012, 0.022, brass)
             k += 1
     exL = walls['L'] is None or walls['L'] > 0.05; exR = walls['R'] is None or walls['R'] > 0.05
@@ -431,9 +441,9 @@ def build_slab(u, sc, dg, log):
     B.box('loft', (xl, xh), (flo.y, yb), (z0, top - sh), mat, bevel=0.004)
     B.box('loft scribe', (xl - (0.01 if exL else 0), xh + (0.01 if exR else 0)), (flo.y - 0.012, yb), (top - sh, top), mat, bevel=0.004)
     for k, (a0, a1, b0, b1) in enumerate(splits):
-        B.box(f'loft split{k}', (a0, a1), (b0, b1), (z0 + 0.008, top - sh - 0.001), dark)
+        B.box(f'loft split{k}', (a0, a1), (b0, b1), (z0 + 0.0065, top - sh - 0.001), dark, bevel=0.001)
     if dark is not None:
-        B.box('loft joint reveal', (xl + 0.002, xh - 0.002), (flo.y - 0.006, flo.y - 0.0005), (z0, z0 + 0.006), dark)
+        B.box('loft joint reveal', (xl + 0.002, xh - 0.002), (flo.y - 0.006, flo.y - 0.0005), (z0, z0 + 0.006), dark, bevel=0.001)
     return dict(unit=nm, source=f"{o.name} (loose part, {p['mat'].name}, {fhi.x - flo.x:.2f} x {fhi.y - flo.y:.2f} x {old_top:.2f} m)",
                 kind='slab almirah' if splits else 'tall plain unit', rooms=_rooms_of(o), old_top=round(old_top, 4),
                 ceiling=round(zc, 4), ceiling_by=cn, beam=beam, new_top=round(top, 4), doors=len(splits) + 1 if splits else 0,
