@@ -43,6 +43,7 @@ def _proj(xyz):
     v = world_to_camera_view(sc, cam, Vector(xyz)); return (int(v.x * r.resolution_x * r.resolution_percentage / 100), int((1 - v.y) * r.resolution_y * r.resolution_percentage / 100))
 import numpy as np, colorsys
 TEAKPT = {'wet_kitchen_a': (550, 420), 'pantry': (60, 300), 'kitchen_arch_from_dining': (700, 240), 'passage_arch_from_lounge': (900, 400)}   # lit teak (STYLE 5db0a49: hue >= 14)
+TEAKMIN = {'wet_kitchen_a': 12.0, 'wet_kitchen_b': 12.0, 'pantry': 12.0, 'walkin_pantry': 12.0}   # STYLE ee9ea2a: sage kitchens, sage band first, teak floor h12
 def _hue(px): return colorsys.rgb_to_hsv(*(v / 255 for v in px))[0] * 360
 from PIL import Image
 def _px(path, xy, rx=7):
@@ -62,7 +63,7 @@ for n in names:
         tk = _px(tmp, (TEAKPT[n][0] * r.resolution_percentage // 100, TEAKPT[n][1] * r.resolution_percentage // 100), 4) if n in TEAKPT else None
         th = _hue(tk) if tk else None
         rows.append((K_, nw, nw[0] - nw[2], sg, th))
-        if pick is None and nw[0] - nw[2] >= 4 and (th is None or 14.0 <= th <= 60.0): pick = K_
+        if pick is None and nw[0] - nw[2] >= 4 and (th is None or TEAKMIN.get(n, 14.0) <= th <= 60.0): pick = K_
     pick = pick or LADDER[-1]; vs.white_balance_temperature = pick; img.save_render(out, scene=sc)
     for K_, nw, rb, sg, th in rows: print('GRADE %-26s %6.0f K  neutral #%02x%02x%02x R-B %+4d   sage/feature #%02x%02x%02x  teak hue %s %s' % (n, K_, *nw, rb, *sg, '%.1f' % th if th is not None else '-', '<- PICK' if K_ == pick else ''), flush=True)
     print('RENDERED', out, 'WB', pick, flush=True)

@@ -1,0 +1,49 @@
+render.log:GRADE wet_kitchen_a                3000 K  neutral #d0c9b9 R-B  +23   sage/feature #9c9e86  teak hue 18.1 <- PICK
+render.log:GRADE wet_kitchen_a                3250 K  neutral #d3c7af R-B  +36   sage/feature #a19d7d  teak hue 21.6 
+render.log:GRADE wet_kitchen_a                3500 K  neutral #d4c5a6 R-B  +46   sage/feature #a49c75  teak hue 22.4 
+render.log:GRADE wet_kitchen_a                3800 K  neutral #d7c59f R-B  +56   sage/feature #a99b6d  teak hue 23.9 
+render.log:GRADE wet_kitchen_a                4200 K  neutral #d9c495 R-B  +68   sage/feature #ac9963  teak hue 26.1 
+render.log:GRADE wet_kitchen_a                5000 K  neutral #dcc285 R-B  +87   sage/feature #b19853  teak hue 26.9 
+render.log:RENDERED /root/w/prev/01_wet_kitchen.jpg WB 3000.0
+render.log:GRADE wet_kitchen_b                3000 K  neutral #b2a594 R-B  +30   sage/feature #c7cbba  teak hue - <- PICK
+render.log:GRADE wet_kitchen_b                3250 K  neutral #b7a48a R-B  +45   sage/feature #cbcbb1  teak hue - 
+render.log:GRADE wet_kitchen_b                3500 K  neutral #b9a282 R-B  +55   sage/feature #cec9a9  teak hue - 
+render.log:GRADE wet_kitchen_b                3800 K  neutral #bda179 R-B  +68   sage/feature #d0c99f  teak hue - 
+render.log:GRADE wet_kitchen_b                4200 K  neutral #bfa070 R-B  +79   sage/feature #d4c896  teak hue - 
+render.log:GRADE wet_kitchen_b                5000 K  neutral #c39e60 R-B  +99   sage/feature #d6c786  teak hue - 
+render.log:RENDERED /root/w/prev/02_wet_kitchen_b.jpg WB 3000.0
+render.log:GRADE pantry                       3000 K  neutral #d0c9bb R-B  +21   sage/feature #a6ac92  teak hue 12.6 
+render.log:GRADE pantry                       3250 K  neutral #d3c7b1 R-B  +34   sage/feature #aaab89  teak hue 18.2 <- PICK
+render.log:GRADE pantry                       3500 K  neutral #d6c7aa R-B  +44   sage/feature #adaa7f  teak hue 20.6 
+render.log:GRADE pantry                       3800 K  neutral #d8c6a2 R-B  +54   sage/feature #b2a976  teak hue 22.4 
+render.log:GRADE pantry                       4200 K  neutral #dac598 R-B  +66   sage/feature #b4a86c  teak hue 24.7 
+render.log:GRADE pantry                       5000 K  neutral #ddc488 R-B  +85   sage/feature #baa65d  teak hue 26.8 
+render.log:RENDERED /root/w/prev/03_pantry.jpg WB 3250.0
+render.log:GRADE walkin_pantry                3000 K  neutral #ad9885 R-B  +40   sage/feature #9c9c82  teak hue - <- PICK
+render.log:GRADE walkin_pantry                3250 K  neutral #b0977c R-B  +52   sage/feature #a09c79  teak hue - 
+render.log:GRADE walkin_pantry                3500 K  neutral #b29573 R-B  +63   sage/feature #a39a71  teak hue - 
+render.log:GRADE walkin_pantry                3800 K  neutral #b5946a R-B  +75   sage/feature #a79968  teak hue - 
+render.log:GRADE walkin_pantry                4200 K  neutral #b79361 R-B  +86   sage/feature #ab985e  teak hue - 
+render.log:GRADE walkin_pantry                5000 K  neutral #bc9253 R-B +105   sage/feature #ae9650  teak hue - 
+render.log:RENDERED /root/w/prev/06_walkin_pantry.jpg WB 3000.0
+render.log:GRADE kitchen_arch_from_dining     3000 K  neutral #78686b R-B  +13   sage/feature #90858d  teak hue 11.4 
+render.log:GRADE kitchen_arch_from_dining     3250 K  neutral #7c6764 R-B  +24   sage/feature #948483  teak hue 14.0 
+render.log:GRADE kitchen_arch_from_dining     3500 K  neutral #80665c R-B  +36   sage/feature #97837c  teak hue 15.0 <- PICK
+render.log:GRADE kitchen_arch_from_dining     3800 K  neutral #826555 R-B  +45   sage/feature #9b8274  teak hue 17.8 
+render.log:GRADE kitchen_arch_from_dining     4200 K  neutral #86644e R-B  +56   sage/feature #9e806b  teak hue 17.6 
+render.log:GRADE kitchen_arch_from_dining     5000 K  neutral #8a6243 R-B  +71   sage/feature #a27f5f  teak hue 19.4 
+render.log:RENDERED /root/w/prev/04_kitchen_arch_from_dining.jpg WB 3500.0
+render.log:GRADE passage_arch_from_lounge     3000 K  neutral #ada9b2 R-B   -5   sage/feature #d7d7d9  teak hue 0.0 
+render.log:GRADE passage_arch_from_lounge     3250 K  neutral #b2a8ab R-B   +7   sage/feature #dad5d2  teak hue 10.4 
+render.log:GRADE passage_arch_from_lounge     3500 K  neutral #b5a7a4 R-B  +17   sage/feature #dcd5ce  teak hue 13.5 
+render.log:GRADE passage_arch_from_lounge     3800 K  neutral #b8a69c R-B  +28   sage/feature #ded5c9  teak hue 17.7 <- PICK
+render.log:GRADE passage_arch_from_lounge     4200 K  neutral #bca693 R-B  +41   sage/feature #e1d4c3  teak hue 19.3 
+render.log:GRADE passage_arch_from_lounge     5000 K  neutral #c0a486 R-B  +58   sage/feature #e2d1b4  teak hue 23.1 
+render.log:RENDERED /root/w/prev/05_passage_arch.jpg WB 3800.0
+render03.log:GRADE pantry                       3000 K  neutral #d0c9bb R-B  +21   sage/feature #a6ac92  teak hue 12.6 <- PICK
+render03.log:GRADE pantry                       3250 K  neutral #d3c7b1 R-B  +34   sage/feature #aaab89  teak hue 18.2 
+render03.log:GRADE pantry                       3500 K  neutral #d6c7aa R-B  +44   sage/feature #adaa7f  teak hue 20.6 
+render03.log:GRADE pantry                       3800 K  neutral #d8c6a2 R-B  +54   sage/feature #b2a976  teak hue 22.4 
+render03.log:GRADE pantry                       4200 K  neutral #dac598 R-B  +66   sage/feature #b4a86c  teak hue 24.7 
+render03.log:GRADE pantry                       5000 K  neutral #ddc488 R-B  +85   sage/feature #baa65d  teak hue 26.8 
+render03.log:RENDERED /root/w/prev/03_pantry.jpg WB 3000.0
