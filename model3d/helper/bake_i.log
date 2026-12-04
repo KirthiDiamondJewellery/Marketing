@@ -1,0 +1,2 @@
+05:19:55 | WARNING: Mesh furn__family_lounge is not valid, and may be exported wrongly
+[  905.1s]   family_lounge: exported room_family_lounge.glb 2.79 MB, 82814 tris {'ceiling': 12124, 'floor': 2, 'furn': 61408, 'glass': 352, 'sheer': 8135, 'wall': 793}, export 3s, ROOM TOTAL 904s
