@@ -53,6 +53,10 @@
   "v8_linen cupboard puck M shelf",
   "v8_linen cupboard puck M top",
   "v8_linen cupboard pucks",
+  "v8_linen cupboard strip shelf 0",
+  "v8_linen cupboard strip shelf 1",
+  "v8_linen cupboard strip top 0",
+  "v8_linen cupboard strip top 1",
   "v8_linen door M",
   "v8_linen door S",
   "v8_linen folded linens",
@@ -61,6 +65,7 @@
   "v8_linen knob fill",
   "v8_linen library ladder",
   "v8_linen library rail",
+  "v8_linen linen face fill",
   "v8_linen passage semi-flush",
   "v8_linen rail reflection card",
   "v8_linen shelf LED 0-0",
@@ -73,7 +78,8 @@
   "v8_linen shelf fill 3-0",
   "v8_linen shelf fill 3-1",
   "v8_linen shelf fill 4-0",
-  "v8_linen shelf fill 4-1"
+  "v8_linen shelf fill 4-1",
+  "v8_linen skirting returns"
  ],
  "warnings": [
   "ladder lean limited by 'Passage & Linen \u2013 Rug #88_body'",
@@ -103,6 +109,14 @@
   -0.454
  ],
  "sconce": "not handled here (owned by v8_lighting)",
+ "skirting_return_S": [
+  -4.826,
+  -4.619
+ ],
+ "skirting_return_N": [
+  -4.826,
+  -4.619
+ ],
  "check": {
   "intersections": [],
   "floating": [],

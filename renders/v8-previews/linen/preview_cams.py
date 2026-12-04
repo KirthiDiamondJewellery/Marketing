@@ -4,10 +4,10 @@ args = sys.argv[sys.argv.index('--')+1:] if '--' in sys.argv else sys.argv[1:]
 blend, outdir = args[0], args[1]; only = args[2].split(',') if len(args) > 2 else None
 spp = int(os.environ.get('SPP', '64'))
 CAMS = {   # name: (position, look-at xy, lens mm, shift_y, shift_x) -- level cameras, verticals straight
- 'a_from_family':   ((-1.55, -1.05, 1.40), (-5.0, -1.15), 24, 0.003, 0.0),
+ 'a_from_family':   ((-1.62, -1.05, 1.40), (-5.0, -1.15), 24, -0.035, -0.205),
  'b_oblique':       ((-3.60, -1.84, 1.50), (-5.25, -0.95), 24, 0.03, 0.0),
  'c_linen_ajar':    ((-3.65, -1.85, 1.40), (-5.00, -1.00), 26, -0.34, 0.0),
- 'd_library_up':    ((-3.62, -0.52, 1.55), (-5.20, -1.10), 24, 0.32, 0.0),
+ 'd_library_up':    ((-3.55, -0.50, 1.55), (-5.20, -1.10), 22, 0.28, 0.0),
  'e_low':           ((-3.66, -0.92, 1.00), (-4.95, -1.92), 26, -0.30, 0.0),
 }
 bpy.ops.wm.open_mainfile(filepath=blend)
@@ -20,7 +20,9 @@ r.resolution_x, r.resolution_y, r.resolution_percentage = 1280, 800, 100
 r.image_settings.file_format = 'JPEG'; r.image_settings.quality = 90
 r.use_motion_blur = False
 sc.view_settings.use_white_balance = True
-sc.view_settings.white_balance_temperature = 3500   # STYLE.md global preview grade
+WBS = [int(x) for x in os.environ.get('WBS', '3000,3250,3500').split(',')]   # candidate WBs (STYLE.md 6b23080: lowest that keeps whites warm)
+print('tint', sc.view_settings.white_balance_tint)
+if 'TINT' in os.environ: sc.view_settings.white_balance_tint = float(os.environ['TINT'])
 print('view', sc.view_settings.view_transform, sc.view_settings.look, sc.view_settings.exposure, 'threads', r.threads_mode)
 os.makedirs(outdir, exist_ok=True)
 # preview-only: the diningwall package replaces the dining palm wallpaper with teal limewash (STYLE.md); mirror that here
@@ -37,5 +39,8 @@ for n, (p, t, lens, sh, shx) in CAMS.items():
     co.rotation_euler = (math.pi / 2, 0, math.atan2(-dx, dy)); cd.lens = lens; cd.shift_x = shx; cd.shift_y = sh
     for o_ in bpy.data.objects:
         if o_.parent and o_.parent.name == 'Family Lounge – Plant #136': o_.hide_render = (n == 'a_from_family')
-    sc.camera = co; r.filepath = os.path.join(outdir, n + '.jpg'); t0 = time.time()
-    bpy.ops.render.render(write_still=True); print('rendered', n, round(time.time() - t0), 's', flush=True)
+    sc.camera = co; t0 = time.time()
+    bpy.ops.render.render(write_still=False); print('rendered', n, round(time.time() - t0), 's', flush=True)
+    for wb in WBS:      # one render, saved under each candidate white balance (grade only)
+        sc.view_settings.white_balance_temperature = wb; d_ = os.path.join(outdir, 'wb%d' % wb); os.makedirs(d_, exist_ok=True)
+        bpy.data.images['Render Result'].save_render(os.path.join(d_, n + '.jpg'), scene=sc)

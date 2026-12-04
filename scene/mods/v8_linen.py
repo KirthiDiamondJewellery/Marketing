@@ -4,8 +4,11 @@ Replaces the pale pine 'Passage & Linen – Wardrobe #87' with a built-in, wall-
 'old teak' finish (golden to mid brown, fine straight grain, board-to-board variation, satin oil, darker in recesses)
 against the west wall of the passage (x -5.34..-3.47, y -1.91..-0.38):
   * 0 .. ~0.97 m : linen cupboard, three inset shaker doors, antique brass knobs and hinges, recessed teak plinth.
-                   The middle door stands ~38 deg ajar; the inside is lit by two warm 2700 K pucks and holds folded white and
-                   indigo linens (rounded folds, slight sag), one ribbon-tied stack and a small woven jute basket of rolled cloths.
+                   The middle door stands 50 deg ajar; the bays are lined in cream limewash and lit by concealed 2700 K strips
+                   behind 20 mm teak lips (plus two pucks); they hold waffle cotton (oat / indigo / saffron), terry towels, a
+                   saffron-banded stack of Bagru napkins and a coiled seagrass basket with rope handles. Door centre panels
+                   carry a crown-cut figure (nested arches, random offset per door); stiles and rails are straight grain.
+                   100 mm old-teak skirting returns run on the S and N walls from the plinth to the door linings.
   * 0.97 m .. ceiling : open library, 3 bays x 5 rows. Books 18-32 cm tall with rounded cloth/leather spines, varied depth and
                    set-back, a few faded, varied or no bands; 1-2 flat stacks per bay, gaps. Curated objects: one pair of heavy
                    antique-brass bookends per bay, one brass bowl, one framed miniature leaning on books, one terracotta vase,
@@ -37,6 +40,8 @@ SCONCE_LIGHT = 'Lamp 17'
 LININGS = ['Door Bed 1 – Passage & Linen lining', 'Door Passage & Linen – Bed 2 lining']
 OPENING_KEEP = 0.15                                      # keep the first 0.15 m from the opening (x = PX1) free
 WALKWAY = 0.90
+STRIP_W = 1.0                                            # W per concealed cupboard strip (2700 K)
+FACE_FILL_W = 3.5                                        # W, light-linked fill on the folded linens only (passage bounce through the open door)
 
 # ================================================================ materials
 def _srgb(h):
@@ -88,12 +93,12 @@ def mat_teak(obj_coords=False):
     # board-to-board tone (UV offsets differ per board)
     n3 = N('ShaderNodeTexNoise'); n3.inputs['Scale'].default_value = 0.6; n3.inputs['Detail'].default_value = 0.5; L(scaled(0.25, 0.25), n3.inputs['Vector'])
     r1 = N('ShaderNodeValToRGB'); r1.color_ramp.elements[0].position = 0.35; r1.color_ramp.elements[1].position = 0.65
-    r1.color_ramp.elements[0].color = (*_srgb('#6b4423'), 1); r1.color_ramp.elements[1].color = (*_srgb('#8a5a30'), 1); L(n1.outputs['Fac'], r1.inputs[0])
+    r1.color_ramp.elements[0].color = (*_srgb('#6f4a2c'), 1); r1.color_ramp.elements[1].color = (*_srgb('#8c5e38'), 1)   # mean ~#7a5030 (true old teak); L(n1.outputs['Fac'], r1.inputs[0])
     mb = N('ShaderNodeMix'); mb.data_type = 'RGBA'; mb.blend_type = 'MULTIPLY'
     mf = N('ShaderNodeMath'); mf.operation = 'MULTIPLY'; mf.inputs[1].default_value = 0.22; L(w1.outputs['Fac'], mf.inputs[0]); L(mf.outputs[0], mb.inputs[0])
     L(r1.outputs[0], mb.inputs[6]); mb.inputs[7].default_value = (*_srgb('#5a3a1e'), 1)
     hs = N('ShaderNodeHueSaturation'); L(mb.outputs[2], hs.inputs['Color'])
-    hs.inputs['Hue'].default_value = 0.507; hs.inputs['Saturation'].default_value = 0.68   # old teak, golden (#7a5030 target)   # ~5 deg toward yellow, -12% sat (reads golden, not cherry, under 2700 K)
+    hs.inputs['Hue'].default_value = 0.515; hs.inputs['Saturation'].default_value = 0.95   # measured albedo ~#7a5236 (true #7a5030, -12% sat; emission check), no render pre-compensation
     mr = N('ShaderNodeMapRange'); mr.inputs['To Min'].default_value = 0.95; mr.inputs['To Max'].default_value = 1.05
     mr.inputs['From Min'].default_value = 0.3; mr.inputs['From Max'].default_value = 0.7; L(n3.outputs['Fac'], mr.inputs['Value']); L(mr.outputs[0], hs.inputs['Value'])
     ao = N('ShaderNodeAmbientOcclusion'); ao.inputs['Distance'].default_value = 0.08; ao.samples = 8
@@ -107,6 +112,36 @@ def mat_teak(obj_coords=False):
     if cw: cw.default_value = 0.04
     cr = _inp(p, 'Coat Roughness', 'Clearcoat Roughness')
     if cr: cr.default_value = 0.35
+    return m
+
+def mat_crown(base, name, yc, phase, a=22.0, period=0.055):
+    """crown-cut (cathedral) figure for a door centre panel, in the door object's own space (y across, z up):
+    nested arches z = f - a*(y-yc)^2 spaced `period` apart, every third arch stronger; straight grain kept underneath"""
+    m = bpy.data.materials.get(name)
+    if m: bpy.data.materials.remove(m)
+    m = base.copy(); m.name = name
+    nt = m.node_tree; L = nt.links.new; N = nt.nodes.new; p = _P(m)
+    src = p.inputs['Base Color'].links[0].from_socket
+    tc = N('ShaderNodeTexCoord'); sp = N('ShaderNodeSeparateXYZ'); L(tc.outputs['Object'], sp.inputs[0])
+    dy = N('ShaderNodeMath'); dy.operation = 'SUBTRACT'; L(sp.outputs[1], dy.inputs[0]); dy.inputs[1].default_value = yc
+    sq = N('ShaderNodeMath'); sq.operation = 'MULTIPLY'; L(dy.outputs[0], sq.inputs[0]); L(dy.outputs[0], sq.inputs[1])
+    nz = N('ShaderNodeTexNoise'); nz.inputs['Scale'].default_value = 9.0; nz.inputs['Detail'].default_value = 2.0; L(tc.outputs['Object'], nz.inputs['Vector'])
+    wob = N('ShaderNodeMath'); wob.operation = 'MULTIPLY_ADD'; L(nz.outputs['Fac'], wob.inputs[0]); wob.inputs[1].default_value = 0.018; L(sp.outputs[2], wob.inputs[2])
+    f = N('ShaderNodeMath'); f.operation = 'MULTIPLY_ADD'; L(sq.outputs[0], f.inputs[0]); f.inputs[1].default_value = a; L(wob.outputs[0], f.inputs[2])
+    cv = N('ShaderNodeCombineXYZ'); L(f.outputs[0], cv.inputs[0])
+    def band(scale, ph):
+        w = N('ShaderNodeTexWave'); w.wave_type = 'BANDS'; w.bands_direction = 'X'; w.wave_profile = 'SIN'
+        w.inputs['Scale'].default_value = scale; w.inputs['Distortion'].default_value = 0.0; w.inputs['Phase Offset'].default_value = ph
+        L(cv.outputs[0], w.inputs['Vector']); return w.outputs['Fac']
+    fine = band(0.314 / period, phase); dom = band(0.314 / (3 * period), phase / 3.0)
+    ln = N('ShaderNodeMapRange'); ln.inputs['From Min'].default_value = 0.74; ln.inputs['From Max'].default_value = 1.0; L(fine, ln.inputs['Value'])     # thin late-wood lines
+    dw = N('ShaderNodeMapRange'); dw.inputs['From Min'].default_value = 0.2; dw.inputs['From Max'].default_value = 1.0
+    dw.inputs['To Min'].default_value = 0.35; dw.inputs['To Max'].default_value = 1.0; L(dom, dw.inputs['Value'])
+    k = N('ShaderNodeMath'); k.operation = 'MULTIPLY'; L(ln.outputs[0], k.inputs[0]); L(dw.outputs[0], k.inputs[1])
+    dk = N('ShaderNodeMapRange'); dk.inputs['To Min'].default_value = 1.0; dk.inputs['To Max'].default_value = 0.68; L(k.outputs[0], dk.inputs['Value'])
+    cm = N('ShaderNodeCombineColor'); [L(dk.outputs[0], cm.inputs[i]) for i in range(3)]
+    mx = N('ShaderNodeMix'); mx.data_type = 'RGBA'; mx.blend_type = 'MULTIPLY'; mx.inputs[0].default_value = 1.0
+    L(src, mx.inputs[6]); L(cm.outputs[0], mx.inputs[7]); L(mx.outputs[2], p.inputs['Base Color'])
     return m
 
 def mat_plain(name, hexc, rough=0.6, metallic=0.0, bump=0.0, bump_scale=300.0, emission=0.0, detail=3.0):
@@ -298,15 +333,17 @@ def mat_cotton(name, hexc, terry=False):
     mr = N('ShaderNodeMapRange'); mr.inputs['To Min'].default_value = 0.88; mr.inputs['To Max'].default_value = 1.06; L(n2.outputs['Fac'], mr.inputs['Value'])
     hs = N('ShaderNodeHueSaturation'); hs.inputs['Color'].default_value = (*c, 1); L(mr.outputs[0], hs.inputs['Value']); L(hs.outputs[0], p.inputs['Base Color'])
     p.inputs['Roughness'].default_value = 1.0 if terry else 0.9
+    sp_ = _inp(p, 'Specular IOR Level', 'Specular')
+    if sp_: sp_.default_value = 0.25   # matte cotton: weak specular keeps dye saturation at grazing angles
     sh = _inp(p, 'Sheen Weight', 'Sheen')
-    if sh: sh.default_value = 0.6 if terry else 0.35
+    if sh: sh.default_value = 0.6 if terry else 0.12   # low sheen on waffle so dyed colours keep their saturation
     if terry:
         n = N('ShaderNodeTexVoronoi'); n.inputs['Scale'].default_value = 250.0
         L(tc.outputs['Object'], n.inputs['Vector']); h_ = n.outputs['Distance']; st = 1.0; dist = 0.004
     else:
         wa = N('ShaderNodeTexWave'); wb = N('ShaderNodeTexWave')
         for w_, d_ in ((wa, 'X'), (wb, 'Y')):
-            w_.wave_type = 'BANDS'; w_.bands_direction = d_; w_.inputs['Scale'].default_value = 115.0; w_.inputs['Distortion'].default_value = 0.0; w_.wave_profile = 'SAW'; L(tc.outputs['Object'], w_.inputs['Vector'])
+            w_.wave_type = 'BANDS'; w_.bands_direction = d_; w_.inputs['Scale'].default_value = 63.0; w_.inputs['Distortion'].default_value = 0.0; w_.wave_profile = 'SIN'   # 5 mm waffle cells; L(tc.outputs['Object'], w_.inputs['Vector'])
         mu = N('ShaderNodeMath'); mu.operation = 'MINIMUM'; L(wa.outputs['Fac'], mu.inputs[0]); L(wb.outputs['Fac'], mu.inputs[1]); h_ = mu.outputs[0]; st = 1.0; dist = 0.004
     b = N('ShaderNodeBump'); b.inputs['Strength'].default_value = st; b.inputs['Distance'].default_value = dist; L(h_, b.inputs['Height']); L(b.outputs[0], p.inputs['Normal'])
     gm = N('ShaderNodeMapRange'); gm.inputs['To Min'].default_value = 0.62; gm.inputs['To Max'].default_value = 1.0; L(h_, gm.inputs['Value'])   # grooves read darker
@@ -484,6 +521,23 @@ class Acc:
                 q.z -= sag * (1 - (2 * q.y / w) ** 2) * (1 - (2 * q.x / d) ** 2) * ((q.z - t * 0.5) / (t * 0.5))
             v.co = q
         self._bm_in(tb, m, grain, M)
+    def tube(self, m, pts, r, M=Matrix(), seg=8, closed=False, twist=0.0):
+        """sweep a circle of radius r along the polyline pts (rope coils, handles, headcaps)"""
+        P = [Vector(q) for q in pts]; n = len(P); vs = []
+        for i in range(n):
+            a_ = P[(i - 1) % n] if (closed or i > 0) else P[i]; b_ = P[(i + 1) % n] if (closed or i < n - 1) else P[i]
+            t_ = (b_ - a_).normalized(); up = Vector((0, 0, 1)) if abs(t_.z) < 0.9 else Vector((1, 0, 0))
+            u_ = t_.cross(up).normalized(); v_ = t_.cross(u_)
+            for k in range(seg):
+                ang = 2 * math.pi * k / seg + twist * i
+                vs.append(tuple(P[i] + r * (math.cos(ang) * u_ + math.sin(ang) * v_)))
+        fs = []
+        for i in range(n if closed else n - 1):
+            j = (i + 1) % n
+            for k in range(seg): fs.append((i * seg + k, i * seg + (k + 1) % seg, j * seg + (k + 1) % seg, j * seg + k))
+        if not closed:
+            fs.append(tuple(range(seg - 1, -1, -1))); fs.append(tuple((n - 1) * seg + k for k in range(seg)))
+        self._finish(vs, fs, m, 'x', M)
     def quad_uv(self, m, vs, M=Matrix()):
         """one quad with a 0..1 UV (for images)"""
         mi = self._mi(m); nv = [self.bm.verts.new(M @ Vector(v)) for v in vs]; f = self.bm.faces.new(nv); f.material_index = mi
@@ -634,11 +688,6 @@ def _apply(seed=30):
                    'y': [round(Y0, 3), round(Y1, 3)], 'top': round(ZT, 4), 'ceiling': round(W['C'], 4)}
 
     teak = mat_teak(); brass = mat_brass()
-    teak_crown = bpy.data.materials.get(PFX + 'old teak crown')
-    if teak_crown is None:     # crown (cathedral) figure for the door centre panels: strongly distorted growth bands
-        teak_crown = teak.copy(); teak_crown.name = PFX + 'old teak crown'
-        for nd in teak_crown.node_tree.nodes:
-            if nd.type == 'TEX_WAVE': nd.inputs['Distortion'].default_value = 7.0; nd.inputs['Detail Scale'].default_value = 1.5 if 'Detail Scale' in nd.inputs else 1.0
     shadow = mat_plain('shadow', '#0b0907', 0.9)
     opal = mat_plain('LED opal diffuser', '#e9d3b4', 0.6, emission=0.06)
     puck_lens = mat_plain('puck lens', '#ffd9a8', 0.4, emission=1.2)
@@ -660,6 +709,14 @@ def _apply(seed=30):
         bx(teak, XB + BACK, XU, ya, yb, LEDGE[1], FASCIA, grain='z')
     for b0, b1 in bays:
         bx(teak, XB + BACK, XL - 0.03, b0, b1, 0.500, 0.520, grain='y')                          # linen shelf
+    limewash = mat_paint('cream limewash', '#e6dac4')     # linen bays: cream limewash back + sides so the cloth colours read
+    for b0, b1 in bays[:2]:
+        bx(limewash, XB + BACK, XB + BACK + 0.003, b0 + 0.001, b1 - 0.001, BOT[1] + 0.001, TOP[0] - 0.001, grain='z', bevel=0)
+        for ys_ in ((b0 + 0.0005, b0 + 0.0025), (b1 - 0.0025, b1 - 0.0005)):
+            bx(limewash, XB + BACK + 0.003, XL - 0.03, ys_[0], ys_[1], BOT[1] + 0.001, 0.4995, grain='z', bevel=0)
+            bx(limewash, XB + BACK + 0.003, XL - 0.03, ys_[0], ys_[1], 0.5205, TOP[0] - 0.001, grain='z', bevel=0)
+        bx(teak, XL - 0.048, XL - 0.030, b0 + 0.001, b1 - 0.001, 0.480, 0.500, grain='y', bevel=0.002)          # 20 mm lip hiding the shelf strip
+        bx(teak, XL - 0.046, XL - 0.028, b0 + 0.001, b1 - 0.001, TOP[0] - 0.020, TOP[0], grain='y', bevel=0.002)  # 20 mm lip under the top
     peacock = mat_paint('peacock petrol eggshell', '#0c4d66')   # true DESIGN petrol (#0b4a63-#0d5068); previews use the 3500 K grade
     for b0, b1 in lib:
         for zb in shelf_bot:      # one solid 28 mm teak shelf with an eased front edge
@@ -712,7 +769,9 @@ def _apply(seed=30):
         Dd.box(teak, 0, T, w - fr, w, 0, h, grain='z', bevel=0.003)
         Dd.box(teak, 0, T, fr - 0.001, w - fr + 0.001, 0, fr + 0.01, grain='y', bevel=0.003)
         Dd.box(teak, 0, T, fr - 0.001, w - fr + 0.001, h - fr, h, grain='y', bevel=0.003)
-        Dd.box(teak_crown, 0.004, T - 0.008, fr - 0.002, w - fr + 0.002, fr + 0.008, h - fr + 0.002, grain='z', bevel=0.005)
+        rc = random.Random(seed * 31 + i)
+        crown_i = mat_crown(teak, PFX + 'old teak crown %s' % 'SMN'[i], yc=w / 2 + rc.uniform(-0.03, 0.03), phase=rc.uniform(0, 6.28))   # random grain offset per door
+        Dd.box(crown_i, 0.004, T - 0.008, fr - 0.002, w - fr + 0.002, fr + 0.008, h - fr + 0.002, grain='z', bevel=0.005)
         kz = h - 0.09; ky = (w - 0.045) if knob_side[i] == 'N' else 0.045
         Dd.cyl(brass, 0.007, 0, 0.020, M=_T(T, ky, kz) @ _Ry(math.pi / 2), seg=16)
         Dd.lathe(brass, [(0.0, 0.018), (0.012, 0.019), (0.017, 0.026), (0.016, 0.033), (0.010, 0.037), (0.0, 0.0375)],
@@ -735,6 +794,13 @@ def _apply(seed=30):
             H.cyl(brass, 0.0055, hz, hz + 0.06, M=_T(XL, hinge_y, z0d), seg=12)
         H.build(PFX + 'hinges %s' % 'SMN'[i], smooth_angle=60, parent=root)
 
+    # concealed 2700 K strips behind the 20 mm lips, aimed down and back at the stacks (emitters invisible to camera / glossy)
+    for bi, (b0, b1) in enumerate(bays[:2]):
+        for tag, zs in (('shelf', 0.478), ('top', TOP[0] - 0.022)):
+            ls_ = _light(PFX + 'cupboard strip %s %d' % (tag, bi), 'AREA', (XL - 0.058, (b0 + b1) / 2, zs), STRIP_W,
+                         size=0.012, size_y=b1 - b0 - 0.04, rot=(0, math.radians(35), 0), parent=root)
+            try: ls_.data.spread = math.radians(100)
+            except Exception: pass
     # small warm fill in front of the lower doors so the antique-brass knobs read (invisible to camera / glossy)
     _light(PFX + 'knob fill', 'POINT', (XL + 0.22, (bays[0][1] + bays[1][0]) / 2, TOP[0] - 0.02), 0.6, size=0.05, parent=root)
 
@@ -768,7 +834,7 @@ def _apply(seed=30):
             if (fan or tie) and k == len(mats) - 1: dx += 0.012            # top item fanned 12 mm forward so the border shows
             wk = w * rnd.uniform(0.92, 1.0); dk = depth * rnd.uniform(0.93, 1.0); rz = math.radians(rnd.choice([-1, 1]) * rnd.uniform(1.2, 2.8))
             cx, cy = xc + dx, (sy0 + sy1) / 2 + dy
-            sag = 0.0 if (tie and k == len(mats) - 1) else rnd.uniform(0.002, 0.004)
+            sag = 0.0015 if (tie and k == len(mats) - 1) else rnd.uniform(0.002, 0.004)
             comp = 1.0 - 0.15 * (1 - k / max(1, len(mats) - 1)); t = t * comp                       # lower items compressed ~15%
             if soft:     # soft folded waffle item: all top edges rounded 9 mm, top sags, two separated cloth layers at the open back edge
                 Ln.rounded(m, wk, dk - 0.012, t, rad=min(0.009, t * 0.45), M=_T(cx + 0.006, cy, z) @ _Rz(rz), sag=sag, cuts=8)
@@ -793,12 +859,23 @@ def _apply(seed=30):
     # bay M (behind the ajar door): jute basket of rolled towels + sand-stripe set below;
     # a saffron-tied stack of hand-block Bagru napkins (front, south) + a saffron / rust / cream set above
     bx0, bx1 = b1 - 0.012 - 0.235, b1 - 0.012; bcx = XB + 0.31; bd = 0.36; bh = 0.20; z0b = BOT[1] + 0.0005; wt = 0.011
-    Ln.box(jute, bcx - bd / 2, bcx + bd / 2, bx0, bx1, z0b, z0b + wt, grain='x', bevel=0.005)
-    Ln.box(jute, bcx - bd / 2, bcx + bd / 2, bx0, bx0 + wt, z0b + wt, z0b + bh, grain='x', bevel=0.005)
-    Ln.box(jute, bcx - bd / 2, bcx + bd / 2, bx1 - wt, bx1, z0b + wt, z0b + bh, grain='x', bevel=0.005)
-    Ln.box(jute, bcx - bd / 2, bcx - bd / 2 + wt, bx0 + wt, bx1 - wt, z0b + wt, z0b + bh, grain='y', bevel=0.005)
-    Ln.box(jute, bcx + bd / 2 - wt, bcx + bd / 2, bx0 + wt, bx1 - wt, z0b + wt, z0b + bh, grain='y', bevel=0.005)
-    Ln.cyl(jute, 0.007, bx0 + 0.07, bx1 - 0.07, M=_T(bcx + bd / 2 + 0.007, 0, z0b + bh - 0.03) @ _Rx(-math.pi / 2), seg=10)   # rope handle
+    Ln.box(jute, bcx - bd / 2 + 0.004, bcx + bd / 2 - 0.004, bx0 + 0.004, bx1 - 0.004, z0b, z0b + wt, grain='x', bevel=0.004)   # coiled base
+    rc_ = wt / 2; cr_ = 0.028                         # coil radius / plan corner radius
+    def rrect(hx, hy, rad, nc=6):
+        pts_ = []
+        for cx_, cy_, a0 in ((hx - rad, hy - rad, 0), (-hx + rad, hy - rad, 90), (-hx + rad, -hy + rad, 180), (hx - rad, -hy + rad, 270)):
+            pts_ += [(cx_ + rad * math.cos(math.radians(a0 + 90 * k / nc)), cy_ + rad * math.sin(math.radians(a0 + 90 * k / nc))) for k in range(nc + 1)]
+        return pts_
+    ring = rrect(bd / 2 - rc_, (bx1 - bx0) / 2 - rc_, cr_)
+    ycb = (bx0 + bx1) / 2; nring = int((bh - wt) / (2 * rc_ * 0.92))
+    for k in range(nring):
+        zk = z0b + wt + rc_ + k * 2 * rc_ * 0.92
+        Ln.tube(jute, [(bcx + x_, ycb + y_, zk) for x_, y_ in ring], rc_, seg=8, closed=True, twist=0.9)
+    ztop = z0b + wt + rc_ + (nring - 1) * 2 * rc_ * 0.92
+    for sx in (1, -1):                                 # twisted rope handles on the long faces, hanging in a soft U
+        xh = bcx + sx * (bd / 2 + 0.004)
+        Ln.tube(jute, [(xh + sx * 0.010 * math.sin(math.pi * k / 12), ycb + 0.048 * math.cos(math.pi * k / 12), ztop - 0.004 - 0.026 * math.sin(math.pi * k / 12)) for k in range(13)],
+                0.0045, seg=8, twist=1.3)
     PLACED.append(('basket', bcx, (bx0 + bx1) / 2, z0b))
     rr = (bx1 - bx0 - 2 * wt) / 6 - 0.001
     for k in range(3):
@@ -807,10 +884,21 @@ def _apply(seed=30):
                  M=_T(bcx, yc, z0b + wt + rr * 1.06 + 0.0005) @ _Ry(math.pi / 2) @ _Rz(rnd.uniform(0, 3)), seg=36, ribs=14, rib_amp=0.06)   # fluffy rolled towel
         PLACED.append(('rolled towel', bcx, yc, z0b + wt + 0.0005))
     stack(b0 + 0.012, b0 + 0.012 + sw, BOT[1], [terry_sand, terry_white, terry_sand, terry_white, terry_sand], tmin=0.034, tmax=0.042, fan=0.003)
-    stack(b1 - 0.014 - 0.20, b1 - 0.014, 0.520, [bagru] * 4, tie=True, tmin=0.018, tmax=0.024, depth=0.22, xc=XB + 0.40, tie_mat=saffron_rib,
+    stack(b1 - 0.014 - 0.20, b1 - 0.014, 0.520, [bagru] * 4, tie=True, tmin=0.016, tmax=0.019, depth=0.22, xc=XB + 0.40, tie_mat=saffron_rib,
           fan=0.0, edge=bagru_edge)
     stack(b0 + 0.012, b0 + 0.012 + sw, 0.520, [oat, indigo, oat, saffron], tmin=0.032, tmax=0.040, soft=True)   # waffle cotton in linen tones
     Ln.build(PFX + 'folded linens', smooth_angle=50, parent=root)
+    # the folded fronts face the open door, 45 mm from the door plane, so the cupboard strips only graze them: a soft area fill in front
+    # of the open bay stands in for passage light through the door; light-linked to the folded linens only, invisible to camera/glossy
+    try:
+        lin_o = bpy.data.objects.get(PFX + 'folded linens')
+        rc_ = bpy.data.collections.get(PFX + 'linen fill receivers') or bpy.data.collections.new(PFX + 'linen fill receivers')
+        for o_ in list(rc_.objects): rc_.objects.unlink(o_)
+        if lin_o: rc_.objects.link(lin_o)
+        ff = _light(PFX + 'linen face fill', 'AREA', (XL + 0.40, (b0 + b1) / 2, 0.62), FACE_FILL_W, size=0.30, size_y=0.40,
+                    rot=(0, math.pi / 2, 0), parent=root)
+        ff.light_linking.receiver_collection = rc_
+    except Exception as e: rep['warnings'].append('linen face fill: %s' % e)
 
     # ---- books
     cloth_cols = ['#7a3236', '#a07636', '#6d7a5c', '#3d6168', '#33405e', '#b89c70', '#6b4632', '#4a4440', '#9c5a3a', '#7f7d55', '#d3c4a3', '#c7a56a', '#8f8a7a', '#5e6e7a']
@@ -846,7 +934,7 @@ def _apply(seed=30):
 
     def book(y, z, t, h, d, m, xfront, lean=0.0, flat=False, paper=False):
         """spine faces +X at xfront; y = south face (or the south end for a flat book whose length is h along y)"""
-        sb = 0.0008 if paper else min(0.009, max(0.004, t * 0.28)); c = 0.0006 if paper else min(0.0028, t * 0.12); n = 9      # clearly rounded back
+        sb = 0.0008 if paper else min(0.010, max(0.005, t * 0.34)); c = 0.0006 if paper else min(0.0028, t * 0.12); n = 9      # clearly rounded back
         outer = [(-d, 0.0), (-sb, 0.0)] + [(-sb + sb * math.sin(math.pi * k / n), t / 2 - (t / 2) * math.cos(math.pi * k / n)) for k in range(1, n)] + [(-sb, t), (-d, t)]
         # inner arc runs from y = t-c back to y = c
         inner = [(-d, t - c), (-sb, t - c)] + [(-sb + (sb - c * 0.7) * math.sin(math.pi * k / n), t / 2 - (t / 2 - c) * math.cos(math.pi * k / n)) for k in range(n - 1, 0, -1)] + [(-sb, c), (-d, c)]
@@ -858,7 +946,9 @@ def _apply(seed=30):
         Bk.box(rnd.choice(pagesv), -d + 0.003, -sb - 0.0004, c + 0.0002, t - c - 0.0002, 0.0035, h - 0.0035, grain='z', M=M, bevel=0)
         if not paper:     # headcaps: the spine cloth rolled over at head and tail
             for zz in (0.0018, h - 0.0018):
-                Bk.cyl(m, 0.0022, c, t - c, M=M @ _T(-sb * 0.45, 0, zz) @ _Rx(-math.pi / 2), seg=8)
+                rh = min(0.0017, 0.08 * t); zc = rh + 0.0003 if zz < h / 2 else h - rh - 0.0003
+                arc_ = [(-sb + sb * math.sin(math.pi * k / 10), t / 2 - (t / 2) * math.cos(math.pi * k / 10), zc) for k in range(2, 9)]
+                Bk.tube(m, arc_, rh, M=M, seg=8)
         # spine decoration: ~40% plain; otherwise twin gilt rules, a top band, a mid band, a black leather title block or a small
         # cream label, at varied heights and sizes -- never the same type on two neighbouring books
         def band(mat_, z0_, hh, inset=0.22):
@@ -1162,6 +1252,21 @@ def _apply(seed=30):
                 o.light_linking.receiver_collection = guard
                 rep['modified'].append({'name': o.name, 'change': 'light linking: excludes the v8_linen unit (light leaked through the wall/ceiling seam)'})
             except Exception as e: rep['warnings'].append('light linking failed for %r: %s' % (o.name, e))
+
+    # ---- skirting returns: old-teak 100 mm skirting on the short S and N wall returns between the plinth face and the door linings
+    try:
+        Sk = Acc(); TS = 0.014
+        for wall, lname in (('S', LININGS[1]), ('N', LININGS[0])):
+            lo_ = _get(lname); x_end = PX1 - 0.9
+            if lo_:
+                x_end = min((lo_.matrix_world @ Vector(c)).x for c in lo_.bound_box) - 0.0005
+            x_st = XL - PLR + 0.0005
+            if x_end - x_st < 0.02: continue
+            yw = W[wall]; ya, yb = (yw + 0.0005, yw + TS) if wall == 'S' else (yw - TS, yw - 0.0005)
+            Sk.box(teak, x_st, x_end, ya, yb, 0.0005, PL - 0.0005, grain='x', bevel=0.0025, seg=3)
+            rep['skirting_return_%s' % wall] = [round(x_st, 3), round(x_end, 3)]
+        if Sk.mats: Sk.build(PFX + 'skirting returns', smooth_angle=35, parent=root)
+    except Exception as e: rep['warnings'].append('skirting returns: %s' % e)
 
     # ---- skirting from other packages inside our footprint
     for o in list(bpy.data.objects):
