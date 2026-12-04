@@ -30,7 +30,7 @@ import bpy, bmesh, math, os, sys, json
 from mathutils import Vector, Matrix
 
 PKG = 'v8_skirting'
-TIMBER = dict(kind='timber', H=0.100, T=0.014, c=0.004)   # c = radius of the rounded top arris
+TIMBER = dict(kind='timber', H=0.100, T=0.014, c=0.003)   # c = radius of the rounded top arris
 STONE = dict(kind='stone', H=0.100, T=0.012, c=0.003)   # STYLE.md: 100 x 12 honed stone, 3 mm chamfer
 GAP_WALL = 0.0003      # back of the board off the wall face (no coplanar faces)
 LIFT = 0.0005          # bottom of the board above the finished floor
@@ -505,6 +505,36 @@ def _profile(spec, segs=None):
     return pts
 
 
+_VOFF = {}
+
+
+def _stone_voff(material, spec):
+    """the board shows only a ~110 mm band of the floor's tile texture: pick the band whose mean colour is closest to the
+    tile body (median colour of the texture) (a fixed band could land on a warm vein or a grout edge and read as another stone)"""
+    key = material.name if material else None
+    if key in _VOFF: return _VOFF[key]
+    best = 0.11
+    try:
+        import numpy as np
+        nt = material.node_tree
+        im = next(n.image for n in nt.nodes if n.type == 'TEX_IMAGE' and n.image and n.outputs['Color'].links and
+                  any(l.to_node.type in ('HUE_SAT', 'BSDF_PRINCIPLED', 'MIX') for l in n.outputs['Color'].links))
+        mp = next((n for n in nt.nodes if n.type == 'MAPPING'), None)
+        sv = mp.inputs['Scale'].default_value[1] if mp else 1.0
+        w, h = im.size; px = np.empty(w * h * im.channels, dtype=np.float32); im.pixels.foreach_get(px)
+        rows = px.reshape(h, w, im.channels)[:, :, :3].mean(1)          # mean colour per image row
+        flat = px.reshape(-1, im.channels)[::97, :3]
+        mean = np.median(flat, 0); band = max(1, int((spec['H'] + 0.012) * sv * h))   # median: the tile body, not the grout
+        csum = np.vstack([np.zeros(3), np.cumsum(np.vstack([rows, rows[:band]]), 0)])
+        means = (csum[band:band + h] - csum[:h]) / band                     # band means, wrapping
+        i = int(np.argmin(((means - mean) ** 2).sum(1)))
+        best = (i / h) / sv
+    except Exception as e:
+        log('stone band: default offset (%s)' % e)
+    _VOFF[key] = best
+    return best
+
+
 def _build(name, pieces, spec, material):
     """one mesh per room: every piece is a closed extrusion of the profile between its two (mitred or square) end cuts,
     with 2 mm micro bevels on every visible edge, a world-length UV and a per-board random 'v8_var' (face attribute)."""
@@ -539,7 +569,7 @@ def _build(name, pieces, spec, material):
             for uu in (ua, ub_):
                 for dd in (0.0, spec['T'] + 0.008):
                     p2 = d * uu + n * (off + GAP_WALL + dd); corners.append((p2.x, p2.y))
-            zt = z0 + spec['H'] + 0.012
+            zt = z0 + spec['H'] + 0.015          # block 20 W x 115 H, 8 mm proud of the board
             vb = [bm.verts.new((x, y, z0)) for x, y in corners]; vt = [bm.verts.new((x, y, zt)) for x, y in corners]
             order = (0, 1, 3, 2)
             bm.faces.new([vb[i] for i in order]); bm.faces.new([vt[i] for i in order[::-1]])
@@ -557,7 +587,7 @@ def _build(name, pieces, spec, material):
             bmesh.ops.bevel(bm, geom=edges, offset=0.002, segments=3, profile=0.5, affect='EDGES', clamp_overlap=True)
         var = rnd.random()
         uoff = rnd.random() * 2.0
-        voff = (0.11 if spec['kind'] == 'stone' else rnd.random() * 0.8)
+        voff = (_stone_voff(material, spec) if spec['kind'] == 'stone' else rnd.random() * 0.8)
         me_t = bpy.data.meshes.new('tmp'); bm.to_mesh(me_t); bm.free()
         nf0 = len(out.faces); out.from_mesh(me_t); bpy.data.meshes.remove(me_t)
         lay = out.faces.layers.float.get('v8_var') or out.faces.layers.float.new('v8_var')
@@ -570,8 +600,9 @@ def _build(name, pieces, spec, material):
                 # length along the board x height (+ distance from the wall on the top), each board on its own patch of veneer
                 along = d.x * co.x + d.y * co.y
                 across = (co.z - z0) + max(0.0, (n.x * co.x + n.y * co.y) - off - GAP_WALL) * (1.0 if abs(f.normal.z) > 0.5 else 0.0)
-                # the veneer's grain runs along the image's V axis: timber puts the board length on V
-                l[uvl].uv = (across + voff, along + uoff) if spec['kind'] == 'timber' else (along + uoff, across + voff)
+                # the veneer's grain runs along the image's U axis (measured: texel change 0.0097 along U vs 0.0208 along V),
+                # so the board length goes on U for timber and stone alike: grain along the run
+                l[uvl].uv = (along + uoff, across + voff)
     for f in out.faces: f.smooth = True
     me = bpy.data.meshes.new(name); out.to_mesh(me); out.free()
     try: me.set_sharpness_by_angle(angle=math.radians(40))
@@ -611,9 +642,14 @@ def _vary(src, name, value=(0.88, 1.06), hue=0.012, rough=None, uv=True):
         r = p.inputs['Roughness']
         if r.links:
             mr = nt.nodes.new('ShaderNodeMapRange'); mr.inputs['To Min'].default_value = rough[0]; mr.inputs['To Max'].default_value = rough[1]
-            nt.links.new(r.links[0].from_socket, mr.inputs['Value']); nt.links.new(mr.outputs['Result'], r)
+            nt.links.new(r.links[0].from_socket, mr.inputs['Value']); src_r = mr.outputs['Result']
         else:
-            r.default_value = sum(rough) / 2
+            vv = nt.nodes.new('ShaderNodeValue'); vv.outputs[0].default_value = sum(rough) / 2; src_r = vv.outputs[0]
+        # per-board roughness jitter (+-8 %) from the same per-board random as the colour
+        mj = nt.nodes.new('ShaderNodeMapRange'); mj.inputs['To Min'].default_value = 0.92; mj.inputs['To Max'].default_value = 1.08
+        nt.links.new(at.outputs['Fac'], mj.inputs['Value'])
+        mul = nt.nodes.new('ShaderNodeMath'); mul.operation = 'MULTIPLY'
+        nt.links.new(src_r, mul.inputs[0]); nt.links.new(mj.outputs['Result'], mul.inputs[1]); nt.links.new(mul.outputs[0], r)
     return m
 
 
@@ -625,13 +661,13 @@ def _timber_material():
     for nm in ('Master teak', 'Door teak', 'Kitchen teak'):
         src = bpy.data.materials.get(nm)
         if src:
-            m = _vary(src, PKG + ' teak', value=(0.92, 1.05), hue=0.01, rough=(0.36, 0.52))
-            # old teak #6b4428-#8a5a30 measured as albedo (emission-albedo render): warm orange-brown tint, no pink cast
+            m = _vary(src, PKG + ' teak', value=(0.92, 1.05), hue=0.015, rough=(0.36, 0.52))
+            # old teak ~#7a4f2c with ~17 % less red saturation: measured albedo #825a3d h25 s0.53 (emission-albedo render)
             for nd in m.node_tree.nodes:
                 if nd.type == 'MIX' and getattr(nd, 'blend_type', '') == 'MULTIPLY':
                     b = next((sk for sk in nd.inputs if sk.name == 'B' and sk.enabled and not sk.links and hasattr(sk.default_value, '__len__') and len(sk.default_value) == 4), None)
-                    if b is not None: b.default_value = (0.40, 0.25, 0.22, 1.0)
-                if nd.type == 'HUE_SAT' and not nd.inputs['Value'].links: nd.inputs['Saturation'].default_value = 0.95
+                    if b is not None: b.default_value = (0.46, 0.38, 0.42, 1.0)
+                if nd.type == 'HUE_SAT' and not nd.inputs['Value'].links: nd.inputs['Saturation'].default_value = 0.55
             return m
     m = bpy.data.materials.new(PKG + ' teak'); m.use_nodes = True
     nt = m.node_tree; p = next(n for n in nt.nodes if n.type == 'BSDF_PRINCIPLED')
@@ -662,9 +698,15 @@ def _stone_material(floor_mat):
     instead of the floor's polish) and, for a dark polished stone (granite / kota), the honed face's lighter tone (x1.25,
     within half a step of the tile's albedo)."""
     if floor_mat is None: return None
-    v = _image_value(floor_mat)
-    honed = 1.25 if (v is not None and v < 0.35) else 1.0
-    return _vary(floor_mat, PKG + ' ' + floor_mat.name, value=(0.96 * honed, 1.03 * honed), hue=0.004, rough=(0.60, 0.72))
+    m = _vary(floor_mat, PKG + ' ' + floor_mat.name, value=(0.97, 1.02), hue=0.003, rough=(0.45, 0.55))
+    p = next((x for x in m.node_tree.nodes if x.type == 'BSDF_PRINCIPLED'), None)
+    if p is not None:   # honed: no metal, no clear coat, plain dielectric
+        for nm_, v_ in (('Metallic', 0.0), ('Coat Weight', 0.0), ('Specular IOR Level', 0.5)):
+            sk = p.inputs.get(nm_)
+            if sk is not None:
+                for ln in list(sk.links): m.node_tree.links.remove(ln)
+                sk.default_value = v_
+    return m
 
 
 # ------------------------------------------------------------------------------------------------ entrance door: lining + architrave
@@ -886,6 +928,26 @@ def _flush_thresholds(R, specs, report):
         report['modified'].append(dict(name=o.name, change='set flush with the floor (was %.1f mm proud)' % (dz * 1000)))
 
 
+def _same_floor_thresholds(R, report):
+    """a door threshold between two rooms on the SAME floor material (Utility / Wet Kitchen, both kota) is laid in that
+    floor material, flush with the floor, still exactly the lining's width and depth"""
+    for o in bpy.data.objects:
+        nm = _v5(o.name)
+        if o.type != 'MESH' or not nm.startswith('Door ') or not nm.endswith(' threshold'): continue
+        body = nm[5:-10]
+        rooms = [rn for rn in R if rn in body.split(' – ')]
+        mats = {R[rn]['mat'].name if R[rn]['mat'] else None for rn in rooms}
+        if len(rooms) < 2 or len(mats) != 1 or None in mats: continue
+        fm = R[rooms[0]]['mat']; old = [m.name for m in o.data.materials if m]
+        if old != [fm.name]:
+            o.data.materials.clear(); o.data.materials.append(fm)
+            report['modified'].append(dict(name=o.name, change='material %s -> %s (floor of %s)' % ('/'.join(old), fm.name, ' and '.join(rooms))))
+        zt = max((o.matrix_world @ v.co).z for v in o.data.vertices); dz = zt - max(R[rn]['z'] for rn in rooms)
+        if dz > 0.0005:
+            mw = o.matrix_world.copy(); mw.translation.z -= dz; o.matrix_world = mw
+            report['modified'].append(dict(name=o.name, change='set flush with the floor (was %.1f mm proud)' % (dz * 1000)))
+
+
 def _rematerial_thresholds(R, specs, report):
     """a stand-alone threshold slab between a timber room and a stone room takes the stone room's floor material, so the
     floor change reads as one stone (not a third, unrelated cream stone)"""
@@ -1083,6 +1145,7 @@ def _apply(report):
         _compute_joins(pieces)
     _safe(report, 'threshold materials', _rematerial_thresholds, R, specs, report)
     _safe(report, 'flush thresholds', _flush_thresholds, R, specs, report)
+    _safe(report, 'same-floor thresholds', _same_floor_thresholds, R, report)
     report['runs'] = [dict(room=pc['room'], n=[round(pc['n'].x, 3), round(pc['n'].y, 3)], d=[round(pc['d'].x, 3), round(pc['d'].y, 3)],
                               off=round(pc['off'], 4), a=round(pc['a'], 4), b=round(pc['b'], 4),
                               ends=['outer' if pc['outer'][e] else ('inner' if pc['join'][e] is not None else ('stop block' if pc.get('block', [0, 0])[e] else 'square')) for e in (0, 1)])
