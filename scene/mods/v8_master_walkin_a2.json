@@ -75,32 +75,53 @@
   "v8_wallfix Door Master Bath \u2013 Master Bed leaf  [D1 re-hung to open out into the landing]",
   "v8_wallfix Door Master Bath \u2013 Master Bed lining  [D1 re-hung to open out into the landing]",
   "v8_wallfix Door Master Bath \u2013 Master Bed threshold  [D1 re-hung to open out into the landing]",
-  "v8_wallfix Door Master Bath \u2013 Master Bed  [D1 re-hung to open out into the landing]"
+  "v8_wallfix Door Master Bath \u2013 Master Bed  [D1 re-hung to open out into the landing]",
+  "v8_walkin_a2 Door Master Bath \u2013 Master Bed handle  [D1 lever -> recessed flush pull (hit the block skim)]",
+  "potted_plant_01_leaves.007  [replaced by the lighter pachira in the indigo pot (rev 3)]",
+  "potted_plant_01_pebbles.007  [replaced by the lighter pachira in the indigo pot (rev 3)]",
+  "potted_plant_01_pot.007  [replaced by the lighter pachira in the indigo pot (rev 3)]",
+  "potted_plant_01_stem.007  [replaced by the lighter pachira in the indigo pot (rev 3)]",
+  "Master Bedroom \u2013 Plant #122  [replaced by the lighter pachira in the indigo pot (rev 3)]",
+  "Master Balcony \u2013 Chair #215_cane  [cane back -> 5 teak slats]",
+  "Master Bedroom \u2013 Decor  [buried in the south infill wall]",
+  "v8_wallfix Master Bedroom \u2013 brass ceiling spot  [stray brass ceiling cylinder off the bed axis (rev 3)]",
+  "v8_wallfix Master Bedroom \u2013 carving spot  [stray brass ceiling cylinder off the bed axis (rev 3)]"
  ],
  "moved": [
-  "Master Bedroom \u2013 King bed (antique teak)  [bed axis -0.900 -> -0.960]",
-  "Master Bedroom \u2013 Nightstand W  [bed axis -0.900 -> -0.960]",
-  "Master Bedroom \u2013 Nightstand E  [bed axis -0.900 -> -0.960]",
-  "v8_wallfix Master Bedroom \u2013 bedside sconce W  [bed axis -0.900 -> -0.960]",
-  "v8_wallfix Master Bedroom \u2013 bedside sconce E  [bed axis -0.900 -> -0.960]",
-  "v8_wallfix Master Bedroom \u2013 bedside sconce W light  [bed axis -0.900 -> -0.960]",
-  "v8_wallfix Master Bedroom \u2013 bedside sconce E light  [bed axis -0.900 -> -0.960]",
-  "v8_wallfix Master Bedroom \u2013 teak and cane headboard panel  [bed axis -0.900 -> -0.960]",
-  "v8_wallfix Master Bedroom \u2013 terracotta arch panel (south wall)  [bed axis -0.900 -> -0.960]",
-  "v8_wallfix Master Bedroom \u2013 end-of-bed bench  [bed axis -0.900 -> -0.960]",
-  "Master Bedroom \u2013 antique carved door panel  [bed axis -0.900 -> -0.960]",
-  "v8_wallfix Master Bedroom \u2013 brass ceiling spot  [bed axis -0.900 -> -0.960]",
-  "v8_wallfix Master Bedroom \u2013 carving spot  [bed axis -0.900 -> -0.960]",
-  "Master Bedroom \u2013 ceiling beam 1  [bed axis -0.900 -> -0.960]",
-  "Master Bedroom \u2013 ceiling beam 2  [bed axis -0.900 -> -0.960]",
-  "Master Bedroom \u2013 Ceiling fan  [bed axis -0.900 -> -0.960]",
-  "Master Bedroom \u2013 Light  [bed axis -0.900 -> -0.960]",
-  "Master Bedroom \u2013 Jaipur rug  [bed axis -0.900 -> -0.960]",
-  "Master Bedroom \u2013 block print textile  [onto the north wall, x -1.960, z 1.52 (door D leaf parks on the column face)]",
-  "Master Bedroom \u2013 Plant #122  [SE corner (clashed with the nib / south wall) -> dressing alcove west recess (-4.555, -8.829)]",
+  "Master Bedroom \u2013 King bed (antique teak)  [bed axis -0.900 -> -1.040]",
+  "Master Bedroom \u2013 Nightstand W  [bed axis -0.900 -> -1.040]",
+  "Master Bedroom \u2013 Nightstand E  [bed axis -0.900 -> -1.040]",
+  "v8_wallfix Master Bedroom \u2013 bedside sconce W  [bed axis -0.900 -> -1.040]",
+  "v8_wallfix Master Bedroom \u2013 bedside sconce E  [bed axis -0.900 -> -1.040]",
+  "v8_wallfix Master Bedroom \u2013 bedside sconce W light  [bed axis -0.900 -> -1.040]",
+  "v8_wallfix Master Bedroom \u2013 bedside sconce E light  [bed axis -0.900 -> -1.040]",
+  "v8_wallfix Master Bedroom \u2013 teak and cane headboard panel  [bed axis -0.900 -> -1.040]",
+  "v8_wallfix Master Bedroom \u2013 terracotta arch panel (south wall)  [bed axis -0.900 -> -1.040]",
+  "v8_wallfix Master Bedroom \u2013 end-of-bed bench  [bed axis -0.900 -> -1.040]",
+  "Master Bedroom \u2013 antique carved door panel  [bed axis -0.900 -> -1.040]",
+  "v8_wallfix Master Bedroom \u2013 brass ceiling spot  [bed axis -0.900 -> -1.040]",
+  "v8_wallfix Master Bedroom \u2013 carving spot  [bed axis -0.900 -> -1.040]",
+  "Master Bedroom \u2013 ceiling beam 1  [bed axis -0.900 -> -1.040]",
+  "Master Bedroom \u2013 ceiling beam 2  [bed axis -0.900 -> -1.040]",
+  "Master Bedroom \u2013 Ceiling fan  [bed axis -0.900 -> -1.040]",
+  "Master Bedroom \u2013 Light  [bed axis -0.900 -> -1.040]",
+  "Master Bedroom \u2013 Jaipur rug  [bed axis -0.900 -> -1.040]",
+  "block skim starts at x -4.813 (clear of D1 parts ['v8_walkin_a2 Door Master Bath \u2013 Master Bed threshold'])",
+  "v8_wallfix Door Family Lounge \u2013 Master Bed: leaf + lever parked at 84 deg (rotated about the hinge knuckles at (0.959, -5.475))",
+  "Master Bedroom \u2013 block print textile frame: art Decor art art_textile_s6_a069_v1 glazed -> v8_walkin_a2 kalamkari tree of life (art) (fresh image material, art faces re-UV'd 0..1)",
+  "Master Bedroom \u2013 block print textile  [onto the north wall, x -2.040, z 1.52 (door D leaf parks on the column face)]",
   "v8_wallfix Master Bedroom \u2013 teak and cane headboard panel: material Lamp cane weave -> seat_linen_5f6b3e  [no cane in the master suite]",
   "Master Bedroom \u2013 Nightstand W mesh: material cg_cane_d9b77e -> cg_wood_6e4528_teak_veneer  [no cane in the master suite]",
-  "Master Bedroom \u2013 Nightstand E mesh: material cg_cane_d9b77e -> cg_wood_6e4528_teak_veneer  [no cane in the master suite]"
+  "Master Bedroom \u2013 Nightstand E mesh: material cg_cane_d9b77e -> cg_wood_6e4528_teak_veneer  [no cane in the master suite]",
+  "Master Bedroom \u2013 Curtains #123  [FD1 sheer: rod (-8.9275, -7.035) (finials 10 clear of the nib / column), one-way draw stacked south (-8.99, -7.95), north half free]",
+  "v8_wallfix Master Bedroom \u2013 terracotta arch panel (south wall)  [28 verts lifted to z 0.09, above the skirting]",
+  "Master Bedroom \u2013 King bed (antique teak)  [+8 mm onto the rug]",
+  "v8_wallfix Master Bedroom \u2013 end-of-bed bench  [+8 mm onto the rug]",
+  "Master Bedroom \u2013 Nightstand W  [+8 mm onto the rug]",
+  "Master Bedroom \u2013 Nightstand E  [+8 mm onto the rug]",
+  "Master Bedroom \u2013 Ceiling fan opal: opal 2700 K blackbody, 30 %",
+  "Master Bedroom \u2013 Light: 2700 K, 6.0 W (30 %)",
+  "pillows: centre sag 10 % on 4 pillows"
  ],
  "created": [
   "v8_walkin_a2 Master Walk-in \u2013 partition P (solid south)",
@@ -123,77 +144,197 @@
   "v8_walkin_a2 Door Master Bath \u2013 Master Bed handle",
   "v8_walkin_a2 Master Walk-in \u2013 teak storage run (west wall)",
   "v8_walkin_a2 Master Walk-in \u2013 teak storage run (east, on the partition)",
-  "v8_walkin_a2 Master Walk-in \u2013 sarees and lehenga covers (west WA)",
-  "v8_walkin_a2 Master Walk-in \u2013 double hang (WB) and end-on short hang (EB)",
+  "v8_walkin_a2 Master Walk-in \u2013 garments (WA, WB, EB)",
   "v8_walkin_a2 Master Walk-in \u2013 shoes (WA base, EB shelves)",
   "v8_walkin_a2 Master Walk-in \u2013 shelf styling (sparse)",
+  "v8_walkin_a2 D1 recessed flush pulls (both faces)",
+  "v8_walkin_a2 Master Walk-in \u2013 D1 brass wall door stop (block face)",
   "v8_walkin_a2 Master Walk-in \u2013 dressing table (teak, brass sabots)",
   "v8_walkin_a2 Master Walk-in \u2013 dressing table swing mirror",
   "v8_walkin_a2 Master Walk-in \u2013 dressing stool frame",
-  "v8_walkin_a2 Master Walk-in \u2013 dressing stool cushion (madder block print)",
-  "v8_walkin_a2 Master Walk-in \u2013 W2 roman blind (ivory linen)",
-  "v8_walkin_a2 Master Walk-in \u2013 ceiling spot 1 light",
-  "v8_walkin_a2 Master Walk-in \u2013 ceiling spot 2 light",
-  "v8_walkin_a2 Master Walk-in \u2013 ceiling spot 3 light",
-  "v8_walkin_a2 Master Walk-in \u2013 ceiling spot 4 light",
+  "v8_walkin_a2 Master Walk-in \u2013 dressing stool cushion (indigo block print)",
+  "v8_walkin_a2 Master Walk-in \u2013 W2 pleated linen blind (top-down / bottom-up, in the reveal)",
+  "v8_walkin_a2 Master Walk-in \u2013 W2 reveal lime-wash",
+  "v8_walkin_a2 Master Walk-in \u2013 ceiling spot S1 light",
+  "v8_walkin_a2 Master Walk-in \u2013 ceiling spot S2 light",
+  "v8_walkin_a2 Master Walk-in \u2013 ceiling spot S3 light",
+  "v8_walkin_a2 Master Walk-in \u2013 ceiling spot S4 light",
+  "v8_walkin_a2 Master Walk-in \u2013 ceiling spot S5 light",
+  "v8_walkin_a2 Master Walk-in \u2013 ceiling spot S6 (table fill) light",
+  "v8_walkin_a2 Master Walk-in \u2013 ceiling face light S7 light",
+  "v8_walkin_a2 Master Walk-in \u2013 ceiling face light S8 light",
+  "v8_walkin_a2 Master Walk-in \u2013 batten ceiling glow C1 W",
+  "v8_walkin_a2 Master Walk-in \u2013 batten ceiling glow C1 E",
   "v8_walkin_a2 Master Walk-in \u2013 ceiling batten + brass cylinder spots",
   "v8_walkin_a2 Master Walk-in \u2013 lime plaster skim on the RCC block + notch face",
-  "v8_walkin_a2 Master Walk-in \u2013 in-bay strip west A",
-  "v8_walkin_a2 Master Walk-in \u2013 in-bay strip west B",
-  "v8_walkin_a2 Master Walk-in \u2013 in-bay strip east A z2.10",
-  "v8_walkin_a2 Master Walk-in \u2013 in-bay strip east A z1.71",
+  "v8_walkin_a2 Master Walk-in \u2013 ivory lime-wash skins (alcove walls)",
+  "v8_walkin_a2 Master Walk-in \u2013 in-bay strip west A z2.10",
+  "v8_walkin_a2 Master Walk-in \u2013 vertical bay strip west A stile N",
+  "v8_walkin_a2 Master Walk-in \u2013 vertical bay strip west A stile S",
+  "v8_walkin_a2 Master Walk-in \u2013 in-bay strip west B z2.10",
+  "v8_walkin_a2 Master Walk-in \u2013 vertical bay strip west B stile N",
+  "v8_walkin_a2 Master Walk-in \u2013 vertical bay strip west B stile S",
   "v8_walkin_a2 Master Walk-in \u2013 in-bay strip east A z1.32",
-  "v8_walkin_a2 Master Walk-in \u2013 in-bay strip east B z2.10",
+  "v8_walkin_a2 Master Walk-in \u2013 in-bay strip east A z1.71",
+  "v8_walkin_a2 Master Walk-in \u2013 in-bay strip east A z2.10",
+  "v8_walkin_a2 Master Walk-in \u2013 vertical bay strip east A stile N",
+  "v8_walkin_a2 Master Walk-in \u2013 vertical bay strip east A stile S",
   "v8_walkin_a2 Master Walk-in \u2013 in-bay strip east B z1.00",
+  "v8_walkin_a2 Master Walk-in \u2013 in-bay strip east B z2.10",
+  "v8_walkin_a2 Master Walk-in \u2013 vertical bay strip east B stile N",
+  "v8_walkin_a2 Master Walk-in \u2013 vertical bay strip east B stile S",
+  "v8_walkin_a2 Master Walk-in \u2013 swing-mirror top LED (1 W)",
   "v8_walkin_a2 Master Walk-in \u2013 night route toe-kick (PIR, off)",
   "v8_walkin_a2 Master Walk-in \u2013 dhurrie runner",
   "v8_walkin_a2 Master Walk-in \u2013 dhurrie runner_body",
   "v8_walkin_a2 Master Walk-in \u2013 dhurrie runner_fringe",
   "v8_walkin_a2 Master Walk-in \u2013 teak skirting",
   "v8_walkin_a2 Master Bedroom \u2013 teak skirting",
-  "v8_walkin_a2 Master Bedroom \u2013 full-length arched mirror (teak)"
+  "v8_walkin_a2 Master Bedroom \u2013 full-length mirror (old teak, brass fillet)",
+  "v8_walkin_a2 Master Bedroom \u2013 door D brass skirting stop (MZ-12 face)",
+  "v8_walkin_a2 Master Bedroom \u2013 Plant (pachira, indigo-glazed pot) pot",
+  "v8_walkin_a2 Master Bedroom \u2013 Plant (pachira, indigo-glazed pot)",
+  "pachira_aquatica_01_bark_a.001",
+  "pachira_aquatica_01_leaves_a.001",
+  "v8_walkin_a2 Master Bedroom \u2013 Plant (pachira, indigo-glazed pot)  [pachira x0.49, box x -3.284..-2.966 y -9.033..-8.667 z 0.248..0.890; pot \u00d8300 x 280 at (-3.125, -8.85)]",
+  "v8_walkin_a2 Master Balcony \u2013 Chair #215 back: 5 oiled-teak slats 40 x 15 (was cane)",
+  "v8_walkin_a2 Master Balcony \u2013 Chair #215 back: 5 oiled-teak slats 40 x 15 (was cane)  [rake 12.7 deg, z 0.583..0.796]",
+  "v8_walkin_a2 Master Bedroom \u2013 duvet roll (turned back)",
+  "v8_walkin_a2 Master Bedroom \u2013 duvet roll (turned back)  [y -8.365, top of duvet z 0.560]"
  ],
- "notes": [],
+ "notes": [
+  "D1: packer 15, parked 84 deg on a 89 mm brass stop at x -4.12, z 0.12; lever -> flush pull; overhead closer",
+  "door D: parked 84 deg, stop 87 mm from the column face at y -6.2, z 0.1; lever max x 0.956 (column 0.981); leaf tip (0.880, -6.298)",
+  "textile: north wall finished face probed at y -5.4875 (YN -5.4625)",
+  "textile art material was Decor art art_textile_s6_a069_v1 glazed: nodes ['BSDF_PRINCIPLED', 'BUMP', 'OUTPUT_MATERIAL', 'TEX_COORD', 'TEX_IMAGE']",
+  "FD1 finial overhang S / N 0.075 / 0.075 -> rod y (-8.9275, -7.035)",
+  "heads_to_linings on v8_walkin_a2 * linings: 2 soffit faces removed"
+ ],
  "checks": {
   "clearances": {
    "bed box (x0 y0 x1 y1)": [
-    -2.05,
+    -2.13,
     -9.046,
-    0.124,
+    0.044,
     -6.84
    ],
-   "bed west side -> P bedroom face (>=0.60)": 0.719,
-   "bed east side -> east wall (FD1 route >=0.90)": 0.907,
-   "bed east side -> FD1 sheer curtain face (soft)": 0.8287,
+   "bed west side -> P bedroom face (>=0.60)": 0.639,
+   "bed east side -> east wall (FD1 route >=0.90)": 0.987,
+   "bed east side -> FD1 sheer curtain face (stacked south, rays y -7.1..-8.7)": 0.9216,
+   "FD1 open (north) half: bed side -> glass/wall, nothing soft in between (y -7.1..-7.7)": [
+    "open (sliding panel parked south; nothing within 4 m)",
+    "open (sliding panel parked south; nothing within 4 m)",
+    "open (sliding panel parked south; nothing within 4 m)"
+   ],
+   "bed axis BX / room centre": [
+    -1.04,
+    -0.869
+   ],
+   "bed duvet x / sides W (to P) / E (to the east wall)": [
+    -2.13,
+    0.044,
+    0.639,
+    0.987
+   ],
+   "bed frame x / sides W (to P) / E (to the east wall)": [
+    -2.084,
+    0.005,
+    0.685,
+    1.026
+   ],
    "bed clear of door D swing": true,
    "bench -> north wall (route D -> O1, >=0.90)": 0.929,
    "bench box": [
-    -1.664,
+    -1.744,
     -6.806,
-    -0.255,
+    -0.335,
     -6.392
    ],
    "nightstand W x": [
-    -2.4,
-    -2.0
+    -2.48,
+    -2.08
    ],
-   "nightstand W -> P": 0.369,
+   "nightstand W -> P": 0.289,
    "nightstand E x": [
-    0.08,
-    0.48
+    -0.0,
+    0.4
    ],
-   "nightstand E -> SE nib (x 0.64, y <= -9.0125)": 0.16,
+   "nightstand E -> SE nib (x 0.64, y <= -9.0125)": 0.24,
    "door D swing clear": true,
-   "bedroom mirror box": [
-    -2.768,
-    -8.18,
-    0.155,
-    -2.741,
-    -7.62,
-    2.06
+   "bedroom mirror box (MZ-12 column face, turned 12 deg N)": [
+    0.844,
+    -6.914,
+    0.2,
+    0.98,
+    -6.44,
+    2.0
    ],
-   "bedroom mirror in P solid zone (south of end stud -7.5425)": true,
-   "bedroom mirror -> nightstand W (y gap)": 0.461,
+   "bedroom mirror on the column face (y >= -6.95, cleats on the face)": true,
+   "bedroom mirror north edge -> door D arc (y -6.339)": 0.101,
+   "bed foot corner -> mirror (point pinch on route D -> FD1, >= 0.80)": 0.801,
+   "mirror shows (15 rays per eye)": {
+    "O1 threshold (-2.70, -6.05, 1.60)": {
+     "Master Bedroom \u2013 Jaipur rug_body": 1,
+     "v8_wallfix Master Bedroom \u2013 end-of-bed": 1,
+     "Walls": 3,
+     "Master Bathroom \u2013 mosaic ledge": 1,
+     "Master Bathroom \u2013 mosaic pilaster 0": 1,
+     "Floor Master Bedroom": 4,
+     "v8_walkin_a2 Master Walk-in \u2013 lime pla": 3,
+     "Master Bedroom \u2013 block print textile f": 1
+    },
+    "O1 seated / bedroom side (-2.45, -6.20, 1.45)": {
+     "Master Bedroom \u2013 Jaipur rug_body": 1,
+     "v8_wallfix Master Bedroom \u2013 end-of-bed": 1,
+     "v8_walkin_a2 Door Master Bath \u2013 Master": 2,
+     "v8_walkin_a2 Master Walk-in \u2013 teak sto": 1,
+     "Floor Master Bedroom": 3,
+     "v8_walkin_a2 Master Walk-in \u2013 O1 teak ": 3,
+     "Walls": 3,
+     "Master Bedroom \u2013 block print textile f": 1
+    },
+    "pillows (BX, -8.70, 0.90)": {
+     "Floor Family Lounge": 2,
+     "Family Lounge \u2013 Sofa #126_upholstery": 2,
+     "v8_wallfix Door Powder Room \u2013 Dining l": 1,
+     "Ceilings": 2,
+     "v8_wallfix Door Family Lounge \u2013 Master": 1,
+     "v8_wallfix Z4-2 kitchen/dining stub W ": 1,
+     "Dining \u2013 beam plate": 1,
+     "v8_walkin_a2 Master Bedroom \u2013 full-len": 5
+    },
+    "door D threshold (0.55, -5.60, 1.60)": {
+     "v8_walkin_a2 Master Bedroom \u2013 full-len": 5,
+     "Floor Master Bedroom": 3,
+     "Master Bedroom \u2013 Jaipur rug_fringe": 1,
+     "BED": 4,
+     "Walls": 2
+    },
+    "route D -> FD1 mid (0.30, -6.60, 1.60)": {
+     "Floor Master Bedroom": 8,
+     "BED": 2,
+     "Ceilings": 2,
+     "v8_walkin_a2 Master Bedroom \u2013 O1 teak ": 1,
+     "Walls": 2
+    }
+   },
+   "mirror shows the bed from (eyes)": [
+    "door D threshold (0.55, -5.60, 1.60)",
+    "route D -> FD1 mid (0.30, -6.60, 1.60)"
+   ],
+   "door D lever max x (parked 84) / column face": [
+    0.956,
+    0.981
+   ],
+   "door D leaf tip (parked) -> mirror north edge (y)": 0.142,
+   "door D stop box": [
+    0.894,
+    -6.22,
+    0.08,
+    0.969,
+    -6.18,
+    0.12
+   ],
    "passage clear at z 0.11 (min / max over y -6.62..-8.05)": [
     0.95,
     0.95
@@ -215,8 +356,8 @@
    "dressing alcove (run ends -> south wall)": 1.0,
    "dressing table": {
     "x": [
-     -4.219,
-     -3.269
+     -4.394,
+     -3.444
     ],
     "y": [
      -9.0975,
@@ -225,45 +366,97 @@
     "top": 0.76
    },
    "table front -> run end panels (sitting zone)": 0.535,
-   "W2 glazing blocked by table + swing mirror (of 1.26 m2)": "0.290 m2 = 23 %",
+   "table on the W2 axis (table centre / W2 centre)": [
+    -3.919,
+    -3.919
+   ],
+   "W2 glazing blocked by table + swing mirror (of 1.26 m2)": "0.215 m2 = 17 %",
+   "plant (east alcove recess) box x / gap to the table end / to P": [
+    -3.284,
+    -2.966,
+    0.16,
+    0.097
+   ],
    "D1 leaf parked box": [
-    -4.804,
-    -5.66,
+    -4.809,
+    -5.754,
     0.007,
-    -4.054,
-    -5.62,
+    -4.059,
+    -5.635,
     2.375
    ],
    "D1 leaf top -> band underside": 0.025,
-   "D1 arc (R 0.80 from the north jamb) -> west run start": 0.098,
-   "band door top (open) -> batten underside": 0.016,
-   "floor-standing lowest z": {
+   "D1 parked angle / pivot / leaf radius": [
+    84.0,
+    -4.804,
+    -5.635,
+    0.751
+   ],
+   "D1 arc -> west run start (y -6.51)": 0.124,
+   "D1 door stop box": [
+    -4.142,
+    -5.706,
+    0.098,
+    -4.098,
+    -5.617,
+    0.142
+   ],
+   "D1 overlaps with MZ-09 / block skim (BVH faces)": {
+    "v8_walkin_a2 Master Walk-in \u2013 lime plast": 0,
+    "v8_wallfix MZ-09 RCC block 240 deep at t": 0
+   },
+   "band door top -> batten underside (>= 0.040)": 0.048,
+   "sliding band doors: door planes -> nearest spot body (horizontal)": 0.07,
+   "alcove south end: scribe filler -> W2 reveal (blind inside the reveal)": 0.07,
+   "floor-standing lowest z (rug-standing pieces +8 mm)": {
     "Master Walk-in \u2013 teak storage run (west wall)": 0.0,
     "Master Walk-in \u2013 teak storage run (east, on the partition)": 0.0,
     "Master Walk-in \u2013 dressing table (teak, brass sabots)": 0.0,
     "Master Walk-in \u2013 dressing stool frame": 0.0,
-    "Master Bedroom \u2013 Plant #122": 0.0,
-    "Master Bedroom \u2013 King bed (antique teak)": 0.0,
-    "Master Bedroom \u2013 Nightstand W": 0.0,
-    "Master Bedroom \u2013 Nightstand E": 0.0,
-    "v8_wallfix Master Bedroom \u2013 end-of-bed bench": 0.0
+    "v8_walkin_a2 Master Bedroom \u2013 Plant (pachira, indigo-glazed pot) pot": 0.0,
+    "Master Bedroom \u2013 King bed (antique teak)": 0.008,
+    "Master Bedroom \u2013 Nightstand W": 0.008,
+    "Master Bedroom \u2013 Nightstand E": 0.008,
+    "v8_wallfix Master Bedroom \u2013 end-of-bed bench": 0.008
    },
    "textile box": [
-    -2.27,
-    -5.494,
+    -2.35,
+    -5.519,
     1.11,
-    -1.65,
-    -5.464,
+    -1.73,
+    -5.49,
     1.93
    ],
-   "swing mirror z / x": [
-    0.816,
-    1.299,
-    -3.906,
-    -3.582
+   "textile art normal . (0,-1,0) (> 0.9 = faces the room) / images": [
+    1.0,
+    [
+     "art_kalamkari_master_r2.png"
+    ]
    ],
-   "stool top -> table apron underside (tuck-under)": 0.148,
-   "triangle collisions checked (bbox pairs)": 14,
+   "FD1 rod y": [
+    -8.927,
+    -7.035
+   ],
+   "FD1 sheer stack y (max) / clear north half (to -6.9625)": [
+    -7.955,
+    0.885
+   ],
+   "FD1 curtain parts overlapping MZ-12 / MZ-03 (box)": 0,
+   "textile back -> finished wall face (probed)": 0.002,
+   "swing mirror z / x": [
+    0.89,
+    1.31,
+    -4.059,
+    -3.779
+   ],
+   "stool top -> apron underside (tuck-under; seated thigh room = this)": 0.173,
+   "stool tucked y / table front": [
+    -9.003,
+    -8.687,
+    -8.648
+   ],
+   "triangle collisions checked (bbox pairs)": 15,
+   "cane scan: meshes within 1.5 m of FD1 (incl. balcony)": 78,
    "cane / wicker / rattan / straw in the suite": []
   },
   "issues": []
@@ -330,6 +523,14 @@
    "v8_wallfix Window Master Bed \u2013 outside frame"
   ],
   "XW": -4.819,
-  "H": 2.903
+  "H": 2.903,
+  "W2 reveal": {
+   "x0": -4.219,
+   "x1": -3.619,
+   "z0": 0.45,
+   "z1": 2.4,
+   "yf": -9.1675,
+   "frame": "v8_wallfix Window Master Bed \u2013 outside frame"
+  }
  }
 }
