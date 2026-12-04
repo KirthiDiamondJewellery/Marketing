@@ -74,9 +74,9 @@ def m_terrazzo():
     m, nt, p = VB._new('Terrazzo worktop'); L = nt.links.new; vec = VB._wpos(nt)
     c = _mixc(nt, _math(nt, 'MULTIPLY', _noise(nt, vec, 3.0, 3.0), 0.35), col('#e8e2d6'), col('#dfd6c5'))
     # (cell scale 1/m, chip radius in cell units, keep fraction, palette, seed); radius = chip radius [m] * scale
-    for sc, rad, keep, pal, seed in ((160.0, 0.22, 0.55, ['#8f8a84', '#a7a198', '#6f6b67', '#bdb5aa'], 1.7),
-                                     (55.0, 0.17, 0.35, ['#8a5a3c', '#a56c4c', '#6e4a34', '#b88a66'], 4.3),
-                                     (22.0, 0.17, 0.22, ['#c9bba6', '#a49684', '#8e8a84', '#d6cbb9'], 7.1)):
+    for sc, rad, keep, pal, seed in ((160.0, 0.27, 0.80, ['#8f8a84', '#a7a198', '#6f6b67', '#bdb5aa'], 1.7),
+                                     (40.0, 0.15, 0.55, ['#8a5a3c', '#a56c4c', '#6e4a34', '#b88a66'], 4.3),
+                                     (22.0, 0.17, 0.30, ['#c9bba6', '#a49684', '#8e8a84', '#d6cbb9'], 7.1)):
         wv = VB._vadd(nt, vec, (seed, seed * 0.7, seed * 1.3))
         wv = VB._vadd(nt, wv, _math(nt, 'MULTIPLY', _noise(nt, vec, sc * 0.9, 2.0), 0.6 / sc))      # irregular chip outlines
         vo = _N(nt, 'TexVoronoi', Scale=sc, Randomness=1.0); L(wv, vo.inputs['Vector'])
@@ -106,7 +106,7 @@ def _mats():
     M['sage'] = bpy.data.materials.get('Sage paint') or K.lacquer_material('Sage paint', SAGE, 0.38)      # shared with the main kitchen
     M['sage_in'] = M['sage']
     M['plinth'] = M['sage']                                                               # one sage everywhere
-    M['oak'] = K.wood_material('V7 honey oak', 'wood_oak_mid', ['oak_veneer_01', 'oak_veneer_03'], '#a8805a', tile=0.8, rough_mul=0.95, rough_add=0.15)
+    M['oak'] = K.wood_material('V7 honey oak', 'wood_oak_mid', ['oak_veneer_01', 'oak_veneer_03'], '#a07a52', tile=0.8, rough_mul=0.95, rough_add=0.15)
     M['limewash'] = mat('V7 cabinet limewash', '#ece3d2', 0.8); C.add_bump(M['limewash'], scale=60.0, strength=0.08)   # warm off-white pantry interiors
     M['terrazzo'] = m_terrazzo()
     ab = m_antique_brass()
@@ -296,14 +296,15 @@ def _bell_pendant(name, M, drop=0.80, R=0.13):
     prof = [(0.0, 0.0), (0.03, 0.0), (0.035, -0.02), (0.05, -0.06), (0.075, -0.12), (0.11, -0.16), (0.15, -0.185), (0.155, -0.19), (0.153, -0.193),
             (0.147, -0.188), (0.107, -0.164), (0.072, -0.125), (0.046, -0.064), (0.03, -0.024), (0.0, -0.022)]
     sh = _lathe_obj(name + ' shade', [(r * k, z * k) for r, z in prof], cu, 56); sh.location = (0, 0, -drop + 0.19 * k); parts.append(sh)
-    opal = mat('V7 warm opal diffuser', '#f3e2c6', 0.6, Emission_Color='#ffb35e', Emission_Strength=1.2)
-    rin = 0.104 * k                                                    # inside the shade ~25 mm above the rim
-    d = C.cyl(name + ' opal diffuser', rin, 0.004, (0, 0, -drop + 0.025 * k), opal, segments=48); d.visible_shadow = False; parts.append(d)
+    opal = mat('V7 warm opal diffuser', '#f3e2c6', 0.6, Emission_Color='#ffb35e', Emission_Strength=0.35)
+    rin = 0.072 * k                                                    # recessed ~70 mm up inside the shade: the copper glows, no bulb/disc
+    d = C.cyl(name + ' opal diffuser', rin, 0.004, (0, 0, -drop + 0.07 * k), opal, segments=48); d.visible_shadow = False; parts.append(d)
     li = VB._light(name + ' lamp', 'SPOT', (0, 0, -drop + 0.02 * k), 26.0, aim=(0, 0, -5), size=0.08, spot=120, blend=0.9); li.visible_camera = False; parts.append(li)
     return VB._root(name, parts)
 
 def m_old_teak():
-    return K.wood_material('V7 old teak', 'wood_oak_dark', ['oak_veneer_03', 'oak_veneer_01'], '#7a5232', tile=0.9, rough_mul=0.95, rough_add=0.15)
+    """old teak #6b4428-#8a5a30 (brown, not red): door leaf, lining, casing, arch skirting"""
+    return K.wood_material('V7 old teak', 'wood_oak_dark', ['oak_veneer_03', 'oak_veneer_01'], '#735232', tile=0.9, rough_mul=0.95, rough_add=0.15)
 
 RAF_Y, RAF_SOFFIT = 5.274, 2.773       # wet-kitchen rafter 01 from v7_dining_ceiling (kitchen rafter lines, soffit 2.773): the cylinders hang on it
 def _brass_cylinder(nm, x, y, energy=18.0, spot=60, ztop=None):
@@ -345,7 +346,7 @@ def build_wet_kitchen():
     fr(*U[3], zd, K.F1, 'cup'); fr(*U[3], K.F0, zd - GAP, 'knob', 'R')
     # sink bay: pair of sage doors under a 600 mm fireclay apron-front sink
     SZ0 = 0.66; mx = (SX0 + SX1) / 2
-    B.add('sage_in', K._box(SX0, SX1, WY0, YF - K.DT - 0.0015, K.PLINTH, SZ0 - 0.01))
+    B.add('sage_in', K._box(SX0, SX1, WY0, YF - K.DT - 0.0015, K.PLINTH, SZ0))                # sink sits on the carcass
     fr(SX0 - 0.002, mx, K.F0, SZ0 - 0.012, 'knob', 'R'); fr(mx, SX1 + 0.002, K.F0, SZ0 - 0.012, 'knob', 'L')
     sy0, sy1 = WY0 + 0.07, YT                                     # sink: back at 4.867, apron face at the worktop front line
     outer = K._rrect((SX0 + SX1) / 2, (sy0 + sy1) / 2, SX1 - SX0, sy1 - sy0, 0.018, 4); inner = K._rrect((SX0 + SX1) / 2, (sy0 + sy1) / 2 + 0.002, SX1 - SX0 - 0.07, sy1 - sy0 - 0.075, 0.035, 5)
@@ -369,11 +370,11 @@ def build_wet_kitchen():
     levels.append(loop(0.33, 0.365, H + 0.002))
     hood = K._loft(levels, cap_first=True, cap_last=True); B.add('sage', hood)
     B.add('bronze', K._prism([(x, y) for x, y, _ in loop(0.475, 0.565, 0)], HB, HB + 0.05, top_r=0.006, bot_r=0.006, seg=2))   # brass trim band
-    B.add('sage', K._box(hx0 - 0.036, hx1 + 0.036, WY0, WY0 + 0.02, HB + 0.02, H + 0.002))                     # sage chimney-breast panel behind the hood
+    # flat sage chimney breast, flush with the upper fronts, 3 mm shadow gap to each upper; the bell flare grows out of its face below
+    B.add('sage', K._box(hx0 - 0.032, hx1 + 0.032, WY0, WY0 + WU_D - 0.004, HB + 0.02, H + 0.002, bevel=0.002, seg=1))
+    B.add('sage', K._box(hx0 - 0.035, hx1 + 0.035, WY0, WY0 + WU_D + 0.02, H - 0.055, H + 0.002, bevel=0.004, seg=2))      # crown runs on across the breast
+    B.add('sage', K._box(hx0 - 0.035, hx1 + 0.035, WY0, WY0 + WU_D + 0.032, H - 0.043, H - 0.015, bevel=0.008, seg=3))
     B.add('sage', K._prism([(x, y) for x, y, _ in loop(0.462, 0.54, 0)], HB - 0.006, HB + 0.001, top_r=0.0, bot_r=0.003, seg=1))   # closed sage soffit, no dark slot
-    for sx in (-1, 1):                                                                       # 20 mm sage scribe fillers: hood alcove, no gaps to the uppers
-        xa = HOOD_CX + sx * (HOOD_W / 2 + 0.015); xb = HOOD_CX + sx * (HOOD_W / 2 + 0.035)
-        B.add('sage', K._box(min(xa, xb), max(xa, xb), WY0, WY0 + WU_D, WU0 - 0.028, H + 0.002, bevel=0.0015, seg=1))
     for sx in (HOOD_CX - 0.22, HOOD_CX + 0.22):
         B.add('spot', K._lathe([(0.028, 0.0), (0.028, -0.003), (0.0, -0.003)], 20), _T(sx, 5.10, HB - 0.006))
         B.add('bronze', K._lathe([(0.036, 0.0), (0.036, -0.002), (0.029, -0.002)], 20), _T(sx, 5.10, HB - 0.006))
@@ -563,11 +564,33 @@ def tidy_neighbours():
             m0 = sl.material
             if m0 and m0.name in ('Door teak', 'Brass door hardware'):
                 sl.link = 'OBJECT'; sl.material = teak if m0.name == 'Door teak' else ab
-    LOG('v7: utility door leaf + lining -> V7 old teak, hardware -> Antique brass (object-level slots)')
+    lf = bpy.data.objects.get('Door Utility / Drying – Wet Kitchen leaf')
+    if lf:                                                           # raised-panel leaf -> simple shaker leaf (same envelope), old teak
+        lo, hi = C.bounds([lf]); sz = hi - lo; ax = 0 if sz.x > sz.y else 1                  # leaf width runs along x (open) or y (closed)
+        c = (lo + hi) / 2; t = min(sz.x, sz.y); w = max(sz.x, sz.y); z0, z1 = lo.z, hi.z; st = 0.11
+        par = lf.parent; lf.hide_render = True; lf.hide_viewport = True
+        pcs = [C.box('Utility door – shaker leaf core', (sz.x, sz.y, z1 - z0), (c.x, c.y, (z0 + z1) / 2), teak, bevel=0.003)]
+        for sgn in (-1, 1):                                          # 8 mm proud stiles + rails on both faces
+            off = sgn * (t / 2 + 0.004)
+            def bx(nm, u0, u1, zz0, zz1):
+                uc, us = (u0 + u1) / 2, u1 - u0
+                d = (us, 0.008, zz1 - zz0) if ax == 0 else (0.008, us, zz1 - zz0)
+                pos = (lo.x + uc, c.y + off, (zz0 + zz1) / 2) if ax == 0 else (c.x + off, lo.y + uc, (zz0 + zz1) / 2)
+                pcs.append(C.box('Utility door – shaker %s %d' % (nm, sgn), d, pos, teak, bevel=0.003))
+            bx('stile a', 0, st, z0, z1); bx('stile b', w - st, w, z0, z1)
+            bx('top rail', st, w - st, z1 - st, z1); bx('bottom rail', st, w - st, z0, z0 + 0.2); bx('lock rail', st, w - st, z0 + 0.74, z0 + 0.86)
+        r = VB._root('Utility door – shaker leaf', pcs); _link(r, _coll('Wet Kitchen'))
+        hd = bpy.data.objects.get('Door Utility / Drying – Wet Kitchen handle')
+        if hd:                                                       # the lever roses sit on the new 8 mm stile: spread the pair by 2 x 8 mm
+            hs = C.bounds([hd]); hw_ = (hs[1] - hs[0])[1 - ax]; f = (hw_ + 0.016) / hw_
+            if ax == 0: hd.scale.y *= f
+            else: hd.scale.x *= f
+        hd = bpy.data.objects.get('Door Utility / Drying – Wet Kitchen handle')
+    LOG('v7: utility door leaf (shaker) + lining + casing -> shared old teak, hardware -> Antique brass')
     # 80 x 20 mm old-teak casing on the wet-kitchen face (lining y 5.844..6.678, head 2.10), mitred look via a 3 mm bevel; skirting stops on it
-    cx = WX0 + 0.010; cs = [C.box('Utility door – teak casing jamb S', (0.020, 0.080, 2.17), (cx, UD_Y0 - 0.030, 1.085), teak, bevel=0.003),
-                            C.box('Utility door – teak casing jamb N', (0.020, 0.080, 2.17), (cx, UD_Y1 + 0.030, 1.085), teak, bevel=0.003),
-                            C.box('Utility door – teak casing head', (0.020, UD_Y1 - UD_Y0 + 0.14, 0.080), (cx, (UD_Y0 + UD_Y1) / 2, 2.13), teak, bevel=0.003)]
+    cx = WX0 + 0.010; cs = [C.box('Utility door – teak casing jamb S', (0.020, 0.080, 2.088), (cx, UD_Y0 - 0.030, 1.044), teak, bevel=0.003),
+                            C.box('Utility door – teak casing jamb N', (0.020, 0.080, 2.088), (cx, UD_Y1 + 0.030, 1.044), teak, bevel=0.003),
+                            C.box('Utility door – teak casing head', (0.022, UD_Y1 - UD_Y0 + 0.14, 0.080), (cx + 0.001, (UD_Y0 + UD_Y1) / 2, 2.13), teak, bevel=0.003)]
     _link(VB._root('Utility door – teak casing', cs), _coll('Wet Kitchen'))
     sk = [C.box('Kitchen arch – teak skirting W', (0.68, 0.012, 0.10), (-3.18, 3.942, 0.05), teak, bevel=0.002),   # dining face, stops at the reveals
           C.box('Kitchen arch – teak skirting E', (0.536, 0.012, 0.10), (0.768, 3.942, 0.05), teak, bevel=0.002)]
