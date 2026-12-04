@@ -181,22 +181,6 @@
   {
    "name": "v8_cane Master Balcony \u2013 Chair #215_cane solid",
    "why": "modelled cane lattice -> solid teak panel"
-  },
-  {
-   "name": "v8_cane wicker_basket_01.003 solid",
-   "why": "modelled wicker basket -> sewn linen bin"
-  },
-  {
-   "name": "v8_cane wicker_basket_01.004 solid",
-   "why": "modelled wicker basket -> sewn linen bin"
-  },
-  {
-   "name": "v8_cane wicker_basket_02_base.001 solid",
-   "why": "modelled wicker basket -> sewn linen bin"
-  },
-  {
-   "name": "v8_cane wicker_basket_02_lid.001 solid",
-   "why": "modelled wicker lid (propped at an angle) -> padded linen lid closed on its bin"
   }
  ],
  "moved": [
@@ -305,20 +289,6 @@
    "why": "cane seat/back -> solid oiled teak slats look"
   },
   {
-   "object": "Master Walk-in \u2013 cane pendant dome",
-   "root": "Master Walk-in \u2013 cane pendant",
-   "old": "Lamp cane weave",
-   "new": "v8_cane khadi paper shade",
-   "why": "cane lamp weave -> khadi paper"
-  },
-  {
-   "object": "Master Walk-in \u2013 cane pendant rim",
-   "root": "Master Walk-in \u2013 cane pendant",
-   "old": "Lamp cane rim",
-   "new": "Antique brass",
-   "why": "cane rim -> antique brass"
-  },
-  {
    "object": "Powder Room \u2013 marble vanity basket",
    "root": "Powder Room \u2013 marble vanity",
    "old": "Decor seagrass",
@@ -326,36 +296,14 @@
    "why": "seagrass basket -> unglazed terracotta pot"
   },
   {
-   "object": "wicker_basket_01.003",
-   "root": "Master Walk-in \u2013 basket 2",
-   "old": "wicker_basket_01",
-   "new": "v8_cane linen bin indigo 33466b",
-   "why": "wicker baskets -> sewn indigo linen bins"
-  },
-  {
-   "object": "wicker_basket_01.004",
-   "root": "Master Walk-in \u2013 basket 3",
-   "old": "wicker_basket_01",
-   "new": "v8_cane linen bin indigo 33466b",
-   "why": "wicker baskets -> sewn indigo linen bins"
-  },
-  {
-   "object": "wicker_basket_02_base.001",
-   "root": "Master Walk-in \u2013 basket 1",
-   "old": "wicker_basket_02",
-   "new": "v8_cane linen bin indigo 33466b",
-   "why": "wicker baskets -> sewn indigo linen bins"
-  },
-  {
-   "object": "wicker_basket_02_lid.001",
-   "root": "Master Walk-in \u2013 basket 1",
-   "old": "wicker_basket_02",
-   "new": "v8_cane linen bin indigo 33466b",
-   "why": "wicker baskets -> sewn indigo linen bins"
+   "object": "v8_wallfix Master Bedroom \u2013 teak and cane headboard panel",
+   "root": "v8_wallfix Master Bedroom \u2013 teak and cane headboard panel",
+   "old": "Lamp cane weave",
+   "new": "v8_cane block print cotton madder-indigo",
+   "why": "woven-cane inset (v8_wallfix headboard) -> madder + indigo block-print cotton inset, the master bedroom's one print accent"
   }
  ],
  "kept_cane": [
-  "Master Bedroom \u2013 chik blinds",
   "Master Bedroom \u2013 Nightstand E mesh",
   "Master Bedroom \u2013 Nightstand W mesh",
   "West Balcony \u2013 Chair #186_cane",
@@ -389,11 +337,7 @@
  "notes": [
   "hidden (kept in file): Bedroom 1 \u2013 Armchair #84_cane -> v8_cane Bedroom 1 \u2013 Armchair #84_cane solid",
   "hidden (kept in file): Family Lounge \u2013 Armchair #133_cane -> v8_cane Family Lounge \u2013 Armchair #133_cane solid",
-  "hidden (kept in file): Master Balcony \u2013 Chair #215_cane -> v8_cane Master Balcony \u2013 Chair #215_cane solid",
-  "hidden (kept in file): wicker_basket_01.003 -> v8_cane wicker_basket_01.003 solid",
-  "hidden (kept in file): wicker_basket_01.004 -> v8_cane wicker_basket_01.004 solid",
-  "hidden (kept in file): wicker_basket_02_base.001 -> v8_cane wicker_basket_02_base.001 solid",
-  "hidden (kept in file): wicker_basket_02_lid.001 -> v8_cane wicker_basket_02_lid.001 solid"
+  "hidden (kept in file): Master Balcony \u2013 Chair #215_cane -> v8_cane Master Balcony \u2013 Chair #215_cane solid"
  ],
  "check": {
   "intersections": [],

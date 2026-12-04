@@ -983,7 +983,7 @@ def do_swaps(M):
             mn = s.material.name; key = None; why = ''
             for pre, room, k, w in SWAP:
                 if pre and rn.startswith(pre): key, why = k, w; break
-            if key is None and rn.startswith(MASTER) and mn not in CANE_MATS:
+            if key is None and rn.startswith(MASTER) and not any(w in (o.name + r.name).lower() for w in ('pendant', 'lamp', 'light')) and 'rim' not in mn.lower():
                 key, why = 'blockprint', 'woven-cane inset (v8_wallfix headboard) -> madder + indigo block-print cotton inset, the master bedroom\'s one print accent'
             if key is None:
                 if mn == 'Lamp cane rim': key, why = 'brass', 'cane rim -> antique brass'
