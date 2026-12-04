@@ -1,8 +1,10 @@
-# Nursery mural artwork
+# Nursery mural artwork: "Indian jungle walk" (baby boy)
 
-These are AI-painted chinoiserie garden mural panels, generated in Canva with the client's approval.
+The client chose this mural. It was AI-painted in Canva with the client's approval, and it replaces the earlier flamingo garden, which was dropped because it read as too feminine.
 
-- `mural_wide_1920x1080.png`: the wide scene (banana tree, citrus, palms, deer, flamingos, stream, misty hills).
-- `mural_panel_1587x2245.png`: a portrait variant of the same scene, at higher vertical resolution.
+- `jungle_walk_2880x1440.png`: a mother and baby elephant walking under a banyan tree with aerial roots, a langur on a branch, a pair of parakeets, a spotted deer, mango trees with ochre fruit, palms and bamboo, ferns, and misty hills. Palette is sage, grey-green, ochre, dusty blue and soft terracotta on cream, with no pink.
 
-How to use them: run the scene horizontally around the Bedroom 1 walls above the sage wainscot. Crop the panels, and mirror or offset sections, so that no motif repeats within one wall. Upscale with Lanczos and add a light paper grain. Fade the bottom about 150 mm into cream above the dado cap.
+How to use it: run the scene horizontally around the Bedroom 1 walls above the sage wainscot.
+- Use crops, offsets and mirrors so that the elephants appear once (the hero wall) and no motif repeats within a wall.
+- Upscale with Lanczos and add a light paper grain.
+- Fade the lower ground about 150 mm into cream above the dado cap.
