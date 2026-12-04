@@ -227,6 +227,7 @@ def probe_wb3(sc, tmp, room='', spp=16, res=(320, 200), cam=None, dg=None):
     return dict(wb=wb, ev=ev, test=rule, teal_fraction=round(teal, 3), candidates={str(int(k)): v for k, v in cand.items()})
 
 
+TEAK_MIN_HUE = 14.0; EMERALD_HUE = (148.0, 165.0)     # STYLE 5db0a49
 WB_LADDER = (3000.0, 3250.0, 3500.0, 3800.0, 4200.0, 5000.0)     # coordinator 19:52: lowest step whose neutrals stay warm
 NEUTRAL_OBJS = ('Walls', 'Ceilings')                              # cream lime plaster: the neutral reference (no emitters / lamp glows)
 
@@ -278,6 +279,9 @@ def probe_wb4(sc, tmp, room='', spp=16, res=(320, 200), cam=None, dg=None):
     r.resolution_x, r.resolution_y = res; c.samples = spp
     neut, n = hit_mask(sc, cam, dg, lambda ob, m: ob.name in NEUTRAL_OBJS and not _emissive(m))
     teal_pts, _ = hit_mask(sc, cam, dg, lambda ob, m: m is not None and any(t in m.name.lower() for t in TEAL_KEYS))
+    # STYLE 5db0a49 hero hues: lit teak >= h14 (below reads mauve), the emerald family sofa h148-165
+    teak_pts, _ = hit_mask(sc, cam, dg, lambda ob, m: m is not None and 'teak' in m.name.lower() and 'walnut' not in m.name.lower())
+    emer_pts, _ = hit_mask(sc, cam, dg, lambda ob, m: m is not None and 'emerald' in m.name.lower())
     teal = len(teal_pts) / max(n, 1); cand = {}; src = 'plaster walls / ceilings'
     if len(neut) < 40:
         neut, _ = hit_mask(sc, cam, dg, lambda ob, m: not _emissive(m)); src = 'all non-emissive pixels (little plaster in view)'
@@ -287,17 +291,24 @@ def probe_wb4(sc, tmp, room='', spp=16, res=(320, 200), cam=None, dg=None):
             vs.white_balance_temperature = wb; pth = os.path.join(tmp, f'_probe_{int(wb)}.png'); rr.save_render(filepath=pth, scene=sc)
             rb, luma = _rb_at(pth, neut)
             if rb is None: rb, luma = _neutral_rb(pth)
-            cand[wb] = dict(rb=round(rb, 1), luma=round(luma, 1), teal_hue=_hue_at(pth, teal_pts) if teal > 0.01 else None)
+            cand[wb] = dict(rb=round(rb, 1), luma=round(luma, 1), teal_hue=_hue_at(pth, teal_pts) if teal > 0.01 else None,
+                            teak_hue=_hue_at(pth, teak_pts) if len(teak_pts) >= 12 else None,
+                            emerald_hue=_hue_at(pth, emer_pts) if len(emer_pts) >= 12 else None)
     finally:
         r.resolution_x, r.resolution_y, c.samples, vs.white_balance_temperature, vs.exposure = keep
-    teal_ok = lambda wb: cand[wb]['teal_hue'] is None or TEAL_HUE[0] <= cand[wb]['teal_hue'] <= TEAL_HUE[1]
+    def teal_ok(wb):
+        d = cand[wb]
+        return ((d['teal_hue'] is None or TEAL_HUE[0] <= d['teal_hue'] <= TEAL_HUE[1]) and
+                (d['teak_hue'] is None or d['teak_hue'] >= TEAK_MIN_HUE) and
+                (d['emerald_hue'] is None or EMERALD_HUE[0] <= d['emerald_hue'] <= EMERALD_HUE[1]))
     dimev = lambda lu: 0.5 if lu < DIM_LUMA - 25 else 0.25 if lu < DIM_LUMA else 0.0
     warm = [wb for wb in WB_LADDER if cand[wb]['rb'] >= WARM_RB]
     first = warm[0] if warm else WB_LADDER[-1]
     ok = [wb for wb in WB_LADDER if wb >= first and teal_ok(wb)]
     wb = ok[0] if ok else first
-    rule = ('lowest warm step' if warm else 'no step warm -> top step') + ('' if wb == first else ' (stepped up for teal)')
-    if wb == 5000.0 and teal > 0.15 and not teal_ok(5000.0): wb = 3500.0; rule = 'teal > 15 % of frame, 5000 K breaks it -> 3500 K'
+    rule = ('lowest warm step' if warm else 'no step warm -> top step') + ('' if wb == first else ' (stepped up for hero hues: teal / teak / emerald)')
+    if wb == 5000.0 and teal > 0.15 and cand[5000.0]['teal_hue'] is not None and not (TEAL_HUE[0] <= cand[5000.0]['teal_hue'] <= TEAL_HUE[1]):
+        wb = 3500.0; rule = 'teal > 15 % of frame, 5000 K breaks it -> 3500 K'
     ev = dimev(cand[wb]['luma']) if wb >= 4200.0 else 0.0                      # +EV only for the daylight-side steps
     return dict(wb=wb, ev=ev, test=rule, neutral_source=src, neutral_px=len(neut), teal_fraction=round(teal, 3),
                 candidates={str(int(k)): v for k, v in cand.items()})
