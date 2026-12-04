@@ -1,7 +1,8 @@
 {
  "package": "v8_diningwall",
- "scope": "Dining room walls (x -3.47..1.03, y -0.41..4.02): west wall finish (audit #28) + end armchairs (audit #39)",
- "design": "Terracotta clay limewash wall-to-wall on the dining west wall (floor to the v7 timber wall plate; passage-arch arris to the powder-room door, over its head to the kitchen-arch wall), with ONE tall round-headed niche (0.52 x 1.20 m, 10.5 cm deep, sill 0.90 = console top, crown 2.10 = door head) lined in deep palm-green lime, a teak shelf, an antique-brass lota and surahi, lit softly by two hidden 2700 K points. Teak architrave on the dining side of the powder-room door.",
+ "round": 2,
+ "scope": "Dining room walls (x -3.47..1.03, y -0.41..4.02): west wall finish (#28), skirting on the dining walls, end armchairs (#39), dining walkway/rug, powder-room door leaf",
+ "design": "Terracotta clay limewash wall-to-wall on the dining west wall with one tall round-headed niche (0.46 x 1.20 m, 12 cm deep, sill 0.90 = console top, crown 2.10 = door head, centred in the bay) lined in deep palm-green lime; teak shelf with lip-hidden 2700 K strip + vault-head strip; antique-brass lota, clay diya, brass surahi. Teak architrave on plinth blocks; 100x18 teak skirting with mitred returns.",
  "removed_objects": [],
  "removed_geometry": [
   "Walls: deleted 12 palm-wallpaper faces (Wallpaper palm_dark)",
@@ -12,18 +13,32 @@
  ],
  "moved": [
   "Dining – Chair #33: root y 2.606 -> 2.721 (dy +0.115; arms now 2 cm clear of the table top)",
-  "Dining – Chair #34: root y 0.017 -> -0.098 (dy -0.115; arms now 2 cm clear of the table top)"
+  "Dining – Chair #34: root y 0.017 -> -0.098 (dy -0.115; arms now 2 cm clear of the table top)",
+  "Dining – Bench #32: x +0.261 (pushed in under the table edge; walkway console front -> bench 0.910 m, 1.9 cm clear of the table legs)",
+  "Dining – Rug #27: scaled x1.301 in plan (now 2.39 x 3.63 m, all legs on it), thickness -> 0.008 m (flat-weave)",
+  "lifted onto the rug surface (z 0.0120): Dining – Bench #32, Dining – Chair #29, Dining – Chair #30, Dining – Chair #31, Dining – Chair #33, Dining – Chair #34, Dining – Table #28, Dining – Candle #37, Dining – Urli #35, Dining – Vase #36",
+  "Door Powder Room – Dining: leaf + handle rotated -55.6 deg about the hinge -> 30 deg ajar (Door Powder Room – Dining handle, Door Powder Room – Dining leaf)"
  ],
  "created": [
   "v8_diningwall wall finish",
   "v8_diningwall door architrave south",
+  "v8_diningwall door plinth block south",
   "v8_diningwall door architrave head",
   "v8_diningwall door architrave north",
+  "v8_diningwall door plinth block north",
+  "v8_diningwall skirting west wall",
+  "v8_diningwall skirting passage pier return",
+  "v8_diningwall skirting kitchen arch west pier",
+  "v8_diningwall skirting kitchen arch west jamb",
+  "v8_diningwall skirting kitchen arch east jamb",
+  "v8_diningwall skirting kitchen arch east pier",
   "v8_diningwall niche shelf",
+  "v8_diningwall niche shelf lip",
   "v8_diningwall niche brass lota",
+  "v8_diningwall niche clay diya",
   "v8_diningwall niche brass surahi",
-  "v8_diningwall niche light upper",
-  "v8_diningwall niche light lower"
+  "v8_diningwall niche strip under shelf",
+  "v8_diningwall niche strip vault head"
  ],
  "created_materials": [
   "v8_diningwall clay limewash",
@@ -31,8 +46,9 @@
   "Antique brass"
  ],
  "reused_materials": [
-  "Door teak (+ per-corner 'tone' attribute 0.95 on new pieces)",
-  "Antique brass (reused if another package already made it)"
+  "Door teak (+ 'tone' attribute 0.95)",
+  "Decor terracotta diya",
+  "Antique brass (reused if present)"
  ],
  "geometry": {
   "wall_run_y": [
@@ -41,14 +57,14 @@
   ],
   "finish_face_x": -3.444,
   "niche_y": [
-   2.369,
-   2.889
+   2.399,
+   2.859
   ],
   "niche_z": [
    0.9,
    2.1
   ],
-  "niche_back_x": -3.549,
+  "niche_back_x": -3.5645,
   "top_profile": [
    [
     -0.283,
@@ -60,38 +76,43 @@
  "notes": [
   "finish top stops under Dining – ceiling ledger north (z 2.727) for y 3.808..3.948",
   "finish top stops under Dining – ceiling plate west (z 2.727) for y -0.283..3.808",
-  "skin: 189 faces, niche y 2.369..2.889, sill 0.9, crown 2.1, back x -3.549"
+  "skin: 185 faces, niche y 2.399..2.859, sill 0.9, crown 2.1, back x -3.5645"
  ],
  "check_on_v5+v6_doors+v7_kitchen+v7_dining_ceiling": {
   "intersections_over_1mm": [
-   "INTERSECT ('v8_diningwall wall finish', 'Walls', 38)",
-   "INTERSECT ('Dining – Chair #29_wood', 'Dining – Rug #27_body', 82)",
-   "INTERSECT ('Dining – Chair #30_wood', 'Dining – Rug #27_body', 88)",
-   "INTERSECT ('Dining – Chair #31_wood', 'Dining – Rug #27_body', 76)",
-   "INTERSECT ('Dining – Chair #33_wood', 'Dining – Rug #27_body', 32)",
-   "INTERSECT ('Dining – Chair #34_wood', 'Dining – Rug #27_body', 36)"
+   "INTERSECT ('v8_diningwall wall finish', 'Walls', 38)"
   ],
   "support": [
    "SUPPORT ('v8_diningwall door architrave head', None, None)",
-   "SUPPORT ('v8_diningwall door architrave north', 'floor', 0.0)",
-   "SUPPORT ('v8_diningwall door architrave south', 'floor', 0.0)",
+   "SUPPORT ('v8_diningwall door architrave north', 'v8_diningwall door plinth block north', 0.0002)",
+   "SUPPORT ('v8_diningwall door architrave south', 'v8_diningwall door plinth block south', 0.0)",
+   "SUPPORT ('v8_diningwall door plinth block north', 'floor', 0.0)",
+   "SUPPORT ('v8_diningwall door plinth block south', 'floor', 0.0)",
    "SUPPORT ('v8_diningwall niche brass lota', 'v8_diningwall wall finish', 0.0)",
    "SUPPORT ('v8_diningwall niche brass surahi', 'v8_diningwall niche shelf', 0.0)",
-   "SUPPORT ('v8_diningwall niche shelf', 'niche side walls (spans 0.520 m wall to wall)', 0.0)",
+   "SUPPORT ('v8_diningwall niche clay diya', 'v8_diningwall wall finish', 0.0)",
+   "SUPPORT ('v8_diningwall niche shelf', 'niche side walls (spans 0.460 m wall to wall)', 0.0)",
+   "SUPPORT ('v8_diningwall niche shelf lip', 'v8_diningwall wall finish', 0.485)",
+   "SUPPORT ('v8_diningwall skirting kitchen arch east jamb', 'floor', 0.0)",
+   "SUPPORT ('v8_diningwall skirting kitchen arch east pier', 'floor', 0.0)",
+   "SUPPORT ('v8_diningwall skirting kitchen arch west jamb', 'floor', 0.0)",
+   "SUPPORT ('v8_diningwall skirting kitchen arch west pier', 'floor', 0.0)",
+   "SUPPORT ('v8_diningwall skirting passage pier return', 'floor', 0.0)",
+   "SUPPORT ('v8_diningwall skirting west wall', 'floor', 0.0)",
    "SUPPORT ('v8_diningwall wall finish', 'floor', 0.0)"
   ],
-  "interpretation": "The 'wall finish x Walls' hits are Walls faces left inside the solid finish (door-reveal end caps at y 3.199/3.943, wall bottoms at z 0, the 5 mm strip at y 3.943..3.948), all hidden. Chair legs through the 2 cm rug are pre-existing for all five chairs and are not reported. The architrave head bears on the two jambs."
+  "interpretation": "Only remaining hit: Walls faces left inside the solid finish (door-reveal caps, wall bottoms, 5 mm strip at y 3.943..3.948), all hidden. The architrave head bears on the jambs; the shelf lip hangs from the shelf."
  },
- "tested_on": [
-  "v5.blend + v6_doors + v7_kitchen + v7_dining_ceiling (primary; previews)",
-  "v5.blend alone (fallback: the finish starts at y -0.283 and the old post is kept)"
- ],
+ "options": {
+  "apply(door_ajar=False)": "leaves the powder-room leaf at its original 90 deg - use for walkthrough frames that pass through this door"
+ },
  "previews": [
   "renders/v8-previews/diningwall/wall_overview.jpg",
   "renders/v8-previews/diningwall/niche_door.jpg",
   "renders/v8-previews/diningwall/mandir_corner.jpg",
   "renders/v8-previews/diningwall/niche_close.jpg",
   "renders/v8-previews/diningwall/table_chairs.jpg",
-  "renders/v8-previews/diningwall/door_head.jpg"
+  "renders/v8-previews/diningwall/door_head.jpg",
+  "renders/v8-previews/diningwall/door_skirting.jpg"
  ]
 }
