@@ -1347,7 +1347,7 @@ def _frame_flange(o, mat, w=0.010, t=0.004):
     def V(u, v, z):
         p = [0, 0, 0]; p[a] = u; p[b] = v; p[c] = z; return bm.verts.new(p)
     # the cushion edge sits ~25 mm inside its bbox; flange runs from 30 mm inside to 10 mm outside
-    ins = 0.03
+    ins = 0.10                                                 # inner edge buried 100 mm inside the cushion: only the outer lip shows, no hollow-frame gap
     O = [(lo[a] - w, lo[b] - w), (hi[a] + w, lo[b] - w), (hi[a] + w, hi[b] + w), (lo[a] - w, hi[b] + w)]
     I = [(lo[a] + ins, lo[b] + ins), (hi[a] - ins, lo[b] + ins), (hi[a] - ins, hi[b] - ins), (lo[a] + ins, hi[b] - ins)]
     for z in (mid - t / 2, mid + t / 2):
