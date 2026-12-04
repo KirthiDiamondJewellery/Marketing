@@ -1,0 +1,4236 @@
+{
+ "a": {
+  "raised": [],
+  "skipped": [
+   {
+    "module": "v7_kitchen",
+    "items": [
+     "log: v7: WARNING passage posts not found",
+     "log: v7: WARNING utility door missing"
+    ],
+    "n": 2
+   },
+   {
+    "module": "v8_baths",
+    "items": [
+     "skipped: Vent West Balcony – Bath 2",
+     "skipped: Vent Bath 3 – Deck & Terrace Garden",
+     "log:   -- skip: Vent West Balcony – Bath 2",
+     "log:   -- skip: Vent Bath 3 – Deck & Terrace Garden",
+     "log: v8_baths: 122 created, 156 removed, 17 moved, 2 skipped"
+    ],
+    "n": 5
+   },
+   {
+    "module": "v8_linen",
+    "items": [
+     "warnings: ladder lean limited by 'Passage & Linen – Rug #88_body'",
+     "warnings: ladder lean limited by 'Passage & Linen – Rug #88_fringe'"
+    ],
+    "n": 2
+   },
+   {
+    "module": "v8_fullheight",
+    "items": [
+     "not_extended: {'unit': 'Floor Passage & Linen', 'reason': 'excluded package / room', 'top': 0.0}",
+     "not_extended: {'unit': 'Passage & Linen – brass ceiling cylinder', 'reason': 'excluded package / room', 'top': 2.9}",
+     "not_extended: {'unit': 'Passage & Linen – Rug #88', 'reason': 'excluded package / room', 'top': 0.018}",
+     "not_extended: {'unit': 'v8_diningwall cabinet brass hinge 1', 'reason': 'excluded package / room', 'top': 1.13}",
+     "not_extended: {'unit': 'v8_diningwall cabinet brass hinge 2', 'reason': 'excluded package / room', 'top': 1.75}",
+     "not_extended: {'unit': 'v8_diningwall cabinet brass hinge 3', 'reason': 'excluded package / room', 'top': 2.107}",
+     "not_extended: {'unit': 'v8_diningwall cabinet brass hinge 4', 'reason': 'excluded package / room', 'top': 2.598}",
+     "not_extended: {'unit': 'v8_diningwall cabinet brass knob display', 'reason': 'excluded package / room', 'top': 1.412}",
+     "not_extended: {'unit': 'v8_diningwall cabinet brass knob upper', 'reason': 'excluded package / room', 'top': 2.089}",
+     "not_extended: {'unit': 'v8_diningwall cabinet brass lota', 'reason': 'excluded package / room', 'top': 1.17}",
+     "not_extended: {'unit': 'v8_diningwall cabinet brass surahi', 'reason': 'excluded package / room', 'top': 1.711}",
+     "not_extended: {'unit': 'v8_diningwall cabinet carcass', 'reason': 'excluded package / room', 'top': 2.658}",
+     "not_extended: {'unit': 'v8_diningwall cabinet clay diya', 'reason': 'excluded package / room', 'top': 1.037}",
+     "not_extended: {'unit': 'v8_diningwall cabinet crown 1', 'reason': 'excluded package / room', 'top': 2.683}",
+     "not_extended: {'unit': 'v8_diningwall cabinet crown 2', 'reason': 'excluded package / room', 'top': 2.733}",
+     "not_extended: {'unit': 'v8_diningwall cabinet diya wick', 'reason': 'excluded package / room', 'top': 1.046}",
+     "not_extended: {'unit': 'v8_diningwall cabinet door frame', 'reason': 'excluded package / room', 'top': 1.972}",
+     "not_extended: {'unit': 'v8_diningwall cabinet door glass', 'reason': 'excluded package / room', 'top': 1.947}",
+     "not_extended: {'unit': 'v8_diningwall cabinet shelf', 'reason': 'excluded package / room', 'top': 1.43}",
+     "not_extended: {'unit': 'v8_diningwall cabinet shelf lip', 'reason': 'excluded package / room', 'top': 1.4}",
+     "not_extended: {'unit': 'v8_diningwall cabinet teak block', 'reason': 'excluded package / room', 'top': 1.034}",
+     "not_extended: {'unit': 'v8_diningwall cabinet upper door', 'reason': 'excluded package / room', 'top': 2.648}",
+     "not_extended: {'unit': 'v8_diningwall cabinet upper door panel', 'reason': 'excluded package / room', 'top': 2.588}",
+     "not_extended: {'unit': 'v8_linen Linen library (root)', 'reason': 'excluded package / room', 'top': 2.902}",
+     "not_extended: {'unit': 'v8_rooms Master balcony shoe channel 0', 'reason': 'excluded package / room', 'top': 0.108}",
+     "not_extended: {'unit': 'v8_rooms Master balcony shoe channel 1', 'reason': 'excluded package / room', 'top': 0.108}",
+     "not_extended: {'unit': 'v8_rooms Master balcony shoe channel 2', 'reason': 'excluded package / room', 'top': 0.108}",
+     "not_extended: {'unit': 'v8_wallfix Master Walk-in – shoes', 'reason': 'excluded package / room', 'top': 0.172}"
+    ],
+    "n": 28
+   },
+   {
+    "module": "v8_walkin_pantry",
+    "items": [
+     "log: v8wp: (missing) Wet Kitchen – niche herb pot",
+     "log: v8wp: (missing) Wet Kitchen – niche herb plant",
+     "log: v8wp: (missing) Wet Kitchen – downlight 0",
+     "log: v8wp: (missing) Wet Kitchen – downlight 1",
+     "log: v8wp: (missing) Utility door – teak casing"
+    ],
+    "n": 5
+   },
+   {
+    "module": "v8_decor",
+    "items": [
+     "skipped: v8_decor Bedroom 3 rubber plant: still touches ['Bedroom 3 – Nightstand #142 mesh']",
+     "skipped: Master Balcony – Plant #216 (missing)",
+     "skipped: Master Walk-in – basket 2 (missing)",
+     "skipped: Family Lounge – Table lamp #128 (missing)",
+     "skipped: Bedroom 2 – Nightstand #97 lamp (missing)",
+     "skipped: Master Bedroom – Bedside lamp E (missing)",
+     "skipped: Master Bedroom – Bedside lamp W (missing)",
+     "skipped: Bedroom 3 – Table lamp #146 (missing)",
+     "skipped: Family Lounge – Plant #137 (missing)",
+     "skipped: Living – Plant #22 (missing)",
+     "skipped: Deck & Terrace Garden – Plant #161 (missing)",
+     "skipped: Deck & Terrace Garden – Pot plant #168 (missing)",
+     "skipped: Deck & Terrace Garden – Pot plant #183 (missing)",
+     "skipped: Deck & Terrace Garden – Pot plant #184 (missing)",
+     "skipped: Deck & Terrace Garden – Pot plant #185 (missing)",
+     "skipped: Family Lounge – Pouf #134 (missing)"
+    ],
+    "n": 16
+   }
+  ],
+  "expected_missing": [
+   {
+    "module": "v8_baths",
+    "name": "Vent Bath 3 – Deck & Terrace Garden",
+    "removed_earlier_by": "v8_wallfix"
+   },
+   {
+    "module": "v8_baths",
+    "name": "Vent West Balcony – Bath 2",
+    "removed_earlier_by": "v8_wallfix"
+   },
+   {
+    "module": "v8_linen",
+    "name": "Door Bed 1 – Passage & Linen lining",
+    "removed_earlier_by": "v8_wallfix"
+   },
+   {
+    "module": "v8_linen",
+    "name": "Door Passage & Linen – Bed 2 lining",
+    "removed_earlier_by": "v8_wallfix"
+   },
+   {
+    "module": "v8_linen",
+    "name": "Passage & Linen – Light fixture",
+    "removed_earlier_by": "v7_kitchen"
+   },
+   {
+    "module": "v8_cane",
+    "name": "Bedroom 1 – Armchair #84",
+    "removed_earlier_by": "v8_nursery"
+   },
+   {
+    "module": "v8_decor",
+    "name": "Bedroom 2 – Nightstand #97 lamp",
+    "removed_earlier_by": "v8_rooms"
+   },
+   {
+    "module": "v8_decor",
+    "name": "Bedroom 2 – Nightstand #97 lamp base",
+    "removed_earlier_by": "v8_rooms"
+   },
+   {
+    "module": "v8_decor",
+    "name": "Bedroom 2 – Nightstand #97 lamp bulb",
+    "removed_earlier_by": "v8_rooms"
+   },
+   {
+    "module": "v8_decor",
+    "name": "Bedroom 2 – Nightstand #97 lamp shade",
+    "removed_earlier_by": "v8_rooms"
+   },
+   {
+    "module": "v8_decor",
+    "name": "Bedroom 2 – Nightstand #97 lamp stem",
+    "removed_earlier_by": "v8_rooms"
+   },
+   {
+    "module": "v8_decor",
+    "name": "Bedroom 3 – Table lamp #146",
+    "removed_earlier_by": "v8_rooms"
+   },
+   {
+    "module": "v8_decor",
+    "name": "Bedroom 3 – Table lamp #146 base",
+    "removed_earlier_by": "v8_rooms"
+   },
+   {
+    "module": "v8_decor",
+    "name": "Bedroom 3 – Table lamp #146 bulb",
+    "removed_earlier_by": "v8_rooms"
+   },
+   {
+    "module": "v8_decor",
+    "name": "Bedroom 3 – Table lamp #146 shade",
+    "removed_earlier_by": "v8_rooms"
+   },
+   {
+    "module": "v8_decor",
+    "name": "Bedroom 3 – Table lamp #146 stem",
+    "removed_earlier_by": "v8_rooms"
+   },
+   {
+    "module": "v8_decor",
+    "name": "Deck & Terrace Garden – Plant #161",
+    "removed_earlier_by": "v7_deck"
+   },
+   {
+    "module": "v8_decor",
+    "name": "Deck & Terrace Garden – Pot plant #168",
+    "removed_earlier_by": "v7_deck"
+   },
+   {
+    "module": "v8_decor",
+    "name": "Deck & Terrace Garden – Pot plant #183",
+    "removed_earlier_by": "v7_deck"
+   },
+   {
+    "module": "v8_decor",
+    "name": "Deck & Terrace Garden – Pot plant #184",
+    "removed_earlier_by": "v7_deck"
+   },
+   {
+    "module": "v8_decor",
+    "name": "Deck & Terrace Garden – Pot plant #185",
+    "removed_earlier_by": "v7_deck"
+   },
+   {
+    "module": "v8_decor",
+    "name": "Deck & Terrace Garden – Shrub #179",
+    "removed_earlier_by": "v7_deck"
+   },
+   {
+    "module": "v8_decor",
+    "name": "Deck & Terrace Garden – Shrub #180",
+    "removed_earlier_by": "v7_deck"
+   },
+   {
+    "module": "v8_decor",
+    "name": "Deck & Terrace Garden – Shrub #181",
+    "removed_earlier_by": "v7_deck"
+   },
+   {
+    "module": "v8_decor",
+    "name": "Deck & Terrace Garden – Shrub #182",
+    "removed_earlier_by": "v7_deck"
+   },
+   {
+    "module": "v8_decor",
+    "name": "Family Lounge – Plant #137",
+    "removed_earlier_by": "v8_family"
+   },
+   {
+    "module": "v8_decor",
+    "name": "Family Lounge – Pouf #134",
+    "removed_earlier_by": "v8_family"
+   },
+   {
+    "module": "v8_decor",
+    "name": "Family Lounge – Pouf #134_body",
+    "removed_earlier_by": "v8_family"
+   },
+   {
+    "module": "v8_decor",
+    "name": "Family Lounge – Pouf #134_button",
+    "removed_earlier_by": "v8_family"
+   },
+   {
+    "module": "v8_decor",
+    "name": "Family Lounge – Pouf #134_seam0",
+    "removed_earlier_by": "v8_family"
+   },
+   {
+    "module": "v8_decor",
+    "name": "Family Lounge – Pouf #134_seam1",
+    "removed_earlier_by": "v8_family"
+   },
+   {
+    "module": "v8_decor",
+    "name": "Family Lounge – Pouf #134_seam2",
+    "removed_earlier_by": "v8_family"
+   },
+   {
+    "module": "v8_decor",
+    "name": "Family Lounge – Pouf #134_seam3",
+    "removed_earlier_by": "v8_family"
+   },
+   {
+    "module": "v8_decor",
+    "name": "Family Lounge – Pouf #134_seam4",
+    "removed_earlier_by": "v8_family"
+   },
+   {
+    "module": "v8_decor",
+    "name": "Family Lounge – Pouf #134_seam5",
+    "removed_earlier_by": "v8_family"
+   },
+   {
+    "module": "v8_decor",
+    "name": "Family Lounge – Pouf #134_seam6",
+    "removed_earlier_by": "v8_family"
+   },
+   {
+    "module": "v8_decor",
+    "name": "Family Lounge – Pouf #134_seam7",
+    "removed_earlier_by": "v8_family"
+   },
+   {
+    "module": "v8_decor",
+    "name": "Family Lounge – Table lamp #128",
+    "removed_earlier_by": "v8_family"
+   },
+   {
+    "module": "v8_decor",
+    "name": "Family Lounge – Table lamp #128 base",
+    "removed_earlier_by": "v8_family"
+   },
+   {
+    "module": "v8_decor",
+    "name": "Family Lounge – Table lamp #128 bulb",
+    "removed_earlier_by": "v8_family"
+   },
+   {
+    "module": "v8_decor",
+    "name": "Family Lounge – Table lamp #128 shade",
+    "removed_earlier_by": "v8_family"
+   },
+   {
+    "module": "v8_decor",
+    "name": "Family Lounge – Table lamp #128 stem",
+    "removed_earlier_by": "v8_family"
+   },
+   {
+    "module": "v8_decor",
+    "name": "Living – Plant #22",
+    "removed_earlier_by": "v8_living"
+   },
+   {
+    "module": "v8_decor",
+    "name": "Master Balcony – Plant #216",
+    "removed_earlier_by": "v8_rooms"
+   },
+   {
+    "module": "v8_decor",
+    "name": "Master Bedroom – Bedside lamp E",
+    "removed_earlier_by": "v8_wallfix"
+   },
+   {
+    "module": "v8_decor",
+    "name": "Master Bedroom – Bedside lamp E base",
+    "removed_earlier_by": "v8_wallfix"
+   },
+   {
+    "module": "v8_decor",
+    "name": "Master Bedroom – Bedside lamp E bulb",
+    "removed_earlier_by": "v8_wallfix"
+   },
+   {
+    "module": "v8_decor",
+    "name": "Master Bedroom – Bedside lamp E shade",
+    "removed_earlier_by": "v8_wallfix"
+   },
+   {
+    "module": "v8_decor",
+    "name": "Master Bedroom – Bedside lamp E stem",
+    "removed_earlier_by": "v8_wallfix"
+   },
+   {
+    "module": "v8_decor",
+    "name": "Master Bedroom – Bedside lamp W",
+    "removed_earlier_by": "v8_wallfix"
+   },
+   {
+    "module": "v8_decor",
+    "name": "Master Bedroom – Bedside lamp W base",
+    "removed_earlier_by": "v8_wallfix"
+   },
+   {
+    "module": "v8_decor",
+    "name": "Master Bedroom – Bedside lamp W bulb",
+    "removed_earlier_by": "v8_wallfix"
+   },
+   {
+    "module": "v8_decor",
+    "name": "Master Bedroom – Bedside lamp W shade",
+    "removed_earlier_by": "v8_wallfix"
+   },
+   {
+    "module": "v8_decor",
+    "name": "Master Bedroom – Bedside lamp W stem",
+    "removed_earlier_by": "v8_wallfix"
+   },
+   {
+    "module": "v8_decor",
+    "name": "Master Walk-in – basket 2",
+    "removed_earlier_by": "v8_wallfix"
+   },
+   {
+    "module": "v8_decor",
+    "name": "fern_02_b.008",
+    "removed_earlier_by": "v7_deck"
+   },
+   {
+    "module": "v8_decor",
+    "name": "fern_02_b.009",
+    "removed_earlier_by": "v7_deck"
+   },
+   {
+    "module": "v8_decor",
+    "name": "fern_02_b.010",
+    "removed_earlier_by": "v7_deck"
+   },
+   {
+    "module": "v8_decor",
+    "name": "fern_02_b.011",
+    "removed_earlier_by": "v7_deck"
+   },
+   {
+    "module": "v8_decor",
+    "name": "potted_plant_01_leaves.002",
+    "removed_earlier_by": "v8_living"
+   },
+   {
+    "module": "v8_decor",
+    "name": "potted_plant_01_leaves.009",
+    "removed_earlier_by": "v8_family"
+   },
+   {
+    "module": "v8_decor",
+    "name": "potted_plant_01_leaves.012",
+    "removed_earlier_by": "v7_deck"
+   },
+   {
+    "module": "v8_decor",
+    "name": "potted_plant_01_leaves.016",
+    "removed_earlier_by": "v8_rooms"
+   },
+   {
+    "module": "v8_decor",
+    "name": "potted_plant_01_pebbles.002",
+    "removed_earlier_by": "v8_living"
+   },
+   {
+    "module": "v8_decor",
+    "name": "potted_plant_01_pebbles.009",
+    "removed_earlier_by": "v8_family"
+   },
+   {
+    "module": "v8_decor",
+    "name": "potted_plant_01_pebbles.012",
+    "removed_earlier_by": "v7_deck"
+   },
+   {
+    "module": "v8_decor",
+    "name": "potted_plant_01_pebbles.016",
+    "removed_earlier_by": "v8_rooms"
+   },
+   {
+    "module": "v8_decor",
+    "name": "potted_plant_01_pot.002",
+    "removed_earlier_by": "v8_living"
+   },
+   {
+    "module": "v8_decor",
+    "name": "potted_plant_01_pot.009",
+    "removed_earlier_by": "v8_family"
+   },
+   {
+    "module": "v8_decor",
+    "name": "potted_plant_01_pot.012",
+    "removed_earlier_by": "v7_deck"
+   },
+   {
+    "module": "v8_decor",
+    "name": "potted_plant_01_pot.016",
+    "removed_earlier_by": "v8_rooms"
+   },
+   {
+    "module": "v8_decor",
+    "name": "potted_plant_01_stem.002",
+    "removed_earlier_by": "v8_living"
+   },
+   {
+    "module": "v8_decor",
+    "name": "potted_plant_01_stem.009",
+    "removed_earlier_by": "v8_family"
+   },
+   {
+    "module": "v8_decor",
+    "name": "potted_plant_01_stem.012",
+    "removed_earlier_by": "v7_deck"
+   },
+   {
+    "module": "v8_decor",
+    "name": "potted_plant_01_stem.016",
+    "removed_earlier_by": "v8_rooms"
+   },
+   {
+    "module": "v8_decor",
+    "name": "potted_plant_04_dirt.004",
+    "removed_earlier_by": "v7_deck"
+   },
+   {
+    "module": "v8_decor",
+    "name": "potted_plant_04_dirt.005",
+    "removed_earlier_by": "v7_deck"
+   },
+   {
+    "module": "v8_decor",
+    "name": "potted_plant_04_dirt.006",
+    "removed_earlier_by": "v7_deck"
+   },
+   {
+    "module": "v8_decor",
+    "name": "potted_plant_04_dirt.007",
+    "removed_earlier_by": "v7_deck"
+   },
+   {
+    "module": "v8_decor",
+    "name": "potted_plant_04_ground.004",
+    "removed_earlier_by": "v7_deck"
+   },
+   {
+    "module": "v8_decor",
+    "name": "potted_plant_04_ground.005",
+    "removed_earlier_by": "v7_deck"
+   },
+   {
+    "module": "v8_decor",
+    "name": "potted_plant_04_ground.006",
+    "removed_earlier_by": "v7_deck"
+   },
+   {
+    "module": "v8_decor",
+    "name": "potted_plant_04_ground.007",
+    "removed_earlier_by": "v7_deck"
+   },
+   {
+    "module": "v8_decor",
+    "name": "potted_plant_04_plant.004",
+    "removed_earlier_by": "v7_deck"
+   },
+   {
+    "module": "v8_decor",
+    "name": "potted_plant_04_plant.005",
+    "removed_earlier_by": "v7_deck"
+   },
+   {
+    "module": "v8_decor",
+    "name": "potted_plant_04_plant.006",
+    "removed_earlier_by": "v7_deck"
+   },
+   {
+    "module": "v8_decor",
+    "name": "potted_plant_04_plant.007",
+    "removed_earlier_by": "v7_deck"
+   },
+   {
+    "module": "v8_decor",
+    "name": "potted_plant_04_pot.004",
+    "removed_earlier_by": "v7_deck"
+   },
+   {
+    "module": "v8_decor",
+    "name": "potted_plant_04_pot.005",
+    "removed_earlier_by": "v7_deck"
+   },
+   {
+    "module": "v8_decor",
+    "name": "potted_plant_04_pot.006",
+    "removed_earlier_by": "v7_deck"
+   },
+   {
+    "module": "v8_decor",
+    "name": "potted_plant_04_pot.007",
+    "removed_earlier_by": "v7_deck"
+   },
+   {
+    "module": "v8_decor",
+    "name": "wicker_basket_01.003",
+    "removed_earlier_by": "v8_wallfix"
+   },
+   {
+    "module": "v8_settle",
+    "name": "Bedroom 1 – Bed #77",
+    "removed_earlier_by": "v8_nursery"
+   },
+   {
+    "module": "v8_settle",
+    "name": "Bedroom 1 – Nightstand #78",
+    "removed_earlier_by": "v8_nursery"
+   },
+   {
+    "module": "v8_settle",
+    "name": "Bedroom 1 – Nightstand #78 lamp",
+    "removed_earlier_by": "v8_nursery"
+   },
+   {
+    "module": "v8_settle",
+    "name": "Bedroom 1 – Nightstand #79",
+    "removed_earlier_by": "v8_nursery"
+   },
+   {
+    "module": "v8_settle",
+    "name": "Bedroom 1 – Nightstand #79 lamp",
+    "removed_earlier_by": "v8_nursery"
+   },
+   {
+    "module": "v8_settle",
+    "name": "Bedroom 2 – Nightstand #96",
+    "removed_earlier_by": "v8_rooms"
+   },
+   {
+    "module": "v8_settle",
+    "name": "Bedroom 2 – Nightstand #96 lamp",
+    "removed_earlier_by": "v8_decor"
+   },
+   {
+    "module": "v8_settle",
+    "name": "Bedroom 2 – Nightstand #97",
+    "removed_earlier_by": "v8_rooms"
+   },
+   {
+    "module": "v8_settle",
+    "name": "Bedroom 2 – Nightstand #97 lamp",
+    "removed_earlier_by": "v8_rooms"
+   },
+   {
+    "module": "v8_settle",
+    "name": "Bedroom 3 – Nightstand #141 lamp",
+    "removed_earlier_by": "v8_decor"
+   },
+   {
+    "module": "v8_settle",
+    "name": "Bedroom 3 – Nightstand #142 lamp",
+    "removed_earlier_by": "v8_decor"
+   },
+   {
+    "module": "v8_settle",
+    "name": "Deck & Terrace Garden – Lantern #163",
+    "removed_earlier_by": "v7_deck"
+   },
+   {
+    "module": "v8_settle",
+    "name": "Deck & Terrace Garden – Lantern #164",
+    "removed_earlier_by": "v7_deck"
+   },
+   {
+    "module": "v8_settle",
+    "name": "Deck & Terrace Garden – Plant #161",
+    "removed_earlier_by": "v7_deck"
+   },
+   {
+    "module": "v8_settle",
+    "name": "Deck & Terrace Garden – Pot plant #167",
+    "removed_earlier_by": "v8_decor"
+   },
+   {
+    "module": "v8_settle",
+    "name": "Deck & Terrace Garden – Pot plant #168",
+    "removed_earlier_by": "v7_deck"
+   },
+   {
+    "module": "v8_settle",
+    "name": "Deck & Terrace Garden – Pot plant #183",
+    "removed_earlier_by": "v7_deck"
+   },
+   {
+    "module": "v8_settle",
+    "name": "Deck & Terrace Garden – Pot plant #184",
+    "removed_earlier_by": "v7_deck"
+   },
+   {
+    "module": "v8_settle",
+    "name": "Deck & Terrace Garden – Pot plant #185",
+    "removed_earlier_by": "v7_deck"
+   },
+   {
+    "module": "v8_settle",
+    "name": "Deck & Terrace Garden – Pouf #159",
+    "removed_earlier_by": "v8_decor"
+   },
+   {
+    "module": "v8_settle",
+    "name": "Deck & Terrace Garden – Round table #157",
+    "removed_earlier_by": "v8_decor"
+   },
+   {
+    "module": "v8_settle",
+    "name": "Dining – Bench #32",
+    "removed_earlier_by": "v8_cane"
+   },
+   {
+    "module": "v8_settle",
+    "name": "Dining – Candle #37",
+    "removed_earlier_by": "v8_decor"
+   },
+   {
+    "module": "v8_settle",
+    "name": "Dining – Chair #29",
+    "removed_earlier_by": "v8_cane"
+   },
+   {
+    "module": "v8_settle",
+    "name": "Dining – Chair #30",
+    "removed_earlier_by": "v8_cane"
+   },
+   {
+    "module": "v8_settle",
+    "name": "Dining – Chair #31",
+    "removed_earlier_by": "v8_cane"
+   },
+   {
+    "module": "v8_settle",
+    "name": "Dining – Chair #33",
+    "removed_earlier_by": "v8_cane"
+   },
+   {
+    "module": "v8_settle",
+    "name": "Dining – Chair #34",
+    "removed_earlier_by": "v8_cane"
+   },
+   {
+    "module": "v8_settle",
+    "name": "Dining – Urli #35",
+    "removed_earlier_by": "v8_decor"
+   },
+   {
+    "module": "v8_settle",
+    "name": "Dining – Vase #36",
+    "removed_earlier_by": "v8_decor"
+   },
+   {
+    "module": "v8_settle",
+    "name": "Family Lounge – Plant #136",
+    "removed_earlier_by": "v8_decor"
+   },
+   {
+    "module": "v8_settle",
+    "name": "Family Lounge – Plant #137",
+    "removed_earlier_by": "v8_family"
+   },
+   {
+    "module": "v8_settle",
+    "name": "Family Lounge – Pouf #134",
+    "removed_earlier_by": "v8_family"
+   },
+   {
+    "module": "v8_settle",
+    "name": "Family Lounge – Urli #132",
+    "removed_earlier_by": "v8_decor"
+   },
+   {
+    "module": "v8_settle",
+    "name": "Foyer – Plant #9",
+    "removed_earlier_by": "v8_decor"
+   },
+   {
+    "module": "v8_settle",
+    "name": "Kitchen – Pot plant #57",
+    "removed_earlier_by": "v7_main_kitchen"
+   },
+   {
+    "module": "v8_settle",
+    "name": "Lamp 14",
+    "removed_earlier_by": "v8_nursery"
+   },
+   {
+    "module": "v8_settle",
+    "name": "Lamp 15",
+    "removed_earlier_by": "v8_nursery"
+   },
+   {
+    "module": "v8_settle",
+    "name": "Living – Armchair #13",
+    "removed_earlier_by": "v8_cane"
+   },
+   {
+    "module": "v8_settle",
+    "name": "Living – Armchair #14",
+    "removed_earlier_by": "v8_living"
+   },
+   {
+    "module": "v8_settle",
+    "name": "Living – Pouf #23",
+    "removed_earlier_by": "v8_living"
+   },
+   {
+    "module": "v8_settle",
+    "name": "Living – Round table #15",
+    "removed_earlier_by": "v8_living"
+   },
+   {
+    "module": "v8_settle",
+    "name": "Living – Round table #16",
+    "removed_earlier_by": "v8_living"
+   },
+   {
+    "module": "v8_settle",
+    "name": "Living – Round table #18",
+    "removed_earlier_by": "v8_living"
+   },
+   {
+    "module": "v8_settle",
+    "name": "Living – Urli #17",
+    "removed_earlier_by": "v8_decor"
+   },
+   {
+    "module": "v8_settle",
+    "name": "Master Balcony – Plant #216",
+    "removed_earlier_by": "v8_rooms"
+   },
+   {
+    "module": "v8_settle",
+    "name": "Master Bedroom – Plant #122",
+    "removed_earlier_by": "v8_decor"
+   },
+   {
+    "module": "v8_settle",
+    "name": "West Balcony – Chair #186",
+    "removed_earlier_by": "v8_cane"
+   },
+   {
+    "module": "v8_settle",
+    "name": "West Balcony – Chair #187",
+    "removed_earlier_by": "v8_cane"
+   },
+   {
+    "module": "v8_settle",
+    "name": "West Balcony – Chair #188",
+    "removed_earlier_by": "v8_cane"
+   },
+   {
+    "module": "v8_settle",
+    "name": "West Balcony – Chair #189",
+    "removed_earlier_by": "v8_cane"
+   },
+   {
+    "module": "v8_settle",
+    "name": "West Balcony – Plant #190",
+    "removed_earlier_by": "v8_decor"
+   },
+   {
+    "module": "v8_settle",
+    "name": "West Balcony – Plant #191",
+    "removed_earlier_by": "v8_decor"
+   },
+   {
+    "module": "v8_settle",
+    "name": "West Balcony – Plant #192",
+    "removed_earlier_by": "v8_decor"
+   },
+   {
+    "module": "v8_settle",
+    "name": "West Balcony – Pot plant #193",
+    "removed_earlier_by": "v8_decor"
+   },
+   {
+    "module": "v8_settle",
+    "name": "West Balcony – Pot plant #194",
+    "removed_earlier_by": "v8_decor"
+   },
+   {
+    "module": "v8_settle",
+    "name": "West Balcony – Pot plant #195",
+    "removed_earlier_by": "v8_decor"
+   },
+   {
+    "module": "v8_lighting",
+    "name": "Foyer – Light fixture",
+    "removed_earlier_by": "v7_dining_ceiling"
+   },
+   {
+    "module": "v8_lighting",
+    "name": "Kitchen – Light",
+    "removed_earlier_by": "v7_dining_ceiling"
+   },
+   {
+    "module": "v8_lighting",
+    "name": "Kitchen – Light fixture",
+    "removed_earlier_by": "v7_dining_ceiling"
+   },
+   {
+    "module": "v8_lighting",
+    "name": "Passage & Linen – Light fixture",
+    "removed_earlier_by": "v7_kitchen"
+   },
+   {
+    "module": "v8_lighting",
+    "name": "Passage & Linen – Wall sconce #89 bulb",
+    "removed_earlier_by": "v8_linen"
+   },
+   {
+    "module": "v8_lighting",
+    "name": "Passage & Linen – Wall sconce #89 globe",
+    "removed_earlier_by": "v8_linen"
+   },
+   {
+    "module": "v8_lighting",
+    "name": "Wet Kitchen – Light",
+    "removed_earlier_by": "v7_kitchen"
+   },
+   {
+    "module": "v8_lighting",
+    "name": "Wet Kitchen – Light fixture",
+    "removed_earlier_by": "v7_kitchen"
+   }
+  ]
+ },
+ "b": [
+  {
+   "kind": "moved",
+   "name": "Wet Kitchen – copper bell pendant",
+   "created_by": "v7_kitchen",
+   "by": "v7_dining_ceiling",
+   "d": 0.1367
+  },
+  {
+   "kind": "removed",
+   "name": "Kitchen – beam spot 0",
+   "created_by": "v7_dining_ceiling",
+   "by": "v7_main_kitchen"
+  },
+  {
+   "kind": "removed",
+   "name": "Kitchen – beam spot 0 lamp",
+   "created_by": "v7_dining_ceiling",
+   "by": "v7_main_kitchen"
+  },
+  {
+   "kind": "removed",
+   "name": "Kitchen – beam spot 1",
+   "created_by": "v7_dining_ceiling",
+   "by": "v7_main_kitchen"
+  },
+  {
+   "kind": "removed",
+   "name": "Kitchen – beam spot 1 lamp",
+   "created_by": "v7_dining_ceiling",
+   "by": "v7_main_kitchen"
+  },
+  {
+   "kind": "removed",
+   "name": "Kitchen – beam spot 2",
+   "created_by": "v7_dining_ceiling",
+   "by": "v7_main_kitchen"
+  },
+  {
+   "kind": "removed",
+   "name": "Kitchen – beam spot 2 lamp",
+   "created_by": "v7_dining_ceiling",
+   "by": "v7_main_kitchen"
+  },
+  {
+   "kind": "removed",
+   "name": "Kitchen – beam spot 3",
+   "created_by": "v7_dining_ceiling",
+   "by": "v7_main_kitchen"
+  },
+  {
+   "kind": "removed",
+   "name": "Kitchen – beam spot 3 lamp",
+   "created_by": "v7_dining_ceiling",
+   "by": "v7_main_kitchen"
+  },
+  {
+   "kind": "moved",
+   "name": "v8_wallfix Door Powder Room – Dining handle",
+   "created_by": "v8_wallfix",
+   "by": "v8_diningwall",
+   "d": 0.5929
+  },
+  {
+   "kind": "moved",
+   "name": "v8_wallfix Door Powder Room – Dining leaf",
+   "created_by": "v8_wallfix",
+   "by": "v8_diningwall",
+   "d": 0.0252
+  },
+  {
+   "kind": "re-materialled",
+   "name": "Passage arch wall",
+   "created_by": "v7_kitchen",
+   "by": "v8_diningwall"
+  },
+  {
+   "kind": "removed",
+   "name": "Passage & Linen – Wardrobe #87 crown",
+   "created_by": "v7_kitchen",
+   "by": "v8_linen"
+  },
+  {
+   "kind": "removed",
+   "name": "Passage & Linen – Wardrobe #87 frieze",
+   "created_by": "v7_kitchen",
+   "by": "v8_linen"
+  },
+  {
+   "kind": "removed",
+   "name": "Passage & Linen – Wardrobe #87 scribe",
+   "created_by": "v7_kitchen",
+   "by": "v8_linen"
+  },
+  {
+   "kind": "removed",
+   "name": "Passage & Linen – Wardrobe #87 shaker 0b",
+   "created_by": "v7_kitchen",
+   "by": "v8_linen"
+  },
+  {
+   "kind": "removed",
+   "name": "Passage & Linen – Wardrobe #87 shaker 0l",
+   "created_by": "v7_kitchen",
+   "by": "v8_linen"
+  },
+  {
+   "kind": "removed",
+   "name": "Passage & Linen – Wardrobe #87 shaker 0m",
+   "created_by": "v7_kitchen",
+   "by": "v8_linen"
+  },
+  {
+   "kind": "removed",
+   "name": "Passage & Linen – Wardrobe #87 shaker 0r",
+   "created_by": "v7_kitchen",
+   "by": "v8_linen"
+  },
+  {
+   "kind": "removed",
+   "name": "Passage & Linen – Wardrobe #87 shaker 0t",
+   "created_by": "v7_kitchen",
+   "by": "v8_linen"
+  },
+  {
+   "kind": "removed",
+   "name": "Passage & Linen – Wardrobe #87 shaker 1b",
+   "created_by": "v7_kitchen",
+   "by": "v8_linen"
+  },
+  {
+   "kind": "removed",
+   "name": "Passage & Linen – Wardrobe #87 shaker 1l",
+   "created_by": "v7_kitchen",
+   "by": "v8_linen"
+  },
+  {
+   "kind": "removed",
+   "name": "Passage & Linen – Wardrobe #87 shaker 1m",
+   "created_by": "v7_kitchen",
+   "by": "v8_linen"
+  },
+  {
+   "kind": "removed",
+   "name": "Passage & Linen – Wardrobe #87 shaker 1r",
+   "created_by": "v7_kitchen",
+   "by": "v8_linen"
+  },
+  {
+   "kind": "removed",
+   "name": "Passage & Linen – Wardrobe #87 shaker 1t",
+   "created_by": "v7_kitchen",
+   "by": "v8_linen"
+  },
+  {
+   "kind": "removed",
+   "name": "Passage & Linen – Wardrobe #87 shaker 2b",
+   "created_by": "v7_kitchen",
+   "by": "v8_linen"
+  },
+  {
+   "kind": "removed",
+   "name": "Passage & Linen – Wardrobe #87 shaker 2l",
+   "created_by": "v7_kitchen",
+   "by": "v8_linen"
+  },
+  {
+   "kind": "removed",
+   "name": "Passage & Linen – Wardrobe #87 shaker 2m",
+   "created_by": "v7_kitchen",
+   "by": "v8_linen"
+  },
+  {
+   "kind": "removed",
+   "name": "Passage & Linen – Wardrobe #87 shaker 2r",
+   "created_by": "v7_kitchen",
+   "by": "v8_linen"
+  },
+  {
+   "kind": "removed",
+   "name": "Passage & Linen – Wardrobe #87 shaker 2t",
+   "created_by": "v7_kitchen",
+   "by": "v8_linen"
+  },
+  {
+   "kind": "removed",
+   "name": "v8_wallfix Door Master Bath – Master Bed",
+   "created_by": "v8_wallfix",
+   "by": "v8_master_walkin_a2"
+  },
+  {
+   "kind": "removed",
+   "name": "v8_wallfix Door Master Bath – Master Bed handle",
+   "created_by": "v8_wallfix",
+   "by": "v8_master_walkin_a2"
+  },
+  {
+   "kind": "removed",
+   "name": "v8_wallfix Door Master Bath – Master Bed hinge 1",
+   "created_by": "v8_wallfix",
+   "by": "v8_master_walkin_a2"
+  },
+  {
+   "kind": "removed",
+   "name": "v8_wallfix Door Master Bath – Master Bed hinge 2",
+   "created_by": "v8_wallfix",
+   "by": "v8_master_walkin_a2"
+  },
+  {
+   "kind": "removed",
+   "name": "v8_wallfix Door Master Bath – Master Bed hinge 3",
+   "created_by": "v8_wallfix",
+   "by": "v8_master_walkin_a2"
+  },
+  {
+   "kind": "removed",
+   "name": "v8_wallfix Door Master Bath – Master Bed leaf",
+   "created_by": "v8_wallfix",
+   "by": "v8_master_walkin_a2"
+  },
+  {
+   "kind": "removed",
+   "name": "v8_wallfix Door Master Bath – Master Bed lining",
+   "created_by": "v8_wallfix",
+   "by": "v8_master_walkin_a2"
+  },
+  {
+   "kind": "removed",
+   "name": "v8_wallfix Door Master Bath – Master Bed threshold",
+   "created_by": "v8_wallfix",
+   "by": "v8_master_walkin_a2"
+  },
+  {
+   "kind": "removed",
+   "name": "v8_wallfix Master Bedroom – teak skirting",
+   "created_by": "v8_wallfix",
+   "by": "v8_master_walkin_a2"
+  },
+  {
+   "kind": "removed",
+   "name": "v8_wallfix Master Walk-in – aisle runner",
+   "created_by": "v8_wallfix",
+   "by": "v8_master_walkin_a2"
+  },
+  {
+   "kind": "removed",
+   "name": "v8_wallfix Master Walk-in – aisle runner_body",
+   "created_by": "v8_wallfix",
+   "by": "v8_master_walkin_a2"
+  },
+  {
+   "kind": "removed",
+   "name": "v8_wallfix Master Walk-in – aisle runner_fringe",
+   "created_by": "v8_wallfix",
+   "by": "v8_master_walkin_a2"
+  },
+  {
+   "kind": "removed",
+   "name": "v8_wallfix Master Walk-in – arch architrave bedroom face",
+   "created_by": "v8_wallfix",
+   "by": "v8_master_walkin_a2"
+  },
+  {
+   "kind": "removed",
+   "name": "v8_wallfix Master Walk-in – arch architrave walk-in face",
+   "created_by": "v8_wallfix",
+   "by": "v8_master_walkin_a2"
+  },
+  {
+   "kind": "removed",
+   "name": "v8_wallfix Master Walk-in – arch lining",
+   "created_by": "v8_wallfix",
+   "by": "v8_master_walkin_a2"
+  },
+  {
+   "kind": "removed",
+   "name": "v8_wallfix Master Walk-in – arch spandrel",
+   "created_by": "v8_wallfix",
+   "by": "v8_master_walkin_a2"
+  },
+  {
+   "kind": "removed",
+   "name": "v8_wallfix Master Walk-in – brass globe pendant",
+   "created_by": "v8_wallfix",
+   "by": "v8_master_walkin_a2"
+  },
+  {
+   "kind": "removed",
+   "name": "v8_wallfix Master Walk-in – brass globe pendant bulb",
+   "created_by": "v8_wallfix",
+   "by": "v8_master_walkin_a2"
+  },
+  {
+   "kind": "removed",
+   "name": "v8_wallfix Master Walk-in – brass globe pendant canopy",
+   "created_by": "v8_wallfix",
+   "by": "v8_master_walkin_a2"
+  },
+  {
+   "kind": "removed",
+   "name": "v8_wallfix Master Walk-in – brass globe pendant gallery",
+   "created_by": "v8_wallfix",
+   "by": "v8_master_walkin_a2"
+  },
+  {
+   "kind": "removed",
+   "name": "v8_wallfix Master Walk-in – brass globe pendant globe",
+   "created_by": "v8_wallfix",
+   "by": "v8_master_walkin_a2"
+  },
+  {
+   "kind": "removed",
+   "name": "v8_wallfix Master Walk-in – brass globe pendant rod",
+   "created_by": "v8_wallfix",
+   "by": "v8_master_walkin_a2"
+  },
+  {
+   "kind": "removed",
+   "name": "v8_wallfix Master Walk-in – brass lota",
+   "created_by": "v8_wallfix",
+   "by": "v8_master_walkin_a2"
+  },
+  {
+   "kind": "removed",
+   "name": "v8_wallfix Master Walk-in – brass lota vase",
+   "created_by": "v8_wallfix",
+   "by": "v8_master_walkin_a2"
+  },
+  {
+   "kind": "removed",
+   "name": "v8_wallfix Master Walk-in – drawers and shelves run",
+   "created_by": "v8_wallfix",
+   "by": "v8_master_walkin_a2"
+  },
+  {
+   "kind": "removed",
+   "name": "v8_wallfix Master Walk-in – dressing mirror frame",
+   "created_by": "v8_wallfix",
+   "by": "v8_master_walkin_a2"
+  },
+  {
+   "kind": "removed",
+   "name": "v8_wallfix Master Walk-in – dressing mirror glass",
+   "created_by": "v8_wallfix",
+   "by": "v8_master_walkin_a2"
+  },
+  {
+   "kind": "removed",
+   "name": "v8_wallfix Master Walk-in – dressing mirror rail",
+   "created_by": "v8_wallfix",
+   "by": "v8_master_walkin_a2"
+  },
+  {
+   "kind": "removed",
+   "name": "v8_wallfix Master Walk-in – fill",
+   "created_by": "v8_wallfix",
+   "by": "v8_master_walkin_a2"
+  },
+  {
+   "kind": "removed",
+   "name": "v8_wallfix Master Walk-in – flush light",
+   "created_by": "v8_wallfix",
+   "by": "v8_master_walkin_a2"
+  },
+  {
+   "kind": "removed",
+   "name": "v8_wallfix Master Walk-in – hanging run",
+   "created_by": "v8_wallfix",
+   "by": "v8_master_walkin_a2"
+  },
+  {
+   "kind": "removed",
+   "name": "v8_wallfix Master Walk-in – landing light",
+   "created_by": "v8_wallfix",
+   "by": "v8_master_walkin_a2"
+  },
+  {
+   "kind": "removed",
+   "name": "v8_wallfix Master Walk-in – LED channel hanging",
+   "created_by": "v8_wallfix",
+   "by": "v8_master_walkin_a2"
+  },
+  {
+   "kind": "removed",
+   "name": "v8_wallfix Master Walk-in – LED channel shelf 1.62",
+   "created_by": "v8_wallfix",
+   "by": "v8_master_walkin_a2"
+  },
+  {
+   "kind": "removed",
+   "name": "v8_wallfix Master Walk-in – LED channel shelf 1.98",
+   "created_by": "v8_wallfix",
+   "by": "v8_master_walkin_a2"
+  },
+  {
+   "kind": "removed",
+   "name": "v8_wallfix Master Walk-in – LED strip hanging",
+   "created_by": "v8_wallfix",
+   "by": "v8_master_walkin_a2"
+  },
+  {
+   "kind": "removed",
+   "name": "v8_wallfix Master Walk-in – LED strip shelf 1.62",
+   "created_by": "v8_wallfix",
+   "by": "v8_master_walkin_a2"
+  },
+  {
+   "kind": "removed",
+   "name": "v8_wallfix Master Walk-in – LED strip shelf 1.98",
+   "created_by": "v8_wallfix",
+   "by": "v8_master_walkin_a2"
+  },
+  {
+   "kind": "removed",
+   "name": "v8_wallfix Master Walk-in – mirror sconce 1",
+   "created_by": "v8_wallfix",
+   "by": "v8_master_walkin_a2"
+  },
+  {
+   "kind": "removed",
+   "name": "v8_wallfix Master Walk-in – mirror sconce 1 arm",
+   "created_by": "v8_wallfix",
+   "by": "v8_master_walkin_a2"
+  },
+  {
+   "kind": "removed",
+   "name": "v8_wallfix Master Walk-in – mirror sconce 1 bulb",
+   "created_by": "v8_wallfix",
+   "by": "v8_master_walkin_a2"
+  },
+  {
+   "kind": "removed",
+   "name": "v8_wallfix Master Walk-in – mirror sconce 1 cup",
+   "created_by": "v8_wallfix",
+   "by": "v8_master_walkin_a2"
+  },
+  {
+   "kind": "removed",
+   "name": "v8_wallfix Master Walk-in – mirror sconce 1 light",
+   "created_by": "v8_wallfix",
+   "by": "v8_master_walkin_a2"
+  },
+  {
+   "kind": "removed",
+   "name": "v8_wallfix Master Walk-in – mirror sconce 1 plate",
+   "created_by": "v8_wallfix",
+   "by": "v8_master_walkin_a2"
+  },
+  {
+   "kind": "removed",
+   "name": "v8_wallfix Master Walk-in – mirror sconce 1 shade",
+   "created_by": "v8_wallfix",
+   "by": "v8_master_walkin_a2"
+  },
+  {
+   "kind": "removed",
+   "name": "v8_wallfix Master Walk-in – mirror sconce 2",
+   "created_by": "v8_wallfix",
+   "by": "v8_master_walkin_a2"
+  },
+  {
+   "kind": "removed",
+   "name": "v8_wallfix Master Walk-in – mirror sconce 2 arm",
+   "created_by": "v8_wallfix",
+   "by": "v8_master_walkin_a2"
+  },
+  {
+   "kind": "removed",
+   "name": "v8_wallfix Master Walk-in – mirror sconce 2 bulb",
+   "created_by": "v8_wallfix",
+   "by": "v8_master_walkin_a2"
+  },
+  {
+   "kind": "removed",
+   "name": "v8_wallfix Master Walk-in – mirror sconce 2 cup",
+   "created_by": "v8_wallfix",
+   "by": "v8_master_walkin_a2"
+  },
+  {
+   "kind": "removed",
+   "name": "v8_wallfix Master Walk-in – mirror sconce 2 light",
+   "created_by": "v8_wallfix",
+   "by": "v8_master_walkin_a2"
+  },
+  {
+   "kind": "removed",
+   "name": "v8_wallfix Master Walk-in – mirror sconce 2 plate",
+   "created_by": "v8_wallfix",
+   "by": "v8_master_walkin_a2"
+  },
+  {
+   "kind": "removed",
+   "name": "v8_wallfix Master Walk-in – mirror sconce 2 shade",
+   "created_by": "v8_wallfix",
+   "by": "v8_master_walkin_a2"
+  },
+  {
+   "kind": "removed",
+   "name": "v8_wallfix Master Walk-in – partition north nib",
+   "created_by": "v8_wallfix",
+   "by": "v8_master_walkin_a2"
+  },
+  {
+   "kind": "removed",
+   "name": "v8_wallfix Master Walk-in – partition south",
+   "created_by": "v8_wallfix",
+   "by": "v8_master_walkin_a2"
+  },
+  {
+   "kind": "removed",
+   "name": "v8_wallfix Master Walk-in – pendant light",
+   "created_by": "v8_wallfix",
+   "by": "v8_master_walkin_a2"
+  },
+  {
+   "kind": "removed",
+   "name": "v8_wallfix Master Walk-in – shoes",
+   "created_by": "v8_wallfix",
+   "by": "v8_master_walkin_a2"
+  },
+  {
+   "kind": "removed",
+   "name": "v8_wallfix Master Walk-in – teak skirting",
+   "created_by": "v8_wallfix",
+   "by": "v8_master_walkin_a2"
+  },
+  {
+   "kind": "removed",
+   "name": "v8_wallfix Master Walk-in – W2 sheer",
+   "created_by": "v8_wallfix",
+   "by": "v8_master_walkin_a2"
+  },
+  {
+   "kind": "removed",
+   "name": "v8_wallfix Master Walk-in – W2 sheer_bracket0_arm",
+   "created_by": "v8_wallfix",
+   "by": "v8_master_walkin_a2"
+  },
+  {
+   "kind": "removed",
+   "name": "v8_wallfix Master Walk-in – W2 sheer_bracket0_cup",
+   "created_by": "v8_wallfix",
+   "by": "v8_master_walkin_a2"
+  },
+  {
+   "kind": "removed",
+   "name": "v8_wallfix Master Walk-in – W2 sheer_bracket0_plate",
+   "created_by": "v8_wallfix",
+   "by": "v8_master_walkin_a2"
+  },
+  {
+   "kind": "removed",
+   "name": "v8_wallfix Master Walk-in – W2 sheer_bracket1_arm",
+   "created_by": "v8_wallfix",
+   "by": "v8_master_walkin_a2"
+  },
+  {
+   "kind": "removed",
+   "name": "v8_wallfix Master Walk-in – W2 sheer_bracket1_cup",
+   "created_by": "v8_wallfix",
+   "by": "v8_master_walkin_a2"
+  },
+  {
+   "kind": "removed",
+   "name": "v8_wallfix Master Walk-in – W2 sheer_bracket1_plate",
+   "created_by": "v8_wallfix",
+   "by": "v8_master_walkin_a2"
+  },
+  {
+   "kind": "removed",
+   "name": "v8_wallfix Master Walk-in – W2 sheer_cloth0",
+   "created_by": "v8_wallfix",
+   "by": "v8_master_walkin_a2"
+  },
+  {
+   "kind": "removed",
+   "name": "v8_wallfix Master Walk-in – W2 sheer_cloth1",
+   "created_by": "v8_wallfix",
+   "by": "v8_master_walkin_a2"
+  },
+  {
+   "kind": "removed",
+   "name": "v8_wallfix Master Walk-in – W2 sheer_finial-1",
+   "created_by": "v8_wallfix",
+   "by": "v8_master_walkin_a2"
+  },
+  {
+   "kind": "removed",
+   "name": "v8_wallfix Master Walk-in – W2 sheer_finial1",
+   "created_by": "v8_wallfix",
+   "by": "v8_master_walkin_a2"
+  },
+  {
+   "kind": "removed",
+   "name": "v8_wallfix Master Walk-in – W2 sheer_rings",
+   "created_by": "v8_wallfix",
+   "by": "v8_master_walkin_a2"
+  },
+  {
+   "kind": "removed",
+   "name": "v8_wallfix Master Walk-in – W2 sheer_rod",
+   "created_by": "v8_wallfix",
+   "by": "v8_master_walkin_a2"
+  },
+  {
+   "kind": "removed",
+   "name": "v8_wallfix Master Walk-in – window bench",
+   "created_by": "v8_wallfix",
+   "by": "v8_master_walkin_a2"
+  },
+  {
+   "kind": "removed",
+   "name": "v8_wallfix Master Walk-in – window bench_brass",
+   "created_by": "v8_wallfix",
+   "by": "v8_master_walkin_a2"
+  },
+  {
+   "kind": "removed",
+   "name": "v8_wallfix Master Walk-in – window bench_buttons",
+   "created_by": "v8_wallfix",
+   "by": "v8_master_walkin_a2"
+  },
+  {
+   "kind": "removed",
+   "name": "v8_wallfix Master Walk-in – window bench_pad",
+   "created_by": "v8_wallfix",
+   "by": "v8_master_walkin_a2"
+  },
+  {
+   "kind": "removed",
+   "name": "v8_wallfix Master Walk-in – window bench_wood",
+   "created_by": "v8_wallfix",
+   "by": "v8_master_walkin_a2"
+  },
+  {
+   "kind": "moved",
+   "name": "v8_wallfix Master Bedroom – bedside sconce E",
+   "created_by": "v8_wallfix",
+   "by": "v8_master_walkin_a2",
+   "d": 0.06
+  },
+  {
+   "kind": "moved",
+   "name": "v8_wallfix Master Bedroom – bedside sconce E light",
+   "created_by": "v8_wallfix",
+   "by": "v8_master_walkin_a2",
+   "d": 0.06
+  },
+  {
+   "kind": "moved",
+   "name": "v8_wallfix Master Bedroom – bedside sconce W",
+   "created_by": "v8_wallfix",
+   "by": "v8_master_walkin_a2",
+   "d": 0.06
+  },
+  {
+   "kind": "moved",
+   "name": "v8_wallfix Master Bedroom – bedside sconce W light",
+   "created_by": "v8_wallfix",
+   "by": "v8_master_walkin_a2",
+   "d": 0.06
+  },
+  {
+   "kind": "moved",
+   "name": "v8_wallfix Master Bedroom – brass ceiling spot",
+   "created_by": "v8_wallfix",
+   "by": "v8_master_walkin_a2",
+   "d": 0.06
+  },
+  {
+   "kind": "moved",
+   "name": "v8_wallfix Master Bedroom – carving spot",
+   "created_by": "v8_wallfix",
+   "by": "v8_master_walkin_a2",
+   "d": 0.06
+  },
+  {
+   "kind": "moved",
+   "name": "v8_wallfix Master Bedroom – end-of-bed bench",
+   "created_by": "v8_wallfix",
+   "by": "v8_master_walkin_a2",
+   "d": 0.06
+  },
+  {
+   "kind": "moved",
+   "name": "v8_wallfix Master Bedroom – teak and cane headboard panel",
+   "created_by": "v8_wallfix",
+   "by": "v8_master_walkin_a2",
+   "d": 0.06
+  },
+  {
+   "kind": "moved",
+   "name": "v8_wallfix Master Bedroom – terracotta arch panel (south wall)",
+   "created_by": "v8_wallfix",
+   "by": "v8_master_walkin_a2",
+   "d": 0.06
+  },
+  {
+   "kind": "re-materialled",
+   "name": "v8_wallfix Master Bedroom – teak and cane headboard panel",
+   "created_by": "v8_wallfix",
+   "by": "v8_master_walkin_a2"
+  },
+  {
+   "kind": "removed",
+   "name": "v8_wallfix Door Utility / Drying – Wet Kitchen",
+   "created_by": "v8_wallfix",
+   "by": "v8_walkin_pantry"
+  },
+  {
+   "kind": "removed",
+   "name": "v8_wallfix Door Utility / Drying – Wet Kitchen handle",
+   "created_by": "v8_wallfix",
+   "by": "v8_walkin_pantry"
+  },
+  {
+   "kind": "removed",
+   "name": "v8_wallfix Door Utility / Drying – Wet Kitchen hinge 1",
+   "created_by": "v8_wallfix",
+   "by": "v8_walkin_pantry"
+  },
+  {
+   "kind": "removed",
+   "name": "v8_wallfix Door Utility / Drying – Wet Kitchen hinge 2",
+   "created_by": "v8_wallfix",
+   "by": "v8_walkin_pantry"
+  },
+  {
+   "kind": "removed",
+   "name": "v8_wallfix Door Utility / Drying – Wet Kitchen hinge 3",
+   "created_by": "v8_wallfix",
+   "by": "v8_walkin_pantry"
+  },
+  {
+   "kind": "removed",
+   "name": "v8_wallfix Door Utility / Drying – Wet Kitchen leaf",
+   "created_by": "v8_wallfix",
+   "by": "v8_walkin_pantry"
+  },
+  {
+   "kind": "removed",
+   "name": "v8_wallfix Door Utility / Drying – Wet Kitchen lining",
+   "created_by": "v8_wallfix",
+   "by": "v8_walkin_pantry"
+  },
+  {
+   "kind": "removed",
+   "name": "v8_wallfix Door Utility / Drying – Wet Kitchen threshold",
+   "created_by": "v8_wallfix",
+   "by": "v8_walkin_pantry"
+  },
+  {
+   "kind": "removed",
+   "name": "Wet kitchen pantry",
+   "created_by": "v7_kitchen",
+   "by": "v8_walkin_pantry"
+  },
+  {
+   "kind": "removed",
+   "name": "Wet Kitchen – ceiling rafter 02",
+   "created_by": "v7_dining_ceiling",
+   "by": "v8_walkin_pantry"
+  },
+  {
+   "kind": "removed",
+   "name": "Wet Kitchen – copper jug",
+   "created_by": "v7_kitchen",
+   "by": "v8_walkin_pantry"
+  },
+  {
+   "kind": "removed",
+   "name": "Wet Kitchen – cream flatweave runner",
+   "created_by": "v7_kitchen",
+   "by": "v8_walkin_pantry"
+  },
+  {
+   "kind": "removed",
+   "name": "Wet Kitchen – cream flatweave runner_body",
+   "created_by": "v7_kitchen",
+   "by": "v8_walkin_pantry"
+  },
+  {
+   "kind": "removed",
+   "name": "Wet Kitchen – cream flatweave runner_fringe",
+   "created_by": "v7_kitchen",
+   "by": "v8_walkin_pantry"
+  },
+  {
+   "kind": "removed",
+   "name": "Wet Kitchen – linen tea towel",
+   "created_by": "v7_kitchen",
+   "by": "v8_walkin_pantry"
+  },
+  {
+   "kind": "removed",
+   "name": "Wet Kitchen – niche board",
+   "created_by": "v7_kitchen",
+   "by": "v8_walkin_pantry"
+  },
+  {
+   "kind": "removed",
+   "name": "Wet Kitchen – niche glow",
+   "created_by": "v7_kitchen",
+   "by": "v8_walkin_pantry"
+  },
+  {
+   "kind": "removed",
+   "name": "Wet Kitchen – niche jar 0 contents",
+   "created_by": "v7_kitchen",
+   "by": "v8_walkin_pantry"
+  },
+  {
+   "kind": "removed",
+   "name": "Wet Kitchen – niche jar 0 glass",
+   "created_by": "v7_kitchen",
+   "by": "v8_walkin_pantry"
+  },
+  {
+   "kind": "removed",
+   "name": "Wet Kitchen – niche jar 0 lid",
+   "created_by": "v7_kitchen",
+   "by": "v8_walkin_pantry"
+  },
+  {
+   "kind": "removed",
+   "name": "Wet Kitchen – niche jar 1 contents",
+   "created_by": "v7_kitchen",
+   "by": "v8_walkin_pantry"
+  },
+  {
+   "kind": "removed",
+   "name": "Wet Kitchen – niche jar 1 glass",
+   "created_by": "v7_kitchen",
+   "by": "v8_walkin_pantry"
+  },
+  {
+   "kind": "removed",
+   "name": "Wet Kitchen – niche jar 1 lid",
+   "created_by": "v7_kitchen",
+   "by": "v8_walkin_pantry"
+  },
+  {
+   "kind": "removed",
+   "name": "Wet Kitchen – niche marble salt pig",
+   "created_by": "v7_kitchen",
+   "by": "v8_walkin_pantry"
+  },
+  {
+   "kind": "removed",
+   "name": "Wet Kitchen – niche stoneware crock",
+   "created_by": "v7_kitchen",
+   "by": "v8_walkin_pantry"
+  },
+  {
+   "kind": "removed",
+   "name": "Wet Kitchen – pantry bowl 200",
+   "created_by": "v7_kitchen",
+   "by": "v8_walkin_pantry"
+  },
+  {
+   "kind": "removed",
+   "name": "Wet Kitchen – pantry bowl 201",
+   "created_by": "v7_kitchen",
+   "by": "v8_walkin_pantry"
+  },
+  {
+   "kind": "removed",
+   "name": "Wet Kitchen – pantry brass canister 30",
+   "created_by": "v7_kitchen",
+   "by": "v8_walkin_pantry"
+  },
+  {
+   "kind": "removed",
+   "name": "Wet Kitchen – pantry brass canister lid 30",
+   "created_by": "v7_kitchen",
+   "by": "v8_walkin_pantry"
+  },
+  {
+   "kind": "removed",
+   "name": "Wet Kitchen – pantry cookbook 0",
+   "created_by": "v7_kitchen",
+   "by": "v8_walkin_pantry"
+  },
+  {
+   "kind": "removed",
+   "name": "Wet Kitchen – pantry cookbook 1",
+   "created_by": "v7_kitchen",
+   "by": "v8_walkin_pantry"
+  },
+  {
+   "kind": "removed",
+   "name": "Wet Kitchen – pantry cookbook 2",
+   "created_by": "v7_kitchen",
+   "by": "v8_walkin_pantry"
+  },
+  {
+   "kind": "removed",
+   "name": "Wet Kitchen – pantry cookbook 3",
+   "created_by": "v7_kitchen",
+   "by": "v8_walkin_pantry"
+  },
+  {
+   "kind": "removed",
+   "name": "Wet Kitchen – pantry cookbook 4",
+   "created_by": "v7_kitchen",
+   "by": "v8_walkin_pantry"
+  },
+  {
+   "kind": "removed",
+   "name": "Wet Kitchen – pantry crock 31",
+   "created_by": "v7_kitchen",
+   "by": "v8_walkin_pantry"
+  },
+  {
+   "kind": "removed",
+   "name": "Wet Kitchen – pantry decanter stopper 21",
+   "created_by": "v7_kitchen",
+   "by": "v8_walkin_pantry"
+  },
+  {
+   "kind": "removed",
+   "name": "Wet Kitchen – pantry glass decanter 21",
+   "created_by": "v7_kitchen",
+   "by": "v8_walkin_pantry"
+  },
+  {
+   "kind": "removed",
+   "name": "Wet Kitchen – pantry glow 0",
+   "created_by": "v7_kitchen",
+   "by": "v8_walkin_pantry"
+  },
+  {
+   "kind": "removed",
+   "name": "Wet Kitchen – pantry glow 1",
+   "created_by": "v7_kitchen",
+   "by": "v8_walkin_pantry"
+  },
+  {
+   "kind": "removed",
+   "name": "Wet Kitchen – pantry glow 2",
+   "created_by": "v7_kitchen",
+   "by": "v8_walkin_pantry"
+  },
+  {
+   "kind": "removed",
+   "name": "Wet Kitchen – pantry glow 3",
+   "created_by": "v7_kitchen",
+   "by": "v8_walkin_pantry"
+  },
+  {
+   "kind": "removed",
+   "name": "Wet Kitchen – pantry jug 10",
+   "created_by": "v7_kitchen",
+   "by": "v8_walkin_pantry"
+  },
+  {
+   "kind": "removed",
+   "name": "Wet Kitchen – pantry lidded crock 12",
+   "created_by": "v7_kitchen",
+   "by": "v8_walkin_pantry"
+  },
+  {
+   "kind": "removed",
+   "name": "Wet Kitchen – pantry plate 0",
+   "created_by": "v7_kitchen",
+   "by": "v8_walkin_pantry"
+  },
+  {
+   "kind": "removed",
+   "name": "Wet Kitchen – pantry plate 1",
+   "created_by": "v7_kitchen",
+   "by": "v8_walkin_pantry"
+  },
+  {
+   "kind": "removed",
+   "name": "Wet Kitchen – pantry plate 2",
+   "created_by": "v7_kitchen",
+   "by": "v8_walkin_pantry"
+  },
+  {
+   "kind": "removed",
+   "name": "Wet Kitchen – pantry plate 3",
+   "created_by": "v7_kitchen",
+   "by": "v8_walkin_pantry"
+  },
+  {
+   "kind": "removed",
+   "name": "Wet Kitchen – pantry plate 4",
+   "created_by": "v7_kitchen",
+   "by": "v8_walkin_pantry"
+  },
+  {
+   "kind": "removed",
+   "name": "Wet Kitchen – pantry ribbed glass jar 30",
+   "created_by": "v7_kitchen",
+   "by": "v8_walkin_pantry"
+  },
+  {
+   "kind": "removed",
+   "name": "Wet Kitchen – pantry ribbed jar brass lid 30",
+   "created_by": "v7_kitchen",
+   "by": "v8_walkin_pantry"
+  },
+  {
+   "kind": "removed",
+   "name": "Wet Kitchen – pantry ribbed jar contents 30",
+   "created_by": "v7_kitchen",
+   "by": "v8_walkin_pantry"
+  },
+  {
+   "kind": "removed",
+   "name": "Wet Kitchen – pantry shelf glow 00",
+   "created_by": "v7_kitchen",
+   "by": "v8_walkin_pantry"
+  },
+  {
+   "kind": "removed",
+   "name": "Wet Kitchen – pantry shelf glow 01",
+   "created_by": "v7_kitchen",
+   "by": "v8_walkin_pantry"
+  },
+  {
+   "kind": "removed",
+   "name": "Wet Kitchen – pantry shelf glow 10",
+   "created_by": "v7_kitchen",
+   "by": "v8_walkin_pantry"
+  },
+  {
+   "kind": "removed",
+   "name": "Wet Kitchen – pantry shelf glow 11",
+   "created_by": "v7_kitchen",
+   "by": "v8_walkin_pantry"
+  },
+  {
+   "kind": "removed",
+   "name": "Wet Kitchen – pantry shelf glow 20",
+   "created_by": "v7_kitchen",
+   "by": "v8_walkin_pantry"
+  },
+  {
+   "kind": "removed",
+   "name": "Wet Kitchen – pantry shelf glow 21",
+   "created_by": "v7_kitchen",
+   "by": "v8_walkin_pantry"
+  },
+  {
+   "kind": "removed",
+   "name": "Wet Kitchen – pantry shelf glow 30",
+   "created_by": "v7_kitchen",
+   "by": "v8_walkin_pantry"
+  },
+  {
+   "kind": "removed",
+   "name": "Wet Kitchen – pantry shelf glow 31",
+   "created_by": "v7_kitchen",
+   "by": "v8_walkin_pantry"
+  },
+  {
+   "kind": "removed",
+   "name": "Wet Kitchen – v7 pantry.bronze",
+   "created_by": "v7_kitchen",
+   "by": "v8_walkin_pantry"
+  },
+  {
+   "kind": "removed",
+   "name": "Wet Kitchen – v7 pantry.led",
+   "created_by": "v7_kitchen",
+   "by": "v8_walkin_pantry"
+  },
+  {
+   "kind": "removed",
+   "name": "Wet Kitchen – v7 pantry.limewash",
+   "created_by": "v7_kitchen",
+   "by": "v8_walkin_pantry"
+  },
+  {
+   "kind": "removed",
+   "name": "Wet Kitchen – v7 pantry.oak",
+   "created_by": "v7_kitchen",
+   "by": "v8_walkin_pantry"
+  },
+  {
+   "kind": "removed",
+   "name": "Wet Kitchen – v7 pantry.pane",
+   "created_by": "v7_kitchen",
+   "by": "v8_walkin_pantry"
+  },
+  {
+   "kind": "removed",
+   "name": "Wet Kitchen – v7 pantry.plinth",
+   "created_by": "v7_kitchen",
+   "by": "v8_walkin_pantry"
+  },
+  {
+   "kind": "removed",
+   "name": "Wet Kitchen – v7 pantry.sage",
+   "created_by": "v7_kitchen",
+   "by": "v8_walkin_pantry"
+  },
+  {
+   "kind": "removed",
+   "name": "Wet Kitchen – v7 pantry.sage_in",
+   "created_by": "v7_kitchen",
+   "by": "v8_walkin_pantry"
+  },
+  {
+   "kind": "removed",
+   "name": "Wet Kitchen – v7 pantry.terrazzo",
+   "created_by": "v7_kitchen",
+   "by": "v8_walkin_pantry"
+  },
+  {
+   "kind": "removed",
+   "name": "Wet Kitchen – v7.led",
+   "created_by": "v7_kitchen",
+   "by": "v8_walkin_pantry"
+  },
+  {
+   "kind": "removed",
+   "name": "Wet Kitchen – v7.oak",
+   "created_by": "v7_kitchen",
+   "by": "v8_walkin_pantry"
+  },
+  {
+   "kind": "removed",
+   "name": "Wet Kitchen – v7.skirt",
+   "created_by": "v7_kitchen",
+   "by": "v8_walkin_pantry"
+  },
+  {
+   "kind": "removed",
+   "name": "Wet Kitchen – v7.spot",
+   "created_by": "v7_kitchen",
+   "by": "v8_walkin_pantry"
+  },
+  {
+   "kind": "removed",
+   "name": "v8_living Lounge chair (teak + cane)",
+   "created_by": "v8_living",
+   "by": "v8_cane"
+  },
+  {
+   "kind": "removed",
+   "name": "v8_living Lounge chair (teak + cane)_cane",
+   "created_by": "v8_living",
+   "by": "v8_cane"
+  },
+  {
+   "kind": "removed",
+   "name": "v8_living Lounge chair (teak + cane)_cushion",
+   "created_by": "v8_living",
+   "by": "v8_cane"
+  },
+  {
+   "kind": "removed",
+   "name": "v8_living Lounge chair (teak + cane)_wood",
+   "created_by": "v8_living",
+   "by": "v8_cane"
+  },
+  {
+   "kind": "removed",
+   "name": "v8_living Lounge chair_lumbar",
+   "created_by": "v8_living",
+   "by": "v8_cane"
+  },
+  {
+   "kind": "removed",
+   "name": "v8_rooms West Balcony – Chair #186 slat 0",
+   "created_by": "v8_rooms",
+   "by": "v8_cane"
+  },
+  {
+   "kind": "removed",
+   "name": "v8_rooms West Balcony – Chair #186 slat 1",
+   "created_by": "v8_rooms",
+   "by": "v8_cane"
+  },
+  {
+   "kind": "removed",
+   "name": "v8_rooms West Balcony – Chair #186 slat 2",
+   "created_by": "v8_rooms",
+   "by": "v8_cane"
+  },
+  {
+   "kind": "removed",
+   "name": "v8_rooms West Balcony – Chair #186 slat 3",
+   "created_by": "v8_rooms",
+   "by": "v8_cane"
+  },
+  {
+   "kind": "removed",
+   "name": "v8_rooms West Balcony – Chair #187 slat 0",
+   "created_by": "v8_rooms",
+   "by": "v8_cane"
+  },
+  {
+   "kind": "removed",
+   "name": "v8_rooms West Balcony – Chair #187 slat 1",
+   "created_by": "v8_rooms",
+   "by": "v8_cane"
+  },
+  {
+   "kind": "removed",
+   "name": "v8_rooms West Balcony – Chair #187 slat 2",
+   "created_by": "v8_rooms",
+   "by": "v8_cane"
+  },
+  {
+   "kind": "removed",
+   "name": "v8_rooms West Balcony – Chair #187 slat 3",
+   "created_by": "v8_rooms",
+   "by": "v8_cane"
+  },
+  {
+   "kind": "removed",
+   "name": "v8_rooms West Balcony – Chair #188 slat 0",
+   "created_by": "v8_rooms",
+   "by": "v8_cane"
+  },
+  {
+   "kind": "removed",
+   "name": "v8_rooms West Balcony – Chair #188 slat 1",
+   "created_by": "v8_rooms",
+   "by": "v8_cane"
+  },
+  {
+   "kind": "removed",
+   "name": "v8_rooms West Balcony – Chair #188 slat 2",
+   "created_by": "v8_rooms",
+   "by": "v8_cane"
+  },
+  {
+   "kind": "removed",
+   "name": "v8_rooms West Balcony – Chair #188 slat 3",
+   "created_by": "v8_rooms",
+   "by": "v8_cane"
+  },
+  {
+   "kind": "removed",
+   "name": "v8_rooms West Balcony – Chair #189 slat 0",
+   "created_by": "v8_rooms",
+   "by": "v8_cane"
+  },
+  {
+   "kind": "removed",
+   "name": "v8_rooms West Balcony – Chair #189 slat 1",
+   "created_by": "v8_rooms",
+   "by": "v8_cane"
+  },
+  {
+   "kind": "removed",
+   "name": "v8_rooms West Balcony – Chair #189 slat 2",
+   "created_by": "v8_rooms",
+   "by": "v8_cane"
+  },
+  {
+   "kind": "removed",
+   "name": "v8_rooms West Balcony – Chair #189 slat 3",
+   "created_by": "v8_rooms",
+   "by": "v8_cane"
+  },
+  {
+   "kind": "re-materialled",
+   "name": "Deck & Terrace Garden – Bar snake plant pot",
+   "created_by": "v7_deck",
+   "by": "v8_cane"
+  },
+  {
+   "kind": "re-materialled",
+   "name": "v8_walkin_pantry B basket garlic",
+   "created_by": "v8_walkin_pantry",
+   "by": "v8_cane"
+  },
+  {
+   "kind": "re-materialled",
+   "name": "v8_walkin_pantry B basket garlic handle 0",
+   "created_by": "v8_walkin_pantry",
+   "by": "v8_cane"
+  },
+  {
+   "kind": "re-materialled",
+   "name": "v8_walkin_pantry B basket garlic handle 1",
+   "created_by": "v8_walkin_pantry",
+   "by": "v8_cane"
+  },
+  {
+   "kind": "re-materialled",
+   "name": "v8_walkin_pantry W basket onions",
+   "created_by": "v8_walkin_pantry",
+   "by": "v8_cane"
+  },
+  {
+   "kind": "re-materialled",
+   "name": "v8_walkin_pantry W basket onions handle 0",
+   "created_by": "v8_walkin_pantry",
+   "by": "v8_cane"
+  },
+  {
+   "kind": "re-materialled",
+   "name": "v8_walkin_pantry W basket onions handle 1",
+   "created_by": "v8_walkin_pantry",
+   "by": "v8_cane"
+  },
+  {
+   "kind": "re-materialled",
+   "name": "v8_walkin_pantry W basket potatoes",
+   "created_by": "v8_walkin_pantry",
+   "by": "v8_cane"
+  },
+  {
+   "kind": "re-materialled",
+   "name": "v8_walkin_pantry W basket potatoes handle 0",
+   "created_by": "v8_walkin_pantry",
+   "by": "v8_cane"
+  },
+  {
+   "kind": "re-materialled",
+   "name": "v8_walkin_pantry W basket potatoes handle 1",
+   "created_by": "v8_walkin_pantry",
+   "by": "v8_cane"
+  },
+  {
+   "kind": "removed",
+   "name": "v8_rooms Bedroom 3 – Nightstand #141 lamp light",
+   "created_by": "v8_rooms",
+   "by": "v8_decor"
+  },
+  {
+   "kind": "removed",
+   "name": "v8_rooms Bedroom 3 – Nightstand #142 lamp light",
+   "created_by": "v8_rooms",
+   "by": "v8_decor"
+  },
+  {
+   "kind": "moved",
+   "name": "v8_cane Lounge chair A (petrol velvet barrel)",
+   "created_by": "v8_cane",
+   "by": "v8_settle",
+   "d": 0.066
+  },
+  {
+   "kind": "moved",
+   "name": "v8_cane Lounge chair B (petrol velvet barrel)",
+   "created_by": "v8_cane",
+   "by": "v8_settle",
+   "d": 0.066
+  },
+  {
+   "kind": "moved",
+   "name": "v8_living Pouf drum madder velvet",
+   "created_by": "v8_living",
+   "by": "v8_settle",
+   "d": 0.004
+  },
+  {
+   "kind": "moved",
+   "name": "v8_nursery Peacock drum table",
+   "created_by": "v8_nursery",
+   "by": "v8_settle",
+   "d": 0.004
+  },
+  {
+   "kind": "moved",
+   "name": "Kitchen arch wall",
+   "created_by": "v7_kitchen",
+   "by": "v8_skirting",
+   "d": 0.011
+  },
+  {
+   "kind": "moved",
+   "name": "v8_wallfix Door Bed 1 – Passage & Linen threshold",
+   "created_by": "v8_wallfix",
+   "by": "v8_skirting",
+   "d": 0.004
+  },
+  {
+   "kind": "moved",
+   "name": "v8_wallfix Door Living – Bed 3 threshold",
+   "created_by": "v8_wallfix",
+   "by": "v8_skirting",
+   "d": 0.004
+  },
+  {
+   "kind": "moved",
+   "name": "v8_wallfix Door Maid's Room – Utility / Drying threshold",
+   "created_by": "v8_wallfix",
+   "by": "v8_skirting",
+   "d": 0.004
+  },
+  {
+   "kind": "moved",
+   "name": "v8_wallfix Door Passage & Linen – Bed 2 threshold",
+   "created_by": "v8_wallfix",
+   "by": "v8_skirting",
+   "d": 0.004
+  },
+  {
+   "kind": "moved",
+   "name": "v8_wallfix Z4-2 kitchen/dining stub E 60 1",
+   "created_by": "v8_wallfix",
+   "by": "v8_skirting",
+   "d": 0.0158
+  },
+  {
+   "kind": "moved",
+   "name": "v8_wallfix Z4-2 kitchen/dining stub W 70 1",
+   "created_by": "v8_wallfix",
+   "by": "v8_skirting",
+   "d": 0.0238
+  },
+  {
+   "kind": "re-materialled",
+   "name": "v8_rooms Bedroom 2 sconce arm",
+   "created_by": "v8_rooms",
+   "by": "v8_lighting"
+  },
+  {
+   "kind": "re-materialled",
+   "name": "v8_rooms Bedroom 2 sconce cup",
+   "created_by": "v8_rooms",
+   "by": "v8_lighting"
+  },
+  {
+   "kind": "re-materialled",
+   "name": "v8_rooms Bedroom 2 sconce plate",
+   "created_by": "v8_rooms",
+   "by": "v8_lighting"
+  },
+  {
+   "kind": "re-materialled",
+   "name": "v8_rooms Bedroom 2 sconce W arm",
+   "created_by": "v8_rooms",
+   "by": "v8_lighting"
+  },
+  {
+   "kind": "re-materialled",
+   "name": "v8_rooms Bedroom 2 sconce W cup",
+   "created_by": "v8_rooms",
+   "by": "v8_lighting"
+  },
+  {
+   "kind": "re-materialled",
+   "name": "v8_rooms Bedroom 2 sconce W plate",
+   "created_by": "v8_rooms",
+   "by": "v8_lighting"
+  },
+  {
+   "kind": "re-materialled",
+   "name": "v8_rooms Maid's Room lamp stem",
+   "created_by": "v8_rooms",
+   "by": "v8_lighting"
+  },
+  {
+   "kind": "re-materialled",
+   "name": "v8_wallfix Master Bedroom – bedside sconce E arm",
+   "created_by": "v8_wallfix",
+   "by": "v8_lighting"
+  },
+  {
+   "kind": "re-materialled",
+   "name": "v8_wallfix Master Bedroom – bedside sconce E cup",
+   "created_by": "v8_wallfix",
+   "by": "v8_lighting"
+  },
+  {
+   "kind": "re-materialled",
+   "name": "v8_wallfix Master Bedroom – bedside sconce E plate",
+   "created_by": "v8_wallfix",
+   "by": "v8_lighting"
+  },
+  {
+   "kind": "re-materialled",
+   "name": "v8_wallfix Master Bedroom – bedside sconce W arm",
+   "created_by": "v8_wallfix",
+   "by": "v8_lighting"
+  },
+  {
+   "kind": "re-materialled",
+   "name": "v8_wallfix Master Bedroom – bedside sconce W cup",
+   "created_by": "v8_wallfix",
+   "by": "v8_lighting"
+  },
+  {
+   "kind": "re-materialled",
+   "name": "v8_wallfix Master Bedroom – bedside sconce W plate",
+   "created_by": "v8_wallfix",
+   "by": "v8_lighting"
+  }
+ ],
+ "b_multi": {
+  "Master Bedroom – antique carved door panel": [
+   "v8_wallfix",
+   "v8_master_walkin_a2"
+  ],
+  "Master Bedroom – antique door brass": [
+   "v8_wallfix",
+   "v8_master_walkin_a2"
+  ],
+  "Master Bedroom – block print textile": [
+   "v8_wallfix",
+   "v8_master_walkin_a2"
+  ],
+  "Master Bedroom – block print textile frame": [
+   "v8_wallfix",
+   "v8_master_walkin_a2"
+  ],
+  "Master Bedroom – ceiling beam 1": [
+   "v8_wallfix",
+   "v8_master_walkin_a2"
+  ],
+  "Master Bedroom – ceiling beam 2": [
+   "v8_wallfix",
+   "v8_master_walkin_a2"
+  ],
+  "Master Bedroom – Ceiling fan": [
+   "v8_wallfix",
+   "v8_master_walkin_a2"
+  ],
+  "Master Bedroom – Ceiling fan blade0": [
+   "v8_wallfix",
+   "v8_master_walkin_a2"
+  ],
+  "Master Bedroom – Ceiling fan blade1": [
+   "v8_wallfix",
+   "v8_master_walkin_a2"
+  ],
+  "Master Bedroom – Ceiling fan blade2": [
+   "v8_wallfix",
+   "v8_master_walkin_a2"
+  ],
+  "Master Bedroom – Ceiling fan canopy": [
+   "v8_wallfix",
+   "v8_master_walkin_a2"
+  ],
+  "Master Bedroom – Ceiling fan downrod": [
+   "v8_wallfix",
+   "v8_master_walkin_a2"
+  ],
+  "Master Bedroom – Ceiling fan motor": [
+   "v8_wallfix",
+   "v8_master_walkin_a2"
+  ],
+  "Master Bedroom – Ceiling fan opal": [
+   "v8_wallfix",
+   "v8_master_walkin_a2"
+  ],
+  "Master Bedroom – Jaipur rug": [
+   "v8_wallfix",
+   "v8_master_walkin_a2"
+  ],
+  "Master Bedroom – Jaipur rug_body": [
+   "v8_wallfix",
+   "v8_master_walkin_a2"
+  ],
+  "Master Bedroom – Jaipur rug_fringe": [
+   "v8_wallfix",
+   "v8_master_walkin_a2"
+  ],
+  "Master Bedroom – King bed (antique teak)": [
+   "v8_wallfix",
+   "v8_master_walkin_a2"
+  ],
+  "Master Bedroom – King bed (antique teak) bolster": [
+   "v8_wallfix",
+   "v8_master_walkin_a2"
+  ],
+  "Master Bedroom – King bed (antique teak) brass finials": [
+   "v8_wallfix",
+   "v8_master_walkin_a2"
+  ],
+  "Master Bedroom – King bed (antique teak) carved frieze": [
+   "v8_wallfix",
+   "v8_master_walkin_a2"
+  ],
+  "Master Bedroom – King bed (antique teak) duvet": [
+   "v8_wallfix",
+   "v8_master_walkin_a2"
+  ],
+  "Master Bedroom – King bed (antique teak) duvet fold": [
+   "v8_wallfix",
+   "v8_master_walkin_a2"
+  ],
+  "Master Bedroom – King bed (antique teak) kantha razai": [
+   "v8_wallfix",
+   "v8_master_walkin_a2"
+  ],
+  "Master Bedroom – King bed (antique teak) mattress": [
+   "v8_wallfix",
+   "v8_master_walkin_a2"
+  ],
+  "Master Bedroom – King bed (antique teak) pillow 1": [
+   "v8_wallfix",
+   "v8_master_walkin_a2"
+  ],
+  "Master Bedroom – King bed (antique teak) pillow 2": [
+   "v8_wallfix",
+   "v8_master_walkin_a2"
+  ],
+  "Master Bedroom – King bed (antique teak) pillow 3": [
+   "v8_wallfix",
+   "v8_master_walkin_a2"
+  ],
+  "Master Bedroom – King bed (antique teak) pillow 4": [
+   "v8_wallfix",
+   "v8_master_walkin_a2"
+  ],
+  "Master Bedroom – King bed (antique teak) sheet": [
+   "v8_wallfix",
+   "v8_master_walkin_a2"
+  ],
+  "Master Bedroom – King bed (antique teak) wood X": [
+   "v8_wallfix",
+   "v8_master_walkin_a2"
+  ],
+  "Master Bedroom – King bed (antique teak) wood Y": [
+   "v8_wallfix",
+   "v8_master_walkin_a2"
+  ],
+  "Master Bedroom – King bed (antique teak) wood Z": [
+   "v8_wallfix",
+   "v8_master_walkin_a2"
+  ],
+  "Master Bedroom – Light": [
+   "v8_wallfix",
+   "v8_master_walkin_a2",
+   "v8_lighting"
+  ],
+  "Master Bedroom – Nightstand E": [
+   "v8_wallfix",
+   "v8_master_walkin_a2"
+  ],
+  "Master Bedroom – Nightstand E mesh": [
+   "v8_wallfix",
+   "v8_master_walkin_a2"
+  ],
+  "Master Bedroom – Nightstand W": [
+   "v8_wallfix",
+   "v8_master_walkin_a2"
+  ],
+  "Master Bedroom – Nightstand W mesh": [
+   "v8_wallfix",
+   "v8_master_walkin_a2"
+  ],
+  "Family Lounge – Plant #136": [
+   "v7_kitchen",
+   "v8_family"
+  ],
+  "Lamp 17": [
+   "v7_kitchen",
+   "v8_linen"
+  ],
+  "Passage & Linen – Light": [
+   "v7_kitchen",
+   "v8_linen"
+  ],
+  "potted_plant_01_leaves.008": [
+   "v7_kitchen",
+   "v8_family"
+  ],
+  "potted_plant_01_pebbles.008": [
+   "v7_kitchen",
+   "v8_family"
+  ],
+  "potted_plant_01_pot.008": [
+   "v7_kitchen",
+   "v8_family"
+  ],
+  "potted_plant_01_stem.008": [
+   "v7_kitchen",
+   "v8_family"
+  ],
+  "Family Lounge – Light": [
+   "v7_dining_ceiling",
+   "v8_lighting"
+  ],
+  "Living – Ceiling pendant canopy": [
+   "v7_dining_ceiling",
+   "v8_living"
+  ],
+  "Deck & Terrace Garden – Armchair #155": [
+   "v7_deck",
+   "v8_settle"
+  ],
+  "Deck & Terrace Garden – Armchair #155_cushion": [
+   "v7_deck",
+   "v8_settle"
+  ],
+  "Deck & Terrace Garden – Armchair #155_wood": [
+   "v7_deck",
+   "v8_settle"
+  ],
+  "Deck & Terrace Garden – Armchair #156": [
+   "v7_deck",
+   "v8_settle"
+  ],
+  "Deck & Terrace Garden – Armchair #156_cushion": [
+   "v7_deck",
+   "v8_settle"
+  ],
+  "Deck & Terrace Garden – Armchair #156_wood": [
+   "v7_deck",
+   "v8_settle"
+  ],
+  "Deck & Terrace Garden – Lantern #162": [
+   "v7_deck",
+   "v8_settle"
+  ],
+  "Deck & Terrace Garden – Lantern #162 frame": [
+   "v7_deck",
+   "v8_settle"
+  ],
+  "Deck & Terrace Garden – Lantern #162 glass": [
+   "v7_deck",
+   "v8_settle"
+  ],
+  "Deck & Terrace Garden – Lantern #165": [
+   "v7_deck",
+   "v8_settle"
+  ],
+  "Deck & Terrace Garden – Lantern #165 frame": [
+   "v7_deck",
+   "v8_settle"
+  ],
+  "Deck & Terrace Garden – Lantern #165 glass": [
+   "v7_deck",
+   "v8_settle"
+  ],
+  "Deck & Terrace Garden – Urli #158": [
+   "v7_deck",
+   "v8_decor"
+  ],
+  "Deck & Terrace Garden – Urli #158 bowl": [
+   "v7_deck",
+   "v8_decor"
+  ],
+  "Deck & Terrace Garden – Urli #158 floats": [
+   "v7_deck",
+   "v8_decor"
+  ],
+  "Lamp 2": [
+   "v8_living",
+   "v8_decor"
+  ],
+  "Living – Round table #19": [
+   "v8_living",
+   "v8_cane"
+  ],
+  "Living – Round table #19 mesh": [
+   "v8_living",
+   "v8_cane"
+  ],
+  "Living – Rug #11": [
+   "v8_living",
+   "v8_settle"
+  ],
+  "Living – Rug #11_body": [
+   "v8_living",
+   "v8_settle"
+  ],
+  "Living – Rug #11_fringe": [
+   "v8_living",
+   "v8_settle"
+  ],
+  "Living – Table lamp #20": [
+   "v8_living",
+   "v8_cane"
+  ],
+  "Living – Table lamp #20 base": [
+   "v8_living",
+   "v8_cane"
+  ],
+  "Living – Table lamp #20 bulb": [
+   "v8_living",
+   "v8_cane"
+  ],
+  "Living – Table lamp #20 shade": [
+   "v8_living",
+   "v8_cane"
+  ],
+  "Living – Table lamp #20 stem": [
+   "v8_living",
+   "v8_cane"
+  ],
+  "Dining – Rug #27": [
+   "v8_diningwall",
+   "v8_cane"
+  ],
+  "Dining – Rug #27_body": [
+   "v8_diningwall",
+   "v8_cane"
+  ],
+  "Dining – Rug #27_fringe": [
+   "v8_diningwall",
+   "v8_cane"
+  ],
+  "Bedroom 3 – Curtains #148_bracket0_arm": [
+   "v8_rooms",
+   "v8_skirting"
+  ],
+  "Bedroom 3 – Curtains #148_bracket0_cup": [
+   "v8_rooms",
+   "v8_skirting"
+  ],
+  "Bedroom 3 – Curtains #148_bracket0_plate": [
+   "v8_rooms",
+   "v8_skirting"
+  ],
+  "Bedroom 3 – Curtains #148_finial-1": [
+   "v8_rooms",
+   "v8_skirting"
+  ],
+  "Maid's Bathroom – brass towel shelf": [
+   "v8_rooms",
+   "v8_settle"
+  ],
+  "Maid's Bathroom – brass towel shelf bar": [
+   "v8_rooms",
+   "v8_settle"
+  ],
+  "Maid's Bathroom – brass towel shelf bracket": [
+   "v8_rooms",
+   "v8_settle"
+  ],
+  "Maid's Bathroom – brass towel shelf bracket.001": [
+   "v8_rooms",
+   "v8_settle"
+  ],
+  "Maid's Bathroom – brass towel shelf bracket.002": [
+   "v8_rooms",
+   "v8_settle"
+  ],
+  "Maid's Bathroom – brass towel shelf bracket.003": [
+   "v8_rooms",
+   "v8_settle"
+  ],
+  "Maid's Bathroom – brass towel shelf frame": [
+   "v8_rooms",
+   "v8_settle"
+  ],
+  "Maid's Bathroom – brass towel shelf frame.001": [
+   "v8_rooms",
+   "v8_settle"
+  ],
+  "Maid's Bathroom – brass towel shelf glass shelf": [
+   "v8_rooms",
+   "v8_settle"
+  ],
+  "Maid's Bathroom – brass towel shelf glass shelf.001": [
+   "v8_rooms",
+   "v8_settle"
+  ],
+  "Maid's Bathroom – brass towel shelf jar": [
+   "v8_rooms",
+   "v8_settle"
+  ],
+  "Maid's Bathroom – brass towel shelf jar collar": [
+   "v8_rooms",
+   "v8_settle"
+  ],
+  "Maid's Bathroom – brass towel shelf lattice box": [
+   "v8_rooms",
+   "v8_settle"
+  ],
+  "Maid's Bathroom – brass towel shelf lattice box bottom": [
+   "v8_rooms",
+   "v8_settle"
+  ],
+  "Maid's Bathroom – brass towel shelf lattice box knob": [
+   "v8_rooms",
+   "v8_settle"
+  ],
+  "Maid's Bathroom – brass towel shelf lattice box lid": [
+   "v8_rooms",
+   "v8_settle"
+  ],
+  "Maid's Bathroom – brass towel shelf lattice box rim": [
+   "v8_rooms",
+   "v8_settle"
+  ],
+  "Maid's Bathroom – brass towel shelf lattice box side": [
+   "v8_rooms",
+   "v8_settle"
+  ],
+  "Maid's Bathroom – brass towel shelf lattice box side.001": [
+   "v8_rooms",
+   "v8_settle"
+  ],
+  "Maid's Bathroom – brass towel shelf lattice box side.002": [
+   "v8_rooms",
+   "v8_settle"
+  ],
+  "Maid's Bathroom – brass towel shelf lattice box side.003": [
+   "v8_rooms",
+   "v8_settle"
+  ],
+  "Maid's Bathroom – brass towel shelf pothos": [
+   "v8_rooms",
+   "v8_settle"
+  ],
+  "Maid's Bathroom – brass towel shelf pump": [
+   "v8_rooms",
+   "v8_settle"
+  ],
+  "Maid's Bathroom – brass towel shelf pump collar": [
+   "v8_rooms",
+   "v8_settle"
+  ],
+  "Maid's Bathroom – brass towel shelf rose": [
+   "v8_rooms",
+   "v8_settle"
+  ],
+  "Maid's Bathroom – brass towel shelf rose.001": [
+   "v8_rooms",
+   "v8_settle"
+  ],
+  "Maid's Bathroom – brass towel shelf soap": [
+   "v8_rooms",
+   "v8_settle"
+  ],
+  "Maid's Bathroom – brass towel shelf towel": [
+   "v8_rooms",
+   "v8_settle"
+  ],
+  "Maid's Bathroom – brass towel shelf tray": [
+   "v8_rooms",
+   "v8_settle"
+  ],
+  "Maid's Bathroom – brass towel shelf tray.001": [
+   "v8_rooms",
+   "v8_settle"
+  ],
+  "Maid's Bathroom – brass towel shelf tray.002": [
+   "v8_rooms",
+   "v8_settle"
+  ],
+  "Maid's Bathroom – brass towel shelf tray.003": [
+   "v8_rooms",
+   "v8_settle"
+  ],
+  "Maid's Bathroom – brass towel shelf tray.004": [
+   "v8_rooms",
+   "v8_settle"
+  ],
+  "Maid's Bathroom – brass towel shelf tray.005": [
+   "v8_rooms",
+   "v8_settle"
+  ],
+  "Maid's Bathroom – brass towel shelf tray.006": [
+   "v8_rooms",
+   "v8_settle"
+  ],
+  "Maid's Bathroom – brass towel shelf tray.007": [
+   "v8_rooms",
+   "v8_settle"
+  ],
+  "Maid's Bathroom – brass towel shelf water": [
+   "v8_rooms",
+   "v8_settle"
+  ],
+  "Maid's Room – Bed #61": [
+   "v8_rooms",
+   "v8_settle",
+   "v8_skirting"
+  ],
+  "Maid's Room – Bed #61 duvet": [
+   "v8_rooms",
+   "v8_settle",
+   "v8_skirting"
+  ],
+  "Maid's Room – Bed #61 mattress": [
+   "v8_rooms",
+   "v8_settle",
+   "v8_skirting"
+  ],
+  "Maid's Room – Bed #61 pillow 1": [
+   "v8_rooms",
+   "v8_settle",
+   "v8_skirting"
+  ],
+  "Maid's Room – Bed #61 sheet": [
+   "v8_rooms",
+   "v8_settle",
+   "v8_skirting"
+  ],
+  "Maid's Room – Bed #61 wood X": [
+   "v8_rooms",
+   "v8_settle",
+   "v8_skirting"
+  ],
+  "Maid's Room – Bed #61 wood Y": [
+   "v8_rooms",
+   "v8_settle",
+   "v8_skirting"
+  ],
+  "Maid's Room – Bed #61 wood Z": [
+   "v8_rooms",
+   "v8_settle",
+   "v8_skirting"
+  ]
+ },
+ "c": [
+  [
+   {
+    "a": "Deck & Terrace Garden – Planter bed grasses",
+    "a_pkg": "v7_deck",
+    "b": "v8_wallfix M6d structural column 74 x 74 in the terrace 1",
+    "b_pkg": "v8_wallfix",
+    "tri_pairs": 22,
+    "depth_mm": 253.1,
+    "at": [
+     5.95,
+     -5.71,
+     0.56
+    ]
+   },
+   {
+    "a": "v8_decor Deck drift anthurium 3 c",
+    "a_pkg": "v8_decor",
+    "b": "v8_wallfix M6d structural column 74 x 74 in the terrace 1",
+    "b_pkg": "v8_wallfix",
+    "tri_pairs": 20,
+    "depth_mm": 215.9,
+    "at": [
+     6.18,
+     -5.71,
+     0.28
+    ]
+   },
+   {
+    "a": "Deck & Terrace Garden – Planter bed",
+    "a_pkg": "v7_deck",
+    "b": "v8_decor Deck drift anthurium 1 f",
+    "b_pkg": "v8_decor",
+    "tri_pairs": 40,
+    "depth_mm": 194.0,
+    "at": [
+     5.95,
+     -5.46,
+     0.11
+    ]
+   },
+   {
+    "a": "Deck & Terrace Garden – Planter bed",
+    "a_pkg": "v7_deck",
+    "b": "v8_decor Deck drift anthurium 5 a",
+    "b_pkg": "v8_decor",
+    "tri_pairs": 155,
+    "depth_mm": 192.6,
+    "at": [
+     7.39,
+     -5.41,
+     0.2
+    ]
+   },
+   {
+    "a": "Deck & Terrace Garden – Planter bed",
+    "a_pkg": "v7_deck",
+    "b": "v8_decor Deck drift anthurium 3 c",
+    "b_pkg": "v8_decor",
+    "tri_pairs": 60,
+    "depth_mm": 191.3,
+    "at": [
+     6.55,
+     -5.5,
+     0.2
+    ]
+   },
+   {
+    "a": "v8_decor Deck drift anthurium 1 f",
+    "a_pkg": "v8_decor",
+    "b": "v8_wallfix M6d structural column 74 x 74 in the terrace 1",
+    "b_pkg": "v8_wallfix",
+    "tri_pairs": 44,
+    "depth_mm": 185.0,
+    "at": [
+     5.95,
+     -5.57,
+     0.11
+    ]
+   },
+   {
+    "a": "Deck & Terrace Garden – Planter bed",
+    "a_pkg": "v7_deck",
+    "b": "v8_decor Deck drift anthurium 2 d",
+    "b_pkg": "v8_decor",
+    "tri_pairs": 24,
+    "depth_mm": 121.4,
+    "at": [
+     6.27,
+     -5.31,
+     0.2
+    ]
+   },
+   {
+    "a": "Deck & Terrace Garden – Planter bed",
+    "a_pkg": "v7_deck",
+    "b": "v8_decor Deck drift anthurium 4 e",
+    "b_pkg": "v8_decor",
+    "tri_pairs": 10,
+    "depth_mm": 103.9,
+    "at": [
+     7.0,
+     -5.29,
+     0.12
+    ]
+   },
+   {
+    "a": "v8_nursery Crown moulding",
+    "a_pkg": "v8_nursery",
+    "b": "v8_wallfix NW-1 RCC section of the dining/bed1 wall, 250 1",
+    "b_pkg": "v8_wallfix",
+    "tri_pairs": 136,
+    "depth_mm": 71.9,
+    "at": [
+     -3.64,
+     0.54,
+     2.82
+    ]
+   },
+   {
+    "a": "v8_nursery side frame b",
+    "a_pkg": "v8_nursery",
+    "b": "v8_wallfix NW-1 RCC section of the dining/bed1 wall, 250 1",
+    "b_pkg": "v8_wallfix",
+    "tri_pairs": 24,
+    "depth_mm": 70.0,
+    "at": [
+     -3.68,
+     0.56,
+     0.31
+    ]
+   },
+   {
+    "a": "v8_nursery side frame t",
+    "a_pkg": "v8_nursery",
+    "b": "v8_wallfix NW-1 RCC section of the dining/bed1 wall, 250 1",
+    "b_pkg": "v8_wallfix",
+    "tri_pairs": 24,
+    "depth_mm": 70.0,
+    "at": [
+     -3.68,
+     0.56,
+     2.46
+    ]
+   },
+   {
+    "a": "v8_decor Deck drift anthurium 2 d",
+    "a_pkg": "v8_decor",
+    "b": "v8_wallfix M6d structural column 74 x 74 in the terrace 3",
+    "b_pkg": "v8_wallfix",
+    "tri_pairs": 57,
+    "depth_mm": 65.5,
+    "at": [
+     6.17,
+     -5.3,
+     0.22
+    ]
+   },
+   {
+    "a": "v8_decor Deck drift anthurium 1 f",
+    "a_pkg": "v8_decor",
+    "b": "v8_wallfix M6d structural column 74 x 74 in the terrace 3",
+    "b_pkg": "v8_wallfix",
+    "tri_pairs": 18,
+    "depth_mm": 65.0,
+    "at": [
+     5.95,
+     -5.3,
+     0.11
+    ]
+   },
+   {
+    "a": "Kitchen arch wall",
+    "a_pkg": "v7_kitchen",
+    "b": "v8_skirting Kitchen – teak skirting",
+    "b_pkg": "v8_skirting",
+    "tri_pairs": 38,
+    "depth_mm": 62.3,
+    "at": [
+     -1.34,
+     4.07,
+     0.06
+    ]
+   },
+   {
+    "a": "Deck & Terrace Garden – Planter bed",
+    "a_pkg": "v7_deck",
+    "b": "v8_decor Deck drift sorrel 1 f",
+    "b_pkg": "v8_decor",
+    "tri_pairs": 26,
+    "depth_mm": 61.8,
+    "at": [
+     3.12,
+     -5.42,
+     0.02
+    ]
+   },
+   {
+    "a": "v8_decor W. Balcony drift lantana pink 5",
+    "a_pkg": "v8_decor",
+    "b": "v8_rooms West Balcony frangipani pot pot",
+    "b_pkg": "v8_rooms",
+    "tri_pairs": 16,
+    "depth_mm": 51.2,
+    "at": [
+     -9.04,
+     6.77,
+     0.15
+    ]
+   },
+   {
+    "a": "v8_decor Deck drift anthurium 1 f",
+    "a_pkg": "v8_decor",
+    "b": "v8_wallfix M6d structural column 74 x 74 in the terrace 2",
+    "b_pkg": "v8_wallfix",
+    "tri_pairs": 62,
+    "depth_mm": 49.4,
+    "at": [
+     5.95,
+     -5.41,
+     0.11
+    ]
+   },
+   {
+    "a": "v8_decor Deck drift anthurium 2 d",
+    "a_pkg": "v8_decor",
+    "b": "v8_wallfix M6d structural column 74 x 74 in the terrace 2",
+    "b_pkg": "v8_wallfix",
+    "tri_pairs": 32,
+    "depth_mm": 49.2,
+    "at": [
+     6.17,
+     -5.41,
+     0.22
+    ]
+   },
+   {
+    "a": "v8_decor Deck drift anthurium 2 d",
+    "a_pkg": "v8_decor",
+    "b": "v8_wallfix M6d structural column 74 x 74 in the terrace 1",
+    "b_pkg": "v8_wallfix",
+    "tri_pairs": 22,
+    "depth_mm": 48.2,
+    "at": [
+     6.17,
+     -5.56,
+     0.22
+    ]
+   },
+   {
+    "a": "v8_walkin_a2 Door Master Bath – Master Bed handle",
+    "a_pkg": "v8_master_walkin_a2",
+    "b": "v8_wallfix MZ-09 RCC block 240 deep at the bedroom NW (15 1",
+    "b_pkg": "v8_wallfix",
+    "tri_pairs": 72,
+    "depth_mm": 46.7,
+    "at": [
+     -4.14,
+     -5.59,
+     0.98
+    ]
+   },
+   {
+    "a": "v8_decor Deck drift anthurium 3 c",
+    "a_pkg": "v8_decor",
+    "b": "v8_wallfix M6d structural column 74 x 74 in the terrace 2",
+    "b_pkg": "v8_wallfix",
+    "tri_pairs": 27,
+    "depth_mm": 40.9,
+    "at": [
+     6.18,
+     -5.41,
+     0.28
+    ]
+   },
+   {
+    "a": "v8_nursery Wainscot ogee cap E0",
+    "a_pkg": "v8_nursery",
+    "b": "v8_wallfix NW-1 RCC section of the dining/bed1 wall, 250 1",
+    "b_pkg": "v8_wallfix",
+    "tri_pairs": 22,
+    "depth_mm": 40.0,
+    "at": [
+     -3.59,
+     0.15,
+     0.93
+    ]
+   },
+   {
+    "a": "v8_nursery Wainscot ogee cap S1",
+    "a_pkg": "v8_nursery",
+    "b": "v8_wallfix NW-1 RCC section of the dining/bed1 wall, 250 1",
+    "b_pkg": "v8_wallfix",
+    "tri_pairs": 22,
+    "depth_mm": 39.5,
+    "at": [
+     -3.63,
+     -0.26,
+     0.93
+    ]
+   },
+   {
+    "a": "Deck & Terrace Garden – Planter bed",
+    "a_pkg": "v7_deck",
+    "b": "v8_decor Deck drift sorrel 6 h",
+    "b_pkg": "v8_decor",
+    "tri_pairs": 4,
+    "depth_mm": 36.2,
+    "at": [
+     4.24,
+     -5.41,
+     0.02
+    ]
+   },
+   {
+    "a": "Deck & Terrace Garden – Planter bed",
+    "a_pkg": "v7_deck",
+    "b": "v8_decor Deck drift sorrel 1 e",
+    "b_pkg": "v8_decor",
+    "tri_pairs": 25,
+    "depth_mm": 34.8,
+    "at": [
+     3.39,
+     -5.34,
+     0.05
+    ]
+   },
+   {
+    "a": "Deck & Terrace Garden – Planter bed",
+    "a_pkg": "v7_deck",
+    "b": "v8_decor Deck drift stones 1",
+    "b_pkg": "v8_decor",
+    "tri_pairs": 304,
+    "depth_mm": 31.3,
+    "at": [
+     2.64,
+     -5.29,
+     0.0
+    ]
+   },
+   {
+    "a": "Deck & Terrace Garden – Planter bed",
+    "a_pkg": "v7_deck",
+    "b": "v8_decor Deck mulch anthurium",
+    "b_pkg": "v8_decor",
+    "tri_pairs": 20,
+    "depth_mm": 28.0,
+    "at": [
+     6.63,
+     -5.37,
+     0.0
+    ]
+   },
+   {
+    "a": "Deck & Terrace Garden – Planter bed",
+    "a_pkg": "v7_deck",
+    "b": "v8_wallfix M6d structural column 74 x 74 in the terrace 1",
+    "b_pkg": "v8_wallfix",
+    "tri_pairs": 52,
+    "depth_mm": 24.0,
+    "at": [
+     5.95,
+     -5.71,
+     0.2
+    ]
+   },
+   {
+    "a": "Deck & Terrace Garden – Planter bed",
+    "a_pkg": "v7_deck",
+    "b": "v8_wallfix M6d structural column 74 x 74 in the terrace 2",
+    "b_pkg": "v8_wallfix",
+    "tri_pairs": 48,
+    "depth_mm": 24.0,
+    "at": [
+     5.95,
+     -5.41,
+     0.2
+    ]
+   },
+   {
+    "a": "v8_nursery Wainscot base rail E0",
+    "a_pkg": "v8_nursery",
+    "b": "v8_wallfix NW-1 RCC section of the dining/bed1 wall, 250 1",
+    "b_pkg": "v8_wallfix",
+    "tri_pairs": 30,
+    "depth_mm": 24.0,
+    "at": [
+     -3.58,
+     0.15,
+     0.05
+    ]
+   },
+   {
+    "a": "v8_nursery Wainscot base rail S1",
+    "a_pkg": "v8_nursery",
+    "b": "v8_wallfix NW-1 RCC section of the dining/bed1 wall, 250 1",
+    "b_pkg": "v8_wallfix",
+    "tri_pairs": 21,
+    "depth_mm": 23.5,
+    "at": [
+     -3.63,
+     -0.27,
+     0.05
+    ]
+   },
+   {
+    "a": "Deck & Terrace Garden – Planter bed grasses",
+    "a_pkg": "v7_deck",
+    "b": "v8_decor Deck drift anthurium 3 c",
+    "b_pkg": "v8_decor",
+    "tri_pairs": 158,
+    "depth_mm": 23.2,
+    "at": [
+     6.55,
+     -5.59,
+     0.46
+    ]
+   },
+   {
+    "a": "v8_decor Deck drift anthurium 3 c",
+    "a_pkg": "v8_decor",
+    "b": "v8_wallfix M6d structural column 74 x 74 in the terrace 3",
+    "b_pkg": "v8_wallfix",
+    "tri_pairs": 17,
+    "depth_mm": 23.0,
+    "at": [
+     6.18,
+     -5.3,
+     0.28
+    ]
+   },
+   {
+    "a": "v8_nursery Passage architrave R",
+    "a_pkg": "v8_nursery",
+    "b": "v8_wallfix NW-1 RCC section of the dining/bed1 wall, 250 1",
+    "b_pkg": "v8_wallfix",
+    "tri_pairs": 49,
+    "depth_mm": 18.6,
+    "at": [
+     -3.71,
+     -0.27,
+     1.09
+    ]
+   },
+   {
+    "a": "v8_rooms Master balcony shoe channel 0",
+    "a_pkg": "v8_rooms",
+    "b": "v8_wallfix MZ-03 SE RCC block; 100 mm nib into the bedroo 1",
+    "b_pkg": "v8_wallfix",
+    "tri_pairs": 40,
+    "depth_mm": 18.5,
+    "at": [
+     1.54,
+     -9.24,
+     0.05
+    ]
+   },
+   {
+    "a": "v8_diningwall pilaster south plinth",
+    "a_pkg": "v8_diningwall",
+    "b": "v8_family Skirting teak",
+    "b_pkg": "v8_family",
+    "tri_pairs": 86,
+    "depth_mm": 17.0,
+    "at": [
+     -3.42,
+     -2.0,
+     0.05
+    ]
+   },
+   {
+    "a": "Kitchen arch wall",
+    "a_pkg": "v7_kitchen",
+    "b": "v8_wallfix Z4-2 kitchen/dining stub E 60 1",
+    "b_pkg": "v8_wallfix",
+    "tri_pairs": 94,
+    "depth_mm": 14.0,
+    "at": [
+     0.47,
+     4.07,
+     1.45
+    ]
+   },
+   {
+    "a": "Kitchen arch wall",
+    "a_pkg": "v7_kitchen",
+    "b": "v8_wallfix Z4-2 kitchen/dining stub W 70 1",
+    "b_pkg": "v8_wallfix",
+    "tri_pairs": 60,
+    "depth_mm": 14.0,
+    "at": [
+     -3.1,
+     4.07,
+     1.45
+    ]
+   },
+   {
+    "a": "v8_nursery Wainscot panel E0",
+    "a_pkg": "v8_nursery",
+    "b": "v8_wallfix NW-1 RCC section of the dining/bed1 wall, 250 1",
+    "b_pkg": "v8_wallfix",
+    "tri_pairs": 20,
+    "depth_mm": 14.0,
+    "at": [
+     -3.58,
+     0.15,
+     0.51
+    ]
+   },
+   {
+    "a": "v8_nursery Wainscot panel S1",
+    "a_pkg": "v8_nursery",
+    "b": "v8_wallfix NW-1 RCC section of the dining/bed1 wall, 250 1",
+    "b_pkg": "v8_wallfix",
+    "tri_pairs": 21,
+    "depth_mm": 13.5,
+    "at": [
+     -3.63,
+     -0.28,
+     0.51
+    ]
+   },
+   {
+    "a": "Dining – ceiling plate west",
+    "a_pkg": "v7_dining_ceiling",
+    "b": "Passage arch wall",
+    "b_pkg": "v7_kitchen",
+    "tri_pairs": 78,
+    "depth_mm": 13.0,
+    "at": [
+     -3.46,
+     -1.15,
+     2.82
+    ]
+   },
+   {
+    "a": "Passage arch wall",
+    "a_pkg": "v7_kitchen",
+    "b": "v8_family Skirting teak",
+    "b_pkg": "v8_family",
+    "tri_pairs": 56,
+    "depth_mm": 12.3,
+    "at": [
+     -3.46,
+     -1.96,
+     0.05
+    ]
+   },
+   {
+    "a": "v8_baths Powder Room – skirting E",
+    "a_pkg": "v8_baths",
+    "b": "v8_wallfix Z4-4 290 hatched block above D2 3",
+    "b_pkg": "v8_wallfix",
+    "tri_pairs": 61,
+    "depth_mm": 12.0,
+    "at": [
+     -3.58,
+     4.45,
+     0.05
+    ]
+   },
+   {
+    "a": "v8_nursery Passage architrave R",
+    "a_pkg": "v8_nursery",
+    "b": "v8_wallfix Door Bed 1 – Passage & Linen hinge 3",
+    "b_pkg": "v8_wallfix",
+    "tri_pairs": 60,
+    "depth_mm": 9.9,
+    "at": [
+     -3.74,
+     -0.27,
+     2.13
+    ]
+   },
+   {
+    "a": "Deck & Terrace Garden – Planter bed",
+    "a_pkg": "v7_deck",
+    "b": "v8_decor Deck drift sorrel 5 b",
+    "b_pkg": "v8_decor",
+    "tri_pairs": 4,
+    "depth_mm": 8.8,
+    "at": [
+     4.26,
+     -5.34,
+     0.04
+    ]
+   },
+   {
+    "a": "Deck & Terrace Garden – Planter bed",
+    "a_pkg": "v7_deck",
+    "b": "v8_decor Deck drift sorrel 2 c",
+    "b_pkg": "v8_decor",
+    "tri_pairs": 12,
+    "depth_mm": 8.1,
+    "at": [
+     3.33,
+     -5.37,
+     0.09
+    ]
+   },
+   {
+    "a": "Deck & Terrace Garden – Planter bed",
+    "a_pkg": "v7_deck",
+    "b": "v8_decor Deck mulch sorrel",
+    "b_pkg": "v8_decor",
+    "tri_pairs": 36,
+    "depth_mm": 8.0,
+    "at": [
+     3.92,
+     -5.42,
+     -0.02
+    ]
+   },
+   {
+    "a": "v8_decor Deck mulch anthurium",
+    "a_pkg": "v8_decor",
+    "b": "v8_wallfix M6d structural column 74 x 74 in the terrace 1",
+    "b_pkg": "v8_wallfix",
+    "tri_pairs": 35,
+    "depth_mm": 8.0,
+    "at": [
+     6.03,
+     -5.52,
+     0.0
+    ]
+   },
+   {
+    "a": "v8_walkin_pantry tall unit.sage",
+    "a_pkg": "v8_walkin_pantry",
+    "b": "Wet Kitchen – ceiling plate east",
+    "b_pkg": "v7_dining_ceiling",
+    "tri_pairs": 94,
+    "depth_mm": 8.0,
+    "at": [
+     -3.84,
+     6.78,
+     2.82
+    ]
+   },
+   {
+    "a": "v8_nursery niche back",
+    "a_pkg": "v8_nursery",
+    "b": "v8_wallfix NW-1 RCC section of the dining/bed1 wall, 250 1",
+    "b_pkg": "v8_wallfix",
+    "tri_pairs": 20,
+    "depth_mm": 7.5,
+    "at": [
+     -3.59,
+     1.36,
+     1.74
+    ]
+   },
+   {
+    "a": "v8_nursery niche ceiling",
+    "a_pkg": "v8_nursery",
+    "b": "v8_wallfix NW-1 RCC section of the dining/bed1 wall, 250 1",
+    "b_pkg": "v8_wallfix",
+    "tri_pairs": 17,
+    "depth_mm": 7.5,
+    "at": [
+     -3.67,
+     1.36,
+     2.61
+    ]
+   },
+   {
+    "a": "v8_nursery niche side L",
+    "a_pkg": "v8_nursery",
+    "b": "v8_wallfix NW-1 RCC section of the dining/bed1 wall, 250 1",
+    "b_pkg": "v8_wallfix",
+    "tri_pairs": 19,
+    "depth_mm": 7.5,
+    "at": [
+     -3.67,
+     1.36,
+     1.74
+    ]
+   },
+   {
+    "a": "Kitchen arch – teak skirting W",
+    "a_pkg": "v7_kitchen",
+    "b": "v8_wallfix Door Powder Room – Dining lining",
+    "b_pkg": "v8_wallfix",
+    "tri_pairs": 46,
+    "depth_mm": 7.1,
+    "at": [
+     -3.49,
+     3.94,
+     0.05
+    ]
+   },
+   {
+    "a": "v8_skirting Foyer – entrance architrave",
+    "a_pkg": "v8_skirting",
+    "b": "v8_wallfix Door Foyer – outside hinge 1",
+    "b_pkg": "v8_wallfix",
+    "tri_pairs": 70,
+    "depth_mm": 6.7,
+    "at": [
+     3.37,
+     5.4,
+     0.24
+    ]
+   },
+   {
+    "a": "v8_skirting Foyer – entrance architrave",
+    "a_pkg": "v8_skirting",
+    "b": "v8_wallfix Door Foyer – outside hinge 2",
+    "b_pkg": "v8_wallfix",
+    "tri_pairs": 72,
+    "depth_mm": 6.7,
+    "at": [
+     3.37,
+     5.4,
+     1.19
+    ]
+   },
+   {
+    "a": "v8_skirting Foyer – entrance architrave",
+    "a_pkg": "v8_skirting",
+    "b": "v8_wallfix Door Foyer – outside hinge 3",
+    "b_pkg": "v8_wallfix",
+    "tri_pairs": 74,
+    "depth_mm": 6.7,
+    "at": [
+     3.37,
+     5.4,
+     2.14
+    ]
+   },
+   {
+    "a": "v8_walkin_a2 Master Bedroom – teak skirting",
+    "a_pkg": "v8_master_walkin_a2",
+    "b": "v8_wallfix Door Family Lounge – Master Bed lining",
+    "b_pkg": "v8_wallfix",
+    "tri_pairs": 28,
+    "depth_mm": 6.0,
+    "at": [
+     0.54,
+     -5.47,
+     0.05
+    ]
+   },
+   {
+    "a": "v8_walkin_pantry wet uppers.terrazzo",
+    "a_pkg": "v8_walkin_pantry",
+    "b": "Wet Kitchen – v7.bronze",
+    "b_pkg": "v7_kitchen",
+    "tri_pairs": 29,
+    "depth_mm": 6.0,
+    "at": [
+     -4.92,
+     4.81,
+     1.15
+    ]
+   },
+   {
+    "a": "v8_decor Deck mulch anthurium",
+    "a_pkg": "v8_decor",
+    "b": "v8_wallfix M6d structural column 74 x 74 in the terrace 2",
+    "b_pkg": "v8_wallfix",
+    "tri_pairs": 40,
+    "depth_mm": 5.7,
+    "at": [
+     6.03,
+     -5.41,
+     0.0
+    ]
+   },
+   {
+    "a": "v8_decor Deck mulch anthurium",
+    "a_pkg": "v8_decor",
+    "b": "v8_wallfix M6d structural column 74 x 74 in the terrace 3",
+    "b_pkg": "v8_wallfix",
+    "tri_pairs": 36,
+    "depth_mm": 5.7,
+    "at": [
+     6.03,
+     -5.3,
+     0.0
+    ]
+   },
+   {
+    "a": "v8_nursery North backing over door",
+    "a_pkg": "v8_nursery",
+    "b": "v8_wallfix Door Bath 1 – Bed 1 lining",
+    "b_pkg": "v8_wallfix",
+    "tri_pairs": 41,
+    "depth_mm": 5.5,
+    "at": [
+     -7.46,
+     3.06,
+     2.25
+    ]
+   },
+   {
+    "a": "v8_walkin_a2 Door Master Bath – Master Bed hinge 1",
+    "a_pkg": "v8_master_walkin_a2",
+    "b": "v8_wallfix MZ-09 RCC block 240 deep at the bedroom NW (15 1",
+    "b_pkg": "v8_wallfix",
+    "tri_pairs": 64,
+    "depth_mm": 5.5,
+    "at": [
+     -4.81,
+     -5.61,
+     0.24
+    ]
+   },
+   {
+    "a": "v8_walkin_a2 Door Master Bath – Master Bed hinge 2",
+    "a_pkg": "v8_master_walkin_a2",
+    "b": "v8_wallfix MZ-09 RCC block 240 deep at the bedroom NW (15 1",
+    "b_pkg": "v8_wallfix",
+    "tri_pairs": 64,
+    "depth_mm": 5.5,
+    "at": [
+     -4.81,
+     -5.61,
+     1.19
+    ]
+   },
+   {
+    "a": "v8_walkin_a2 Door Master Bath – Master Bed hinge 3",
+    "a_pkg": "v8_master_walkin_a2",
+    "b": "v8_wallfix MZ-09 RCC block 240 deep at the bedroom NW (15 1",
+    "b_pkg": "v8_wallfix",
+    "tri_pairs": 64,
+    "depth_mm": 5.5,
+    "at": [
+     -4.81,
+     -5.61,
+     2.14
+    ]
+   },
+   {
+    "a": "v8_nursery Passage architrave R",
+    "a_pkg": "v8_nursery",
+    "b": "v8_wallfix Door Bed 1 – Passage & Linen leaf",
+    "b_pkg": "v8_wallfix",
+    "tri_pairs": 58,
+    "depth_mm": 5.0,
+    "at": [
+     -3.75,
+     -0.27,
+     1.09
+    ]
+   },
+   {
+    "a": "v8_baths Powder Room – skirting E",
+    "a_pkg": "v8_baths",
+    "b": "v8_wallfix Z4-4 290 hatched block above D2 1",
+    "b_pkg": "v8_wallfix",
+    "tri_pairs": 79,
+    "depth_mm": 4.0,
+    "at": [
+     -3.58,
+     3.98,
+     0.05
+    ]
+   },
+   {
+    "a": "v8_baths Powder Room – skirting E",
+    "a_pkg": "v8_baths",
+    "b": "v8_wallfix Z4-4 290 hatched block above D2 2",
+    "b_pkg": "v8_wallfix",
+    "tri_pairs": 75,
+    "depth_mm": 4.0,
+    "at": [
+     -3.58,
+     4.12,
+     0.05
+    ]
+   },
+   {
+    "a": "v8_nursery carcass B top",
+    "a_pkg": "v8_nursery",
+    "b": "v8_wallfix NW-1 RCC section of the dining/bed1 wall, 250 1",
+    "b_pkg": "v8_wallfix",
+    "tri_pairs": 59,
+    "depth_mm": 4.0,
+    "at": [
+     -3.64,
+     1.36,
+     2.76
+    ]
+   },
+   {
+    "a": "v8_rooms Bedroom 3 paisley build-out",
+    "a_pkg": "v8_rooms",
+    "b": "v8_wallfix M11 RCC pier 300, projects 190 into bed3 1",
+    "b_pkg": "v8_wallfix",
+    "tri_pairs": 54,
+    "depth_mm": 3.5,
+    "at": [
+     6.34,
+     -0.31,
+     2.01
+    ]
+   },
+   {
+    "a": "v8_rooms Bedroom 3 paisley build-out",
+    "a_pkg": "v8_rooms",
+    "b": "v8_wallfix M11 RCC pier 300, projects 190 into bed3 2",
+    "b_pkg": "v8_wallfix",
+    "tri_pairs": 55,
+    "depth_mm": 3.5,
+    "at": [
+     6.34,
+     0.33,
+     2.01
+    ]
+   },
+   {
+    "a": "v8_walkin_a2 Master Bedroom – teak skirting",
+    "a_pkg": "v8_master_walkin_a2",
+    "b": "v8_wallfix Master Bedroom – terracotta arch panel (south wall)",
+    "b_pkg": "v8_wallfix",
+    "tri_pairs": 81,
+    "depth_mm": 3.0,
+    "at": [
+     -0.96,
+     -9.11,
+     0.05
+    ]
+   },
+   {
+    "a": "v8_nursery carcass A",
+    "a_pkg": "v8_nursery",
+    "b": "v8_wallfix NW-1 RCC section of the dining/bed1 wall, 250 1",
+    "b_pkg": "v8_wallfix",
+    "tri_pairs": 61,
+    "depth_mm": 2.5,
+    "at": [
+     -3.64,
+     0.97,
+     1.5
+    ]
+   },
+   {
+    "a": "v8_nursery side panel",
+    "a_pkg": "v8_nursery",
+    "b": "v8_wallfix NW-1 RCC section of the dining/bed1 wall, 250 1",
+    "b_pkg": "v8_wallfix",
+    "tri_pairs": 59,
+    "depth_mm": 2.5,
+    "at": [
+     -3.64,
+     0.57,
+     1.5
+    ]
+   },
+   {
+    "a": "v8_nursery carcass A",
+    "a_pkg": "v8_nursery",
+    "b": "v8_wallfix Door Bed 1 – Passage & Linen leaf",
+    "b_pkg": "v8_wallfix",
+    "tri_pairs": 54,
+    "depth_mm": 2.0,
+    "at": [
+     -3.75,
+     0.58,
+     1.23
+    ]
+   },
+   {
+    "a": "v8_nursery side panel",
+    "a_pkg": "v8_nursery",
+    "b": "v8_wallfix Door Bed 1 – Passage & Linen leaf",
+    "b_pkg": "v8_wallfix",
+    "tri_pairs": 91,
+    "depth_mm": 0.5,
+    "at": [
+     -3.75,
+     0.57,
+     1.23
+    ]
+   },
+   {
+    "a": "v8_linen passage skirting",
+    "a_pkg": "v8_linen",
+    "b": "v8_wallfix Door Passage & Linen – Bed 2 lining",
+    "b_pkg": "v8_wallfix",
+    "tri_pairs": 72,
+    "depth_mm": 0.0,
+    "at": [
+     -4.17,
+     -1.91,
+     0.05
+    ]
+   },
+   {
+    "a": "v8_nursery Herringbone planks",
+    "a_pkg": "v8_nursery",
+    "b": "v8_wallfix NW-1 RCC section of the dining/bed1 wall, 250 1",
+    "b_pkg": "v8_wallfix",
+    "tri_pairs": 83,
+    "depth_mm": 0.0,
+    "at": [
+     -3.64,
+     0.54,
+     0.0
+    ]
+   }
+  ],
+  [
+   {
+    "obj": "v8_nursery Herringbone planks",
+    "pkg": "v8_nursery",
+    "tri_pairs": 222,
+    "depth_mm": 187.7,
+    "at": [
+     -5.72,
+     1.39,
+     0.0
+    ]
+   },
+   {
+    "obj": "v8_nursery Crown moulding",
+    "pkg": "v8_nursery",
+    "tri_pairs": 283,
+    "depth_mm": 124.2,
+    "at": [
+     -5.72,
+     1.38,
+     2.82
+    ]
+   },
+   {
+    "obj": "Kitchen v7 – window sill",
+    "pkg": "v7_main_kitchen",
+    "tri_pairs": 84,
+    "depth_mm": 60.0,
+    "at": [
+     -2.22,
+     7.64,
+     1.09
+    ]
+   },
+   {
+    "obj": "v8_decor Deck drift anthurium 5 a",
+    "pkg": "v8_decor",
+    "tri_pairs": 9,
+    "depth_mm": 53.1,
+    "at": [
+     7.39,
+     -5.31,
+     0.45
+    ]
+   },
+   {
+    "obj": "v8_wallfix Vent West Balcony – Bath 2 louvres",
+    "pkg": "v8_wallfix",
+    "tri_pairs": 308,
+    "depth_mm": 48.7,
+    "at": [
+     -7.97,
+     -1.61,
+     1.7
+    ]
+   },
+   {
+    "obj": "v8_wallfix Door Bed 1 – Passage & Linen lining",
+    "pkg": "v8_wallfix",
+    "tri_pairs": 59,
+    "depth_mm": 40.0,
+    "at": [
+     -4.17,
+     -0.36,
+     1.2
+    ]
+   },
+   {
+    "obj": "v8_wallfix Door Passage & Linen – Bed 2 lining",
+    "pkg": "v8_wallfix",
+    "tri_pairs": 58,
+    "depth_mm": 40.0,
+    "at": [
+     -4.17,
+     -1.96,
+     1.2
+    ]
+   },
+   {
+    "obj": "v8_wallfix Sliding door West Balcony – Bed 2 sill",
+    "pkg": "v8_wallfix",
+    "tri_pairs": 11,
+    "depth_mm": 26.1,
+    "at": [
+     -7.98,
+     -4.0,
+     -0.01
+    ]
+   },
+   {
+    "obj": "Deck & Terrace Garden – Balustrade teak handrail 0",
+    "pkg": "v7_deck",
+    "tri_pairs": 32,
+    "depth_mm": 25.0,
+    "at": [
+     4.88,
+     -6.02,
+     1.08
+    ]
+   },
+   {
+    "obj": "Deck & Terrace Garden – Balustrade post 0.0",
+    "pkg": "v7_deck",
+    "tri_pairs": 43,
+    "depth_mm": 20.0,
+    "at": [
+     1.23,
+     -6.02,
+     0.68
+    ]
+   },
+   {
+    "obj": "v8_decor W. Balcony drift stones 1",
+    "pkg": "v8_decor",
+    "tri_pairs": 130,
+    "depth_mm": 16.6,
+    "at": [
+     -9.37,
+     -6.55,
+     -0.02
+    ]
+   },
+   {
+    "obj": "v8_wallfix Door Bath 1 – Bed 1 handle",
+    "pkg": "v8_wallfix",
+    "tri_pairs": 44,
+    "depth_mm": 16.2,
+    "at": [
+     -7.81,
+     3.81,
+     0.98
+    ]
+   },
+   {
+    "obj": "v8_wallfix Door Bath 2 – Bed 2 handle",
+    "pkg": "v8_wallfix",
+    "tri_pairs": 78,
+    "depth_mm": 15.8,
+    "at": [
+     -7.81,
+     -1.27,
+     0.98
+    ]
+   },
+   {
+    "obj": "v8_wallfix Door Maid's Room – Maid's Bath handle",
+    "pkg": "v8_wallfix",
+    "tri_pairs": 44,
+    "depth_mm": 14.2,
+    "at": [
+     -5.62,
+     7.56,
+     0.98
+    ]
+   },
+   {
+    "obj": "Deck & Terrace Garden – Balustrade rail channel 0",
+    "pkg": "v7_deck",
+    "tri_pairs": 32,
+    "depth_mm": 10.0,
+    "at": [
+     4.88,
+     -6.02,
+     1.05
+    ]
+   },
+   {
+    "obj": "Deck & Terrace Garden – Balustrade shoe 0",
+    "pkg": "v7_deck",
+    "tri_pairs": 58,
+    "depth_mm": 10.0,
+    "at": [
+     4.88,
+     -6.02,
+     0.32
+    ]
+   },
+   {
+    "obj": "v8_baths Master Bathroom – smalti panel 0",
+    "pkg": "v8_baths",
+    "tri_pairs": 84,
+    "depth_mm": 10.0,
+    "at": [
+     -6.44,
+     -5.47,
+     2.08
+    ]
+   },
+   {
+    "obj": "v8_baths Master Bathroom – smalti trim W 0",
+    "pkg": "v8_baths",
+    "tri_pairs": 42,
+    "depth_mm": 10.0,
+    "at": [
+     -7.86,
+     -5.47,
+     2.08
+    ]
+   },
+   {
+    "obj": "Deck & Terrace Garden – Bar counter recess filler",
+    "pkg": "v7_deck",
+    "tri_pairs": 44,
+    "depth_mm": 9.6,
+    "at": [
+     6.28,
+     -0.61,
+     0.52
+    ]
+   },
+   {
+    "obj": "v8_baths Master Bathroom – smalti trim E 0",
+    "pkg": "v8_baths",
+    "tri_pairs": 18,
+    "depth_mm": 9.5,
+    "at": [
+     -5.02,
+     -5.47,
+     2.08
+    ]
+   },
+   {
+    "obj": "v8_wallfix M6d structural column 74 x 74 in the terrace 1",
+    "pkg": "v8_wallfix",
+    "tri_pairs": 26,
+    "depth_mm": 7.5,
+    "at": [
+     5.95,
+     -5.72,
+     1.45
+    ]
+   },
+   {
+    "obj": "v8_decor W. Balcony drift lantana orange 2",
+    "pkg": "v8_decor",
+    "tri_pairs": 29,
+    "depth_mm": 7.1,
+    "at": [
+     -9.35,
+     1.66,
+     0.19
+    ]
+   },
+   {
+    "obj": "v8_decor W. Balcony drift lantana orange 1",
+    "pkg": "v8_decor",
+    "tri_pairs": 17,
+    "depth_mm": 6.7,
+    "at": [
+     -9.2,
+     1.13,
+     0.23
+    ]
+   },
+   {
+    "obj": "v8_decor W. Balcony drift lantana orange 4",
+    "pkg": "v8_decor",
+    "tri_pairs": 34,
+    "depth_mm": 6.6,
+    "at": [
+     -9.31,
+     2.52,
+     0.17
+    ]
+   },
+   {
+    "obj": "v8_wallfix Door Passage & Linen – Bed 2 threshold",
+    "pkg": "v8_wallfix",
+    "tri_pairs": 22,
+    "depth_mm": 5.4,
+    "at": [
+     -4.17,
+     -1.96,
+     -0.01
+    ]
+   },
+   {
+    "obj": "v8_wallfix Door Bed 3 – Bath 3 handle",
+    "pkg": "v8_wallfix",
+    "tri_pairs": 60,
+    "depth_mm": 5.0,
+    "at": [
+     6.09,
+     1.98,
+     0.98
+    ]
+   },
+   {
+    "obj": "v8_decor W. Balcony drift lantana orange 3",
+    "pkg": "v8_decor",
+    "tri_pairs": 7,
+    "depth_mm": 4.6,
+    "at": [
+     -9.25,
+     2.04,
+     0.17
+    ]
+   },
+   {
+    "obj": "v8_wallfix Door Bath 1 – Bed 1 lining",
+    "pkg": "v8_wallfix",
+    "tri_pairs": 59,
+    "depth_mm": 4.5,
+    "at": [
+     -7.46,
+     3.12,
+     1.2
+    ]
+   },
+   {
+    "obj": "v8_wallfix Door Powder Room – Dining lining",
+    "pkg": "v8_wallfix",
+    "tri_pairs": 63,
+    "depth_mm": 4.5,
+    "at": [
+     -3.52,
+     3.57,
+     1.2
+    ]
+   },
+   {
+    "obj": "v8_wallfix Door Living – Bed 3 handle",
+    "pkg": "v8_wallfix",
+    "tri_pairs": 34,
+    "depth_mm": 4.3,
+    "at": [
+     5.41,
+     3.95,
+     0.98
+    ]
+   },
+   {
+    "obj": "v8_wallfix M6/M3z 250 RCC column beside the bed2 door, fam 1",
+    "pkg": "v8_wallfix",
+    "tri_pairs": 26,
+    "depth_mm": 4.0,
+    "at": [
+     -3.64,
+     -2.57,
+     1.45
+    ]
+   }
+  ]
+ ]
+}
