@@ -1,0 +1,2 @@
+[  361.8s]   maids_bathroom: exported room_maids_bathroom.glb 0.41 MB, 13414 tris {'ceiling': 228, 'floor': 110, 'furn': 10490, 'glass': 1792, 'wall': 794}, export 2s, ROOM TOTAL 361s
+[  678.5s]   powder_room: exported room_powder_room.glb 0.74 MB, 31504 tris {'ceiling': 2796, 'floor': 2, 'furn': 19403, 'glass': 2800, 'wall': 6503}, export 2s, ROOM TOTAL 317s
