@@ -424,6 +424,8 @@ def build_opening(plan, w, o, name_suffix='', park=None):
     label = '%s – %s' % tuple(sorted((short(rp), short(rm)), key=lambda s: s == 'outside'))
     hard = lambda r: r is None or r.get('outdoor') or r.get('floor') not in ('oak',)
     nm = PFX + {'door': 'Door ', 'win': 'Window ', 'vent': 'Vent ', 'slide': 'Sliding door ', 'open': 'Threshold '}[typ] + label + name_suffix
+    if typ == 'door' and label in SWING_FLIP and bpy.context.scene.get('v8_walkin_pantry_moved'):
+        LOG['notes'].append(f'skipped {nm}: v8_walkin_pantry already moved and restyled this door (run v8_wallfix BEFORE v7/v8 kitchen modules)'); return None
     if typ == 'door':
         piece = doors.make_door(nm, L, T, hinge=a_end if o.get('hinge') == 'a' else -a_end, swing=-(o.get('swing') or 1) * (-1 if label in SWING_FLIP else 1), entry=bool(o.get('entry')),
                                 head=o.get('head') or 2.1, threshold='stone' if hard(rp) or hard(rm) else 'wood')
