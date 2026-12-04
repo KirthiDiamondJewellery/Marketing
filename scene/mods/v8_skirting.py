@@ -781,6 +781,19 @@ def _architrave_material(src):
                         src_sock = a.links[0].from_socket
                         for l2 in list(out.links): nt.links.new(src_sock, l2.to_socket)
                 nt.links.remove(ln)
+    if src.name == 'Door teak antique':
+        # coordinator r6: move to the shared old-teak albedo (~#7a4e2c). Measured (emission-albedo pass, lit half of the
+        # architrave face) #4f2f1d -> linear gain (2.49, 2.68, 2.05) on the base colour.
+        p = next((x for x in nt.nodes if x.type == 'BSDF_PRINCIPLED'), None)
+        bc = p.inputs['Base Color'] if p is not None else None
+        if bc is not None:
+            g = nt.nodes.new('ShaderNodeVectorMath'); g.operation = 'MULTIPLY'; g.name = g.label = 'v8 old-teak gain'
+            g.inputs[1].default_value = (2.49, 2.68, 2.05)
+            if bc.links:
+                nt.links.new(bc.links[0].from_socket, g.inputs[0])
+            else:
+                g.inputs[0].default_value = tuple(bc.default_value[:3])
+            nt.links.new(g.outputs['Vector'], bc)
     return m
 
 
