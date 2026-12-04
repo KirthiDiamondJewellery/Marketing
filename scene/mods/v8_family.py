@@ -100,12 +100,12 @@ def m_velvet():
     L = nt.links.new; ob = decor._uvw(nt)
     crush = _noise(nt, ob, 6.0, 4.0, 0.62, 0.9, stretch=(1.0, 3.0, 1.0)); pile = _noise(nt, ob, 40.0, 3.0, 0.6, 0.5, stretch=(1.0, 6.0, 1.0)); fine = _noise(nt, ob, 220.0, 2.0)
     face = _N(nt, 'LayerWeight'); face.inputs['Blend'].default_value = 0.40
-    base = _ramp(nt, crush, [(0.25, col('#17583c')), (0.55, col('#1d5e41')), (0.85, col('#236848'))])
-    base = _mixc(nt, _math(nt, 'MULTIPLY', pile, 0.25), base, col('#104a35'))
-    c = _mixc(nt, _math(nt, 'MULTIPLY', face.outputs['Facing'], 0.15), base, col('#175f47'))
+    base = _ramp(nt, crush, [(0.25, col('#1c573e')), (0.55, col('#225d44')), (0.85, col('#2a684c'))])     # 5-8 % red in the pile: dusty, not electric
+    base = _mixc(nt, _math(nt, 'MULTIPLY', pile, 0.25), base, col('#174a37'))
+    c = _mixc(nt, _math(nt, 'MULTIPLY', face.outputs['Facing'], 0.15), base, col('#1f5f48'))
     L(c, p.inputs['Base Color'])
     L(_math(nt, 'MULTIPLY_ADD', pile, 0.10, 0.66, clamp=True), p.inputs['Roughness']); p.inputs['Specular IOR Level'].default_value = 0.05
-    p.inputs['Sheen Weight'].default_value = 0.2; p.inputs['Sheen Roughness'].default_value = 0.55; p.inputs['Sheen Tint'].default_value = (*col('#3a7a5a'), 1)
+    p.inputs['Sheen Weight'].default_value = 0.3; p.inputs['Sheen Roughness'].default_value = 0.6; p.inputs['Sheen Tint'].default_value = (*col('#4a7a62'), 1)
     L(_bump(nt, fine, 0.05, 0.0004, _bump(nt, pile, 0.06, 0.0012)), p.inputs['Normal']); return m
 def m_teak(along='X', pale=False):
     """old teak #6b4423-#8a5a30 satin: per-plank grain offset (Object-Info random), grime in recesses (AO), worn lighter arrises (Bevel normal).
@@ -119,23 +119,30 @@ def m_teak(along='X', pale=False):
     g1 = _noise(nt, ob, 1.3, 5.0, 0.62, 1.6, stretch=st); g2 = _noise(nt, ob, 10.0, 3.0, 0.5, 0.0, stretch=st)
     rays = _noise(nt, ob, 22.0, 2.0, 0.5, 0.0, stretch=tuple(v * 0.25 for v in st)); mot = _noise(nt, ob, 3.0, 3.0, 0.6, 0.0)
     if pale: k = [(0.22, col('#6e5a44')), (0.50, col('#7d6345')), (0.80, col('#94795c'))]; dark = '#4f3f2e'; edge = '#b8ad9c'
-    else: k = [(0.22, col('#6b4a28')), (0.50, col('#7a542c')), (0.80, col('#8a6032'))]; dark = '#4e3418'; edge = '#a07a50'     # true colour (renders are graded at 3500 K WB)
+    else: k = [(0.22, col('#6b4428')), (0.50, col('#7a5230')), (0.80, col('#8a5a30'))]; dark = '#5a3a20'; edge = '#a07a50'     # true colour (renders are graded at 3500 K WB)
     c = _ramp(nt, g1, k)
     c = _mixc(nt, _math(nt, 'MULTIPLY', g2, 0.32), c, col(dark))
     c = _mixc(nt, _math(nt, 'MULTIPLY', _math(nt, 'SMOOTHSTEP', 0.62, 0.8, rays), 0.25), c, col(edge))
-    c = _mixc(nt, 1.0, c, _ramp(nt, oi.outputs['Random'], [(0.0, (0.88, 0.88, 0.88)), (1.0, (1.10, 1.07, 1.03))]), 'MULTIPLY')
+    c = _mixc(nt, 1.0, c, _ramp(nt, oi.outputs['Random'], [(0.0, (0.92, 0.92, 0.92)), (1.0, (1.08, 1.06, 1.03))]), 'MULTIPLY')
+    # +-8 % value per board / drawer front within one object: white noise of the snapped object position (board-sized cells)
+    tco = _N(nt, 'TexCoord'); sn = _N(nt, 'VectorMath', _operation='SNAP'); L(tco.outputs['Object'], sn.inputs[0]); sn.inputs[1].default_value = (0.21, 0.13, 0.12)
+    wn = _N(nt, 'TexWhiteNoise'); wn.noise_dimensions = '3D'; L(sn.outputs['Vector'], wn.inputs['Vector'])
+    c = _mixc(nt, 1.0, c, _ramp(nt, wn.outputs['Value'], [(0.0, (0.92, 0.92, 0.92)), (1.0, (1.08, 1.07, 1.05))]), 'MULTIPLY')
     c = _mixc(nt, _math(nt, 'MULTIPLY', mot, 0.15), c, col(edge))
     # worn arrises: where the bevelled shading normal departs from the true normal
-    bv = _N(nt, 'Bevel'); bv.inputs['Radius'].default_value = 0.004; bv.samples = 6
+    bv = _N(nt, 'Bevel'); bv.inputs['Radius'].default_value = 0.005; bv.samples = 6
     geo = _N(nt, 'NewGeometry'); dp = _N(nt, 'VectorMath', _operation='DOT_PRODUCT'); L(bv.outputs['Normal'], dp.inputs[0]); L(geo.outputs['Normal'], dp.inputs[1])
-    wear = _math(nt, 'SMOOTHSTEP', 0.008, 0.05, _math(nt, 'SUBTRACT', 1.0, dp.outputs['Value']))
-    c = _mixc(nt, _math(nt, 'MULTIPLY', wear, _math(nt, 'MULTIPLY_ADD', mot, 0.5, 0.35)), c, col(edge))
-    ao = _N(nt, 'AmbientOcclusion'); ao.inputs['Distance'].default_value = 0.012; ao.only_local = True; ao.samples = 12
+    wear = _math(nt, 'SMOOTHSTEP', 0.005, 0.035, _math(nt, 'SUBTRACT', 1.0, dp.outputs['Value']))
+    c = _mixc(nt, _math(nt, 'MULTIPLY', wear, _math(nt, 'MULTIPLY_ADD', mot, 0.35, 0.65), clamp=True), c, col(edge))
+    ao = _N(nt, 'AmbientOcclusion'); ao.inputs['Distance'].default_value = 0.013; ao.only_local = True; ao.samples = 12
     grime = _math(nt, 'SUBTRACT', 1.0, ao.outputs['AO'])
     if pale:      # old paint lodged in the carving
         paint = _mixc(nt, _math(nt, 'SMOOTHSTEP', 0.45, 0.55, _noise(nt, ob, 4.0, 2.0)), col('#4f6680'), col('#8e4a36'))
-        c = _mixc(nt, _math(nt, 'MULTIPLY', _math(nt, 'SMOOTHSTEP', 0.05, 0.3, grime), _math(nt, 'SMOOTHSTEP', 0.35, 0.55, _noise(nt, ob, 9.0, 3.0))), c, paint)
-    c = _mixc(nt, _math(nt, 'MULTIPLY', _math(nt, 'SMOOTHSTEP', 0.03, 0.45, grime), 0.95), c, col('#140a04'))
+        # ~20 % coverage: flaking patches, strongest in the recesses and panel corners
+        patch = _math(nt, 'SMOOTHSTEP', 0.53, 0.60, _noise(nt, ob, 6.0, 4.0, 0.6, 0.6))
+        c = _mixc(nt, _math(nt, 'MULTIPLY', _math(nt, 'MAXIMUM', patch, _math(nt, 'MULTIPLY', _math(nt, 'SMOOTHSTEP', 0.02, 0.2, grime), _math(nt, 'SMOOTHSTEP', 0.35, 0.5, _noise(nt, ob, 9.0, 3.0)))), 0.75), c, paint)
+    # grime: 35-40 % darker where AO finds the petals, frieze, apron and recesses (no black mix)
+    c = _mixc(nt, 1.0, c, _ramp(nt, _math(nt, 'SMOOTHSTEP', 0.06, 0.5, grime), [(0.0, (1.0, 1.0, 1.0)), (1.0, (0.60, 0.58, 0.56))]), 'MULTIPLY')
     L(c, p.inputs['Base Color'])
     L(_math(nt, 'MULTIPLY_ADD', _math(nt, 'ADD', g1, _math(nt, 'MULTIPLY', grime, 0.8)), 0.16, 0.48 if pale else 0.40, clamp=True), p.inputs['Roughness'])
     p.inputs['Coat Weight'].default_value = 0.0 if pale else 0.12; p.inputs['Coat Roughness'].default_value = 0.35
@@ -178,7 +185,7 @@ def rosette(b, center, R, m, lobes=8, depth=0.010, M0=None):
     n = 24 * lobes
     ring = [(math.cos(TAU * j / n) * (0.70 + 0.30 * abs(math.cos(lobes * math.pi * j / n)) ** 0.45), math.sin(TAU * j / n) * (0.70 + 0.30 * abs(math.cos(lobes * math.pi * j / n)) ** 0.45)) for j in range(n)]
     d = depth
-    prof = [(0, 0), (R, 0), (R, d * 0.55), (R * 0.93, d * 0.85), (R * 0.70, d * 0.95), (R * 0.52, d * 0.75), (R * 0.47, d * 0.45), (R * 0.42, d * 0.45),
+    prof = [(0, 0), (R * 0.86, 0), (R * 0.88, d * 0.25), (R, d * 0.55), (R * 0.93, d * 0.85), (R * 0.70, d * 0.95), (R * 0.52, d * 0.75), (R * 0.47, d * 0.45), (R * 0.42, d * 0.45),
             (R * 0.38, d * 0.95), (R * 0.26, d * 1.15), (R * 0.12, d * 1.25), (0, d * 1.28)]
     b.lathe(prof, m, ring=ring, M=(M0 or Matrix()) @ _T(*center) @ _RXm)
 def drop(b, top, H, R, m, seg=16):
@@ -187,6 +194,69 @@ def drop(b, top, H, R, m, seg=16):
     b.lathe([(r * R, -z * H) for r, z in k][::-1], m, seg=seg, M=_T(*top))
 
 # ================================================================================================ 1. sofa
+def _rebuild_back(o, log):
+    """replace the row of separate back tubes with ONE continuous upholstered back in the same envelope: a single rolled top edge,
+    shallow 15-20 mm channel dips on the seat side with a slight irregular slump, a flat tailored rear and a welt along the rear top edge"""
+    import random as _r
+    rng = _r.Random(1261)
+    mw = o.matrix_world; mi = mw.inverted(); W = [mw @ v.co for v in o.data.vertices]
+    if len(W) < 8: return
+    x0, x1 = min(p.x for p in W), max(p.x for p in W); yf, yr = min(p.y for p in W), max(p.y for p in W); zb, zt = min(p.z for p in W), max(p.z for p in W)
+    if yr - yf < 0.10 or zt - zb < 0.25: log('  sofa back: unexpected envelope, left as is'); return
+    Rr = min(0.085, (yr - yf) * 0.42); C = (yf + Rr, zt - Rr)
+    prof = []                                              # closed (y, z, channel weight) loop: rear bottom -> rear -> top -> roll -> front -> bottom
+    prof.append((yr, zb, 0.0)); prof.append((yr, zt - 0.10, 0.0))
+    rc = 0.03
+    for k in range(7):                                     # rounded rear top corner (the welt sits on it)
+        a = math.radians(90.0 * k / 6); prof.append((yr - rc + rc * math.cos(a), zt - rc + rc * math.sin(a) - 0.004, 0.0))
+    for k in range(1, 22):                                 # rolled top: from the crown over to the front and under (-65 deg)
+        a = math.radians(90.0 + 155.0 * k / 21); w = 0.3 * max(0.0, -math.cos(a))
+        prof.append((C[0] + Rr * math.cos(a), C[1] + Rr * math.sin(a), w))
+    yu = prof[-1][0]; zu = prof[-1][1]
+    prof.append((yf + 0.022, zu - 0.025, 0.8))
+    n_f = 12
+    for k in range(1, n_f + 1):                            # front (seat side) face, slight recline, channels
+        t = k / n_f; prof.append((yf + 0.022 - 0.014 * t, zu - 0.025 - (zu - 0.025 - zb) * t, 1.0 if t < 0.92 else 0.3))
+    prof.append((yf + 0.03, zb, 0.0))
+    nx = max(60, int((x1 - x0) / 0.008)); nch = max(3, round((x1 - x0) / 0.25)); pitch = (x1 - x0) / nch
+    bm = bmesh.new(); rows = []
+    ph = [rng.uniform(0, 6.28) for _ in range(3)]
+    for i in range(nx + 1):
+        x = x0 + (x1 - x0) * i / nx; u = (x - x0) / pitch
+        dip = max(0.0, math.cos(math.pi * u)) ** 10 + max(0.0, -math.cos(math.pi * u)) ** 10 if 0.02 < x - x0 < (x1 - x0) - 0.02 else 0.0
+        dip = 1.0 - (1.0 - (abs(math.cos(math.pi * u)) ** 12))      # narrow seam dips at the channel joins
+        slump = 0.006 * math.sin(2 * math.pi * u + ph[0]) * math.sin(math.pi * (x - x0) / (x1 - x0)) + 0.003 * math.sin(7.3 * x + ph[1])
+        belly = 0.010 * (math.sin(math.pi * (u % 1.0)) ** 2)            # each channel pillows a little toward the seat
+        row = []
+        for (y, z, w) in prof:
+            dy = 0.0; dz = 0.0
+            if w > 0:
+                dy = w * (0.018 * dip - belly)
+                if z > zt - 0.2: dz = -abs(slump) * w
+            if z > zt - 0.06: dz += -0.004 * dip
+            row.append(bm.verts.new(mi @ Vector((x, y + dy, z + dz))))
+        rows.append(row)
+    n = len(prof)
+    for i in range(nx):
+        a, b = rows[i], rows[i + 1]
+        for j in range(n): k = (j + 1) % n; bm.faces.new((a[j], a[k], b[k], b[j]))
+    caps = [bm.faces.new(rows[0][::-1]), bm.faces.new(rows[-1])]
+    bmesh.ops.triangulate(bm, faces=caps, quad_method='BEAUTY', ngon_method='EAR_CLIP')
+    # welt: a 7 mm piped seam along the rear top edge
+    wy, wz = yr - rc + rc * math.cos(math.radians(45)), zt - rc + rc * math.sin(math.radians(45)) - 0.004; wr = 0.0035; seg = 8; wrows = []
+    for i in range(nx + 1):
+        x = x0 + (x1 - x0) * i / nx
+        wrows.append([bm.verts.new(mi @ Vector((x, wy + 0.001 + wr * math.cos(TAU * j / seg) * 0.707 + wr * math.sin(TAU * j / seg) * 0.707,
+                                              wz + 0.001 + wr * math.cos(TAU * j / seg) * 0.707 - wr * math.sin(TAU * j / seg) * 0.707))) for j in range(seg)])
+    for i in range(nx):
+        a, b = wrows[i], wrows[i + 1]
+        for j in range(seg): k = (j + 1) % seg; bm.faces.new((a[j], a[k], b[k], b[j]))
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces[:])
+    me = o.data; bm.to_mesh(me); bm.free()
+    for pl in me.polygons: pl.use_smooth = True; pl.material_index = 0
+    for mo in list(o.modifiers): o.modifiers.remove(mo)
+    me.update(); log('  sofa back rebuilt: one rolled top, %d channels with 18 mm seam dips, flat tailored rear, welt' % nch)
+
 def _soften_sofa(parts, log):
     """seat cushions get a 18 mm crown, a sagging front edge and shallow compression creases; the back loses its knife-sharp edges"""
     import random as _r
@@ -199,15 +269,8 @@ def _soften_sofa(parts, log):
                 a = me.attributes.get(nm)
                 if a: me.attributes.remove(a)
             for pl in me.polygons: pl.use_smooth = True
-        if '_back' in o.name:      # channels: from fat tubes (~60 mm bulge) to shallow 20-25 mm dips under one rolled top
-            mw = o.matrix_world; mi = mw.inverted(); W = [mw @ v.co for v in me.vertices]
-            ylo = min(p.y for p in W); ztop = max(p.z for p in W); yref = ylo + 0.06
-            for v, p in zip(me.vertices, W):
-                q = p.copy()
-                if q.y < yref: q.y = yref - (yref - q.y) * 0.38
-                if q.z > ztop - 0.06: q.z = ztop - 0.06 + (q.z - (ztop - 0.06)) * 0.75
-                v.co = mi @ q
-            me.update(); continue
+        if '_back' in o.name:
+            _rebuild_back(o, log); continue
         if '_upholstery' not in o.name: continue
         bm = bmesh.new(); bm.from_mesh(me); bm.verts.ensure_lookup_table(); seen = set()
         for v0 in bm.verts:
@@ -409,7 +472,7 @@ def lamp(name, H, R=None):
         b.lathe([(0, -0.010), (0.008, -0.006), (0.010, 0.0), (0.006, 0.004), (0, 0.005)], br, seg=10, M=_T(ca * rr, sa * rr, zr))
         wick_top = (ca * (rr + 0.006), sa * (rr + 0.006), zr + 0.010)
         f.tube([(ca * (rr - 0.004), sa * (rr - 0.004), zr + 0.002), wick_top], 0.0018, decor._m_plain('Decor cotton wick', '#e9e1cf', 0.9), seg=6)
-        bulbs.append(decor._flame(f, wick_top, h=0.029))
+        bulbs.append(decor._flame(f, wick_top, h=0.038))
     fo = f.obj(name + ' flames', angle=60)
     for i, sl in enumerate(fo.material_slots):
         if sl.material and sl.material.name == 'Decor flame': fo.material_slots[i].material = m_oil_flame()
@@ -421,10 +484,10 @@ def m_oil_flame():
     if m: return m
     m = bpy.data.materials.new(PFX + 'oil flame'); m.use_nodes = True; nt = m.node_tree; nt.nodes.remove(P(m)); out = next(n for n in nt.nodes if n.type == 'OUTPUT_MATERIAL')
     v = decor._sep(nt, decor._uvw(nt, 'UV'), 'Y')
-    c = _ramp(nt, v, [(0.0, (0.15, 0.20, 0.9)), (0.08, (1.0, 0.33, 0.045)), (0.35, (1.0, 0.43, 0.10)), (0.7, (1.0, 0.20, 0.03)), (1.0, (0.9, 0.12, 0.02))])
+    c = _ramp(nt, v, [(0.0, (0.15, 0.20, 0.9)), (0.08, (1.0, 0.43, 0.10)), (0.35, col('#ffb060')), (0.7, col('#ff7a30')), (1.0, (0.9, 0.12, 0.02))])
     lp = _N(nt, 'LightPath'); k = _math(nt, 'MAXIMUM', lp.outputs['Is Camera Ray'], _math(nt, 'MULTIPLY', lp.outputs['Is Glossy Ray'], 0.3))
     body = _ramp(nt, v, [(0.0, 0.3), (0.2, 1.0), (0.65, 0.8), (1.0, 0.25)]); e = _N(nt, 'Emission'); nt.links.new(c, e.inputs['Color'])
-    nt.links.new(_math(nt, 'MULTIPLY', _math(nt, 'MULTIPLY', k, body), 1.6), e.inputs['Strength']); nt.links.new(e.outputs[0], out.inputs['Surface'])
+    nt.links.new(_math(nt, 'MULTIPLY', _math(nt, 'MULTIPLY', k, body), 0.9), e.inputs['Strength']); nt.links.new(e.outputs[0], out.inputs['Surface'])
     try: m.cycles.emission_sampling = 'NONE'
     except Exception: pass
     return m
@@ -533,16 +596,16 @@ def snake_plant(name, R=0.15, Hp=0.28):
         c = _mixc(nt, _math(nt, 'MULTIPLY', _math(nt, 'SMOOTHSTEP', 0.2, 0.9, bands), 0.55), col('#2c4a2c'), col('#6f8a55'))
         c = _mixc(nt, 1.0, c, _ramp(nt, geo.outputs['Random Per Island'], [(0.0, (0.85, 0.85, 0.85)), (1.0, (1.1, 1.08, 1.0))]), 'MULTIPLY')
         edge = _math(nt, 'SMOOTHSTEP', 0.40, 0.48, _math(nt, 'ABSOLUTE', _math(nt, 'SUBTRACT', u, 0.5)))
-        c = _mixc(nt, edge, c, col('#b9a64a')); L(c, p.inputs['Base Color'])
-        p.inputs['Roughness'].default_value = 0.6; p.inputs['Specular IOR Level'].default_value = 0.35
+        c = _mixc(nt, _math(nt, 'MULTIPLY', edge, 0.7), c, col('#9c9446')); L(c, p.inputs['Base Color'])
+        p.inputs['Roughness'].default_value = 0.55; p.inputs['Specular IOR Level'].default_value = 0.25; p.inputs['Coat Weight'].default_value = 0.0
     b = _B()
-    for i in range(8):
-        a_ = TAU * i / 8 + rng.uniform(-0.3, 0.3); r_ = sr * rng.uniform(0.15, 0.7)
+    for i in range(9):
+        a_ = TAU * i / 9 + rng.uniform(-0.3, 0.3); r_ = sr * rng.uniform(0.15, 0.7)
         base = (r_ * math.cos(a_), r_ * math.sin(a_), sz - 0.01)
         lean = rng.uniform(0.02, 0.16) * (1.0 if i % 3 else 1.6)
         ax = Vector((math.cos(a_) * lean, math.sin(a_) * lean, 1.0)).normalized()
         nrm = Vector((math.cos(a_ + rng.uniform(-1.2, 1.2)), math.sin(a_ + rng.uniform(-1.2, 1.2)), 0.0))
-        b.leaf(base, ax, nrm, rng.uniform(0.36, 0.66), rng.uniform(0.045, 0.07), m, shape=decor._LANCE, fold=0.18, bend=rng.uniform(0.01, 0.05))
+        b.leaf(base, ax, nrm, rng.uniform(0.28, 0.72), rng.uniform(0.035, 0.08), m, shape=decor._LANCE, fold=rng.uniform(0.10, 0.28), bend=rng.uniform(0.0, 0.09))
     blades = b.obj(name + ' blades', angle=60)
     for o in _family(pl):
         if o.type == 'MESH':
@@ -599,8 +662,8 @@ def m_stripe_throw():
     if nt is None: return m
     L = nt.links.new; uv = decor._uvw(nt, 'UV'); u = decor._sep(nt, uv, 'X'); v = decor._sep(nt, uv, 'Y')
     f = _math(nt, 'FRACT', _math(nt, 'DIVIDE', v, 0.24))
-    st = [(0.0, '#e8dcc2'), (0.10, '#c98f26'), (0.225, '#e8dcc2'), (0.26, '#b51f5c'), (0.32, '#e8dcc2'), (0.36, '#a0482a'), (0.455, '#e8dcc2'),
-          (0.56, '#1c6a55'), (0.61, '#e8dcc2'), (0.70, '#c98f26'), (0.75, '#e8dcc2'), (0.80, '#b51f5c'), (0.86, '#e8dcc2')]
+    st = [(0.0, '#e8dcc2'), (0.05, '#a0482a'), (0.29, '#e8dcc2'), (0.34, '#c98f26'), (0.57, '#e8dcc2'), (0.62, '#b51f5c'), (0.85, '#e8dcc2'),
+          (0.89, '#1c6a55'), (0.93, '#e8dcc2')]     # wide rust / mustard / rani-pink bands on cream, one emerald line
     r = _N(nt, 'ValToRGB'); r.color_ramp.interpolation = 'CONSTANT'; el = r.color_ramp.elements
     el[0].position = st[0][0]; el[0].color = (*col(st[0][1]), 1); el[1].position = st[1][0]; el[1].color = (*col(st[1][1]), 1)
     for pos, c_ in st[2:]: e = el.new(pos); e.color = (*col(c_), 1)
@@ -759,7 +822,7 @@ def swaps(log):
     p = _find(RP + 'Plant #137')
     if p:
         _delete(_family(p)[::-1])
-        sp = snake_plant(PFX + 'Snake plant'); sp.location = (-3.11, -5.03, 0.0); _created(sp); [REPORT['created'].append(o.name) for o in _family(sp)[1:]]
+        sp = snake_plant(PFX + 'Snake plant'); sp.location = (-2.96, -4.88, 0.0)     # 150 mm out of the brick/plaster corner: the skirting mitre shows; _created(sp); [REPORT['created'].append(o.name) for o in _family(sp)[1:]]
     tl = _find(RP + 'Table lamp #128')
     if tl:
         loc = tl.matrix_world.translation.copy(); _delete(_family(tl)[::-1])
@@ -993,11 +1056,11 @@ def m_rug_abrash(Wc, Lc):
     d = _math(nt, 'MINIMUM', _math(nt, 'MINIMUM', u, _math(nt, 'SUBTRACT', Wc, u)), _math(nt, 'MINIMUM', v, _math(nt, 'SUBTRACT', Lc, v)))
     vv = _N(nt, 'CombineXYZ'); L(_math(nt, 'MULTIPLY', v, 1.0), vv.inputs[0]); L(_math(nt, 'MULTIPLY', u, 0.08), vv.inputs[1])
     ab = _noise(nt, vv.outputs[0], 3.5, 3.0, 0.55, 0.3)          # abrash: bands across the rug as each dye lot ran out
-    field = _ramp(nt, ab, [(0.30, col('#1a2448')), (0.55, col('#1f2a4f')), (0.75, col('#283563'))])
+    field = _ramp(nt, ab, [(0.25, col('#2a3866')), (0.55, col('#2f3f70')), (0.80, col('#34467a'))])     # readable indigo, +-8 % abrash
     soft_ = 0.004
     def band(a_, b_): return _math(nt, 'MULTIPLY', _math(nt, 'SMOOTHSTEP', a_ - soft_, a_ + soft_, d), _math(nt, 'SUBTRACT', 1.0, _math(nt, 'SMOOTHSTEP', b_ - soft_, b_ + soft_, d)))
     c = _mixc(nt, band(0.0, 0.035), field, col('#1c2a5e'))
-    c = _mixc(nt, band(0.035, 0.125), c, _ramp(nt, ab, [(0.3, col('#93412a')), (0.7, col('#a64c2d'))]))
+    c = _mixc(nt, band(0.035, 0.125), c, _ramp(nt, ab, [(0.3, col('#9a4528')), (0.7, col('#a64c2d'))]))
     c = _mixc(nt, band(0.165, 0.172), c, col('#93412a'))
     # sparse small motifs: a stepped diamond every 0.55 m in the field, alternating mustard / emerald
     gx = _math(nt, 'SUBTRACT', _math(nt, 'FRACT', _math(nt, 'DIVIDE', _math(nt, 'SUBTRACT', u, Wc / 2 - 0.275), 0.55)), 0.5)
@@ -1008,10 +1071,10 @@ def m_rug_abrash(Wc, Lc):
     cell = _math(nt, 'FLOOR', _math(nt, 'DIVIDE', _math(nt, 'ADD', u, v), 0.55))
     alt = _math(nt, 'SUBTRACT', cell, _math(nt, 'MULTIPLY', _math(nt, 'FLOOR', _math(nt, 'DIVIDE', cell, 2.0)), 2.0))
     mc = _mixc(nt, alt, col('#c09030'), col('#1c6a55'))
-    c = _mixc(nt, _math(nt, 'MULTIPLY', _noise(nt, ob, 160.0, 2.0), 0.18), c, col('#1a2032'))     # tip shading of the pile
+    c = _mixc(nt, _math(nt, 'MULTIPLY', _noise(nt, ob, 160.0, 2.0), 0.10), c, col('#222a48'))     # tip shading of the pile
     L(c, p.inputs['Base Color'])
     p.inputs['Roughness'].default_value = 0.95; p.inputs['Specular IOR Level'].default_value = 0.15
-    p.inputs['Sheen Weight'].default_value = 0.12; p.inputs['Sheen Roughness'].default_value = 0.7
+    p.inputs['Sheen Weight'].default_value = 0.35; p.inputs['Sheen Roughness'].default_value = 0.45; p.inputs['Sheen Tint'].default_value = (*col('#6a78a8'), 1)     # wool pile lifts at grazing angles
     fib = _noise(nt, ob, 900.0, 2.0, 0.6, 0.6); knots = _math(nt, 'MULTIPLY', _math(nt, 'SINE', _math(nt, 'MULTIPLY', u, 2 * math.pi / 0.004)), _math(nt, 'SINE', _math(nt, 'MULTIPLY', v, 2 * math.pi / 0.004)))
     L(_bump(nt, fib, 0.9, 0.0015, _bump(nt, knots, 0.3, 0.0008, _bump(nt, _noise(nt, ob, 30.0, 3.0), 0.25, 0.002))), p.inputs['Normal'])
     return m
