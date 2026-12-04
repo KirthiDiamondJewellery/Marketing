@@ -99,18 +99,6 @@
  },
  "dimmed": [
   {
-   "name": "Living – gallery spot 0 lamp",
-   "energy_from": 160.0,
-   "energy_to": 80.0,
-   "why": "washes the brick right behind the lantern; dimmed so the lantern owns the corner (review r2)"
-  },
-  {
-   "name": "Living – gallery spot 1 lamp",
-   "energy_from": 160.0,
-   "energy_to": 80.0,
-   "why": "washes the brick right behind the lantern; dimmed so the lantern owns the corner (review r2)"
-  },
-  {
    "name": "Living – Light",
    "energy_from": 70.0,
    "energy_to": 28.0,
@@ -157,21 +145,21 @@
    "top_z": 2.51,
    "tip_z": 1.766
   },
-  "lowest_point_z": 1.424,
+  "lowest_point_z": 1.402,
   "highest_point_z": 2.618,
   "overall_bbox": [
    [
     3.679,
     0.435,
-    1.424
+    1.402
    ],
    [
-    4.198,
+    4.346,
     1.261,
     2.618
    ]
   ],
-  "branch_extent_tip_to_root_m": 1.195,
+  "branch_extent_tip_to_root_m": 1.216,
   "branch_path_length_main_limb_m": 1.71,
   "branch_path_length_with_long_root_m": 2.11,
   "cord_visible_length_m": 0.197,
@@ -262,7 +250,7 @@
    },
    {
     "what": "walls (incl. the brick face)",
-    "min_m": 0.269,
+    "min_m": 0.122,
     "nearest": "Walls"
    },
    {
@@ -272,7 +260,7 @@
    },
    {
     "what": "sofa",
-    "min_m": 0.528,
+    "min_m": 0.555,
     "nearest": "v8_living Sofa_cushion0"
    },
    {
@@ -287,12 +275,12 @@
    }
   ],
   "plan_clearances": {
-   "to_brick_wall_x4.467_m": 0.269,
+   "to_brick_wall_x4.467_m": 0.121,
    "shade_to_brick_m": 0.269,
-   "branch_or_roots_to_brick_m": 0.289,
+   "branch_or_roots_to_brick_m": 0.121,
    "to Bedroom 1 – Ceiling pendant": 9.091,
    "to Bedroom 2 – Ceiling pendant": 9.554,
-   "to Bedroom 3 – Ceiling pendant": 3.61,
+   "to Bedroom 3 – Ceiling pendant": 3.462,
    "to Dining – Pendant lamp #38": 4.795,
    "to Dining – Pendant lamp #39": 4.764,
    "to Dining – Pendant lamp #40": 4.764,
@@ -301,7 +289,7 @@
    "to Kitchen – globe pendant": 6.096,
    "to Kitchen – globe pendant.001": 5.351,
    "to Living – Ceiling pendant": 0.803,
-   "to Living – gallery fancy_picture_frame_02": 0.256,
+   "to Living – gallery fancy_picture_frame_02": 0.157,
    "to Master Bedroom – Ceiling fan": 8.546,
    "to Master Walk-in – cane pendant": 10.16,
    "to Powder Room – glass pendant 0": 8.9,
@@ -315,10 +303,10 @@
    [
     3.679,
     0.435,
-    1.424
+    1.402
    ],
    [
-    4.198,
+    4.346,
     1.261,
     2.707
    ]

@@ -17,7 +17,7 @@ Plan px → m: x = (px − 1051)/100, y = −(py − 1057)/100.
 | Corner | SE corner of the living room: the south end of O's 2.2 m cream sofa (it now ends at y 0.712), in front of the exposed-brick east wall (brick face x 4.467) |
 | Hang point | **x 3.940, y 0.800** (plan px 1445, 977) |
 | Below it | The sofa's south arm and first seat (0.53 m clear). This is furniture, not a walkway. |
-| To the brick | **Paper 0.27 m off the brick** (rule ≥ 0.25). The roots hang toward it and end 0.29 m off it. |
+| To the brick | **Paper 0.27 m off the brick** (rule ≥ 0.25). The roots drape toward it and end **0.12 m** off it. |
 
 ## Support: hung from the beam ceiling
 
@@ -40,7 +40,7 @@ The beam ceiling runs E–W rafters (0.10 × 0.14) at about 0.656 m c/c. The han
 | Cord: two-ply twisted cream (#e8dcc4) cotton, about 6.5 mm | 0.20 m visible |
 | Shade top (cane collar) | 2.510 |
 | **Shade tip (lantern bottom)** | **1.766**, over the sofa end (target 1.6–1.9 over furniture) |
-| Lowest root tip | **1.424** (≥ 1.35) |
+| Lowest root tip | **1.402** (≥ 1.35) |
 | Highest point (upper branch) | 2.618; **0.159 m** below the nearest timber (rafter 10; the east wall plate is further away) |
 | Light (point, inside) | 2.244 |
 
@@ -52,11 +52,10 @@ The beam ceiling runs E–W rafters (0.10 × 0.14) at about 0.656 m c/c. The han
 
 - **Face:** the branch's photo face looks to **azimuth 200°** (west-south-west, into the room and toward the hero camera).
 - **Upper limb:** it now rises only about 6 cm over the shade top, so it reads as a hook, not a stick pointing at the ceiling. It ends in a **split, knobbly tip** (two short diverging stubs), with extra knots along the upper arm.
-- **Roots:** they now **hang under gravity**.
-  - **Root A:** 0.30 m, 28° below horizontal.
-  - **Root B:** 0.42 m, 35° below horizontal.
-  - **Shape:** both splay apart (+18° / −14° about the brick normal), with a gentle S-curve and a taper from 25 mm to 15 mm, ±15 % rough.
-  - **Distance to the brick:** they end **0.29 m** off it. The fork sits 0.63 m in front of the brick, so 0.30 / 0.42 m roots can only reach 0.10–0.15 m from it by running nearly horizontal, which was exactly the round-2 complaint. The asked lengths and the gravity pose took priority. This also keeps them about 0.25 m clear of O's gallery frames.
+- **Roots (review r2 + coordinator):** they **drape under gravity**. Each leaves the fork fairly flat toward the brick and steepens to its tip, with a gentle S-curve and a taper from 25 mm to 15 mm, ±15 % rough.
+  - **Root A:** 0.54 m, 12° → 42° below horizontal, splayed +12°.
+  - **Root B:** 0.60 m, 14° → 44°, splayed −12°.
+  - **Tips:** they end **0.12 m off the brick** (0.10–0.15 asked) and the lowest is at 1.40 m. They are longer than the photo's 0.30 / 0.42 m because the fork sits 0.63 m in front of the brick.
 
 ## The lantern as built (photo-faithful)
 
@@ -64,18 +63,16 @@ The beam ceiling runs E–W rafters (0.10 × 0.14) at about 0.656 m c/c. The han
 - **Paper (review r2).**
   - **Fibre:** long kozo strands (anisotropic noise, strands about 1 cm wide and 4–8 cm long along the height) plus 2–3 large cloudy density patches, instead of crinkle noise.
   - **Falloff:** thin areas transmit pale peach (#f6d2a8) and thick areas amber (#e09a55). A strong layered build-up at the collar and over the lowest 0.32 m gives a bright peach zone round the bulb that falls about 1–1.5 stops to amber at the collar and tip.
-- **Driftwood.** Bleached silver-beige with lengthwise checks. A curvature (pointiness) mask lightens the ridges to silver #cfc8bb and darkens the recesses to #8d8273. Dark crack recesses, ±14 % radius irregularity, a knobbly fork, a thicker cane curl, and **1.20 m** from tip to root end.
+- **Driftwood.** Bleached silver-beige with lengthwise checks. A curvature (pointiness) mask lightens the ridges to silver #cfc8bb and darkens the recesses to #8d8273. Dark crack recesses, ±14 % radius irregularity, a knobbly fork, a thicker cane curl, and **1.22 m** from tip to root end.
 - **Light.** One soft point source, r 35 mm, **2700 K**, hidden from camera, **12 W in Blender**. That equals a 2700 K, **about 800 lm** frosted globe (75 W-equivalent). It lights a warm pool on the brick behind and below the shade.
 
 ## Other lights in the lantern's view (review r2)
 
 | light | from | to | why |
 |---|---|---|---|
-| `Living – gallery spot 0 lamp` (rafter 09) | 160 W | **80 W** | washes the brick right behind the lantern and flattened its pool |
-| `Living – gallery spot 1 lamp` (rafter 10) | 160 W | **80 W** | same |
 | `Living – Light` (the dome's lamp) | 70 W | **28 W** (40 %) | the dome is ambient fill now, not a second statement light |
 
-Original energies are stored on each light object, so a re-run never compounds the factor. The spots belong to the beams package. They were dimmed here because they light the lantern's own backdrop; nothing else of theirs is changed.
+The original energy is stored on the light, so a re-run never compounds the factor. **Gallery spots 0 / 1** (on rafters 09 / 10, washing the brick behind the lantern) are routed by the coordinator to the beams owner, so this mod does not change them.
 
 ## Living dome pendant (moved in round 1, softened in round 2)
 
@@ -95,10 +92,10 @@ Plant #22 is removed by O, and the decor package removes it too. My rubber plant
 |---|---|---|
 | Brick: paper / roots | 0.27 / 0.29 | ✔ |
 | Nearest timber (rafter 10, wall plate further) | 0.159 | ✔ |
-| Gallery spot 1 (rafter 10) / spot 0 | 0.36 / 0.41 | ✔ |
-| O's art (kantha panel / Company School botanical, y 0.874–1.334) | ≈ 0.25 | ✔ (see open point 1) |
-| Pichwai (frame_02, re-hung by O) | 0.26 | ✔ |
-| Sofa (cushion) | 0.53 | ✔ |
+| Gallery spot 1 (rafter 10) / spot 0 | 0.36 / 0.41 | ✔ (dimming routed to the beams owner) |
+| O's art (kantha panel / Company School botanical, y 0.874–1.334, O r3) | 0.21 / 0.13 | ✔ no contact; O is moving this column north (open point 1) |
+| Pichwai (frame_02, re-hung by O) | 0.16 | ✔ |
+| Sofa (cushion) | 0.56 | ✔ |
 | Curtains | 0.84 | ✔ |
 | Dome pendant, in plan | 0.80 | ✔ |
 | Lounge chairs | 1.79 | ✔ |
@@ -124,11 +121,11 @@ The mod deletes art only when all three hold:
 
 ## Note for the client
 
-Your driftwood lantern hangs in the brick corner at the end of the sofa. It is fixed to a short teak piece between two of the new ceiling rafters, on an antique-brass rose and a twisted cream cotton cord. The bottom of the paper shade is at about 1.77 m over the sofa end, so nobody walks under it, and the roots hang down toward the brick the way they do in your photo. The paper now glows peach round the bulb and warms to amber at the top and tip, and the lantern throws a warm pool on the brick. We turned down the two picture lights beside it and the big paper dome, which also has a soft diffuser underneath now, so the lantern is the brightest thing in the corner.
+Your driftwood lantern hangs in the brick corner at the end of the sofa. It is fixed to a short teak piece between two of the new ceiling rafters, on an antique-brass rose and a twisted cream cotton cord. The bottom of the paper shade is at about 1.77 m over the sofa end, so nobody walks under it, and the roots hang down toward the brick the way they do in your photo. The paper now glows peach round the bulb and warms to amber at the top and tip, and the lantern throws a warm pool on the brick. We turned down the big paper dome, which also has a soft diffuser underneath now, so the lantern is the statement light in the corner.
 
 ## Open points
 
-1. **O's art vs plain brick:** O's kantha panel and Company School botanical (y 0.874–1.334) hang on the brick directly behind the lantern, so its backdrop is not plain brick. The roots now hang about 0.25 m clear of them. Waiting for the coordinator's decision: (A) O moves that column north (south edge at y ≥ 1.30), or (B) keep it as it is.
-2. **Plant:** it is skipped while the 2.2 m sofa occupies the corner (logged). Decor max-2 count: no rubber plant and no petrol pot are added in this configuration.
+1. **O's art vs plain brick:** decided (coordinator, option A). O moves the kantha / Company School botanical column north (south edge at y ≥ 1.30), so the lantern gets plain brick behind it. These previews are chained on O round 3 (024e414), so **the art behind the lantern is still the pending round-3 position**. Re-render on O's next push.
+2. **Plant:** it is skipped while the 2.2 m sofa occupies the corner (accepted by the coordinator; the sofa end anchors the corner). No rubber plant and no petrol pot are added.
 3. **Skirting:** the brick/floor junction behind the sofa end is not in any preview frame. Skirting belongs to the skirting package.
 4. **Previews:** the renders set every interior light, and every plain emissive bulb, lens or LED, to about 2700 K for preview only (a stand-in for v8_lighting).

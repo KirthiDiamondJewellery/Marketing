@@ -40,7 +40,7 @@ SPOTS = {
     'brick':  dict(xy=(3.94, 0.80), face_deg=200.0, z_bot=1.77, snap_rafter=False, fallback='canopy', remove_floor_lamp=False,
                    wall_x=BRICK_X, clear_art=True, dome=dict(name='Living – Ceiling pendant', xy=(2.80, 2.15), cord_left=0.06),
                    plant=dict(xy=(4.10, 0.70), top=1.10, replaces='Living – Plant #22'),
-                   dim=dict(spots=('Living – gallery spot 0', 'Living – gallery spot 1'), spot_factor=0.5, dome_light='Living – Light', dome_factor=0.4)),
+                   dim=dict(spots=(), spot_factor=1.0, dome_light='Living – Light', dome_factor=0.4)),
     # first proposal (superseded): lounge-chair corner, stub on the dining rafter 02 line, replaces floor lamp #21
     'lounge': dict(xy=(1.27, 0.80), face_deg=66.0, z_bot=1.80, snap_rafter=True, fallback='stub', remove_floor_lamp=True,
                    wall_x=None, clear_art=False),
@@ -446,15 +446,20 @@ def build_branch(sh, wood, cane, cord, parent, wall=None):
     roots = ((ROOT_A_PX, 0.13), (ROOT_B_PX, 0.10)) if wall is None else ()
     if wall is not None:                         # roots hang under gravity and splay toward the brick (review r2)
         Mw, Mi = wall['M'], wall['Mi']; fork = Mw @ main[-1][0]; wall['fork'] = [round(v, 3) for v in fork]
-        for L_, down, az, samp, r0, r1 in ((0.30, 28.0, 18.0, 0.022, 0.0125, 0.0075), (0.42, 35.0, -14.0, -0.028, 0.0125, 0.0075)):
-            d = Vector((math.cos(math.radians(az)) * math.cos(math.radians(down)), math.sin(math.radians(az)) * math.cos(math.radians(down)),
-                        -math.sin(math.radians(down))))
-            lat = Vector((-d.y, d.x, 0)).normalized() if Vector((d.x, d.y, 0)).length > 1e-4 else Vector((0, 1, 0))
-            pts = []
-            for k in range(13):
-                f = k / 12; p = fork + d * (L_ * f) + lat * (samp * math.sin(2 * math.pi * f)) + Vector((0, 0, -0.03 * f * f))
-                p.x = min(p.x, wall['x_root'] - r1)
-                pts.append((Mi @ p, r0 + (r1 - r0) * f))
+        # gravity drape: each root leaves the fork fairly flat toward the brick and steepens to its tip (coordinator r2: tips 0.10-0.15 m
+        # off the brick, lowest tip >= 1.35 m)
+        for L_, d0, d1, az, samp, r0, r1 in ((0.54, 12.0, 42.0, 12.0, 0.024, 0.0125, 0.0075), (0.60, 14.0, 44.0, -12.0, -0.028, 0.0125, 0.0075)):
+            pts = []; p = fork.copy(); n = 24; ds = L_ / n
+            for k in range(n + 1):
+                f = k / n
+                if k:
+                    dn = math.radians(d0 + (d1 - d0) * f)
+                    d = Vector((math.cos(math.radians(az)) * math.cos(dn), math.sin(math.radians(az)) * math.cos(dn), -math.sin(dn)))
+                    p = p + d * ds
+                lat = Vector((-math.sin(math.radians(az)), math.cos(math.radians(az)), 0))
+                q = p + lat * (samp * math.sin(2 * math.pi * f))
+                q.x = min(q.x, wall['x_root'] - r1)
+                pts.append((Mi @ q, r0 + (r1 - r0) * f))
             smr = _catmull(pts, 0.007)
             _tube(bm, smr, 10, 1.0, rnoise=lambda p, a, s_: max(0.7, 1.0 + 0.15 * noise.noise(p * 22.0) + 0.04 * math.sin(5 * a)), tipk=0.8)
     for pxs, w_end in roots:
