@@ -875,7 +875,10 @@ def apply(log=print):
         else: notdone.append((u['name'], why)); log(f"v8_fullheight: {u['name']}: skipped ({why})")
         bpy.context.view_layer.update()
     for s in skipped: log(f'v8_fullheight: not extended: {s[0]} ({s[1]})')
-    for msg in utility_door_clearance(log): modified.append(f'Utility / Drying – Decor: {msg}')
+    try:
+        for msg in utility_door_clearance(log): modified.append(f'Utility / Drying – Decor: {msg}')
+    except Exception as e:                                             # never fail the whole apply (runs in one chain with every package)
+        import traceback; traceback.print_exc(); modified.append(f'utility door clearance skipped: {e!r}')
     return dict(extended=done, removed=removed, modified=modified,
                 not_extended=[dict(unit=a, reason=b) for a, b in notdone] + [dict(unit=a, reason=b, top=c) for a, b, c in skipped],
                 removed_previous_v8_objects=removed_prev)
