@@ -425,8 +425,10 @@ def master():
     if bal:
         m = copy_mat('Baths aged bronze', P + 'antique bronze rail')
         if not m: m = bpy.data.materials.get(P + 'antique bronze rail')
-        if not swap_mat(bal, 'Steel brushed', m, '#21 no brushed steel: antique-bronze handrail and standoffs'):
+        ab = _antique_brass()
+        if not swap_mat(bal, 'Steel brushed', ab, '#21 / cane review: no stainless - Antique brass handrail and standoffs'):
             R['skipped'].append('#21: balustrade has no Steel brushed slot (already recoloured?)')
+        swap_mat(bal, 'Glazing gasket', ab, 'cane review: glass shoe channel / clamps in Antique brass, not black or steel')
     else: R['skipped'].append('#21: Balustrade Master Balcony glass and rail missing')
     pl = None if wf else need('Master Bedroom – Plant #122', '#36')
     if pl:
@@ -482,6 +484,37 @@ def maid():
                 upd(); R['modified'].append({'name': tb.name, 'change': f'width {w:.3f} -> {x1 - x0:.3f} m', 'why': '#42 fit between the wall and the utility door'})
                 lo, hi = fb(tb)
             move(tb, (x1 - hi.x, 0, 0), '#42 table clear of the utility door (and of the west wall)')
+
+
+def maid_almirah():
+    """fullheight review (helper C): the bed stood 40-50 mm in front of the maid almirah ('Maid's Room – Decor', NE corner, doors facing
+    west into the bed), so its doors could not open. The 2.75 x 1.61 m room cannot hold a 2.04 m bed + 0.53 m almirah + 0.6 m in line, so:
+    the almirah turns 90 deg to face SOUTH in the NE corner (doors open over the clear floor by the bath door), and the bed becomes a
+    0.95 x 1.95 m single against the north and west walls. Almirah: >= 0.6 m clear in front; the corridor door -> bath door widens."""
+    al = get("Maid's Room – Decor"); bed = get("Maid's Room – Bed #61"); fl = get("Floor Maid's Room")
+    if not (al and bed and fl) or bpy.context.scene.get('v8_rooms_maid_almirah'): return
+    flo, fhi = bounds([fl]); lo, hi = fb(al); c = (lo + hi) / 2
+    al.matrix_world = Matrix.Translation((c.x, c.y, 0)) @ Matrix.Rotation(math.pi / 2, 4, 'Z') @ Matrix.Translation((-c.x, -c.y, 0)) @ al.matrix_world; upd()
+    lo, hi = fb(al)
+    ew = wall_dist(((lo.x + hi.x) / 2, (lo.y + hi.y) / 2, 1.0), (1, 0, 0)); nw = wall_dist(((lo.x + hi.x) / 2, (lo.y + hi.y) / 2, 1.0), (0, 1, 0))
+    ex = (lo.x + hi.x) / 2 + ew if ew else fhi.x; ny = (lo.y + hi.y) / 2 + nw if nw else fhi.y
+    move(al, ((ex - 0.005) - hi.x, (ny - 0.005) - hi.y, 0), 'helper C review: almirah turned to face south in the NE corner (doors clear of the bed)')
+    alo, ahi = fb(al)
+    R['notes'].append(f"Maid's almirah: footprint x {alo.x:.3f}..{ahi.x:.3f} y {alo.y:.3f}..{ahi.y:.3f}, front faces south at y {alo.y:.3f}; clear to the S wall {alo.y - flo.y:.3f} m")
+    # bed -> single, against the N and W walls, foot clear of the almirah
+    blo, bhi = fb(bed); W0, L0 = bhi.y - blo.y, bhi.x - blo.x
+    ky, kx = min(1.0, 0.95 / W0), min(1.0, 1.95 / L0, ((alo.x - 0.02) - (flo.x + 0.005)) / L0)
+    cx, cy = (blo.x + bhi.x) / 2, (blo.y + bhi.y) / 2
+    bed.matrix_world = Matrix.Translation((cx, cy, 0)) @ Matrix.Diagonal((kx, ky, 1, 1)) @ Matrix.Translation((-cx, -cy, 0)) @ bed.matrix_world; upd()
+    blo, bhi = fb(bed)
+    move(bed, ((flo.x + 0.005) - blo.x, (ahi.y if False else (fhi.y - 0.005)) - bhi.y, 0), 'helper C review: single bed against the N and W walls, clear of the almirah')
+    blo, bhi = fb(bed)
+    R['modified'].append({'name': bed.name, 'change': f'{L0:.2f} x {W0:.2f} -> {bhi.x - blo.x:.2f} x {bhi.y - blo.y:.2f} m single', 'why': 'almirah doors need 0.6 m'})
+    rug = get("Maid's Room – Rug #63")
+    if rug:
+        rlo, rhi = fb(rug); move(rug, (0, (blo.y - 0.02) - rhi.y, 0), 'rug beside the bed, off the almirah front')
+    R['notes'].append(f"Maid's room: bed x {blo.x:.3f}..{bhi.x:.3f}; almirah front zone y {alo.y - 0.6:.3f}..{alo.y:.3f} at x {alo.x:.3f}..{ahi.x:.3f} is clear; corridor S wall -> bed {blo.y - flo.y:.3f} m")
+    bpy.context.scene['v8_rooms_maid_almirah'] = 1
 
 
 def maid_finish():
@@ -627,12 +660,12 @@ def _tile_mat():
     ua = N('ShaderNodeMix'); ua.data_type = 'FLOAT'; L(gt.outputs[0], ua.inputs['Factor']); L(sp.outputs['X'], ua.inputs['A']); L(sp.outputs['Y'], ua.inputs['B'])
     cv = N('ShaderNodeCombineXYZ'); L(ua.outputs['Result'], cv.inputs['X']); L(sp.outputs['Z'], cv.inputs['Y'])
     br = N('ShaderNodeTexBrick'); br.offset = 0.0; br.squash = 1.0
-    br.inputs['Scale'].default_value = 1.0; br.inputs['Brick Width'].default_value = 0.1; br.inputs['Row Height'].default_value = 0.1; br.inputs['Mortar Size'].default_value = 0.003
+    br.inputs['Scale'].default_value = 1.0; br.inputs['Brick Width'].default_value = 0.1; br.inputs['Row Height'].default_value = 0.1; br.inputs['Mortar Size'].default_value = 0.0022
     br.inputs['Mortar Smooth'].default_value = 0.2; br.inputs['Bias'].default_value = 0.0
-    br.inputs['Color1'].default_value = (*_lin('#b65a30'), 1); br.inputs['Color2'].default_value = (*_lin('#c8743f'), 1); br.inputs['Mortar'].default_value = (*_lin('#e7dccb'), 1)
+    br.inputs['Color1'].default_value = (*_lin('#a4573a'), 1); br.inputs['Color2'].default_value = (*_lin('#b8714a'), 1); br.inputs['Mortar'].default_value = (*_lin('#c9b9a2'), 1)
     L(cv.outputs[0], br.inputs['Vector'])
     nz = N('ShaderNodeTexNoise'); nz.inputs['Scale'].default_value = 40; L(cv.outputs[0], nz.inputs['Vector'])
-    mx = N('ShaderNodeMix'); mx.data_type = 'RGBA'; mx.blend_type = 'MULTIPLY'; mx.inputs['Factor'].default_value = 0.25
+    mx = N('ShaderNodeMix'); mx.data_type = 'RGBA'; mx.blend_type = 'MULTIPLY'; mx.inputs['Factor'].default_value = 0.45
     L(br.outputs['Color'], mx.inputs['A']); L(nz.outputs['Color'], mx.inputs['B']); L(mx.outputs['Result'], p.inputs['Base Color'])
     rg = N('ShaderNodeMapRange'); L(br.outputs['Fac'], rg.inputs['Value']); rg.inputs['To Min'].default_value = 0.22; rg.inputs['To Max'].default_value = 0.8
     L(rg.outputs['Result'], p.inputs['Roughness'])
@@ -755,8 +788,20 @@ def maid_r2():
         bx = _box(P + "Maid's Bath cistern box", blo_, bhi_, tile); created(bx, 'review r1: tiled box conceals the white cistern')
         if stone: created(_box(P + "Maid's Bath cistern box top", (blo_[0], blo_[1] - 0.012, bhi_[2]), (bhi_[0] + 0.01, bhi_[1], bhi_[2] + 0.025), stone), 'stone ledge top')
         mx_ = (lo.x + hi.x) / 2
-        created(_box(P + "Maid's Bath flush plate", (mx_ - 0.11, blo_[1] - 0.008, bhi_[2] - 0.20), (mx_ + 0.11, blo_[1], bhi_[2] - 0.05), _antique_brass()), 'antique-brass flush plate')
+        created(_box(P + "Maid's Bath flush plate", (mx_ - 0.085, blo_[1] - 0.006, bhi_[2] - 0.17), (mx_ + 0.085, blo_[1], bhi_[2] - 0.065), _antique_brass()), 'antique-brass flush plate')
     br = _antique_brass()
+    shw = get("Maid's Bathroom – Shower #66")
+    if shw and shw.type == 'MESH' and not get(P + "Maid's Bath shower mixer"):   # the riser ended mid-wall: give it its mixer valve
+        vs = [shw.matrix_world @ v.co for v in shw.data.vertices]
+        rs = [v for v in vs if v.z > 0.95 and v.y > face['N'] - 0.06 and v.x < -4.7]
+        if rs:
+            import common as Cm
+            rx = sum(v.x for v in rs) / len(rs); rz = min(v.z for v in rs)
+            pl = Cm.cyl(P + "Maid's Bath shower mixer", 0.065, 0.012, (rx, face['N'] - T - 0.006, rz - 0.02), br, segments=40, axis='Y', bevel=0.003)
+            lv = Cm.cyl(P + "Maid's Bath shower mixer lever", 0.009, 0.11, (rx + 0.05, face['N'] - T - 0.04, rz - 0.02), br, segments=12, axis='X')
+            hub = Cm.cyl(P + "Maid's Bath shower mixer hub", 0.02, 0.05, (rx, face['N'] - T - 0.035, rz - 0.02), br, segments=24, axis='Y', bevel=0.003)
+            for o in (lv, hub): o.parent = pl; o.matrix_parent_inverse = pl.matrix_world.inverted()
+            upd(); created(pl, 'review r1: antique-brass shower mixer at the foot of the riser (it ended mid-wall)')
     for n in ("Maid's Bathroom – Shower #66", "Maid's Bathroom – Vanity #65", "Maid's Bathroom – bidet spray"):
         o = get(n)
         if o:
@@ -1043,7 +1088,7 @@ def apply(log=print):
     sc = bpy.context.scene
     if sc.get('v8_rooms_applied'): log('v8_rooms: already applied'); return R
     upd()
-    for step in (bedroom2, bedroom3, master, maid, maid_finish, balcony_tree, curtains, colour_story, bedroom2_r2, bedroom3_r2, maid_r2, curtain_rings_tidy):
+    for step in (bedroom2, bedroom3, master, maid, maid_almirah, maid_finish, balcony_tree, curtains, colour_story, bedroom2_r2, bedroom3_r2, maid_r2, curtain_rings_tidy):
         try: step()
         except Exception as e:
             import traceback; traceback.print_exc(); R['skipped'].append(f'{step.__name__}: ERROR {e!r}')

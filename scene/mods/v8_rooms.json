@@ -330,6 +330,33 @@
    "why": "#42 table clear of the utility door (and of the west wall)"
   },
   {
+   "name": "Maid's Room – Decor",
+   "delta": [
+    -0.099,
+    0.151,
+    0.0
+   ],
+   "why": "helper C review: almirah turned to face south in the NE corner (doors clear of the bed)"
+  },
+  {
+   "name": "Maid's Room – Bed #61",
+   "delta": [
+    -0.175,
+    0.077,
+    0.0
+   ],
+   "why": "helper C review: single bed against the N and W walls, clear of the almirah"
+  },
+  {
+   "name": "Maid's Room – Rug #63",
+   "delta": [
+    0.0,
+    0.054,
+    0.0
+   ],
+   "why": "rug beside the bed, off the almirah front"
+  },
+  {
    "name": "West Balcony – Shrub #209",
    "delta": [
     0.04,
@@ -435,6 +462,10 @@
    "why": "copy of Baths aged bronze"
   },
   {
+   "name": "material Antique brass",
+   "why": "copy of Brass door hardware"
+  },
+  {
    "name": "v8_rooms Master Balcony frangipani",
    "why": "varied balcony planting: small potted frangipani (procedural) instead of a second potted_plant_01"
   },
@@ -461,10 +492,6 @@
   {
    "name": "v8_rooms Bedroom 2 sconce W",
    "why": "review r1: bedside sconces paired (same height and offset from the bed edge on both sides)"
-  },
-  {
-   "name": "material Antique brass",
-   "why": "copy of Brass door hardware"
   },
   {
    "name": "v8_rooms Bedroom 2 wall desk",
@@ -535,6 +562,10 @@
    "why": "antique-brass flush plate"
   },
   {
+   "name": "v8_rooms Maid's Bath shower mixer",
+   "why": "review r1: antique-brass shower mixer at the foot of the riser (it ended mid-wall)"
+  },
+  {
    "name": "material v8_rooms towel saffron",
    "why": "copy of Baths waffle towel"
   },
@@ -566,13 +597,23 @@
   },
   {
    "name": "Balustrade Master Balcony glass and rail",
-   "change": "material Steel brushed -> v8_rooms antique bronze rail",
-   "why": "#21 no brushed steel: antique-bronze handrail and standoffs"
+   "change": "material Steel brushed -> Antique brass",
+   "why": "#21 / cane review: no stainless - Antique brass handrail and standoffs"
+  },
+  {
+   "name": "Balustrade Master Balcony glass and rail",
+   "change": "material Glazing gasket -> Antique brass",
+   "why": "cane review: glass shoe channel / clamps in Antique brass, not black or steel"
   },
   {
    "name": "Maid's Room – Table #62",
    "change": "width 0.817 -> 0.810 m",
    "why": "#42 fit between the wall and the utility door"
+  },
+  {
+   "name": "Maid's Room – Bed #61",
+   "change": "2.04 x 1.10 -> 1.95 x 0.95 m single",
+   "why": "almirah doors need 0.6 m"
   },
   {
    "name": "Maid's Room – Bed #61",
@@ -710,6 +751,8 @@
   "Bedroom 2: bed x -6.863..-5.113; path to the west curtains 0.900 m; clear in front of the wardrobe 0.757 m",
   "Bedroom 3: bed x 6.431..8.633 y 0.430..2.180; foot -> E wall 0.918; wardrobe front y 3.686 (clear to the north nightstand 1.052)",
   "master: v8_wallfix present -> door D, Plant #122, nightstands and curtains #123 are left to its master re-plan",
+  "Maid's almirah: footprint x -5.878..-5.124 y 8.578..9.102, front faces south at y 8.578; clear to the S wall 1.080 m",
+  "Maid's room: bed x -7.864..-5.914; almirah front zone y 7.978..8.578 at x -5.878..-5.124 is clear; corridor S wall -> bed 0.655 m",
   "packed generated image art_botanical_s1_a069_v1.png",
   "packed generated image art_miniature_s0_a066_v1.png",
   "packed generated image art_textile_s3_a068_v1.png",
