@@ -1,2 +1,5 @@
 __pycache__/
 *.pyc
+model3d/tools/node_modules/
+model3d/bake.log
+model3d/cache_v8/
