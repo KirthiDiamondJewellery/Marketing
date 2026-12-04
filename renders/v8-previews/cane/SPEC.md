@@ -35,12 +35,12 @@ See `DINING_CHAIR_FIT.md`. In short:
 - **Seat colours, alternating:** rust #9E3B1E at the two ends, peacock teal #0B6670 / mustard #C9961C / teal down each side.
 - **Rug:** the dhurrie is resized to 2.50 x 3.70 m and re-woven as a **near-solid oatmeal #D8CAAE flatweave with one narrow 4 cm rust #A3401F border**. The jacquard backs are the dining room's one patterned hero, and the seat colours carry the clash.
 
-## 4. Keep / replace verdict for every other cane item (cane survives in 2 places)
+## 4. Keep / replace verdict for every other cane item (cane survives in 1 place: the master bedroom)
 | Item | Verdict | Replacement |
 |---|---|---|
 | Master Bedroom nightstands (cane fronts) + chik blinds | **KEEP: place 1** | DESIGN.md names cane as the master suite thread |
 | Master Bedroom – v8_wallfix teak headboard, woven-cane insets | **re-face** | **block-print cotton insets**: madder **#9B2F25** eight-petal butta (9 cm) with an indigo **#22325A** heart and leaf sprigs on unbleached cotton **#E8DCC4**, 15 cm half-drop repeat. This is the master's one patterned hero; the teak frame stays and the king bed is untouched |
-| West Balcony chairs ×4 | **KEEP: place 2** | outdoor, where cane belongs |
+| West Balcony chairs ×4 | **replace** (client, Dec 4) | rebuilt as **old-teak outdoor armchairs #7A4F2C**, oiled satin, inside the #6b4428–#8a5a30 range: slatted seat and back, softly rounded arms, 2.5 mm arrises, one solid **mustard #C9961C** canvas pad each. Same positions. |
 | Living, Bedroom 1/2/3 and Walk-in ceiling pendants (cane weave) | replace | hand-made **khadi paper** shade (#F3EAD8 with fibre flecks, translucent, so the 2700 K bulb glows through) + **Antique brass** rim. This is the same family as helper U's paper lantern. |
 | Family Lounge – Armchair #133 (cane panel) | replace | **rust velvet #9C3D22** upholstered panel (family accents are indigo + rust; it clashes with the emerald sofa) |
 | Bedroom 1 – Bed #77 headboard (cane webbing) | replace | upholstered **sage linen #9CAF94** (nursery palette), matte woven linen at roughness 0.86–0.95 |
@@ -61,6 +61,7 @@ See `DINING_CHAIR_FIT.md`. In short:
 | Dining back jacquard | cream **#EEE7D6**, ink **#17130E**, ochre-gold **#B98A2E → #DDB862** |
 | Chair frames, feet | walnut-teak **#64402A**, satin (walnut veneer figure re-coloured to that mean) |
 | Dining rug | oatmeal flatweave **#D8CAAE**, border rust **#A3401F** |
+| Balcony chairs | old teak **#7A4F2C** oiled satin, seat pads mustard **#C9961C** |
 | Lounge velvet | deep petrol **#0B3550**, welts rust **#A3401F** |
 | Lumbar ikat | rust **#A3401F**, mustard **#C9961C**, ivory **#EFE6D2**, petrol pin **#0D4E66** |
 | Fittings | the house **Antique brass** material |
@@ -68,4 +69,4 @@ See `DINING_CHAIR_FIT.md`. In short:
 STYLE.md checks: antique brass only; 2700 K light unchanged; no decor piece used more than twice (the lounge chair is a pair, the dining chairs are a dining set); one patterned hero per zone; large pieces solid; nothing floats or clips (`check()`: 0 / 0 / 0).
 
 ## 6. Note for the client
-We have taken the cane out almost everywhere. It now stays only in your bedroom, on the bedside cabinets and blinds, and on the west balcony chairs, where it looks right. Your dining chair fits the plan well: the table seats eight of them with room to pull out on every side, and we have made the rug a little bigger so the chair legs stay on it. The seat cushions alternate rust at the two ends with peacock teal and mustard down the sides, so every neighbour is a different colour and each chair matches the one across the table. In the living room, the cane lounge chairs become a pair of sculptural, ribbed barrel chairs in deep petrol-blue velvet with rust piping and a rust-and-mustard ikat cushion. They are a bold solid colour, so they don't compete with the patterned chair backs in the dining room. The storage unit you see from the dining table now has reeded teak doors with a fine antique-brass edge instead of cane.
+We have taken the cane out almost everywhere. It now stays only in your bedroom, on the bedside cabinets and blinds. The balcony chairs are now solid oiled teak with mustard seat pads, as you asked. Your dining chair fits the plan well: the table seats eight of them with room to pull out on every side, and we have made the rug a little bigger so the chair legs stay on it. The seat cushions alternate rust at the two ends with peacock teal and mustard down the sides, so every neighbour is a different colour and each chair matches the one across the table. In the living room, the cane lounge chairs become a pair of sculptural, ribbed barrel chairs in deep petrol-blue velvet with rust piping and a rust-and-mustard ikat cushion. They are a bold solid colour, so they don't compete with the patterned chair backs in the dining room. The storage unit you see from the dining table now has reeded teak doors with a fine antique-brass edge instead of cane.

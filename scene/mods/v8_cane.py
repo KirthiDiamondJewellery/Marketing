@@ -57,7 +57,7 @@ def _room_name(n):
     for p in OTHER_PKGS:
         if n.startswith(p): return n[len(p):]
     return n
-KEEP = ('Master Bedroom – Nightstand', 'Master Bedroom – chik', 'West Balcony – Chair')   # the two places cane survives
+KEEP = ('Master Bedroom – Nightstand', 'Master Bedroom – chik')   # client, Dec 4: cane survives ONLY in the master bedroom
 LOG = dict(removed=[], created=[], moved=[], material_swaps=[], kept_cane=[], fit={}, notes=[])
 
 
@@ -401,17 +401,17 @@ def _set(p, **kw):
 
 WOOD_HEX = '#64402A'                                                 # oiled walnut-teak (review: #5E3B22-#6B4423), satin
 
-def m_wood():
+def m_wood(name=None, hexcol=None, rough=(0.35, 0.45), coat=0.15):
     """walnut veneer figure from the scene's packed walnut maps, re-coloured so its MEAN lands on WOOD_HEX; satin (rough 0.35-0.45 + thin coat).
     A per-object random +-7 % value keeps the 8 chairs from being identical."""
-    m, new = _new_mat(PFX + 'walnut-teak satin')
+    m, new = _new_mat(name or PFX + 'walnut-teak satin')
     if not new: return m
     nt = m.node_tree; N = nt.nodes.new; L = nt.links.new; p = _P(m)
     tc = N('ShaderNodeTexCoord'); mp = N('ShaderNodeMapping'); mp.inputs['Scale'].default_value = (0.5556, 0.5556, 1)
     mp.inputs['Rotation'].default_value = (0, 0, math.pi / 2); L(tc.outputs['UV'], mp.inputs['Vector'])
     info = N('ShaderNodeObjectInfo')
     dif = bpy.data.images.get('walnut_veneer_diff_2k.jpg'); rgh = bpy.data.images.get('walnut_veneer_rough_2k.jpg'); nor = bpy.data.images.get('walnut_veneer_nor_gl_2k.jpg')
-    tgt = lin(WOOD_HEX)
+    tgt = lin(hexcol or WOOD_HEX)
     if dif:
         t = N('ShaderNodeTexImage'); t.image = dif; L(mp.outputs['Vector'], t.inputs['Vector'])
         try:
@@ -431,12 +431,12 @@ def m_wood():
         L(w.outputs['Fac'], r.inputs['Fac']); L(r.outputs['Color'], p.inputs['Base Color'])
     if rgh:
         t2 = N('ShaderNodeTexImage'); t2.image = rgh; L(mp.outputs['Vector'], t2.inputs['Vector'])
-        ma = N('ShaderNodeMapRange'); ma.inputs['To Min'].default_value = 0.35; ma.inputs['To Max'].default_value = 0.45; L(t2.outputs['Color'], ma.inputs['Value']); L(ma.outputs['Result'], p.inputs['Roughness'])
-    else: p.inputs['Roughness'].default_value = 0.4
+        ma = N('ShaderNodeMapRange'); ma.inputs['To Min'].default_value = rough[0]; ma.inputs['To Max'].default_value = rough[1]; L(t2.outputs['Color'], ma.inputs['Value']); L(ma.outputs['Result'], p.inputs['Roughness'])
+    else: p.inputs['Roughness'].default_value = sum(rough) / 2
     if nor:
         t3 = N('ShaderNodeTexImage'); t3.image = nor; L(mp.outputs['Vector'], t3.inputs['Vector'])
         nm = N('ShaderNodeNormalMap'); nm.inputs['Strength'].default_value = 0.6; L(t3.outputs['Color'], nm.inputs['Color']); L(nm.outputs['Normal'], p.inputs['Normal'])
-    _set(p, Coat_Weight=0.15, Coat_Roughness=0.3)
+    _set(p, Coat_Weight=coat, Coat_Roughness=0.3)
     return m
 
 def m_boucle(key, hexcol):
@@ -1137,6 +1137,70 @@ def do_powder_towels():
         else: o.matrix_world = mw0; LOG['notes'].append(f'{o.name}: could not be fitted into the pot, left as it was')
     sc['v8_cane_towels_fitted'] = True
 
+# ------------------------------------------------------------------------------------------------ West Balcony: old-teak outdoor armchairs
+TEAK_OUT_HEX = '#7A4F2C'                                               # old teak, inside the client's #6b4428-#8a5a30 range, oiled satin
+BALC_PAD_HEX = '#C9961C'                                               # one solid mustard outdoor pad per chair (no print)
+
+def bar_bm(p0, p1, w, t, bevel=0.0025, segs=2, up=(0, 0, 1)):
+    """square-section bar from p0 to p1 (w across x-ish, t across the 'up'-normal), 2-3 mm arrises; grain along the bar"""
+    p0, p1 = Vector(p0), Vector(p1); d = p1 - p0; L = d.length
+    bm = rbox_bm((w, t, L), (0, 0, 0), bevel, segs, axis=2)
+    q = d.normalized().to_track_quat('Z', 'Y'); M = q.to_matrix().to_4x4(); M.translation = (p0 + p1) / 2
+    bmesh.ops.transform(bm, matrix=M, verts=bm.verts); return bm
+
+def build_balcony_chair_master(teak, pad):
+    """outdoor armchair, front -Y: 58 W x 56 D x 88 H, seat 42 (pad 46.5), arms 65.  Square 42 mm legs, raked back posts, 6 seat slats,
+    4 back slats following the 10.6 deg rake, softly rounded 65 x 25 mm arms; every arris 2.5 mm."""
+    parts = {}; bm = bmesh.new(); xo = 0.25; lw = 0.042
+    rake = lambda z: 0.22 + (z - 0.40) / 0.48 * 0.09
+    for sx in (-1, 1):
+        join_bm(bm, bar_bm((sx * xo, -0.24, 0.0), (sx * xo, -0.24, 0.630), lw, lw))                       # front leg up to the arm
+        join_bm(bm, bar_bm((sx * xo, 0.22, 0.0), (sx * xo, 0.22, 0.415), lw, lw))                         # back leg
+        join_bm(bm, bar_bm((sx * xo, 0.22, 0.395), (sx * xo, rake(0.88), 0.88), lw, lw))                  # raked back post
+        join_bm(bm, bar_bm((sx * xo, -0.24 + lw / 2, 0.365), (sx * xo, 0.22 - lw / 2, 0.365), 0.022, 0.07))  # side rail
+        join_bm(bm, bar_bm((sx * xo, -0.24 + lw / 2, 0.08), (sx * xo, 0.22 - lw / 2, 0.08), 0.022, 0.04))    # low stretcher
+    for y in (-0.24, 0.22): join_bm(bm, bar_bm((-xo + lw / 2, y, 0.365), (xo - lw / 2, y, 0.365), 0.07, 0.022))   # front / back rail
+    for i in range(6):                                                                                 # seat slats on the rails
+        y = -0.2175 + i * 0.075 + 0.0325
+        join_bm(bm, bar_bm((-xo - 0.012, y, 0.410), (xo + 0.012, y, 0.410), 0.065, 0.020))
+    for z in (0.53, 0.62, 0.71, 0.80):                                                                 # back slats, raked
+        y = rake(z) + 0.004
+        b = bar_bm((-xo + lw / 2 - 0.004, y, z), (xo - lw / 2 + 0.004, y, z), 0.060, 0.018)
+        join_bm(bm, b)
+    for sx in (-1, 1):                                                                                 # softly rounded arms
+        join_bm(bm, bar_bm((sx * xo, -0.275, 0.6425), (sx * xo, rake(0.63) + 0.01, 0.6425), 0.065, 0.025, bevel=0.010, segs=4))
+    parts['frame'] = mk_obj(PFX + 'balcony teak chair frame', bm, teak, angle=40)
+    o = outline_superellipse(0.222, 0.215, 3.4, 0, -0.005, 64)
+    parts['pad'] = mk_obj(PFX + 'balcony teak chair seat pad', slab_bm(o, 0.420, 0.462, 0.016, crown=0.006), pad, angle=60); subsurf(parts['pad'], 1)
+    return parts
+
+def do_balcony():
+    """client, Dec 4: 'Change the balcony chairs to teak.'  The 4 West Balcony cane chairs are rebuilt as old-teak outdoor armchairs at the
+    same roots (position + facing kept: settle put them 5 cm past each slider opening).  Re-run: stored slots are reused."""
+    sc = bpy.context.scene; slots = []
+    for r in list(roots()):
+        if r.name.startswith('West Balcony – Chair') and not r.name.startswith(PFX):
+            slots.append((r.location.x, r.location.y, r.rotation_euler.z, r.name)); _remove(r, 'client: balcony chairs to teak (no cane)')
+    if slots: sc['v8_cane_balcony_slots'] = json.dumps(slots)
+    elif sc.get('v8_cane_balcony_slots'): slots = [tuple(q) for q in json.loads(sc['v8_cane_balcony_slots'])]
+    if not slots: return
+    teak = m_wood(PFX + 'old teak outdoor oiled satin', TEAK_OUT_HEX, rough=(0.42, 0.55), coat=0.08)
+    pad = m_linen('outdoor canvas mustard c9961c', BALC_PAD_HEX, sheen=0.05, rough=(0.85, 0.95), weave_mm=1.6)
+    master = build_balcony_chair_master(teak, pad); deps = bpy.context.evaluated_depsgraph_get()
+    for x, y, rz, old in slots:
+        name = PFX + 'Balcony teak chair ' + old.split('#')[-1]
+        root = new_root(name, (x, y, 0), rz)
+        for k, o in master.items():
+            c = o.copy(); c.name = f'{name} {k}'; coll().objects.link(c); parent(root, c)
+        bpy.context.view_layer.update(); excl = {q.name for q in fam(root)}
+        zs = []
+        for f in ((-0.25, -0.24), (0.25, -0.24), (-0.25, 0.22), (0.25, 0.22)):
+            w = root.matrix_world @ Vector((f[0], f[1], 0)); hit = _ray_down(w.x, w.y, 0.3, excl, deps); zs.append(hit[0] if hit else 0.0)
+        root.location.z = max(zs); bpy.context.view_layer.update()
+        LOG['created'].append(dict(name=name, replaces=old, at=[round(x, 3), round(y, 3)], rz_deg=round(math.degrees(rz)), floor_z=[round(z, 4) for z in zs],
+                                   what=f'old-teak outdoor armchair {TEAK_OUT_HEX} oiled satin, slatted seat + back, rounded arms, 2.5 mm arrises, solid mustard pad'))
+    for o in master.values(): bpy.data.objects.remove(o, do_unlink=True)
+
 def do_swaps(M):
     extra = dict(wood=M['wood'], velvet_rust=m_velvet('rust', '#9C3D22'), linen_cream=m_boucle('cream', '#E9E1D3'),
                  linen_sage=m_linen('linen sage 9caf94 matte', '#9CAF94', sheen=0.12, rough=(0.86, 0.95)), linen_terracotta=m_linen('linen terracotta b4622d matte', '#B4622D', sheen=0.12, rough=(0.86, 0.95)),
@@ -1367,7 +1431,7 @@ def apply(log=print):
     for k in LOG: LOG[k] = {} if k == 'fit' else []
     _clear_previous(); _PILLOW_EXTRA.clear()
     M = _mats()
-    do_dining(M); do_living(M); do_console(M); extra = do_swaps(M); do_nudges(); do_solidify(extra); do_powder_towels()
+    do_dining(M); do_living(M); do_console(M); do_balcony(); extra = do_swaps(M); do_nudges(); do_solidify(extra); do_powder_towels()
     bpy.context.view_layer.update()
     bpy.context.scene['v8_cane_applied'] = True
     log(f'v8_cane: removed {len(LOG["removed"])}, created {len(LOG["created"])}, swaps {len(LOG["material_swaps"])}, kept cane {len(LOG["kept_cane"])}')

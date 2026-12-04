@@ -39,6 +39,26 @@
    "name": "v8_living Lounge chair (teak + cane)",
    "why": "cane lounge/arm chair replaced by the petrol-velvet barrel lounge pair",
    "parts": 5
+  },
+  {
+   "name": "West Balcony \u2013 Chair #186",
+   "why": "client: balcony chairs to teak (no cane)",
+   "parts": 4
+  },
+  {
+   "name": "West Balcony \u2013 Chair #187",
+   "why": "client: balcony chairs to teak (no cane)",
+   "parts": 4
+  },
+  {
+   "name": "West Balcony \u2013 Chair #188",
+   "why": "client: balcony chairs to teak (no cane)",
+   "parts": 4
+  },
+  {
+   "name": "West Balcony \u2013 Chair #189",
+   "why": "client: balcony chairs to teak (no cane)",
+   "parts": 4
   }
  ],
  "created": [
@@ -159,6 +179,70 @@
     -1.61,
     0.01
    ]
+  },
+  {
+   "name": "v8_cane Balcony teak chair 186",
+   "replaces": "West Balcony \u2013 Chair #186",
+   "at": [
+    -8.486,
+    1.917
+   ],
+   "rz_deg": 90,
+   "floor_z": [
+    -0.02,
+    -0.02,
+    -0.02,
+    -0.02
+   ],
+   "what": "old-teak outdoor armchair #7A4F2C oiled satin, slatted seat + back, rounded arms, 2.5 mm arrises, solid mustard pad"
+  },
+  {
+   "name": "v8_cane Balcony teak chair 187",
+   "replaces": "West Balcony \u2013 Chair #187",
+   "at": [
+    -8.486,
+    1.11
+   ],
+   "rz_deg": 90,
+   "floor_z": [
+    -0.02,
+    -0.02,
+    -0.02,
+    -0.02
+   ],
+   "what": "old-teak outdoor armchair #7A4F2C oiled satin, slatted seat + back, rounded arms, 2.5 mm arrises, solid mustard pad"
+  },
+  {
+   "name": "v8_cane Balcony teak chair 188",
+   "replaces": "West Balcony \u2013 Chair #188",
+   "at": [
+    -8.486,
+    -3.647
+   ],
+   "rz_deg": 90,
+   "floor_z": [
+    -0.02,
+    -0.02,
+    -0.02,
+    -0.02
+   ],
+   "what": "old-teak outdoor armchair #7A4F2C oiled satin, slatted seat + back, rounded arms, 2.5 mm arrises, solid mustard pad"
+  },
+  {
+   "name": "v8_cane Balcony teak chair 189",
+   "replaces": "West Balcony \u2013 Chair #189",
+   "at": [
+    -8.486,
+    -4.454
+   ],
+   "rz_deg": 90,
+   "floor_z": [
+    -0.02,
+    -0.02,
+    -0.02,
+    -0.02
+   ],
+   "what": "old-teak outdoor armchair #7A4F2C oiled satin, slatted seat + back, rounded arms, 2.5 mm arrises, solid mustard pad"
   },
   {
    "name": "v8_cane Bedroom 1 \u2013 Armchair #84_cane solid",
@@ -348,11 +432,7 @@
  "kept_cane": [
   "Master Bedroom \u2013 chik blinds",
   "Master Bedroom \u2013 Nightstand E mesh",
-  "Master Bedroom \u2013 Nightstand W mesh",
-  "West Balcony \u2013 Chair #186_cane",
-  "West Balcony \u2013 Chair #187_cane",
-  "West Balcony \u2013 Chair #188_cane",
-  "West Balcony \u2013 Chair #189_cane"
+  "Master Bedroom \u2013 Nightstand W mesh"
  ],
  "fit": {
   "table": [
