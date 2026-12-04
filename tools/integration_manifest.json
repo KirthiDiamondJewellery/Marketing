@@ -39,7 +39,11 @@
   {
    "module": "v7_dining_ceiling",
    "branch": "apartment-13c",
-   "source": "origin/apartment-13c:scene/mods/v7_dining_ceiling.py"
+   "source": "origin/apartment-13c:scene/mods/v7_dining_ceiling.py",
+   "prefer": [
+    "apartment-13c-helper-k"
+   ],
+   "note": "taken from apartment-13c-helper-k when that branch has scene/mods/v7_dining_ceiling.py (beams r2, orchestrator 18:05), else apartment-13c"
   },
   {
    "module": "v7_main_kitchen",
