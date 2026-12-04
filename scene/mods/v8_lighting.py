@@ -602,6 +602,19 @@ def _fluted_shade(name, mat, flutes=16, depth=0.05, segs=96):
 SCONCE_X = -3.53
 
 
+def _amber_glass_mat():
+    """frosted amber glass for the wall sconce: no white opal anywhere in the shared spaces (beams r3); glows a soft
+    warm amber from its own 2700 K lamp"""
+    m = bpy.data.materials.get(PREFIX + 'amber frosted glass')
+    if m: return m
+    m = bpy.data.materials.new(PREFIX + 'amber frosted glass'); m.use_nodes = True; m[TAG] = 'created'
+    p = next(n for n in m.node_tree.nodes if n.type == 'BSDF_PRINCIPLED')
+    p.inputs['Base Color'].default_value = (0.78, 0.46, 0.18, 1); p.inputs['Roughness'].default_value = 0.42
+    if 'Transmission Weight' in p.inputs: p.inputs['Transmission Weight'].default_value = 0.35
+    p.inputs['Emission Color'].default_value = (1.0, 0.50, 0.16, 1); p.inputs['Emission Strength'].default_value = 1.2
+    return m
+
+
 def fix_sconce(log=print, report=None):
     """passage wall sconce: faceted white globe -> smooth fluted opal tulip shade, light centred inside it, glass glows by
     itself (not lit by its own lamp). The sconce slides along its 250 mm wall stub, away from the Bed 1 door casing, to
@@ -628,7 +641,7 @@ def fix_sconce(log=print, report=None):
         clo, chi = _wbounds([cup]); c = Vector(((clo.x + chi.x) / 2, (clo.y + chi.y) / 2, chi.z + 0.068))
     me = glob_.data; rep['removed'].append(glob_.name); bpy.data.objects.remove(glob_, do_unlink=True)
     if me.users == 0: bpy.data.meshes.remove(me)
-    shade = _fluted_shade(name, _opal_mat()); shade.location = c; shade.visible_shadow = False
+    shade = _fluted_shade(name, _amber_glass_mat()); shade.location = c; shade.visible_shadow = False
     (root.users_collection[0] if root.users_collection else bpy.context.scene.collection).objects.link(shade)
     rep['created'].append(shade.name)
     li = min((o for o in bpy.data.objects if o.type == 'LIGHT' and (o.matrix_world.translation - c).length < 0.35),
