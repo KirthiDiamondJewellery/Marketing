@@ -14,7 +14,7 @@
    "door_head_junction": 0.5
   },
   "preview_only_hidden": {
-   "brick_return": "potted_plant_01_*.009 (family package)"
+   "brick_return": "potted_plant_01_*.009 (family), Family Lounge – Armchair #133 + its v8_cane panel (they stand in front of the return)"
   },
   "note": "all 13 views at 3500 K (teal-wall rule); every non-sun light 2700 K blackbody incl. the new dining fill",
   "sun_rotation_x_deg": "68 (preview; was 78): lands on the floor instead of a hard cyan patch on the teal under the vitrine"
@@ -322,28 +322,26 @@
   "rug_min_margin_beyond_any_leg_m": 0.19
  },
  "open": [
-  "mandir: only 6.5 cm clear wall beside the north pilaster plinth (mandir 0.63 m wide between pilaster and sideboard); 15-20 cm needs the sideboard moved ~10 cm north (v8_cane owns its position)",
-  "family-lounge stretch renders greener than the dining stretch: same material/albedo, the lounge is lit by the golden low sun through the deck slider",
-  "potted_plant_01_*.009 / .008 pierce the family west / south walls (family package)",
-  "hard daylight patch on the teal right of the vitrine near the floor: low sun through the living, global daylight untouched"
+  "brick_return: the 147 mm return face reads only as a thin strip at 35 deg (same teal both faces, no lit arris); a squarer framing hides the floor behind the TV unit",
+  "limewash arcs: the spherical ring-wave brush arcs read as faint vertical bands on the far family-lounge wall (rings far from their centre are near-parallel); fix ready (arcs centred per wall / stroke 0.02) but not in this build"
  ],
  "options": {
   "apply(door_ajar=False)": "leaves the powder-room leaf at its original 90 deg (walkthrough route passes through this door)"
  },
  "previews": [
-  "renders/v8-previews/diningwall/teal_run_wide.jpg",
-  "renders/v8-previews/diningwall/wall_overview.jpg",
   "renders/v8-previews/diningwall/arch_junction.jpg",
-  "renders/v8-previews/diningwall/niche_door.jpg",
-  "renders/v8-previews/diningwall/cabinet_close.jpg",
   "renders/v8-previews/diningwall/brick_return.jpg",
-  "renders/v8-previews/diningwall/skirting_run.jpg",
+  "renders/v8-previews/diningwall/cabinet_close.jpg",
+  "renders/v8-previews/diningwall/door_head.jpg",
   "renders/v8-previews/diningwall/door_head_junction.jpg",
-  "renders/v8-previews/diningwall/mandir_corner.jpg",
-  "renders/v8-previews/diningwall/table_chairs.jpg",
   "renders/v8-previews/diningwall/door_skirting.jpg",
+  "renders/v8-previews/diningwall/mandir_corner.jpg",
+  "renders/v8-previews/diningwall/niche_door.jpg",
   "renders/v8-previews/diningwall/pier_skirting.jpg",
-  "renders/v8-previews/diningwall/door_head.jpg"
+  "renders/v8-previews/diningwall/skirting_run.jpg",
+  "renders/v8-previews/diningwall/table_chairs.jpg",
+  "renders/v8-previews/diningwall/teal_run_wide.jpg",
+  "renders/v8-previews/diningwall/wall_overview.jpg"
  ],
  "chain_tested": "base8 (shipped chain, V8_NO_ASSETS=1) -> v8_diningwall (this) -> v8_cane@8affc59 (apartment-13c-helper-v); previews from that one build",
  "errors": []
