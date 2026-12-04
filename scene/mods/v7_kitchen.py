@@ -180,6 +180,21 @@ def m_lime():
     L(c, p.inputs['Base Color'])
     L(_math(nt, 'MULTIPLY_ADD', cl, 0.11, 0.82, clamp=True), p.inputs['Roughness'])
     L(_bump(nt, _noise(nt, vec, 6.0, 4.0, 0.6), 0.03, 0.002, _bump(nt, _noise(nt, vec, 420.0, 2.0), 0.05, 0.0002)), p.inputs['Normal']); return m
+def _trim_stubs(A, Bx, y0, y1, inset=0.004):
+    """v8_wallfix (run first) leaves kitchen/dining wall stubs inside the arch wall that poke into the opening (E stub x 0.181..0.781, W stub
+    ..-2.769): clamp their vertices back to the jamb lines, 4 mm inside the reveal (clear of the 12 mm arris); the stubs stay, hidden in the wall"""
+    for o in [o for o in bpy.data.objects if o.type == 'MESH' and o.name.startswith('v8_wallfix') and 'stub' in o.name]:
+        lo, hi = C.bounds([o])
+        if hi.y < y0 or lo.y > y1 or hi.x <= A or lo.x >= Bx: continue
+        west = (lo.x + hi.x) / 2 < (A + Bx) / 2; xl = A - inset if west else Bx + inset
+        if o.data.users > 1: o.data = o.data.copy()
+        mw = o.matrix_world; inv = mw.inverted(); n = 0
+        for v in o.data.vertices:
+            p = mw @ v.co
+            if (west and p.x > xl) or (not west and p.x < xl): p.x = xl; v.co = inv @ p; n += 1
+        o.data.update()
+        LOG('v7: trimmed %s (x %.3f..%.3f) back to the arch jamb x %.3f (%d verts)' % (o.name, lo.x, hi.x, xl, n))
+
 def build_kitchen_arch():
     st = _coll('Structure'); md = mk = m_lime()
     A, Bx, SPR, RISE = -2.84, 0.50, 1.85, 0.70
@@ -191,6 +206,7 @@ def build_kitchen_arch():
     r.data.materials.append(md); r.data.materials.append(bpy.data.materials['Plaster Paint Foyer'])
     for f in r.data.polygons: f.material_index = 1 if f.normal.x > 0.5 else 0
     for q in (o, r): _link(q, st)
+    _trim_stubs(A, Bx, 3.948, 4.128)
     LOG('v7: kitchen arch: opening x', A, '..', Bx, '(%.2f m), spring %.2f, crown %.2f, wall y 3.948..4.128' % (Bx - A, SPR, SPR + RISE))
     return o
 

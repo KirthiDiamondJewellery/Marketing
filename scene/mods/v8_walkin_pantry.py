@@ -258,7 +258,7 @@ def _move_door():
 def _plaster_lining(M):
     """no architrave: clamp the lining flush with both wall faces (x -6.389..-6.289) and finish it in the wall plaster, so the reveal reads as
     lime plaster wrapped into the opening; hinges / strike keep their brass"""
-    li = bpy.data.objects.get(DOOR + ' lining')
+    li = bpy.data.objects.get(DOOR + ' lining') or bpy.data.objects.get('v8_wallfix ' + DOOR + ' lining')
     if not li: LOG('v8wp: WARNING door lining missing'); return
     li.data = li.data.copy(); mw = li.matrix_world; inv = mw.inverted(); n = 0
     for v in li.data.vertices:
@@ -800,7 +800,7 @@ def check(tol=0.006):
 def build_door_stop(root):
     """floor-mounted antique-brass dome stop on the Utility floor: the open leaf (90 deg, along -x on the hinge side) rests on it 0.64 m out,
     so the leaf tip stays ~18 mm short of the utility counter front (x -7.206) and the lever never reaches that worktop"""
-    hx = -6.389; lf = bpy.data.objects.get(DOOR + ' leaf')
+    hx = -6.389; lf = bpy.data.objects.get(DOOR + ' leaf') or bpy.data.objects.get('v8_wallfix ' + DOOR + ' leaf')
     ly = C.bounds([lf])[1].y if lf else 6.307
     ab = V7.m_antique_brass(); rub = mat('v8wp door stop rubber', '#2a2622', 0.7); sx, sy = hx - 0.64, ly + 0.031
     d = V7._lathe_obj(PFX + 'utility door stop dome', [(0.0, 0.0), (0.03, 0.0), (0.03, 0.004), (0.024, 0.018), (0.016, 0.026), (0.0, 0.028)], ab, 40)
