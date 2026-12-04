@@ -189,6 +189,15 @@ plan('bed2_south_end_plan', (-4.75, -4.75), 1.9, 0, 2.86, [t for t in bt if t['l
      ['Bedroom 2 wardrobe, south end: end leaves hinged on the meeting stile (pull on the wall side); real leaf meshes, same blend.',
       'Orange = lower-tier leaf 3 + door-tier leaf 3 at 0/30/60/90 deg; green = nearest point pair at the tightest angle; blue = dimensions.'], dims)
 out['bed2'] = bt
+# ---- maid almirah: every leaf vs the return wall / door linings (no plan, numbers only)
+MA = "v8_fullheight Maid's Room almirah "; mr = bpy.data.objects.get("v8_fullheight Maid's Room almirah")
+if mr:
+    fr = -(mr.matrix_world.to_3x3() @ V((0, 1, 0))).normalized(); mt = []
+    for tier in ('body', 'loft'):
+        for k in (0, 1):
+            parts = objs(MA, rf'{tier} leaf{k} '); kn = objs(MA, rf'{tier} knob{k}$')
+            if parts and kn: mt.append(swing(f'maid {tier} leaf{k}', parts, kn[0], fr, (MA, "v8_fullheight Maid")))
+    out['maid'] = mt
 json.dump({k: [dict(label=t['label'], hinge=[round(t['hinge'].x, 3), round(t['hinge'].y, 3)], free_edge_radius=round(t['radius'], 3),
                     steps=[dict(angle=r['angle'], overlap=r['overlap'], min_dist=r['min_dist'], nearest=r['nearest']) for r in t['res']])
                for t in v] for k, v in out.items()}, open(os.path.join(outdir, 'swing_check.json'), 'w'), indent=1)

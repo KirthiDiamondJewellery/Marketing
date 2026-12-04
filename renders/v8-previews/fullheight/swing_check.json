@@ -1242,5 +1242,503 @@
     }
    ]
   }
+ ],
+ "maid": [
+  {
+   "label": "maid body leaf0",
+   "hinge": [
+    -5.525,
+    8.588
+   ],
+   "free_edge_radius": 0.352,
+   "steps": [
+    {
+     "angle": 0,
+     "overlap": [],
+     "min_dist": 0.14,
+     "nearest": "Maid's Room \u2013 Bed #61 duvet"
+    },
+    {
+     "angle": 5,
+     "overlap": [],
+     "min_dist": 0.142,
+     "nearest": "Maid's Room \u2013 Bed #61 duvet"
+    },
+    {
+     "angle": 10,
+     "overlap": [],
+     "min_dist": 0.144,
+     "nearest": "Maid's Room \u2013 Bed #61 duvet"
+    },
+    {
+     "angle": 15,
+     "overlap": [],
+     "min_dist": 0.149,
+     "nearest": "Maid's Room \u2013 Bed #61 duvet"
+    },
+    {
+     "angle": 20,
+     "overlap": [],
+     "min_dist": 0.157,
+     "nearest": "Maid's Room \u2013 Bed #61 duvet"
+    },
+    {
+     "angle": 25,
+     "overlap": [],
+     "min_dist": 0.164,
+     "nearest": "Maid's Room \u2013 Bed #61 duvet"
+    },
+    {
+     "angle": 30,
+     "overlap": [],
+     "min_dist": 0.174,
+     "nearest": "Maid's Room \u2013 Bed #61 duvet"
+    },
+    {
+     "angle": 35,
+     "overlap": [],
+     "min_dist": 0.183,
+     "nearest": "Maid's Room \u2013 Bed #61 duvet"
+    },
+    {
+     "angle": 40,
+     "overlap": [],
+     "min_dist": 0.192,
+     "nearest": "Maid's Room \u2013 Bed #61 duvet"
+    },
+    {
+     "angle": 45,
+     "overlap": [],
+     "min_dist": 0.205,
+     "nearest": "Maid's Room \u2013 Bed #61 duvet"
+    },
+    {
+     "angle": 50,
+     "overlap": [],
+     "min_dist": 0.22,
+     "nearest": "Maid's Room \u2013 Bed #61 duvet"
+    },
+    {
+     "angle": 55,
+     "overlap": [],
+     "min_dist": 0.232,
+     "nearest": "Maid's Room \u2013 Bed #61 duvet"
+    },
+    {
+     "angle": 60,
+     "overlap": [],
+     "min_dist": 0.244,
+     "nearest": "Maid's Room \u2013 Bed #61 duvet"
+    },
+    {
+     "angle": 65,
+     "overlap": [],
+     "min_dist": 0.261,
+     "nearest": "Maid's Room \u2013 Bed #61 duvet"
+    },
+    {
+     "angle": 70,
+     "overlap": [],
+     "min_dist": 0.28,
+     "nearest": "Maid's Room \u2013 Bed #61 duvet"
+    },
+    {
+     "angle": 75,
+     "overlap": [],
+     "min_dist": 0.303,
+     "nearest": "Maid's Room \u2013 Bed #61 duvet"
+    },
+    {
+     "angle": 80,
+     "overlap": [],
+     "min_dist": 0.328,
+     "nearest": "Maid's Room \u2013 Bed #61 duvet"
+    },
+    {
+     "angle": 85,
+     "overlap": [],
+     "min_dist": 0.354,
+     "nearest": "Maid's Room \u2013 Bed #61 duvet"
+    },
+    {
+     "angle": 90,
+     "overlap": [],
+     "min_dist": 0.376,
+     "nearest": "Walls"
+    }
+   ]
+  },
+  {
+   "label": "maid body leaf1",
+   "hinge": [
+    -5.522,
+    8.588
+   ],
+   "free_edge_radius": 0.352,
+   "steps": [
+    {
+     "angle": 0,
+     "overlap": [],
+     "min_dist": 0.052,
+     "nearest": "Walls"
+    },
+    {
+     "angle": 5,
+     "overlap": [],
+     "min_dist": 0.051,
+     "nearest": "Walls"
+    },
+    {
+     "angle": 10,
+     "overlap": [],
+     "min_dist": 0.053,
+     "nearest": "Walls"
+    },
+    {
+     "angle": 15,
+     "overlap": [],
+     "min_dist": 0.058,
+     "nearest": "Walls"
+    },
+    {
+     "angle": 20,
+     "overlap": [],
+     "min_dist": 0.066,
+     "nearest": "Walls"
+    },
+    {
+     "angle": 25,
+     "overlap": [],
+     "min_dist": 0.076,
+     "nearest": "Walls"
+    },
+    {
+     "angle": 30,
+     "overlap": [],
+     "min_dist": 0.089,
+     "nearest": "Walls"
+    },
+    {
+     "angle": 35,
+     "overlap": [],
+     "min_dist": 0.103,
+     "nearest": "Walls"
+    },
+    {
+     "angle": 40,
+     "overlap": [],
+     "min_dist": 0.121,
+     "nearest": "Walls"
+    },
+    {
+     "angle": 45,
+     "overlap": [],
+     "min_dist": 0.14,
+     "nearest": "Walls"
+    },
+    {
+     "angle": 50,
+     "overlap": [],
+     "min_dist": 0.161,
+     "nearest": "Walls"
+    },
+    {
+     "angle": 55,
+     "overlap": [],
+     "min_dist": 0.184,
+     "nearest": "Walls"
+    },
+    {
+     "angle": 60,
+     "overlap": [],
+     "min_dist": 0.209,
+     "nearest": "Walls"
+    },
+    {
+     "angle": 65,
+     "overlap": [],
+     "min_dist": 0.235,
+     "nearest": "Walls"
+    },
+    {
+     "angle": 70,
+     "overlap": [],
+     "min_dist": 0.263,
+     "nearest": "Walls"
+    },
+    {
+     "angle": 75,
+     "overlap": [],
+     "min_dist": 0.292,
+     "nearest": "Walls"
+    },
+    {
+     "angle": 80,
+     "overlap": [],
+     "min_dist": 0.321,
+     "nearest": "Walls"
+    },
+    {
+     "angle": 85,
+     "overlap": [],
+     "min_dist": 0.351,
+     "nearest": "Walls"
+    },
+    {
+     "angle": 90,
+     "overlap": [],
+     "min_dist": 0.381,
+     "nearest": "Walls"
+    }
+   ]
+  },
+  {
+   "label": "maid loft leaf0",
+   "hinge": [
+    -5.525,
+    8.588
+   ],
+   "free_edge_radius": 0.352,
+   "steps": [
+    {
+     "angle": 0,
+     "overlap": [],
+     "min_dist": 0.406,
+     "nearest": "Walls"
+    },
+    {
+     "angle": 5,
+     "overlap": [],
+     "min_dist": 0.407,
+     "nearest": "Walls"
+    },
+    {
+     "angle": 10,
+     "overlap": [],
+     "min_dist": 0.407,
+     "nearest": "Walls"
+    },
+    {
+     "angle": 15,
+     "overlap": [],
+     "min_dist": 0.407,
+     "nearest": "Walls"
+    },
+    {
+     "angle": 20,
+     "overlap": [],
+     "min_dist": 0.407,
+     "nearest": "Walls"
+    },
+    {
+     "angle": 25,
+     "overlap": [],
+     "min_dist": 0.407,
+     "nearest": "Walls"
+    },
+    {
+     "angle": 30,
+     "overlap": [],
+     "min_dist": 0.407,
+     "nearest": "Walls"
+    },
+    {
+     "angle": 35,
+     "overlap": [],
+     "min_dist": 0.407,
+     "nearest": "Walls"
+    },
+    {
+     "angle": 40,
+     "overlap": [],
+     "min_dist": 0.407,
+     "nearest": "Walls"
+    },
+    {
+     "angle": 45,
+     "overlap": [],
+     "min_dist": 0.407,
+     "nearest": "Walls"
+    },
+    {
+     "angle": 50,
+     "overlap": [],
+     "min_dist": 0.407,
+     "nearest": "Walls"
+    },
+    {
+     "angle": 55,
+     "overlap": [],
+     "min_dist": 0.407,
+     "nearest": "Walls"
+    },
+    {
+     "angle": 60,
+     "overlap": [],
+     "min_dist": 0.407,
+     "nearest": "Walls"
+    },
+    {
+     "angle": 65,
+     "overlap": [],
+     "min_dist": 0.407,
+     "nearest": "Walls"
+    },
+    {
+     "angle": 70,
+     "overlap": [],
+     "min_dist": 0.407,
+     "nearest": "Walls"
+    },
+    {
+     "angle": 75,
+     "overlap": [],
+     "min_dist": 0.406,
+     "nearest": "Walls"
+    },
+    {
+     "angle": 80,
+     "overlap": [],
+     "min_dist": 0.406,
+     "nearest": "Walls"
+    },
+    {
+     "angle": 85,
+     "overlap": [],
+     "min_dist": 0.403,
+     "nearest": "Walls"
+    },
+    {
+     "angle": 90,
+     "overlap": [],
+     "min_dist": 0.376,
+     "nearest": "Walls"
+    }
+   ]
+  },
+  {
+   "label": "maid loft leaf1",
+   "hinge": [
+    -5.522,
+    8.588
+   ],
+   "free_edge_radius": 0.352,
+   "steps": [
+    {
+     "angle": 0,
+     "overlap": [],
+     "min_dist": 0.052,
+     "nearest": "Walls"
+    },
+    {
+     "angle": 5,
+     "overlap": [],
+     "min_dist": 0.051,
+     "nearest": "Walls"
+    },
+    {
+     "angle": 10,
+     "overlap": [],
+     "min_dist": 0.053,
+     "nearest": "Walls"
+    },
+    {
+     "angle": 15,
+     "overlap": [],
+     "min_dist": 0.058,
+     "nearest": "Walls"
+    },
+    {
+     "angle": 20,
+     "overlap": [],
+     "min_dist": 0.066,
+     "nearest": "Walls"
+    },
+    {
+     "angle": 25,
+     "overlap": [],
+     "min_dist": 0.076,
+     "nearest": "Walls"
+    },
+    {
+     "angle": 30,
+     "overlap": [],
+     "min_dist": 0.089,
+     "nearest": "Walls"
+    },
+    {
+     "angle": 35,
+     "overlap": [],
+     "min_dist": 0.103,
+     "nearest": "Walls"
+    },
+    {
+     "angle": 40,
+     "overlap": [],
+     "min_dist": 0.121,
+     "nearest": "Walls"
+    },
+    {
+     "angle": 45,
+     "overlap": [],
+     "min_dist": 0.14,
+     "nearest": "Walls"
+    },
+    {
+     "angle": 50,
+     "overlap": [],
+     "min_dist": 0.161,
+     "nearest": "Walls"
+    },
+    {
+     "angle": 55,
+     "overlap": [],
+     "min_dist": 0.184,
+     "nearest": "Walls"
+    },
+    {
+     "angle": 60,
+     "overlap": [],
+     "min_dist": 0.209,
+     "nearest": "Walls"
+    },
+    {
+     "angle": 65,
+     "overlap": [],
+     "min_dist": 0.235,
+     "nearest": "Walls"
+    },
+    {
+     "angle": 70,
+     "overlap": [],
+     "min_dist": 0.263,
+     "nearest": "Walls"
+    },
+    {
+     "angle": 75,
+     "overlap": [],
+     "min_dist": 0.292,
+     "nearest": "Walls"
+    },
+    {
+     "angle": 80,
+     "overlap": [],
+     "min_dist": 0.321,
+     "nearest": "Walls"
+    },
+    {
+     "angle": 85,
+     "overlap": [],
+     "min_dist": 0.351,
+     "nearest": "Walls"
+    },
+    {
+     "angle": 90,
+     "overlap": [],
+     "min_dist": 0.381,
+     "nearest": "Walls"
+    }
+   ]
+  }
  ]
 }

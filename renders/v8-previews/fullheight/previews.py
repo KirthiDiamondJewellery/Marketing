@@ -1,6 +1,6 @@
 """previews for v8_fullheight (round 8): level cameras (verticals straight), lens shift to frame the ceiling, optional 2700 K
 area fill, per-shot exposure. White balance per view from STYLE's ladder (c3ca23e): 3000 / 3250 / 3500 / 3800 / 4200 / 5000 K,
-the LOWEST step at which lit cream plaster stays warm cream (median R-B >= +4 and G-B >= +4, 8-bit), plaster pixels found by ray-casting every
+the LOWEST step passing ALL STYLE checks (cea2fe1): lit plaster median R-B >= +4 (8-bit), lit teak >= h14, teal h165-185, sage h85-110, plaster pixels found by ray-casting every
 pixel of a 160 x 100 grid into the scene (hits on 'Walls*' / 'Ceilings' only, emitters / glow excluded); peacock teal must
 sample hue 165-185, else step up; +0.25 EV only on 4200 / 5000 when the view is dim. Prints the sRGB hex of a 9x9 px patch at
 each sample point.
@@ -27,7 +27,7 @@ SHOTS = [
  ('bed2_cornice_corner',   (-6.40, -3.40, 1.55), (-4.36, -5.33), 40, 2.78, 0.0, 20,  [(-4.33, -4.60, 2.60)], {}),
  ('bed2_base',             (-5.25, -2.25, 0.60), (-4.30, -3.25), 28, 0.42, 0.2, 15,  [(-4.33, -3.40, 0.50), (-4.33, -3.75, 0.40)], {}),
  ('bed2_south_end',        (-5.75, -3.75, 1.10), (-4.55, -5.10), 24, 0.95, 0.0, 12,  [(-4.33, -5.00, 0.50)], {}),
- ('bed3_wardrobe',         ( 7.48,  0.55, 1.50), ( 8.50,  3.71), 24, 1.62, 0.15, 25,  [( 8.20,  3.71, 1.50), ( 7.70,  3.71, 1.40)], dict(soften={'Lamp 31': 0.5})),
+ ('bed3_wardrobe',         ( 9.00,  1.55, 1.50), ( 8.47,  3.71), 26, 1.76, 0.0, 60,  [( 8.20,  3.71, 1.50), ( 7.70,  3.71, 1.40)], dict(res=(1024, 1280), soften={'Lamp 31': 0.5}, teak_min=20)),
  ('bed3_cornice_corner',   ( 7.40,  2.00, 1.55), ( 9.55,  3.69), 40, 2.78, 0.25, 25, [( 9.10,  3.71, 2.55)], dict(soften={'Lamp 31': 0.5})),
  ('bed3_base',             ( 7.00,  2.60, 1.40), ( 8.60,  3.69), 24, 0.85, 0.45, 25, [( 8.20,  3.71, 0.60), ( 8.70, 3.71, 0.60)], dict(soften={'Lamp 31': 0.5})),
  ('maid_almirah',          (-6.60,  7.58, 1.50), (-5.50,  8.58), 24, 1.85, -0.3, 0,  [(-5.50,  8.56, 1.40)], {}),
@@ -36,7 +36,7 @@ SHOTS = [
  ('utility_straight',      (-6.89,  7.05, 1.50), (-6.89,  5.21), 24, 1.50, -1.5, 15,  [(-6.70,  5.21, 1.60), (-7.05, 5.21, 2.50)],
                                                                                      dict(res=(800, 1280), low=((-6.89, 6.25, 1.0), (-6.89, 5.21, 0.25), 40))),
  ('utility_tall_cupboard', (-7.62,  5.62, 1.55), (-6.85,  5.21), 24, 2.20, -1.2, 0,  [(-6.95,  5.22, 2.45), (-7.05, 5.22, 1.90)], {}),
- ('utility_base',          (-6.95,  6.25, 0.70), (-6.95,  5.21), 24, 0.45, -0.8, 0,  [(-6.95,  5.22, 0.60), (-6.60, 5.22, 0.30)], dict(low=((-6.90, 6.00, 1.10), (-6.90, 5.21, 0.25), 30))),
+ ('utility_base',          (-6.95,  6.25, 0.70), (-6.85,  5.21), 24, 0.45, -1.8, 0,  [(-6.80,  5.22, 0.60), (-6.60, 5.22, 0.30)], dict(low=((-6.85, 5.90, 0.40), (-6.85, 5.21, 0.15), 25))),
 ]
 PLASTER_SKIP = ('teal', 'peacock', 'tile', 'mural', 'stone', 'wood', 'teak', 'brass', 'glass', 'mirror', 'lamp', 'bulb', 'led')
 GW, GH = 160, 100
@@ -46,7 +46,7 @@ def surface_masks(co):
     """ray-cast a GW x GH grid through the camera: (plaster pixels, teal pixels) as grid coordinates"""
     dg = bpy.context.evaluated_depsgraph_get(); mw = co.matrix_world
     fr = co.data.view_frame(scene=sc); tr, br_, bl, tl = [V(f) for f in fr]
-    pl, te, names = [], [], {}
+    pl, te, names, tk, sg = [], [], {}, [], []
     for j in range(GH):
         for i in range(GW):
             u, v = (i + 0.5) / GW, 1 - (j + 0.5) / GH
@@ -63,7 +63,13 @@ def surface_masks(co):
             if (ob.name.startswith('Walls') or ob.name.startswith('Ceilings')) and not any(k in low for k in PLASTER_SKIP):
                 pl.append((i, j)); names[mn] = names.get(mn, 0) + 1
             if 'teal' in low or 'peacock' in low: te.append((i, j))
-    return pl, te, names
+            if low.startswith('v8 old teak') and 'fillet' not in low: tk.append((i, j))
+            if 'sage paint' in low: sg.append((i, j))
+    return pl, te, names, tk, sg
+
+
+MH = {}
+TK = SG = []
 
 
 def grade(rr, tmp, wb, pl, te):
@@ -74,7 +80,14 @@ def grade(rr, tmp, wb, pl, te):
     STEPHEX[wb] = '#%02x%02x%02x' % tuple(sum(q[k] for q in pb) // len(pb) for k in range(3)) if pb else '-'
     lit = [px[i, j] for i, j in pl if 70 < sum(px[i, j]) / 3 < 245 and max(px[i, j]) < 252]
     rb = sorted(q[0] - q[2] for q in lit); gb = sorted(q[1] - q[2] for q in lit)
-    hues = sorted(colorsys.rgb_to_hsv(*[c / 255 for c in px[i, j]])[0] * 360 for i, j in te if sum(px[i, j]) > 60)
+    def mhue(ms, lo=60):
+        hs_ = []
+        for i, j in ms:
+            if sum(px[i, j]) / 3 > lo:
+                h_ = colorsys.rgb_to_hsv(*[c / 255 for c in px[i, j]])[0] * 360; hs_.append(h_ - 360 if h_ > 300 else h_)
+        hs_.sort(); return hs_[len(hs_) // 2] if hs_ else None
+    hues = [x for x in [mhue(te)] if x is not None]
+    MH['teak'], MH['sage'] = mhue(TK), mhue(SG)
     mean = sum(sum(px[i, j]) for i in range(GW) for j in range(GH)) / (3 * GW * GH)
     return (rb[len(rb) // 2] if rb else None), len(lit), (hues[len(hues) // 2] if hues else None), mean, (gb[len(gb) // 2] if gb else None)
 
@@ -116,18 +129,24 @@ for shot in SHOTS:
         low.rotation_euler = (V(lowspec[1]) - V(lowspec[0])).to_track_quat('-Z', 'Y').to_euler()
     bpy.context.view_layer.update()
     px = [world_to_camera_view(sc, co, V(p)) for p in samples]
-    pl, te, names = surface_masks(co)
+    pl, te, names, TK, SG = surface_masks(co)
     sc.render.filepath = os.path.join(outdir, name + '.jpg')
     print('RENDER', name, 'shift %.3f' % cd.shift_y, 'plaster px', len(pl), names, 'teal px', len(te), flush=True)
     bpy.ops.render.render(write_still=False)
     rr = bpy.data.images['Render Result']; tmp = os.path.join(outdir, '_wb.png'); stats = {}; STEPHEX = {}; SAMP0 = px[0]
-    wbv = None
+    # STYLE RENDER GRADE (apartment-13c cea2fe1): test EVERY ladder step; keep the LOWEST step passing ALL checks - lit plaster
+    # median R-B >= +4; lit teak median >= h14; hero colours on-hue (teal h165-185, sage h85-110); else the smallest total miss
+    wbv = None; miss = {}; HUES = {}
     for wb in LADDER:
         stats[wb] = grade(rr, tmp, wb, pl, te)
-        rb, n, hue, mean, gb = stats[wb]
-        warm = rb is not None and rb >= 4 and gb >= 4          # warm CREAM: R-B >= +4 AND G-B >= +4 (R > G > B, never lilac / pink)
-        teal_ok = hue is None or len(te) < 40 or 165 <= hue <= 185
-        if wbv is None and warm and teal_ok: wbv = wb
+        rb, n, hue, mean, gb = stats[wb]; HUES[wb] = dict(MH)
+        m = max(0, 4 - rb) if rb is not None else 0
+        if MH['teak'] is not None and len(TK) >= 40: m += max(0, ex.get('teak_min', 14) - MH['teak'])   # hero views may ask more
+        if hue is not None and len(te) >= 40: m += max(0, 165 - hue, hue - 185)
+        if MH['sage'] is not None and len(SG) >= 40: m += max(0, 85 - MH['sage'], MH['sage'] - 110)
+        miss[wb] = m
+        if wbv is None and m == 0: wbv = wb
+    if wbv is None: wbv = min(LADDER, key=lambda w: (miss[w], w))
     if wbv is None:
         wbv = 3500 if (len(te) > 0.15 * GW * GH) else 5000
     forced = os.environ.get('WB_' + name)
@@ -136,7 +155,9 @@ for shot in SHOTS:
     sc.view_settings.white_balance_temperature = wbv; rr.save_render(sc.render.filepath, scene=sc)
     try: os.remove(tmp)
     except Exception: pass
-    print('WBTEST', name, 'n=%d' % stats[3500][1], ' '.join('%d:R-B=%s,G-B=%s%s' % (w, s[0], s[4], (',teal h%.0f' % s[2]) if s[2] is not None else '') for w, s in stats.items()),
+    print('WBTEST', name, 'n=%d' % stats[3500][1], ' '.join('%d:R-B=%s%s%s%s,miss=%.0f' % (w, s[0], (',teal h%.0f' % s[2]) if s[2] is not None else '',
+          (',teak h%.0f' % HUES[w]['teak']) if HUES[w].get('teak') is not None and len(TK) >= 40 else '',
+          (',sage h%.0f' % HUES[w]['sage']) if HUES[w].get('sage') is not None and len(SG) >= 40 else '', miss[w]) for w, s in stats.items()),
           'sample0 per step', STEPHEX, '-> WB %d EV %+.2f%s' % (wbv, sc.view_settings.exposure, ' (forced)' if forced else ''), flush=True)
     im = Image.open(sc.render.filepath).convert('RGB'); W, H = im.size
     for p, c in zip(samples, px):

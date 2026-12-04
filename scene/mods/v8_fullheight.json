@@ -2456,6 +2456,7 @@
    ],
    "narrowed_for_swing": null,
    "door_end_filler": null,
+   "knob_side_wall_filler": [],
    "width": 0.754,
    "obstructions": [],
    "created": [
@@ -2557,6 +2558,7 @@
     0.07,
     "Door Utility / Drying \u2013 Wet Kitchen lining"
    ],
+   "knob_side_wall_filler": [],
    "width": 0.666,
    "obstructions": [],
    "created": [
