@@ -1,0 +1,16 @@
+# Consistency bible for the 13C changes (client decisions, Dec 4)
+- Overall: rustic modern Indian, bohemian touch, calm, uncluttered (DESIGN.md). Warm white 2700 K everywhere (candles 1900-2200 K). Daylight untouched.
+- Fittings: antique brass everywhere (taps, pulls, knobs, sconces, rods, rails). NO chrome / stainless / brushed steel visible.
+- Ceilings: one continuous exposed timber beam system (same teak material, rafter size, spacing) over Dining, Family, Living AND Kitchen (+ wet kitchen if height allows); every beam end lands on a wall or wall plate/header. Lights mounted on beams (antique-brass spots / cylinders); no flat white ceiling discs.
+- Kitchens (main + wet): sage painted inset shaker (#9caf94-#a3b39b) + terrazzo worktop (cream #e8e2d6, grey/brown flecks) + antique brass + copper pendants (main) + oak accents; stone/fireclay sink; panelled appliances; ALL cabinetry full height to ceiling (no dust tops). Materials named 'Sage paint', 'Terrazzo worktop', 'Antique brass' shared.
+- Arches: soft white lime plaster, generous round arch at kitchen entrance and bedroom-passage entrance.
+- Family: emerald velvet sofa (#0f5a43-#1b6b4f), antiques on brick TV wall, indigo/rust accents.
+- Living: cream textured fabric sofa (no leather anywhere new), antique focal piece, cane+teak lounge chair.
+- Dining wall: palm wallpaper removed; one calm full-wall feature.
+- Linen cupboard: teak, linen below, library above.
+- Nursery (Bedroom 1): per references/client/nursery-ref.jpg (garden mural over sage wainscot, ochre crown, sage arched-niche built-ins, oak crib, cream glider+ottoman, blush accents, cream chandelier) + low walnut daybed per nursery-daybed-ref.jpg.
+- Skirting in every room: teak/walnut 90-110 mm (stone/tile in bathrooms), stops at openings, mitred corners.
+- Deck: built-in wall bar, all seating faces outward to a river view.
+- Decor: varied, never the same piece >2x in the flat.
+- No feature may end abruptly; nothing floats or penetrates walls; doors and walkways (>=0.9 m) clear.
+- ALL storage fittings flat-wide go to the ceiling (client, Dec 4): wardrobes, cupboards, wall-mounted cabinets, kitchen units, built-ins, linen, nursery joinery, bathroom tall/wall cabinets. No dust-collecting tops. Finish with a scribe/crown to the ceiling (or to a beam wall plate). Free-standing low furniture (sideboards, TV consoles, dressers, nightstands) stays low.
