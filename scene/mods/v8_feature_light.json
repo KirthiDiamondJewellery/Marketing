@@ -45,6 +45,9 @@
   "v8_living Lounge chair (teak + cane)_cushion",
   "v8_living Lounge chair (teak + cane)_wood",
   "v8_living Lounge chair_lumbar",
+  "v8_living Picture light (antique brass, 2700 K)",
+  "v8_living Picture light lamp",
+  "v8_living Picture light_brass",
   "v8_living Pouf drum madder velvet",
   "v8_living Pouf drum madder velvet_body",
   "v8_living Pouf drum madder velvet_piping",
@@ -71,7 +74,7 @@
   "name": "v8_feature_light dome opal diffuser",
   "centre": [
    2.755,
-   1.85,
+   2.65,
    2.024
   ],
   "radius": 0.326
@@ -288,7 +291,7 @@
    "to Foyer – Pendant lamp #10": 3.74,
    "to Kitchen – globe pendant": 6.068,
    "to Kitchen – globe pendant.001": 5.342,
-   "to Living – Ceiling pendant": 0.603,
+   "to Living – Ceiling pendant": 1.285,
    "to Living – gallery fancy_picture_frame_02": 0.442,
    "to Master Bedroom – Ceiling fan": 8.326,
    "to Powder Room – glass pendant 0": 8.829,

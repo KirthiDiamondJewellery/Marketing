@@ -6,7 +6,7 @@ Package `feature_light` · mod `scene/mods/v8_feature_light.py` · log `scene/mo
 
 ## How the numbers were measured
 
-Every number below was measured in the blend, using ray casts and mesh-to-mesh distances in the mod's own `check()`. Round 3 integrates the current packages: `v8_wallfix` (apartment-13c @ c56cdeb, runs first in the shipped chain) → `v7_dining_ceiling` (@ c56cdeb, the beam ceiling) → `v8_living` (helper O, round 6 @ 6ee4f79) → `v8_cane` → `v8_feature_light`, run on `v5.blend`.
+Every number below was measured in the blend, using ray casts and mesh-to-mesh distances in the mod's own `check()`. Round 3 integrates the current packages: `v8_wallfix` (apartment-13c @ c56cdeb, runs first in the shipped chain) → `v7_dining_ceiling` (@ c56cdeb, the beam ceiling) → `v8_living` (helper O, round 7 @ 0841cb1) → `v8_cane` → `v8_feature_light`, run on `v5.blend`.
 
 Plan px → m: x = (px − 1051)/100, y = −(py − 1057)/100.
 
@@ -82,9 +82,9 @@ The original energy is stored on the light, so a re-run never compounds the fact
 
 ## Living dome pendant
 
-- **Position:** the living package places it (O r6: (2.755, 1.85), bottom 2.01 m), and this mod does not move it.
+- **Position:** the living package places it (O r7 @ 0841cb1: (2.755, 2.65), bottom 2.013 m, 0.80 m further along the beam than r6, its lamp moved with it). This mod does not move it.
 - **What this mod does:** it dims its lamp to **6 W** and closes its underside with a dense warm opal diffuser (diffuse #c9b08a, transmission #4a3a26). The diffuser is parented to the dome, so it follows any re-hang.
-- **Previews only:** the dome and its lamp are slid **0.8 m further along the beam**, as the coordinator asked O to do. Nothing is saved; this stands in until O's move lands.
+- **Previews:** the earlier preview-only +0.8 m slide is gone; the renders show the dome exactly where O r7 hangs it (no double move).
 - **Result:** in 04 its underside samples about 2 stops under the lantern's hot zone, and it is out of 01, 02 and 03.
 
 ## Corner plant
@@ -125,47 +125,53 @@ Each camera passes four projection checks:
 - at least 25 px of brick between the wall plate's underside and the nearest driftwood (01 and 03);
 - the mirror whole or fully out.
 
-The preview-only dome shift (+0.8 m along its beam, see below) is included.
+The dome is where O r7 hangs it (no preview-only shift).
 
 | file | camera | WB | result |
 |---|---|---|---|
-| `01_hero.jpg` (dusk) / `02_day.jpg` (lantern at 40 %) | (0.90, 0.75), 1.60 m, 28 mm, level, az +4°, shift 0.03, frontal from the dining edge | 3000 K / 5000 K | lantern centred against plain brick, plate gap **32 px**, O's gallery and mirror whole to the left, curtain 19 % |
-| `03_detail.jpg` | (0.60, 0.75), 1.62 m, 45 mm, az 0°, shift 0.15 | 3000 K | the shade, fibres, ribs, branch hook, kinked roots, cord and rose against plain brick, plate gap **57 px** |
-| `04_context.jpg` | (2.60, 4.85), 1.5 m, 24 mm, az −84°, foyer route | 3000 K | the lantern on the left thirds line against the brick; the dome whole and about 2 stops under the lantern |
+| `01_hero.jpg` (dusk) / `02_day.jpg` (lantern at 40 %) | (0.90, 0.75), 1.60 m, 28 mm, level, az +4°, shift 0.03, frontal from the dining edge | 3800 K / 5000 K +0.5 EV | lantern centred against plain brick, plate gap **32 px**, O's gallery and mirror whole to the left, curtain 19 % |
+| `03_detail.jpg` | (0.60, 0.75), 1.62 m, 45 mm, az 0°, shift 0.15 | 5000 K +0.5 EV | the shade, fibres, ribs, branch hook, kinked roots, cord and rose against plain brick, plate gap **57 px** |
+| `04_context.jpg` | (2.60, 4.85), 1.5 m, 24 mm, az −84°, foyer route | 3250 K | the lantern on the left thirds line against the brick; the dome whole and about 2 stops under the lantern |
 
-## Render samples (round 4: target albedo → sampled render hex)
+## Render samples (round 4 regrade: target albedo → sampled render hex)
 
-All four previews come from **one build**: v5 → v8_wallfix @c56cdeb → v7 → v8_living O r6 @6ee4f79 → v8_cane → this mod (commit 38a0ad4). The stale images were overwritten.
+All four previews come from **one build**: v5 → v8_wallfix @c56cdeb → v7 @c56cdeb → v8_living O r7 @0841cb1 → v8_cane → this mod (commit 38a0ad4, geometry and lighting unchanged since r4). The mod reports 0 intersections, 0 floating, nothing over either walkway, and no deletions. The stale images were overwritten.
 
-**How sampled:** a 3 × 3 average at a face-on, ray-checked vertex. Raw data: `hex_samples.json`.
+**How sampled:** point rows are a 3 × 3 average at a face-on, ray-checked vertex. The "lit teak" and "lit plaster" rows are masked medians: a 160 × 100 pixel grid is ray-cast through the camera, and each hit is classed by material. Teak is every teak material except ebonised; plaster is every plaster paint plus the flat ceiling white; brick is excluded. Emitters and lamp glow (luma > 240 or a clipped channel) are dropped, and so are unlit pixels (plaster luma < 60, teak luma < 18). Raw data: `hex_samples.json` and `grade.json`.
 
-**White balance (STYLE 6b23080 neutral test, `grade.json`):**
+**White balance (STYLE 5db0a49 + ee9ea2a + cea2fe1).** Each view is rendered once at full quality. White balance is a view transform, so that render is re-saved at **every** ladder step and measured on those exact pixels, with the same grid as the table. The view keeps the lowest step that passes all checks: lit plaster median R−B ≥ +4, lit teak median ≥ h14, and teal limewash h165–185. No peacock-teal limewash and no emerald sofa are in any of these frames (0 teal pixels; the sofa is O's cream bouclé), so only the plaster and teak checks apply. +EV is used only on a 4200/5000 step when the view is dim (median frame luma < 70).
 
-| view | WB | median R−B of bright, low-saturation pixels (n) |
-|---|---|---|
-| 01_hero | 3000 K | +34 (1437) |
-| 02_day | 5000 K | daylight view |
-| 03_detail | 3000 K | +34 (2955) |
-| 04_context | 3000 K | +44 (1250) |
+| view | 3000 K | 3250 K | 3500 K | 3800 K | 4200 K | 5000 K | chosen |
+|---|---|---|---|---|---|---|---|
+| 01_hero (lamp-lit) | R−B +52, teak h12.0 ✗ | +59, h12.9 ✗ | +66, h13.6 ✗ | **+73, h15.0 ✓** | +81, h15.2 ✓ | +91, h15.3 ✓ | **3800 K**, +0 EV |
+| 02_day (daylight) | — | — | — | — | — | **+76, h16.7 ✓** | **5000 K**, +0.5 EV (dim: luma 38) |
+| 03_detail (lamp-lit) | +52, h10.5 ✗ | +59, h12.4 ✗ | +66, h12.9 ✗ | +72, h13.3 ✗ | +80, h13.6 ✗ | **+90, h15.0 ✓** | **5000 K**, +0.5 EV (dim) |
+| 04_context (lamp-lit) | +39, h13.5 ✗ | **+50, h15.2 ✓** | +60, h15.7 ✓ | +70, h16.8 ✓ | +79, h17.5 ✓ | +94, h18.1 ✓ | **3250 K**, +0 EV |
 
-| object | target | 01 (3000 K) | 02 (5000 K) | 03 (3000 K) | 04 (3000 K) |
+03 needs the top step because its frame is mostly the lantern-lit beam ceiling. Under the 2700 K lantern alone the teak only clears h14 at 5000 K.
+
+| object | target | 01 (3800 K) | 02 (5000 K) | 03 (5000 K) | 04 (3250 K) |
 |---|---|---|---|---|---|
-| paper hot zone (bulb height) | #f6d2a8 thin, peach | #f6e8d8 | #e6be73 | #f5e8da | #f3e6d6 |
-| paper toward tip | #e09a55 thick, amber | #d9ad8c | #ba6f2b | #dbaf8c | #d8aa88 |
-| cane rib | #5e4630–#7a5a3a (stained bamboo splines) | #967868 | #865621 | #704d3c | #bea08b |
-| driftwood (upper limb, lit top) | #b9b1a3 (ridges #cfc8bb) | #5e2d1e | #4c210d | #572d1d | — |
-| driftwood (descending limb) | #b9b1a3 | #8c5d45 | #703e1a | #95684e | hidden/out |
-| cord | #e8dcc4 (2-ply, 6.5 mm) | #684439 | #603924 | #7b5643 | #4f3128 |
-| noggin underside | Beam teak aged (shared) | #3e150f | #280d03 | #3c140d | #3a140d |
-| dome opal diffuser (underside) | #c9b08a, translucent #4a3a26; dome lamp 6 W | hidden/out | hidden/out | hidden/out | #92694d |
-| brick beside shade | (not mine) lantern pool | #5c3929 | #482614 | #5e382b | #572b1f |
-| brick far (y 0.2, z 1.0) | (not mine) reference | #482a20 | #482714 | hidden/out | #3f271d |
+| **lit teak, masked median** (STYLE ≥ h14) | Beam teak aged / sandook / furniture teak | **#391309 h15.0** (n 1643) | **#401708 h16.7** (n 2017) | **#421405 h15.0** (n 1963) | **#3f1c11 h15.2** (n 3275) |
+| **lit plaster, masked median** (R−B ≥ +4) | cream lime plaster / ceiling #e7decd | **#6f4225 h23.6, R−B +73** (n 721) | **#7b4d2a h24.7, +82** (n 1319) | **#743b17 h23.7, +93** (n 408) | **#72523f h24.2, +50** (n 1235) |
+| noggin underside (point) | Beam teak aged (shared) | #371105 h14.4 | #361206 h15.0 | #461103 h12.5 | #321008 h11.4 |
+| paper hot zone (bulb height) | #f6d2a8 thin, peach | #f4deb6 | #eecd84 | #f9e5ab | #efdec4 |
+| paper toward tip | #e09a55 thick, amber | #d3995e | #c88135 | #e3a84e | #d09a6f |
+| cane rib | #5e4630–#7a5a3a (stained bamboo splines) | #926a45 | #93632b | #7f4819 | #b69375 |
+| driftwood (upper limb, lit top) | #b9b1a3 (ridges #cfc8bb) | #56220f | #5b2a11 | #64280e | — |
+| driftwood (descending limb) | #b9b1a3 | #854e28 | #81481f | #a46327 | hidden/out |
+| cord | #e8dcc4 (2-ply, 6.5 mm) | #5f3723 | #73442c | #8a5026 | #482921 |
+| dome opal diffuser (underside) | #c9b08a, translucent #4a3a26; dome lamp 6 W | hidden/out | hidden/out | hidden/out | #885b3c |
+| brick beside shade | (not mine) lantern pool | #562c18 | #592e1a | #6d3512 | #4d2215 |
+| brick far (y 0.2, z 1.0) | (not mine) reference | #422213 | #58311b | hidden/out | #382016 |
 
 **Notes on the samples:**
-- **Dome vs lantern (04):** the dome underside reads #92694d against the lantern hot zone #f3e6d6, about 2 stops lower (target ≥ 1.5).
+- **Teak:** the STYLE test is the median over all lit teak pixels, and it passes in every view (h15.0–16.7). The single noggin-underside point sits on the shadowed grazing face, deepest in shadow, and still reads h11–12 in 03 and 04. It is the dimmest teak in frame (luma ≈ 20), not representative of the lit timber.
+- **Dome vs lantern (04):** the dome underside reads #885b3c against the lantern hot zone #efdec4, about 2.5 stops lower (target ≥ 1.5).
 - **02 daylight:** the lantern runs at 40 %.
 - **Driftwood:** it reads warm tan because only the lantern lights it; the albedo is true (accepted by review r3).
 - **Cord:** it is only a few pixels wide, so the sample mixes in the dark beam behind it.
+- **Exposure:** the earlier flat +0.45 EV on dusk views is removed. STYLE allows +EV only on 4200/5000 steps, so 01 and 04 are at +0.
 
 ## Note for the client
 
@@ -173,7 +179,7 @@ Your driftwood lantern hangs in the brick corner at the end of the sofa. It is f
 
 ## Open points
 
-1. **O's art vs plain brick:** resolved. O round 6 keeps the gallery north of y 1.07, so the lantern hangs against plain brick, with the nearest art 0.198 m away and no on-screen overlap in any view. The cane curl is a tighter loop close to the fork, lifted about 0.1 m, so it crosses neither the kalamkari nor the kantha panel on screen. The detail camera now sits on the hero's sightline (40 mm), where no lantern part projects onto any gallery piece. The mod deletes nothing on O rounds 3–6.
+1. **O's art vs plain brick:** resolved. O round 6 keeps the gallery north of y 1.07, so the lantern hangs against plain brick, with the nearest art 0.198 m away and no on-screen overlap in any view. The cane curl is a tighter loop close to the fork, lifted about 0.1 m, so it crosses neither the kalamkari nor the kantha panel on screen. The detail camera now sits on the hero's sightline (40 mm), where no lantern part projects onto any gallery piece. The mod deletes nothing on O rounds 3–7.
 2. **Plant:** it is skipped while the 2.2 m sofa occupies the corner (accepted by the coordinator; the sofa end anchors the corner). No rubber plant and no petrol pot are added.
 3. **Skirting:** the brick/floor junction behind the sofa end is not in any preview frame. Skirting belongs to the skirting package.
-4. **Previews:** the renders set every interior light, and every plain emissive bulb, lens or LED, to about 2700 K for preview only (a stand-in for v8_lighting). The global render grade is on: camera white balance 3500 K (STYLE.md @0db415c). All albedos are at their true colours, with no pre-compensation.
+4. **Previews:** the renders set every interior light, and every plain emissive bulb, lens or LED, to about 2700 K for preview only (a stand-in for v8_lighting). The render grade is per view on the STYLE ladder (see Render samples). All albedos are at their true colours, with no pre-compensation.

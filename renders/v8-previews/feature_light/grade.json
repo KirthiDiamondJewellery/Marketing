@@ -1,44 +1,284 @@
 {
  "01_hero": {
-  "wb_k": 3000.0,
-  "neutral_test": {
-   "chosen": 3000,
+  "wb_k": 3800,
+  "ev": 0.0,
+  "ladder_test": {
+   "chosen": 3800,
    "tried": [
-    [
-     3000,
-     34,
-     1437
-    ]
+    {
+     "frame_luma": 35.1,
+     "plaster_rb": 52,
+     "plaster_hue": 19.6,
+     "n_plaster": 776,
+     "teak_hue": 12.0,
+     "n_teak": 1674,
+     "teal_hue": null,
+     "n_teal": 0,
+     "wb": 3000,
+     "miss": 2.0,
+     "pass": false
+    },
+    {
+     "frame_luma": 34.7,
+     "plaster_rb": 59,
+     "plaster_hue": 21.7,
+     "n_plaster": 747,
+     "teak_hue": 12.9,
+     "n_teak": 1652,
+     "teal_hue": null,
+     "n_teal": 0,
+     "wb": 3250,
+     "miss": 1.1,
+     "pass": false
+    },
+    {
+     "frame_luma": 34.5,
+     "plaster_rb": 66,
+     "plaster_hue": 22.8,
+     "n_plaster": 729,
+     "teak_hue": 13.6,
+     "n_teak": 1646,
+     "teal_hue": null,
+     "n_teal": 0,
+     "wb": 3500,
+     "miss": 0.4,
+     "pass": false
+    },
+    {
+     "frame_luma": 34.3,
+     "plaster_rb": 73,
+     "plaster_hue": 23.6,
+     "n_plaster": 721,
+     "teak_hue": 15.0,
+     "n_teak": 1643,
+     "teal_hue": null,
+     "n_teal": 0,
+     "wb": 3800,
+     "miss": 0.0,
+     "pass": true
+    },
+    {
+     "frame_luma": 34.1,
+     "plaster_rb": 81,
+     "plaster_hue": 24.5,
+     "n_plaster": 704,
+     "teak_hue": 15.2,
+     "n_teak": 1633,
+     "teal_hue": null,
+     "n_teal": 0,
+     "wb": 4200,
+     "miss": 0.0,
+     "pass": true
+    },
+    {
+     "frame_luma": 33.9,
+     "plaster_rb": 91,
+     "plaster_hue": 25.7,
+     "n_plaster": 695,
+     "teak_hue": 15.3,
+     "n_teak": 1632,
+     "teal_hue": null,
+     "n_teal": 0,
+     "wb": 5000,
+     "miss": 0.0,
+     "pass": true
+    }
    ]
   }
  },
  "02_day": {
-  "wb_k": 5000.0,
-  "neutral_test": null
+  "wb_k": 5000,
+  "ev": 0.5,
+  "ladder_test": {
+   "chosen": 5000,
+   "tried": [
+    {
+     "frame_luma": 38.3,
+     "plaster_rb": 76,
+     "plaster_hue": 24.2,
+     "n_plaster": 1055,
+     "teak_hue": 16.7,
+     "n_teak": 1777,
+     "teal_hue": null,
+     "n_teal": 0,
+     "wb": 5000,
+     "miss": 0.0,
+     "pass": true
+    }
+   ]
+  }
  },
  "03_detail": {
-  "wb_k": 3000.0,
-  "neutral_test": {
-   "chosen": 3000,
+  "wb_k": 5000,
+  "ev": 0.5,
+  "ladder_test": {
+   "chosen": 5000,
    "tried": [
-    [
-     3000,
-     34,
-     2955
-    ]
+    {
+     "frame_luma": 34.0,
+     "plaster_rb": 52,
+     "plaster_hue": 18.1,
+     "n_plaster": 167,
+     "teak_hue": 10.5,
+     "n_teak": 1711,
+     "teal_hue": null,
+     "n_teal": 0,
+     "wb": 3000,
+     "miss": 3.5,
+     "pass": false
+    },
+    {
+     "frame_luma": 33.7,
+     "plaster_rb": 59,
+     "plaster_hue": 20.0,
+     "n_plaster": 151,
+     "teak_hue": 12.4,
+     "n_teak": 1700,
+     "teal_hue": null,
+     "n_teal": 0,
+     "wb": 3250,
+     "miss": 1.6,
+     "pass": false
+    },
+    {
+     "frame_luma": 33.5,
+     "plaster_rb": 66,
+     "plaster_hue": 20.6,
+     "n_plaster": 143,
+     "teak_hue": 12.9,
+     "n_teak": 1682,
+     "teal_hue": null,
+     "n_teal": 0,
+     "wb": 3500,
+     "miss": 1.1,
+     "pass": false
+    },
+    {
+     "frame_luma": 33.2,
+     "plaster_rb": 72,
+     "plaster_hue": 21.7,
+     "n_plaster": 143,
+     "teak_hue": 13.3,
+     "n_teak": 1675,
+     "teal_hue": null,
+     "n_teal": 0,
+     "wb": 3800,
+     "miss": 0.7,
+     "pass": false
+    },
+    {
+     "frame_luma": 33.0,
+     "plaster_rb": 80,
+     "plaster_hue": 22.7,
+     "n_plaster": 126,
+     "teak_hue": 13.6,
+     "n_teak": 1665,
+     "teal_hue": null,
+     "n_teal": 0,
+     "wb": 4200,
+     "miss": 0.4,
+     "pass": false
+    },
+    {
+     "frame_luma": 32.7,
+     "plaster_rb": 90,
+     "plaster_hue": 23.4,
+     "n_plaster": 121,
+     "teak_hue": 15.0,
+     "n_teak": 1672,
+     "teal_hue": null,
+     "n_teal": 0,
+     "wb": 5000,
+     "miss": 0.0,
+     "pass": true
+    }
    ]
   }
  },
  "04_context": {
-  "wb_k": 3000.0,
-  "neutral_test": {
-   "chosen": 3000,
+  "wb_k": 3250,
+  "ev": 0.0,
+  "ladder_test": {
+   "chosen": 3250,
    "tried": [
-    [
-     3000,
-     44,
-     1250
-    ]
+    {
+     "frame_luma": 45.7,
+     "plaster_rb": 39,
+     "plaster_hue": 22.0,
+     "n_plaster": 1238,
+     "teak_hue": 13.5,
+     "n_teak": 3281,
+     "teal_hue": null,
+     "n_teal": 0,
+     "wb": 3000,
+     "miss": 0.5,
+     "pass": false
+    },
+    {
+     "frame_luma": 45.3,
+     "plaster_rb": 50,
+     "plaster_hue": 24.2,
+     "n_plaster": 1235,
+     "teak_hue": 15.2,
+     "n_teak": 3275,
+     "teal_hue": null,
+     "n_teal": 0,
+     "wb": 3250,
+     "miss": 0.0,
+     "pass": true
+    },
+    {
+     "frame_luma": 45.1,
+     "plaster_rb": 60,
+     "plaster_hue": 25.4,
+     "n_plaster": 1213,
+     "teak_hue": 15.7,
+     "n_teak": 3260,
+     "teal_hue": null,
+     "n_teal": 0,
+     "wb": 3500,
+     "miss": 0.0,
+     "pass": true
+    },
+    {
+     "frame_luma": 44.8,
+     "plaster_rb": 70,
+     "plaster_hue": 26.6,
+     "n_plaster": 1217,
+     "teak_hue": 16.8,
+     "n_teak": 3262,
+     "teal_hue": null,
+     "n_teal": 0,
+     "wb": 3800,
+     "miss": 0.0,
+     "pass": true
+    },
+    {
+     "frame_luma": 44.6,
+     "plaster_rb": 79,
+     "plaster_hue": 27.9,
+     "n_plaster": 1200,
+     "teak_hue": 17.5,
+     "n_teak": 3248,
+     "teal_hue": null,
+     "n_teal": 0,
+     "wb": 4200,
+     "miss": 0.0,
+     "pass": true
+    },
+    {
+     "frame_luma": 44.2,
+     "plaster_rb": 94,
+     "plaster_hue": 28.6,
+     "n_plaster": 1192,
+     "teak_hue": 18.1,
+     "n_teak": 3246,
+     "teal_hue": null,
+     "n_teal": 0,
+     "wb": 5000,
+     "miss": 0.0,
+     "pass": true
+    }
    ]
   }
  }
