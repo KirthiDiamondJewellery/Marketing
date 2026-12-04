@@ -132,7 +132,7 @@ def m_zellige():
 def _brick_uv_mat():
     """r1 review: hand-made brick slips (procedural, mesh UVs = metres along the wall / z): 215 x 65 mm running bond, flat faces with soft
     2-3 mm arrises, per-brick red -> sepia colour and firing variation, 10 mm recessed lime mortar"""
-    name = PFX + 'brick handmade v2'
+    name = PFX + 'brick handmade v3'
     m = bpy.data.materials.get(name)
     if m: return m
     from decor import _N, _math, _mixc, _ramp, _noise, _bump
@@ -141,18 +141,18 @@ def _brick_uv_mat():
     rnd, jm, edge = VB._tile_grid(nt, u, v, 0.225, 0.075, 0.010, running=True)
     r1, r2, r3 = VB._sepv(nt, rnd)
     vec = VB._vadd(nt, VB._comb(nt, u, v, 0.0), VB._vadd(nt, rnd, (9.0, 9.0, 9.0), 'MULTIPLY'))
-    c = _ramp(nt, r1, [(0.0, col('#8e4330')), (0.25, col('#a8543a')), (0.5, col('#b9643f')), (0.72, col('#9a5a3e')), (0.88, col('#7d4a36')), (1.0, col('#c27a52'))])
+    c = _ramp(nt, r1, [(0.0, col('#9a4a2a')), (0.3, col('#8a4428')), (0.55, col('#7c4026')), (0.8, col('#6b3a22')), (1.0, col('#a3552f'))])
     burn = _noise(nt, vec, 18.0, 3.0, 0.6)
     c = _mixc(nt, _math(nt, 'MULTIPLY', _math(nt, 'SMOOTHSTEP', 0.5, 0.8, burn), 0.55), c, col('#5d3427'))
     c = _mixc(nt, _math(nt, 'MULTIPLY', _math(nt, 'SMOOTHSTEP', 0.6, 0.0, edge), 0.35), c, col('#6b3a2a'))
     spk = _N(nt, 'TexVoronoi', Scale=420.0); L(vec, spk.inputs['Vector'])
     c = _mixc(nt, _math(nt, 'MULTIPLY', _math(nt, 'LESS_THAN', spk.outputs['Distance'], 0.1), 0.35), c, col('#d9b48c'))
-    lime = _mixc(nt, _math(nt, 'MULTIPLY', _noise(nt, vec, 60.0, 2.0), 0.7), col('#a99d86'), col('#8c816c'))
+    lime = _mixc(nt, _math(nt, 'MULTIPLY', _noise(nt, vec, 60.0, 2.0), 0.5), col('#cfc3ab'), col('#b8ab92'))
     c = _mixc(nt, jm, c, lime); L(c, p.inputs['Base Color'])
     L(_math(nt, 'ADD', _math(nt, 'MULTIPLY_ADD', burn, 0.1, 0.78), _math(nt, 'MULTIPLY', jm, 0.1), clamp=True), p.inputs['Roughness'])
     face = _math(nt, 'MULTIPLY', _noise(nt, vec, 28.0, 4.0, 0.6), 0.55)
     h = _math(nt, 'ADD', _math(nt, 'MULTIPLY', _math(nt, 'SMOOTHSTEP', 0.0, 0.6, edge), 1.0), face)
-    L(_bump(nt, h, 0.8, 0.005), p.inputs['Normal'])
+    L(_bump(nt, h, 1.0, 0.004), p.inputs['Normal'])
     return m
 
 def _teak_vertical():
@@ -343,7 +343,7 @@ def powder():
     if lin:
         from common import bounds
         lo, hi = bounds([lin]); door = (lo.y, hi.y)
-    sk = VB.wall_panel(PFX + 'Powder Room – skirting E', rect, 'E', y0 + t, y1 - t, 0.0, 0.08, olive, t=t, holes=[(door[0] - 0.001, door[1] + 0.001, -1.0, 2.2)], bevel=0.003)   # butts the N / S runs
+    sk = VB.wall_panel(PFX + 'Powder Room – skirting E', rect, 'E', y0 + t, y1 - t, 0.0, 0.10, olive, t=t, holes=[(door[0] - 0.001, door[1] + 0.001, -1.0, 2.2)], bevel=0.003)   # butts the N / S runs
     if sk: _adopt(_root(PFX + 'Powder Room – skirting E root', [sk]), room)
     # 11: NE pier face gets the mural
     w = _o('Walls'); mural = bpy.data.materials.get('Baths palm panorama')
@@ -385,9 +385,9 @@ def master():
             for c in o.children: _move_world(c, (0, 0, 0.07), note='#37 above the raised mirror')
         else: _move_world(o, (0, 0, 0.07), note='#37 bottom rail 1.23 -> 1.30, clear of the spout lever')
     # 26: lighter verde
-    wall_m = m_verde(PFX + 'verde marble bookmatched v3', 0.6, 1.2, 0.0015, 0.18)
-    floor_m = m_verde(PFX + 'verde marble honed v3', 0.6, 0.6, 0.0018, 0.36)
-    slab_m = m_verde(PFX + 'verde slab v3', 0.0, 0.0, 0.0, 0.2)
+    wall_m = m_verde(PFX + 'verde marble bookmatched v6', 1.2, 3.0, 0.0015, 0.18)
+    floor_m = m_verde(PFX + 'verde marble honed v6', 0.6, 0.6, 0.0018, 0.36)
+    slab_m = m_verde(PFX + 'verde slab v6', 0.0, 0.0, 0.0, 0.2)
     swaps = {'Baths verde marble': wall_m, 'Baths verde marble honed': floor_m, 'Baths verde slab': slab_m}
     w = _o('Walls'); n = 0
     if w and wall_m:
@@ -495,12 +495,13 @@ def m_verde(name, tw, th, joint, rough):
         jm = _math(nt, 'SMOOTHSTEP', joint * 0.5 + 0.0004, joint * 0.5 - 0.0002, dd); edge = _math(nt, 'SMOOTHSTEP', joint * 0.5, joint * 0.5 + 0.002, dd)
     else:
         vec = VB._wpos(nt); jm = None; edge = None
-    c, vm = VB._veined(nt, vec, col('#2c5040'), col('#3f6b55'), col('#bdb899'), scale=0.75, width=0.014, amount=0.38, fine=0.45, c_fine=col('#628a72'), distort=2.0)
+    mp = _N(nt, 'Mapping'); mp.inputs['Rotation'].default_value = (0.0, math.radians(35), math.radians(35)); mp.inputs['Scale'].default_value = (1.0, 0.35, 1.0); nt.links.new(vec, mp.inputs['Vector']); vec = mp.outputs[0]
+    c, vm = VB._veined(nt, vec, col('#3f6b55'), col('#4a7560'), col('#e6dcc4'), scale=0.7, width=0.016, amount=0.8, fine=0.45, c_fine=col('#8fae98'), distort=1.4)
     cl = _noise(nt, VB._vadd(nt, vec, (4.0, 9.0, 2.0)), 1.1, 5.0, 0.62, 2.5)
-    c = _mixc(nt, _math(nt, 'MULTIPLY', _math(nt, 'SMOOTHSTEP', 0.45, 0.8, cl), 0.5), c, col('#22443a'))
+    c = _mixc(nt, _math(nt, 'MULTIPLY', _math(nt, 'SMOOTHSTEP', 0.45, 0.8, cl), 0.4), c, col('#335b48'))
     mot = _noise(nt, vec, 7.0, 5.0, 0.6, 1.0)
-    c = _mixc(nt, _math(nt, 'MULTIPLY', _math(nt, 'SMOOTHSTEP', 0.5, 0.75, mot), 0.25), c, col('#557f66'))
-    if jm is not None: c = _mixc(nt, jm, c, col('#cfc6ad'))
+    c = _mixc(nt, _math(nt, 'MULTIPLY', _math(nt, 'SMOOTHSTEP', 0.5, 0.75, mot), 0.25), c, col('#55806a'))
+    if jm is not None: c = _mixc(nt, jm, c, col('#d8d0bc'))
     L(c, p.inputs['Base Color'])
     rr = _math(nt, 'MULTIPLY_ADD', _noise(nt, vec, 3.0, 2.0), 0.08, rough - 0.04)
     if jm is not None: rr = _math(nt, 'ADD', rr, _math(nt, 'MULTIPLY', jm, 0.5), clamp=True)
@@ -520,7 +521,7 @@ def m_print(name, base, ink, kind='bagru', ink2=None, scale=0.05):
     if m: return m
     from decor import _N, _math, _mixc, _noise, _bump
     col = C.col; m, nt, p = VB._new(name); L = nt.links.new; ob = _N(nt, 'TexCoord').outputs['Object']; x, y, z = VB._sepv(nt, ob)
-    a = _math(nt, 'ADD', x, y); b = z
+    a = x; b = _math(nt, 'ADD', y, z)
     if kind == 'flat': a, b = x, y
     jit = _math(nt, 'MULTIPLY', _noise(nt, ob, 40.0, 2.0), 0.08)       # hand-printed wobble
     au = _math(nt, 'DIVIDE', _math(nt, 'ADD', a, _math(nt, 'MULTIPLY', jit, scale)), scale); bv = _math(nt, 'DIVIDE', b, scale)
@@ -676,7 +677,7 @@ def mosaic_panel(room, rect, slab):
     if old: _remove(old)
     else: _skip('Master Bathroom – mosaic panel')
     br = antique_brass(); zs, zp = 1.23, 1.25; tr = 0.010; a0, a1 = x0 + tr, x1 - tr; w_m, h_m = a1 - a0, H - zp
-    img = _lotus_motif(w_m, h_m); sm = m_smalti(PFX + 'smalti lotus v2', img, a0, zp, w_m, h_m)
+    ia, idt = andamento_images(w_m, h_m); sm = m_smalti3(PFX + 'smalti lotus andamento', ia, idt, a0, zp, w_m, h_m)
     parts = [VB.wall_panel(PFX + f'{room} – smalti panel', rect, 'N', a0, a1, zp, H, sm, t=0.012, bevel=0.0)]
     parts.append(VB.wall_panel(PFX + f'{room} – smalti trim W', rect, 'N', x0, a0, zp, H, br, t=0.016, bevel=0.002))
     parts.append(VB.wall_panel(PFX + f'{room} – smalti trim E', rect, 'N', a1, x1, zp, H, br, t=0.016, bevel=0.002))
@@ -687,7 +688,113 @@ def mosaic_panel(room, rect, slab):
     parts.append(_light(PFX + f'{room} – smalti wash', 'AREA', ((a0 + a1) / 2, y1 - 0.034, zp + 0.012), 14.0 * w_m, aim=((a0 + a1) / 2, y1 + 0.02, 3.0),
                         size=0.03, sx=w_m - 0.08, sy=0.02, spread=50))
     _adopt(_root(PFX + f'{room} – smalti lotus panel', parts), room)
-    REP['changed'].append('r1: master mosaic rebuilt as one continuous 12 mm hand-cut smalti lotus panel (pier removed), brass trim, 20 mm sill')
+    REP['changed'].append('r1-r2: master mosaic = one continuous panel of hand-laid 12 mm smalti in andamento (3 rows along every outline), lotus motif -15 %, brass trim, 20 mm sill')
+
+# ------------------------------------------------------------------------------------------------ round 3: andamento smalti
+def _lotus_labels(w_m, h_m, ppm):
+    """label image of the lotus motif (scaled 0.85 about the bottom centre so the top bud stays >= 150 mm under the ceiling):
+    0 ground, 1 petal (coral / rust), 2 petal heart (cream), 3 lily pad (verde), 4 stem (deep green), 5 gold (water lines, birds, pad veins)"""
+    from PIL import Image, ImageDraw
+    W, Hh = int(w_m * ppm), int(h_m * ppm); im = Image.new('L', (W, Hh), 0); d = ImageDraw.Draw(im); k = 0.85; cx = w_m / 2
+    def P(xm, zm): return ((cx + (xm - cx) * k) * ppm, (h_m - zm * k) * ppm)
+    def petal(px0, pz0, L, wdt, ang, fill):
+        pts = [(t / 40 * L, math.sin(math.pi * t / 40) ** 0.85 * wdt) for t in range(41)]; pts = pts + [(t, -s) for (t, s) in reversed(pts)]
+        ca, sa = math.cos(ang), math.sin(ang); d.polygon([P(px0 + a * ca - b * sa, pz0 + a * sa + b * ca) for a, b in pts], fill=fill)
+    def lotus(lx, lz, s):
+        for ang, L in ((90, 1.0), (62, 0.92), (118, 0.92), (35, 0.78), (145, 0.78), (12, 0.6), (168, 0.6)): petal(lx, lz, 0.30 * s * L, 0.075 * s * L, math.radians(ang), 1)
+        for ang, L in ((90, 0.62), (70, 0.55), (110, 0.55)): petal(lx, lz + 0.02 * s, 0.30 * s * L, 0.04 * s * L, math.radians(ang), 2)
+    def stem(x0, z0, x1, z1, bend):
+        d.line([P(x0 + (x1 - x0) * t + bend * math.sin(math.pi * t), z0 + (z1 - z0) * t) for t in [i / 30 for i in range(31)]], fill=4, width=max(3, int(0.022 * ppm * k)))
+    def leaf(lx, lz, r, notch=20):
+        a0, b0 = P(lx - r, lz + r * 0.42); a1, b1 = P(lx + r, lz - r * 0.42)
+        d.pieslice([a0, b0, a1, b1], start=-90 + notch / 2, end=270 - notch / 2, fill=3)
+        for j in range(9):
+            a = math.radians(-90 + notch / 2 + j * (360 - notch) / 8); d.line([P(lx, lz), P(lx + r * 0.9 * math.cos(a), lz - r * 0.38 * math.sin(a))], fill=5, width=max(2, int(0.010 * ppm)))
+    for i, zz in enumerate((0.10, 0.20)):
+        d.line([P(xx / 100.0, zz + 0.012 * math.sin(xx / 100.0 * 9 + i)) for xx in range(-40, int(w_m * 100) + 41)], fill=5, width=max(3, int(0.014 * ppm)))
+    for (sx, top, bend, s) in ((cx, 1.22, 0.05, 1.9), (cx - 0.92, 0.98, -0.06, 1.45), (cx + 0.95, 1.02, 0.06, 1.45)): stem(sx, 0.12, sx, top - 0.12 * s, bend)
+    for (bx, bt, bend) in ((cx - 0.48, 0.80, -0.04), (cx + 0.52, 0.84, 0.04), (cx - 1.30, 0.66, 0.03), (cx + 1.28, 0.70, -0.03)): stem(bx, 0.12, bx, bt, bend)
+    for (lx, lz, r) in ((cx - 0.72, 0.36, 0.34), (cx + 0.78, 0.40, 0.32), (cx - 0.20, 0.26, 0.24), (cx + 0.26, 0.24, 0.22), (cx - 1.22, 0.28, 0.2), (cx + 1.22, 0.30, 0.2)): leaf(lx, lz, r)
+    for (sx, top, bend, s) in ((cx, 1.22, 0.05, 1.9), (cx - 0.92, 0.98, -0.06, 1.45), (cx + 0.95, 1.02, 0.06, 1.45)): lotus(sx, top - 0.12 * s, s)
+    for (bx, bt) in ((cx - 0.48 - 0.04 * 0, 0.80), (cx + 0.52, 0.84), (cx - 1.30, 0.66), (cx + 1.28, 0.70)):
+        petal(bx, bt, 0.24, 0.075, math.radians(90), 1); petal(bx, bt, 0.18, 0.045, math.radians(90), 2)
+    for (bx, bz, s) in ((cx - 0.55, 1.40, 1.4), (cx + 0.38, 1.48, 1.1)):
+        for sg in (-1, 1):
+            a0, b0 = P(bx + sg * 0.09 * s - 0.09 * s, bz + 0.05 * s); a1, b1 = P(bx + sg * 0.09 * s + 0.09 * s, bz - 0.05 * s)
+            d.arc([a0, b0, a1, b1], start=200, end=340, fill=5, width=max(3, int(0.014 * ppm)))
+    import numpy as np
+    return np.asarray(im)
+
+def andamento_images(w_m, h_m, s=0.012, joint=0.0016, ppm=1250, seed=21):
+    """lay real tesserae: 3 rows of andamento following every outline (tiles oriented along the contour), opus tessellatum in the ground;
+    every tile +-3 deg, +-1.5 mm, own tone. Returns packed (albedo sRGB, data RGB = metal / rough / height) images."""
+    import numpy as np
+    from PIL import Image, ImageDraw, ImageFilter
+    from scipy import ndimage
+    key = f'v8_smalti3b_{int(w_m * 1000)}x{int(h_m * 1000)}'
+    pa, pd = (os.path.join(VB.TEXDIR, key + sfx + '.png') for sfx in ('_albedo', '_data'))
+    if not (os.path.exists(pa) and os.path.exists(pd)):
+        os.makedirs(VB.TEXDIR, exist_ok=True)
+        lab = _lotus_labels(w_m, h_m, ppm); Hh, W = lab.shape; sp = s * ppm; rng = np.random.RandomState(seed)
+        edge = np.zeros_like(lab, bool); edge[:, 1:] |= lab[:, 1:] != lab[:, :-1]; edge[1:, :] |= lab[1:, :] != lab[:-1, :]
+        dist = ndimage.distance_transform_edt(~edge); gy, gx = np.gradient(ndimage.gaussian_filter(dist, 2.0))
+        pts = []; occ = {}
+        def free(x, y, mind):
+            cx_, cy_ = int(x // sp), int(y // sp)
+            for i in range(cx_ - 1, cx_ + 2):
+                for j in range(cy_ - 1, cy_ + 2):
+                    for (qx, qy) in occ.get((i, j), ()):
+                        if (qx - x) ** 2 + (qy - y) ** 2 < mind * mind: return False
+            return True
+        def put(x, y, ang):
+            pts.append((x, y, ang)); occ.setdefault((int(x // sp), int(y // sp)), []).append((x, y))
+        for kk in range(3):                                           # andamento rows along every outline
+            band = np.argwhere(np.abs(dist - (kk + 0.5) * sp) < 0.7); rng.shuffle(band)
+            for (y, x) in band:
+                if free(x, y, 0.93 * sp): put(float(x), float(y), math.atan2(gy[y, x], gx[y, x]))
+        for y in np.arange(sp / 2, Hh, sp):                          # tessellatum in the open ground
+            off = (int(y / sp) % 2) * sp * 0.5
+            for x in np.arange(sp / 2 + off - sp, W + sp, sp):
+                xi, yi = int(min(W - 1, max(0, x))), int(min(Hh - 1, y))
+                if dist[yi, xi] > 2.6 * sp and free(x, y, 0.9 * sp): put(float(x), float(y), 0.0)
+        # gold drifts in the ground (clustered, ~30 %), never single specks
+        nz = ndimage.gaussian_filter(rng.rand(Hh // 16 + 1, W // 16 + 1), 2.2); nz = (nz - nz.min()) / (nz.max() - nz.min() + 1e-9)
+        thr = np.percentile(nz, 70)
+        pal = {0: [(0.86, 0.80, 0.68), (0.50, 0.38, 0.24), (0.44, 0.33, 0.21), (0.56, 0.43, 0.28)],        # cream / bronze / umber ground
+               1: [(0.80, 0.42, 0.30), (0.74, 0.36, 0.25), (0.66, 0.30, 0.20), (0.85, 0.50, 0.38)],        # coral / rust petals
+               2: [(0.94, 0.90, 0.80), (0.90, 0.85, 0.72)], 3: [(0.27, 0.47, 0.37), (0.33, 0.55, 0.43), (0.22, 0.40, 0.31)],
+               4: [(0.18, 0.33, 0.24), (0.22, 0.38, 0.28)], 5: [(0.80, 0.63, 0.30), (0.88, 0.72, 0.38), (0.72, 0.55, 0.25)]}
+        gold = pal[5]
+        A = Image.new('RGB', (W, Hh), (52, 44, 34)); D = Image.new('RGB', (W, Hh), (0, 230, 0)); da, dd = ImageDraw.Draw(A), ImageDraw.Draw(D)
+        for (x, y, ang) in pts:
+            xi, yi = int(min(W - 1, max(0, x))), int(min(Hh - 1, max(0, y))); L = int(lab[yi, xi])
+            if L == 0 and nz[yi // 16, xi // 16] > thr: cset, metal = gold, 1
+            else: cset, metal = pal[L], 1 if L == 5 else 0
+            if L == 0 and not metal: pick = cset[0] if rng.rand() < 0.12 else cset[1 + rng.randint(3)]
+            else: pick = cset[rng.randint(len(cset))]
+            c = np.array(pick) * rng.uniform(0.92, 1.06); c = tuple(int(255 * min(1.0, v)) for v in c)
+            hs = (sp - joint * ppm) / 2 + rng.uniform(-0.75, 0.75) * 0.0015 * ppm; a = ang + rng.uniform(-1, 1) * math.radians(3)
+            ca, sa = math.cos(a), math.sin(a); poly = [(x + ca * u - sa * v, y + sa * u + ca * v) for u, v in ((-hs, -hs), (hs, -hs), (hs, hs), (-hs, hs))]
+            da.polygon(poly, fill=c); dd.polygon(poly, fill=(255 if metal else 0, int(255 * (0.22 if metal else rng.uniform(0.18, 0.42))), 255))
+        Dn = np.asarray(D).copy(); Dn[..., 2] = np.asarray(Image.fromarray(Dn[..., 2]).filter(ImageFilter.GaussianBlur(1.2)))
+        A.save(pa); Image.fromarray(Dn).save(pd)
+    ia = bpy.data.images.load(pa, check_existing=True); idt = bpy.data.images.load(pd, check_existing=True); idt.colorspace_settings.name = 'Non-Color'
+    for im in (ia, idt):
+        try: im.pack()
+        except Exception: pass
+    return ia, idt
+
+def m_smalti3(name, ia, idt, x0, z0, w_m, h_m):
+    m = bpy.data.materials.get(name)
+    if m: return m
+    from decor import _N, _math, _bump
+    m, nt, p = VB._new(name); L = nt.links.new; x, y, z = VB._sepv(nt, VB._wpos(nt))
+    vec = VB._comb(nt, _math(nt, 'DIVIDE', _math(nt, 'SUBTRACT', x, x0), w_m), _math(nt, 'DIVIDE', _math(nt, 'SUBTRACT', z, z0), h_m), 0.0)
+    ta = _N(nt, 'TexImage'); ta.image = ia; ta.extension = 'EXTEND'; L(vec, ta.inputs['Vector'])
+    td = _N(nt, 'TexImage'); td.image = idt; td.extension = 'EXTEND'; L(vec, td.inputs['Vector'])
+    mt, rg, ht = VB._sepv(nt, td.outputs['Color'])
+    L(ta.outputs['Color'], p.inputs['Base Color']); L(mt, p.inputs['Metallic']); L(rg, p.inputs['Roughness'])
+    L(_bump(nt, ht, 0.7, 0.0015), p.inputs['Normal']); return m
 
 # ------------------------------------------------------------------------------------------------ passes
 def _room_of(o):
@@ -697,7 +804,7 @@ def _room_of(o):
 
 def metals():
     """STYLE: antique brass everywhere -> every bathroom metal (Bath 1 black, master bronze, the older aged brass, downlight trims)"""
-    ab = antique_brass(); swap = {'Baths matte black metal', 'Baths aged bronze', 'Decor brass aged', 'Baths downlight trim'}; n = 0
+    ab = antique_brass(); swap = {'Baths matte black metal', 'Baths aged bronze', 'Decor brass aged', 'Baths downlight trim', 'Baths shower face'}; n = 0
     for o in bpy.data.objects:
         if o.type != 'MESH' or not _room_of(o): continue
         for i, mm in enumerate(o.data.materials):
@@ -705,8 +812,12 @@ def metals():
     REP['changed'].append(f'r1: {n} bathroom metal slots (black / bronze / aged brass / trims) -> shared Antique brass')
     g = bpy.data.materials.get('Glass pane baths')
     if g:
-        pb = next(nd for nd in g.node_tree.nodes if nd.type == 'BSDF_PRINCIPLED'); pb.inputs['Base Color'].default_value = (0.98, 0.99, 0.985, 1)
-        REP['changed'].append('shower glass: low-iron clear (no tint)')
+        pb = next(nd for nd in g.node_tree.nodes if nd.type == 'BSDF_PRINCIPLED'); pb.inputs['Base Color'].default_value = (*C.col('#f4f7f5'), 1)
+        REP['changed'].append('shower glass: low-iron clear #f4f7f5')
+    ln = bpy.data.materials.get('Baths downlight lens')
+    if ln:
+        pl = next(nd for nd in ln.node_tree.nodes if nd.type == 'BSDF_PRINCIPLED'); pl.inputs['Emission Color'].default_value = (1.0, 0.56, 0.24, 1); pl.inputs['Base Color'].default_value = (1.0, 0.85, 0.65, 1)
+        REP['changed'].append('downlight lenses: 2700 K emission (no cool / green read in mirrors)')
 
 def _towel_stack(name, specs, loc, rot=0.0):
     """folded towels: specs [(material, w, d, h)], bottom to top, slight offsets"""
@@ -758,8 +869,9 @@ def textiles():
     if jm: jm.data.materials[0] = _jute_border(PFX + 'jute mat teal border', b3[1])
     # Master: rust / fuchsia ikat stack on the vanity's free north end, rust ikat bath mat in front of the vanity
     mb = PAL['Master Bathroom']
-    st = _towel_stack(PFX + 'Master Bathroom – folded towels', [(m_print(PFX + 'M towel rust', mb[0], mb[1], 'ikat'), 0.24, 0.17, 0.04),
-                      (m_print(PFX + 'M towel fuchsia', mb[1], '#f1c9a8', 'ikat'), 0.23, 0.16, 0.036)], (-7.62, -5.74, 0.86), 0.0)
+    t1 = _soft_box(PFX + 'Master Bathroom – folded towel 0', 0.24, 0.17, 0.042, m_print(PFX + 'M towel rust', mb[0], mb[1], 'ikat', scale=0.03), 1)
+    t2 = _soft_box(PFX + 'Master Bathroom – folded towel 1', 0.23, 0.16, 0.038, m_print(PFX + 'M towel fuchsia', mb[1], '#f1c9a8', 'ikat', scale=0.03), 2); t2.location.z = 0.040
+    st = _root(PFX + 'Master Bathroom – folded towels', [t1, t2]); st.location = (-7.62, -5.74, 0.86)
     _adopt(st, 'Master Bathroom')
     mat_ = C.box(PFX + 'Master Bathroom – bath mat', (0.50, 0.80, 0.009), (-7.06, -6.08, 0.0045), m_print(PFX + 'M mat ikat', mb[0], mb[1], 'ikat', ink2='#e9c79b', scale=0.08), bevel=0.003)
     _adopt(mat_, 'Master Bathroom')
@@ -826,8 +938,8 @@ def shelves():
     def add(s, room, o):
         _adopt(o, room); bpy.context.view_layer.update(); mw = o.matrix_basis.copy() if o.parent is None else o.matrix_world.copy()
         o.parent = s; o.matrix_parent_inverse = s.matrix_world.inverted() @ mw @ o.matrix_basis.inverted()
-    # Bath 1: smoked-glass jar + trailing rhipsalis (upper), rani-pink glass soap bottle, leaf-green face cloths (lower)
-    s = get('Bathroom 1')
+    # (Bath 1-3 shelves are replaced by teak ledges in ledges(); only powder + master keep the hoop shelf)
+    s = None
     if s:
         jc = pos(s, 'jar'); bx = pos(s, 'lattice box')
         jar = _o(f'{s.name} jar')
@@ -837,8 +949,7 @@ def shelves():
                                             spread=0.15, bias=s.matrix_world.to_euler().z - math.pi / 2))
         so = _o(f'{s.name} soap')
         if so: so.data.materials[0] = m_glass_col(PFX + 'rani pink glass', '#d81b72', 0.05)
-    # Bath 2: amber apothecary jar with cotton buds (upper), peacock-blue glass bottle (lower), keep the brass lattice box
-    s = get('Bathroom 2')
+    s = None
     if s:
         jc = pos(s, 'jar'); _clear_items(s, ('pothos', 'water', 'jar', 'jar collar'))
         if jc:
@@ -852,8 +963,7 @@ def shelves():
             r = _root(PFX + 'Bathroom 2 – apothecary', parts); r.location = (c.x, c.y, zb); add(s, 'Bathroom 2', r)
         so = _o(f'{s.name} soap')
         if so: so.data.materials[0] = m_glass_col(PFX + 'peacock glass', PAL['Bathroom 2'][0], 0.05)
-    # Bath 3: terracotta pot with a fern (upper), rolled teal ikat towel on the lower shelf
-    s = get('Bathroom 3')
+    s = None
     if s:
         jc = pos(s, 'jar'); bx = pos(s, 'lattice box'); _clear_items(s, ('pothos', 'water', 'jar', 'jar collar', 'lattice box', 'soap', 'pump', 'pump collar'))
         if jc:
@@ -921,14 +1031,14 @@ def details():
             far_lo = abs(cc.y - lo.y) > abs(cc.y - hi.y); fy = lo.y - 0.0051 if far_lo else hi.y + 0.0051; loc = (cg.x, fy, zc_); sz = (0.016, 0.010, hz)
         cap = C.box(PFX + nm.replace(PFX, '') + ' edge cap', sz, loc, ab, bevel=0.002); _adopt(cap, _room_of(s) or nm.replace(PFX, '').split(' – ')[0])
     # louvre vents in the baths: frosted glass blades in black steel
-    lg = C.mat(PFX + 'louvre frosted glass', '#f4f2ec', 0.4, 0.0, Transmission_Weight=0.9, IOR=1.5)
+    lg = C.mat(PFX + 'louvre frosted glass warm', '#f2ece0', 0.45, 0.0, Transmission_Weight=0.9, IOR=1.5)
     ls = C.mat(PFX + 'black steel', '#16161a', 0.45, 0.9)
     for nm in ('Vent West Balcony – Bath 1 louvres', 'Vent West Balcony – Bath 2 louvres', 'Vent Bath 3 – Deck & Terrace Garden louvres', 'Vent Master Bath – outside louvres'):
         o = _o(nm)
         if not o: continue
         for i, mm in enumerate(o.data.materials):
             if mm and 'glass' in mm.name.lower(): o.data.materials[i] = lg
-            elif mm: o.data.materials[i] = ls
+            elif mm: o.data.materials[i] = ab
     # roll holders: a visible round brass backplate
     for r in RECT:
         h = _o(f'{r} – roll holder')
@@ -960,6 +1070,160 @@ def details():
         if o: _move_world(o, (-0.15, 0, 0), note='r1: beside the mirror, not in front of it')
 
 
+# ------------------------------------------------------------------------------------------------ round 3: ledges, towels, vanity axes
+def _bottle(name, glass, cap, h=0.16, r=0.032):
+    b = VB._rev(name, [(0.0, 0.0), (r, 0.0), (r * 1.04, 0.006), (r * 1.04, h * 0.68), (r * 0.62, h * 0.8), (r * 0.38, h * 0.86), (r * 0.38, h * 0.93), (0.0, h * 0.93)], glass, 40)
+    c = C.cyl(name + ' cap', r * 0.42, h * 0.07, (0, 0, h * 0.965), cap, segments=24, bevel=0.002)
+    n = C.cyl(name + ' nozzle', 0.004, 0.03, (0.012, 0, h * 1.0), cap, segments=10, axis='X')
+    return [b, c, n]
+
+def _soft_box(name, w, d, h, m, seed=1):
+    """folded towel with soft, slightly sagging edges (rounded box, top sag, bulging sides)"""
+    import random; rng = random.Random(seed); o = C.box(name, (w, d, h), (0, 0, h / 2), m, bevel=min(h * 0.47, 0.016), segments=6)
+    from mathutils import noise as mn
+    for v in o.data.vertices:
+        co = v.co; t = co.z / h
+        co.z -= 0.0035 * (1 - (2 * co.x / w) ** 2) * t + 0.0012 * mn.noise(co * 40.0)
+        co.x *= 1.0 + 0.03 * math.sin(math.pi * t); co.y *= 1.0 + 0.02 * math.sin(math.pi * t)
+    o.rotation_euler = (0, 0, rng.uniform(-0.04, 0.04)); return o
+
+def _ring_towel(name, m, ab, r=0.085, w=0.22, front=0.30, back=0.25):
+    """brass towel ring (wall at y=0, ring in the X-Z plane 55 mm off the wall, centre at z=0) with a soft printed hand towel through it"""
+    parts = [C.cyl(name + ' rose', 0.026, 0.012, (0, -0.006, r + 0.03), ab, segments=32, axis='Y', bevel=0.003)]
+    parts.append(VB._tube(name + ' arm', [(0, -0.012, r + 0.03), (0, -0.055, r + 0.03), (0, -0.055, r + 0.006)], 0.006, ab, seg=10))
+    parts.append(VB._tube(name + ' ring', [(r * math.sin(a), -0.055, r * math.cos(a)) for a in [TAU * i / 48 for i in range(49)]], 0.0065, ab, seg=10))
+    bm = bmesh.new(); nx, nz = 14, 26; rows = []
+    L = front + back + 0.04
+    from mathutils import noise as mn
+    for j in range(nz + 1):
+        t = j / nz * L; row = []
+        for i in range(nx + 1):
+            u = i / nx - 0.5
+            if t < back: zz = -r - (back - t); yy = -0.055 + 0.013; ww = w * (0.55 + 0.45 * min(1.0, (back - t) / 0.12))
+            elif t < back + 0.04: a = (t - back) / 0.04 * math.pi; zz = -r - 0.004 + 0.012 * math.sin(a); yy = -0.055 + 0.013 * math.cos(a); ww = w * 0.55
+            else: tt = t - back - 0.04; zz = -r - tt; yy = -0.055 - 0.013 - 0.004 * min(1.0, tt / 0.1); ww = w * (0.55 + 0.45 * min(1.0, tt / 0.12))
+            x = u * ww; fold = 0.006 * math.sin(u * math.pi * 5) * min(1.0, abs(zz + r) / 0.1)
+            co = Vector((x, yy + (fold if t > back else -fold), zz)) + Vector((0, 0.0015 * mn.noise(Vector((x * 30, zz * 30, 0.3))), 0))
+            row.append(bm.verts.new(co))
+        rows.append(row)
+    for j in range(nz):
+        for i in range(nx): bm.faces.new((rows[j][i], rows[j][i + 1], rows[j + 1][i + 1], rows[j + 1][i]))
+    tw = C.obj_from_bm(name + ' towel', bm, m)
+    so = tw.modifiers.new('thick', 'SOLIDIFY'); so.thickness = 0.004; so.offset = 0.0
+    sd = tw.modifiers.new('soft', 'SUBSURF'); sd.levels = 1; sd.render_levels = 2
+    for pl in tw.data.polygons: pl.use_smooth = True
+    parts.append(tw); return _root(name, parts)
+
+def _ledge(name, ab, L=0.60, d=0.12, t=0.03):
+    """120 mm old-teak ledge on two antique-brass brackets (wall at y=0, top of the board at z=0)"""
+    teak = bpy.data.materials.get('Baths teak') or VB.m_wood('teak')
+    parts = [C.box(name + ' board', (L, d, t), (0, -d / 2, -t / 2), teak, bevel=0.0025)]
+    for sx in (-1, 1):
+        x = sx * (L / 2 - 0.08)
+        parts.append(C.box(name + ' bracket plate', (0.025, 0.006, 0.09), (x, -0.003, -t - 0.045), ab, bevel=0.0015))
+        parts.append(C.box(name + ' bracket arm', (0.012, d - 0.02, 0.012), (x, -(d - 0.02) / 2 - 0.006, -t - 0.006), ab, bevel=0.002))
+        parts.append(VB._tube(name + ' bracket brace', [(x, -0.006, -t - 0.085), (x, -(d - 0.03), -t - 0.012)], 0.004, ab, seg=8))
+    return parts
+
+def ledges():
+    """r2 review: the two-tier hoop shelf stays in 2 rooms only (powder, master); Bath 1-3 get a 120 mm teak ledge on brass brackets in its
+    place, styled differently per room; the shelf towels are replaced by other towel forms (ring towels, rolled towels)"""
+    ab = antique_brass(); sm = PFX
+    for room in ('Bathroom 1', 'Bathroom 2', 'Bathroom 3'):
+        sh = _o(f'{room} – brass towel shelf')
+        if not sh: _skip(f'{room} shelf'); continue
+        bpy.context.view_layer.update(); loc = sh.matrix_world.translation.copy(); rz = sh.matrix_world.to_euler().z
+        for q in list(sh.children_recursive): pass
+        # also drop any r2 items parented to it
+        _remove(sh)
+        parts = _ledge(PFX + f'{room} – teak ledge', ab)
+        if room == 'Bathroom 1':
+            jar = VB._rev(PFX + 'Bathroom 1 – smoked jar', [(0.0, 0.0), (0.05, 0.0), (0.052, 0.005), (0.052, 0.11), (0.046, 0.125), (0.046, 0.13), (0.0, 0.13)], m_glass_col(PFX + 'smoked glass', '#6f6458', 0.06), 48)
+            jar.location = (-0.17, -0.065, 0.0); parts.append(jar)
+            parts.append(C.cyl(PFX + 'Bathroom 1 – jar soil', 0.046, 0.004, (-0.17, -0.065, 0.11), C.mat(PFX + 'soil', '#3a2a1e', 0.95), segments=32))
+            parts.append(_strands(PFX + 'Bathroom 1 – rhipsalis', (-0.17, -0.065, 0.112), 46, 0.40, C.mat(PFX + 'rhipsalis', '#6b9440', 0.55, Sheen_Weight=0.2), seed=7, spread=0.11, bias=-math.pi / 2))
+            for q in _bottle(PFX + 'Bathroom 1 – green bottle', m_glass_col(PFX + 'leaf green glass', PAL['Bathroom 1'][1], 0.05), ab): q.location.x += 0.14; q.location.y += -0.06; parts.append(q)
+        elif room == 'Bathroom 2':
+            jar = VB._rev(PFX + 'Bathroom 2 – apothecary jar', [(0.0, 0.0), (0.045, 0.0), (0.047, 0.004), (0.047, 0.12), (0.032, 0.135), (0.03, 0.15), (0.0, 0.15)], m_glass_col(PFX + 'amber glass', '#b8661c', 0.04), 48)
+            jar.location = (-0.15, -0.065, 0.0); parts.append(jar)
+            parts.append(C.cyl(PFX + 'Bathroom 2 – apothecary lid', 0.036, 0.018, (-0.15, -0.065, 0.159), ab, segments=32, bevel=0.004))
+            for q in _bottle(PFX + 'Bathroom 2 – peacock bottle', m_glass_col(PFX + 'peacock glass', PAL['Bathroom 2'][0], 0.05), ab): q.location.x += 0.10; q.location.y += -0.06; parts.append(q)
+        else:
+            pot = _pot(PFX + 'Bathroom 3 – fern pot', (-0.17, -0.065, 0.0), 0.05, 0.095); parts.append(pot)
+            parts.append(C.cyl(PFX + 'Bathroom 3 – fern soil', 0.046, 0.004, (-0.17, -0.065, 0.085), C.mat(PFX + 'soil', '#3a2a1e', 0.95), segments=32))
+            parts.append(_fern(PFX + 'Bathroom 3 – fern', (-0.17, -0.065, 0.088)))
+            b3 = PAL['Bathroom 3']
+            for i, (dx, dz, col_) in enumerate(((-0.0, 0.035, b3[0]), (0.075, 0.035, b3[1]), (0.0375, 0.098, b3[0]))):
+                rt = C.cyl(PFX + f'Bathroom 3 – rolled towel {i}', 0.034, 0.108, (0.06 + dx, -0.062, dz), m_print(PFX + f'3 roll {i}', col_, '#f3e6c4' if i != 1 else '#cfe8e6', 'ikat', ink2='#2b241c', scale=0.03), segments=40, axis='Y', bevel=0.014)
+                parts.append(rt)
+        r = _root(PFX + f'{room} – teak ledge root', parts); r.location = (loc.x, loc.y, 1.12); r.rotation_euler = (0, 0, rz); _adopt(r, room)
+    REP['changed'].append('r2: hoop shelf kept in powder + master only; Bath 1-3 -> 120 mm teak ledge on brass brackets, styled per room')
+
+def towels3():
+    ab = antique_brass()
+    # Bath 1: rani-pink bagru hand towel on a brass ring between the WC and the washstand (N wall), leaf-green glass bottle on the washstand
+    p1 = PAL['Bathroom 1']; rect = RECT['Bathroom 1']
+    rt = _ring_towel(PFX + 'Bathroom 1 – towel ring', m_print(PFX + '1 hand towel bagru', p1[0], '#f6d9e5', 'bagru', ink2=p1[1], scale=0.04), ab)
+    VB._put(rt, rect, 'N', -7.17, z=1.18, off=0.019); _adopt(rt, 'Bathroom 1')
+    bt = _root(PFX + 'Bathroom 1 – washstand bottle', _bottle(PFX + 'Bathroom 1 – washstand bottle glass', m_glass_col(PFX + 'leaf green glass', p1[1], 0.05), ab, h=0.15, r=0.028))
+    bt.location = (-6.96, 4.56, 0.86); _adopt(bt, 'Bathroom 1')
+    # Bath 2: peacock bagru hand towel on a ring on the W wall (above the roll holder), saffron glass soap bottle on the vanity
+    p2 = PAL['Bathroom 2']; rect = RECT['Bathroom 2']
+    rt = _ring_towel(PFX + 'Bathroom 2 – towel ring', m_print(PFX + '2 hand towel bagru', p2[0], '#dbe9f0', 'bagru', ink2=p2[1], scale=0.04), ab)
+    VB._put(rt, rect, 'W', -0.66, z=1.22); _adopt(rt, 'Bathroom 2')
+    bt = _root(PFX + 'Bathroom 2 – saffron bottle', _bottle(PFX + 'Bathroom 2 – saffron bottle glass', m_glass_col(PFX + 'saffron glass', p2[1], 0.05), ab, h=0.17, r=0.03))
+    bt.location = (-7.17, -0.56, 0.84); _adopt(bt, 'Bathroom 2')
+    # master: the folded stack is softened (the only folded-stack model in the flat)
+    REP['changed'].append('r2: towels = ring towels (Bath 1, Bath 2), rolled towels on the Bath 3 ledge, soft folded stack (master only), hanging shelf towels (powder, master)')
+
+def vanities3():
+    """r2 review: mirror, tap and basin on one line with a 700 mm mirror (Bath 2 and Bath 3); sconces 100 mm outside the mirror"""
+    teak = bpy.data.materials.get('Baths teak') or VB.m_wood('teak')
+    for room, side, ax, zc, smin in (('Bathroom 2', 'N', -6.85, 1.76, -6.204 + 0.075), ('Bathroom 3', 'W', 2.05, 1.76, None)):
+        rect = RECT[room]
+        for nm in (f'{room} – round timber mirror', PFX + f'{room} – round timber mirror'):
+            o = _o(nm)
+            if o: _remove(o)
+        mi = VB.make_round_timber_mirror(PFX + f'{room} – round timber mirror', 0.35, teak); VB._put(mi, rect, side, ax, z=zc); _adopt(mi, room)
+        off = 0.50
+        for i, sg in enumerate((-1, 1)):
+            o = _o(f'{room} – sconce {i}')
+            if not o: _skip(f'{room} – sconce {i}'); continue
+            tgt = ax + sg * off * (1 if side in 'NS' else 1)
+            if side in 'NS': _move_world(o, (tgt - o.matrix_world.translation.x, 0, (zc - 0.13) - o.matrix_world.translation.z), note='r2: symmetric 100 mm outside the 700 mm mirror')
+            else: _move_world(o, (0, tgt - o.matrix_world.translation.y, (zc - 0.13) - o.matrix_world.translation.z), note='r2: symmetric 100 mm outside the 700 mm mirror')
+    # Bath 2 / 3 folded stacks are replaced by the ring towel / ledge rolls
+    for nm in (PFX + 'Bathroom 2 – folded towels', PFX + 'Bathroom 3 – folded towels'):
+        o = _o(nm)
+        if o: _remove(o)
+    REP['changed'].append('r2: Bath 2 / Bath 3 700 mm mirrors on the basin-tap axis, sconces symmetric')
+
+def bath2_vent3():
+    """r2 review: centre the Bath 2 louvre on the door leaf below it (y -1.54) - opening moved 0.35 m south along the W wall"""
+    w = _o('Walls')
+    if not w: return
+    if w.data.users > 1: w.data = w.data.copy()
+    Mw = w.matrix_world; Mi = Mw.inverted(); a, b = -1.463, -0.913; dy = -0.352; k = 0
+    for v in w.data.vertices:
+        p = Mw @ v.co
+        if -8.09 <= p.x <= -7.86 and (abs(p.y - a) < 1.5e-3 or abs(p.y - b) < 1.5e-3): p.y += dy; v.co = Mi @ p; k += 1
+    w.data.update(); REP['changed'].append(f'Walls: Bath 2 vent y {a}..{b} -> {a + dy:.3f}..{b + dy:.3f} ({k} verts), centred over the door leaf')
+    lr = _o('Vent West Balcony – Bath 2')
+    if lr: _move_world(lr, (0, dy, 0), note='r2: centred over the open door leaf')
+
+def powder_skirting3():
+    """STYLE (updated): bathroom skirting 100 x 12 honed stone -> powder runs 80 -> 100 mm high"""
+    k = 0
+    for o in bpy.data.objects:
+        if o.type == 'MESH' and (o.name.startswith('Powder Room – skirting ') or o.name.startswith(PFX + 'Powder Room – skirting ')):
+            bpy.context.view_layer.update(); M = o.matrix_world.copy()
+            from common import bounds
+            lo, hi = bounds([o])
+            if hi.z < 0.095:
+                o.matrix_world = Matrix.Diagonal((1.0, 1.0, 0.10 / max(1e-6, hi.z), 1.0)) @ M; k += 1
+    REP['changed'].append(f'powder skirting raised to 100 mm ({k} runs)')
+
+
 # ------------------------------------------------------------------------------------------------ entry points
 def apply(log=print):
     global REP, LOG
@@ -968,12 +1232,15 @@ def apply(log=print):
     sc = bpy.context.scene
     if sc.get(FLAG):
         log('v8_baths: already applied to this file, nothing to do'); return REP
-    for fn in (bathroom1, bathroom2, bathroom3, powder, master, finishing, metals, textiles, shelves, details):
+    for fn in (bathroom1, bathroom2, bathroom3, powder, master, finishing, metals, textiles, shelves, details, ledges, towels3, vanities3, bath2_vent3, powder_skirting3):
         try: fn()
         except Exception as e:
             import traceback; traceback.print_exc(); _skip(f'{fn.__name__}: {e!r}')
     sc[FLAG] = True
     bpy.context.view_layer.update()
+    REP['created'] = sorted({n for n in REP['created'] if n in bpy.data.objects})                       # final state only
+    REP['removed'] = sorted({n for n in REP['removed'] if not n.startswith(PFX) and n not in bpy.data.objects})
+    REP['moved'] = [m_ for m_ in REP['moved'] if m_['name'] in bpy.data.objects]
     log(f"v8_baths: {len(REP['created'])} created, {len(REP['removed'])} removed, {len(REP['moved'])} moved, {len(REP['skipped'])} skipped")
     return REP
 

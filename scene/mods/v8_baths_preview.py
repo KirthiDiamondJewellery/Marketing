@@ -2,19 +2,19 @@
 import bpy, sys, os, math
 from mathutils import Vector
 VIEWS = {   # name: (camera xyz, look-at xy, lens mm, vertical shift) - eye height 1.5 m, level camera (straight verticals)
-    'bath1_shower':      ((-7.55, 3.45, 1.5), (-5.60, 4.80), 24, 0.05),
-    'bath1_corner':      ((-6.95, 3.62, 1.5), (-5.44, 3.70), 24, -0.04),
-    'bath2_vanity':      ((-7.45, -1.78, 1.5), (-6.80, -0.38), 24, -0.11),
+    'bath1_shower':      ((-7.55, 3.45, 1.5), (-5.70, 4.90), 24, 0.05),
+    'bath1_vanity':      ((-6.12, 3.42, 1.5), (-7.05, 4.69), 24, -0.18),
+    'bath2_vanity':      ((-6.85, -1.75, 1.5), (-6.85, -0.38), 24, -0.01),
     'bath2_sconce':      ((-6.75, -1.55, 1.5), (-6.62, -0.38), 28, 0.05),
     'bath2_vent':        ((-5.75, -1.62, 1.5), (-7.87, -1.10), 24, 0.10),
     'bath3_shower':      ((5.62, 2.40, 1.5), (5.10, -0.49), 24, 0.08),
     'bath3_brick':       ((5.95, 0.55, 1.5), (4.85, -0.49), 24, 0.20),
-    'bath3_vanity':      ((5.95, 2.62, 1.5), (4.59, 1.85), 24, -0.17),
+    'bath3_vanity':      ((5.95, 2.05, 1.5), (4.59, 2.05), 24, 0.0),
     'powder_door':       ((-4.95, 4.40, 1.4), (-3.57, 3.55), 24, -0.40),
-    'powder_pier':       ((-5.15, 3.55, 1.5), (-3.60, 4.69), 24, 0.10),
+    'powder_pier':       ((-5.25, 3.55, 1.5), (-4.00, 4.69), 24, 0.10),
     'powder_shelf':      ((-3.75, 4.50, 1.5), (-4.85, 3.17), 24, -0.06),
     'master_vanity':     ((-5.75, -6.65, 1.5), (-7.87, -5.72), 28, 0.0),
-    'master_shower':     ((-5.85, -6.00, 1.5), (-6.40, -7.81), 24, 0.10),
+    'master_shower':     ((-6.00, -5.55, 1.5), (-6.30, -7.81), 24, 0.08),
     'master_wide':       ((-7.20, -6.50, 1.5), (-5.40, -5.46), 24, 0.04),
 }
 def main(a):
@@ -25,6 +25,14 @@ def main(a):
     try: cy.denoiser = 'OPENIMAGEDENOISE'
     except Exception: pass
     sc.render.resolution_x, sc.render.resolution_y, sc.render.resolution_percentage = 1280, 800, 100
+    # STYLE.md global render grade: lamps 2700 K, camera white balance 3500 K (same as v8_lighting VIEW_WB_K)
+    sc.view_settings.use_white_balance = True
+    sc.view_settings.white_balance_temperature = 3500
+    # preview-only emulation of the global lighting pass (v8_lighting): every lamp -> 2700 K blackbody (the scene file is not changed)
+    for o in bpy.data.objects:
+        if o.type == 'LIGHT' and o.data.type != 'SUN':
+            try: o.data.use_temperature = True; o.data.temperature = 2700.0; o.data.color = (1.0, 1.0, 1.0)
+            except Exception: o.data.color = (1.0, 0.62, 0.32)
     sc.render.image_settings.file_format = 'JPEG'; sc.render.image_settings.quality = 90
     cd = bpy.data.cameras.new('v8 preview cam'); cam = bpy.data.objects.new('v8 preview cam', cd); sc.collection.objects.link(cam); sc.camera = cam
     cd.sensor_width = 36; cd.clip_start = 0.05
