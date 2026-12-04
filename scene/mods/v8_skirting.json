@@ -19,19 +19,15 @@
  "removed": [],
  "moved": [
   {
-   "group": "Door Foyer – outside",
+   "group": "Utility / Drying – Decor",
    "objects": [
-    "Door Foyer – outside brass",
-    "Door Foyer – outside hinge 1",
-    "Door Foyer – outside hinge 2",
-    "Door Foyer – outside hinge 3",
-    "Door Foyer – outside leaf"
+    "Utility / Drying – Decor"
    ],
    "delta_m": [
-    0.0325,
+    0.0058,
     0.0
    ],
-   "why": "door leaf set back inside its lining (it stood proud of the wall face)"
+   "why": "pushed off the wall so the skirting runs on behind it"
   },
   {
    "group": "#103",
@@ -39,7 +35,7 @@
     "Bedroom 2 – Curtains #103"
    ],
    "delta_m": [
-    0.0093,
+    0.0113,
     0.0
    ],
    "why": "pushed off the wall so the skirting runs on behind it"
@@ -52,17 +48,6 @@
    "delta_m": [
     0.0,
     0.0146
-   ],
-   "why": "pushed off the wall so the skirting runs on behind it"
-  },
-  {
-   "group": "#138",
-   "objects": [
-    "Family Lounge – Curtains #138"
-   ],
-   "delta_m": [
-    -0.0147,
-    0.0
    ],
    "why": "pushed off the wall so the skirting runs on behind it"
   },
@@ -84,7 +69,7 @@
    ],
    "delta_m": [
     -0.0092,
-    0.0264
+    0.0116
    ],
    "why": "pushed off the wall so the skirting runs on behind it"
   }
@@ -93,67 +78,85 @@
   {
    "name": "Threshold Wet Kitchen – Kitchen threshold",
    "change": "material Stone threshold -> PBR Floor kota (floor of Wet Kitchen)"
+  },
+  {
+   "name": "v8_wallfix Door Bed 1 – Passage & Linen threshold",
+   "change": "set flush with the floor (was 4.0 mm proud)"
+  },
+  {
+   "name": "v8_wallfix Door Living – Bed 3 threshold",
+   "change": "set flush with the floor (was 4.0 mm proud)"
+  },
+  {
+   "name": "v8_wallfix Door Maid's Room – Utility / Drying threshold",
+   "change": "set flush with the floor (was 4.0 mm proud)"
+  },
+  {
+   "name": "v8_wallfix Door Passage & Linen – Bed 2 threshold",
+   "change": "set flush with the floor (was 4.0 mm proud)"
   }
  ],
  "skipped_rooms": {
   "Bathroom 1": "already has skirting: Bathroom 1 – cove skirting N 0, Bathroom 1 – cove skirting S 0, Bathroom 1 – cove skirting W 0",
-  "Master Bedroom": "already has skirting: Master Bedroom – teak skirting",
   "Powder Room": "already has skirting: Powder Room – skirting E, Powder Room – skirting N 0, Powder Room – skirting S 0, Powder Room – skirting W 0",
+  "Master Bedroom": "already has skirting: v8_wallfix Master Bedroom – teak skirting, v8_wallfix Master Walk-in – teak skirting",
   "Bedroom 1": "own base detail (nursery sage wainscot) - left to its package",
   "Deck & Terrace Garden": "outdoor",
   "West Balcony": "outdoor"
  },
  "length_m": {
-  "Bedroom 2": 11.61,
-  "Bedroom 3": 12.77,
-  "Dining": 3.94,
-  "Family Lounge": 4.09,
-  "Foyer": 4.56,
-  "Kitchen": 2.36,
-  "Living": 1.33,
+  "Bedroom 2": 10.26,
+  "Bedroom 3": 13.17,
+  "Dining": 5.24,
+  "Family Lounge": 3.91,
+  "Foyer": 4.44,
+  "Kitchen": 3.03,
+  "Living": 1.2,
   "Maid's Bathroom": 2.82,
   "Maid's Room": 7.42,
-  "Passage & Linen": 0.6,
-  "Utility / Drying": 6.03,
-  "Wet Kitchen": 3.19
+  "Passage & Linen": 0.5,
+  "Utility / Drying": 6.74,
+  "Wet Kitchen": 2.16
  },
  "pieces": {
-  "Bedroom 2": 7,
-  "Bedroom 3": 12,
-  "Dining": 7,
+  "Bedroom 2": 6,
+  "Bedroom 3": 16,
+  "Dining": 9,
   "Family Lounge": 7,
   "Foyer": 4,
-  "Kitchen": 5,
+  "Kitchen": 8,
   "Living": 3,
   "Maid's Bathroom": 5,
   "Maid's Room": 6,
   "Passage & Linen": 2,
-  "Utility / Drying": 5,
-  "Wet Kitchen": 10
+  "Utility / Drying": 9,
+  "Wet Kitchen": 5
  },
  "stops": {
   "Bedroom 2": [
-   "Door Bath 2 – Bed 2 threshold",
-   "Door Passage & Linen – Bed 2 threshold",
-   "Sliding door West Balcony – Bed 2 sill"
+   "v8_wallfix Door Bath 2 – Bed 2 lining",
+   "v8_wallfix Door Passage & Linen – Bed 2 lining",
+   "v8_wallfix M6/M3z 250 RCC column beside the bed2 door, fam 1",
+   "v8_wallfix Sliding door West Balcony – Bed 2 sill"
   ],
   "Bedroom 3": [
    "Bedroom 3 – Wardrobe #143 skirt",
-   "Door Bed 3 – Bath 3 threshold",
-   "Door Living – Bed 3 threshold",
-   "Sliding door Bed 3 – outside sill"
+   "v8_wallfix Door Bed 3 – Bath 3 lining",
+   "v8_wallfix Door Living – Bed 3 lining",
+   "v8_wallfix Sliding door Bed 3 – outside frame",
+   "v8_wallfix Sliding door Bed 3 – outside sill"
   ],
   "Dining": [
-   "Door Powder Room – Dining threshold"
+   "v8_wallfix Door Powder Room – Dining lining"
   ],
   "Family Lounge": [
-   "Door Family Lounge – Master Bed threshold",
    "Family Lounge – brick TV wall",
-   "Sliding door Family Lounge – Deck & Terrace Garden sill"
+   "v8_wallfix Door Family Lounge – Master Bed lining",
+   "v8_wallfix Sliding door Family Lounge – Deck & Terrace Garden sill"
   ],
   "Foyer": [
-   "Door Foyer – outside threshold",
-   "v8_skirting Foyer – entrance architrave"
+   "v8_skirting Foyer – entrance architrave",
+   "v8_wallfix Door Foyer – outside lining"
   ],
   "Kitchen": [
    "Kitchen fitout.graphite",
@@ -163,39 +166,669 @@
    "Threshold Wet Kitchen – Kitchen threshold"
   ],
   "Living": [
-   "Door Living – Bed 3 threshold",
-   "Sliding door Living – Deck & Terrace Garden sill"
+   "v8_wallfix Door Living – Bed 3 lining",
+   "v8_wallfix Sliding door Living – Deck & Terrace Garden sill"
   ],
   "Maid's Bathroom": [
-   "Door Maid's Room – Maid's Bath threshold",
    "Maid's Bathroom – Shower #66",
-   "Maid's Bathroom – Vanity #65"
+   "Maid's Bathroom – Vanity #65",
+   "v8_wallfix Door Maid's Room – Maid's Bath lining"
   ],
   "Maid's Room": [
-   "Door Maid's Room – Maid's Bath threshold",
-   "Door Maid's Room – Utility / Drying threshold"
+   "v8_wallfix Door Maid's Room – Maid's Bath lining",
+   "v8_wallfix Door Maid's Room – Utility / Drying lining"
   ],
   "Passage & Linen": [
-   "Door Bed 1 – Passage & Linen threshold",
-   "Door Passage & Linen – Bed 2 threshold",
    "Passage & Linen – Wardrobe #87 carcass",
    "Passage & Linen – Wardrobe #87 door0",
    "Passage & Linen – Wardrobe #87 door2",
-   "Passage & Linen – Wardrobe #87 plinth"
+   "Passage & Linen – Wardrobe #87 plinth",
+   "v8_wallfix Door Bed 1 – Passage & Linen lining",
+   "v8_wallfix Door Passage & Linen – Bed 2 lining"
   ],
   "Utility / Drying": [
-   "Door Maid's Room – Utility / Drying leaf",
-   "Door Maid's Room – Utility / Drying threshold",
-   "Door Utility / Drying – Wet Kitchen threshold"
+   "v8_wallfix Door Maid's Room – Utility / Drying leaf",
+   "v8_wallfix Door Maid's Room – Utility / Drying lining",
+   "v8_wallfix Door Utility / Drying – Wet Kitchen lining"
   ],
   "Wet Kitchen": [
-   "Door Utility / Drying – Wet Kitchen threshold",
    "Threshold Wet Kitchen – Kitchen threshold",
    "Wet Kitchen – Counter #59",
-   "Wet Kitchen – Counter #60"
+   "Wet Kitchen – Counter #60",
+   "v8_wallfix Door Utility / Drying – Wet Kitchen lining"
   ]
  },
  "runs": [
+  {
+   "room": "Bedroom 3",
+   "n": [
+    -1.0,
+    -0.0
+   ],
+   "d": [
+    0.0,
+    -1.0
+   ],
+   "off": -9.551,
+   "a": -4.3075,
+   "b": -3.7842,
+   "ends": [
+    "inner",
+    "square"
+   ]
+  },
+  {
+   "room": "Bedroom 3",
+   "n": [
+    -1.0,
+    -0.0
+   ],
+   "d": [
+    0.0,
+    -1.0
+   ],
+   "off": -9.551,
+   "a": -1.614,
+   "b": 0.3301,
+   "ends": [
+    "square",
+    "square"
+   ]
+  },
+  {
+   "room": "Bedroom 3",
+   "n": [
+    0.0,
+    -1.0
+   ],
+   "d": [
+    1.0,
+    0.0
+   ],
+   "off": -4.3075,
+   "a": 7.383,
+   "b": 9.5515,
+   "ends": [
+    "inner",
+    "inner"
+   ]
+  },
+  {
+   "room": "Bedroom 3",
+   "n": [
+    0.0,
+    -1.0
+   ],
+   "d": [
+    1.0,
+    0.0
+   ],
+   "off": -4.0175,
+   "a": 4.591,
+   "b": 7.383,
+   "ends": [
+    "inner",
+    "outer"
+   ]
+  },
+  {
+   "room": "Bedroom 3",
+   "n": [
+    1.0,
+    -0.0
+   ],
+   "d": [
+    0.0,
+    1.0
+   ],
+   "off": 4.591,
+   "a": 2.8556,
+   "b": 3.0554,
+   "ends": [
+    "inner",
+    "square"
+   ]
+  },
+  {
+   "room": "Bedroom 3",
+   "n": [
+    1.0,
+    -0.0
+   ],
+   "d": [
+    0.0,
+    1.0
+   ],
+   "off": 4.591,
+   "a": 3.977,
+   "b": 4.0175,
+   "ends": [
+    "square",
+    "inner"
+   ]
+  },
+  {
+   "room": "Bedroom 3",
+   "n": [
+    1.0,
+    -0.0
+   ],
+   "d": [
+    0.0,
+    1.0
+   ],
+   "off": 6.221,
+   "a": 2.7547,
+   "b": 2.8556,
+   "ends": [
+    "inner",
+    "outer"
+   ]
+  },
+  {
+   "room": "Bedroom 3",
+   "n": [
+    1.0,
+    -0.0
+   ],
+   "d": [
+    0.0,
+    1.0
+   ],
+   "off": 6.2585,
+   "a": 0.9395,
+   "b": 2.7547,
+   "ends": [
+    "inner",
+    "outer"
+   ]
+  },
+  {
+   "room": "Bedroom 3",
+   "n": [
+    1.0,
+    0.0
+   ],
+   "d": [
+    -0.0,
+    1.0
+   ],
+   "off": 6.411,
+   "a": -0.3341,
+   "b": -0.2865,
+   "ends": [
+    "inner",
+    "square"
+   ]
+  },
+  {
+   "room": "Bedroom 3",
+   "n": [
+    1.0,
+    0.0
+   ],
+   "d": [
+    -0.0,
+    1.0
+   ],
+   "off": 6.411,
+   "a": -0.2785,
+   "b": 0.936,
+   "ends": [
+    "square",
+    "outer"
+   ]
+  },
+  {
+   "room": "Bedroom 3",
+   "n": [
+    1.0,
+    0.0
+   ],
+   "d": [
+    -0.0,
+    1.0
+   ],
+   "off": 7.383,
+   "a": 4.0175,
+   "b": 4.3075,
+   "ends": [
+    "outer",
+    "inner"
+   ]
+  },
+  {
+   "room": "Bedroom 3",
+   "n": [
+    0.0,
+    1.0
+   ],
+   "d": [
+    -1.0,
+    0.0
+   ],
+   "off": -0.3381,
+   "a": -7.529,
+   "b": -6.4105,
+   "ends": [
+    "stop block",
+    "inner"
+   ]
+  },
+  {
+   "room": "Bedroom 3",
+   "n": [
+    0.0,
+    1.0
+   ],
+   "d": [
+    -1.0,
+    0.0
+   ],
+   "off": 0.94,
+   "a": -6.407,
+   "b": -6.2585,
+   "ends": [
+    "outer",
+    "inner"
+   ]
+  },
+  {
+   "room": "Bedroom 3",
+   "n": [
+    0.0,
+    1.0
+   ],
+   "d": [
+    -1.0,
+    0.0
+   ],
+   "off": 2.7547,
+   "a": -6.2585,
+   "b": -6.221,
+   "ends": [
+    "outer",
+    "inner"
+   ]
+  },
+  {
+   "room": "Bedroom 3",
+   "n": [
+    -0.0,
+    1.0
+   ],
+   "d": [
+    -1.0,
+    -0.0
+   ],
+   "off": 2.8556,
+   "a": -6.221,
+   "b": -6.119,
+   "ends": [
+    "outer",
+    "square"
+   ]
+  },
+  {
+   "room": "Bedroom 3",
+   "n": [
+    -0.0,
+    1.0
+   ],
+   "d": [
+    -1.0,
+    -0.0
+   ],
+   "off": 2.8556,
+   "a": -5.215,
+   "b": -4.591,
+   "ends": [
+    "square",
+    "inner"
+   ]
+  },
+  {
+   "room": "Kitchen",
+   "n": [
+    -1.0,
+    -0.0
+   ],
+   "d": [
+    0.0,
+    -1.0
+   ],
+   "off": -0.781,
+   "a": -4.6765,
+   "b": -4.117,
+   "ends": [
+    "square",
+    "inner"
+   ]
+  },
+  {
+   "room": "Kitchen",
+   "n": [
+    -1.0,
+    0.0
+   ],
+   "d": [
+    -0.0,
+    -1.0
+   ],
+   "off": -0.181,
+   "a": -4.1135,
+   "b": -4.0215,
+   "ends": [
+    "outer",
+    "outer"
+   ]
+  },
+  {
+   "room": "Dining",
+   "n": [
+    0.0,
+    -1.0
+   ],
+   "d": [
+    1.0,
+    0.0
+   ],
+   "off": -4.0175,
+   "a": -3.465,
+   "b": -2.773,
+   "ends": [
+    "inner",
+    "outer"
+   ]
+  },
+  {
+   "room": "Dining",
+   "n": [
+    0.0,
+    -1.0
+   ],
+   "d": [
+    1.0,
+    0.0
+   ],
+   "off": -4.0175,
+   "a": 0.185,
+   "b": 0.777,
+   "ends": [
+    "outer",
+    "square"
+   ]
+  },
+  {
+   "room": "Dining",
+   "n": [
+    0.0,
+    -1.0
+   ],
+   "d": [
+    1.0,
+    0.0
+   ],
+   "off": -4.0175,
+   "a": 0.781,
+   "b": 1.036,
+   "ends": [
+    "square",
+    "outer"
+   ]
+  },
+  {
+   "room": "Dining",
+   "n": [
+    0.0,
+    -1.0
+   ],
+   "d": [
+    1.0,
+    0.0
+   ],
+   "off": 0.2825,
+   "a": -3.469,
+   "b": -3.4436,
+   "ends": [
+    "inner",
+    "outer"
+   ]
+  },
+  {
+   "room": "Kitchen",
+   "n": [
+    0.0,
+    1.0
+   ],
+   "d": [
+    -1.0,
+    0.0
+   ],
+   "off": 4.1175,
+   "a": -0.777,
+   "b": -0.185,
+   "ends": [
+    "inner",
+    "outer"
+   ]
+  },
+  {
+   "room": "Kitchen",
+   "n": [
+    0.0,
+    1.0
+   ],
+   "d": [
+    -1.0,
+    0.0
+   ],
+   "off": 4.1175,
+   "a": 2.773,
+   "b": 2.8611,
+   "ends": [
+    "outer",
+    "square"
+   ]
+  },
+  {
+   "room": "Kitchen",
+   "n": [
+    1.0,
+    -0.0
+   ],
+   "d": [
+    0.0,
+    1.0
+   ],
+   "off": -3.469,
+   "a": 5.5872,
+   "b": 5.77,
+   "ends": [
+    "square",
+    "stop block"
+   ]
+  },
+  {
+   "room": "Kitchen",
+   "n": [
+    1.0,
+    -0.0
+   ],
+   "d": [
+    0.0,
+    1.0
+   ],
+   "off": -3.469,
+   "a": 6.7316,
+   "b": 7.6275,
+   "ends": [
+    "stop block",
+    "inner"
+   ]
+  },
+  {
+   "room": "Kitchen",
+   "n": [
+    1.0,
+    0.0
+   ],
+   "d": [
+    -0.0,
+    1.0
+   ],
+   "off": -2.769,
+   "a": 4.0215,
+   "b": 4.1135,
+   "ends": [
+    "outer",
+    "outer"
+   ]
+  },
+  {
+   "room": "Utility / Drying",
+   "n": [
+    -1.0,
+    0.0
+   ],
+   "d": [
+    -0.0,
+    -1.0
+   ],
+   "off": 6.389,
+   "a": -6.7676,
+   "b": -6.68,
+   "ends": [
+    "square",
+    "square"
+   ]
+  },
+  {
+   "room": "Utility / Drying",
+   "n": [
+    -1.0,
+    0.0
+   ],
+   "d": [
+    -0.0,
+    -1.0
+   ],
+   "off": 6.389,
+   "a": -5.776,
+   "b": -4.7975,
+   "ends": [
+    "square",
+    "inner"
+   ]
+  },
+  {
+   "room": "Utility / Drying",
+   "n": [
+    -1.0,
+    0.0
+   ],
+   "d": [
+    -0.0,
+    -1.0
+   ],
+   "off": 7.489,
+   "a": -5.1935,
+   "b": -4.8015,
+   "ends": [
+    "outer",
+    "inner"
+   ]
+  },
+  {
+   "room": "Utility / Drying",
+   "n": [
+    1.0,
+    -0.0
+   ],
+   "d": [
+    0.0,
+    1.0
+   ],
+   "off": -7.869,
+   "a": 4.7975,
+   "b": 7.3975,
+   "ends": [
+    "inner",
+    "inner"
+   ]
+  },
+  {
+   "room": "Utility / Drying",
+   "n": [
+    1.0,
+    0.0
+   ],
+   "d": [
+    -0.0,
+    1.0
+   ],
+   "off": -7.389,
+   "a": 4.8015,
+   "b": 5.1935,
+   "ends": [
+    "inner",
+    "outer"
+   ]
+  },
+  {
+   "room": "Utility / Drying",
+   "n": [
+    0.0,
+    1.0
+   ],
+   "d": [
+    -1.0,
+    0.0
+   ],
+   "off": 4.7975,
+   "a": 6.389,
+   "b": 7.3895,
+   "ends": [
+    "inner",
+    "inner"
+   ]
+  },
+  {
+   "room": "Utility / Drying",
+   "n": [
+    0.0,
+    1.0
+   ],
+   "d": [
+    -1.0,
+    0.0
+   ],
+   "off": 4.7975,
+   "a": 7.4885,
+   "b": 7.869,
+   "ends": [
+    "inner",
+    "inner"
+   ]
+  },
+  {
+   "room": "Utility / Drying",
+   "n": [
+    0.0,
+    1.0
+   ],
+   "d": [
+    -1.0,
+    0.0
+   ],
+   "off": 5.1975,
+   "a": 7.393,
+   "b": 7.485,
+   "ends": [
+    "outer",
+    "outer"
+   ]
+  },
   {
    "room": "Dining",
    "n": [
@@ -244,10 +877,10 @@
    ],
    "off": -3.469,
    "a": 3.9451,
-   "b": 3.9975,
+   "b": 4.0175,
    "ends": [
     "square",
-    "stop block"
+    "inner"
    ]
   },
   {
@@ -317,24 +950,6 @@
    "off": -7.869,
    "a": 7.4975,
    "b": 9.1075,
-   "ends": [
-    "inner",
-    "inner"
-   ]
-  },
-  {
-   "room": "Utility / Drying",
-   "n": [
-    1.0,
-    -0.0
-   ],
-   "d": [
-    0.0,
-    1.0
-   ],
-   "off": -7.869,
-   "a": 4.7975,
-   "b": 7.3975,
    "ends": [
     "inner",
     "inner"
@@ -442,28 +1057,10 @@
    ],
    "off": -7.3975,
    "a": -6.289,
-   "b": -5.674,
+   "b": -5.7014,
    "ends": [
     "inner",
     "square"
-   ]
-  },
-  {
-   "room": "Wet Kitchen",
-   "n": [
-    0.0,
-    -1.0
-   ],
-   "d": [
-    1.0,
-    0.0
-   ],
-   "off": -7.3975,
-   "a": -3.8385,
-   "b": -3.769,
-   "ends": [
-    "square",
-    "inner"
    ]
   },
   {
@@ -524,10 +1121,10 @@
    "room": "Maid's Room",
    "n": [
     -1.0,
-    -0.0
+    0.0
    ],
    "d": [
-    0.0,
+    -0.0,
     -1.0
    ],
    "off": 5.119,
@@ -542,10 +1139,10 @@
    "room": "Maid's Room",
    "n": [
     -1.0,
-    -0.0
+    0.0
    ],
    "d": [
-    0.0,
+    -0.0,
     -1.0
    ],
    "off": 5.119,
@@ -575,60 +1172,6 @@
    ]
   },
   {
-   "room": "Kitchen",
-   "n": [
-    1.0,
-    -0.0
-   ],
-   "d": [
-    0.0,
-    1.0
-   ],
-   "off": -3.469,
-   "a": 4.0375,
-   "b": 4.13,
-   "ends": [
-    "stop block",
-    "square"
-   ]
-  },
-  {
-   "room": "Kitchen",
-   "n": [
-    1.0,
-    -0.0
-   ],
-   "d": [
-    0.0,
-    1.0
-   ],
-   "off": -3.469,
-   "a": 5.5872,
-   "b": 5.77,
-   "ends": [
-    "square",
-    "stop block"
-   ]
-  },
-  {
-   "room": "Kitchen",
-   "n": [
-    1.0,
-    -0.0
-   ],
-   "d": [
-    0.0,
-    1.0
-   ],
-   "off": -3.469,
-   "a": 6.7316,
-   "b": 7.6275,
-   "ends": [
-    "stop block",
-    "inner"
-   ]
-  },
-  {
    "room": "Wet Kitchen",
    "n": [
     -1.0,
@@ -639,25 +1182,7 @@
     -1.0
    ],
    "off": 3.769,
-   "a": -7.3975,
-   "b": -7.3419,
-   "ends": [
-    "inner",
-    "square"
-   ]
-  },
-  {
-   "room": "Wet Kitchen",
-   "n": [
-    -1.0,
-    -0.0
-   ],
-   "d": [
-    0.0,
-    -1.0
-   ],
-   "off": 3.769,
-   "a": -6.8277,
+   "a": -6.7943,
    "b": -6.7316,
    "ends": [
     "square",
@@ -676,27 +1201,9 @@
    ],
    "off": 3.769,
    "a": -5.77,
-   "b": -4.7975,
+   "b": -5.3765,
    "ends": [
     "stop block",
-    "inner"
-   ]
-  },
-  {
-   "room": "Wet Kitchen",
-   "n": [
-    1.0,
-    -0.0
-   ],
-   "d": [
-    0.0,
-    1.0
-   ],
-   "off": -6.289,
-   "a": 4.7975,
-   "b": 4.827,
-   "ends": [
-    "inner",
     "square"
    ]
   },
@@ -711,8 +1218,8 @@
     1.0
    ],
    "off": -6.289,
-   "a": 5.3484,
-   "b": 5.8423,
+   "a": 5.3765,
+   "b": 5.776,
    "ends": [
     "square",
     "square"
@@ -729,98 +1236,8 @@
     1.0
    ],
    "off": -6.289,
-   "a": 6.6803,
+   "a": 6.68,
    "b": 7.3975,
-   "ends": [
-    "square",
-    "inner"
-   ]
-  },
-  {
-   "room": "Utility / Drying",
-   "n": [
-    -1.0,
-    -0.0
-   ],
-   "d": [
-    0.0,
-    -1.0
-   ],
-   "off": 6.389,
-   "a": -6.7676,
-   "b": -6.6803,
-   "ends": [
-    "square",
-    "square"
-   ]
-  },
-  {
-   "room": "Utility / Drying",
-   "n": [
-    -1.0,
-    -0.0
-   ],
-   "d": [
-    0.0,
-    -1.0
-   ],
-   "off": 6.389,
-   "a": -5.8423,
-   "b": -4.7975,
-   "ends": [
-    "square",
-    "inner"
-   ]
-  },
-  {
-   "room": "Utility / Drying",
-   "n": [
-    0.0,
-    1.0
-   ],
-   "d": [
-    -1.0,
-    0.0
-   ],
-   "off": 4.7975,
-   "a": 6.389,
-   "b": 7.869,
-   "ends": [
-    "inner",
-    "inner"
-   ]
-  },
-  {
-   "room": "Wet Kitchen",
-   "n": [
-    0.0,
-    1.0
-   ],
-   "d": [
-    -1.0,
-    0.0
-   ],
-   "off": 4.7975,
-   "a": 3.769,
-   "b": 3.8385,
-   "ends": [
-    "inner",
-    "square"
-   ]
-  },
-  {
-   "room": "Wet Kitchen",
-   "n": [
-    0.0,
-    1.0
-   ],
-   "d": [
-    -1.0,
-    0.0
-   ],
-   "off": 4.7975,
-   "a": 6.2211,
-   "b": 6.289,
    "ends": [
     "square",
     "inner"
@@ -845,24 +1262,6 @@
    ]
   },
   {
-   "room": "Kitchen",
-   "n": [
-    -1.0,
-    -0.0
-   ],
-   "d": [
-    0.0,
-    -1.0
-   ],
-   "off": -0.781,
-   "a": -4.6765,
-   "b": -4.0175,
-   "ends": [
-    "square",
-    "outer"
-   ]
-  },
-  {
    "room": "Foyer",
    "n": [
     1.0,
@@ -881,42 +1280,6 @@
    ]
   },
   {
-   "room": "Dining",
-   "n": [
-    0.0,
-    -1.0
-   ],
-   "d": [
-    1.0,
-    0.0
-   ],
-   "off": -4.0175,
-   "a": 0.781,
-   "b": 1.036,
-   "ends": [
-    "outer",
-    "outer"
-   ]
-  },
-  {
-   "room": "Dining",
-   "n": [
-    0.0,
-    -1.0
-   ],
-   "d": [
-    1.0,
-    0.0
-   ],
-   "off": 0.2825,
-   "a": -3.469,
-   "b": -3.4436,
-   "ends": [
-    "inner",
-    "outer"
-   ]
-  },
-  {
    "room": "Passage & Linen",
    "n": [
     0.0,
@@ -927,7 +1290,7 @@
     0.0
    ],
    "off": 0.3825,
-   "a": -3.7685,
+   "a": -3.7185,
    "b": -3.469,
    "ends": [
     "square",
@@ -964,28 +1327,10 @@
    ],
    "off": 2.0125,
    "a": -7.0708,
-   "b": -4.571,
+   "b": -4.621,
    "ends": [
     "square",
     "square"
-   ]
-  },
-  {
-   "room": "Bedroom 2",
-   "n": [
-    0.0,
-    -1.0
-   ],
-   "d": [
-    1.0,
-    0.0
-   ],
-   "off": 2.0125,
-   "a": -3.767,
-   "b": -3.569,
-   "ends": [
-    "square",
-    "inner"
    ]
   },
   {
@@ -1000,7 +1345,7 @@
    ],
    "off": -1.9125,
    "a": 3.469,
-   "b": 3.767,
+   "b": 3.717,
    "ends": [
     "outer",
     "square"
@@ -1053,10 +1398,10 @@
     -1.0
    ],
    "off": 3.569,
-   "a": 2.0125,
+   "a": 3.122,
    "b": 5.3373,
    "ends": [
-    "inner",
+    "square",
     "inner"
    ]
   },
@@ -1136,15 +1481,15 @@
    "room": "Family Lounge",
    "n": [
     -1.0,
-    -0.0
+    0.0
    ],
    "d": [
-    0.0,
+    -0.0,
     -1.0
    ],
    "off": -1.031,
    "a": 0.4925,
-   "b": 0.8105,
+   "b": 0.6905,
    "ends": [
     "outer",
     "square"
@@ -1154,14 +1499,14 @@
    "room": "Family Lounge",
    "n": [
     -1.0,
-    -0.0
+    0.0
    ],
    "d": [
-    0.0,
+    -0.0,
     -1.0
    ],
    "off": -1.031,
-   "a": 5.2636,
+   "a": 5.322,
    "b": 5.3625,
    "ends": [
     "square",
@@ -1179,7 +1524,7 @@
     0.0
    ],
    "off": -0.4925,
-   "a": -1.2061,
+   "a": -1.078,
    "b": -1.031,
    "ends": [
     "square",
@@ -1187,85 +1532,13 @@
    ]
   },
   {
-   "room": "Bedroom 3",
-   "n": [
-    1.0,
-    -0.0
-   ],
-   "d": [
-    0.0,
-    1.0
-   ],
-   "off": 4.591,
-   "a": 2.8556,
-   "b": 3.0554,
-   "ends": [
-    "inner",
-    "square"
-   ]
-  },
-  {
-   "room": "Bedroom 3",
-   "n": [
-    1.0,
-    -0.0
-   ],
-   "d": [
-    0.0,
-    1.0
-   ],
-   "off": 4.591,
-   "a": 3.977,
-   "b": 4.0175,
-   "ends": [
-    "square",
-    "inner"
-   ]
-  },
-  {
-   "room": "Bedroom 3",
-   "n": [
-    1.0,
-    -0.0
-   ],
-   "d": [
-    0.0,
-    1.0
-   ],
-   "off": 6.221,
-   "a": 2.7547,
-   "b": 2.8556,
-   "ends": [
-    "inner",
-    "outer"
-   ]
-  },
-  {
-   "room": "Bedroom 3",
-   "n": [
-    1.0,
-    -0.0
-   ],
-   "d": [
-    0.0,
-    1.0
-   ],
-   "off": 6.2585,
-   "a": -0.3381,
-   "b": 2.7547,
-   "ends": [
-    "inner",
-    "outer"
-   ]
-  },
-  {
    "room": "Living",
    "n": [
     -1.0,
-    -0.0
+    0.0
    ],
    "d": [
-    0.0,
+    -0.0,
     -1.0
    ],
    "off": -4.491,
@@ -1274,132 +1547,6 @@
    "ends": [
     "inner",
     "square"
-   ]
-  },
-  {
-   "room": "Bedroom 3",
-   "n": [
-    0.0,
-    1.0
-   ],
-   "d": [
-    -1.0,
-    0.0
-   ],
-   "off": -0.3381,
-   "a": -9.551,
-   "b": -9.5029,
-   "ends": [
-    "inner",
-    "square"
-   ]
-  },
-  {
-   "room": "Bedroom 3",
-   "n": [
-    0.0,
-    1.0
-   ],
-   "d": [
-    -1.0,
-    0.0
-   ],
-   "off": -0.3381,
-   "a": -7.5729,
-   "b": -6.2585,
-   "ends": [
-    "stop block",
-    "inner"
-   ]
-  },
-  {
-   "room": "Bedroom 3",
-   "n": [
-    0.0,
-    1.0
-   ],
-   "d": [
-    -1.0,
-    0.0
-   ],
-   "off": 2.7547,
-   "a": -6.2585,
-   "b": -6.221,
-   "ends": [
-    "outer",
-    "inner"
-   ]
-  },
-  {
-   "room": "Bedroom 3",
-   "n": [
-    0.0,
-    1.0
-   ],
-   "d": [
-    -1.0,
-    0.0
-   ],
-   "off": 2.8556,
-   "a": -6.221,
-   "b": -6.1026,
-   "ends": [
-    "outer",
-    "square"
-   ]
-  },
-  {
-   "room": "Bedroom 3",
-   "n": [
-    0.0,
-    1.0
-   ],
-   "d": [
-    -1.0,
-    0.0
-   ],
-   "off": 2.8556,
-   "a": -5.2622,
-   "b": -4.591,
-   "ends": [
-    "square",
-    "inner"
-   ]
-  },
-  {
-   "room": "Bedroom 3",
-   "n": [
-    -1.0,
-    -0.0
-   ],
-   "d": [
-    0.0,
-    -1.0
-   ],
-   "off": -9.551,
-   "a": -4.0175,
-   "b": -3.7842,
-   "ends": [
-    "inner",
-    "square"
-   ]
-  },
-  {
-   "room": "Bedroom 3",
-   "n": [
-    -1.0,
-    -0.0
-   ],
-   "d": [
-    0.0,
-    -1.0
-   ],
-   "off": -9.551,
-   "a": -1.614,
-   "b": 0.3381,
-   "ends": [
-    "square",
-    "inner"
    ]
   },
   {
@@ -1421,36 +1568,18 @@
    ]
   },
   {
-   "room": "Bedroom 3",
-   "n": [
-    0.0,
-    -1.0
-   ],
-   "d": [
-    1.0,
-    0.0
-   ],
-   "off": -4.0175,
-   "a": 4.591,
-   "b": 9.551,
-   "ends": [
-    "inner",
-    "inner"
-   ]
-  },
-  {
    "room": "Foyer",
    "n": [
     -1.0,
-    -0.0
+    0.0
    ],
    "d": [
-    0.0,
+    -0.0,
     -1.0
    ],
    "off": -3.381,
    "a": -5.6875,
-   "b": -5.371,
+   "b": -5.488,
    "ends": [
     "inner",
     "square"
@@ -1460,14 +1589,14 @@
    "room": "Foyer",
    "n": [
     -1.0,
-    -0.0
+    0.0
    ],
    "d": [
-    0.0,
+    -0.0,
     -1.0
    ],
    "off": -3.381,
-   "a": -4.2491,
+   "a": -4.247,
    "b": -4.0175,
    "ends": [
     "square",
@@ -1511,7 +1640,6 @@
    ]
   }
  ],
- "total_length_m": 60.72,
  "spec": {
   "timber": {
    "kind": "timber",
@@ -1522,10 +1650,579 @@
   },
   "stone": {
    "kind": "stone",
-   "H": 0.08,
+   "H": 0.1,
    "T": 0.012,
    "c": 0.003,
    "material": "floor material of the room"
   }
- }
+ },
+ "total_length_m": 60.89,
+ "preview_grade": {
+  "bath1_existing_cove": {
+   "WB_K": 3500,
+   "R_minus_B": -26.0,
+   "teal_hue": null,
+   "daylight_share": 0.0
+  },
+  "bed2_bath_door_lining": {
+   "WB_K": 3500,
+   "R_minus_B": -14.0,
+   "teal_hue": null,
+   "daylight_share": 0.0
+  },
+  "bed2_door_jamb": {
+   "WB_K": 3500,
+   "R_minus_B": -18.0,
+   "teal_hue": null,
+   "daylight_share": 0.0
+  },
+  "bed2_panel_mitre": {
+   "WB_K": 3500,
+   "R_minus_B": -13.0,
+   "teal_hue": null,
+   "daylight_share": 0.07
+  },
+  "bed3_north_wall": {
+   "WB_K": 3500,
+   "R_minus_B": 9.0,
+   "teal_hue": null,
+   "daylight_share": 0.06
+  },
+  "dining_powder_door": {
+   "WB_K": 3500,
+   "R_minus_B": -18.0,
+   "teal_hue": 180.7058823529412,
+   "daylight_share": 0.14
+  },
+  "family_west_wall": {
+   "WB_K": 3500,
+   "R_minus_B": -23.0,
+   "teal_hue": null,
+   "daylight_share": 0.05
+  },
+  "foyer_architrave_corner": {
+   "WB_K": 4250,
+   "R_minus_B": 3.0,
+   "teal_hue": 183.52941176470588,
+   "daylight_share": 0.3
+  },
+  "foyer_architrave_hinge_side": {
+   "WB_K": 4250,
+   "R_minus_B": 12.0,
+   "teal_hue": 184.94117647058823,
+   "daylight_share": 0.25
+  },
+  "kitchen_opening_stop_blocks": {
+   "WB_K": 3500,
+   "R_minus_B": -27.0,
+   "teal_hue": 199.05882352941177,
+   "daylight_share": 0.05
+  },
+  "living_plaster_wall": {
+   "WB_K": 4250,
+   "R_minus_B": 12.0,
+   "teal_hue": 183.52941176470588,
+   "daylight_share": 0.06
+  },
+  "maid_bath_stone": {
+   "WB_K": 3500,
+   "R_minus_B": -23.0,
+   "teal_hue": null,
+   "daylight_share": 0.0
+  },
+  "master_bedroom_existing": {
+   "WB_K": 3000,
+   "R_minus_B": 17.0,
+   "teal_hue": null,
+   "daylight_share": 0.13
+  },
+  "passage_linen_unit": {
+   "WB_K": 3250,
+   "R_minus_B": 28.0,
+   "teal_hue": null,
+   "daylight_share": 0.04
+  },
+  "utility_west_wall": {
+   "WB_K": 3500,
+   "R_minus_B": -29.0,
+   "teal_hue": 207.52941176470588,
+   "daylight_share": 0.04
+  },
+  "wet_kitchen_reveal_block": {
+   "WB_K": 3500,
+   "R_minus_B": -24.0,
+   "teal_hue": 208.94117647058823,
+   "daylight_share": 0.0
+  },
+  "wet_kitchen_stone": {
+   "WB_K": 3500,
+   "R_minus_B": -23.0,
+   "teal_hue": 208.94117647058823,
+   "daylight_share": 0.0
+  }
+ },
+ "sample_table": [
+  {
+   "view": "wet_kitchen_stone",
+   "obj": "v8_skirting Wet Kitchen – stone skirting",
+   "albedo": "#5b544c",
+   "alb_h": 32,
+   "render": "#30363f",
+   "ren_h": 216,
+   "n": 121,
+   "WB": 3500,
+   "RB": -23.0
+  },
+  {
+   "view": "wet_kitchen_stone",
+   "obj": "Floor Utility / Drying",
+   "albedo": "#4f5050",
+   "alb_h": 180,
+   "render": "#4b5d6e",
+   "ren_h": 209,
+   "n": 13,
+   "WB": 3500,
+   "RB": -23.0
+  },
+  {
+   "view": "wet_kitchen_stone",
+   "obj": "v8_wallfix Door Utility / Drying – Wet Kitchen threshold",
+   "albedo": "#b4a07e",
+   "alb_h": 38,
+   "render": "#949895",
+   "ren_h": 129,
+   "n": 60,
+   "WB": 3500,
+   "RB": -23.0
+  },
+  {
+   "view": "wet_kitchen_reveal_block",
+   "obj": "v8_skirting Kitchen – teak skirting",
+   "albedo": "#825336",
+   "alb_h": 23,
+   "render": "#705659",
+   "ren_h": 353,
+   "n": 68,
+   "WB": 3500,
+   "RB": -24.0
+  },
+  {
+   "view": "wet_kitchen_reveal_block",
+   "obj": "v8_skirting Wet Kitchen – stone skirting",
+   "albedo": "#59524b",
+   "alb_h": 30,
+   "render": "#3c4753",
+   "ren_h": 211,
+   "n": 192,
+   "WB": 3500,
+   "RB": -24.0
+  },
+  {
+   "view": "wet_kitchen_reveal_block",
+   "obj": "Floor Kitchen",
+   "albedo": "#a57755",
+   "alb_h": 26,
+   "render": "#85726b",
+   "ren_h": 15,
+   "n": 18,
+   "WB": 3500,
+   "RB": -24.0
+  },
+  {
+   "view": "wet_kitchen_reveal_block",
+   "obj": "Threshold Wet Kitchen – Kitchen threshold",
+   "albedo": "#525150",
+   "alb_h": 30,
+   "render": "#566779",
+   "ren_h": 211,
+   "n": 84,
+   "WB": 3500,
+   "RB": -24.0
+  },
+  {
+   "view": "bed2_panel_mitre",
+   "obj": "v8_skirting Bedroom 2 – teak skirting",
+   "albedo": "#784829",
+   "alb_h": 23,
+   "render": "#41363a",
+   "ren_h": 338,
+   "n": 116,
+   "WB": 3500,
+   "RB": -13.0
+  },
+  {
+   "view": "maid_bath_stone",
+   "obj": "v8_skirting Maid's Bathroom – stone skirting",
+   "albedo": "#3a231a",
+   "alb_h": 17,
+   "render": "#201719",
+   "ren_h": 347,
+   "n": 285,
+   "WB": 3500,
+   "RB": -23.0
+  },
+  {
+   "view": "maid_bath_stone",
+   "obj": "v8_wallfix Door Maid's Room – Maid's Bath threshold",
+   "albedo": "#b29e7a",
+   "alb_h": 38,
+   "render": "#8d8d86",
+   "ren_h": 60,
+   "n": 55,
+   "WB": 3500,
+   "RB": -23.0
+  },
+  {
+   "view": "foyer_architrave_corner",
+   "obj": "v8_skirting Foyer – entrance architrave",
+   "albedo": "#4c2c1a",
+   "alb_h": 22,
+   "render": "#3c2621",
+   "ren_h": 11,
+   "n": 87,
+   "WB": 4250,
+   "RB": 3.0
+  },
+  {
+   "view": "foyer_architrave_corner",
+   "obj": "v8_skirting Foyer – teak skirting",
+   "albedo": "#6f4126",
+   "alb_h": 22,
+   "render": "#563526",
+   "ren_h": 19,
+   "n": 197,
+   "WB": 4250,
+   "RB": 3.0
+  },
+  {
+   "view": "foyer_architrave_corner",
+   "obj": "v8_skirting Living – teak skirting",
+   "albedo": "#774729",
+   "alb_h": 23,
+   "render": "#583728",
+   "ren_h": 19,
+   "n": 333,
+   "WB": 4250,
+   "RB": 3.0
+  },
+  {
+   "view": "foyer_architrave_corner",
+   "obj": "v8_wallfix Door Foyer – outside threshold",
+   "albedo": "#b39f7e",
+   "alb_h": 37,
+   "render": "#7b7c7e",
+   "ren_h": 220,
+   "n": 61,
+   "WB": 4250,
+   "RB": 3.0
+  },
+  {
+   "view": "foyer_architrave_hinge_side",
+   "obj": "v8_skirting Foyer – entrance architrave",
+   "albedo": "#4c2c1a",
+   "alb_h": 22,
+   "render": "#432e2b",
+   "ren_h": 7,
+   "n": 86,
+   "WB": 4250,
+   "RB": 12.0
+  },
+  {
+   "view": "foyer_architrave_hinge_side",
+   "obj": "v8_skirting Foyer – teak skirting",
+   "albedo": "#744429",
+   "alb_h": 22,
+   "render": "#775a4c",
+   "ren_h": 20,
+   "n": 119,
+   "WB": 4250,
+   "RB": 12.0
+  },
+  {
+   "view": "foyer_architrave_hinge_side",
+   "obj": "v8_skirting Living – teak skirting",
+   "albedo": "#996d4e",
+   "alb_h": 25,
+   "render": "#806355",
+   "ren_h": 20,
+   "n": 41,
+   "WB": 4250,
+   "RB": 12.0
+  },
+  {
+   "view": "foyer_architrave_hinge_side",
+   "obj": "v8_wallfix Door Foyer – outside threshold",
+   "albedo": "#b29f7e",
+   "alb_h": 38,
+   "render": "#72706b",
+   "ren_h": 40,
+   "n": 14,
+   "WB": 4250,
+   "RB": 12.0
+  },
+  {
+   "view": "living_plaster_wall",
+   "obj": "v8_skirting Foyer – entrance architrave",
+   "albedo": "#4c2c1a",
+   "alb_h": 22,
+   "render": "#442f2a",
+   "ren_h": 12,
+   "n": 92,
+   "WB": 4250,
+   "RB": 12.0
+  },
+  {
+   "view": "living_plaster_wall",
+   "obj": "v8_skirting outside – entrance architrave",
+   "albedo": "#341b0f",
+   "alb_h": 19,
+   "render": "#424140",
+   "ren_h": 30,
+   "n": 21,
+   "WB": 4250,
+   "RB": 12.0
+  },
+  {
+   "view": "living_plaster_wall",
+   "obj": "v8_skirting Bedroom 3 – teak skirting",
+   "albedo": "#77482b",
+   "alb_h": 23,
+   "render": "#5d4237",
+   "ren_h": 17,
+   "n": 22,
+   "WB": 4250,
+   "RB": 12.0
+  },
+  {
+   "view": "living_plaster_wall",
+   "obj": "v8_skirting Foyer – teak skirting",
+   "albedo": "#704328",
+   "alb_h": 22,
+   "render": "#5a3322",
+   "ren_h": 18,
+   "n": 172,
+   "WB": 4250,
+   "RB": 12.0
+  },
+  {
+   "view": "living_plaster_wall",
+   "obj": "v8_skirting Living – teak skirting",
+   "albedo": "#784929",
+   "alb_h": 24,
+   "render": "#5d3626",
+   "ren_h": 17,
+   "n": 279,
+   "WB": 4250,
+   "RB": 12.0
+  },
+  {
+   "view": "living_plaster_wall",
+   "obj": "v8_wallfix Door Living – Bed 3 threshold",
+   "albedo": "#936038",
+   "alb_h": 26,
+   "render": "#774e37",
+   "ren_h": 22,
+   "n": 40,
+   "WB": 4250,
+   "RB": 12.0
+  },
+  {
+   "view": "living_plaster_wall",
+   "obj": "v8_wallfix Door Foyer – outside threshold",
+   "albedo": "#b49f7d",
+   "alb_h": 37,
+   "render": "#7b7a79",
+   "ren_h": 30,
+   "n": 45,
+   "WB": 4250,
+   "RB": 12.0
+  },
+  {
+   "view": "kitchen_opening_stop_blocks",
+   "obj": "v8_skirting Kitchen – teak skirting",
+   "albedo": "#753f29",
+   "alb_h": 17,
+   "render": "#524850",
+   "ren_h": 312,
+   "n": 181,
+   "WB": 3500,
+   "RB": -27.0
+  },
+  {
+   "view": "kitchen_opening_stop_blocks",
+   "obj": "v8_skirting Wet Kitchen – stone skirting",
+   "albedo": "#444241",
+   "alb_h": 20,
+   "render": "#32404d",
+   "ren_h": 209,
+   "n": 40,
+   "WB": 3500,
+   "RB": -27.0
+  },
+  {
+   "view": "kitchen_opening_stop_blocks",
+   "obj": "Threshold Wet Kitchen – Kitchen threshold",
+   "albedo": "#51514f",
+   "alb_h": 60,
+   "render": "#4c5c6c",
+   "ren_h": 210,
+   "n": 71,
+   "WB": 3500,
+   "RB": -27.0
+  },
+  {
+   "view": "bed2_door_jamb",
+   "obj": "v8_skirting Bedroom 2 – teak skirting",
+   "albedo": "#7a492b",
+   "alb_h": 23,
+   "render": "#4a3435",
+   "ren_h": 357,
+   "n": 146,
+   "WB": 3500,
+   "RB": -18.0
+  },
+  {
+   "view": "bed2_door_jamb",
+   "obj": "v8_wallfix Door Bed 1 – Passage & Linen threshold",
+   "albedo": "#895833",
+   "alb_h": 26,
+   "render": "#7d6a6a",
+   "ren_h": 0,
+   "n": 30,
+   "WB": 3500,
+   "RB": -18.0
+  },
+  {
+   "view": "bed2_door_jamb",
+   "obj": "v8_wallfix Door Bath 2 – Bed 2 threshold",
+   "albedo": "#b29e7b",
+   "alb_h": 38,
+   "render": "#787169",
+   "ren_h": 32,
+   "n": 41,
+   "WB": 3500,
+   "RB": -18.0
+  },
+  {
+   "view": "bed2_door_jamb",
+   "obj": "v8_wallfix Door Passage & Linen – Bed 2 threshold",
+   "albedo": "#8d5c35",
+   "alb_h": 27,
+   "render": "#7d5c50",
+   "ren_h": 16,
+   "n": 23,
+   "WB": 3500,
+   "RB": -18.0
+  },
+  {
+   "view": "bed2_bath_door_lining",
+   "obj": "v8_skirting Bedroom 2 – teak skirting",
+   "albedo": "#79482b",
+   "alb_h": 22,
+   "render": "#402b29",
+   "ren_h": 5,
+   "n": 158,
+   "WB": 3500,
+   "RB": -14.0
+  },
+  {
+   "view": "bed2_bath_door_lining",
+   "obj": "Floor Bathroom 2",
+   "albedo": "#d5c4a9",
+   "alb_h": 37,
+   "render": "#736b6a",
+   "ren_h": 7,
+   "n": 13,
+   "WB": 3500,
+   "RB": -14.0
+  },
+  {
+   "view": "bed2_bath_door_lining",
+   "obj": "v8_wallfix Door Bath 2 – Bed 2 threshold",
+   "albedo": "#b4a07d",
+   "alb_h": 38,
+   "render": "#7a736c",
+   "ren_h": 30,
+   "n": 61,
+   "WB": 3500,
+   "RB": -14.0
+  },
+  {
+   "view": "family_west_wall",
+   "obj": "v8_skirting Family Lounge – teak skirting",
+   "albedo": "#754229",
+   "alb_h": 20,
+   "render": "#503f48",
+   "ren_h": 329,
+   "n": 62,
+   "WB": 3500,
+   "RB": -23.0
+  },
+  {
+   "view": "dining_powder_door",
+   "obj": "v8_skirting Dining – teak skirting",
+   "albedo": "#78482a",
+   "alb_h": 23,
+   "render": "#51383b",
+   "ren_h": 353,
+   "n": 724,
+   "WB": 3500,
+   "RB": -18.0
+  },
+  {
+   "view": "dining_powder_door",
+   "obj": "v8_skirting Kitchen – teak skirting",
+   "albedo": "#815137",
+   "alb_h": 21,
+   "render": "#44322b",
+   "ren_h": 17,
+   "n": 137,
+   "WB": 3500,
+   "RB": -18.0
+  },
+  {
+   "view": "dining_powder_door",
+   "obj": "v8_wallfix Door Powder Room – Dining threshold",
+   "albedo": "#b19e7b",
+   "alb_h": 39,
+   "render": "#7c7873",
+   "ren_h": 33,
+   "n": 53,
+   "WB": 3500,
+   "RB": -18.0
+  },
+  {
+   "view": "passage_linen_unit",
+   "obj": "v8_wallfix Door Bed 1 – Passage & Linen threshold",
+   "albedo": "#895832",
+   "alb_h": 26,
+   "render": "#7b605d",
+   "ren_h": 6,
+   "n": 21,
+   "WB": 3250,
+   "RB": 28.0
+  },
+  {
+   "view": "bed3_north_wall",
+   "obj": "v8_skirting Bedroom 3 – teak skirting",
+   "albedo": "#743e28",
+   "alb_h": 18,
+   "render": "#382728",
+   "ren_h": 356,
+   "n": 91,
+   "WB": 3500,
+   "RB": 9.0
+  },
+  {
+   "view": "bed3_north_wall",
+   "obj": "Floor Bedroom 3",
+   "albedo": "#a47655",
+   "alb_h": 25,
+   "render": "#533c35",
+   "ren_h": 13,
+   "n": 44,
+   "WB": 3500,
+   "RB": 9.0
+  }
+ ]
 }
