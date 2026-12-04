@@ -6,7 +6,7 @@ Package `feature_light` · mod `scene/mods/v8_feature_light.py` · log `scene/mo
 
 ## How the numbers were measured
 
-Every number below was measured in the blend, using ray casts and mesh-to-mesh distances in the mod's own `check()`. Round 3 integrates the current packages: `v7_dining_ceiling` (apartment-13c @ 2e405dc, the beam ceiling) → `v8_living` (helper O, round 5 @ 118c583) → `v8_cane` → `v8_feature_light`, run on `v5.blend`.
+Every number below was measured in the blend, using ray casts and mesh-to-mesh distances in the mod's own `check()`. Round 3 integrates the current packages: `v8_wallfix` (apartment-13c @ c56cdeb, runs first in the shipped chain) → `v7_dining_ceiling` (@ c56cdeb, the beam ceiling) → `v8_living` (helper O, round 5 @ 118c583) → `v8_cane` → `v8_feature_light`, run on `v5.blend`.
 
 Plan px → m: x = (px − 1051)/100, y = −(py − 1057)/100.
 

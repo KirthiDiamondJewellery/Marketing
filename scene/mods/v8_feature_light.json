@@ -206,6 +206,16 @@
     "v8_feature_light teak noggin (between rafters)",
     "Ceilings",
     0.3
+   ],
+   [
+    "v8_feature_light teak noggin (between rafters)",
+    "Dining – ceiling rafter 09",
+    0.6
+   ],
+   [
+    "v8_feature_light teak noggin (between rafters)",
+    "Dining – ceiling rafter 10",
+    0.6
    ]
   ],
   "clearances": [
@@ -260,16 +270,17 @@
    "to Dining – Pendant lamp #38": 4.795,
    "to Dining – Pendant lamp #39": 4.764,
    "to Dining – Pendant lamp #40": 4.764,
-   "to Family Lounge – Ceiling fan": 5.324,
+   "to Family Lounge – Ceiling fan": 5.085,
+   "to Family Lounge – fan beam block": 5.987,
    "to Foyer – Pendant lamp #10": 3.641,
    "to Kitchen – globe pendant": 6.096,
    "to Kitchen – globe pendant.001": 5.351,
    "to Living – Ceiling pendant": 0.636,
    "to Living – gallery fancy_picture_frame_02": 0.35,
-   "to Master Bedroom – Ceiling fan": 8.546,
-   "to Master Walk-in – cane pendant": 10.16,
+   "to Master Bedroom – Ceiling fan": 8.358,
    "to Powder Room – glass pendant 0": 8.9,
-   "to Powder Room – glass pendant 1": 8.772
+   "to Powder Room – glass pendant 1": 8.772,
+   "to v8_wallfix Master Walk-in – brass globe pendant": 11.026
   },
   "lowest_point_over_walkways": {
    "slider_strip": 2.042,
