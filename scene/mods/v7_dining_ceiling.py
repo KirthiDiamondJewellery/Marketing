@@ -28,6 +28,11 @@ canopy, lamp raised inside the shade over an opal diffuser; dining cones: lamp +
 mouth; beam cylinders are up/down (soft 2700 K up-wash); gallery spots on the living beam every second bay (30 deg) aimed at the brick
 gallery, sideboard spots on the dining beam's west face; header / main-beam ends run 10 mm into the wall over teak bearing blocks.
 Every step is guarded (_step: logged, never raises into the chain); re-running is idempotent.
+v8 r3 (beams review r3): teak rebuilt as a 3D procedural (growth rings around a per-object pith line: ~3 mm latewood lines, ~16 mm growth
+bands, figure + knot breakup, true end grain on cut ends, no projection seams); kitchen tall bank: 100 x 150 front plate on its crown line +
+trimmer under rafter 03, rafters bear on them (extents logged as 'TALL-BANK PLATES' for the joinery crown); wet-kitchen plaster cylinders
+removed; fan blades tapered + 3 mm bevel + value 0.92 ('teak_value'), blades 0.40 below the rafters; gallery / sideboard scallop spots on
+every second rafter 0.85 m off the wall, aimed 32 deg down, 36 deg cone.
 
     python3 mods/v7_dining_ceiling.py <in.blend> <out.blend>
     import v7_dining_ceiling; v7_dining_ceiling.apply(log=print)      # on whatever blend is open; returns a report dict
@@ -43,6 +48,7 @@ ISLAND_Y = 5.274                                                    # island pen
 ARCH_YK = 4.128                                                     # kitchen face of the kitchen-arch wall
 MAIN_X = -1.22                                                      # dining pendants' line
 LIV_X = 2.755                                                       # living pendant's line
+FAN_DROP = 0.40                                                     # fan blades this far below the rafter soffits (longer visible downrod)
 FAN_Y = -2.46                                                       # family fan: rafter bay nearest this line
 UP_W = 9.0                                                          # up-component of each beam cylinder (W)
 WET_PX = -5.70                                                      # wet-kitchen pendant x on its rafter: over the aisle in front of the sink
@@ -57,7 +63,7 @@ BEVEL = 0.003                                                       # 3 mm arris
 TEMP = 2700.0
 OLD_PREFIX = ('Dining – beam', 'Dining – rafter', 'Kitchen – rafter')
 FIXTURES = ['%s – Light fixture' % r for r in ('Dining', 'Kitchen', 'Foyer', 'Living', 'Family Lounge', 'Wet Kitchen')] + ['Dining – Light', 'Kitchen – Light']
-TRACKS = ('Living – track', 'Family Lounge – track', 'Wet Kitchen – downlight')
+TRACKS = ('Living – track', 'Family Lounge – track', 'Wet Kitchen – downlight', 'Wet Kitchen – brass ceiling cylinder')   # v8 r3: plaster-mounted cylinders out (the rafter spots do that job)
 TAG = 'v7_beam_ceiling'
 JOINERY = ('Kitchen v7.sage', 'Wet Kitchen – v7.sage', 'Wet Kitchen – v7 pantry.sage')   # floor-to-ceiling joinery a plate may butt
 LOG = print
@@ -238,85 +244,77 @@ def _img_range(img):
 
 
 def _tune_teak(m):
-    """ONE shared old-teak material for every beam, rafter, plate, block and the fan blades (rebuilt v8, idempotent):
-    - box projection of the grain / roughness / normal maps on OBJECT coordinates with a per-object random roll about the member axis
-      (grain stays along the member), a +-1.7 deg yaw and a random offset (Object Info random), so no two members share a streak;
-    - base colour CLAMPED: the grain's luminance (5..95 %% normalised) lerps between %s and %s (mean = #7a4f2c), then +-5 %% value and
-      a slight hue drift per object; true albedo, never pre-compensated for the warm grade;
-    - end grain IN the same material: faces whose object-space normal runs along the member (sawn ends) show growth rings in the
-      same clamp; roughness 0.45..0.65 from the roughness map; normal map 0.5.""" % (TEAK_LO, TEAK_HI)
+    """ONE shared old-teak material for every beam, rafter, plate, block and the fan blades (v8 r3 rebuild, idempotent).
+    3D procedural, no projection (so no box-map seams): growth rings around a pith line parallel to the member axis (object X),
+    offset per object (Object Info random) 0.15..0.45 m outside the section, so the long faces show flat-sawn / quartered grain lines
+    at ~3 mm spacing with noise distortion, figure and knot breakup, and the sawn ends show true end-grain rings. Base colour is
+    CLAMPED: grain fac lerps #6f4729..#85572e (mean #7a4f2c), then +-5 % value and +-3 deg hue per object; an object property
+    'teak_value' (default 1) scales value (fan blades 0.92). Roughness 0.45..0.65 with noise breakup; a fine bump from the grain."""
     nt = m.node_tree; N = nt.nodes; L = nt.links
-    if N.get('v8 teak'): return
-    imgs = {}
-    for n in N:
-        if n.type == 'TEX_IMAGE' and n.image:
-            k = 'diff' if 'diff' in n.image.name else 'rough' if 'rough' in n.image.name else 'nor' if 'nor' in n.image.name else None
-            if k: imgs[k] = n.image
-    mp_old = next((n for n in N if n.type == 'MAPPING'), None)
-    scl = tuple(mp_old.inputs['Scale'].default_value) if mp_old else (0.625, 0.625, 0.625)
+    if N.get('v8 teak r3b'): return
     N.clear()
     def node(t, x=0, y=0, **kw):
         n = N.new(t); n.location = (x, y)
         for k, v in kw.items(): setattr(n, k, v)
         return n
-    tag = node('ShaderNodeValue', -1400, 400); tag.name = 'v8 teak'; tag.label = 'v8 teak (one old-teak material)'
-    out = node('ShaderNodeOutputMaterial', 900, 0); bsdf = node('ShaderNodeBsdfPrincipled', 600, 0)
+    tag = node('ShaderNodeValue', -1600, 500); tag.name = 'v8 teak r3b'; tag.label = 'v8 teak r3b (one old-teak material)'
+    out = node('ShaderNodeOutputMaterial', 1000, 0); bsdf = node('ShaderNodeBsdfPrincipled', 700, 0)
     L.new(bsdf.outputs[0], out.inputs['Surface'])
-    tc = node('ShaderNodeTexCoord', -1400, 0); oi = node('ShaderNodeObjectInfo', -1400, -300)
+    tc = node('ShaderNodeTexCoord', -1600, 0); oi = node('ShaderNodeObjectInfo', -1600, -300)
     def math(op, a, b=None, c=None):
-        n = node('ShaderNodeMath', -1100, -500); n.operation = op
+        n = node('ShaderNodeMath', -1300, -500); n.operation = op
         for i, v in enumerate((a, b, c)):
             if v is None: continue
             if isinstance(v, (int, float)): n.inputs[i].default_value = v
             else: L.new(v, n.inputs[i])
         return n.outputs[0]
     rnd = oi.outputs['Random']
-    r2 = math('FRACT', math('MULTIPLY', rnd, 7.31)); r3 = math('FRACT', math('MULTIPLY', rnd, 13.7))
-    rx = node('ShaderNodeVectorRotate', -1100, 0, rotation_type='X_AXIS'); L.new(tc.outputs['Object'], rx.inputs['Vector'])
-    L.new(math('MULTIPLY', rnd, 6.2832), rx.inputs['Angle'])
-    rz = node('ShaderNodeVectorRotate', -950, 0, rotation_type='Z_AXIS'); L.new(rx.outputs[0], rz.inputs['Vector'])
-    L.new(math('MULTIPLY_ADD', r2, 0.06, -0.03), rz.inputs['Angle'])
-    off = node('ShaderNodeCombineXYZ', -950, -200); L.new(math('MULTIPLY', rnd, 17.9), off.inputs[0]); L.new(math('MULTIPLY', r3, 5.3), off.inputs[1])
-    L.new(math('MULTIPLY', r2, 3.1), off.inputs[2])
-    va = node('ShaderNodeVectorMath', -800, 0, operation='ADD'); L.new(rz.outputs[0], va.inputs[0]); L.new(off.outputs[0], va.inputs[1])
-    mp = node('ShaderNodeMapping', -650, 0); mp.inputs['Scale'].default_value = scl; L.new(va.outputs[0], mp.inputs['Vector'])
-    def tex(img, y, noncolor):
-        t = node('ShaderNodeTexImage', -450, y); t.image = img; t.projection = 'BOX'; t.projection_blend = 0.2
-        if noncolor:
-            try: img.colorspace_settings.name = 'Non-Color'
-            except Exception: pass
-        L.new(mp.outputs[0], t.inputs['Vector']); return t
-    lo_c, hi_c = _lin(TEAK_LO), _lin(TEAK_HI)
-    mix = node('ShaderNodeMix', 0, 200, data_type='RGBA'); mix.inputs[6].default_value = lo_c; mix.inputs[7].default_value = hi_c
-    if 'diff' in imgs:
-        td = tex(imgs['diff'], 300, False); bw = node('ShaderNodeRGBToBW', -200, 300); L.new(td.outputs['Color'], bw.inputs[0])
-        lo, hi = _img_range(imgs['diff'])
-        mr = node('ShaderNodeMapRange', -50, 300, clamp=True); mr.inputs[1].default_value = lo; mr.inputs[2].default_value = hi
-        L.new(bw.outputs[0], mr.inputs[0]); L.new(mr.outputs[0], mix.inputs[0])
-    else:
-        nz = node('ShaderNodeTexWave', -450, 300, wave_type='BANDS', bands_direction='Z'); L.new(mp.outputs[0], nz.inputs['Vector'])
-        nz.inputs['Scale'].default_value = 6; nz.inputs['Distortion'].default_value = 8; L.new(nz.outputs['Fac'], mix.inputs[0])
-    # end grain: rings on faces whose object normal runs along the member (local X)
-    rv = node('ShaderNodeVectorMath', -450, 600, operation='ADD'); L.new(tc.outputs['Object'], rv.inputs[0]); L.new(off.outputs[0], rv.inputs[1])
-    rings = node('ShaderNodeTexWave', -300, 600, wave_type='RINGS', rings_direction='X'); L.new(rv.outputs[0], rings.inputs['Vector'])
-    rings.inputs['Scale'].default_value = 9.0; rings.inputs['Distortion'].default_value = 2.5; rings.inputs['Detail'].default_value = 3.0
-    rmix = node('ShaderNodeMix', 0, 600, data_type='RGBA'); rmix.inputs[6].default_value = _lin('#6b4428'); rmix.inputs[7].default_value = _lin('#7d522d')
-    L.new(rings.outputs['Fac'], rmix.inputs[0])
-    sep = node('ShaderNodeSeparateXYZ', -450, 800); L.new(tc.outputs['Normal'], sep.inputs[0])
-    endf = math('GREATER_THAN', math('ABSOLUTE', sep.outputs[0]), 0.9)
-    emix = node('ShaderNodeMix', 200, 300, data_type='RGBA'); L.new(endf, emix.inputs[0]); L.new(mix.outputs[2], emix.inputs[6]); L.new(rmix.outputs[2], emix.inputs[7])
-    hsv = node('ShaderNodeHueSaturation', 400, 300); L.new(emix.outputs[2], hsv.inputs['Color'])
-    L.new(math('MULTIPLY_ADD', r3, 0.012, 0.494), hsv.inputs['Hue']); L.new(math('MULTIPLY_ADD', rnd, 0.10, 0.95), hsv.inputs['Value'])
+    r2 = math('FRACT', math('MULTIPLY', rnd, 7.31)); r3 = math('FRACT', math('MULTIPLY', rnd, 13.7)); r4 = math('FRACT', math('MULTIPLY', rnd, 23.3))
+    ang = math('MULTIPLY', r2, 6.2832); rad = math('MULTIPLY_ADD', r3, 0.30, 0.15)          # pith direction / distance from the axis
+    off = node('ShaderNodeCombineXYZ', -1150, -200); L.new(math('MULTIPLY', rnd, 37.0), off.inputs[0])
+    L.new(math('MULTIPLY', math('COSINE', ang), rad), off.inputs[1]); L.new(math('MULTIPLY', math('SINE', ang), rad), off.inputs[2])
+    va = node('ShaderNodeVectorMath', -950, 0, operation='ADD'); L.new(tc.outputs['Object'], va.inputs[0]); L.new(off.outputs[0], va.inputs[1])
+    # slight taper of the rings along the member (cone, not a perfect cylinder) + low-frequency wobble
+    wob = node('ShaderNodeTexNoise', -800, 250); wob.inputs['Scale'].default_value = 1.2; wob.inputs['Detail'].default_value = 2.0
+    L.new(va.outputs[0], wob.inputs['Vector'])
+    wv = node('ShaderNodeVectorMath', -650, 250, operation='SUBTRACT'); L.new(wob.outputs['Color'], wv.inputs[0]); wv.inputs[1].default_value = (0.5, 0.5, 0.5)
+    ws = node('ShaderNodeVectorMath', -500, 250, operation='SCALE'); L.new(wv.outputs[0], ws.inputs[0]); ws.inputs['Scale'].default_value = 0.03
+    vg = node('ShaderNodeVectorMath', -350, 100, operation='ADD'); L.new(va.outputs[0], vg.inputs[0]); L.new(ws.outputs[0], vg.inputs[1])
+    rings = node('ShaderNodeTexWave', -150, 200, wave_type='RINGS', rings_direction='X', wave_profile='SAW')
+    rings.inputs['Scale'].default_value = 105.0; rings.inputs['Distortion'].default_value = 2.5
+    rings.inputs['Detail'].default_value = 2.0; rings.inputs['Detail Scale'].default_value = 0.6; rings.inputs['Detail Roughness'].default_value = 0.6
+    L.new(vg.outputs[0], rings.inputs['Vector'])
+    lw = node('ShaderNodeMapRange', 50, 200, clamp=True); lw.inputs[1].default_value = 0.55; lw.inputs[2].default_value = 1.0      # latewood lines
+    L.new(rings.outputs['Fac'], lw.inputs[0])
+    fig = node('ShaderNodeTexNoise', -150, 450); fig.inputs['Scale'].default_value = 3.5; fig.inputs['Detail'].default_value = 4.0
+    L.new(vg.outputs[0], fig.inputs['Vector'])
+    knot = node('ShaderNodeTexVoronoi', -150, -100); knot.inputs['Scale'].default_value = 2.2; L.new(va.outputs[0], knot.inputs['Vector'])
+    kn = node('ShaderNodeMapRange', 50, -100, clamp=True); kn.inputs[1].default_value = 0.0; kn.inputs[2].default_value = 0.06
+    kn.inputs[3].default_value = 0.0; kn.inputs[4].default_value = 1.0; L.new(knot.outputs['Distance'], kn.inputs[0])
+    # tone 0..1: figure (broad) minus latewood lines, darkened in the knot cores
+    t1 = math('MULTIPLY_ADD', fig.outputs['Fac'], 1.6, -0.15)
+    br = node('ShaderNodeTexWave', -150, 650, wave_type='RINGS', rings_direction='X', wave_profile='SIN')       # broad growth bands
+    br.inputs['Scale'].default_value = 16.0; br.inputs['Distortion'].default_value = 5.0; br.inputs['Detail'].default_value = 2.5
+    br.inputs['Detail Scale'].default_value = 0.8; L.new(vg.outputs[0], br.inputs['Vector'])
+    bb_ = node('ShaderNodeMapRange', 50, 650, clamp=True); bb_.inputs[1].default_value = 0.35; bb_.inputs[2].default_value = 0.9
+    L.new(br.outputs['Fac'], bb_.inputs[0])
+    t2 = math('SUBTRACT', math('SUBTRACT', t1, math('MULTIPLY', lw.outputs[0], 0.45)), math('MULTIPLY', bb_.outputs[0], 0.75))
+    tone = math('MULTIPLY', math('MULTIPLY_ADD', kn.outputs[0], 0.6, 0.4), t2)
+    tone = math('MULTIPLY_ADD', tone, 1.0, 0.42)
+    mix = node('ShaderNodeMix', 300, 200, data_type='RGBA', clamp_factor=True); mix.inputs[6].default_value = _lin(TEAK_LO); mix.inputs[7].default_value = _lin(TEAK_HI)
+    L.new(tone, mix.inputs[0])
+    hsv = node('ShaderNodeHueSaturation', 500, 200); L.new(mix.outputs[2], hsv.inputs['Color'])
+    attr = node('ShaderNodeAttribute', 300, 450, attribute_type='OBJECT', attribute_name='teak_value')
+    tv = math('MAXIMUM', attr.outputs['Fac'], 0.0); tv = math('ADD', tv, math('MULTIPLY', math('LESS_THAN', attr.outputs['Fac'], 0.01), 1.0))   # unset -> 1
+    L.new(math('MULTIPLY_ADD', r4, 0.0167, 0.4917), hsv.inputs['Hue'])                     # +-3 deg
+    L.new(math('MULTIPLY', math('MULTIPLY_ADD', rnd, 0.10, 0.95), tv), hsv.inputs['Value'])
     L.new(hsv.outputs['Color'], bsdf.inputs['Base Color'])
-    if 'rough' in imgs:
-        tr = tex(imgs['rough'], 0, True); rbw = node('ShaderNodeRGBToBW', -200, 0); L.new(tr.outputs['Color'], rbw.inputs[0])
-        rr = node('ShaderNodeMapRange', -50, 0, clamp=True); rr.inputs[3].default_value = 0.45; rr.inputs[4].default_value = 0.65
-        L.new(rbw.outputs[0], rr.inputs[0]); L.new(rr.outputs[0], bsdf.inputs['Roughness'])
-    else: bsdf.inputs['Roughness'].default_value = 0.55
-    if 'nor' in imgs:
-        tn = tex(imgs['nor'], -300, True); nm = node('ShaderNodeNormalMap', 200, -300); nm.inputs['Strength'].default_value = 0.5
-        L.new(tn.outputs['Color'], nm.inputs['Color']); L.new(nm.outputs[0], bsdf.inputs['Normal'])
-    try: bsdf.inputs['Specular IOR Level'].default_value = 0.45
+    rn = node('ShaderNodeTexNoise', 300, -300); rn.inputs['Scale'].default_value = 9.0; L.new(va.outputs[0], rn.inputs['Vector'])
+    rr = math('MULTIPLY_ADD', math('ADD', rn.outputs['Fac'], math('MULTIPLY', lw.outputs[0], 0.3)), 0.2, 0.43)
+    L.new(math('MINIMUM', math('MAXIMUM', rr, 0.45), 0.65), bsdf.inputs['Roughness'])
+    bp = node('ShaderNodeBump', 500, -300); bp.inputs['Strength'].default_value = 0.08; bp.inputs['Distance'].default_value = 0.0004
+    L.new(lw.outputs[0], bp.inputs['Height']); L.new(bp.outputs[0], bsdf.inputs['Normal'])
+    try: bsdf.inputs['Specular IOR Level'].default_value = 0.5
     except Exception: pass
 
 
@@ -357,7 +355,7 @@ def _family_fan(x, raf_y, beam_soffit, coll, teak):
         ys = sorted(raf_y); y0 = FAN_Y                               # bay north of the old spot: the whole fan reads in the wide views
         k = min(range(len(ys) - 1), key=lambda i: abs((ys[i] + ys[i + 1]) / 2 - y0)); y = (ys[k] + ys[k + 1]) / 2
         blade_top = max(zmax(o) for n, o in kids.items() if n.startswith('blade'))
-        dz = min(0.0, (beam_soffit + HDR_D - RAF_D) - 0.30 - blade_top)            # rafter soffit - 0.30
+        dz = min(0.0, (beam_soffit + HDR_D - RAF_D) - FAN_DROP - blade_top)        # blades FAN_DROP below the rafter soffits
         mw = root.matrix_world.copy(); dxy = Vector((x, y, 0)) - Vector((mw.translation.x, mw.translation.y, 0))
         mw.translation += Vector((dxy.x, dxy.y, dz)); root.matrix_world = mw; root['v7_fan'] = 1
         bpy.context.view_layer.update()
@@ -379,7 +377,22 @@ def _family_fan(x, raf_y, beam_soffit, coll, teak):
     bmesh.ops.bevel(bm, geom=list(bm.edges), offset=0.002, segments=2, affect='EDGES', clamp_overlap=True)
     me = bpy.data.meshes.new('Family Lounge – fan beam block'); bm.to_mesh(me); bm.free(); me.materials.append(_brass())
     ob = bpy.data.objects.new(me.name, me); coll.objects.link(ob); _tag(ob); ob['v7_fitting'] = 1; ob['v7_mount'] = 'Dining – ceiling main beam'
-    for n, o in kids.items():
+    for n, o in kids.items():                                       # blades: tapered (root 100 % -> tip 70 %), 3 mm 2-seg bevel, value -8 %
+        if n.startswith('blade') and o.type == 'MESH' and not o.get('v8_blade'):
+            try:
+                if o.data.users > 1: o.data = o.data.copy()
+                vs = o.data.vertices; ax = max(range(3), key=lambda i: max(v.co[i] for v in vs) - min(v.co[i] for v in vs))
+                c = root.matrix_world.translation; Mi = o.matrix_world.inverted(); hub = Mi @ c
+                d0 = [abs(v.co[ax] - hub[ax]) for v in vs]; dmin, dmax = min(d0), max(d0)
+                wa = max((i for i in range(3) if i != ax), key=lambda i: max(v.co[i] for v in vs) - min(v.co[i] for v in vs))
+                mid = (max(v.co[wa] for v in vs) + min(v.co[wa] for v in vs)) / 2
+                for v, d in zip(vs, d0):
+                    t = (d - dmin) / max(dmax - dmin, 1e-6); v.co[wa] = mid + (v.co[wa] - mid) * (1.0 - 0.30 * t)
+                o.data.update()
+                md = o.modifiers.new('v8 blade bevel', 'BEVEL'); md.width = 0.003; md.segments = 2; md.limit_method = 'ANGLE'
+                o['v8_blade'] = 1
+            except Exception as e: LOG('v8 fan: blade shaping skipped on %s (%r)' % (o.name, e))
+            o['teak_value'] = 0.92
         mt = teak if n.startswith('blade') else _brass() if n.startswith(('motor', 'downrod', 'cap', 'finial')) else None
         if mt and o.type == 'MESH':
             for sl in o.material_slots: sl.link = 'OBJECT'; sl.material = mt
@@ -607,21 +620,42 @@ def _apply():
     def plate_end_n(x):                                             # north end of a N-S plate: wall, or the face of ceiling-high joinery
         hs = [joinery_hit((x, 6.0, z), (0, 1, 0)) for z in zs]; hs = [h.y for h in hs if h]
         return min(hs) - 0.002 if hs else ky_n
-    kx0 = kx_w if tb_x is None else tb_x + 0.002
-    add('Kitchen', 'Kitchen – ceiling plate arch', (kx0, ky_s + PLT_W / 2), (kx_e, ky_s + PLT_W / 2), PLT_W, PLT_D, TOP)
-    if tb_x is not None:
-        nxt = [y for y in k_y if y - RAF_W / 2 > tb_yn + 0.005]
-        yend = (nxt[0] - RAF_W / 2) if nxt else tb_yn
-        add('Kitchen', 'Kitchen – ceiling plate tall bank', (tb_x + 0.002 + PLT_W / 2, kys_in), (tb_x + 0.002 + PLT_W / 2, yend), PLT_W, PLT_D, TOP)
-        add('Kitchen', 'Kitchen – ceiling plate west', (kx_w + PLT_W / 2, tb_yn + 0.002), (kx_w + PLT_W / 2, plate_end_n(kx_w + PLT_W / 2)), PLT_W, PLT_D, TOP)
-    else:
-        add('Kitchen', 'Kitchen – ceiling plate west', (kx_w + PLT_W / 2, kys_in), (kx_w + PLT_W / 2, plate_end_n(kx_w + PLT_W / 2)), PLT_W, PLT_D, TOP)
+    # ---- v8 r3: the west tall bank (v7_main_kitchen, built after this module) stands floor-to-ceiling: a 100 x 150 teak plate runs on
+    #      its front face line (top = rafter soffit, underside 2.623 for a 2.773 soffit) from the arch plate to a 100 x 150 trimmer laid
+    #      under the first rafter north of the bank; the rafters south of it bear on the front plate, the trimmer's rafter runs to the
+    #      wall over the trimmer; the bank's crown scribes to these undersides (helper Y). Bank extents from v7_main_kitchen's constants.
+    bank = None
+    try:
+        import importlib; MKm = importlib.import_module('v7_main_kitchen')
+        bank = (MKm.WX0, MKm.TALL_Y0, MKm.TALL_Y1, MKm.TALL_D + MKm.DT)
+    except Exception as e:
+        LOG('v8 kitchen: v7_main_kitchen constants unavailable (%r), default tall bank' % (e,)); bank = (-3.469, 4.22, 5.72, 0.66)
+    KP_W, KP_D = 0.10, 0.15; kp_top = TOP - RAF_D
+    kb = None
+    if bank:
+        fx_e = bank[0] + bank[3] + 0.052                                 # plate east face = the bank's crown face line (-2.757)
+        fx_w = fx_e - KP_W
+        yt = next((y for y in k_y if y - RAF_W / 2 > bank[2] + 0.04), None)
+        if yt is not None:
+            kb = dict(x_w=fx_w, x_e=fx_e, y_t=yt)
+            add('Kitchen', 'Kitchen – ceiling plate tall bank', ((fx_w + fx_e) / 2, kys_in), ((fx_w + fx_e) / 2, yt + RAF_W / 2), KP_W, KP_D, kp_top)
+            add('Kitchen', 'Kitchen – ceiling trimmer tall bank', (kx_w, yt), (fx_w, yt), RAF_W, KP_D, kp_top)
+    add('Kitchen', 'Kitchen – ceiling plate arch', (kx_w, ky_s + PLT_W / 2), (kx_e, ky_s + PLT_W / 2), PLT_W, PLT_D, TOP)
+    yw0 = (kb['y_t'] + RAF_W / 2 + 0.001) if kb else kys_in
+    add('Kitchen', 'Kitchen – ceiling plate west', (kx_w + PLT_W / 2, yw0), (kx_w + PLT_W / 2, plate_end_n(kx_w + PLT_W / 2)), PLT_W, PLT_D, TOP)
     add('Kitchen', 'Kitchen – ceiling plate east', (kx_e - PLT_W / 2, kys_in), (kx_e - PLT_W / 2, plate_end_n(kx_e - PLT_W / 2)), PLT_W, PLT_D, TOP)
     for k, y in enumerate(k_y):
-        x0 = tb_x + 0.002 + PLT_W if (tb_x is not None and y - RAF_W / 2 < tb_yn + 0.005) else kx_w + PLT_W
+        if kb and y < kb['y_t'] - 1e-4: x0 = kb['x_w']                  # bears on the bank plate (full width)
+        elif kb and abs(y - kb['y_t']) < 1e-4: x0 = kx_w                # over the trimmer to the wall
+        else: x0 = kx_w + PLT_W
         add('Kitchen', 'Kitchen – ceiling rafter %02d' % (k + 1), (x0, y), (kx_e - PLT_W, y), RAF_W, RAF_D, TOP)
+    if kb:
+        LOG('v8 kitchen TALL-BANK PLATES (for the joinery crown): front plate x %.3f..%.3f y %.3f..%.3f, trimmer x %.3f..%.3f y %.3f..%.3f, '
+            'both underside z %.3f (top %.3f); arch plate y %.3f..%.3f underside z %.3f'
+            % (kb['x_w'], kb['x_e'], kys_in, kb['y_t'] + RAF_W / 2, kx_w, kb['x_w'], kb['y_t'] - RAF_W / 2, kb['y_t'] + RAF_W / 2, kp_top - KP_D, kp_top,
+               ky_s, kys_in, TOP - PLT_D))
     LOG('v7 beam ceiling: kitchen rafters y = %s (c/c %.3f, first %.3f clear of the arch plate %.3f..%.3f), island pendants %s, tall bank %s / %s'
-        % (k_y, K_PITCH, K_FIRST, ky_s, kys_in, isl_y and round(isl_y, 3), tb_x and round(tb_x, 3), tb_yn and round(tb_yn, 3)))
+        % (k_y, K_PITCH, K_FIRST, ky_s, kys_in, isl_y and round(isl_y, 3), bank and round(bank[0] + bank[3], 3), bank and bank[2]))
     # ---- wet kitchen (v8 beams r2 #4): 100 x 150 teak wall plates on the west / east walls between the ceiling-high south units and
     #      the pantry, top at rafter-soffit height; rafters bear on them and run to the wall face; one rafter on the copper pendant's
     #      line, the others at 600 mm c/c within the band
@@ -753,18 +787,22 @@ def _apply():
         # dining main beam: E face downlights over the table ends, W face spots on every second bay aimed at the sideboard wall
         for lab, y in (('S', bay_mid(0.17)), ('N', bay_mid(2.79))):
             side('Dining', 'beam downlight %s E' % lab, MAIN_X, y, 1, down(1), 35, 40)
+        # v8 r3 scallops: adjustable heads on every second rafter, 0.85 m off the wall, aimed 32 deg below horizontal at the wall,
+        # 36 deg cone, blend 0.3 -> a soft scallop on the wall above each piece (sideboard wall west, brick gallery east)
+        def wall_spot(room, nm, x, y, sgn, energy):
+            m = Vector((x, y, TOP - RAF_D)); aim = Vector((sgn, 0, -math.tan(math.radians(32))))
+            f = _fitting(nm, m, (0, 0, -1), aim, energy, 36, coll[room], 'under'); f[1].data.spot_blend = 0.3; fits.append(f)
         con = bpy.data.objects.get('Dining – Console #41'); cy = con.matrix_world.translation.y if con else 1.31
-        for k, y in enumerate((bay_mid(cy - 0.66), bay_mid(cy + 0.66))):
-            side('Dining', 'beam spot sideboard %d' % k, MAIN_X, y, -1, toward(MAIN_X, y, -1, (x_w + 0.02, y + (cy - y) * 0.5, 1.25)), 90, 36, 0.5)
+        dr = sorted([y for y in raf_y if ROOMS['Dining'][1] < y < yn_in], key=lambda y: abs(y - cy))[:3]
+        for k, y in enumerate(sorted(dr)[0::2]): wall_spot('Dining', 'Dining – sideboard wall spot %d' % k, x_w + 0.85, y, -1, 170)
         # family: N + S downlight pairs (the fan has no light kit any more)
         for lab, y in (('N', bay_mid(-1.15)), ('S', bay_mid(-4.4))):
             for sgn, sd in ((-1, 'W'), (1, 'E')): side('Family Lounge', 'beam downlight %s %s' % (lab, sd), MAIN_X, y, sgn, down(sgn), 35, 40)
         # living beam: W face downlights; E face spots on every second bay aimed at the brick gallery frames (34 deg, soft scallops)
         for lab, y in (('S', bay_mid(0.17)), ('N', bay_mid(2.79))):
             side('Living', 'beam downlight %s W' % lab, LIV_X, y, -1, down(-1), 35, 40)
-        liv = [m for m in mids if m - 0.3 > y_deck]
-        for k, y in enumerate(liv[0::2]):
-            side('Living', 'gallery spot %d' % k, LIV_X, y, 1, toward(LIV_X, y, 1, (x_e - 0.02, y, 1.55)), 350, 30, 0.3)
+        lr = [y for y in raf_y if y - RAF_W / 2 > y_deck + 0.05]
+        for k, y in enumerate(lr[0::2]): wall_spot('Living', 'Living – gallery wall spot %d' % k, x_e - 0.85, y, 1, 170)
         # family lounge TV / brick wall (south): 4 adjustable spots under the rafter nearest the wall
         yr = min(raf_y, key=lambda y: abs(y + 4.19))
         for k, x in enumerate((-2.735, -1.996, -1.25, -0.51)):
@@ -774,7 +812,7 @@ def _apply():
         # kitchen (replaced by v7_main_kitchen's own beam spots when that runs after this module)
         if k_y:
             yn = k_y[-1]; ys = k_y[0]
-            xd = (tb_x + 0.002 + PLT_W + 0.45) if tb_x is not None else -2.55
+            xd = (kb['x_w'] + 0.75) if kb else -2.55
             for k, (x, y, tgt) in enumerate(((-2.35, yn, (-2.35, 7.3, 0.9)), (-1.25, yn, (-1.25, 7.3, 0.9)), (0.25, yn, (0.55, 6.9, 0.9)),
                                              (xd, ys, (xd - 0.75, 4.95, 1.4)))):
                 m = Vector((x, y, TOP - RAF_D))
@@ -848,6 +886,11 @@ def check(specs=None):
                             dv = co - q; along = dv.dot(dirv); lat_d = (dv - dirv * along).length
                             if -0.03 <= along <= 0.02 and lat_d <= (0.012 if wn in JOINERY else 0.003): found = (wn, max(along, 0)); break
                     if found: hit_n += 1; what.add(found[0]); best = min(best, found[1])
+            if hit_n == 0:                                          # bearing: the end sits on (or carries) a member directly below / above it
+                for dz in (-(s['d'] / 2 + 0.004), (s['d'] / 2 + 0.004)):
+                    q = Vector((P.x, P.y, s['top'] - s['d'] / 2 + dz)) - dirv * 0.03
+                    bx = next((b for b in boxes if b[0] != s['name'] and in_box(q, b, 0.002)), None)
+                    if bx: hit_n = 1; what.add(bx[0] + (' (bearing)' if dz < 0 else ' (carried)')); best = 0; break
             ok = hit_n > 0; ok_all &= ok
             ends.append(dict(beam=s['name'], end=tag, xy=(round(P.x, 3), round(P.y, 3)), contact='%d/%d' % (hit_n, tot),
                              gap_cm=round(best * 100, 1) if ok else None, on=sorted(what), ok=ok))
