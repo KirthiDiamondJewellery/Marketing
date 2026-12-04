@@ -23,6 +23,7 @@ def args():
     ap.add_argument('--res', default='1280x800'); ap.add_argument('--rooms', default=''); ap.add_argument('--list', action='store_true')
     ap.add_argument('--threads', type=int, default=0); ap.add_argument('--force', action='store_true')
     ap.add_argument('--build-log', default='~/w/out/integration/build_log.json')
+    ap.add_argument('--view', action='append', default=[], help='extra fixed view NAME,ROOM,X,Y,Z,YAW_DEG,LENS (repeatable), e.g. dining_wall,Dining,0.7,1.8,1.5,180,20')
     ap.add_argument('--probe-only', action='store_true', help='only the per-room WB probe -> views.json (for walk_v8 wbplan), no full renders')
     ap.add_argument('--grade', default='auto', help="'auto' (neutral R-B test, coordinator 18:49), 'energy' (daylight vs lamp luminance), or a fixed WB in K")
     return ap.parse_args(sys.argv[sys.argv.index('--') + 1:] if '--' in sys.argv else sys.argv[1:])
@@ -389,6 +390,7 @@ def main():
     sc = bpy.context.scene; R = rooms()
     if a.list: print('\n'.join(f'{n}: {r}' for n, r in R)); return
     want = [s.strip() for s in a.rooms.split(',') if s.strip()]
+    IDX = {n: k for k, (n, _) in enumerate(R, 1)}          # stable file numbers from the FULL room list (partial runs keep names)
     if want: R = [x for x in R if x[0] in want]
     os.makedirs(a.out, exist_ok=True)
     rx, ry = (int(v) for v in a.res.split('x'))
@@ -410,14 +412,22 @@ def main():
     try: DOOR_LOG = json.load(open(os.path.expanduser(a.build_log)))['global'].get('door_leaf_heights', {})
     except Exception: DOOR_LOG = {}
     vp = os.path.join(a.out, 'views.json'); meta = json.load(open(vp)) if os.path.exists(vp) else {}
-    for i, (name, r) in enumerate(R, 1):
+    FIXED = {}
+    for v in a.view:                                     # fixed cameras (e.g. the dining Option-B wall), graded / sampled like the rooms
+        nm, room, x, y, z, yaw_d, lens = v.split(','); rr = dict(rooms()).get(room)
+        if rr is None: sys.exit(f'--view: unknown room {room}')
+        FIXED[nm] = (room, rr, Vector((float(x), float(y), float(z))), math.radians(float(yaw_d)), float(lens))
+    if FIXED: R = [(nm, f[1]) for nm, f in FIXED.items()]
+    for i_, (name, r) in enumerate(R, 1):
+        i = IDX.get(name, i_)
         area = (r[2] - r[0]) * (r[3] - r[1]); cd.lens = 16 if min(r[2] - r[0], r[3] - r[1]) < 2.6 else 18 if area < 14 else 20
-        p, yaw = pick_camera(name, r, dg, cd.lens)
+        if name in FIXED: _, r, p, yaw, cd.lens = FIXED[name]
+        else: p, yaw = pick_camera(name, r, dg, cd.lens)
         cam.location = p; cam.rotation_euler = Euler((math.pi / 2, 0, yaw - math.pi / 2))
         bpy.context.view_layer.update()        # matrix_world must follow BEFORE the probe ray-casts (else they use the previous camera)
         if not a.probe_only and os.path.exists(os.path.join(a.out, '%02d_%s.jpg' % (i, name.lower().replace(' & ', '_').replace(' / ', '_').replace("'", '').replace(' ', '_')))) and not a.force:
             print(f'[render] {name}: exists, skipped', flush=True); continue
-        if a.grade == 'auto': g = probe_wb4(sc, tempfile.gettempdir(), room=name, cam=cam, dg=dg)
+        if a.grade == 'auto': g = probe_wb4(sc, tempfile.gettempdir(), room=FIXED[name][0] if name in FIXED else name, cam=cam, dg=dg)
         elif a.grade == 'ladder3': g = probe_wb3(sc, tempfile.gettempdir(), room=name, cam=cam, dg=dg)
         elif a.grade == 'neutral': g = probe_wb2(sc, tempfile.gettempdir(), room=name, cam=cam, dg=dg)
         elif a.grade == 'energy': g = probe_wb(sc, tempfile.gettempdir(), room=name)
@@ -428,7 +438,7 @@ def main():
                                                     exposure_ev=round(sc.view_settings.exposure, 2), grade=g, probe_only=True)
             json.dump(meta, open(os.path.join(a.out, 'views.json'), 'w'), indent=1); print(f"[probe] {name}: {g['wb']:.0f} K {g['ev']:+.2f} EV ({g['test']})", flush=True)
             continue
-        fn = '%02d_%s.jpg' % (i, name.lower().replace(' & ', '_').replace(' / ', '_').replace("'", '').replace(' ', '_'))
+        fn = ('view_%s.jpg' % name) if name in FIXED else '%02d_%s.jpg' % (i, name.lower().replace(' & ', '_').replace(' / ', '_').replace("'", '').replace(' ', '_'))
         sc.render.filepath = os.path.join(a.out, fn); t = time.time()
         if os.path.exists(sc.render.filepath) and not a.force: print(f'[render] {fn} exists, skipped', flush=True); continue
         bpy.ops.render.render(write_still=True)
