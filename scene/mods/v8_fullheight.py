@@ -740,7 +740,7 @@ def build_decor(u, sc, dg, log, removed, modified):
     root.matrix_world = F
     B = Builder(spec['unit'], root, F, coll_host=o)
     maid = spec['style'] == 'maid'
-    mat = paint('#0c6a7a', 'v8 peacock teal paint', rough=(0.4, 0.5)) if maid else (bpy.data.materials.get('Sage paint') or paint('#9caf94', 'Sage paint'))
+    mat = paint('#08709c', 'v8 peacock teal paint', rough=(0.4, 0.5)) if maid else (bpy.data.materials.get('Sage paint') or paint('#8cad9a', 'Sage paint'))
     br = brass()
     yf = flo.y; t = 0.022; cy0 = yf + t                                   # leaves in the old front plane, carcass behind them
     plinth = 0.10
