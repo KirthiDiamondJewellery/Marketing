@@ -1364,6 +1364,11 @@ def apply():
     for f in (textile_to_north_wall, plant_to_alcove, no_cane):
         try: f()
         except Exception as e: LOG['notes'].append(f'{f.__name__} ' + repr(e)[:150])
+    try:   # W build 4: a 2.10 soffit face was left inside the re-hung master-bath door lining; cut to the lining head + drop it
+        import v8_wallfix as WF; w_ = bpy.data.objects.get('Walls')
+        n_ = WF.heads_to_linings(WF.WallIndex(w_) if w_ else None, prefix=PFX)
+        LOG['notes'].append(f'heads_to_linings on {PFX}* linings: {n_} soffit faces removed')
+    except Exception as e: LOG['notes'].append('heads_to_linings ' + repr(e)[:150])
     checks()
     sc['v8_walkin_a2_applied'] = 'A2b'
     json.dump(LOG, open(LOGF, 'w'), indent=1, default=str)
