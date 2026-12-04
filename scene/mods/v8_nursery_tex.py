@@ -1,0 +1,275 @@
+"""Textures for v8_nursery (pure PIL/numpy, deterministic):
+   python3 v8_nursery_tex.py [outdir]  ->  v8_nursery_mural.png, v8_nursery_rug.png
+Mural: a hand-painted Indian / chinoiserie garden on warm cream (palms, fruit trees, deer, flamingos, blossoms in sage, blush and
+ochre) laid out along the room's wall chain (u in metres, continuous round the corners), PX px per metre, covering z 0.90..2.90 m.
+Chain (see v8_nursery.WALL_CHAIN): u 0 = joinery / north wall corner, running west along the north wall, south along the west
+wall, east along the south wall and north along the east wall strip to the joinery side."""
+import math, os, sys, random
+import numpy as np
+from PIL import Image, ImageDraw, ImageFilter
+
+PX = 360                 # px per metre in the final image
+SS = 2                   # supersampling
+Z0, Z1 = 0.90, 2.90
+CHAIN_LEN = 12.24
+C = dict(cream=(240, 231, 212), paper2=(233, 222, 200), sage=(150, 166, 128), sage_d=(103, 122, 88), sage_l=(190, 200, 170),
+         olive=(112, 118, 72), blush=(222, 160, 158), rose=(196, 104, 110), pink=(232, 150, 150), ochre=(210, 160, 72),
+         ochre_d=(176, 120, 52), trunk=(128, 100, 74), trunk_d=(92, 72, 56), deer=(184, 124, 78), deer_l=(232, 206, 170),
+         ink=(96, 84, 70), hill=(200, 208, 180), hill2=(182, 196, 162), water=(214, 222, 214))
+
+
+class Canvas:
+    def __init__(self, w_m, z0, z1, px):
+        self.px = px * SS; self.z1 = z1
+        self.W = int(round(w_m * self.px)); self.H = int(round((z1 - z0) * self.px))
+        self.im = Image.new('RGBA', (self.W, self.H), C['cream'] + (255,)); self.d = ImageDraw.Draw(self.im, 'RGBA')
+
+    def P(self, u, z): return (u * self.px, (self.z1 - z) * self.px)
+    def s(self, m): return m * self.px
+
+    def poly(self, pts, fill, outline=None, w=0.0):
+        q = [self.P(*p) for p in pts]; self.d.polygon(q, fill=fill)
+        if outline and w: self.d.line(q + [q[0]], fill=outline, width=max(1, int(self.s(w))), joint='curve')
+
+    def line(self, pts, col, w):
+        self.d.line([self.P(*p) for p in pts], fill=col, width=max(1, int(self.s(w))), joint='curve')
+
+    def ell(self, u, z, ru, rz, fill, outline=None, w=0.0):
+        a, b = self.P(u - ru, z + rz), self.P(u + ru, z - rz)
+        self.d.ellipse([a, b], fill=fill, outline=outline, width=max(0, int(self.s(w))))
+
+
+def A(c, a=255): return tuple(c) + (int(a),)
+
+
+def jit(rnd, c, k=10):
+    return tuple(max(0, min(255, v + rnd.randint(-k, k))) for v in c)
+
+
+def bez(p0, p1, p2, n=20):
+    return [((1 - t) ** 2 * p0[0] + 2 * (1 - t) * t * p1[0] + t * t * p2[0], (1 - t) ** 2 * p0[1] + 2 * (1 - t) * t * p1[1] + t * t * p2[1])
+            for t in (i / n for i in range(n + 1))]
+
+
+def leaf(cv, u, z, L, W, ang, col, rnd, outline=None):
+    """lanceolate leaf from (u,z) along angle ang"""
+    ca, sa = math.cos(ang), math.sin(ang); pts = []
+    for i in range(9):
+        t = i / 8; w = W * math.sin(math.pi * t) ** 0.8
+        pts.append((t * L, w))
+    pts += [(t, -w) for (t, w) in reversed(pts[1:-1])]
+    q = [(u + x * ca - y * sa, z + x * sa + y * ca) for x, y in pts]
+    cv.poly(q, A(jit(rnd, col, 12), 235), outline=A(outline or C['sage_d'], 140), w=0.0012)
+
+
+def hills(cv, rnd, w_m):
+    # far wash hills, near hills, a soft lake band
+    for zbase, amp, col, alpha, f in ((1.32, 0.10, C['hill'], 120, 0.9), (1.10, 0.12, C['hill2'], 150, 1.4), (0.97, 0.06, C['sage_l'], 170, 2.3)):
+        ph = rnd.uniform(0, 6); pts = [(0, Z0 - 0.1)]
+        for i in range(int(w_m * 20) + 1):
+            u = i / 20; z = zbase + amp * (0.6 * math.sin(u * f + ph) + 0.4 * math.sin(u * f * 2.7 + ph * 1.3))
+            pts.append((u, z))
+        pts.append((w_m, Z0 - 0.1)); cv.poly(pts, A(col, alpha))
+        cv.line(pts[1:-1], A(C['sage_d'], 70), 0.0012)
+    for i in range(int(w_m * 3)):      # water streaks
+        u = rnd.uniform(0, w_m); z = rnd.uniform(1.02, 1.18); cv.line([(u, z), (u + rnd.uniform(0.08, 0.25), z)], A(C['water'], 150), 0.003)
+
+
+def palm(cv, rnd, u, z, h, lean=0.06):
+    top = (u + lean, z + h); mid = (u + lean * 0.2 - 0.03, z + h * 0.5); trunk = bez((u, z), mid, top, 30)
+    for i, (p, q) in enumerate(zip(trunk, trunk[1:])):
+        w = 0.035 * (1 - 0.45 * i / 30); cv.line([p, q], A(C['trunk'], 255), w)
+        if i % 2 == 0: cv.line([(p[0] - w / 2, p[1]), (p[0] + w / 2, p[1] + 0.006)], A(C['trunk_d'], 200), 0.0025)
+    angs = [-15, 15, 40, 62, 82, 98, 118, 140, 165, 195]
+    for k, ad in enumerate(angs):
+        a = math.radians(ad + rnd.uniform(-5, 5)); L = h * rnd.uniform(0.30, 0.38)
+        hz = 1 - max(0.0, math.sin(a))                               # 0 = upright frond, 1 = horizontal / drooping
+        tip = (top[0] + L * math.cos(a) * 0.95, top[1] + L * math.sin(a) * 0.6 - L * 0.45 * hz - 0.05 * L)
+        ctrl = (top[0] + L * 0.55 * math.cos(a), top[1] + L * (0.35 + 0.25 * math.sin(a)))
+        sp = bez(top, ctrl, tip, 16); cv.line(sp, A(C['sage_d'], 255), 0.0035)
+        for j in range(2, 16):
+            p = sp[j]; dx, dz = sp[j][0] - sp[j - 1][0], sp[j][1] - sp[j - 1][1]; ang = math.atan2(dz, dx)
+            ll = 0.10 * (1 - j / 19) * (h / 1.2)
+            for sgn in (1, -1):
+                la = ang + sgn * 0.9; la = la + 0.45 * (-math.pi / 2 - la) * 0.35      # leaflets hang a little
+                leaf(cv, p[0], p[1], ll, 0.007, la, C['sage'] if (k + j) % 3 else C['sage_d'], rnd)
+    for k in range(5): cv.ell(top[0] + rnd.uniform(-0.03, 0.03), top[1] - 0.02 - rnd.uniform(0, 0.03), 0.012, 0.012, A(C['ochre'], 230))
+
+
+def fruit_tree(cv, rnd, u, z, h, fruit=C['ochre']):
+    branches = []
+    def grow(p, ang, L, w, d):
+        q = (p[0] + L * math.cos(ang), p[1] + L * math.sin(ang)); m = ((p[0] + q[0]) / 2 + rnd.uniform(-0.03, 0.03), (p[1] + q[1]) / 2)
+        cv.line(bez(p, m, q, 8), A(C['trunk'], 255), w); branches.append(q)
+        if d > 0:
+            for da in (-0.55, 0.5) + ((0.0,) if d > 2 else ()):
+                grow(q, ang + da + rnd.uniform(-0.2, 0.2), L * rnd.uniform(0.62, 0.78), w * 0.68, d - 1)
+    grow((u, z), math.pi / 2 + rnd.uniform(-0.1, 0.1), h * 0.34, 0.03, 4)
+    for q in branches[3:]:
+        for k in range(7):
+            leaf(cv, q[0] + rnd.uniform(-0.05, 0.05), q[1] + rnd.uniform(-0.05, 0.05), rnd.uniform(0.035, 0.05), 0.012, rnd.uniform(0, 6.28),
+                 C['olive'] if k % 3 == 0 else C['sage_d'], rnd)
+        for k in range(2):
+            fu, fz = q[0] + rnd.uniform(-0.05, 0.05), q[1] + rnd.uniform(-0.06, 0.02)
+            cv.ell(fu, fz, 0.016, 0.019, A(jit(rnd, fruit, 12), 245), outline=A(C['ochre_d'], 200), w=0.0015)
+
+
+def blossom(cv, rnd, u, z, h, col=None):
+    col = col or C['blush']
+    for k in range(rnd.randint(3, 5)):
+        a = math.pi / 2 + rnd.uniform(-0.6, 0.6); L = h * rnd.uniform(0.6, 1.0)
+        tip = (u + L * math.cos(a), z + L * math.sin(a)); sp = bez((u, z), (u + L * 0.2 * math.cos(a) + rnd.uniform(-0.05, 0.05), z + L * 0.6), tip, 14)
+        cv.line(sp, A(C['trunk_d'], 220), 0.0035)
+        for j in range(3, 15, 2):
+            p = sp[j]
+            if rnd.random() < 0.6: leaf(cv, p[0], p[1], 0.035, 0.009, a + rnd.choice((-1, 1)) * 0.9, C['sage'], rnd)
+            if rnd.random() < 0.55:
+                c2 = jit(rnd, col if rnd.random() < 0.7 else C['rose'], 14)
+                for pp in range(5):
+                    t = pp * 2 * math.pi / 5; cv.ell(p[0] + 0.011 * math.cos(t), p[1] + 0.011 * math.sin(t), 0.009, 0.009, A(c2, 230))
+                cv.ell(p[0], p[1], 0.005, 0.005, A(C['ochre'], 255))
+
+
+def tuft(cv, rnd, u, z, h, col=None):
+    for k in range(9):
+        a = math.pi / 2 + (k - 4) * 0.22 + rnd.uniform(-0.08, 0.08)
+        leaf(cv, u, z, h * rnd.uniform(0.7, 1.0), 0.012, a, col or (C['sage_d'] if k % 2 else C['sage']), rnd)
+
+
+def broadleaf(cv, rnd, u, z, h):
+    for k in range(6):
+        a = math.pi / 2 + (k - 2.5) * 0.35; L = h * rnd.uniform(0.7, 1.0)
+        tip = (u + L * math.cos(a) * 0.6, z + L * math.sin(a)); cv.line([(u, z), tip], A(C['sage_d'], 255), 0.004)
+        leaf(cv, tip[0], tip[1], 0.16 * h / 0.5, 0.05 * h / 0.5, a + rnd.uniform(-0.3, 0.3), C['sage'], rnd)
+
+
+def deer(cv, rnd, u, z, s=1.0, face=1, grazing=False):
+    f = face; col = C['deer']
+    def T(x, y): return (u + f * x * s, z + y * s)
+    for lx, ph in ((-0.16, 0.02), (-0.12, -0.02), (0.13, 0.03), (0.17, -0.01)):     # legs
+        cv.line([T(lx, 0.36), T(lx + ph, 0.18), T(lx + ph * 0.5, 0.0)], A(C['trunk'], 255), 0.016 * s)
+    cv.ell(u, z + 0.42 * s, 0.22 * s, 0.10 * s, A(col, 255), outline=A(C['ink'], 160), w=0.0015)
+    cv.ell(u + f * 0.02 * s, z + 0.37 * s, 0.15 * s, 0.045 * s, A(C['deer_l'], 220))
+    hx, hy = (0.30, 0.47) if grazing else (0.25, 0.72)
+    neck = [T(0.13, 0.48), T(0.21, 0.50), T(hx + 0.03, hy - 0.02), T(hx - 0.04, hy - 0.05), T(0.12, 0.40)]
+    cv.poly(neck, A(col, 255))
+    cv.ell(u + f * hx * s, z + hy * s, 0.055 * s, 0.04 * s, A(col, 255))
+    cv.poly([T(hx + 0.03, hy + 0.01), T(hx + 0.11, hy - 0.025), T(hx + 0.10, hy - 0.045), T(hx + 0.02, hy - 0.03)], A(col, 255))
+    cv.ell(u + f * (hx + 0.105) * s, z + (hy - 0.035) * s, 0.008 * s, 0.008 * s, A(C['trunk_d'], 255))
+    cv.ell(u + f * (hx + 0.015) * s, z + (hy + 0.005) * s, 0.006 * s, 0.006 * s, A(C['trunk_d'], 255))
+    for ex in (-0.02, 0.03):
+        leaf(cv, u + f * (hx + ex) * s, z + (hy + 0.03) * s, 0.06 * s, 0.014 * s, math.pi / 2 + f * (0.9 if ex > 0 else 1.6), col, rnd, C['ink'])
+    if not grazing:   # antlers
+        for side in (-1, 1):
+            b = T(hx - 0.01 + side * 0.01, hy + 0.04); t = T(hx - 0.07 + side * 0.05, hy + 0.22)
+            cv.line([b, t], A(C['trunk_d'], 255), 0.006 * s)
+            for k in (0.35, 0.65):
+                p = (b[0] + (t[0] - b[0]) * k, b[1] + (t[1] - b[1]) * k); cv.line([p, (p[0] + f * 0.05 * s, p[1] + 0.05 * s)], A(C['trunk_d'], 255), 0.005 * s)
+    cv.line([T(-0.21, 0.47), T(-0.25, 0.44)], A(col, 255), 0.02 * s)
+    for k in range(14):   # spots
+        cv.ell(u + f * rnd.uniform(-0.15, 0.13) * s, z + rnd.uniform(0.43, 0.49) * s, 0.008 * s, 0.006 * s, A((248, 240, 225), 230))
+
+
+def flamingo(cv, rnd, u, z, s=1.0, face=1):
+    f = face; col = C['pink']
+    def T(x, y): return (u + f * x * s, z + y * s)
+    cv.line([T(0.0, 0.42), T(0.0, 0.0)], A(C['rose'], 255), 0.007 * s)
+    cv.line([T(0.02, 0.42), T(0.03, 0.30), T(0.10, 0.33)], A(C['rose'], 255), 0.007 * s)      # raised leg
+    cv.ell(u, z + 0.50 * s, 0.13 * s, 0.07 * s, A(col, 255), outline=A(C['rose'], 180), w=0.0015)
+    for k in range(4): leaf(cv, u - f * 0.04 * s, z + (0.50 + 0.012 * k) * s, 0.12 * s, 0.025 * s, math.pi + f * 0.25 if f > 0 else -0.25, C['blush'], rnd, C['rose'])
+    neck = bez(T(0.10, 0.53), T(0.22, 0.70), T(0.10, 0.84), 16) + bez(T(0.10, 0.84), T(0.04, 0.94), T(0.13, 0.93), 8)
+    cv.line(neck, A(col, 255), 0.018 * s)
+    cv.ell(u + f * 0.13 * s, z + 0.93 * s, 0.025 * s, 0.022 * s, A(col, 255))
+    cv.poly([T(0.15, 0.94), T(0.20, 0.90), T(0.21, 0.87), T(0.15, 0.91)], A((60, 52, 48), 255))
+
+
+def bird(cv, rnd, u, z, s=0.05):
+    cv.line([(u - s, z + s * 0.4), (u, z), (u + s, z + s * 0.5)], A(C['ink'], 170), 0.002)
+
+
+def paper(img, rnd_seed=3):
+    a = np.asarray(img).astype(np.float32); h, w = a.shape[:2]; rng = np.random.default_rng(rnd_seed)
+    lo = rng.normal(0, 1, (h // 64 + 2, w // 64 + 2)).astype(np.float32)
+    lo = np.array(Image.fromarray(lo).resize((w, h), Image.BICUBIC)); fine = rng.normal(0, 1, (h, w)).astype(np.float32)
+    a[..., :3] *= (1 + 0.010 * lo[..., None] + 0.012 * fine[..., None]); return Image.fromarray(np.clip(a, 0, 255).astype(np.uint8))
+
+
+def mural(out):
+    rnd = random.Random(13); cv = Canvas(CHAIN_LEN, Z0, Z1, PX)
+    hills(cv, rnd, CHAIN_LEN)
+    # --- north wall u 0..3.72 (crib centred at u ~1.77): the focal scene
+    fruit_tree(cv, rnd, 0.30, 1.05, 1.55)
+    blossom(cv, rnd, 0.75, 1.0, 0.75)
+    palm(cv, rnd, 1.25, 1.12, 1.45, lean=0.08)
+    broadleaf(cv, rnd, 1.50, 1.02, 0.45)
+    flamingo(cv, rnd, 1.95, 1.0, 0.75, face=-1)
+    blossom(cv, rnd, 2.15, 1.05, 1.15, C['rose'])
+    deer(cv, rnd, 2.55, 1.30, 0.9, face=-1)
+    palm(cv, rnd, 3.0, 1.18, 1.25, lean=-0.06)
+    tuft(cv, rnd, 3.25, 1.0, 0.25)
+    fruit_tree(cv, rnd, 3.50, 1.05, 1.35)
+    # --- west wall u 3.72..7.07 (visible: u 3.72..4.19 full, above the sliding door, u 6.20..7.07 full)
+    blossom(cv, rnd, 3.98, 1.0, 1.3)
+    tuft(cv, rnd, 4.1, 1.0, 0.3)
+    palm(cv, rnd, 6.55, 1.12, 1.5, lean=0.07)
+    blossom(cv, rnd, 6.9, 1.0, 0.8, C['rose'])
+    # --- south wall u 7.07..11.37 (x = -7.869 + (u - 7.07)); glider SW, daybed x -6.27..-4.67 -> u 8.67..10.27
+    fruit_tree(cv, rnd, 7.45, 1.05, 1.5, fruit=(226, 170, 90))
+    flamingo(cv, rnd, 7.95, 1.0, 0.7, face=1)
+    flamingo(cv, rnd, 8.25, 0.98, 0.62, face=-1)
+    blossom(cv, rnd, 8.6, 1.0, 1.1)
+    palm(cv, rnd, 9.1, 1.15, 1.40, lean=-0.07)
+    deer(cv, rnd, 9.65, 1.18, 0.75, face=1, grazing=True)
+    broadleaf(cv, rnd, 10.15, 1.0, 0.5)
+    fruit_tree(cv, rnd, 10.55, 1.05, 1.45)
+    blossom(cv, rnd, 11.05, 1.0, 1.25, C['rose'])
+    # --- east strip u 11.37..12.24
+    palm(cv, rnd, 11.8, 1.12, 1.45, lean=0.05)
+    tuft(cv, rnd, 12.05, 1.0, 0.28)
+    for k in range(26):
+        u = rnd.uniform(0.1, CHAIN_LEN - 0.1); r = rnd.random()
+        if r < 0.45: blossom(cv, rnd, u, rnd.uniform(0.97, 1.05), rnd.uniform(0.35, 0.7), rnd.choice((C['blush'], C['rose'], C['blush'])))
+        elif r < 0.8: tuft(cv, rnd, u, rnd.uniform(0.96, 1.02), rnd.uniform(0.15, 0.28))
+        else: broadleaf(cv, rnd, u, rnd.uniform(0.97, 1.02), rnd.uniform(0.3, 0.45))
+    for k in range(14): bird(cv, rnd, rnd.uniform(0.2, CHAIN_LEN - 0.2), rnd.uniform(2.45, 2.75), rnd.uniform(0.02, 0.035))
+    im = cv.im.filter(ImageFilter.GaussianBlur(0.7 * SS)).resize((cv.W // SS, cv.H // SS), Image.LANCZOS).convert('RGB')
+    paper(im).save(out, optimize=True); print('mural', out, im.size)
+
+
+def rug(out, w_m=2.0, d_m=1.45, px=420):
+    rnd = random.Random(5); W, H = int(w_m * px * SS), int(d_m * px * SS)
+    im = Image.new('RGB', (W, H), (238, 230, 214)); d = ImageDraw.Draw(im, 'RGBA'); s = px * SS
+    taupe, blush, sage, line = (176, 152, 128), (214, 170, 160), (170, 178, 150), (150, 128, 108)
+    b = int(0.13 * s); d.rectangle([b, b, W - b, H - b], outline=taupe + (255,), width=int(0.006 * s))
+    b2 = int(0.05 * s); d.rectangle([b2, b2, W - b2, H - b2], outline=taupe + (200,), width=int(0.004 * s))
+    for k in range(int((w_m + d_m) * 2 / 0.09)):     # border vine
+        t = k * 0.09; per = 2 * (w_m + d_m) - 4 * 0.09
+        t = t % per
+        for (x, y) in ():
+            pass
+    def flower(x, y, r, c):
+        for p in range(5):
+            a = p * 2 * math.pi / 5 + rnd.uniform(0, 0.3); d.ellipse([x + r * math.cos(a) - r * 0.6, y + r * math.sin(a) - r * 0.6, x + r * math.cos(a) + r * 0.6, y + r * math.sin(a) + r * 0.6], fill=c + (200,))
+        d.ellipse([x - r * 0.35, y - r * 0.35, x + r * 0.35, y + r * 0.35], fill=(200, 160, 90, 220))
+    # border band flowers
+    bm = int(0.09 * s)
+    for x in range(int(0.12 * s), W - int(0.1 * s), int(0.11 * s)):
+        for y in (bm, H - bm): flower(x, y, 0.018 * s, blush if (x // int(0.11 * s)) % 2 else taupe)
+    for y in range(int(0.12 * s), H - int(0.1 * s), int(0.11 * s)):
+        for x in (bm, W - bm): flower(x, y, 0.018 * s, blush if (y // int(0.11 * s)) % 2 else taupe)
+    # field: scattered vines with small flowers, light and calm
+    for k in range(70):
+        x, y = rnd.uniform(0.2, w_m - 0.2) * s, rnd.uniform(0.2, d_m - 0.2) * s; a = rnd.uniform(0, 6.28); L = rnd.uniform(0.06, 0.12) * s
+        pts = [(x + L * t * math.cos(a) + 0.02 * s * math.sin(t * 5), y + L * t * math.sin(a) + 0.02 * s * math.cos(t * 4)) for t in np.linspace(-1, 1, 12)]
+        d.line(pts, fill=line + (150,), width=int(0.003 * s))
+        for j in (2, 6, 10):
+            px_, py_ = pts[j]; d.ellipse([px_ - 0.012 * s, py_ - 0.006 * s, px_ + 0.012 * s, py_ + 0.006 * s], fill=sage + (190,))
+        flower(*pts[-1], 0.014 * s, blush if k % 3 else taupe)
+    im = im.filter(ImageFilter.GaussianBlur(1.2 * SS)).resize((W // SS, H // SS), Image.LANCZOS)
+    a = np.asarray(im).astype(np.float32); rng = np.random.default_rng(1); a *= (1 + 0.05 * rng.normal(0, 1, a.shape[:2]))[..., None]
+    Image.fromarray(np.clip(a, 0, 255).astype(np.uint8)).save(out, optimize=True); print('rug', out, im.size)
+
+
+if __name__ == '__main__':
+    od = sys.argv[1] if len(sys.argv) > 1 else os.path.dirname(os.path.abspath(__file__))
+    mural(os.path.join(od, 'v8_nursery_mural.png')); rug(os.path.join(od, 'v8_nursery_rug.png'))
