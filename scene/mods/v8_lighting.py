@@ -49,7 +49,7 @@ ROOMS = [("Foyer", (1.04, 4.02, 3.38, 5.69)), ("Living", (1.03, -0.49, 4.49, 4.0
 # Measured per-room energy gains (see module doc, step 3, and v8_lighting.json 'measurement'). Rooms that were not measured
 # use the gain of the most similar measured room; anything outside every room uses DEFAULT_GAIN.
 ROOM_GAIN = {
-    'Living': 0.93, 'Dining': 0.91, 'Foyer': 0.90, 'Bedroom 2': 0.95, 'Master Bedroom': 1.0,
+    'Living': 0.93, 'Dining': 0.91, 'Foyer': 1.0, 'Bedroom 2': 0.95, 'Master Bedroom': 1.0,
 }
 SIMILAR = {'Family Lounge': 'Living', 'Deck & Terrace Garden': 'Living', 'Kitchen': 'Dining', 'Wet Kitchen': 'Dining',
            'Utility / Drying': 'Dining', "Maid's Room": 'Bedroom 2', "Maid's Bathroom": 'Bedroom 2', 'Passage & Linen': 'Foyer',
