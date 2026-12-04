@@ -948,6 +948,42 @@ def _same_floor_thresholds(R, report):
             report['modified'].append(dict(name=o.name, change='set flush with the floor (was %.1f mm proud)' % (dz * 1000)))
 
 
+def _door_line_thresholds(R, specs, report):
+    """a door between a timber room and a wet room (bath / powder) that swings INTO the wet room has its door line on the
+    wet-side face of the lining (where the hinges are): the timber floor runs through the lining to that line and the
+    wet room's stone starts there. Such a threshold is laid in the timber room's own floor material, in that floor's
+    own mapping (continuous grain), flush with the floor - no cream stone patch on the timber side of the door."""
+    for o in bpy.data.objects:
+        nm = _v5(o.name)
+        if o.type != 'MESH' or not nm.startswith('Door ') or not nm.endswith(' threshold'): continue
+        body = nm[5:-10]
+        short = lambda rn: rn.replace('Bedroom ', 'Bed ').replace('Bathroom ', 'Bath ')
+        rooms = [rn for rn in R if rn in body.split(' – ') or short(rn) in body.split(' – ')]
+        timber = [rn for rn in rooms if specs.get(rn) is TIMBER]; wet = [rn for rn in rooms if specs.get(rn) is STONE]
+        if len(timber) != 1 or len(wet) != 1: continue
+        hinges = [h for h in bpy.data.objects if h.name.startswith(o.name[:-len('threshold')] + 'hinge')]
+        F = bpy.data.objects.get('Floor ' + timber[0]); fm = R[timber[0]]['mat']
+        if not hinges or F is None or fm is None: continue
+        W = [o.matrix_world @ v.co for v in o.data.vertices]
+        lo = Vector([min(v[i] for v in W) for i in range(3)]); hi = Vector([max(v[i] for v in W) for i in range(3)])
+        ax = 0 if hi.x - lo.x < hi.y - lo.y else 1                     # lining depth axis
+        hc = sum((h.matrix_world @ (sum((Vector(c) for c in h.bound_box), Vector()) / 8))[ax] for h in hinges) / len(hinges)
+        mid = [(lo[i] + hi[i]) / 2 for i in range(2)]
+        def side_room(c):
+            q = list(mid); q[ax] = c; return _room_at(R, q[0], q[1])
+        wet_face = lo[ax] if abs(hc - lo[ax]) < abs(hc - hi[ax]) else hi[ax]
+        out = wet_face + (-0.05 if wet_face == lo[ax] else 0.05)
+        if abs(hc - wet_face) > 0.02 or side_room(out) != wet[0]: continue   # hinges not on the wet-side face
+        Finv = F.matrix_world.inverted(); zf = R[timber[0]]['z']; zt = max(v.z for v in W)
+        me = o.data.copy(); me.name = o.data.name + ' (timber)'
+        for v, w in zip(me.vertices, W):
+            v.co = Finv @ Vector((w.x, w.y, w.z - (zt - zf)))
+        me.materials.clear(); me.materials.append(fm)
+        old = [m.name for m in o.data.materials if m]
+        o.data = me; o.matrix_world = F.matrix_world.copy()
+        report['modified'].append(dict(name=o.name, change='door swings into %s (hinges on its lining face): laid in %s (%s floor, its own mapping), flush; was %s %.1f mm proud' % (wet[0], fm.name, timber[0], '/'.join(old), (zt - zf) * 1000)))
+
+
 def _rematerial_thresholds(R, specs, report):
     """a stand-alone threshold slab between a timber room and a stone room takes the stone room's floor material, so the
     floor change reads as one stone (not a third, unrelated cream stone)"""
@@ -1146,6 +1182,7 @@ def _apply(report):
     _safe(report, 'threshold materials', _rematerial_thresholds, R, specs, report)
     _safe(report, 'flush thresholds', _flush_thresholds, R, specs, report)
     _safe(report, 'same-floor thresholds', _same_floor_thresholds, R, report)
+    _safe(report, 'door-line thresholds', _door_line_thresholds, R, specs, report)
     report['runs'] = [dict(room=pc['room'], n=[round(pc['n'].x, 3), round(pc['n'].y, 3)], d=[round(pc['d'].x, 3), round(pc['d'].y, 3)],
                               off=round(pc['off'], 4), a=round(pc['a'], 4), b=round(pc['b'], 4),
                               ends=['outer' if pc['outer'][e] else ('inner' if pc['join'][e] is not None else ('stop block' if pc.get('block', [0, 0])[e] else 'square')) for e in (0, 1)])
