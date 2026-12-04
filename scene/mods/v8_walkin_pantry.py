@@ -179,9 +179,7 @@ def _mats():
     wk = bpy.data.materials.get('Plaster Paint Wet Kitchen')
     if wk and not wk.get('v8wp_neutral'): _neutralise(wk); wk['v8wp_neutral'] = 1
     M['wk_paint'] = wk or V7.m_lime()
-    lime = bpy.data.materials.get('v8wp lime plaster')
-    if not lime: lime = V7.m_lime().copy(); lime.name = 'v8wp lime plaster'; _neutralise(lime)
-    M['lime'] = lime
+    M['lime'] = V7.m_lime()                                            # ONE shared 'Lime plaster' (#efe9df) for the partition, its arch and the house arches
     M['oak'] = _oak_mat('v8wp oiled oak Y', 'Y'); M['oakx'] = _oak_mat('v8wp oiled oak X', 'X')
     M['teak'] = bpy.data.materials.get('Beam teak aged') or M['oak']
     M['saffron_en'] = mat('v8wp enamel saffron', SAFFRON, 0.22, Coat_Weight=0.6, Coat_Roughness=0.08)
