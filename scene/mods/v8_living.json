@@ -43,6 +43,10 @@
    "why": "pumpkin mesh x3 in one sightline (review r3): low round peacock-teal velvet pouf 45 x 34, piped top seam, soft crown, covered button"
   },
   {
+   "name": "Living – Ceiling pendant dome",
+   "why": "cream paper dome competed with the driftwood paper lantern (feature_light r4): hidden, replaced by a 400 mm antique-brass dome"
+  },
+  {
    "name": "Living – gallery fancy_picture_frame_01",
    "why": "near-duplicate European cottage landscape (review r2): replaced by Indian pieces"
   },
@@ -200,6 +204,11 @@
   "v8_living Pouf round teal velvet",
   "v8_living Pouf round teal velvet_body",
   "v8_living Pouf round teal velvet_seam",
+  "v8_living Brass dome pendant (400 mm, antique brass, 2700 K)",
+  "v8_living Brass dome_inner",
+  "v8_living Brass dome_opal diffuser",
+  "v8_living Brass dome_outer",
+  "v8_living Brass dome_rim",
   "v8_living Art kalamkari tree of life",
   "v8_living Art kalamkari tree of life_backing",
   "v8_living Art kalamkari tree of life_frame",
@@ -221,6 +230,7 @@
   "sofa plinth 2.127 x 0.908 x 0.070 m, 45 mm inside the outer upholstery faces, ebonised teak #3a2414; arm lower edge radius 40 mm",
   "throw (r8): hand-modelled folded throw on the +X arm; arm inner/outer x 0.908/1.101, crown z 0.636, front edge y -0.425, front face y -0.497, seat z 0.457; corner flap peak 0.26 m past the inner face at y -0.27; fringe hangs 0.30 m below the arm front; 1207 verts nudged for clearance; nearest cushion 2 mm",
   "drum pouf: 473 verts in 4 base creases; madder velvet v3 true albedo #7e2818, sheen 0.9 tint 0.5, roughness 0.65, pile normal 0.2",
+  "pendant: 400 mm antique-brass dome (lamp brass outside, light brass inside, opal diffuser 2700 K) at (2.755, 2.650), rim z 2.105, same beam-mounted canopy and rod; lamp Living – Light 12 W 2700 K inside; the driftwood lantern stays the statement light",
   "living slider panes: object-level thin-glass copy (IOR 1.2 mixed 0.85 with transparent, 2 slots): reflections of the lights fall to a faint ghost",
   "glossy visibility off for ['Foyer – Light', 'Lamp 1', 'Living – Light', 'Lamp 0', 'Lamp 4', 'Lamp 5', 'Lamp 6', 'Lamp 9', 'Lamp 10', 'Kitchen – beam spot 0 lamp', 'Kitchen – beam spot 1 lamp', 'Kitchen – beam spot 2 lamp', 'Kitchen – beam spot 3 lamp', 'Living – beam downlight N E lamp', 'Living – beam downlight N W lamp', 'Living – beam downlight S E lamp', 'Living – beam downlight S W lamp', 'Dining – Pendant lamp #38 bulb', 'Dining – Pendant lamp #39 bulb', 'Dining – Pendant lamp #40 bulb', 'Foyer – Pendant lamp #10 bulb', 'Foyer – Table lamp #3 bulb', 'Kitchen – beam spot 0', 'Kitchen – beam spot 1', 'Kitchen – beam spot 2', 'Kitchen – beam spot 3', 'Kitchen – globe pendant bulb', 'Kitchen – globe pendant bulb.001', 'Kitchen – globe pendant canopy', 'Kitchen – globe pendant canopy.001', 'Kitchen – globe pendant gallery', 'Kitchen – globe pendant gallery.001', 'Kitchen – globe pendant globe', 'Kitchen – globe pendant globe.001', 'Kitchen – globe pendant rod', 'Kitchen – globe pendant rod.001', 'Living – beam downlight N E', 'Living – beam downlight N W', 'Living – beam downlight S E', 'Living – beam downlight S W', 'Living – Ceiling pendant dome'] (they showed as moons in the living slider glass / mirror)",
   "kitchen opal globe (reflected in the living mirror) warmed to 2700 K emission and dimmed 40 % via an object-level copy (2 slots)",

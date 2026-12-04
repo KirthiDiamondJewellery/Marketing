@@ -1495,6 +1495,46 @@ def apply(layout=None):
         bpy.context.view_layer.update(); mn2, mx2 = _hbounds(pd)
         LOG['moved'].append(dict(name=pd.name, why=f'canopy / rod / cord in antique brass ({nb} slots, object-level); slid {dy:+.2f} m along the living beam to y {lay["pendant_y"]:.2f} (0.80 m further from the brick-corner lantern at (3.94, 0.80), over the north half of the seating), bottom {mn2.z:.2f} m', lights=[Lp.name] if Lp else []))
     _safe('pendant', pendant)
+    # --- 5b. (feature_light r4 decision) the 0.6 m cream paper dome competed with the driftwood paper lantern: swap it for a 400 mm antique-brass dome
+    def brass_dome():
+        pd = _find('Living – Ceiling pendant', None)
+        if pd is None: raise RuntimeError('living pendant not found')
+        domes = [c for c in _family(pd) if c.type == 'MESH' and ('dome' in c.name.lower() or 'shade' in c.name.lower())]
+        if not domes: raise RuntimeError('pendant dome mesh not found')
+        P = np.concatenate([np.array([c.matrix_world @ v.co for v in c.data.vertices]) for c in domes]); cx, cy = (P[:, 0].min() + P[:, 0].max()) / 2, (P[:, 1].min() + P[:, 1].max()) / 2; ztop = P[:, 2].max()
+        R, Hd = 0.20, 0.165
+        outer = [(R * math.cos(math.pi / 2 * k / 12) ** 0.85 + 0.0015, Hd * math.sin(math.pi / 2 * k / 12)) for k in range(13)]
+        outer[-1] = (0.0, Hd + 0.0015)
+        inner = [(max(0.0, r_ - 0.003), max(0.0, z_ - 0.003)) for r_, z_ in outer]
+        ob = _lathe_obj(PFX + 'Brass dome_outer', [(R + 0.0015, -0.002)] + outer[1:], _mat_lamp_brass(), segs=96, cap_bot=False)
+        lin = bpy.data.materials.get(PFX + 'brass dome inside') or _mat_copy([], PFX + 'brass dome inside', fallback=('#d8c49a', 0.45, 0.6))
+        ib = _lathe_obj(PFX + 'Brass dome_inner', inner, lin, segs=96, cap_bot=False, cap_top=False)
+        for f in ib.data.polygons: f.flip()
+        rim = []; _add_torus(rim, R + 0.0005, 0.0035, (0, 0, -0.001), segs=96, rsegs=8); ro = _mesh_obj(PFX + 'Brass dome_rim', _merge(rim), _mat_lamp_brass(), 60)
+        dm = bpy.data.materials.get(PFX + 'opal diffuser 2700K')
+        if dm is None:
+            dm = bpy.data.materials.new(PFX + 'opal diffuser 2700K'); dm.use_nodes = True; pz = _principled(dm)
+            pz.inputs['Base Color'].default_value = (*_srgb2lin('#efe4cf'), 1); pz.inputs['Roughness'].default_value = 0.5
+            pz.inputs['Emission Color'].default_value = (1.0, 0.72, 0.45, 1); pz.inputs['Emission Strength'].default_value = 2.5
+        df = []; _add_cyl(df, R - 0.012, R - 0.012, 0.004, (0, 0, 0.03), segs=64); do = _mesh_obj(PFX + 'Brass dome_opal diffuser', _merge(df), dm, 30)
+        root = _root(PFX + 'Brass dome pendant (400 mm, antique brass, 2700 K)'); _parent(root, ob, ib, ro, do)
+        root.location = (cx, cy, ztop - Hd - 0.0015)
+        try: do.visible_glossy = False
+        except Exception: pass
+        Lp = _near_light((cx, cy, ztop - 0.3), 0.6)
+        if Lp is not None:
+            Lp.location = (cx, cy, ztop - Hd + 0.06); Lp.data.energy = 12.0
+            try: Lp.data.shadow_soft_size = 0.05; Lp.data.use_temperature = True; Lp.data.temperature = 2700
+            except Exception: pass
+            try: Lp.visible_glossy = False
+            except Exception: pass
+        for c in domes:
+            c.hide_render = True; c.hide_viewport = True
+            LOG['removed'].append(dict(name=c.name, why='cream paper dome competed with the driftwood paper lantern (feature_light r4): hidden, replaced by a 400 mm antique-brass dome'))
+        LOG['notes'].append(f'pendant: 400 mm antique-brass dome (lamp brass outside, light brass inside, opal diffuser 2700 K) at ({cx:.3f}, {cy:.3f}), rim z {ztop - Hd:.3f}, '
+                            f'same beam-mounted canopy and rod; lamp {Lp.name if Lp else "-"} 12 W 2700 K inside; the driftwood lantern stays the statement light')
+        return root
+    _swap('brass dome', None, brass_dome, '')
     # --- 6. slider glass + glossy-hidden point lamps (no 'moons' in the glass)
     def glass():
         gm = None; ng = 0
