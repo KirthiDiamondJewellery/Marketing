@@ -4232,5 +4232,573 @@
     ]
    }
   ]
- ]
+ ],
+ "d": [
+  {
+   "root": "Deck & Terrace Garden – Bar stool 1",
+   "pkg": "v7_deck",
+   "nearest_mm": 16,
+   "z_min": -0.004,
+   "at": [
+    5.47,
+    -2.2,
+    0.38
+   ]
+  },
+  {
+   "root": "Deck & Terrace Garden – Bar stool 2",
+   "pkg": "v7_deck",
+   "nearest_mm": 16,
+   "z_min": -0.004,
+   "at": [
+    5.47,
+    -2.78,
+    0.38
+   ]
+  },
+  {
+   "root": "Deck & Terrace Garden – Bar stool 3",
+   "pkg": "v7_deck",
+   "nearest_mm": 16,
+   "z_min": -0.004,
+   "at": [
+    5.47,
+    -3.36,
+    0.38
+   ]
+  },
+  {
+   "root": "Deck & Terrace Garden – Glazed planter",
+   "pkg": "v7_deck",
+   "nearest_mm": 20,
+   "z_min": 0.0,
+   "at": [
+    6.86,
+    -1.78,
+    0.21
+   ]
+  },
+  {
+   "root": "v8_decor Dining pomegranate 2 crown",
+   "pkg": "v8_decor",
+   "nearest_mm": 11,
+   "z_min": 0.887,
+   "at": [
+    -1.16,
+    0.96,
+    0.9
+   ]
+  },
+  {
+   "root": "v8_decor W. Balcony drift periwinkle 1",
+   "pkg": "v8_decor",
+   "nearest_mm": 36,
+   "z_min": 0.002,
+   "at": [
+    -9.23,
+    -0.3,
+    0.19
+   ]
+  },
+  {
+   "root": "v8_decor W. Balcony drift periwinkle 2",
+   "pkg": "v8_decor",
+   "nearest_mm": 68,
+   "z_min": 0.003,
+   "at": [
+    -9.3,
+    0.04,
+    0.19
+   ]
+  },
+  {
+   "root": "v8_lighting Foyer – lantern globe bulb",
+   "pkg": "v8_lighting",
+   "nearest_mm": 88,
+   "z_min": 2.191,
+   "at": [
+    2.22,
+    4.78,
+    2.2
+   ]
+  },
+  {
+   "root": "v8_nursery Daybed",
+   "pkg": "v8_nursery",
+   "nearest_mm": 46,
+   "z_min": 0.234,
+   "at": [
+    -5.92,
+    2.59,
+    0.54
+   ]
+  },
+  {
+   "root": "v8_rooms Maid's Room lamp",
+   "pkg": "v8_rooms",
+   "nearest_mm": 107,
+   "z_min": 0.72,
+   "at": [
+    -7.66,
+    7.72,
+    0.93
+   ]
+  },
+  {
+   "root": "Deck & Terrace Garden – Shrub #176",
+   "pkg": "v5",
+   "nearest_mm": 19,
+   "z_min": 0.387,
+   "at": [
+    7.74,
+    -5.7,
+    0.5
+   ]
+  },
+  {
+   "root": "Deck & Terrace Garden – Tree #169 planter",
+   "pkg": "v5",
+   "nearest_mm": 25,
+   "z_min": 0.009,
+   "at": [
+    8.86,
+    -4.42,
+    1.25
+   ]
+  },
+  {
+   "root": "Deck & Terrace Garden – Tulsi planter #171",
+   "pkg": "v5",
+   "nearest_mm": 354,
+   "z_min": 0.226,
+   "at": [
+    7.47,
+    -3.83,
+    0.83
+   ]
+  },
+  {
+   "root": "Master Bedroom – King bed (antique teak)",
+   "pkg": "v5",
+   "nearest_mm": 35,
+   "z_min": 0.085,
+   "at": [
+    -0.96,
+    -7.94,
+    0.76
+   ]
+  },
+  {
+   "root": "West Balcony – Decor",
+   "pkg": "v5",
+   "nearest_mm": 20,
+   "z_min": 0.0,
+   "at": [
+    -8.48,
+    -1.27,
+    0.22
+   ]
+  },
+  {
+   "root": "West Balcony – Shrub #204",
+   "pkg": "v5",
+   "nearest_mm": 17,
+   "z_min": -0.014,
+   "at": [
+    -9.3,
+    -3.44,
+    0.06
+   ]
+  }
+ ],
+ "e": [
+  {
+   "a": "v8_baths Bathroom 2 – wall washer lip",
+   "a_pkg": "v8_baths",
+   "b": "v8_lighting Bathroom 2 – cove lip",
+   "b_pkg": "v8_lighting",
+   "centre_dist_mm": 36,
+   "size_a": [
+    0.01,
+    1.53,
+    0.08
+   ],
+   "size_b": [
+    0.01,
+    1.49,
+    0.08
+   ],
+   "at": [
+    -5.51,
+    -1.15,
+    2.86
+   ]
+  },
+  {
+   "a": "v8_baths Bathroom 3 – wall washer lip",
+   "a_pkg": "v8_baths",
+   "b": "v8_lighting Bathroom 3 – cove lip",
+   "b_pkg": "v8_lighting",
+   "centre_dist_mm": 36,
+   "size_a": [
+    1.53,
+    0.01,
+    0.08
+   ],
+   "size_b": [
+    1.49,
+    0.01,
+    0.08
+   ],
+   "at": [
+    5.36,
+    -0.43,
+    2.86
+   ]
+  }
+ ],
+ "f": [
+  {
+   "lining": "Door Utility / Drying – Wet Kitchen lining",
+   "z": 2.1,
+   "at": [
+    -6.339,
+    5.89
+   ],
+   "area_cm2": 834.0,
+   "facing": "down"
+  },
+  {
+   "lining": "v8_walkin_a2 Door Master Bath – Master Bed lining",
+   "z": 2.1,
+   "at": [
+    -4.897,
+    -5.943
+   ],
+   "area_cm2": 700.0,
+   "facing": "down"
+  },
+  {
+   "lining": "v8_walkin_a2 Door Master Bath – Master Bed lining",
+   "z": 2.1,
+   "at": [
+    -4.824,
+    -6.363
+   ],
+   "area_cm2": 0.2,
+   "facing": "down"
+  },
+  {
+   "lining": "v8_walkin_a2 Door Master Bath – Master Bed lining",
+   "z": 2.1,
+   "at": [
+    -4.901,
+    -6.363
+   ],
+   "area_cm2": 0.1,
+   "facing": "down"
+  },
+  {
+   "lining": "v8_walkin_a2 Door Master Bath – Master Bed lining",
+   "z": 2.1,
+   "at": [
+    -4.819,
+    -6.363
+   ],
+   "area_cm2": 0.0,
+   "facing": "down"
+  },
+  {
+   "lining": "v8_walkin_a2 Door Master Bath – Master Bed lining",
+   "z": 2.1,
+   "at": [
+    -4.889,
+    -6.38
+   ],
+   "area_cm2": 99.8,
+   "facing": "down"
+  },
+  {
+   "lining": "v8_walkin_a2 Door Master Bath – Master Bed lining",
+   "z": 2.1,
+   "at": [
+    -4.837,
+    -5.663
+   ],
+   "area_cm2": 0.0,
+   "facing": "up"
+  },
+  {
+   "lining": "v8_walkin_a2 Door Master Bath – Master Bed lining",
+   "z": 2.1,
+   "at": [
+    -4.824,
+    -6.363
+   ],
+   "area_cm2": 0.2,
+   "facing": "up"
+  },
+  {
+   "lining": "v8_walkin_a2 Door Master Bath – Master Bed lining",
+   "z": 2.1,
+   "at": [
+    -4.889,
+    -6.38
+   ],
+   "area_cm2": 99.8,
+   "facing": "up"
+  }
+ ],
+ "g": [
+  [
+   {
+    "light": "Deck & Terrace Garden – Bar shelf glow 0",
+    "kelvin": 2000.0,
+    "how": "light temperature",
+    "candle": false,
+    "energy": 4.2
+   },
+   {
+    "light": "Deck & Terrace Garden – Bar shelf glow 1",
+    "kelvin": 2000.0,
+    "how": "light temperature",
+    "candle": false,
+    "energy": 4.2
+   },
+   {
+    "light": "Sun golden",
+    "kelvin": 6550,
+    "how": "flat colour (nearest blackbody 6550 K, err 0.055) x tint (1.0, 0.74, 0.5)",
+    "candle": false,
+    "energy": 4.5
+   },
+   {
+    "light": "v8_baths Master Bathroom – bench glow",
+    "kelvin": 2000.0,
+    "how": "light temperature",
+    "candle": false,
+    "energy": 9.5
+   },
+   {
+    "light": "v8_feature_light glow",
+    "kelvin": 2000.0,
+    "how": "light temperature",
+    "candle": false,
+    "energy": 10.08
+   },
+   {
+    "light": "v8_nursery window fill",
+    "kelvin": 6550,
+    "how": "flat colour (nearest blackbody 6550 K, err 0.055) x tint (1.0, 0.94, 0.86)",
+    "candle": false,
+    "energy": 200.0
+   },
+   {
+    "light": "Wet Kitchen – under-unit glow 0",
+    "kelvin": 2000.0,
+    "how": "light temperature",
+    "candle": false,
+    "energy": 4.92
+   },
+   {
+    "light": "Wet Kitchen – under-unit glow 1",
+    "kelvin": 2000.0,
+    "how": "light temperature",
+    "candle": false,
+    "energy": 4.92
+   }
+  ],
+  [
+   {
+    "material": "Decor flame",
+    "kelvin": null,
+    "how": "textured/linked colour",
+    "candle": true,
+    "strength": null,
+    "unverified": true,
+    "used_by": [
+     "Deck & Terrace Garden – Lantern #162 frame",
+     "Deck & Terrace Garden – Lantern #165 frame",
+     "Deck & Terrace Garden – Tulsi planter #171 details"
+    ]
+   },
+   {
+    "material": "Decor wax lit",
+    "kelvin": 2000.0,
+    "how": "blackbody node",
+    "candle": false,
+    "strength": null,
+    "unverified": false,
+    "used_by": [
+     "Deck & Terrace Garden – Lantern #162 frame",
+     "Deck & Terrace Garden – Lantern #165 frame"
+    ]
+   },
+   {
+    "material": "v8_family oil flame",
+    "kelvin": null,
+    "how": "textured/linked colour",
+    "candle": true,
+    "strength": null,
+    "unverified": true,
+    "used_by": [
+     "v8_family Kuthuvilakku lamp small flames",
+     "v8_family Kuthuvilakku lamp tall flames"
+    ]
+   },
+   {
+    "material": "v8_lighting frosted globe",
+    "kelvin": 2400.0,
+    "how": "blackbody node",
+    "candle": false,
+    "strength": 6.0,
+    "unverified": false,
+    "used_by": [
+     "v8_lighting Foyer – lantern globe bulb"
+    ]
+   }
+  ]
+ ],
+ "h": [],
+ "i": {
+  "doors": [
+   {
+    "door": "Door Utility / Drying – Wet Kitchen",
+    "owner": "v8_walkin_pantry",
+    "lining": [
+     [
+      -6.389,
+      5.473
+     ],
+     [
+      -6.289,
+      6.307
+     ]
+    ],
+    "hinge": [
+     -6.404,
+     6.279
+    ],
+    "leaf_radius": 0.784,
+    "leaf_angle_deg": 180.0,
+    "swings_into": "west (Utility)",
+    "swing_sweep_obstacles": [
+     {
+      "root": "Openings",
+      "verts": 478,
+      "pkg": "v5"
+     },
+     {
+      "root": "v8_walkin_pantry Walk-in pantry (root)",
+      "verts": 96,
+      "pkg": "v8_walkin_pantry"
+     }
+    ],
+    "ok": false
+   }
+  ],
+  "washer": [
+   {
+    "appliance": "Utility / Drying – Decor appliance 1 (V7 appliance enamel)",
+    "box": [
+     [
+      -7.838,
+      5.281,
+      0.0
+     ],
+     [
+      -7.206,
+      5.897,
+      0.86
+     ]
+    ],
+    "front": "+y",
+    "front_face": 5.897,
+    "obstacles_within_0_9m": [],
+    "front_clear_m": 0.9
+   },
+   {
+    "appliance": "Utility / Drying – Decor appliance 2 (V7 appliance enamel)",
+    "box": [
+     [
+      -7.736,
+      6.824,
+      0.0
+     ],
+     [
+      -7.077,
+      7.22,
+      1.615
+     ]
+    ],
+    "front": "-y",
+    "front_face": 6.824,
+    "obstacles_within_0_9m": [
+     {
+      "root": "Openings",
+      "pkg": "v5",
+      "clear_m": 0.462
+     }
+    ],
+    "front_clear_m": 0.462
+   },
+   {
+    "appliance": "Utility / Drying – Decor appliance 3 (V7 appliance enamel)",
+    "box": [
+     [
+      -7.098,
+      6.824,
+      0.0
+     ],
+     [
+      -7.077,
+      7.22,
+      1.6
+     ]
+    ],
+    "front": "-y",
+    "front_face": 6.824,
+    "obstacles_within_0_9m": [
+     {
+      "root": "Openings",
+      "pkg": "v5",
+      "clear_m": 0.463
+     }
+    ],
+    "front_clear_m": 0.463
+   }
+  ],
+  "maid_door": [
+   {
+    "door": "v8_wallfix Door Maid's Room – Utility / Drying",
+    "side": "-y",
+    "zone": [
+     -7.052,
+     6.492,
+     -6.389,
+     7.392
+    ],
+    "obstacles": [],
+    "clear_0_9m": true
+   },
+   {
+    "door": "v8_wallfix Door Maid's Room – Utility / Drying",
+    "side": "+y",
+    "zone": [
+     -7.052,
+     7.504,
+     -6.389,
+     8.404
+    ],
+    "obstacles": [
+     {
+      "root": "Maid's Room – Bed #61",
+      "verts": 648,
+      "pkg": "v5"
+     }
+    ],
+    "clear_0_9m": false
+   }
+  ]
+ }
 }
