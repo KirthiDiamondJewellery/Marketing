@@ -167,6 +167,66 @@ def material_fraction(sc, cam, dg, keys, nx=64, ny=40):
     return k / max(n, 1)
 
 
+def material_mask(sc, cam, dg, keys, nx=64, ny=40):
+    """(u, v) frame positions whose first hit uses a material named with any of keys"""
+    frame = cam.data.view_frame(scene=sc); mw = cam.matrix_world; o = mw.translation
+    tr, br, bl, tl = [mw @ v for v in frame]; pts = []
+    for j in range(ny):
+        for i in range(nx):
+            u = (i + 0.5) / nx; v = (j + 0.5) / ny; p = tl + (tr - tl) * u + (bl - tl) * v
+            ok, loc, nrm, fi, ob, _ = sc.ray_cast(dg, o, (p - o).normalized())
+            if not ok or ob is None or ob.type != 'MESH' or not ob.material_slots: continue
+            ev = ob.evaluated_get(dg).data; mi = ev.polygons[fi].material_index if fi < len(ev.polygons) else 0
+            m = ob.material_slots[min(mi, len(ob.material_slots) - 1)].material
+            if m is not None and any(t in m.name.lower() for t in keys): pts.append((u, v))
+    return pts, nx * ny
+
+
+def _hue_at(path, pts):
+    import colorsys
+    from PIL import Image
+    im = Image.open(path).convert('RGB'); w, h = im.size; px = im.load()
+    cols = [px[min(w - 1, int(u * w)), min(h - 1, int(v * h))] for u, v in pts]
+    if not cols: return None
+    lum = sorted(0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2] for c in cols); cut = lum[len(lum) // 2]
+    lit = [c for c in cols if 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2] >= cut] or cols
+    med = [sorted(c[k] for c in lit)[len(lit) // 2] for k in range(3)]
+    return round(colorsys.rgb_to_hsv(*(x / 255 for x in med))[0] * 360, 1)
+
+
+LAMP_WBS = (3000.0, 3250.0, 3500.0)     # STYLE 6b23080: lowest lamp WB that keeps neutrals warm (teak h28 renders h16 at 3500 K)
+
+
+def probe_wb3(sc, tmp, room='', spp=16, res=(320, 200), cam=None, dg=None):
+    """STYLE 6b23080 + 5ca94fa: lamp-lit -> the LOWEST of 3000 / 3250 / 3500 K at which bright neutrals stay warm (R-B >= WARM_RB) and the
+    peacock-teal limewash (if in view) stays at hue 165-185 (else step up); no lamp WB keeps neutrals warm -> daylight 5000 K (+0.25/0.5 EV if
+    dim), unless the teal wall fills > 15 % of the frame -> 3500 K. Every candidate's R-B / teal hue is recorded."""
+    r = sc.render; c = sc.cycles; vs = sc.view_settings
+    keep = (r.resolution_x, r.resolution_y, c.samples, vs.white_balance_temperature, vs.exposure)
+    r.resolution_x, r.resolution_y = res; c.samples = spp
+    teal_pts, n = material_mask(sc, cam, dg, TEAL_KEYS) if cam is not None else ([], 1)
+    teal = len(teal_pts) / max(n, 1); cand = {}
+    try:
+        bpy.ops.render.render(); rr = bpy.data.images['Render Result']
+        for wb in LAMP_WBS + (5000.0,):
+            vs.white_balance_temperature = wb; pth = os.path.join(tmp, f'_probe_{int(wb)}.png'); rr.save_render(filepath=pth, scene=sc)
+            rb, luma = _neutral_rb(pth); cand[wb] = dict(rb=round(rb, 1), luma=round(luma, 1), teal_hue=_hue_at(pth, teal_pts) if teal > 0.01 else None)
+    finally:
+        r.resolution_x, r.resolution_y, c.samples, vs.white_balance_temperature, vs.exposure = keep
+    teal_ok = lambda wb: cand[wb]['teal_hue'] is None or TEAL_HUE[0] <= cand[wb]['teal_hue'] <= TEAL_HUE[1]
+    dimev = lambda lu: 0.5 if lu < DIM_LUMA - 25 else 0.25 if lu < DIM_LUMA else 0.0
+    warm = [wb for wb in LAMP_WBS if cand[wb]['rb'] >= WARM_RB]
+    if warm:
+        ok = [wb for wb in LAMP_WBS if wb >= warm[0] and teal_ok(wb)]
+        wb = ok[0] if ok else warm[0]; ev = 0.0
+        rule = 'lowest warm lamp WB' + ('' if ok and wb == warm[0] else ' (stepped up for teal)' if ok else ' (teal out of range at every lamp WB)')
+    elif teal > 0.15:
+        wb = 3500.0; ev = dimev(cand[3500.0]['luma']); rule = 'teal wall > 15 % of frame -> 3500 K'
+    else:
+        wb = 5000.0; ev = dimev(cand[5000.0]['luma']); rule = 'daylight (no lamp WB keeps neutrals warm)'
+    return dict(wb=wb, ev=ev, test=rule, teal_fraction=round(teal, 3), candidates={str(int(k)): v for k, v in cand.items()})
+
+
 def watchlist(build_log):
     """materials whose colour the integration changed (global retunes), with their target albedo"""
     W = {'v8_diningwall peacock-teal limewash': 'hue 165-185'}
@@ -241,7 +301,8 @@ def main():
         cam.location = p; cam.rotation_euler = Euler((math.pi / 2, 0, yaw - math.pi / 2))
         if os.path.exists(os.path.join(a.out, '%02d_%s.jpg' % (i, name.lower().replace(' & ', '_').replace(' / ', '_').replace("'", '').replace(' ', '_')))) and not a.force:
             print(f'[render] {name}: exists, skipped', flush=True); continue
-        if a.grade == 'auto': g = probe_wb2(sc, tempfile.gettempdir(), room=name, cam=cam, dg=dg)
+        if a.grade == 'auto': g = probe_wb3(sc, tempfile.gettempdir(), room=name, cam=cam, dg=dg)
+        elif a.grade == 'neutral': g = probe_wb2(sc, tempfile.gettempdir(), room=name, cam=cam, dg=dg)
         elif a.grade == 'energy': g = probe_wb(sc, tempfile.gettempdir(), room=name)
         else: g = dict(wb=float(a.grade), ev=0.0)
         sc.view_settings.white_balance_temperature = g['wb']; sc.view_settings.exposure = ev0 + g['ev']
