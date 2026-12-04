@@ -39,6 +39,7 @@ Checks:
 | 06_west_balcony_chairs | 5000 K | +0.50 | -12 | h8 #563a36 | — | — | — | — | plaster R-B -12, teak h8 |
 | 06_master_headboard | 3250 K | +0.00 | +45 | h16 #a8928a | — | — | — | — | PASS |
 | 06_master_balcony | 5000 K | +0.00 | +9 | h17 #522c1d | — | — | — | — | PASS |
+| 04b_dining_chair_detail | 5000 K | +0.00 | — (studio) | — | — | — | — | — | studio sweep #75706A reads #7d7b7c |
 
 ### Ladder trail (step: failures)
 
@@ -62,7 +63,6 @@ Checks:
 - 06_master_headboard: 3000:teak h0; 3250:ok; 3500:ok; 3800:ok; 4200:ok; 5000:ok
 - 06_master_balcony: 3000:plaster R-B -64,teak h-14; 3250:plaster R-B -49,teak h-2; 3500:plaster R-B -37,teak h6; 3800:plaster R-B -24,teak h11; 4200:plaster R-B -11,teak h14; 5000:ok
 
-| 04b_dining_chair_detail | 5000 K | +0.00 | — (studio) | — | — | — | — | — | studio sweep #75706A reads #7d7b7c |
 
 ### Views with no passing step (smallest-miss pick), and why
 
