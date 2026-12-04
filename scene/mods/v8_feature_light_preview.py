@@ -49,12 +49,7 @@ bg = next((n for n in sc.world.node_tree.nodes if n.type == 'BACKGROUND'), None)
 # global render grade (STYLE.md @380a094): camera WB 3500 K for lamp-lit (evening) views, 5000 K for daylight views; lamps 2700 K, albedos true
 sc.view_settings.use_white_balance = True
 sc.view_settings.white_balance_temperature = 3500
-# PREVIEW-ONLY (coordinator r3): the living dome slid 0.8 m further from the lantern along its beam until the living package moves it;
-# the dome's light goes with it (the opal diffuser is parented to the dome). Nothing is saved.
-_dome = bpy.data.objects.get('Living – Ceiling pendant'); _dl = bpy.data.objects.get('Living – Light')
-if _dome is not None and _dome.matrix_world.translation.y < 2.4:
-    _dome.location.y += 0.8
-    if _dl is not None and _dl.parent is None: _dl.location.y += 0.8
+# The living dome sits where v8_living r7+ (helper-o 0841cb1) moved it, 0.8 m from the lantern: no preview-only slide any more.
 lantern_glow = bpy.data.objects.get('v8_feature_light glow'); glow_e = lantern_glow.data.energy if lantern_glow else None
 exp0 = sc.view_settings.exposure
 GRADE = {}
