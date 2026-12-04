@@ -17,7 +17,7 @@ sc.render.resolution_x, sc.render.resolution_y, sc.render.resolution_percentage 
 sc.render.image_settings.file_format = 'JPEG'; sc.render.image_settings.quality = 90
 sc.render.use_compositing = False
 sc.view_settings.use_white_balance = True            # STYLE render grade: 2700 K lamps; camera WB (nursery: daylight-dominated)
-sc.view_settings.white_balance_temperature = int(os.environ.get('WB_K', 4200))   # 4000-4500 K for the daylight-dominated nursery views (orchestrator)
+sc.view_settings.white_balance_temperature = int(os.environ.get('WB_K', 5000))   # STYLE @380a094: 5000 K for daylight-dominated views (all nursery previews are balcony-lit)
 cam = bpy.data.objects.new('v8prev cam', bpy.data.cameras.new('v8prev cam')); sc.collection.objects.link(cam); sc.camera = cam
 cam.data.sensor_width = 36; cam.data.clip_start = 0.05
 VIEWS = {   # (camera, look-at, lens mm, shift_y): level cameras (straight verticals), 1.45-1.55 m eye height, 24 mm
@@ -49,7 +49,7 @@ for k, (loc, tgt, lens, sh) in VIEWS.items():
         cam.location = loc; cam.rotation_euler = (math.pi / 2, 0, math.atan2(tgt[1] - loc[1], tgt[0] - loc[0]) - math.pi / 2)
         cam.data.lens = lens; cam.data.shift_y = sh; cam.data.sensor_fit = 'HORIZONTAL'
         for o in bpy.data.objects:
-            if o.name.startswith('v8_nursery Chandelier') or o.name.startswith('v8_nursery Fill'): o.hide_render = False
+            if o.name.startswith('v8_nursery Chandelier') or o.name.startswith('v8_nursery Fill') or o.name == 'Ceilings': o.hide_render = False
     for o in bpy.data.objects:          # out of package scope: cane balcony chairs (handed to the balcony package) hidden in nursery previews
         if o.name.startswith('West Balcony – Chair #18'): o.hide_render = True
     def root(o):
