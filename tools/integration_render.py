@@ -386,6 +386,7 @@ def main():
         area = (r[2] - r[0]) * (r[3] - r[1]); cd.lens = 16 if min(r[2] - r[0], r[3] - r[1]) < 2.6 else 18 if area < 14 else 20
         p, yaw = pick_camera(name, r, dg, cd.lens)
         cam.location = p; cam.rotation_euler = Euler((math.pi / 2, 0, yaw - math.pi / 2))
+        bpy.context.view_layer.update()        # matrix_world must follow BEFORE the probe ray-casts (else they use the previous camera)
         if os.path.exists(os.path.join(a.out, '%02d_%s.jpg' % (i, name.lower().replace(' & ', '_').replace(' / ', '_').replace("'", '').replace(' ', '_')))) and not a.force:
             print(f'[render] {name}: exists, skipped', flush=True); continue
         if a.grade == 'auto': g = probe_wb4(sc, tempfile.gettempdir(), room=name, cam=cam, dg=dg)
