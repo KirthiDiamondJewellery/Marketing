@@ -512,7 +512,7 @@ def fix_lamps(log=print, report=None):
     lb = bpy.data.objects.get('Foyer – Pendant lamp #10 bulb'); gname = PREFIX + 'Foyer – lantern globe bulb'
     if lb is not None and bpy.data.objects.get(gname) is None:
         blo, bhi = _wbounds([lb]); bc = (blo + bhi) / 2
-        lb.hide_render = True; lb.hide_viewport = True; rep['removed'].append(lb.name + ' (hidden)')
+        lb.hide_render = True; rep['removed'].append(lb.name + ' (hidden)')
         gm = bpy.data.materials.get(PREFIX + 'frosted globe') or bpy.data.materials.new(PREFIX + 'frosted globe')
         gm.use_nodes = True; gm[TAG] = 'created'; p = next(n for n in gm.node_tree.nodes if n.type == 'BSDF_PRINCIPLED')
         p.inputs['Base Color'].default_value = (0.95, 0.88, 0.75, 1); p.inputs['Roughness'].default_value = 0.6
@@ -529,7 +529,7 @@ def fix_lamps(log=print, report=None):
         dlo, dhi = _wbounds([dome]); dc = (dlo + dhi) / 2
         for n in ('Bedroom 2 – Ceiling pendant dome', 'Bedroom 2 – Ceiling pendant rim', 'Bedroom 2 – Ceiling pendant bulb'):
             o = bpy.data.objects.get(n)
-            if o is not None: o.hide_render = True; o.hide_viewport = True; rep['removed'].append(n + ' (hidden)')
+            if o is not None: o.hide_render = True; rep['removed'].append(n + ' (hidden)')
         R, H, z0 = 0.21, 0.23, dhi.z - 0.005
         prof = [(R, 0.0), (R, -H)]
         drum = _lathe(dname, prof, _linen_mat(), segs=144); drum.modifiers.clear()
@@ -595,7 +595,7 @@ def fix_sconce(log=print, report=None):
         bpy.context.view_layer.update()
         fam = _family(root); lo, hi = _wbounds(fam) or (None, None)
         for o in fam:
-            o.hide_render = True; o.hide_viewport = True; rep['removed'].append(o.name + ' (hidden)')
+            o.hide_render = True; rep['removed'].append(o.name + ' (hidden)')
         if lo is not None:
             c = (lo + hi) / 2
             for o in [o for o in bpy.data.objects if o.type == 'LIGHT' and (o.matrix_world.translation - c).length < 0.35]:
