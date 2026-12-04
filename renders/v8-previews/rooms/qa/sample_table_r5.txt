@@ -1,0 +1,34 @@
+00:00.433  blend            | Read blend: "/root/w/out/wfrc3.blend"
+bed2_from_door | Plaster Paint Bedroom 2 | target #e9dfcf | sampled #83705d | 1098 px
+bed2_from_door | v8 old teak | target #7a4e2c | sampled #6e3f26 | 4413 px
+bed2_from_door | v8_rooms ivory linen | target #efe8da | sampled #a5998a | 1772 px
+bed2_from_door | v8_rooms terracotta handloom | target #b5562f | sampled #a24f2d | 2849 px
+bed2_desk_walkway | Plaster Paint Bedroom 2 | target #e9dfcf | sampled #b9ac9b | 24425 px
+bed2_desk_walkway | v8 old teak | target #7a4e2c | sampled #815539 | 3623 px
+bed2_slider_path | Plaster Paint Bedroom 2 | target #e9dfcf | sampled #a69582 | 5307 px
+bed2_slider_path | v8 old teak | target #7a4e2c | sampled #603c28 | 1498 px
+bed2_slider_path | v8_rooms ivory linen | target #efe8da | sampled #a39787 | 1583 px
+bed2_slider_path | v8_rooms terracotta handloom | target #b5562f | sampled #99492a | 1064 px
+bed2_wide | Plaster Paint Bedroom 2 | target #e9dfcf | sampled #a1917e | 2675 px
+bed2_wide | v8 old teak | target #7a4e2c | sampled #633c27 | 14463 px
+bed2_wide | v8_rooms ivory linen | target #efe8da | sampled #a49989 | 2125 px
+bed2_wide | v8_rooms terracotta handloom | target #b5562f | sampled #a1502c | 529 px
+bed3_from_entry | Plaster Paint Bedroom 3 | target #e9dfcf | sampled #877363 | 18476 px
+bed3_from_entry | v8_rooms ivory linen | target #efe8da | sampled #8c705e | 854 px
+bed3_from_entry | v8_rooms rani khadi kantha | target #b8306e | sampled #9f4863 | 4976 px
+bed3_from_entry | v8_rooms shade rani linen | target rani | sampled #e68c9f | 183 px
+bed3_headboard | Plaster Paint Bedroom 3 | target #e9dfcf | sampled #9a8068 | 4871 px
+bed3_headboard | v8_rooms ivory linen | target #efe8da | sampled #9f8978 | 1187 px
+bed3_headboard | v8_rooms rani khadi kantha | target #b8306e | sampled #9d3259 | 5087 px
+bed3_headboard | v8_rooms shade rani linen | target rani | sampled #e88fa5 | 658 px
+bed3_slider_path | Plaster Paint Bedroom 3 | target #e9dfcf | sampled #867162 | 21020 px
+bed3_slider_path | v8_rooms rani khadi kantha | target #b8306e | sampled #9a385b | 3248 px
+bed3_slider_path | v8_rooms shade rani linen | target rani | sampled #e58b9c | 91 px
+bed3_wardrobe_alcove | Plaster Paint Bedroom 3 | target #e9dfcf | sampled #7c6656 | 21964 px
+bed3_wardrobe_alcove | v8 old teak | target #7a4e2c | sampled #43261a | 12135 px
+bed3_wardrobe_alcove | v8_rooms rani khadi kantha | target #b8306e | sampled #701c38 | 115 px
+bed3_wardrobe_alcove | v8_rooms shade rani linen | target rani | sampled #ec95af | 484 px
+family_curtain_end | Plaster Paint Family Lounge | target #e9dfcf | sampled #a69989 | 5674 px
+west_balcony_frangipani | v8_rooms aged terracotta | target #a65a3c | sampled #552e25 | 425 px
+master_balustrade | v8_rooms old teak oiled | target #7a4f2c | sampled #663a24 | 529 px
+build wfrc3 sha256[:12]=81843464c1aa (v5 -> v8_wallfix 12c1881 -> v8_rooms 3a5dcf3 -> v8_fullheight -> v6_doors); WB 5000 K +0.4 EV on all 11 (daylight frames)
