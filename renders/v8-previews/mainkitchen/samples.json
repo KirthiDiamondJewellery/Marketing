@@ -2,245 +2,245 @@
  "01_entrance": {
   "sage": {
    "n": 6608,
-   "lit": "#91875f",
-   "shaded": "#45361e",
-   "median": "#665533"
+   "lit": "#869283",
+   "shaded": "#3e3d31",
+   "median": "#5e5e4e"
   },
   "terrazzo": {
    "n": 1885,
-   "lit": "#bc9e70",
-   "shaded": "#694a2c",
-   "median": "#91704c"
+   "lit": "#baaa99",
+   "shaded": "#675546",
+   "median": "#8e7c71"
   },
   "brass": {
    "n": 415,
-   "lit": "#6c421f",
-   "shaded": "#331805",
-   "median": "#45250d"
+   "lit": "#6a4c35",
+   "shaded": "#321d10",
+   "median": "#432c1b"
   },
   "copper": {
    "n": 387,
-   "lit": "#764226",
-   "shaded": "#4a210e",
-   "median": "#5d2f18"
+   "lit": "#764b40",
+   "shaded": "#49271c",
+   "median": "#5b372a"
   },
   "teak skirting": {
    "n": 252,
-   "lit": "#331a0d",
-   "shaded": "#241105",
-   "median": "#281408"
+   "lit": "#311e17",
+   "shaded": "#24140d",
+   "median": "#281710"
   },
   "runner": {
    "n": 367,
-   "lit": "#8c6d52",
-   "shaded": "#664c33",
-   "median": "#7e6549"
+   "lit": "#847a75",
+   "shaded": "#615650",
+   "median": "#79716b"
   },
   "range enamel": {
    "n": 199,
-   "lit": "#88653e",
-   "shaded": "#644428",
-   "median": "#7b5935"
+   "lit": "#86715e",
+   "shaded": "#604e40",
+   "median": "#786452"
   },
   "mustard velvet": {
    "n": 282,
-   "lit": "#bd966a",
-   "shaded": "#8d5e21",
-   "median": "#a46d33"
+   "lit": "#bba391",
+   "shaded": "#8a6a3e",
+   "median": "#a37956"
   },
   "wall plaster": {
    "n": 7419,
-   "lit": "#75573d",
-   "shaded": "#563c28",
-   "median": "#5e432d"
+   "lit": "#71635d",
+   "shaded": "#524540",
+   "median": "#5a4d47"
   }
  },
  "02_window_back": {
   "sage": {
    "n": 2028,
-   "lit": "#5b4c2c",
-   "shaded": "#4a3c22",
-   "median": "#50442a"
+   "lit": "#484f45",
+   "shaded": "#3a3e37",
+   "median": "#3e4641"
   },
   "terrazzo": {
    "n": 1798,
-   "lit": "#9e7c59",
-   "shaded": "#74573b",
-   "median": "#876647"
+   "lit": "#8f807d",
+   "shaded": "#645b59",
+   "median": "#776a68"
   },
   "brass": {
    "n": 316,
-   "lit": "#532d13",
-   "shaded": "#321706",
-   "median": "#3f210c"
+   "lit": "#4a3123",
+   "shaded": "#2a190e",
+   "median": "#362319"
   },
   "copper": {
    "n": 585,
-   "lit": "#784123",
-   "shaded": "#4c220f",
-   "median": "#5e2e17"
+   "lit": "#6d463a",
+   "shaded": "#43241c",
+   "median": "#54322a"
   },
   "teak skirting": {
    "n": 311,
-   "lit": "#341b0d",
-   "shaded": "#271307",
-   "median": "#2c1609"
+   "lit": "#2b1c19",
+   "shaded": "#211410",
+   "median": "#251712"
   },
   "mustard velvet": {
    "n": 8,
-   "lit": "#a5794a",
-   "shaded": "#67381d",
-   "median": "#6c4331"
+   "lit": "#987f6b",
+   "shaded": "#593b2f",
+   "median": "#624846"
   },
   "wall plaster": {
    "n": 7781,
-   "lit": "#6e4f35",
-   "shaded": "#5a3f29",
-   "median": "#624731"
+   "lit": "#5e5351",
+   "shaded": "#4d4241",
+   "median": "#544b4c"
   }
  },
  "03_range_wall": {
   "sage": {
    "n": 5314,
-   "lit": "#66522c",
-   "shaded": "#40331d",
-   "median": "#503f21"
+   "lit": "#5a5d4c",
+   "shaded": "#383b34",
+   "median": "#47483b"
   },
   "terrazzo": {
    "n": 5075,
-   "lit": "#be9e71",
-   "shaded": "#67482b",
-   "median": "#866645"
+   "lit": "#b8aba1",
+   "shaded": "#61534b",
+   "median": "#7e7370"
   },
   "brass": {
    "n": 308,
-   "lit": "#976331",
-   "shaded": "#351a07",
-   "median": "#4d280d"
+   "lit": "#937157",
+   "shaded": "#321f13",
+   "median": "#493020"
   },
   "copper": {
    "n": 709,
-   "lit": "#703c1c",
-   "shaded": "#401b0a",
-   "median": "#502410"
+   "lit": "#6d4638",
+   "shaded": "#3e2017",
+   "median": "#4d2b22"
   },
   "range enamel": {
    "n": 1223,
-   "lit": "#856138",
-   "shaded": "#5d3f23",
-   "median": "#73512e"
+   "lit": "#7f6e5f",
+   "shaded": "#58493f",
+   "median": "#6d5d50"
   },
   "wall plaster": {
    "n": 9779,
-   "lit": "#7c593b",
-   "shaded": "#5d422c",
-   "median": "#664a30"
+   "lit": "#756661",
+   "shaded": "#574d4c",
+   "median": "#5f5552"
   }
  },
  "04_dresser_island": {
   "sage": {
    "n": 5804,
-   "lit": "#8e7c4c",
-   "shaded": "#45371f",
-   "median": "#655331"
+   "lit": "#7d7e67",
+   "shaded": "#39392d",
+   "median": "#565546"
   },
   "terrazzo": {
    "n": 2914,
-   "lit": "#ac8a57",
-   "shaded": "#6c4d2f",
-   "median": "#7f5d39"
+   "lit": "#a18e76",
+   "shaded": "#605045",
+   "median": "#736052"
   },
   "brass": {
    "n": 321,
-   "lit": "#603919",
-   "shaded": "#351b08",
-   "median": "#4b260c"
+   "lit": "#583b27",
+   "shaded": "#2e1e10",
+   "median": "#432816"
   },
   "copper": {
    "n": 795,
-   "lit": "#713d21",
-   "shaded": "#431d0c",
-   "median": "#5a2a14"
+   "lit": "#684134",
+   "shaded": "#3c1f15",
+   "median": "#522d21"
   },
   "teak skirting": {
    "n": 480,
-   "lit": "#6b4931",
-   "shaded": "#371c0a",
-   "median": "#522810"
+   "lit": "#604d48",
+   "shaded": "#311d13",
+   "median": "#4a2b1b"
   },
   "runner": {
    "n": 234,
-   "lit": "#a08e76",
-   "shaded": "#7b6346",
-   "median": "#866d50"
+   "lit": "#929194",
+   "shaded": "#6e6661",
+   "median": "#79706b"
   },
   "mustard velvet": {
    "n": 78,
-   "lit": "#a0642e",
-   "shaded": "#502305",
-   "median": "#985820"
+   "lit": "#966948",
+   "shaded": "#49250e",
+   "median": "#8f5e35"
   },
   "wall plaster": {
    "n": 4345,
-   "lit": "#816955",
-   "shaded": "#614733",
-   "median": "#765d48"
+   "lit": "#736d71",
+   "shaded": "#564a48",
+   "median": "#696062"
   }
  },
  "05_wide": {
   "sage": {
    "n": 6193,
-   "lit": "#908569",
-   "shaded": "#4e3d21",
-   "median": "#635131"
+   "lit": "#8b8f86",
+   "shaded": "#4b4531",
+   "median": "#5f5a45"
   },
   "terrazzo": {
    "n": 2001,
-   "lit": "#bfa27a",
-   "shaded": "#6a4b2c",
-   "median": "#93714a"
+   "lit": "#bfad9a",
+   "shaded": "#6b5440",
+   "median": "#937c67"
   },
   "brass": {
    "n": 394,
-   "lit": "#764c26",
-   "shaded": "#341a06",
-   "median": "#46250c"
+   "lit": "#755637",
+   "shaded": "#341e0e",
+   "median": "#462a16"
   },
   "copper": {
    "n": 369,
-   "lit": "#6c3d22",
-   "shaded": "#49210e",
-   "median": "#582b15"
+   "lit": "#6e4634",
+   "shaded": "#4b2717",
+   "median": "#5a3121"
   },
   "teak skirting": {
    "n": 317,
-   "lit": "#2e180b",
-   "shaded": "#1f0e05",
-   "median": "#261308"
+   "lit": "#2f1c13",
+   "shaded": "#1f1109",
+   "median": "#27150d"
   },
   "runner": {
    "n": 576,
-   "lit": "#866d51",
-   "shaded": "#70573b",
-   "median": "#7d6447"
+   "lit": "#86776d",
+   "shaded": "#6e6154",
+   "median": "#7b6f62"
   },
   "range enamel": {
    "n": 149,
-   "lit": "#8f6a41",
-   "shaded": "#5e3e23",
-   "median": "#7d5834"
+   "lit": "#8f755a",
+   "shaded": "#5c4735",
+   "median": "#7d634a"
   },
   "mustard velvet": {
    "n": 273,
-   "lit": "#b39061",
-   "shaded": "#754316",
-   "median": "#a26c34"
+   "lit": "#b59d84",
+   "shaded": "#774b27",
+   "median": "#a3784f"
   },
   "wall plaster": {
    "n": 7485,
-   "lit": "#71553b",
-   "shaded": "#533824",
-   "median": "#5a402c"
+   "lit": "#715f53",
+   "shaded": "#524035",
+   "median": "#5a4940"
   }
  }
 }

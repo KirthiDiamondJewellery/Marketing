@@ -1,6 +1,7 @@
 """main-kitchen previews: python3 render_main2.py <blend> <outdir> [samples] [views] [scale%]
-One render per view; the view transform is graded twice from the same render (WB 3000 K and 5000 K, STYLE @f118c6a). Neutral test: median
-R-B of the cream wall-plaster pixels (fallback: bright low-saturation pixels); keep 3000 K if they stay warm (R-B >= +4) else 5000 K (+0.25/0.5 EV if dim). Writes <view>.jpg,
+One render per view; the view transform is graded twice from the same render (WB 3000 K and 5000 K, STYLE @f118c6a). WB ladder 3000/3250/3500/3800/4200/5000 K:
+each view takes the LOWEST step at which the cream wall plaster stays warm (median R-B >= +4) AND the lit sage reads sage (hue 85-110);
++0.25/0.5 EV if dim. grade.json lists every step. Writes <view>.jpg,
 grade.json (per-camera WB + neutral R-B) and samples.json (per material family: median sampled render hex in lit areas)."""
 import bpy, sys, os, math, json
 from mathutils import Vector
@@ -76,18 +77,24 @@ for k, (loc, tgt, lens) in VIEWS.items():
     cd.shift_y = max(-0.3, min(0.3, math.tan(pitch) * lens / 36))
     vs.white_balance_temperature = 3000.0; vs.exposure = EV0
     bpy.ops.render.render(); rr = bpy.data.images['Render Result']; fp = _fam_pixels()
-    res, wall = {}, {}
-    for wb in (3000.0, 5000.0):
-        vs.white_balance_temperature = wb; p = os.path.join(outd, f'_{k}_{int(wb)}.jpg'); rr.save_render(filepath=p); res[wb] = _neutral(p)
+    import colorsys
+    ladder, steps, wb = (3000.0, 3250.0, 3500.0, 3800.0, 4200.0, 5000.0), {}, None
+    for st in ladder:      # coordinator WB ladder: the LOWEST step where the cream wall stays warm (R-B >= +4)
+        vs.white_balance_temperature = st; p = os.path.join(outd, f'_{k}_{int(st)}.jpg'); rr.save_render(filepath=p); nl = _neutral(p)
         w_, h_, px_ = _load(p); rb = sorted(r - b for r, g, b in (_rgb(w_, h_, px_, x, y) for x, y in fp['wall plaster']))
-        wall[wb] = rb[len(rb) // 2] if rb else None
-    rb3, n3, med3 = res[3000.0]
-    # warm-neutral = the cream plaster keeps R-B >= +4 at 3000 K (it renders lavender, R<B, when daylight lights the room)
-    ok3 = (wall[3000.0] >= 4) if wall[3000.0] is not None else (rb3 is not None and rb3 >= 4)
-    wb = 3000.0 if ok3 else 5000.0; ev = EV0
-    if wb == 5000.0 and res[5000.0][2] < 95: ev = EV0 + (0.5 if res[5000.0][2] < 75 else 0.25)
+        sg = sorted((_rgb(w_, h_, px_, x, y) for x, y in fp['sage']), key=sum); sg = sg[int(len(sg) * 0.75):] or sg
+        lit = [sorted(c[i] for c in sg)[len(sg) // 2] for i in range(3)] if sg else [0, 0, 0]
+        hh, ss, vv = colorsys.rgb_to_hsv(*[c / 255 for c in lit])
+        steps[int(st)] = dict(wall_RminusB=rb[len(rb) // 2] if rb else None, sage_lit='#%02x%02x%02x' % tuple(int(c) for c in lit), sage_hue=round(hh * 360), sage_sat=round(ss, 2), median_lum=nl[2])
+    warm = [st for st in ladder if steps[int(st)]['wall_RminusB'] is not None and steps[int(st)]['wall_RminusB'] >= 4]
+    sage_ok = [st for st in warm if 85 <= steps[int(st)]['sage_hue'] <= 110]
+    dist = lambda st: max(0, 85 - steps[int(st)]['sage_hue'], steps[int(st)]['sage_hue'] - 110)
+    # lowest warm-wall step whose lit sage reads sage (hue 85-110); else the warm step whose sage hue is CLOSEST to that band
+    wb = sage_ok[0] if sage_ok else (min(warm, key=lambda st: (dist(st), st)) if warm else 5000.0)
+    ev = EV0; ml = steps[int(wb)]['median_lum']
+    if ml < 95: ev = EV0 + (0.5 if ml < 75 else 0.25)
     vs.white_balance_temperature = wb; vs.exposure = ev; final = os.path.join(outd, f'{k}.jpg'); rr.save_render(filepath=final)
-    grade[k] = dict(wb=wb, ev=round(ev - EV0, 2), wall_RminusB_3000=wall[3000.0], wall_RminusB_5000=wall[5000.0], neutral_RminusB_3000=rb3, n3000=n3, neutral_RminusB_5000=res[5000.0][0], median_lum5000=res[5000.0][2])
+    grade[k] = dict(wb=wb, ev=round(ev - EV0, 2), steps=steps)
     print('wrote', final, grade[k], flush=True)
     w, h, px = _load(final); sk = {}
     for f, pts in fp.items():

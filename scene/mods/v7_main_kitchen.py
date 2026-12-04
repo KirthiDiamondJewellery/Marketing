@@ -58,9 +58,13 @@ PENDANT_DX = (-0.58, 0.0, 0.58)                        # along the island axis
 # ------------------------------------------------------------------------------------------------ materials
 def _get(name): return bpy.data.materials.get(name)
 
-def sage_paint(name='Sage paint', hexc='#9eac96'):
+def sage_paint(name='Sage paint', hexc='#9caf94'):
+    """the SHARED sage (wet kitchen builds it first): re-authored to the greener end of the client band, #9caf94"""
     m = _get(name)
-    if m: return m
+    if m:
+        bc = P(m).inputs['Base Color']
+        if not bc.links: bc.default_value = (*col(hexc), 1)
+        return m
     m, nt, p = K._new(name); p.inputs['Base Color'].default_value = (*col(hexc), 1)
     vec = K._obj_coords(nt)
     nt.links.new(K._maprange(nt, K._noise(nt, vec, 3.0, 3.0), 0.40, 0.50, 0.3, 0.7), p.inputs['Roughness'])
