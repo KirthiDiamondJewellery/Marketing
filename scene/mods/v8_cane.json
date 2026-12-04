@@ -39,11 +39,6 @@
    "name": "v8_living Lounge chair (teak + cane)",
    "why": "cane lounge/arm chair replaced by the petrol-velvet barrel lounge pair",
    "parts": 5
-  },
-  {
-   "name": "Family Lounge \u2013 Console #127 mesh: cane faces",
-   "why": "client: \"all cane ... even in the dining room storage\"",
-   "parts": 4
   }
  ],
  "created": [
@@ -131,60 +126,69 @@
    "name": "v8_cane Lounge chair A (petrol velvet barrel)",
    "replaces": "Living \u2013 Armchair #13",
    "at": [
-    1.904,
-    2.06
+    1.789,
+    2.515
    ],
-   "rz_deg": 90,
+   "rz_deg": 78,
    "feet_z": [
-    0.0159,
-    0.0161,
+    0.0154,
+    0.0175,
     -0.0,
     -0.0
    ],
    "tilt_deg": [
-    -1.77,
-    0.01
+    -1.74,
+    0.11
    ]
   },
   {
    "name": "v8_cane Lounge chair B (petrol velvet barrel)",
    "replaces": "v8_living Lounge chair (teak + cane)",
    "at": [
-    1.976,
-    1.115
+    1.789,
+    1.465
    ],
-   "rz_deg": 125,
+   "rz_deg": 102,
    "feet_z": [
-    0.0155,
-    0.0156,
-    0.0159,
+    0.0151,
+    0.0153,
+    -0.0,
     -0.0
    ],
    "tilt_deg": [
-    -0.83,
-    -0.91
+    -1.61,
+    0.01
    ]
-  },
-  {
-   "name": "v8_cane Console reeded teak doors (Family Lounge \u2013 Console #127)",
-   "panels": 4,
-   "what": "reeded old-teak door fronts (12 mm reeds) + antique-brass bead, satin brass -> Antique brass"
   },
   {
    "name": "v8_cane Bedroom 1 \u2013 Armchair #84_cane solid",
    "why": "modelled cane lattice -> solid upholstered panel"
   },
   {
-   "name": "v8_cane Family Lounge \u2013 Armchair #133_cane solid",
-   "why": "modelled cane lattice -> solid upholstered panel"
-  },
-  {
    "name": "v8_cane Master Balcony \u2013 Chair #215_cane solid",
    "why": "modelled cane lattice -> solid teak panel"
+  },
+  {
+   "name": "v8_cane wicker_basket_01.003 solid",
+   "why": "modelled wicker basket -> sewn indigo linen bin, 3.5 cm clear of its cubby"
+  },
+  {
+   "name": "v8_cane wicker_basket_01.004 solid",
+   "why": "modelled wicker basket -> sewn indigo linen bin, 3.5 cm clear of its cubby"
+  },
+  {
+   "name": "v8_cane wicker_basket_02_base.001 solid",
+   "why": "modelled wicker basket -> sewn indigo linen bin, 3.5 cm clear of its cubby"
+  },
+  {
+   "name": "v8_cane wicker_basket_02_lid.001 solid",
+   "why": "modelled wicker lid (propped at an angle) -> padded linen lid closed on its bin"
   }
  ],
  "moved": [
   "Dining \u2013 Rug #27: body 2.39 x 3.63 -> 2.50 x 3.70 m, centred on the table",
+  "Living \u2013 Round table #19: 0.39 m onto the lounge pair centre line, behind their gap",
+  "Living \u2013 Table lamp #20: 0.39 m onto the lounge pair centre line, behind their gap",
   {
    "name": "Bedroom 1 \u2013 Armchair #84",
    "by_m": 0.3,
@@ -194,9 +198,19 @@
     0
    ],
    "why": "was intersecting Bedroom 1 \u2013 Nightstand"
-  }
+  },
+  "Powder Room \u2013 marble vanity rolled towel: scaled to 0.82 about the pot centre and lifted 7 mm onto its curved floor (was clipping)",
+  "Powder Room \u2013 marble vanity rolled towel.001: scaled to 0.90 about the pot centre and lifted 0 mm onto its curved floor (was clipping)",
+  "Powder Room \u2013 marble vanity rolled towel.002: scaled to 0.82 about the pot centre and lifted 7 mm onto its curved floor (was clipping)"
  ],
  "material_swaps": [
+  {
+   "object": "Dining \u2013 Rug #27_body",
+   "root": "Dining \u2013 Rug #27",
+   "old": "soft_rug_dhurrie_183x278_58080199",
+   "new": "v8_cane flatweave oatmeal rust border",
+   "why": "busy multi-stripe dhurrie -> near-solid oatmeal flatweave with one narrow rust border (review r1)"
+  },
   {
    "object": "Bedroom 1 \u2013 Armchair #84_cane",
    "root": "Bedroom 1 \u2013 Armchair #84",
@@ -208,7 +222,7 @@
    "object": "Bedroom 1 \u2013 Bed #77 cane",
    "root": "Bedroom 1 \u2013 Bed #77",
    "old": "bed cane webbing",
-   "new": "v8_cane linen sage 9caf94",
+   "new": "v8_cane linen sage 9caf94 matte",
    "why": "cane-webbing headboard panel -> upholstered sage linen"
   },
   {
@@ -243,7 +257,7 @@
    "object": "Bedroom 3 \u2013 Bed #140 cane",
    "root": "Bedroom 3 \u2013 Bed #140",
    "old": "bed cane webbing",
-   "new": "v8_cane linen terracotta b4622d",
+   "new": "v8_cane linen terracotta b4622d matte",
    "why": "cane-webbing headboard panel -> upholstered terracotta linen"
   },
   {
@@ -259,13 +273,6 @@
    "old": "Lamp cane rim",
    "new": "Antique brass",
    "why": "cane rim -> antique brass"
-  },
-  {
-   "object": "Family Lounge \u2013 Armchair #133_cane",
-   "root": "Family Lounge \u2013 Armchair #133",
-   "old": "seat_cane",
-   "new": "v8_cane velvet rust 9c3d22",
-   "why": "cane back/seat panel -> rust velvet upholstered panel (family: indigo + rust accents)"
   },
   {
    "object": "Living \u2013 Ceiling pendant dome",
@@ -285,25 +292,61 @@
    "object": "Master Balcony \u2013 Chair #215_cane",
    "root": "Master Balcony \u2013 Chair #215",
    "old": "seat_cane",
-   "new": "v8_cane walnut-teak oiled",
+   "new": "v8_cane walnut-teak satin",
    "why": "cane seat/back -> solid oiled teak slats look"
+  },
+  {
+   "object": "Master Walk-in \u2013 cane pendant dome",
+   "root": "Master Walk-in \u2013 cane pendant",
+   "old": "Lamp cane weave",
+   "new": "v8_cane khadi paper shade",
+   "why": "cane lamp weave -> khadi paper"
+  },
+  {
+   "object": "Master Walk-in \u2013 cane pendant rim",
+   "root": "Master Walk-in \u2013 cane pendant",
+   "old": "Lamp cane rim",
+   "new": "Antique brass",
+   "why": "cane rim -> antique brass"
   },
   {
    "object": "Powder Room \u2013 marble vanity basket",
    "root": "Powder Room \u2013 marble vanity",
    "old": "Decor seagrass",
-   "new": "v8_cane unglazed terracotta b5603a",
+   "new": "v8_cane unglazed terracotta b5603a v2",
    "why": "seagrass basket -> unglazed terracotta pot"
   },
   {
-   "object": "v8_wallfix Master Bedroom \u2013 teak and cane headboard panel",
-   "root": "v8_wallfix Master Bedroom \u2013 teak and cane headboard panel",
-   "old": "Lamp cane weave",
-   "new": "v8_cane block print cotton madder-indigo",
-   "why": "woven-cane inset (v8_wallfix headboard) -> madder + indigo block-print cotton inset, the master bedroom's one print accent"
+   "object": "wicker_basket_01.003",
+   "root": "Master Walk-in \u2013 basket 2",
+   "old": "wicker_basket_01",
+   "new": "v8_cane linen bin indigo 33466b v2",
+   "why": "wicker baskets -> sewn indigo linen bins"
+  },
+  {
+   "object": "wicker_basket_01.004",
+   "root": "Master Walk-in \u2013 basket 3",
+   "old": "wicker_basket_01",
+   "new": "v8_cane linen bin indigo 33466b v2",
+   "why": "wicker baskets -> sewn indigo linen bins"
+  },
+  {
+   "object": "wicker_basket_02_base.001",
+   "root": "Master Walk-in \u2013 basket 1",
+   "old": "wicker_basket_02",
+   "new": "v8_cane linen bin indigo 33466b v2",
+   "why": "wicker baskets -> sewn indigo linen bins"
+  },
+  {
+   "object": "wicker_basket_02_lid.001",
+   "root": "Master Walk-in \u2013 basket 1",
+   "old": "wicker_basket_02",
+   "new": "v8_cane linen bin indigo 33466b v2",
+   "why": "wicker baskets -> sewn indigo linen bins"
   }
  ],
  "kept_cane": [
+  "Master Bedroom \u2013 chik blinds",
   "Master Bedroom \u2013 Nightstand E mesh",
   "Master Bedroom \u2013 Nightstand W mesh",
   "West Balcony \u2013 Chair #186_cane",
@@ -335,9 +378,14 @@
   ]
  },
  "notes": [
+  "jacquard coverage: gold 12.5 %, black 16.7 %",
+  "lounge pair: 0.25 m apart, 12 deg toe-in, 2.15 m from the sofa centre",
   "hidden (kept in file): Bedroom 1 \u2013 Armchair #84_cane -> v8_cane Bedroom 1 \u2013 Armchair #84_cane solid",
-  "hidden (kept in file): Family Lounge \u2013 Armchair #133_cane -> v8_cane Family Lounge \u2013 Armchair #133_cane solid",
-  "hidden (kept in file): Master Balcony \u2013 Chair #215_cane -> v8_cane Master Balcony \u2013 Chair #215_cane solid"
+  "hidden (kept in file): Master Balcony \u2013 Chair #215_cane -> v8_cane Master Balcony \u2013 Chair #215_cane solid",
+  "hidden (kept in file): wicker_basket_01.003 -> v8_cane wicker_basket_01.003 solid",
+  "hidden (kept in file): wicker_basket_01.004 -> v8_cane wicker_basket_01.004 solid",
+  "hidden (kept in file): wicker_basket_02_base.001 -> v8_cane wicker_basket_02_base.001 solid",
+  "hidden (kept in file): wicker_basket_02_lid.001 -> v8_cane wicker_basket_02_lid.001 solid"
  ],
  "check": {
   "intersections": [],
