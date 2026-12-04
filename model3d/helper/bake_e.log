@@ -1,0 +1,2 @@
+[  107.7s]   master_balcony: exported room_master_balcony.glb 0.51 MB, 13754 tris {'glass': 32, 'outdoor': 13722}, export 2s, ROOM TOTAL 107s
+[  554.7s]   master_bathroom: exported room_master_bathroom.glb 0.61 MB, 22004 tris {'ceiling': 1516, 'floor': 2, 'furn': 11937, 'glass': 2516, 'wall': 6033}, export 1s, ROOM TOTAL 447s
