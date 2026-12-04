@@ -7,3 +7,7 @@ Sampled = median of the LIT half of the pixels showing that material (ray-cast g
 | v8_nursery old teak | #7a4f2c | #91614e | 17.0 | 01_bedroom_1.jpg | 3800 K +0.00 EV (lowest warm step) | 40 |
 | Door teak | #7a4f2c | #986d58 | 19.7 | 01_bedroom_1.jpg | 3800 K +0.00 EV (lowest warm step) | 632 |
 | Brass door hardware | #a88a55-#c2a46e (lit) | #c79d6d | 32.0 | 01_bedroom_1.jpg | 3800 K +0.00 EV (lowest warm step) | 6 |
+| V7 deck old teak | #7a4f2c | #9b5f3d | 21.7 | 02_deck_terrace_garden.jpg | 3800 K +0.00 EV (lowest warm step) | 836 |
+| Antique brass | #a88a55-#c2a46e (lit) | #a19477 FLAG off-range | 41.4 | 02_deck_terrace_garden.jpg | 3800 K +0.00 EV (lowest warm step) | 42 |
+| Brass door hardware | #a88a55-#c2a46e (lit) | #593621 FLAG dark bronze | 22.5 | 02_deck_terrace_garden.jpg | 3800 K +0.00 EV (lowest warm step) | 22 |
+| Decor brass aged | #ad8649 | #6b5a52 | 19.2 | 02_deck_terrace_garden.jpg | 3800 K +0.00 EV (lowest warm step) | 5 |

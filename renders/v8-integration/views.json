@@ -102,5 +102,113 @@
   "changed": [],
   "skipped": [],
   "seconds": 0.4
+ },
+ "02_deck_terrace_garden.jpg": {
+  "room": "Deck & Terrace Garden",
+  "rect": [
+   1.231,
+   -6.023,
+   9.551,
+   -0.513
+  ],
+  "cam": [
+   1.531,
+   -0.813,
+   1.48
+  ],
+  "yaw_deg": -33.0,
+  "lens": 20.0,
+  "wb": 3800.0,
+  "exposure_ev": 0.1,
+  "grade": {
+   "wb": 3800.0,
+   "ev": 0.0,
+   "test": "lowest warm step",
+   "neutral_source": "plaster walls / ceilings",
+   "neutral_px": 138,
+   "teal_fraction": 0.0,
+   "candidates": {
+    "3000": {
+     "rb": -22.0,
+     "luma": 69.2,
+     "teal_hue": null,
+     "teak_hue": 17.1,
+     "emerald_hue": null,
+     "sage_hue": null
+    },
+    "3250": {
+     "rb": -8.0,
+     "luma": 69.0,
+     "teal_hue": null,
+     "teak_hue": 20.8,
+     "emerald_hue": null,
+     "sage_hue": null
+    },
+    "3500": {
+     "rb": 0.0,
+     "luma": 68.8,
+     "teal_hue": null,
+     "teak_hue": 22.1,
+     "emerald_hue": null,
+     "sage_hue": null
+    },
+    "3800": {
+     "rb": 12.0,
+     "luma": 68.4,
+     "teal_hue": null,
+     "teak_hue": 23.4,
+     "emerald_hue": null,
+     "sage_hue": null
+    },
+    "4200": {
+     "rb": 20.0,
+     "luma": 68.2,
+     "teal_hue": null,
+     "teak_hue": 25.7,
+     "emerald_hue": null,
+     "sage_hue": null
+    },
+    "5000": {
+     "rb": 33.0,
+     "luma": 67.8,
+     "teal_hue": null,
+     "teak_hue": 27.5,
+     "emerald_hue": null,
+     "sage_hue": null
+    }
+   }
+  },
+  "spp": 48,
+  "seconds": 179.2,
+  "samples": {
+   "V7 deck old teak": {
+    "target_albedo": "#7a4f2c",
+    "sampled_render": "#9b5f3d",
+    "hue_deg": 21.7,
+    "pixels": 836
+   },
+   "Antique brass": {
+    "target_albedo": "#a88a55-#c2a46e (lit)",
+    "sampled_render": "#a19477",
+    "hue_deg": 41.4,
+    "pixels": 42,
+    "brass_ok": false,
+    "brass_flag": "off-range"
+   },
+   "Brass door hardware": {
+    "target_albedo": "#a88a55-#c2a46e (lit)",
+    "sampled_render": "#593621",
+    "hue_deg": 22.5,
+    "pixels": 22,
+    "brass_ok": false,
+    "brass_flag": "dark bronze"
+   },
+   "Decor brass aged": {
+    "target_albedo": "#ad8649",
+    "sampled_render": "#6b5a52",
+    "hue_deg": 19.2,
+    "pixels": 5
+   }
+  }
  }
 }
