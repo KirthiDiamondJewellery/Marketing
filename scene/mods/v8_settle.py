@@ -26,12 +26,13 @@ Rug pile: a piece fully on a rug sits 1.5 mm into it; a piece straddling a rug e
 Log-only checks: fixtures/built-ins inside walls, pieces overlapping an opening, and doors whose 0.6 m approach leaves < min(0.8 m, opening-0.1 m) clear passage.
 apply() is idempotent: after one run every residual is below the thresholds, so a second run moves nothing.
 """
-import bpy, json, math, os, re, sys, time
+import bpy, json, math, os, re, sys, time, traceback
 import numpy as np
 from mathutils import Matrix, Vector
 from mathutils.bvhtree import BVHTree
 
 LOG = print
+ERRORS = []
 EPS_FLOAT = 0.003      # gap / sink tolerance
 MAX_DROP = 0.15        # largest float we close
 MAX_SINK = 0.15
@@ -549,8 +550,9 @@ def targeted(S):
     #    coffee table and >=12 cm to everything else (best is 10-13 cm in the north gap). The group carries 2 chairs, sofa, 2 tables, 2 poufs on a
     #    2.0 x 2.7 m rug, so the second (identical) pouf leaves the group: hidden (kept in the file), the rug front stays an open approach.
     if I('Living – Pouf #24'): _hide(S, 'Living – Pouf #24', 'no spot on the rug 15 cm off the chairs and 8-45 cm off the coffee table with Pouf #23 kept; declutters the seating group (twin of #23)')
-    round3(S)
-    round4(S)
+    _safe('round3', round3, S)
+    _safe('round4', round4, S)
+    _safe('leaves off walls', round4_leaves, S)
 
 
 def _wall_hit(S, p, d, maxd=3.0):
@@ -977,9 +979,19 @@ def round4(S):
         gap = cu.mn[0] - p122.mx[0]
         if gap > 0.115: S.move(p122, Vector((gap - 0.11, 0, 0)), f'pulled back toward the corner: leaves 11 cm off the sheer (was {gap * 100:.0f} cm)')
         _saucer(S, p122)
+
+
+def round4_leaves(S):
     # R4-8. (dining-wall helper) no leaf through a wall face: every visible plant pulled until its leaves clear each wall by >= 2 cm
     for it in [o for o in S.items if re.search(r' – (Potted )?[Pp]lant #', o.name) and not o.root.hide_render and 'saucer' not in o.name]:
-        _leaves_off_walls(S, it)
+        _safe('leaves ' + it.name, _leaves_off_walls, S, it)
+
+
+def _safe(label, fn, *a):
+    """never fail the whole apply: log the step's error and carry on"""
+    try: return fn(*a)
+    except Exception as e:
+        LOG(f'v8 settle: step {label!r} skipped: {type(e).__name__}: {e}'); LOG(traceback.format_exc(limit=3)); ERRORS.append(f'{label}: {type(e).__name__}: {e}')
 
 
 def _leaves_off_walls(S, it, gap=0.02):
@@ -1037,25 +1049,28 @@ def _saucer(S, it, h=0.022, base=0.008):
 
 
 def apply(log=print, report_path=None):
-    global LOG; LOG = log
+    global LOG, ERRORS; LOG = log; ERRORS = []
     t0 = time.time()
     bpy.context.view_layer.update()
-    S = Scene()
+    try: S = Scene()
+    except Exception as e:                                   # never break the chain: report and leave the scene untouched
+        LOG(f'v8 settle: scene scan failed, nothing changed: {type(e).__name__}: {e}'); LOG(traceback.format_exc(limit=3))
+        rep = {'pkg': 'v8_settle', 'errors': [f'scan: {type(e).__name__}: {e}'], 'moved': [], 'hidden': [], 'removed': [], 'created': []}
+        if report_path:
+            with open(report_path, 'w') as f: json.dump(rep, f, indent=1)
+        return rep
     LOG(f'v8 settle: {len(S.items)} roots ({sum(i.kind == "movable" for i in S.items)} movable), {len(S.walls)} wall solids, '
         f'{len(S.floors)} floors, {len(S.doors)} openings')
-    targeted(S); LOG('v8 settle: review fixes done', round(time.time() - t0, 1))
-    S.pass_walls(); LOG('v8 settle: walls done', round(time.time() - t0, 1))
-    S.pass_overlap(); LOG('v8 settle: overlap done', round(time.time() - t0, 1))
-    S.pass_walls(); LOG('v8 settle: walls (2nd, after nudges) done', round(time.time() - t0, 1))
-    S.pass_support(); LOG('v8 settle: support done', round(time.time() - t0, 1))
-    S.check_static(); S.check_doors(); S.check_doorways()
+    for label, fn in (('review fixes', targeted), ('walls', Scene.pass_walls), ('overlap', Scene.pass_overlap), ('walls (2nd, after nudges)', Scene.pass_walls),
+                      ('support', Scene.pass_support), ('static check', Scene.check_static), ('door check', Scene.check_doors), ('doorway check', Scene.check_doorways)):
+        _safe(label, fn, S); LOG(f'v8 settle: {label} done', round(time.time() - t0, 1))
     for it in S.items:
         r = S.rec(it)
         r['moved'] = [round(it.moved.x, 4), round(it.moved.y, 4), round(it.moved.z, 4)]; r['dist'] = round(it.moved.length, 4)
         if not r['actions']: r['actions'].append({'action': 'ok' if it.kind in ('movable', 'soft') else 'checked (not movable)'})
     moved = sorted([r for r in S.log.values() if r.get('dist', 0) > 0 or any('carried' in a['action'] for a in r['actions'] if r['kind'] == 'light')],
                    key=lambda r: -r.get('dist', 0))
-    rep = {'pkg': 'v8_settle', 'objects_checked': len(S.items), 'moved': [r['name'] for r in moved], 'hidden': S.hidden, 'removed': S.removed, 'created': S.created,
+    rep = {'pkg': 'v8_settle', 'objects_checked': len(S.items), 'moved': [r['name'] for r in moved], 'hidden': S.hidden, 'removed': S.removed, 'created': S.created, 'errors': ERRORS,
            'objects': sorted(S.log.values(), key=lambda r: (-r.get('dist', 0), r['name'])), 'overlap_pairs': S.pairs, 'doorway_blockers': S.doorways,
            'thresholds': {'float_gap': [EPS_FLOAT, MAX_DROP], 'sink': [EPS_FLOAT, MAX_SINK], 'wall': [WALL_MIN, WALL_MAX], 'clearance': CLEAR,
                           'overlap_min': OVL_MIN, 'nudge_max': NUDGE_MAX}}
