@@ -98,7 +98,7 @@ def probe_wb(sc, tmp, room='', spp=8, res=(160, 100)):
     tot = out['day'] + out['lamp']; frac = out['day'] / tot if tot > 0 else 0.0
     if frac >= 0.5:
         wb = 5000.0; ev = round(min(0.5, max(0.0, math.log2(DIM_LUM / max(tot, 1e-6)))), 2)
-    else: wb, ev = (4000.0 if room in SAGE_ROOMS else 3500.0), 0.0       # STYLE @a5ce06d: sage reads olive at 3500 K
+    else: wb, ev = (3000.0 if room in SAGE_ROOMS else 3500.0), 0.0       # STYLE 8aff4d0: lamp-lit sage kitchens 3000 K (higher WB = warmer = more olive)
     return dict(wb=wb, ev=ev, daylight_fraction=round(frac, 3), lum_day=round(out['day'], 4), lum_lamp=round(out['lamp'], 4))
 
 
