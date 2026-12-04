@@ -25,7 +25,7 @@ CAMS = {   # name: (loc, target, lens, shift_y)
 }
 GRADE = {  # name: (white balance K, exposure EV) per STYLE RENDER GRADE (5db0a49 + ee9ea2a + 20a7bfd): ladder 3000/3250/3500/3800/
            # 4200/5000; lowest step with lit plaster R-B >= +4 and lit teak >= h14; sage-kitchen views fixed at 3000 K; EV only on 4200/5000.
-    'family_up': (4200, 0.25), 'wide_family_north': (3800, 0.0), 'wide_dining_to_living': (3800, 0.0), 'wide_living_to_dining': (3500, 0.0),
+    'family_up': (4200, 0.25), 'wide_family_north': (4200, 0.25), 'wide_dining_to_living': (3800, 0.0), 'wide_living_to_dining': (3500, 0.0),
     'living_up': (3800, 0.0), 'family_to_kitchen_arch': (3500, 0.0), 'dining_up_NE': (3800, 0.0), 'dining_up_SW': (3800, 0.0),
     'junction_arch_from_dining': (3800, 0.0), 'corner_passage_arch': (3800, 0.0),
     'kitchen_up': (3000, 0.0), 'wet_kitchen': (3000, 0.0), 'junction_arch_from_kitchen': (3000, 0.0),
