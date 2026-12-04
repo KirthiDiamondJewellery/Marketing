@@ -49,7 +49,7 @@ ROOMS = [("Foyer", (1.04, 4.02, 3.38, 5.69)), ("Living", (1.03, -0.49, 4.49, 4.0
 # Measured per-room energy gains (see module doc, step 3, and v8_lighting.json 'measurement'). Rooms that were not measured
 # use the gain of the most similar measured room; anything outside every room uses DEFAULT_GAIN.
 ROOM_GAIN = {
-    'Living': 0.93, 'Dining': 0.91, 'Foyer': 1.0, 'Bedroom 2': 0.95, 'Master Bedroom': 1.0,
+    'Living': 0.84, 'Dining': 0.82, 'Foyer': 1.0, 'Bedroom 2': 0.95, 'Master Bedroom': 1.0,
 }
 SIMILAR = {'Family Lounge': 'Living', 'Deck & Terrace Garden': 'Living', 'Kitchen': 'Dining', 'Wet Kitchen': 'Dining',
            'Utility / Drying': 'Dining', "Maid's Room": 'Bedroom 2', "Maid's Bathroom": 'Bedroom 2', 'Passage & Linen': 'Foyer',
@@ -73,9 +73,10 @@ def room_of(p):
     return None
 
 
-# Per-light overrides (take precedence). 'Foyer – Light' lost the glowing white disc that used to add
-# light to the foyer, and now sits inside the lantern, so it is raised to restore the room's level.
-LIGHT_GAIN = {'Foyer – Light': 2.0,
+# Per-light overrides (take precedence). 'Foyer – Light' now sits at the lantern bulb with the lantern's cap / canopy
+# not casting shadows, so more of it reaches the walls and ceiling than when it sat above the pendant: 0.8 matches the
+# old room level. (Gains were re-measured after the 3500 K view white balance, which by itself lifts lamp-lit Y.)
+LIGHT_GAIN = {'Foyer – Light': 0.8,
               # Bedroom 2: pendant -30 %, bedside + table lamps +30 % (relative to the room gain 0.95) -> layered, not one hot dome
               'Bedroom 2 – Light': 0.665, 'Lamp 19': 1.235, 'Lamp 20': 1.235, 'Lamp 21': 1.235}
 
