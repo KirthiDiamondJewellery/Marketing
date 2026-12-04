@@ -352,12 +352,20 @@ def fix_fittings(log=print, report=None):
             li.data.shadow_soft_size = 0.05
             _light_exclude(li, [opal], f'{PREFIX}{room} – not lit by own lamp')
         up_name = f'{PREFIX}{room} – semi-flush up-glow'
-        if bpy.data.objects.get(up_name) is None:      # soft glow onto the ceiling round the canopy, no shadow crescent
-            ld = bpy.data.lights.new(up_name, 'POINT'); ld.energy = 0.6; ld.shadow_soft_size = 0.14
-            ld.use_temperature = True; ld.temperature = WARM_K; ld.color = (1, 1, 1); ld[TAG] = 'created'
-            up = bpy.data.objects.new(up_name, ld); up.location = (cx, cy, cz - 0.05); coll.objects.link(up)
-            try: up.visible_glossy = False
-            except AttributeError: pass
+        if bpy.data.objects.get(up_name) is None:      # broad soft glow onto the ceiling round the fitting (no dark ring):
+            ld = bpy.data.lights.new(up_name, 'AREA'); ld.shape = 'DISK'; ld.size = 0.7; ld.energy = 1.5   # upward disc,
+            ld.use_temperature = True; ld.temperature = WARM_K; ld.color = (1, 1, 1); ld[TAG] = 'created'  # fitting casts
+            up = bpy.data.objects.new(up_name, ld); up.location = (cx, cy, cz - 0.075); up.rotation_euler = (math.pi, 0, 0)
+            coll.objects.link(up)
+            for k in ('visible_camera', 'visible_glossy'):
+                try: setattr(up, k, False)
+                except AttributeError: pass
+            bc = bpy.data.collections.get(f'{PREFIX}{room} – fitting body') or bpy.data.collections.new(f'{PREFIX}{room} – fitting body')
+            for o in (body, opal):
+                if bc.objects.get(o.name) is None: bc.objects.link(o)
+            up.light_linking.blocker_collection = bc
+            for it in bc.collection_objects: it.light_linking.link_state = 'EXCLUDE'
+            up.light_linking.receiver_collection = bc                   # and does not light the fitting itself
             rep['created'].append(up_name)
             try: li.visible_glossy = False
             except AttributeError: pass
@@ -476,9 +484,9 @@ def _linen_mat():
     m = bpy.data.materials.new(PREFIX + 'pleated linen'); m.use_nodes = True; m[TAG] = 'created'
     nt = m.node_tree; N = nt.nodes; L = nt.links
     out = next(n for n in N if n.type == 'OUTPUT_MATERIAL'); p = next(n for n in N if n.type == 'BSDF_PRINCIPLED')
-    p.inputs['Base Color'].default_value = (0.80, 0.70, 0.55, 1); p.inputs['Roughness'].default_value = 0.85
-    tr = N.new('ShaderNodeBsdfTranslucent'); tr.inputs['Color'].default_value = (0.85, 0.72, 0.52, 1)
-    mx = N.new('ShaderNodeMixShader'); mx.inputs['Fac'].default_value = 0.45
+    p.inputs['Base Color'].default_value = (0.86, 0.80, 0.68, 1); p.inputs['Roughness'].default_value = 0.9
+    tr = N.new('ShaderNodeBsdfTranslucent'); tr.inputs['Color'].default_value = (0.92, 0.82, 0.62, 1)
+    mx = N.new('ShaderNodeMixShader'); mx.inputs['Fac'].default_value = 0.6
     L.new(p.outputs['BSDF'], mx.inputs[1]); L.new(tr.outputs['BSDF'], mx.inputs[2]); L.new(mx.outputs['Shader'], out.inputs['Surface'])
     return m
 
