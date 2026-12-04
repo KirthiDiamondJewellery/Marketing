@@ -620,7 +620,7 @@ def _timber_material():
     if m: return m
     for nm in ('Master teak', 'Door teak', 'Kitchen teak'):
         src = bpy.data.materials.get(nm)
-        if src: return _vary(src, PKG + ' teak', value=(0.74, 0.86), hue=0.012, rough=(0.36, 0.52))
+        if src: return _vary(src, PKG + ' teak', value=(0.84, 0.96), hue=0.012, rough=(0.36, 0.52))
     m = bpy.data.materials.new(PKG + ' teak'); m.use_nodes = True
     nt = m.node_tree; p = next(n for n in nt.nodes if n.type == 'BSDF_PRINCIPLED')
     p.inputs['Roughness'].default_value = 0.45
@@ -649,7 +649,7 @@ def _stone_material(floor_mat):
     less light than the floor, so a dark floor tile (granite / kota) is lifted to read at the floor's value."""
     if floor_mat is None: return None
     v = _image_value(floor_mat)
-    lift = 1.55 if (v is not None and v < 0.35) else 1.0
+    lift = 2.6 if (v is not None and v < 0.35) else 1.0
     return _vary(floor_mat, PKG + ' ' + floor_mat.name, value=(0.96 * lift, 1.03 * lift), hue=0.004)
 
 
