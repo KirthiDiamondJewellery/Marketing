@@ -1,15 +1,25 @@
 {
  "package": "v8_diningwall",
- "round": 2,
- "scope": "Dining room walls (x -3.47..1.03, y -0.41..4.02): west wall finish (#28), skirting on the dining walls, end armchairs (#39), dining walkway/rug, powder-room door leaf",
- "design": "Terracotta clay limewash wall-to-wall on the dining west wall with one tall round-headed niche (0.46 x 1.20 m, 12 cm deep, sill 0.90 = console top, crown 2.10 = door head, centred in the bay) lined in deep palm-green lime; teak shelf with lip-hidden 2700 K strip + vault-head strip; antique-brass lota, clay diya, brass surahi. Teak architrave on plinth blocks; 100x18 teak skirting with mitred returns.",
+ "round": 3,
+ "scope": "Dining room walls (x -3.47..1.03, y -0.41..4.02): west wall feature (#28), dining-side skirting, end armchairs (#39), walkway/rug, powder-room door leaf + bulbs, dining pendants' brass, mandir finish",
+ "design": "Client 'colour and clash': a solid deep PEACOCK-TEAL limewash (#105960 base, tonal clouds/brush strokes, no print) wall-to-wall on the dining west wall, with one round-headed niche (0.46 x 1.20 m, 12 cm deep) lined in BURNT-ORANGE lime; antique-brass lota on a rough teak block + unglazed clay diya (pinched spout, cotton wick, unlit) below, long-necked brass surahi above, hidden 2700 K strips. Teak architrave on plinth blocks; 100x18 teak skirting with mitred returns. Solid colour on purpose: the chosen chairs (cream jacquard backs, mustard boucle seats) carry the room's print.",
  "removed_objects": [],
  "removed_geometry": [
   "Walls: deleted 12 palm-wallpaper faces (Wallpaper palm_dark)",
   "Walls: deleted 28 dining-side plaster faces on the west wall line x -3.469 (y -0.283..3.948) and internal end caps"
  ],
  "modified_objects": [
-  "Passage arch wall: 21 dining-face polygons of the pier (y -0.383..-0.283) -> v8_diningwall clay limewash"
+  "Passage arch wall: 21 dining-face polygons of the pier (y -0.383..-0.283) -> v8_diningwall peacock-teal limewash",
+  "MATERIAL OVERRIDE (object-linked slots, keep): dining pendant canopies / rods / cones -> Antique brass: Dining – Pendant lamp #38 canopy, Dining – Pendant lamp #38 cone, Dining – Pendant lamp #38 rod, Dining – Pendant lamp #39 canopy, Dining – Pendant lamp #39 cone, Dining – Pendant lamp #39 rod, Dining – Pendant lamp #40 canopy, Dining – Pendant lamp #40 cone, Dining – Pendant lamp #40 rod",
+  "Dining – Mandir #46: 22 carcass parts -> Door teak (object-linked), tone 0.50-0.62 per board, box UVs, 2.5 mm bevel modifier",
+  "Baths filament: emission -> blackbody 2700 K, strength 25 -> 6",
+  "Powder Room – glass pendant 0 lamp: 2700 K, 2.5 W",
+  "Powder Room – glass pendant 1 lamp: 2700 K, 2.5 W"
+ ],
+ "KEEP_overrides_for_other_packages": [
+  "Dining pendants #38/#39/#40: object-linked material slots 'Lamp brass' -> 'Antique brass' (lighting package: do not revert)",
+  "Dining – Mandir #46 carcass: object-linked 'Door teak' with per-object 'tone' 0.50-0.62 + bevel modifier",
+  "Baths filament: blackbody 2700 K, strength 6; Powder Room glass pendant lamps: 2700 K, 2.5 W"
  ],
  "moved": [
   "Dining – Chair #33: root y 2.606 -> 2.721 (dy +0.115; arms now 2 cm clear of the table top)",
@@ -34,21 +44,31 @@
   "v8_diningwall skirting kitchen arch east pier",
   "v8_diningwall niche shelf",
   "v8_diningwall niche shelf lip",
+  "v8_diningwall niche teak block",
   "v8_diningwall niche brass lota",
   "v8_diningwall niche clay diya",
+  "v8_diningwall niche diya wick",
   "v8_diningwall niche brass surahi",
   "v8_diningwall niche strip under shelf",
   "v8_diningwall niche strip vault head"
  ],
  "created_materials": [
-  "v8_diningwall clay limewash",
-  "v8_diningwall palm-green lime",
+  "v8_diningwall peacock-teal limewash",
+  "v8_diningwall burnt-orange lime",
   "Antique brass"
  ],
  "reused_materials": [
-  "Door teak (+ 'tone' attribute 0.95)",
+  "Door teak (+ 'tone')",
+  "Beam teak aged (niche block)",
   "Decor terracotta diya",
+  "Decor cotton wick",
   "Antique brass (reused if present)"
+ ],
+ "change_log": [
+  "round 1: palm wallpaper removed; clay limewash + palm-green niche; architrave; #39",
+  "round 2: skirting + plinth blocks; lota/diya/surahi; lip-hidden strips; layered limewash; bench walkway 0.91 m; rug scaled + thinned, set lifted; powder door 30 deg ajar",
+  "round 3: limewash pushed (clouds +-10 % with ochre/rose-or-blue hue drift, crossing 5-15 cm brush strokes +-4 %, 0.4 mm relief, roughness 0.85-0.95); colour direction -> solid peacock teal + burnt-orange niche (client: colour and clash; no busy print - chairs carry the pattern); Antique brass with AO brown-green crevices, pointiness rubbed rims, worn bellies; pendants -> Antique brass; mandir -> old teak; diya with spout + wick; lota on teak block; vault strip stretched; powder bulbs 2700 K dimmed",
+  "cane: this package adds NO cane / rattan / woven fronts or panels; the sideboard (Dining – Console #41) footprint and position are never changed (v8_cane runs after this package)"
  ],
  "geometry": {
   "wall_run_y": [
@@ -84,15 +104,17 @@
   ],
   "support": [
    "SUPPORT ('v8_diningwall door architrave head', None, None)",
-   "SUPPORT ('v8_diningwall door architrave north', 'v8_diningwall door plinth block north', 0.0002)",
+   "SUPPORT ('v8_diningwall door architrave north', 'v8_diningwall door plinth block north', 0.0)",
    "SUPPORT ('v8_diningwall door architrave south', 'v8_diningwall door plinth block south', 0.0)",
    "SUPPORT ('v8_diningwall door plinth block north', 'floor', 0.0)",
    "SUPPORT ('v8_diningwall door plinth block south', 'floor', 0.0)",
-   "SUPPORT ('v8_diningwall niche brass lota', 'v8_diningwall wall finish', 0.0)",
+   "SUPPORT ('v8_diningwall niche brass lota', 'v8_diningwall niche teak block', 0.0)",
    "SUPPORT ('v8_diningwall niche brass surahi', 'v8_diningwall niche shelf', 0.0)",
    "SUPPORT ('v8_diningwall niche clay diya', 'v8_diningwall wall finish', 0.0)",
+   "SUPPORT ('v8_diningwall niche diya wick', 'v8_diningwall niche clay diya', -0.0005)",
    "SUPPORT ('v8_diningwall niche shelf', 'niche side walls (spans 0.460 m wall to wall)', 0.0)",
-   "SUPPORT ('v8_diningwall niche shelf lip', 'v8_diningwall wall finish', 0.485)",
+   "SUPPORT ('v8_diningwall niche shelf lip', 'fixed to the shelf front', 0.0)",
+   "SUPPORT ('v8_diningwall niche teak block', 'v8_diningwall wall finish', 0.0)",
    "SUPPORT ('v8_diningwall skirting kitchen arch east jamb', 'floor', 0.0)",
    "SUPPORT ('v8_diningwall skirting kitchen arch east pier', 'floor', 0.0)",
    "SUPPORT ('v8_diningwall skirting kitchen arch west jamb', 'floor', 0.0)",
@@ -101,10 +123,16 @@
    "SUPPORT ('v8_diningwall skirting west wall', 'floor', 0.0)",
    "SUPPORT ('v8_diningwall wall finish', 'floor', 0.0)"
   ],
-  "interpretation": "Only remaining hit: Walls faces left inside the solid finish (door-reveal caps, wall bottoms, 5 mm strip at y 3.943..3.948), all hidden. The architrave head bears on the jambs; the shelf lip hangs from the shelf."
+  "interpretation": "Only remaining hit: Walls faces left inside the solid finish (hidden). Architrave head bears on its jambs."
+ },
+ "qa_plan": {
+  "file": "renders/v8-previews/diningwall/qa/qa_plan_topdown.jpg",
+  "walkway_console_to_bench_m": 0.91,
+  "end_armchairs_to_sideboard_m": 1.48,
+  "rug_min_margin_beyond_any_leg_m": 0.19
  },
  "options": {
-  "apply(door_ajar=False)": "leaves the powder-room leaf at its original 90 deg - use for walkthrough frames that pass through this door"
+  "apply(door_ajar=False)": "leaves the powder-room leaf at its original 90 deg (walkthrough route passes through this door)"
  },
  "previews": [
   "renders/v8-previews/diningwall/wall_overview.jpg",
@@ -113,6 +141,7 @@
   "renders/v8-previews/diningwall/niche_close.jpg",
   "renders/v8-previews/diningwall/table_chairs.jpg",
   "renders/v8-previews/diningwall/door_head.jpg",
-  "renders/v8-previews/diningwall/door_skirting.jpg"
+  "renders/v8-previews/diningwall/door_skirting.jpg",
+  "renders/v8-previews/diningwall/pier_skirting.jpg"
  ]
 }

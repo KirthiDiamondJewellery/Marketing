@@ -4,12 +4,14 @@ Client / audit #28: "the tropical palm wallpaper in the dining room stops abrupt
 table footprint.
 
 Design (why this idea): the v7 scene already speaks in soft plaster arches (the kitchen arch on the north side of this room, the passage arch
-at its south-west corner). A warm terracotta clay limewash (DESIGN.md: limewash / textured plaster; Dining palette = deep palm green +
-terracotta) carried wall-to-wall, floor to the timber wall plate, with ONE tall round-headed niche cut into the wall, ties the wall into those
-arches instead of adding a new motif. The niche is lined in deep palm-green lime (keeps the room's green now the palm paper is gone), holds two
-antique brass vessels on a teak shelf and is lit softly from inside. Battens were rejected (teak wall + teak mandir + walnut console + teak
-beams = brown on brown, the mandir would vanish); a jali was rejected (DESIGN.md bans jali screens in the open living/dining/family space and
-a wall jali needs depth this 10 cm wall does not have).
+at its south-west corner). One limewash carried wall-to-wall, floor to the timber wall plate, with ONE tall round-headed niche cut into the
+wall, ties the wall into those arches instead of adding a new motif. Client direction (Dec 4): "I like colour and clash of colours" -> the
+limewash is a confident deep PEACOCK TEAL (DESIGN.md accent family: teal #0f6f74 / petrol) and the niche is lined in BURNT-ORANGE lime
+(#c8642a family), so teal, burnt orange, antique brass, the old-teak mandir with its red back and the mismatched coloured chair seats clash on
+purpose while the wall stays one calm, uncluttered feature. Battens were rejected (brown on brown with the teak mandir / walnut console /
+teak beams); a jali was rejected (DESIGN.md bans jali in the open living/dining/family space; the 10 cm wall is too thin). No cane, rattan or
+woven panels anywhere in this package (client, Dec 4: too much cane; v8_cane runs after this package and re-faces the sideboard; the
+sideboard's footprint and position are never changed here).
 Composition along the wall (south -> north): mandir | console + round mirror + lamps | niche | powder-room door. The niche sill is level with
 the console top (0.90) and its crown with the door head (2.10), so the three pieces share datum lines and the niche balances the mandir.
 
@@ -150,42 +152,73 @@ def _lathe(name, prof, m, seg=48):
     return o
 
 
+def _wear(o, r0=0.80):
+    """'v8_wear' corner attribute for 'Antique brass': 1 on the proudest part of a turned vessel (radius >= r0 * max radius), fading out"""
+    me = o.data; rmax = max((v.co.x ** 2 + v.co.y ** 2) ** 0.5 for v in me.vertices) or 1.0
+    a = me.attributes.get('v8_wear') or me.attributes.new('v8_wear', 'FLOAT', 'CORNER')
+    for li, l in enumerate(me.loops):
+        c = me.vertices[l.vertex_index].co; r = (c.x ** 2 + c.y ** 2) ** 0.5 / rmax
+        a.data[li].value = max(0.0, min(1.0, (r - r0) / (1.0 - r0))) ** 1.5
+
+
 # ------------------------------------------------------------------------------------------------ materials
 def _limewash(name, base, scale=1.0):
-    """hand-applied lime: 40-60 cm clouds (+-8 % value), fine vertical brush streaks (+-3 %), mineral grain, 0.2 mm relief,
-    roughness 0.85-0.95. World-space coordinates: seamless across the skin, the pier and the niche"""
+    """hand-applied lime, world-space (seamless across skin, pier, niche):
+    clouds ~1.75/m at +-10 % value with a hue drift to ochre / rose, two crossing layers of directional brush strokes (5-15 cm) at +-4 %,
+    fine mineral grain; relief 0.4 mm; roughness 0.85-0.95 from the strokes"""
     m = bpy.data.materials.get(name)
     if m: return m
     m = bpy.data.materials.new(name); m.use_nodes = True; nt = m.node_tree; N = nt.nodes; L = nt.links
     for n in list(N): N.remove(n)
     out = N.new('ShaderNodeOutputMaterial'); bs = N.new('ShaderNodeBsdfPrincipled')
     geo = N.new('ShaderNodeNewGeometry')
-    def noise(sc_xyz, scale, detail, rough, dist=0.0):
+    def noise(sc_xyz, scale, detail, rough, rot=(0, 0, 0), dist=0.0, loc=(0, 0, 0)):
         mp = N.new('ShaderNodeMapping'); mp.inputs['Scale'].default_value = tuple(v * scale for v in sc_xyz)
+        mp.inputs['Rotation'].default_value = tuple(math.radians(r) for r in rot); mp.inputs['Location'].default_value = loc
         L.new(geo.outputs['Position'], mp.inputs['Vector'])
         nz = N.new('ShaderNodeTexNoise'); nz.inputs['Scale'].default_value = 1.0; nz.inputs['Detail'].default_value = detail
         nz.inputs['Roughness'].default_value = rough; nz.inputs['Distortion'].default_value = dist
         L.new(mp.outputs['Vector'], nz.inputs['Vector']); return nz
-    def factor(src, amp):                                     # 1 + amp * 2 * (fac - 0.5)
-        mr = N.new('ShaderNodeMapRange'); mr.inputs['From Min'].default_value = 0.30; mr.inputs['From Max'].default_value = 0.70
-        mr.inputs['To Min'].default_value = 1 - amp; mr.inputs['To Max'].default_value = 1 + amp
+    def rng(src, a, b, f0=0.30, f1=0.70):
+        mr = N.new('ShaderNodeMapRange'); mr.inputs['From Min'].default_value = f0; mr.inputs['From Max'].default_value = f1
+        mr.inputs['To Min'].default_value = a; mr.inputs['To Max'].default_value = b
         L.new(src.outputs['Fac'], mr.inputs['Value']); return mr
-    clouds = noise((1, 1, 1), 2.0 * scale, 4.0, 0.55, 0.25)            # ~50 cm blotches
-    streak = noise((1, 1, 0.12), 26.0 * scale, 6.0, 0.6)               # vertical brush streaks (stretched along z)
-    grain = noise((1, 1, 1), 180.0, 3.0, 0.5)
-    f1 = factor(clouds, 0.08); f2 = factor(streak, 0.03)
-    mul = N.new('ShaderNodeMath'); mul.operation = 'MULTIPLY'; L.new(f1.outputs['Result'], mul.inputs[0]); L.new(f2.outputs['Result'], mul.inputs[1])
+    def math_(op, a, b):
+        mn = N.new('ShaderNodeMath'); mn.operation = op
+        for i, v in enumerate((a, b)):
+            if isinstance(v, (int, float)): mn.inputs[i].default_value = v
+            else: L.new(v, mn.inputs[i])
+        return mn.outputs['Value']
+    clouds = noise((1, 1, 1), 1.75 * scale, 5.0, 0.58, dist=0.3)
+    hue_n = noise((1, 1, 1), 1.1 * scale, 3.0, 0.5, loc=(7.3, 1.1, 3.7))
+    # brush strokes: noise squeezed across the stroke (~1.5 cm) and stretched along it (~10 cm), two crossing directions (wall planes
+    # x = const and y = const both see the y/z or x/z components, so the strokes read on every face)
+    st1 = noise((1, 1, 1), 1.0, 4.0, 0.6, rot=(35, 0, 35)); st1m = st1.inputs['Vector'].links[0].from_node
+    st1m.inputs['Scale'].default_value = (60.0 * scale, 9.0 * scale, 60.0 * scale)
+    st2 = noise((1, 1, 1), 1.0, 4.0, 0.6, rot=(-40, 0, -50), loc=(3.1, 0.7, 1.9)); st2m = st2.inputs['Vector'].links[0].from_node
+    st2m.inputs['Scale'].default_value = (55.0 * scale, 8.0 * scale, 55.0 * scale)
+    grain = noise((1, 1, 1), 220.0, 3.0, 0.5)
+    strokes = math_('MAXIMUM', st1.outputs['Fac'], st2.outputs['Fac'])
+    f_cl = rng(clouds, 0.90, 1.10)
+    sr = N.new('ShaderNodeMapRange'); sr.inputs['From Min'].default_value = 0.40; sr.inputs['From Max'].default_value = 0.75
+    sr.inputs['To Min'].default_value = 0.96; sr.inputs['To Max'].default_value = 1.04; L.new(strokes, sr.inputs['Value'])
+    val = math_('MULTIPLY', f_cl.outputs['Result'], sr.outputs['Result'])
     vm = N.new('ShaderNodeVectorMath'); vm.operation = 'SCALE'; vm.inputs[0].default_value = _lin(base)[:3]
-    L.new(mul.outputs['Value'], vm.inputs['Scale'])
-    hs = N.new('ShaderNodeHueSaturation'); hs.inputs['Saturation'].default_value = 1.0
-    hm = N.new('ShaderNodeMapRange'); hm.inputs['To Min'].default_value = 0.49; hm.inputs['To Max'].default_value = 0.51   # tiny hue drift
-    L.new(clouds.outputs['Fac'], hm.inputs['Value']); L.new(hm.outputs['Result'], hs.inputs['Hue'])
+    L.new(val, vm.inputs['Scale'])
+    hs = N.new('ShaderNodeHueSaturation')
+    hu = rng(hue_n, 0.475, 0.525)                                   # -> rose (lower hue) ... ochre (higher hue)
+    L.new(hu.outputs['Result'], hs.inputs['Hue'])
+    sa = rng(hue_n, 0.92, 1.06); L.new(sa.outputs['Result'], hs.inputs['Saturation'])
     L.new(vm.outputs['Vector'], hs.inputs['Color']); L.new(hs.outputs['Color'], bs.inputs['Base Color'])
-    rr = N.new('ShaderNodeMapRange'); rr.inputs['To Min'].default_value = 0.85; rr.inputs['To Max'].default_value = 0.95
-    L.new(streak.outputs['Fac'], rr.inputs['Value']); L.new(rr.outputs['Result'], bs.inputs['Roughness'])
-    hsum = N.new('ShaderNodeMath'); hsum.operation = 'MULTIPLY_ADD'; hsum.inputs[1].default_value = 0.6
-    L.new(streak.outputs['Fac'], hsum.inputs[0]); L.new(grain.outputs['Fac'], hsum.inputs[2])
-    bp = N.new('ShaderNodeBump'); bp.inputs['Strength'].default_value = 1.0; bp.inputs['Distance'].default_value = 0.0002
+    rr = N.new('ShaderNodeMapRange'); rr.inputs['From Min'].default_value = 0.35; rr.inputs['From Max'].default_value = 0.75
+    rr.inputs['To Min'].default_value = 0.95; rr.inputs['To Max'].default_value = 0.85; L.new(strokes, rr.inputs['Value'])
+    L.new(rr.outputs['Result'], bs.inputs['Roughness'])
+    hsum = N.new('ShaderNodeMath'); hsum.operation = 'MULTIPLY_ADD'; hsum.inputs[1].default_value = 0.7
+    L.new(strokes, hsum.inputs[0])
+    h2 = N.new('ShaderNodeMath'); h2.operation = 'MULTIPLY_ADD'; h2.inputs[1].default_value = 0.35
+    L.new(clouds.outputs['Fac'], h2.inputs[0]); L.new(grain.outputs['Fac'], h2.inputs[2])
+    L.new(h2.outputs['Value'], hsum.inputs[2])
+    bp = N.new('ShaderNodeBump'); bp.inputs['Strength'].default_value = 1.0; bp.inputs['Distance'].default_value = 0.0004
     L.new(hsum.outputs['Value'], bp.inputs['Height']); L.new(bp.outputs['Normal'], bs.inputs['Normal'])
     L.new(bs.outputs['BSDF'], out.inputs['Surface'])
     return m
@@ -202,28 +235,45 @@ def _mat(name, fallback_hex, rough=0.5, metal=0.0):
 
 
 def _antique_brass():
-    """shared 'Antique brass' (STYLE.md): browner unlacquered brass, oxidised (darker, rougher) in recesses via AO and in blotches,
-    roughness 0.35-0.5 with noise - never mirror gold"""
+    """shared 'Antique brass' (STYLE.md): browner unlacquered brass #8a6a32-#a07c3c with blotchy patina; brown-green oxidation in crevices
+    (AO); rubbed brighter, smoother highlights on rims / edges (pointiness) and on worn areas painted in a 'v8_wear' attribute (vessel bellies);
+    roughness 0.35-0.5 by noise (0.3 where rubbed)"""
     m = bpy.data.materials.get('Antique brass')
     if m: return m
     m = bpy.data.materials.new('Antique brass'); m.use_nodes = True; nt = m.node_tree; N = nt.nodes; L = nt.links
     bs = N.get('Principled BSDF'); bs.inputs['Metallic'].default_value = 1.0
-    tc = N.new('ShaderNodeTexCoord')
+    tc = N.new('ShaderNodeTexCoord'); geo = N.new('ShaderNodeNewGeometry')
     n1 = N.new('ShaderNodeTexNoise'); n1.inputs['Scale'].default_value = 7.0; n1.inputs['Detail'].default_value = 8.0
     n1.inputs['Roughness'].default_value = 0.65; L.new(tc.outputs['Object'], n1.inputs['Vector'])
     r1 = N.new('ShaderNodeValToRGB'); e = r1.color_ramp.elements
-    e[0].position = 0.36; e[0].color = _lin('#5a4528'); e[1].position = 0.66; e[1].color = _lin('#a5834a')
-    el = e.new(0.52); el.color = _lin('#86683a')
+    e[0].position = 0.34; e[0].color = _lin('#6e5428'); e[1].position = 0.68; e[1].color = _lin('#a07c3c')
+    el = e.new(0.52); el.color = _lin('#8a6a32')
     L.new(n1.outputs['Fac'], r1.inputs['Fac'])
-    ao = N.new('ShaderNodeAmbientOcclusion'); ao.only_local = True; ao.inputs['Distance'].default_value = 0.03
-    ox = N.new('ShaderNodeMix'); ox.data_type = 'RGBA'; ox.blend_type = 'MIX'; ox.inputs['B'].default_value = _lin('#2f2416')
-    inv = N.new('ShaderNodeMath'); inv.operation = 'SUBTRACT'; inv.inputs[0].default_value = 1.0; inv.use_clamp = True
-    L.new(ao.outputs['AO'], inv.inputs[1])
-    L.new(inv.outputs['Value'], ox.inputs['Factor']); L.new(r1.outputs['Color'], ox.inputs['A'])
+    # rubbed: pointiness (convex rims) + painted wear
+    pr = N.new('ShaderNodeMapRange'); pr.inputs['From Min'].default_value = 0.52; pr.inputs['From Max'].default_value = 0.62
+    L.new(geo.outputs['Pointiness'], pr.inputs['Value'])
+    wa = N.new('ShaderNodeAttribute'); wa.attribute_type = 'GEOMETRY'; wa.attribute_name = 'v8_wear'
+    rub = N.new('ShaderNodeMath'); rub.operation = 'MAXIMUM'; rub.use_clamp = True
+    L.new(pr.outputs['Result'], rub.inputs[0]); L.new(wa.outputs['Fac'], rub.inputs[1])
+    mr = N.new('ShaderNodeMix'); mr.data_type = 'RGBA'; mr.inputs['B'].default_value = _lin('#c29c58')
+    fr = N.new('ShaderNodeMath'); fr.operation = 'MULTIPLY'; fr.inputs[1].default_value = 0.75
+    L.new(rub.outputs['Value'], fr.inputs[0]); L.new(fr.outputs['Value'], mr.inputs['Factor']); L.new(r1.outputs['Color'], mr.inputs['A'])
+    # oxidised crevices: brown-green
+    ao = N.new('ShaderNodeAmbientOcclusion'); ao.only_local = True; ao.inputs['Distance'].default_value = 0.025
+    inv = N.new('ShaderNodeMapRange'); inv.inputs['From Min'].default_value = 0.55; inv.inputs['From Max'].default_value = 0.95
+    inv.inputs['To Min'].default_value = 0.85; inv.inputs['To Max'].default_value = 0.0
+    L.new(ao.outputs['AO'], inv.inputs['Value'])
+    ox = N.new('ShaderNodeMix'); ox.data_type = 'RGBA'; ox.inputs['B'].default_value = _lin('#3a3820')
+    L.new(inv.outputs['Result'], ox.inputs['Factor']); L.new(mr.outputs['Result'], ox.inputs['A'])
     L.new(ox.outputs['Result'], bs.inputs['Base Color'])
     rr = N.new('ShaderNodeMapRange'); rr.inputs['From Min'].default_value = 0.3; rr.inputs['From Max'].default_value = 0.7
     rr.inputs['To Min'].default_value = 0.50; rr.inputs['To Max'].default_value = 0.35
-    L.new(n1.outputs['Fac'], rr.inputs['Value']); L.new(rr.outputs['Result'], bs.inputs['Roughness'])
+    L.new(n1.outputs['Fac'], rr.inputs['Value'])
+    rmix = N.new('ShaderNodeMix'); rmix.data_type = 'FLOAT'; rmix.inputs['B'].default_value = 0.30
+    L.new(fr.outputs['Value'], rmix.inputs['Factor']); L.new(rr.outputs['Result'], rmix.inputs['A'])
+    rox = N.new('ShaderNodeMix'); rox.data_type = 'FLOAT'; rox.inputs['B'].default_value = 0.58
+    L.new(inv.outputs['Result'], rox.inputs['Factor']); L.new(rmix.outputs['Result'], rox.inputs['A'])
+    L.new(rox.outputs['Result'], bs.inputs['Roughness'])
     n2 = N.new('ShaderNodeTexNoise'); n2.inputs['Scale'].default_value = 140.0; L.new(tc.outputs['Object'], n2.inputs['Vector'])
     bp = N.new('ShaderNodeBump'); bp.inputs['Strength'].default_value = 0.05; bp.inputs['Distance'].default_value = 0.0003
     L.new(n2.outputs['Fac'], bp.inputs['Height']); L.new(bp.outputs['Normal'], bs.inputs['Normal'])
@@ -430,26 +480,52 @@ def _terracotta():
     return m or _mat('v8_diningwall unglazed terracotta', '#a8603c', 0.9)
 
 
+def _diya(name, m, r=0.047, spout_dir=0.0):
+    """unglazed clay diya: shallow round bowl with a pinched pouring spout (spout_dir: plan angle, rad), solid lathe then pinched"""
+    o = _lathe(name, [(0, 0), (0.55 * r, 0), (0.70 * r, 0.004), (0.88 * r, 0.014), (r, 0.024), (0.97 * r, 0.026), (0.86 * r, 0.019),
+                      (0.55 * r, 0.013), (0, 0.012)], m, seg=72)
+    for v in o.data.vertices:
+        rr = (v.co.x ** 2 + v.co.y ** 2) ** 0.5
+        if rr < 1e-6: continue
+        th = math.atan2(v.co.y, v.co.x); d = math.atan2(math.sin(th - spout_dir), math.cos(th - spout_dir))
+        w = math.exp(-(d / 0.42) ** 2); k = 1.0 + 0.38 * w * min(1.0, rr / (0.8 * r))
+        nth = spout_dir + d * (1.0 - 0.55 * w)                         # pinch: pull the rim in towards the spout axis
+        v.co.x = rr * k * math.cos(nth); v.co.y = rr * k * math.sin(nth)
+        if w > 0.3 and v.co.z > 0.018: v.co.z += 0.004 * w            # spout lip lifts a little
+    return o
+
+
 def _niche_contents(yc, m_teak, m_brass):
     r = NICHE_W / 2; xc = (NICHE_BACK + XF) / 2
     made = [_bevel_box(PFX + 'niche shelf', NICHE_BACK, XF - 0.004, yc - r, yc + r, SHELF_Z, SHELF_Z + SHELF_T, m_teak, off=0.002)]
     # 15 mm teak lip under the shelf front: hides the LED channel
     made.append(_bevel_box(PFX + 'niche shelf lip', XF - 0.016, XF - 0.004, yc - r, yc + r, SHELF_Z - LIP_H, SHELF_Z, m_teak, off=0.0015))
-    # lower bay: a real lota - squat round belly, short neck, rolled lip (11.6 cm dia x 12.5 cm: the 12 cm deep niche is the limit)
+    # lower bay, grouped off-centre: the lota raised on a low rough reclaimed-teak block, the clay diya beside it (3.5 cm apart)
+    m_block = bpy.data.materials.get('Beam teak aged') or m_teak
+    yl = yc - 0.070; yd = yc + 0.062
+    blk = _bevel_box(PFX + 'niche teak block', xc - 0.050, xc + 0.050, yl - 0.068, yl + 0.068, NICHE_SILL, NICHE_SILL + 0.038, m_block, off=0.004)
+    made.append(blk)
     lota = _lathe(PFX + 'niche brass lota', [(0, 0), (0.024, 0), (0.028, 0.003), (0.030, 0.006), (0.042, 0.018), (0.053, 0.038),
                                              (0.058, 0.058), (0.055, 0.076), (0.045, 0.090), (0.030, 0.100), (0.024, 0.106), (0.023, 0.113),
                                              (0.027, 0.119), (0.032, 0.122), (0.033, 0.125), (0.029, 0.126), (0.025, 0.122), (0, 0.118)], m_brass, seg=64)
-    lota.location = (xc, yc - 0.055, NICHE_SILL); lota.scale = (0.965, 0.965, 1.0)      # 11.2 cm belly: 4 mm clear front and back
-    # small unglazed clay diya beside it
-    diya = _lathe(PFX + 'niche clay diya', [(0, 0), (0.020, 0), (0.026, 0.006), (0.033, 0.018), (0.036, 0.026), (0.033, 0.027),
-                                            (0.028, 0.019), (0.018, 0.012), (0, 0.011)], _terracotta(), seg=40)
-    diya.location = (xc, yc + 0.125, NICHE_SILL); diya.scale = (1.0, 1.0, 1.0)
+    lota.location = (xc, yl, NICHE_SILL + 0.038); lota.scale = (0.965, 0.965, 1.0)
+    _wear(lota, 0.78)
+    diya = _diya(PFX + 'niche clay diya', _terracotta(), r=0.040, spout_dir=math.radians(35))
+    # centre so the spout (1.38 r towards +x / +y) stays inside the niche
+    diya.location = (xc - 0.010, yd, NICHE_SILL)
+    wk = _lathe(PFX + 'niche diya wick', [(0, 0), (0.0022, 0), (0.0022, 0.030), (0.0012, 0.034), (0, 0.035)],
+                bpy.data.materials.get('Decor cotton wick') or _mat('v8_diningwall cotton wick', '#e9dfc8', 0.9), seg=10)
+    sd = math.radians(35); b0 = 0.040 * 0.30
+    wk.location = (diya.location.x + b0 * math.cos(sd), diya.location.y + b0 * math.sin(sd), NICHE_SILL + 0.0150)
+    wk.rotation_euler = (0, math.radians(60), sd)                       # lies along the bowl slope, its tip rising out of the spout
+    made += [lota, diya, wk]
     # upper bay: a tall surahi - spherical belly, long slender neck, flared mouth (28 cm)
     sur = _lathe(PFX + 'niche brass surahi', [(0, 0), (0.026, 0), (0.029, 0.004), (0.026, 0.010), (0.034, 0.020), (0.046, 0.040),
                                               (0.052, 0.065), (0.049, 0.092), (0.038, 0.113), (0.020, 0.128), (0.0115, 0.142), (0.010, 0.200),
                                               (0.011, 0.245), (0.015, 0.265), (0.022, 0.276), (0.024, 0.280), (0.020, 0.281), (0, 0.272)], m_brass, seg=64)
-    sur.location = (xc, yc, SHELF_Z + SHELF_T)
-    return made + [lota, diya, sur]
+    sur.location = (xc, yc + 0.02, SHELF_Z + SHELF_T)
+    _wear(sur, 0.80)
+    return made + [sur]
 
 
 def _niche_lights(yc):
@@ -457,7 +533,7 @@ def _niche_lights(yc):
     made = []
     r = NICHE_W / 2
     for nm, loc, size, p in (('niche strip under shelf', (XF - 0.024, yc, SHELF_Z - 0.004), (0.010, 2 * r - 0.03), 1.4),
-                             ('niche strip vault head', ((NICHE_BACK + XF) / 2, yc, NICHE_CROWN - 0.012), (0.05, 0.16), 1.6)):
+                             ('niche strip vault head', ((NICHE_BACK + XF) / 2 + 0.005, yc, NICHE_CROWN - 0.045), (0.085, 2 * r - 0.10), 1.5)):
         ld = bpy.data.lights.new(PFX + nm, 'AREA'); ld.shape = 'RECTANGLE'; ld.size, ld.size_y = size; ld.energy = p; ld.color = WARM
         try: ld.spread = math.radians(150)
         except Exception: pass
@@ -536,6 +612,57 @@ def _rug_and_lift(margin=0.10):
     REPORT['moved'].append(f'lifted onto the rug surface (z {top:.4f}): ' + ', '.join(lifted))
 
 
+# ------------------------------------------------------------------------------------------------ 8. pendants, mandir, powder bulbs
+def _pendants_brass(m_brass):
+    """dining pendants: 'Lamp brass' (mirror-like gold) -> shared 'Antique brass' on the three dining pendants only"""
+    n = []
+    for o in bpy.data.objects:
+        if o.type != 'MESH' or not o.name.startswith('Dining – Pendant lamp #'): continue
+        for sl in o.material_slots:
+            if sl.material and sl.material.name in ('Lamp brass', 'brass', 'Decor brass bright'):
+                sl.link = 'OBJECT'; sl.material = m_brass; n.append(o.name)
+    if n: REPORT['modified'].append('MATERIAL OVERRIDE (object-linked slots, keep): dining pendant canopies / rods / cones -> Antique brass: ' + ', '.join(sorted(set(n))))
+
+
+def _mandir_teak(m_teak):
+    """mandir carcass: 'Wood #7a4a28' -> old teak ('Door teak', satin) with per-board tone variation, box UVs and 2.5 mm bevels"""
+    import random
+    rnd = random.Random(46); k = []
+    for o in bpy.data.objects:
+        if o.type != 'MESH' or not o.name.startswith('Dining – Mandir #'): continue
+        sl = [s_ for s_ in o.material_slots if s_.material and s_.material.name.startswith('Wood #7a4a28')]
+        if not sl: continue
+        for s_ in sl: s_.link = 'OBJECT'; s_.material = m_teak
+        me = o.data
+        if not me.uv_layers:
+            bm = bmesh.new(); bm.from_mesh(me); _box_uv(bm); bm.to_mesh(me); bm.free()
+        _tone(o, rnd.uniform(0.50, 0.62))                                # antique: darker old teak, board-to-board variation
+        if not any(md.type == 'BEVEL' for md in o.modifiers):
+            lo, hi = _bounds([o]); th = min(hi - lo)
+            if th > 0.008:
+                bv = o.modifiers.new('v8 bevel', 'BEVEL'); bv.width = min(0.0025, th * 0.2); bv.segments = 2
+                bv.limit_method = 'ANGLE'; bv.angle_limit = math.radians(35); bv.harden_normals = False
+        k.append(o.name)
+    if k: REPORT['modified'].append(f'Dining – Mandir #46: {len(k)} carcass parts -> Door teak (object-linked), tone 0.50-0.62 per board, box UVs, 2.5 mm bevel modifier')
+
+
+def _powder_bulbs():
+    """powder-room glass pendants clipped white: filament emission -> 2700 K blackbody, dimmed; their point lamps -> 2700 K, dimmed"""
+    m = bpy.data.materials.get('Baths filament')
+    if m and m.node_tree:
+        nt = m.node_tree; b = nt.nodes.get('Principled BSDF')
+        if b and not nt.nodes.get('v8 blackbody'):
+            bb = nt.nodes.new('ShaderNodeBlackbody'); bb.name = 'v8 blackbody'; bb.inputs['Temperature'].default_value = 2700
+            nt.links.new(bb.outputs['Color'], b.inputs['Emission Color']); b.inputs['Emission Strength'].default_value = 6.0
+            REPORT['modified'].append('Baths filament: emission -> blackbody 2700 K, strength 25 -> 6')
+    for o in bpy.data.objects:
+        if o.type == 'LIGHT' and o.name.startswith('Powder Room – glass pendant') and o.data.type == 'POINT':
+            try: o.data.use_temperature = True; o.data.temperature = 2700; o.data.color = (1, 1, 1)
+            except Exception: o.data.color = WARM
+            o.data.energy = min(o.data.energy, 2.5)
+            REPORT['modified'].append(f'{o.name}: 2700 K, {o.data.energy:.1f} W')
+
+
 # ------------------------------------------------------------------------------------------------ 7. powder-room door leaf
 def _door_ajar(open_deg=30.0):
     """the powder-room leaf (teak, antique-brass lever) stood 90 deg open against the powder-room wall: set it ~30 deg ajar"""
@@ -593,21 +720,31 @@ def check(log=print):
             if not tb: continue
             ov = ta.overlap(tb)
             if ov: res['intersections'].append((a.name, b.name, len(ov)))
-    # support: bottom of each placed piece within 1 cm of the floor / a support surface below it
-    sc = bpy.context.scene
+    # support: bottom of each placed piece within 1 cm of the floor / a support surface below it (BVH rays against the other meshes,
+    # started 2 mm above the piece's bottom so coplanar contact counts)
+    raw = {}
+    def RT(o):
+        if o.name not in raw:
+            ev = o.evaluated_get(dg); me = ev.to_mesh(); M = o.matrix_world
+            raw[o.name] = BVHTree.FromPolygons([M @ v.co for v in me.vertices], [tuple(p.vertices) for p in me.polygons]); ev.to_mesh_clear()
+        return raw[o.name]
     for a in mine:
         lo, hi = _bounds([a])
         if lo.z < 0.01: res['support'].append((a.name, 'floor', round(lo.z, 4))); continue
-        c = Vector(((lo.x + hi.x) / 2, (lo.y + hi.y) / 2, lo.z + 0.002))
-        best = None
-        for dx, dy in ((0, 0), (0.01, 0.01), (-0.01, -0.01), (0.01, -0.01), (-0.01, 0.01)):
-            h, loc, n, i, o, m = sc.ray_cast(dg, c + Vector((dx, dy, 0)), Vector((0, 0, -1)), distance=2.0)
-            # skip self hits
-            while h and o is a:
-                h, loc, n, i, o, m = sc.ray_cast(dg, loc + Vector((0, 0, -1e-4)), Vector((0, 0, -1)), distance=2.0)
-            if h and (best is None or lo.z - loc.z < best[1]): best = (o.name, lo.z - loc.z)
-        if a.name.endswith('shelf'):                            # spans the niche: bears on its side walls
+        if a.name.endswith('shelf'):
             res['support'].append((a.name, 'niche side walls (spans %.3f m wall to wall)' % (hi.y - lo.y), 0.0)); continue
+        if a.name.endswith('lip'):
+            res['support'].append((a.name, 'fixed to the shelf front', 0.0)); continue
+        cands = [b for b in mine + others if b is not a and b.type == 'MESH']
+        best = None
+        for b in cands:
+            lb, hb = _bounds([b])
+            if hb.x < lo.x or lb.x > hi.x or hb.y < lo.y or lb.y > hi.y or hb.z < lo.z - 0.05 or lb.z > lo.z + 0.003: continue
+            t = RT(b)
+            for fx, fy in ((0.5, 0.5), (0.3, 0.3), (0.7, 0.7), (0.3, 0.7), (0.7, 0.3)):
+                o_ = Vector((lo.x + (hi.x - lo.x) * fx, lo.y + (hi.y - lo.y) * fy, lo.z + 0.002))
+                h = t.ray_cast(o_, Vector((0, 0, -1)), 0.06)
+                if h[0] is not None and (best is None or lo.z - h[0].z < best[1]): best = (b.name, lo.z - h[0].z)
         res['support'].append((a.name, best[0] if best else None, round(best[1], 4) if best else None))
     for r in res['intersections']: log('  INTERSECT', r)
     for r in res['support']: log('  SUPPORT', r)
@@ -631,8 +768,10 @@ def apply(log=print, door_ajar=True):
     a_out = LIN_IN_S - ARCH_REVEAL - ARCH_W
     niche_yc = (c_hi + a_out) / 2
     log('v8_diningwall: wall run y %.3f..%.3f, niche centre y %.3f (between console/lamps %.3f and architrave %.3f)' % (y0, yn, niche_yc, c_hi, a_out))
-    m_clay = _limewash('v8_diningwall clay limewash', '#ad7559', 1.0)
-    m_green = _limewash('v8_diningwall palm-green lime', '#36513f', 1.3)
+    # client, Dec 4: "I like colour and clash of colours" -> a confident deep peacock-teal limewash wall, the niche lined in burnt-orange
+    # lime: teal / burnt orange / brass clash on purpose with the mismatched coloured chair seats (v8_cane)
+    m_clay = _limewash('v8_diningwall peacock-teal limewash', '#105960', 1.0)
+    m_green = _limewash('v8_diningwall burnt-orange lime', '#b85a2c', 1.3)
     m_teak = _mat('Door teak', '#6b4428', 0.55)
     m_brass = _antique_brass()
     prof, cuts = _top_profile(y0, yn)
@@ -648,6 +787,9 @@ def apply(log=print, door_ajar=True):
     _bench_walkway()
     _rug_and_lift()
     if door_ajar: _door_ajar()
+    _pendants_brass(m_brass)
+    _mandir_teak(m_teak)
+    _powder_bulbs()
     bpy.context.view_layer.update()
     sc['v8_diningwall_applied'] = 1
     REPORT['geometry'] = dict(wall_run_y=[round(y0, 3), round(yn, 3)], finish_face_x=XF, niche_y=[round(ya, 3), round(yb, 3)],
