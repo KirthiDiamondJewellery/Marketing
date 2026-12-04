@@ -32,3 +32,11 @@ Sampled = median of the LIT half of the pixels showing that material (ray-cast g
 | v8_diningwall old teak | #7a4f2c | #6b3b25 | 18.9 | 09_family_lounge.jpg | 3800 K +0.00 EV (no step warm (tinted plaster) -> highest step with every hero hue in range) | 136 |
 | Door teak | #7a4f2c | #a4765d | 21.1 | 09_family_lounge.jpg | 3800 K +0.00 EV (no step warm (tinted plaster) -> highest step with every hero hue in range) | 17 |
 | v8_cane old teak oiled satin | #7a4f2c | #946645 | 25.1 | 09_family_lounge.jpg | 3800 K +0.00 EV (no step warm (tinted plaster) -> highest step with every hero hue in range) | 44 |
+| Antique brass | #a88a55-#c2a46e (lit) | #7d5f42 FLAG dark bronze | 29.5 | view_dining_wall.jpg | 3250 K +0.00 EV (lowest warm step (stepped up for hero hues: teal / teak / emerald / sage)) | 50 |
+| Beam spot brass patina | #a88a55-#c2a46e (lit) | #8c6956 FLAG dark bronze | 21.1 | view_dining_wall.jpg | 3250 K +0.00 EV (lowest warm step (stepped up for hero hues: teal / teak / emerald / sage)) | 4 |
+| Decor brass aged | #ad8649 | #a0775b | 24.3 | view_dining_wall.jpg | 3250 K +0.00 EV (lowest warm step (stepped up for hero hues: teal / teak / emerald / sage)) | 13 |
+| v8_diningwall old teak | #7a4f2c | #7f4631 | 16.2 | view_dining_wall.jpg | 3250 K +0.00 EV (lowest warm step (stepped up for hero hues: teal / teak / emerald / sage)) | 327 |
+| Door teak | #7a4f2c | #77412c | 16.8 | view_dining_wall.jpg | 3250 K +0.00 EV (lowest warm step (stepped up for hero hues: teal / teak / emerald / sage)) | 175 |
+| v8_linen old teak door S | #7a4f2c | #5a2a1c | 13.5 | view_dining_wall.jpg | 3250 K +0.00 EV (lowest warm step (stepped up for hero hues: teal / teak / emerald / sage)) | 20 |
+| v8_cane old teak oiled satin | #7a4f2c | #946d5e | 16.7 | view_dining_wall.jpg | 3250 K +0.00 EV (lowest warm step (stepped up for hero hues: teal / teak / emerald / sage)) | 139 |
+| V7 old teak | #7a4f2c | #6a4a35 | 23.8 | view_dining_wall.jpg | 3250 K +0.00 EV (lowest warm step (stepped up for hero hues: teal / teak / emerald / sage)) | 4 |
