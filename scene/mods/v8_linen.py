@@ -41,6 +41,8 @@ LININGS = ['Door Bed 1 – Passage & Linen lining', 'Door Passage & Linen – Be
 OPENING_KEEP = 0.15                                      # keep the first 0.15 m from the opening (x = PX1) free
 WALKWAY = 0.90
 STRIP_W = 1.0                                            # W per concealed cupboard strip (2700 K)
+LED_SCALE = 0.70                                         # library LED power (-30% vs r11)
+LED_LIP = 0.028                                          # library shelf lip depth
 STRIP_LOW = 0.25                                         # lower-compartment strip scale (terry towels sit right under it)
 FACE_FILL_W = 3.5                                        # W, light-linked fill on the folded linens only (passage bounce through the open door)
 
@@ -347,7 +349,7 @@ def mat_cotton(name, hexc, terry=False):
             w_.wave_type = 'BANDS'; w_.bands_direction = d_; w_.inputs['Scale'].default_value = 63.0; w_.inputs['Distortion'].default_value = 0.0; w_.wave_profile = 'SIN'   # 5 mm waffle cells; L(tc.outputs['Object'], w_.inputs['Vector'])
         mu = N('ShaderNodeMath'); mu.operation = 'MINIMUM'; L(wa.outputs['Fac'], mu.inputs[0]); L(wb.outputs['Fac'], mu.inputs[1]); h_ = mu.outputs[0]; st = 1.0; dist = 0.004
     b = N('ShaderNodeBump'); b.inputs['Strength'].default_value = st; b.inputs['Distance'].default_value = dist; L(h_, b.inputs['Height']); L(b.outputs[0], p.inputs['Normal'])
-    gm = N('ShaderNodeMapRange'); gm.inputs['To Min'].default_value = 0.62; gm.inputs['To Max'].default_value = 1.0; L(h_, gm.inputs['Value'])   # grooves read darker
+    gm = N('ShaderNodeMapRange'); gm.inputs['To Min'].default_value = 0.55; gm.inputs['To Max'].default_value = 1.0; L(h_, gm.inputs['Value'])   # grooves read darker
     mx = N('ShaderNodeMath'); mx.operation = 'MULTIPLY'; L(mr.outputs[0], mx.inputs[0]); L(gm.outputs[0], mx.inputs[1]); L(mx.outputs[0], hs.inputs['Value'])
     return m
 
@@ -738,20 +740,26 @@ def _apply(seed=30):
         bx(teak, XL - 0.022, XL, p0 + fr - 0.001, p1 - fr + 0.001, za, zb_, grain='y', bevel=0.003)
     bx(teak, XB + BACK, XU, Y0 + 0.001, Y1 - 0.001, FASCIA, ZT - 0.0005, grain='y')              # fascia box
     bx(teak, XU - 0.018, XU + 0.003, Y0 + 0.001, Y1 - 0.001, FASCIA - 0.040, FASCIA + 0.001, grain='y', bevel=0.004)   # 40 mm downstand, 3 mm proud
-    # LED: a hidden strip ~35 mm behind each shelf front, on alternate rows only, aimed down and back to wash the painted back panel;
-    # the emitter is invisible to camera and glossy rays, so only the glow shows
+    # LED: each library shelf carries a 28 mm teak lip at its front; the strip sits a further 20 mm back (95 mm behind the front) above an
+    # opal diffuser, so no source or hot line shows from below. Emitters are invisible to camera / glossy rays. Washes on alternate rows only.
+    opal_d = mat_opal('LED opal strip diffuser', '#f2e6d2')
+    for b0, b1 in lib:
+        for zb in shelf_bot:
+            bx(teak, XU - 0.022, XU - 0.004, b0 + 0.0015, b1 - 0.0015, zb - LED_LIP, zb + 0.0005, grain='y', bevel=0.003)          # 28 mm lip
+            bx(teak, XU - 0.117, XU - 0.115, b0 + 0.004, b1 - 0.004, zb - 0.016, zb + 0.0005, grain='y', bevel=0)                  # channel back
     led_lights = []
     for li, zb in enumerate(shelf_bot + [FASCIA]):
-        if li in (1, 3, 4):                    # top row: a faint fill hidden behind the 40 mm downstand (no visible source)                       # unlit rows get only a faint hidden fill so they read deep petrol, not black
-            for bi, (b0, b1) in enumerate(lib):
-                lf = _light(PFX + 'shelf fill %d-%d' % (li, bi), 'AREA', (XU - 0.040, (b0 + b1) / 2, zb - (0.030 if li == 4 else 0.003)), 0.7,
-                            size=0.012, size_y=b1 - b0 - 0.06, rot=(0, math.radians(40), 0), parent=root)
-                led_lights.append(lf)
-            continue
         for bi, (b0, b1) in enumerate(lib):
-            lo_ = _light(PFX + 'shelf LED %d-%d' % (li, bi), 'AREA', (XU - 0.075, (b0 + b1) / 2, zb - (0.042 if li == 4 else 0.003)), 0.29,
-                         size=0.012, size_y=b1 - b0 - 0.06, rot=(0, math.radians(40), 0), parent=root)
-            try: lo_.data.spread = math.radians(80)
+            if li == 4:      # top bay: a dim strip behind the 40 mm downstand aimed forward at the book fronts, off the petrol back
+                lo_ = _light(PFX + 'shelf fill %d-%d' % (li, bi), 'AREA', (XU - 0.040, (b0 + b1) / 2, zb - 0.030), 0.7 * LED_SCALE * 0.5,
+                             size=0.012, size_y=b1 - b0 - 0.06, rot=(0, math.radians(-30), 0), parent=root)
+            elif li in (1, 3):   # faint fill so these rows read deep petrol, not black
+                lo_ = _light(PFX + 'shelf fill %d-%d' % (li, bi), 'AREA', (XU - 0.095, (b0 + b1) / 2, zb - 0.018), 0.7 * LED_SCALE,
+                             size=0.012, size_y=b1 - b0 - 0.06, rot=(0, math.radians(30), 0), parent=root)
+            else:
+                lo_ = _light(PFX + 'shelf LED %d-%d' % (li, bi), 'AREA', (XU - 0.095, (b0 + b1) / 2, zb - 0.018), 0.29 * LED_SCALE,
+                             size=0.012, size_y=b1 - b0 - 0.06, rot=(0, math.radians(30), 0), parent=root)
+            try: lo_.data.spread = math.radians(60)     # narrow beam: never grazes the shelf underside behind the lip
             except Exception: pass
             led_lights.append(lo_)
     # cornice meeting the ceiling (profile in x/z, extruded along y)
@@ -771,7 +779,8 @@ def _apply(seed=30):
         Dd.box(teak, 0, T, fr - 0.001, w - fr + 0.001, 0, fr + 0.01, grain='y', bevel=0.003)
         Dd.box(teak, 0, T, fr - 0.001, w - fr + 0.001, h - fr, h, grain='y', bevel=0.003)
         rc = random.Random(seed * 31 + i)
-        crown_i = mat_crown(teak, PFX + 'old teak crown %s' % 'SMN'[i], yc=w / 2 + rc.uniform(-0.03, 0.03), phase=rc.uniform(0, 6.28))   # random grain offset per door
+        crown_i = mat_crown(teak, PFX + 'old teak crown %s' % 'SMN'[i], yc=w / 2 + rc.uniform(-0.045, 0.045), phase=rc.uniform(0, 6.28),
+                             a=rc.uniform(15.0, 30.0), period=rc.uniform(0.045, 0.068))   # every leaf differs   # random grain offset per door
         Dd.box(crown_i, 0.004, T - 0.008, fr - 0.002, w - fr + 0.002, fr + 0.008, h - fr + 0.002, grain='z', bevel=0.005)
         kz = h - 0.09; ky = (w - 0.045) if knob_side[i] == 'N' else 0.045
         Dd.cyl(brass, 0.007, 0, 0.020, M=_T(T, ky, kz) @ _Ry(math.pi / 2), seg=16)
@@ -904,13 +913,13 @@ def _apply(seed=30):
     except Exception as e: rep['warnings'].append('linen face fill: %s' % e)
 
     # ---- books
-    cloth_cols = ['#7a3236', '#a07636', '#6d7a5c', '#3d6168', '#33405e', '#b89c70', '#6b4632', '#4a4440', '#9c5a3a', '#7f7d55', '#d3c4a3', '#c7a56a', '#8f8a7a', '#5e6e7a']
+    cloth_cols = ['#7a3236', '#a07636', '#9c4a2a', '#b5652e', '#c98f2e', '#33405e', '#2a3656', '#3d4f72', '#6b4632', '#4a4440', '#d3c4a3', '#c7a56a', '#8a3a22', '#e0b25a']   # rust / saffron / indigo + neutrals
     cloths = [mat_plain('book cloth ' + c.lstrip('#'), c, 0.8, bump=0.35, bump_scale=1400, detail=2) for c in cloth_cols]
     leathers = [mat_plain('book leather ' + c.lstrip('#'), c, 0.48, bump=0.28, bump_scale=160, detail=6) for c in ('#5a2a1e', '#7b4a2a', '#3a2418', '#2f3b2a')]
-    def fade(c):
-        r_, g_, b_ = [int(c[i:i + 2], 16) for i in (1, 3, 5)]; m_ = (r_ + g_ + b_) / 3
-        return '#%02x%02x%02x' % tuple(int(min(255, (v * 0.55 + m_ * 0.45) * 1.25 + 14)) for v in (r_, g_, b_))
-    faded = [mat_plain('book faded ' + fade(c).lstrip('#'), fade(c), 0.85, bump=0.18, bump_scale=1400, detail=2) for c in ('#6e2f33', '#2f4f55', '#4f5a44', '#2d3550', '#7a5a2a', '#5b3b2e')]
+    def fade(c):     # sun-faded toward old paper tan (never pink)
+        r_, g_, b_ = [int(c[i:i + 2], 16) for i in (1, 3, 5)]
+        return '#%02x%02x%02x' % tuple(int(min(255, v * 0.6 + t * 0.4)) for v, t in zip((r_, g_, b_), (0xc4, 0xa8, 0x7c)))
+    faded = [mat_plain('book faded ' + fade(c).lstrip('#'), fade(c), 0.85, bump=0.18, bump_scale=1400, detail=2) for c in ('#8a3a22', '#2d3550', '#a07636', '#33405e', '#7a5a2a', '#5b3b2e')]
     pages = mat_plain('book pages', '#e2d6bd', 0.9, bump=0.35, bump_scale=2200)
     pagesv = [pages, mat_plain('book pages ivory', '#d8ccb0', 0.9, bump=0.35, bump_scale=2200), mat_plain('book pages aged', '#c9b996', 0.9, bump=0.4, bump_scale=2200),
               mat_plain('book pages grey', '#cfc9bb', 0.9, bump=0.35, bump_scale=2200)]
@@ -1075,7 +1084,7 @@ def _apply(seed=30):
     GRP = {'n': 0}
     def row(b0, b1, z0, clear, spec, front, bi=0):
         y = b0 + 0.006; end = b1 - 0.006; zb = z0 + 0.0005; span = end - y
-        hmax = min(0.32, clear - 0.02); state = {'last': None}
+        hmax = min(0.32, clear - 0.02 - LED_LIP); state = {'last': None}
         def group(frac, push=0.0, reserve=0.0):
             nonlocal y
             lim = min(end - reserve, y + min(0.95, frac * 1.15) * span); base = rnd.uniform(0.21, 0.29)
