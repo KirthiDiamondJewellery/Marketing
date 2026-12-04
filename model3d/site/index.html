@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="color-scheme" content="dark">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Apartment 13C – Interactive 3D Model</title>
+<style>
+  :root { color-scheme: dark; --panel: rgba(22,26,31,.88); --line: rgba(255,255,255,.14); --ink: #f2efe9; --mute: #a9aeb4; --accent: #e9b872; --brass: #b98a3e; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #0d1320; color: var(--ink);
+    font: 14px/1.4 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; -webkit-tap-highlight-color: transparent; }
+  #stage { position: fixed; inset: 0; touch-action: none; }
+  #stage canvas { width: 100%; height: 100%; display: block; touch-action: none; }
+  #labels { position: fixed; inset: 0; pointer-events: none; overflow: hidden; }
+  .lbl { position: absolute; transform: translate(-50%,-50%); padding: 2px 8px; border-radius: 10px; white-space: nowrap;
+    font-size: 11px; font-weight: 600; letter-spacing: .02em; color: #1c2126; background: rgba(255,255,255,.8); }
+  body.nolabels #labels, body.walk #labels { display: none; }
+  #panel { position: fixed; top: 12px; left: 12px; bottom: 12px; width: 292px; display: flex; flex-direction: column; z-index: 4;
+    background: var(--panel); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
+  #panel header { padding: 14px 16px 10px; border-bottom: 1px solid var(--line); }
+  h1 { margin: 0; font-size: 16px; font-weight: 650; }
+  header p { margin: 2px 0 0; color: var(--mute); font-size: 12px; }
+  .body { overflow-y: auto; padding: 12px 14px 14px; flex: 1; min-height: 0; }
+  .grp { margin-bottom: 14px; }
+  .grp > label { display: block; font-size: 11px; text-transform: uppercase; letter-spacing: .08em; color: var(--mute); margin-bottom: 6px; }
+  .seg { display: flex; background: rgba(255,255,255,.07); border-radius: 10px; padding: 3px; gap: 3px; }
+  .seg button { flex: 1; }
+  button { font: inherit; color: var(--ink); background: transparent; border: 0; border-radius: 8px; padding: 8px 8px; min-height: 44px; cursor: pointer; touch-action: manipulation; }
+  button.on { background: var(--ink); color: #171b20; font-weight: 600; }
+  button:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+  .row { display: flex; gap: 6px; flex-wrap: wrap; }
+  .row button { flex: 1; background: rgba(255,255,255,.08); }
+  .row button.on { background: var(--ink); }
+  .list { display: flex; flex-wrap: wrap; gap: 6px; }
+  .list button { background: rgba(255,255,255,.08); padding: 6px 10px; text-align: left; }
+  .list button.sel { background: rgba(233,184,114,.28); }
+  .hint { color: var(--mute); font-size: 12px; margin: 6px 0 0; }
+  #toggle { display: none; position: fixed; top: max(10px, env(safe-area-inset-top)); left: 10px; background: var(--panel); border: 1px solid var(--line); padding: 9px 14px; border-radius: 12px; z-index: 5; }
+  #pad { position: fixed; right: max(14px, env(safe-area-inset-right)); bottom: max(14px, env(safe-area-inset-bottom)); display: none; grid-template-columns: repeat(3, 56px); grid-template-rows: repeat(2, 56px); gap: 7px; z-index: 3; }
+  #pad button { background: var(--panel); border: 1px solid var(--line); font-size: 22px; border-radius: 14px; touch-action: none; user-select: none; -webkit-user-select: none; padding: 0; }
+  #pad button.act { background: var(--accent); color: #171b20; }
+  body.walk #pad { display: grid; }
+  #help { position: fixed; left: 50%; bottom: max(14px, env(safe-area-inset-bottom)); transform: translateX(-50%); background: var(--panel); border: 1px solid var(--line);
+    padding: 6px 12px; border-radius: 20px; font-size: 12px; color: var(--mute); pointer-events: none; white-space: nowrap; max-width: 92vw; overflow: hidden; text-overflow: ellipsis; z-index: 2; transition: opacity .5s; }
+  #near { position: fixed; left: max(14px, env(safe-area-inset-left)); bottom: max(14px, env(safe-area-inset-bottom)); display: none; z-index: 3;
+    background: var(--brass); color: #fff; font-weight: 600; border-radius: 14px; padding: 8px 14px; box-shadow: 0 4px 16px rgba(0,0,0,.35); max-width: calc(100vw - 230px); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  body.walk #near.show { display: block; }
+  /* loading */
+  #load { position: fixed; left: 50%; top: max(12px, env(safe-area-inset-top)); transform: translateX(-50%); z-index: 6; width: min(360px, 62vw);
+    background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 8px 12px 10px; font-size: 12px; color: var(--mute); pointer-events: none; transition: opacity .6s; }
+  #load .bar { height: 5px; border-radius: 3px; background: rgba(255,255,255,.12); margin-top: 6px; overflow: hidden; }
+  #load .bar i { display: block; height: 100%; width: 0; background: var(--accent); transition: width .25s; }
+  #load.done { opacity: 0; }
+  #msg { position: fixed; left: 50%; top: 45%; transform: translate(-50%,-50%); max-width: 84vw; text-align: center; background: var(--panel); border: 1px solid var(--line); padding: 14px 18px; border-radius: 12px; z-index: 30; }
+  /* mini map */
+  #map { position: fixed; right: max(12px, env(safe-area-inset-right)); top: max(12px, env(safe-area-inset-top)); width: min(250px, 38vw); z-index: 3;
+    background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 6px; }
+  #map .bar { display: flex; justify-content: space-between; align-items: center; padding: 0 2px 4px 6px; font-size: 12px; color: var(--mute); }
+  #map .bar button { min-height: 32px; padding: 2px 8px; font-size: 12px; background: rgba(255,255,255,.08); }
+  #map svg { display: block; width: 100%; height: auto; max-height: 42vh; touch-action: manipulation; }
+  #map .rm { fill: rgba(242,239,233,.13); stroke: rgba(242,239,233,.45); stroke-width: .05; cursor: pointer; }
+  #map .rm.sel { fill: rgba(233,184,114,.38); }
+  #map .rl { font-family: system-ui, sans-serif; font-weight: 600; fill: rgba(242,239,233,.75); pointer-events: none; text-anchor: middle; dominant-baseline: middle; }
+  #map .pt { fill: var(--brass); stroke: #fff; stroke-width: .07; cursor: pointer; }
+  #map .me { fill: #ff7a3d; stroke: #fff; stroke-width: .08; }
+  #map .cone { fill: rgba(255,122,61,.35); }
+  #map .tgt { fill: none; stroke: var(--accent); stroke-width: .12; }
+  body.nomap #map { display: none; }
+  /* 360 overlay */
+  #pano { position: fixed; inset: 0; z-index: 20; background: #000; display: none; }
+  #pano.open { display: block; }
+  #pano canvas { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; cursor: grab; }
+  #phs { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+  .hot { position: absolute; transform: translate(-50%,-50%); pointer-events: auto; display: flex; flex-direction: column; align-items: center; gap: 6px; border: 0; background: none; color: #fff; font: 600 13px system-ui, sans-serif; min-width: 44px; min-height: 44px; padding: 0; }
+  .hot i { display: block; width: 34px; height: 34px; border-radius: 50%; border: 2px solid #fff; background: rgba(185,138,62,.6); box-shadow: 0 2px 10px rgba(0,0,0,.45); }
+  .hot span { padding: 3px 9px; border-radius: 12px; background: rgba(20,16,12,.62); white-space: nowrap; }
+  #ptop { position: absolute; left: 0; right: 0; top: 0; display: flex; align-items: center; gap: 10px; padding: max(10px, env(safe-area-inset-top)) 12px 10px; background: linear-gradient(rgba(0,0,0,.55), transparent); }
+  #ptop h2 { flex: 1; margin: 0; font-size: 17px; font-weight: 650; text-shadow: 0 1px 4px rgba(0,0,0,.6); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  #pclose { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 8px 14px; font-weight: 600; }
+  #plinks { position: absolute; left: 0; right: 0; bottom: 0; display: flex; gap: 6px; overflow-x: auto; padding: 10px 12px max(12px, env(safe-area-inset-bottom)); background: linear-gradient(transparent, rgba(0,0,0,.55)); }
+  #plinks button { flex: none; background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 6px 12px; }
+  #pload { position: absolute; left: 50%; top: 50%; transform: translate(-50%,-50%); background: rgba(20,16,12,.6); padding: 8px 14px; border-radius: 12px; display: none; }
+  @media (min-width: 761px) and (min-height: 521px) { #help { left: calc(50% + 152px); } }
+  /* phones in portrait AND landscape (a landscape Pixel is 915 px wide but only ~410 px tall) */
+  @media (max-width: 760px), (max-height: 520px) {
+    #toggle { display: block; }
+    #map .rl { display: none; }   /* room names overlap at phone size; tap a room for its name */
+    #panel { top: calc(max(10px, env(safe-area-inset-top)) + 54px); width: min(300px, calc(100vw - 20px)); left: 10px; bottom: 10px; transition: transform .25s; }
+    body.closed #panel { transform: translateX(-120%); visibility: hidden; transition: transform .25s, visibility 0s .25s; }
+    body.walk #help { bottom: calc(max(14px, env(safe-area-inset-bottom)) + 132px); }
+    #load { top: calc(max(10px, env(safe-area-inset-top)) + 56px); width: min(300px, 70vw); }
+  }
+  @media (max-height: 520px) {
+    body.walk #help { left: 50%; bottom: max(14px, env(safe-area-inset-bottom)); max-width: calc(100vw - 440px); }
+    #map svg { max-height: 34vh; }
+  }
+  .list button.unbaked { opacity: .5; }
+  #map .rm.unbaked { fill: rgba(242,239,233,.04); stroke-dasharray: .12 .1; }
+  @media (prefers-reduced-motion: reduce) { #panel, #load, #help { transition: none; } }
+</style>
+</head>
+<body class="closed">
+<div id="stage"></div>
+<div id="labels"></div>
+<button id="toggle" aria-expanded="false" aria-controls="panel">☰ Controls</button>
+<aside id="panel">
+  <header>
+    <h1>Apartment 13C</h1>
+    <p>Rendered model · daylight baked from the Cycles scene</p>
+  </header>
+  <div class="body">
+    <div class="grp"><label>View</label>
+      <div class="seg" id="mode"><button data-v="orbit" class="on">Dollhouse</button><button data-v="walk">Walk inside</button></div></div>
+    <div class="grp" id="wallgrp"><label>Walls</label>
+      <div class="seg" id="walls"><button data-v="cut" class="on">Cutaway</button><button data-v="full">Full height</button></div></div>
+    <div class="grp"><label>Show</label>
+      <div class="row"><button id="lblbtn" class="on" aria-pressed="true">Labels</button><button id="mapbtn" class="on" aria-pressed="true">Map</button><button id="hotbtn" class="on" aria-pressed="true">360° spots</button></div>
+      <div class="row" style="margin-top:6px"><button id="resetbtn">Reset view</button></div></div>
+    <div class="grp"><label>Graphics quality</label>
+      <div class="seg" id="quality"><button data-v="low">Low</button><button data-v="med">Medium</button><button data-v="high">High</button></div>
+      <p class="hint" id="diag"></p></div>
+    <div class="grp"><label>Rooms · tap to go there</label><div class="list" id="rooms"></div></div>
+    <div class="grp"><label>360° photos</label><div class="list" id="panolist"></div></div>
+  </div>
+</aside>
+<div id="map" aria-label="Floor plan"><div class="bar"><span id="maptitle">Plan</span><button id="mapx" aria-label="Hide plan">Hide</button></div><svg id="ms" role="img" aria-label="Floor plan"></svg></div>
+<div id="pad" aria-label="Walk controls">
+  <button data-k="q" aria-label="Turn left">↺</button><button data-k="w" aria-label="Forward">↑</button><button data-k="e" aria-label="Turn right">↻</button>
+  <button data-k="a" aria-label="Step left">←</button><button data-k="s" aria-label="Back">↓</button><button data-k="d" aria-label="Step right">→</button>
+</div>
+<button id="near">360° photo here</button>
+<div id="help"></div>
+<div id="load" role="status"><span id="loadtxt">Loading model…</span><div class="bar"><i id="loadbar"></i></div></div>
+<div id="msg" role="alert" style="display:none"></div>
+<div id="pano" role="dialog" aria-modal="true" aria-label="360 degree photo">
+  <canvas id="pcv" aria-label="360 degree photo. Drag to look around."></canvas>
+  <div id="phs"></div>
+  <div id="ptop"><h2 id="ptitle">360° photo</h2><button id="pclose">✕ Back to 3D</button></div>
+  <div id="pload">Loading photo…</div>
+  <div id="plinks"></div>
+</div>
+<script type="module" src="./app.js"></script>
+</body>
+</html>

@@ -1,0 +1,6969 @@
+{
+ "H": 2.9,
+ "note": "Blender metres: x east, y north (plan y is south, so y = -Z(py)), z up. rect = [xmin, ymin, xmax, ymax].",
+ "rooms": [
+  {
+   "id": "foyer",
+   "name": "Foyer",
+   "outdoor": false,
+   "paint": "#2a6a6c",
+   "floor": "oak",
+   "rects": [
+    [
+     1.036,
+     4.0175,
+     3.381,
+     5.6875
+    ]
+   ],
+   "light": [
+    2.2225,
+    4.7787
+   ],
+   "pend": false,
+   "I": 9
+  },
+  {
+   "id": "living",
+   "name": "Living",
+   "outdoor": false,
+   "paint": "#f1e9da",
+   "floor": "oak",
+   "rects": [
+    [
+     1.031,
+     -0.4925,
+     4.491,
+     4.0175
+    ]
+   ],
+   "light": [
+    2.7548,
+    1.3622
+   ],
+   "pend": true,
+   "I": 14
+  },
+  {
+   "id": "dining",
+   "name": "Dining",
+   "outdoor": false,
+   "paint": "#f1e9da",
+   "floor": "oak",
+   "rects": [
+    [
+     -3.469,
+     -0.4125,
+     1.031,
+     4.0175
+    ]
+   ],
+   "light": [
+    -1.2172,
+    1.3117
+   ],
+   "pend": false,
+   "I": 10
+  },
+  {
+   "id": "kitchen",
+   "name": "Kitchen",
+   "outdoor": false,
+   "paint": "#efe6d6",
+   "floor": "oak",
+   "rects": [
+    [
+     -3.469,
+     4.0175,
+     0.781,
+     7.6275
+    ]
+   ],
+   "light": [
+    -1.3186,
+    5.8966
+   ],
+   "pend": false,
+   "I": 16
+  },
+  {
+   "id": "family",
+   "name": "Family Lounge",
+   "outdoor": false,
+   "paint": "#ebe0cf",
+   "floor": "oak",
+   "rects": [
+    [
+     -3.469,
+     -5.3625,
+     1.031,
+     -0.4125
+    ]
+   ],
+   "light": [
+    -1.4505,
+    -4.1517
+   ],
+   "pend": true,
+   "I": 14
+  },
+  {
+   "id": "master",
+   "name": "Master Bedroom",
+   "outdoor": false,
+   "paint": "#ead8c8",
+   "floor": "oak",
+   "rects": [
+    [
+     -4.819,
+     -9.1125,
+     1.031,
+     -5.4625
+    ]
+   ],
+   "light": [
+    -1.9272,
+    -8.2625
+   ],
+   "pend": true,
+   "I": 14
+  },
+  {
+   "id": "mbath",
+   "name": "Master Bathroom",
+   "outdoor": false,
+   "paint": "#e9e2d6",
+   "floor": "bathp",
+   "rects": [
+    [
+     -7.869,
+     -7.8125,
+     -5.019,
+     -5.4625
+    ]
+   ],
+   "light": [
+    -6.44,
+    -6.6125
+   ],
+   "pend": false,
+   "I": 9
+  },
+  {
+   "id": "bed1",
+   "name": "Bedroom 1",
+   "outdoor": false,
+   "paint": "#dfe3d2",
+   "floor": "oak",
+   "rects": [
+    [
+     -7.869,
+     -0.2825,
+     -3.569,
+     3.0675
+    ]
+   ],
+   "light": [
+    -5.7516,
+    0.6054
+   ],
+   "pend": true,
+   "I": 12
+  },
+  {
+   "id": "bath1",
+   "name": "Bathroom 1",
+   "outdoor": false,
+   "paint": "#f2efe8",
+   "floor": "bathp",
+   "rects": [
+    [
+     -7.869,
+     3.1675,
+     -5.439,
+     4.6975
+    ]
+   ],
+   "light": [
+    -6.6441,
+    3.9643
+   ],
+   "pend": false,
+   "I": 7
+  },
+  {
+   "id": "bed2",
+   "name": "Bedroom 2",
+   "outdoor": false,
+   "paint": "#f0e2bd",
+   "floor": "oak",
+   "rects": [
+    [
+     -7.869,
+     -5.3625,
+     -3.569,
+     -2.0125
+    ]
+   ],
+   "light": [
+    -5.7516,
+    -2.8399
+   ],
+   "pend": true,
+   "I": 12
+  },
+  {
+   "id": "bath2",
+   "name": "Bathroom 2",
+   "outdoor": false,
+   "paint": "#f2efe8",
+   "floor": "bathp",
+   "rects": [
+    [
+     -7.869,
+     -1.9125,
+     -5.439,
+     -0.3825
+    ]
+   ],
+   "light": [
+    -6.6441,
+    -1.1425
+   ],
+   "pend": false,
+   "I": 7
+  },
+  {
+   "id": "bed3",
+   "name": "Bedroom 3",
+   "outdoor": false,
+   "paint": "#ead6ca",
+   "floor": "oak",
+   "rects": [
+    [
+     4.591,
+     2.8556,
+     9.551,
+     4.0175
+    ],
+    [
+     6.221,
+     -0.3381,
+     9.551,
+     2.8556
+    ]
+   ],
+   "light": [
+    8.1467,
+    1.3117
+   ],
+   "pend": true,
+   "I": 12
+  },
+  {
+   "id": "bath3",
+   "name": "Bathroom 3",
+   "outdoor": false,
+   "paint": "#f2efe8",
+   "floor": "bathp",
+   "rects": [
+    [
+     4.591,
+     -0.4925,
+     6.121,
+     2.7547
+    ]
+   ],
+   "light": [
+    5.356,
+    1.2108
+   ],
+   "pend": false,
+   "I": 7
+  },
+  {
+   "id": "powder",
+   "name": "Powder Room",
+   "outdoor": false,
+   "paint": "#ffffff",
+   "floor": "chequer",
+   "rects": [
+    [
+     -5.339,
+     3.1675,
+     -3.569,
+     4.6975
+    ]
+   ],
+   "light": [
+    -4.519,
+    3.9643
+   ],
+   "pend": false,
+   "I": 6
+  },
+  {
+   "id": "passage",
+   "name": "Passage & Linen",
+   "outdoor": false,
+   "paint": "#c78a5c",
+   "floor": "oak",
+   "rects": [
+    [
+     -5.339,
+     -1.9125,
+     -3.469,
+     -0.3825
+    ]
+   ],
+   "light": [
+    -4.269,
+    -1.1425
+   ],
+   "pend": false,
+   "I": 6
+  },
+  {
+   "id": "wet",
+   "name": "Wet Kitchen",
+   "outdoor": false,
+   "paint": "#eeeae0",
+   "floor": "kota",
+   "rects": [
+    [
+     -6.289,
+     4.7975,
+     -3.769,
+     7.3975
+    ]
+   ],
+   "light": [
+    -5.039,
+    6.0634
+   ],
+   "pend": false,
+   "I": 9
+  },
+  {
+   "id": "utility",
+   "name": "Utility / Drying",
+   "outdoor": false,
+   "paint": "#eeeae0",
+   "floor": "kota",
+   "rects": [
+    [
+     -7.869,
+     4.7975,
+     -6.389,
+     7.3975
+    ]
+   ],
+   "light": [
+    -7.1239,
+    6.0634
+   ],
+   "pend": false,
+   "I": 7
+  },
+  {
+   "id": "maid",
+   "name": "Maid's Room",
+   "outdoor": false,
+   "paint": "#efe3cf",
+   "floor": "oak",
+   "rects": [
+    [
+     -7.869,
+     7.4975,
+     -5.119,
+     9.1075
+    ]
+   ],
+   "light": [
+    -6.491,
+    8.292
+   ],
+   "pend": false,
+   "I": 9
+  },
+  {
+   "id": "maidb",
+   "name": "Maid's Bathroom",
+   "outdoor": false,
+   "paint": "#f2efe8",
+   "floor": "bathp",
+   "rects": [
+    [
+     -5.019,
+     7.4975,
+     -3.769,
+     9.1075
+    ]
+   ],
+   "light": [
+    -4.389,
+    8.292
+   ],
+   "pend": false,
+   "I": 5
+  },
+  {
+   "id": "deck",
+   "name": "Deck & Terrace Garden",
+   "outdoor": true,
+   "paint": null,
+   "floor": null,
+   "rects": [
+    [
+     1.231,
+     -4.303,
+     6.341,
+     -0.7125
+    ]
+   ],
+   "light": [
+    3.8066,
+    -2.4363
+   ],
+   "pend": false,
+   "I": 14
+  },
+  {
+   "id": "balcony",
+   "name": "West Balcony",
+   "outdoor": true,
+   "paint": null,
+   "floor": null,
+   "rects": [
+    [
+     -9.069,
+     -5.4625,
+     -8.069,
+     4.7975
+    ]
+   ],
+   "light": [
+    -8.5741,
+    -0.4125
+   ],
+   "pend": false,
+   "I": 9
+  }
+ ],
+ "walls": [
+  {
+   "rect": [
+    -8.0896,
+    9.1075,
+    -3.4487,
+    9.3375
+   ],
+   "axis": "x",
+   "px": [
+    263,
+    135,
+    720,
+    158
+   ],
+   "openings": [
+    {
+     "type": "vent",
+     "a": -4.669,
+     "b": -4.169,
+     "px": [
+      600,
+      650
+     ],
+     "sill": 1.85,
+     "head": 2.3,
+     "hinge": null,
+     "swing": null,
+     "entry": false
+    }
+   ]
+  },
+  {
+   "rect": [
+    -8.069,
+    -7.8125,
+    -7.869,
+    9.1075
+   ],
+   "axis": "y",
+   "px": [
+    265,
+    158,
+    287,
+    1835
+   ],
+   "openings": [
+    {
+     "type": "win",
+     "a": 7.1473,
+     "b": 5.3489,
+     "px": [
+      350,
+      525
+     ],
+     "sill": 1,
+     "head": 2.3,
+     "hinge": null,
+     "swing": null,
+     "entry": false
+    },
+    {
+     "type": "vent",
+     "a": 4.174,
+     "b": 3.6243,
+     "px": [
+      650,
+      705
+     ],
+     "sill": 1.85,
+     "head": 2.3,
+     "hinge": null,
+     "swing": null,
+     "entry": false
+    },
+    {
+     "type": "slide",
+     "a": 2.573,
+     "b": 0.555,
+     "px": [
+      805,
+      1005
+     ],
+     "sill": 0,
+     "head": 2.3,
+     "hinge": null,
+     "swing": null,
+     "entry": false
+    },
+    {
+     "type": "vent",
+     "a": -0.9125,
+     "b": -1.4625,
+     "px": [
+      1150,
+      1205
+     ],
+     "sill": 1.85,
+     "head": 2.3,
+     "hinge": null,
+     "swing": null,
+     "entry": false
+    },
+    {
+     "type": "slide",
+     "a": -2.9913,
+     "b": -5.0094,
+     "px": [
+      1355,
+      1555
+     ],
+     "sill": 0,
+     "head": 2.3,
+     "hinge": null,
+     "swing": null,
+     "entry": false
+    }
+   ]
+  },
+  {
+   "rect": [
+    -7.869,
+    7.3975,
+    -3.769,
+    7.4975
+   ],
+   "axis": "x",
+   "px": [
+    287,
+    316,
+    690,
+    326
+   ],
+   "openings": [
+    {
+     "type": "win",
+     "a": -7.7363,
+     "b": -7.1239,
+     "px": [
+      300,
+      360
+     ],
+     "sill": 0.9,
+     "head": 2.1,
+     "hinge": null,
+     "swing": null,
+     "entry": false
+    },
+    {
+     "type": "door",
+     "a": -7.0524,
+     "b": -6.389,
+     "px": [
+      367,
+      432
+     ],
+     "sill": 0,
+     "head": 2.1,
+     "hinge": "b",
+     "swing": 1,
+     "entry": false
+    }
+   ]
+  },
+  {
+   "rect": [
+    -5.119,
+    7.4975,
+    -5.019,
+    9.1075
+   ],
+   "axis": "y",
+   "px": [
+    557,
+    158,
+    567,
+    316
+   ],
+   "openings": [
+    {
+     "type": "door",
+     "a": 8.1578,
+     "b": 7.53,
+     "px": [
+      250,
+      312
+     ],
+     "sill": 0,
+     "head": 2.1,
+     "hinge": "b",
+     "swing": -1,
+     "entry": false
+    }
+   ]
+  },
+  {
+   "rect": [
+    -3.769,
+    6.7304,
+    -3.469,
+    9.1075
+   ],
+   "axis": "y",
+   "px": [
+    690,
+    158,
+    718,
+    390
+   ],
+   "openings": []
+  },
+  {
+   "rect": [
+    -6.389,
+    4.7975,
+    -6.289,
+    7.3975
+   ],
+   "axis": "y",
+   "px": [
+    432,
+    326,
+    440,
+    582
+   ],
+   "openings": [
+    {
+     "type": "door",
+     "a": 6.6783,
+     "b": 5.8443,
+     "px": [
+      395,
+      475
+     ],
+     "sill": 0,
+     "head": 2.1,
+     "hinge": "a",
+     "swing": -1,
+     "entry": false
+    }
+   ]
+  },
+  {
+   "rect": [
+    -3.769,
+    4.6975,
+    -3.469,
+    6.7304
+   ],
+   "axis": "y",
+   "px": [
+    690,
+    390,
+    718,
+    598
+   ],
+   "openings": [
+    {
+     "type": "open",
+     "a": 6.7096,
+     "b": 5.792,
+     "px": [
+      392,
+      480
+     ],
+     "sill": 0,
+     "head": 2.1,
+     "hinge": null,
+     "swing": null,
+     "entry": false
+    }
+   ]
+  },
+  {
+   "rect": [
+    -7.869,
+    4.6975,
+    -3.769,
+    4.7975
+   ],
+   "axis": "x",
+   "px": [
+    287,
+    582,
+    690,
+    598
+   ],
+   "openings": []
+  },
+  {
+   "rect": [
+    -3.469,
+    7.6275,
+    1.036,
+    7.8275
+   ],
+   "axis": "x",
+   "px": [
+    718,
+    282,
+    1165,
+    300
+   ],
+   "openings": [
+    {
+     "type": "win",
+     "a": -2.9618,
+     "b": -1.4708,
+     "px": [
+      768,
+      915
+     ],
+     "sill": 1.1,
+     "head": 2.1,
+     "hinge": null,
+     "swing": null,
+     "entry": false
+    }
+   ]
+  },
+  {
+   "rect": [
+    0.781,
+    4.0175,
+    1.036,
+    7.6275
+   ],
+   "axis": "y",
+   "px": [
+    1137,
+    300,
+    1165,
+    668
+   ],
+   "openings": []
+  },
+  {
+   "rect": [
+    -5.439,
+    3.1675,
+    -5.339,
+    4.6975
+   ],
+   "axis": "y",
+   "px": [
+    527,
+    598,
+    535,
+    748
+   ],
+   "openings": []
+  },
+  {
+   "rect": [
+    -3.569,
+    3.1675,
+    -3.469,
+    4.6975
+   ],
+   "axis": "y",
+   "px": [
+    695,
+    598,
+    718,
+    748
+   ],
+   "openings": [
+    {
+     "type": "door",
+     "a": 3.9431,
+     "b": 3.1993,
+     "px": [
+      675,
+      745
+     ],
+     "sill": 0,
+     "head": 2.1,
+     "hinge": "b",
+     "swing": -1,
+     "entry": false
+    }
+   ]
+  },
+  {
+   "rect": [
+    -7.869,
+    3.0675,
+    -3.469,
+    3.1675
+   ],
+   "axis": "x",
+   "px": [
+    287,
+    748,
+    718,
+    756
+   ],
+   "openings": [
+    {
+     "type": "door",
+     "a": -7.8384,
+     "b": -7.0728,
+     "px": [
+      290,
+      365
+     ],
+     "sill": 0,
+     "head": 2.1,
+     "hinge": "a",
+     "swing": -1,
+     "entry": false
+    }
+   ]
+  },
+  {
+   "rect": [
+    -3.569,
+    -0.2825,
+    -3.469,
+    3.0675
+   ],
+   "axis": "y",
+   "px": [
+    695,
+    756,
+    718,
+    1088
+   ],
+   "openings": []
+  },
+  {
+   "rect": [
+    -7.869,
+    -0.3825,
+    -3.469,
+    -0.2825
+   ],
+   "axis": "x",
+   "px": [
+    287,
+    1088,
+    718,
+    1097
+   ],
+   "openings": [
+    {
+     "type": "door",
+     "a": -4.569,
+     "b": -3.769,
+     "px": [
+      610,
+      690
+     ],
+     "sill": 0,
+     "head": 2.1,
+     "hinge": "b",
+     "swing": -1,
+     "entry": false
+    }
+   ]
+  },
+  {
+   "rect": [
+    -5.439,
+    -1.9125,
+    -5.339,
+    -0.3825
+   ],
+   "axis": "y",
+   "px": [
+    527,
+    1097,
+    535,
+    1250
+   ],
+   "openings": []
+  },
+  {
+   "rect": [
+    -7.869,
+    -2.0125,
+    -3.469,
+    -1.9125
+   ],
+   "axis": "x",
+   "px": [
+    287,
+    1250,
+    718,
+    1258
+   ],
+   "openings": [
+    {
+     "type": "door",
+     "a": -7.8384,
+     "b": -7.0728,
+     "px": [
+      290,
+      365
+     ],
+     "sill": 0,
+     "head": 2.1,
+     "hinge": "a",
+     "swing": -1,
+     "entry": false
+    },
+    {
+     "type": "door",
+     "a": -4.569,
+     "b": -3.769,
+     "px": [
+      610,
+      690
+     ],
+     "sill": 0,
+     "head": 2.1,
+     "hinge": "b",
+     "swing": 1,
+     "entry": false
+    }
+   ]
+  },
+  {
+   "rect": [
+    -3.569,
+    -5.3625,
+    -3.469,
+    -2.0125
+   ],
+   "axis": "y",
+   "px": [
+    695,
+    1258,
+    718,
+    1590
+   ],
+   "openings": []
+  },
+  {
+   "rect": [
+    -7.869,
+    -5.4625,
+    1.031,
+    -5.3625
+   ],
+   "axis": "x",
+   "px": [
+    287,
+    1590,
+    1160,
+    1600
+   ],
+   "openings": [
+    {
+     "type": "door",
+     "a": 0.1014,
+     "b": 0.9767,
+     "px": [
+      1070,
+      1155
+     ],
+     "sill": 0,
+     "head": 2.1,
+     "hinge": "a",
+     "swing": 1,
+     "entry": false
+    }
+   ]
+  },
+  {
+   "rect": [
+    -5.019,
+    -7.8125,
+    -4.819,
+    -5.4625
+   ],
+   "axis": "y",
+   "px": [
+    567,
+    1600,
+    585,
+    1835
+   ],
+   "openings": [
+    {
+     "type": "door",
+     "a": -5.6625,
+     "b": -6.3625,
+     "px": [
+      1620,
+      1690
+     ],
+     "sill": 0,
+     "head": 2.1,
+     "hinge": "b",
+     "swing": -1,
+     "entry": false
+    }
+   ]
+  },
+  {
+   "rect": [
+    -8.069,
+    -7.9625,
+    -5.019,
+    -7.8125
+   ],
+   "axis": "x",
+   "px": [
+    265,
+    1835,
+    567,
+    1850
+   ],
+   "openings": [
+    {
+     "type": "vent",
+     "a": -7.7873,
+     "b": -6.9708,
+     "px": [
+      295,
+      375
+     ],
+     "sill": 1.85,
+     "head": 2.3,
+     "hinge": null,
+     "swing": null,
+     "entry": false
+    }
+   ]
+  },
+  {
+   "rect": [
+    -5.019,
+    -9.3625,
+    -4.819,
+    -7.8125
+   ],
+   "axis": "y",
+   "px": [
+    567,
+    1835,
+    585,
+    1990
+   ],
+   "openings": []
+  },
+  {
+   "rect": [
+    -4.819,
+    -9.3625,
+    1.031,
+    -9.1125
+   ],
+   "axis": "x",
+   "px": [
+    585,
+    1965,
+    1160,
+    1990
+   ],
+   "openings": [
+    {
+     "type": "win",
+     "a": -3.5255,
+     "b": 0.6086,
+     "px": [
+      705,
+      1120
+     ],
+     "sill": 0.45,
+     "head": 2.3,
+     "hinge": null,
+     "swing": null,
+     "entry": false
+    }
+   ]
+  },
+  {
+   "rect": [
+    1.031,
+    -9.3625,
+    1.231,
+    -5.3625
+   ],
+   "axis": "y",
+   "px": [
+    1160,
+    1590,
+    1182,
+    1990
+   ],
+   "openings": [
+    {
+     "type": "slide",
+     "a": -6.9625,
+     "b": -8.9625,
+     "px": [
+      1750,
+      1950
+     ],
+     "sill": 0,
+     "head": 2.3,
+     "hinge": null,
+     "swing": null,
+     "entry": false
+    }
+   ]
+  },
+  {
+   "rect": [
+    1.031,
+    -5.3625,
+    1.231,
+    -0.6925
+   ],
+   "axis": "y",
+   "px": [
+    1160,
+    1128,
+    1182,
+    1590
+   ],
+   "openings": [
+    {
+     "type": "slide",
+     "a": -0.8125,
+     "b": -5.2616,
+     "px": [
+      1140,
+      1580
+     ],
+     "sill": 0,
+     "head": 2.3,
+     "hinge": null,
+     "swing": null,
+     "entry": false
+    }
+   ]
+  },
+  {
+   "rect": [
+    1.031,
+    -0.6925,
+    6.221,
+    -0.4925
+   ],
+   "axis": "x",
+   "px": [
+    1160,
+    1108,
+    1672,
+    1128
+   ],
+   "openings": [
+    {
+     "type": "slide",
+     "a": 1.2081,
+     "b": 4.4421,
+     "px": [
+      1180,
+      1495
+     ],
+     "sill": 0,
+     "head": 2.3,
+     "hinge": null,
+     "swing": null,
+     "entry": false
+    },
+    {
+     "type": "vent",
+     "a": 5.1316,
+     "b": 5.6416,
+     "px": [
+      1565,
+      1615
+     ],
+     "sill": 1.85,
+     "head": 2.3,
+     "hinge": null,
+     "swing": null,
+     "entry": false
+    }
+   ]
+  },
+  {
+   "rect": [
+    4.491,
+    -0.4925,
+    4.591,
+    4.0175
+   ],
+   "axis": "y",
+   "px": [
+    1500,
+    668,
+    1512,
+    1108
+   ],
+   "openings": [
+    {
+     "type": "door",
+     "a": 3.975,
+     "b": 3.0574,
+     "px": [
+      672,
+      757
+     ],
+     "sill": 0,
+     "head": 2.1,
+     "hinge": "a",
+     "swing": 1,
+     "entry": false
+    }
+   ]
+  },
+  {
+   "rect": [
+    4.591,
+    2.7547,
+    6.221,
+    2.8556
+   ],
+   "axis": "x",
+   "px": [
+    1512,
+    777,
+    1672,
+    787
+   ],
+   "openings": [
+    {
+     "type": "door",
+     "a": 5.2642,
+     "b": 6.1006,
+     "px": [
+      1578,
+      1660
+     ],
+     "sill": 0,
+     "head": 2.1,
+     "hinge": "b",
+     "swing": 1,
+     "entry": false
+    }
+   ]
+  },
+  {
+   "rect": [
+    6.121,
+    -0.4925,
+    6.221,
+    2.7547
+   ],
+   "axis": "y",
+   "px": [
+    1662,
+    787,
+    1672,
+    1108
+   ],
+   "openings": []
+  },
+  {
+   "rect": [
+    6.221,
+    -0.5125,
+    9.751,
+    -0.3381
+   ],
+   "axis": "x",
+   "px": [
+    1672,
+    1093,
+    2022,
+    1110
+   ],
+   "openings": [
+    {
+     "type": "slide",
+     "a": 7.5949,
+     "b": 9.5009,
+     "px": [
+      1805,
+      1995
+     ],
+     "sill": 0,
+     "head": 2.3,
+     "hinge": null,
+     "swing": null,
+     "entry": false
+    }
+   ]
+  },
+  {
+   "rect": [
+    9.551,
+    -0.3381,
+    9.751,
+    4.0175
+   ],
+   "axis": "y",
+   "px": [
+    2000,
+    668,
+    2022,
+    1093
+   ],
+   "openings": []
+  },
+  {
+   "rect": [
+    3.611,
+    4.0175,
+    9.751,
+    4.2175
+   ],
+   "axis": "x",
+   "px": [
+    1410,
+    645,
+    2022,
+    668
+   ],
+   "openings": []
+  },
+  {
+   "rect": [
+    3.381,
+    4.0175,
+    3.611,
+    5.6875
+   ],
+   "axis": "y",
+   "px": [
+    1388,
+    490,
+    1410,
+    668
+   ],
+   "openings": [
+    {
+     "type": "door",
+     "a": 5.3005,
+     "b": 4.3196,
+     "px": [
+      530,
+      635
+     ],
+     "sill": 0,
+     "head": 2.1,
+     "hinge": "a",
+     "swing": -1,
+     "entry": true
+    }
+   ]
+  },
+  {
+   "rect": [
+    1.036,
+    5.6875,
+    3.611,
+    5.9175
+   ],
+   "axis": "x",
+   "px": [
+    1165,
+    468,
+    1410,
+    490
+   ],
+   "openings": []
+  }
+ ],
+ "accents": [
+  {
+   "rect": [
+    4.4666,
+    -0.4925,
+    4.491,
+    3.0574
+   ],
+   "px": [
+    1497.5,
+    757,
+    1500,
+    1108
+   ],
+   "material": "Wallpaper 1"
+  },
+  {
+   "rect": [
+    -3.469,
+    -0.2825,
+    -3.4436,
+    3.0675
+   ],
+   "px": [
+    718,
+    756,
+    720.5,
+    1088
+   ],
+   "material": "Wallpaper 2"
+  },
+  {
+   "rect": [
+    -3.469,
+    -5.3625,
+    -3.4436,
+    -2.0125
+   ],
+   "px": [
+    718,
+    1258,
+    720.5,
+    1590
+   ],
+   "material": "Wallpaper 3"
+  },
+  {
+   "rect": [
+    -4.819,
+    -5.4875,
+    0.0811,
+    -5.4625
+   ],
+   "px": [
+    585,
+    1600,
+    1068,
+    1602.5
+   ],
+   "material": "Wallpaper 4"
+  },
+  {
+   "rect": [
+    -7.0524,
+    3.0422,
+    -3.569,
+    3.0675
+   ],
+   "px": [
+    367,
+    756,
+    695,
+    758.5
+   ],
+   "material": "Wallpaper 5"
+  },
+  {
+   "rect": [
+    -7.869,
+    -5.3625,
+    -3.569,
+    -5.3373
+   ],
+   "px": [
+    287,
+    1587.5,
+    695,
+    1590
+   ],
+   "material": "Wallpaper 6"
+  },
+  {
+   "rect": [
+    6.221,
+    -0.3381,
+    6.2585,
+    2.7547
+   ],
+   "px": [
+    1672,
+    787,
+    1674.5,
+    1093
+   ],
+   "material": "Wallpaper 7"
+  }
+ ],
+ "lamps": [
+  [
+   1.2832,
+   5.0393,
+   1.24,
+   3
+  ],
+  [
+   2.2225,
+   4.7787,
+   1.9699999999999998,
+   4
+  ],
+  [
+   4.0217,
+   0.0807,
+   0.9500000000000001,
+   3
+  ],
+  [
+   4.2368,
+   2.906,
+   1.6,
+   5
+  ],
+  [
+   -1.2172,
+   1.9373,
+   1.54,
+   4
+  ],
+  [
+   -1.2172,
+   1.3117,
+   1.54,
+   4
+  ],
+  [
+   -1.2172,
+   0.6861,
+   1.54,
+   4
+  ],
+  [
+   -3.1951,
+   1.9373,
+   1.3,
+   3
+  ],
+  [
+   -3.1951,
+   0.6861,
+   1.3,
+   3
+  ],
+  [
+   -1.5722,
+   4.677,
+   1.6199999999999999,
+   4
+  ],
+  [
+   -0.6593,
+   4.677,
+   1.6199999999999999,
+   4
+  ],
+  [
+   -6.4706,
+   4.6668,
+   1.95,
+   2
+  ],
+  [
+   -4.549,
+   4.677,
+   1.8,
+   1.5
+  ],
+  [
+   -3.989,
+   4.677,
+   1.8,
+   1.5
+  ],
+  [
+   -6.9606,
+   2.8354,
+   0.82,
+   2.5
+  ],
+  [
+   -4.529,
+   2.8354,
+   0.82,
+   2.5
+  ],
+  [
+   -7.5321,
+   -0.0202,
+   1.1400000000000001,
+   2.5
+  ],
+  [
+   -3.5472,
+   -0.4025,
+   1.85,
+   2
+  ],
+  [
+   -6.4706,
+   -0.4125,
+   1.95,
+   2
+  ],
+  [
+   -6.9606,
+   -5.1103,
+   0.82,
+   2.5
+  ],
+  [
+   -4.529,
+   -5.1103,
+   0.82,
+   2.5
+  ],
+  [
+   -6.5115,
+   -2.2749,
+   1.1400000000000001,
+   2.5
+  ],
+  [
+   -7.8384,
+   -5.8625,
+   2,
+   2
+  ],
+  [
+   -7.8384,
+   -6.7825,
+   2,
+   2
+  ],
+  [
+   -3.5211,
+   -5.7125,
+   0.82,
+   2.5
+  ],
+  [
+   -1.0752,
+   -5.7125,
+   0.82,
+   2.5
+  ],
+  [
+   -2.9618,
+   -8.9225,
+   1.6,
+   4
+  ],
+  [
+   -2.4141,
+   -2.2648,
+   1.1800000000000002,
+   3
+  ],
+  [
+   -0.1217,
+   -2.2345,
+   1.6,
+   5
+  ],
+  [
+   6.5015,
+   2.3611,
+   0.82,
+   2.5
+  ],
+  [
+   6.5015,
+   0.2623,
+   0.82,
+   2.5
+  ],
+  [
+   6.9429,
+   3.7412,
+   1.1400000000000001,
+   2.5
+  ],
+  [
+   4.6216,
+   2.1694,
+   2,
+   2
+  ]
+ ],
+ "materials": {
+  "ext": "#e9e3d8",
+  "neutral": "#f4f2ee",
+  "top": "#3a3f45",
+  "base": "#77736c",
+  "ceil": "#fafafa",
+  "glass": "#bfe0ee",
+  "frame": "#2c3035",
+  "door": "#7a4a28",
+  "entry": "#3b2314",
+  "oak": "#8a5a33",
+  "walnut": "#4a2c1a",
+  "white": "#f5f4f0",
+  "ceramic": "#ffffff",
+  "dark": "#24272b",
+  "steel": "#b9bec4",
+  "stone": "#dedad2",
+  "blackstone": "#2b2d30",
+  "screen": "#0b0d10",
+  "mirror": "#cfe3ea",
+  "terracotta": "#b5673f",
+  "leaf": "#3f7d3a",
+  "leaf2": "#5f9a45",
+  "trunk": "#5b4330",
+  "linen": "#f3efe6",
+  "cab": "#e7e2d6",
+  "cabGreen": "#1f5d57",
+  "fabGrey": "#8a9097",
+  "fabBlue": "#4f6b86",
+  "fabSand": "#cbb99a",
+  "fabRust": "#a8573a",
+  "fabGreen": "#6f8468",
+  "fabMustard": "#d0a23f",
+  "fabPlum": "#7b5a78",
+  "fabNavy": "#2f405c",
+  "rugA": "#c9b9a0",
+  "rugB": "#7d8e98",
+  "rugC": "#b0694c",
+  "rugD": "#e5dccb",
+  "water": "#9fd4e6",
+  "rail": "#30343a",
+  "teak": "#8a5a33",
+  "teakDark": "#4a2c1a",
+  "brass": "#c9a24a",
+  "caneM": "#ffffff",
+  "cane": "#ffffff",
+  "marigold": "#f2a31b",
+  "magenta": "#b8336a",
+  "indigo": "#24406b",
+  "peacock": "#1f5d63",
+  "mustard": "#d9a441",
+  "rust": "#c4562f",
+  "emerald": "#1f5a4c",
+  "ivory": "#f1eadb",
+  "maroon": "#7a2e3a",
+  "flame": "#ffc46b",
+  "lampGlow": "#ffe2b0",
+  "rugDhurrie": "#ffffff",
+  "rugKilim": "#ffffff",
+  "rugKilim2": "#ffffff",
+  "kantha": "#ffffff",
+  "printIndigo": "#ffffff",
+  "printMustard": "#ffffff",
+  "printRose": "#ffffff",
+  "printIvory": "#ffffff",
+  "printTeal": "#ffffff",
+  "jaali": "#ffffff",
+  "backsplash": "#ffffff",
+  "accTeal": "#1f5d63",
+  "accTerra": "#b5532f",
+  "accIndigo": "#24406b",
+  "accForest": "#3c5a4a",
+  "boucle": "#efe7d8",
+  "sage": "#8f9c7c",
+  "clay": "#c17a58",
+  "blush": "#dcb5a3",
+  "velvetTeal": "#1f5257",
+  "ochre": "#cb9a3f",
+  "oakLight": "#c7a274",
+  "cabIndigo": "#2b3f63",
+  "quartz": "#f3f0ea",
+  "linenSheer": "#f4eee2",
+  "backsplash2": "#ffffff",
+  "rugJaipur": "#ffffff",
+  "rugIndigo": "#ffffff",
+  "printSage": "#ffffff",
+  "printClay": "#ffffff"
+ },
+ "placements": [
+  {
+   "n": 1,
+   "kind": "Console",
+   "room": "Foyer",
+   "name": "Foyer – Console #1",
+   "front": "E",
+   "bbox": [
+    1.0475,
+    4.1653,
+    0,
+    1.5024,
+    5.2134,
+    0.84
+   ],
+   "args": [
+    [
+     1167,
+     540,
+     1207,
+     650
+    ],
+    "mat:teakDark",
+    0.84,
+    "mat:teakDark",
+    "E"
+   ],
+   "lamps": []
+  },
+  {
+   "n": 2,
+   "kind": "Mirror",
+   "room": "Foyer",
+   "name": "Foyer – Mirror #2",
+   "front": "E",
+   "bbox": [
+    1.0392,
+    4.3191,
+    1.1029,
+    1.0672,
+    5.1133,
+    1.8971
+   ],
+   "args": [
+    1166.5,
+    595,
+    "W",
+    36,
+    1.5
+   ],
+   "lamps": []
+  },
+  {
+   "n": 3,
+   "kind": "Table lamp",
+   "room": "Foyer",
+   "name": "Foyer – Table lamp #3",
+   "front": null,
+   "bbox": [
+    1.1517,
+    4.9078,
+    0.8421,
+    1.4148,
+    5.1709,
+    1.34
+   ],
+   "args": [
+    1187,
+    557,
+    0.84
+   ],
+   "lamps": [
+    0
+   ]
+  },
+  {
+   "n": 4,
+   "kind": "Vase",
+   "room": "Foyer",
+   "name": "Foyer – Vase #4",
+   "front": null,
+   "bbox": [
+    1.1828,
+    4.2498,
+    0.84,
+    1.4057,
+    4.4614,
+    1.3503
+   ],
+   "args": [
+    1187,
+    632,
+    0.84,
+    "mat:peacock",
+    "mat:marigold"
+   ],
+   "lamps": []
+  },
+  {
+   "n": 5,
+   "kind": "Urli",
+   "room": "Foyer",
+   "name": "Foyer – Urli #5",
+   "front": null,
+   "bbox": [
+    1.1618,
+    4.5948,
+    0.84,
+    1.4047,
+    4.8377,
+    0.9693
+   ],
+   "args": [
+    1187,
+    595,
+    0.84,
+    12
+   ],
+   "lamps": []
+  },
+  {
+   "n": 6,
+   "kind": "Bench",
+   "room": "Foyer",
+   "name": "Foyer – Bench #6",
+   "front": null,
+   "bbox": [
+    1.1851,
+    5.3199,
+    0,
+    2.233,
+    5.6584,
+    0.52
+   ],
+   "args": [
+    [
+     1178,
+     493,
+     1278,
+     528
+    ],
+    "mat:teak",
+    "mat:printClay"
+   ],
+   "lamps": []
+  },
+  {
+   "n": 7,
+   "kind": "Wall art",
+   "room": "Foyer",
+   "name": "Foyer – Wall art #7",
+   "front": "S",
+   "bbox": [
+    1.3145,
+    5.6546,
+    1.15,
+    2.1077,
+    5.6826,
+    1.95
+   ],
+   "args": [
+    [
+     1190,
+     490,
+     1266,
+     512
+    ],
+    "N",
+    "mat:rugJaipur"
+   ],
+   "lamps": []
+  },
+  {
+   "n": 8,
+   "kind": "Rug",
+   "room": "Foyer",
+   "name": "Foyer – Rug #8",
+   "front": null,
+   "bbox": [
+    1.6798,
+    4.1305,
+    0.004,
+    2.9844,
+    5.1264,
+    0.018
+   ],
+   "args": [
+    [
+     1225,
+     548,
+     1350,
+     655
+    ],
+    "mat:rugJaipur"
+   ],
+   "lamps": []
+  },
+  {
+   "n": 9,
+   "kind": "Plant",
+   "room": "Foyer",
+   "name": "Foyer – Plant #9",
+   "front": null,
+   "bbox": [
+    2.8621,
+    3.9216,
+    0,
+    3.3851,
+    4.3916,
+    1.2427
+   ],
+   "args": [
+    1362,
+    652,
+    0.9,
+    "mat:brass"
+   ],
+   "lamps": []
+  },
+  {
+   "n": 10,
+   "kind": "Pendant lamp",
+   "room": "Foyer",
+   "name": "Foyer – Pendant lamp #10",
+   "front": null,
+   "bbox": [
+    2.0707,
+    4.6269,
+    2.0098,
+    2.3743,
+    4.9305,
+    2.9
+   ],
+   "args": [
+    1277,
+    585,
+    2.05,
+    15,
+    "mat:brass",
+    4
+   ],
+   "lamps": [
+    1
+   ]
+  },
+  {
+   "n": 11,
+   "kind": "Rug",
+   "room": "Living",
+   "name": "Living – Rug #11",
+   "front": null,
+   "bbox": [
+    1.5754,
+    0.1009,
+    0.004,
+    3.5588,
+    2.6235,
+    0.018
+   ],
+   "args": [
+    [
+     1215,
+     800,
+     1405,
+     1050
+    ],
+    "mat:rugIndigo"
+   ],
+   "lamps": []
+  },
+  {
+   "n": 12,
+   "kind": "Sofa",
+   "room": "Living",
+   "name": "Living – Sofa #12",
+   "front": "W",
+   "bbox": [
+    3.5274,
+    0.4036,
+    0,
+    4.4617,
+    2.7244,
+    0.84
+   ],
+   "args": [
+    [
+     1402,
+     790,
+     1497,
+     1020
+    ],
+    "E",
+    "mat:boucle",
+    [
+     "mat:clay",
+     "mat:sage",
+     "mat:ochre"
+    ]
+   ],
+   "lamps": []
+  },
+  {
+   "n": 13,
+   "kind": "Armchair",
+   "room": "Living",
+   "name": "Living – Armchair #13",
+   "front": "E",
+   "bbox": [
+    1.5128,
+    1.564,
+    0,
+    2.2956,
+    2.3107,
+    1.02
+   ],
+   "args": [
+    1247,
+    868,
+    "W",
+    "mat:blush",
+    "mat:printIndigo"
+   ],
+   "lamps": []
+  },
+  {
+   "n": 14,
+   "kind": "Armchair",
+   "room": "Living",
+   "name": "Living – Armchair #14",
+   "front": "E",
+   "bbox": [
+    1.5128,
+    0.2321,
+    0,
+    2.2956,
+    0.9788,
+    1.02
+   ],
+   "args": [
+    1247,
+    1000,
+    "W",
+    "mat:blush",
+    "mat:printIndigo"
+   ],
+   "lamps": []
+  },
+  {
+   "n": 15,
+   "kind": "Round table",
+   "room": "Living",
+   "name": "Living – Round table #15",
+   "front": null,
+   "bbox": [
+    1.6846,
+    1.1196,
+    0,
+    1.9882,
+    1.4232,
+    0.52
+   ],
+   "args": [
+    1240,
+    934,
+    15,
+    0.52,
+    "mat:brass"
+   ],
+   "lamps": []
+  },
+  {
+   "n": 16,
+   "kind": "Round table",
+   "room": "Living",
+   "name": "Living – Round table #16",
+   "front": null,
+   "bbox": [
+    2.3095,
+    0.9169,
+    0,
+    3.2001,
+    1.8075,
+    0.38
+   ],
+   "args": [
+    1328,
+    925,
+    44,
+    0.38,
+    "mat:teak",
+    "mat:teakDark"
+   ],
+   "lamps": []
+  },
+  {
+   "n": 17,
+   "kind": "Urli",
+   "room": "Living",
+   "name": "Living – Urli #17",
+   "front": null,
+   "bbox": [
+    2.603,
+    1.2104,
+    0.38,
+    2.9066,
+    1.514,
+    0.5093
+   ],
+   "args": [
+    1328,
+    925,
+    0.38,
+    15
+   ],
+   "lamps": []
+  },
+  {
+   "n": 18,
+   "kind": "Round table",
+   "room": "Living",
+   "name": "Living – Round table #18",
+   "front": null,
+   "bbox": [
+    2.7096,
+    0.3828,
+    0,
+    3.1549,
+    0.8281,
+    0.3
+   ],
+   "args": [
+    1345,
+    1000,
+    22,
+    0.3,
+    "mat:brass"
+   ],
+   "lamps": []
+  },
+  {
+   "n": 19,
+   "kind": "Round table",
+   "room": "Living",
+   "name": "Living – Round table #19",
+   "front": null,
+   "bbox": [
+    3.8092,
+    -0.1318,
+    0,
+    4.2342,
+    0.2932,
+    0.55
+   ],
+   "args": [
+    1452,
+    1052,
+    21,
+    0.55,
+    "mat:teakDark"
+   ],
+   "lamps": []
+  },
+  {
+   "n": 20,
+   "kind": "Table lamp",
+   "room": "Living",
+   "name": "Living – Table lamp #20",
+   "front": null,
+   "bbox": [
+    3.8901,
+    -0.0508,
+    0.5521,
+    4.1533,
+    0.2123,
+    1.05
+   ],
+   "args": [
+    1452,
+    1052,
+    0.55,
+    "mat:clay"
+   ],
+   "lamps": [
+    2
+   ]
+  },
+  {
+   "n": 21,
+   "kind": "Floor lamp",
+   "room": "Living",
+   "name": "Living – Floor lamp #21",
+   "front": null,
+   "bbox": [
+    4.0445,
+    2.7137,
+    0,
+    4.4291,
+    3.0983,
+    1.78
+   ],
+   "args": [
+    1474,
+    772
+   ],
+   "lamps": [
+    3
+   ]
+  },
+  {
+   "n": 22,
+   "kind": "Plant",
+   "room": "Living",
+   "name": "Living – Plant #22",
+   "front": null,
+   "bbox": [
+    3.928,
+    -0.6124,
+    0,
+    4.5796,
+    -0.002,
+    1.5879
+   ],
+   "args": [
+    1474,
+    1090,
+    1.15,
+    "mat:brass"
+   ],
+   "lamps": []
+  },
+  {
+   "n": 23,
+   "kind": "Pouf",
+   "room": "Living",
+   "name": "Living – Pouf #23",
+   "front": null,
+   "bbox": [
+    2.2921,
+    -0.374,
+    0,
+    2.7374,
+    0.0713,
+    0.39
+   ],
+   "args": [
+    1305,
+    1075,
+    22,
+    "mat:clay"
+   ],
+   "lamps": []
+  },
+  {
+   "n": 24,
+   "kind": "Pouf",
+   "room": "Living",
+   "name": "Living – Pouf #24",
+   "front": null,
+   "bbox": [
+    1.7586,
+    -0.4344,
+    0,
+    2.1229,
+    -0.0701,
+    0.39
+   ],
+   "args": [
+    1250,
+    1085,
+    18,
+    "mat:sage"
+   ],
+   "lamps": []
+  },
+  {
+   "n": 25,
+   "kind": "Wall art",
+   "room": "Living",
+   "name": "Living – Wall art #25",
+   "front": "S",
+   "bbox": [
+    3.6892,
+    3.9813,
+    1.15,
+    4.4128,
+    4.0122,
+    1.95
+   ],
+   "args": [
+    [
+     1418,
+     668,
+     1492,
+     690
+    ],
+    "N",
+    "mat:rugKilim2"
+   ],
+   "lamps": []
+  },
+  {
+   "n": 26,
+   "kind": "Curtains",
+   "room": "Living",
+   "name": "Living – Curtains #26",
+   "front": null,
+   "bbox": [
+    1.0704,
+    -0.4625,
+    0.04,
+    4.5494,
+    -0.4125,
+    2.58
+   ],
+   "args": [
+    "y",
+    1100,
+    1180,
+    1495,
+    "mat:linenSheer"
+   ],
+   "lamps": []
+  },
+  {
+   "n": 27,
+   "kind": "Rug",
+   "room": "Dining",
+   "name": "Dining – Rug #27",
+   "front": null,
+   "bbox": [
+    -2.1301,
+    -0.0807,
+    0.004,
+    -0.3043,
+    2.7042,
+    0.018
+   ],
+   "args": [
+    [
+     850,
+     792,
+     1030,
+     1068
+    ],
+    "mat:rugDhurrie"
+   ],
+   "lamps": []
+  },
+  {
+   "n": 28,
+   "kind": "Table",
+   "room": "Dining",
+   "name": "Dining – Table #28",
+   "front": null,
+   "bbox": [
+    -1.7243,
+    0.2018,
+    0,
+    -0.71,
+    2.4217,
+    0.76
+   ],
+   "args": [
+    [
+     890,
+     820,
+     990,
+     1040
+    ],
+    0.76,
+    "mat:teak",
+    "mat:teakDark",
+    0.06
+   ],
+   "lamps": []
+  },
+  {
+   "n": 29,
+   "kind": "Chair",
+   "room": "Dining",
+   "name": "Dining – Chair #29",
+   "front": "W",
+   "bbox": [
+    -0.6897,
+    1.7961,
+    0,
+    -0.2434,
+    2.2401,
+    0.95
+   ],
+   "args": [
+    1014,
+    860,
+    "E",
+    "mat:clay",
+    "mat:teakDark",
+    "mat:cane"
+   ],
+   "lamps": []
+  },
+  {
+   "n": 30,
+   "kind": "Chair",
+   "room": "Dining",
+   "name": "Dining – Chair #30",
+   "front": "W",
+   "bbox": [
+    -0.6897,
+    1.0898,
+    0,
+    -0.2434,
+    1.5337,
+    0.95
+   ],
+   "args": [
+    1014,
+    930,
+    "E",
+    "mat:sage",
+    "mat:teakDark",
+    "mat:cane"
+   ],
+   "lamps": []
+  },
+  {
+   "n": 31,
+   "kind": "Chair",
+   "room": "Dining",
+   "name": "Dining – Chair #31",
+   "front": "W",
+   "bbox": [
+    -0.6897,
+    0.3834,
+    0,
+    -0.2434,
+    0.8274,
+    0.95
+   ],
+   "args": [
+    1014,
+    1000,
+    "E",
+    "mat:clay",
+    "mat:teakDark",
+    "mat:cane"
+   ],
+   "lamps": []
+  },
+  {
+   "n": 32,
+   "kind": "Bench",
+   "room": "Dining",
+   "name": "Dining – Bench #32",
+   "front": null,
+   "bbox": [
+    -2.3126,
+    0.4238,
+    0,
+    -1.9475,
+    2.1997,
+    0.52
+   ],
+   "args": [
+    [
+     832,
+     842,
+     868,
+     1018
+    ],
+    "mat:teakDark",
+    "mat:printSage"
+   ],
+   "lamps": []
+  },
+  {
+   "n": 33,
+   "kind": "Chair",
+   "room": "Dining",
+   "name": "Dining – Chair #33",
+   "front": "S",
+   "bbox": [
+    -1.4403,
+    2.4419,
+    0,
+    -0.994,
+    2.8858,
+    0.95
+   ],
+   "args": [
+    940,
+    796,
+    "N",
+    "mat:ochre",
+    "mat:teakDark",
+    "mat:cane"
+   ],
+   "lamps": []
+  },
+  {
+   "n": 34,
+   "kind": "Chair",
+   "room": "Dining",
+   "name": "Dining – Chair #34",
+   "front": "N",
+   "bbox": [
+    -1.4403,
+    -0.2623,
+    0,
+    -0.994,
+    0.1816,
+    0.95
+   ],
+   "args": [
+    940,
+    1064,
+    "S",
+    "mat:ochre",
+    "mat:teakDark",
+    "mat:cane"
+   ],
+   "lamps": []
+  },
+  {
+   "n": 35,
+   "kind": "Urli",
+   "room": "Dining",
+   "name": "Dining – Urli #35",
+   "front": null,
+   "bbox": [
+    -1.369,
+    1.1599,
+    0.76,
+    -1.0654,
+    1.4635,
+    0.8893
+   ],
+   "args": [
+    940,
+    930,
+    0.76,
+    15
+   ],
+   "lamps": []
+  },
+  {
+   "n": 36,
+   "kind": "Vase",
+   "room": "Dining",
+   "name": "Dining – Vase #36",
+   "front": null,
+   "bbox": [
+    -1.3176,
+    1.8167,
+    0.76,
+    -1.0962,
+    2.0278,
+    1.2703
+   ],
+   "args": [
+    940,
+    870,
+    0.76,
+    "mat:ivory",
+    "mat:magenta"
+   ],
+   "lamps": []
+  },
+  {
+   "n": 37,
+   "kind": "Candle",
+   "room": "Dining",
+   "name": "Dining – Candle #37",
+   "front": null,
+   "bbox": [
+    -1.2475,
+    0.676,
+    0.76,
+    -1.1868,
+    0.7367,
+    1.0251
+   ],
+   "args": [
+    940,
+    990,
+    0.76
+   ],
+   "lamps": []
+  },
+  {
+   "n": 38,
+   "kind": "Pendant lamp",
+   "room": "Dining",
+   "name": "Dining – Pendant lamp #38",
+   "front": null,
+   "bbox": [
+    -1.3487,
+    1.8058,
+    1.5798,
+    -1.0856,
+    2.0689,
+    2.9
+   ],
+   "args": [
+    940,
+    868,
+    1.62,
+    13,
+    "mat:brass",
+    4
+   ],
+   "lamps": [
+    4
+   ]
+  },
+  {
+   "n": 39,
+   "kind": "Pendant lamp",
+   "room": "Dining",
+   "name": "Dining – Pendant lamp #39",
+   "front": null,
+   "bbox": [
+    -1.3487,
+    1.1802,
+    1.5798,
+    -1.0856,
+    1.4433,
+    2.9
+   ],
+   "args": [
+    940,
+    930,
+    1.62,
+    13,
+    "mat:brass",
+    4
+   ],
+   "lamps": [
+    5
+   ]
+  },
+  {
+   "n": 40,
+   "kind": "Pendant lamp",
+   "room": "Dining",
+   "name": "Dining – Pendant lamp #40",
+   "front": null,
+   "bbox": [
+    -1.3487,
+    0.5546,
+    1.5798,
+    -1.0856,
+    0.8177,
+    2.9
+   ],
+   "args": [
+    940,
+    992,
+    1.62,
+    13,
+    "mat:brass",
+    4
+   ],
+   "lamps": [
+    6
+   ]
+  },
+  {
+   "n": 41,
+   "kind": "Console",
+   "room": "Dining",
+   "name": "Dining – Console #41",
+   "front": "E",
+   "bbox": [
+    -3.4385,
+    0.4944,
+    0,
+    -2.9517,
+    2.1291,
+    0.9
+   ],
+   "args": [
+    [
+     722,
+     850,
+     768,
+     1010
+    ],
+    "mat:teakDark",
+    0.9,
+    "mat:teakDark",
+    "E"
+   ],
+   "lamps": []
+  },
+  {
+   "n": 42,
+   "kind": "Mirror",
+   "room": "Dining",
+   "name": "Dining – Mirror #42",
+   "front": "E",
+   "bbox": [
+    -3.4475,
+    0.8485,
+    1.1367,
+    -3.4195,
+    1.775,
+    2.0633
+   ],
+   "args": [
+    721.5,
+    930,
+    "W",
+    42,
+    1.6
+   ],
+   "lamps": []
+  },
+  {
+   "n": 43,
+   "kind": "Table lamp",
+   "room": "Dining",
+   "name": "Dining – Table lamp #43",
+   "front": null,
+   "bbox": [
+    -3.3267,
+    1.8058,
+    0.9021,
+    -3.0635,
+    2.0689,
+    1.4
+   ],
+   "args": [
+    745,
+    868,
+    0.9,
+    "mat:ivory"
+   ],
+   "lamps": [
+    7
+   ]
+  },
+  {
+   "n": 44,
+   "kind": "Table lamp",
+   "room": "Dining",
+   "name": "Dining – Table lamp #44",
+   "front": null,
+   "bbox": [
+    -3.3267,
+    0.5546,
+    0.9021,
+    -3.0635,
+    0.8177,
+    1.4
+   ],
+   "args": [
+    745,
+    992,
+    0.9,
+    "mat:ivory"
+   ],
+   "lamps": [
+    8
+   ]
+  },
+  {
+   "n": 45,
+   "kind": "Urli",
+   "room": "Dining",
+   "name": "Dining – Urli #45",
+   "front": null,
+   "bbox": [
+    -3.3165,
+    1.1903,
+    0.9,
+    -3.0737,
+    1.4332,
+    1.0293
+   ],
+   "args": [
+    745,
+    930,
+    0.9,
+    12
+   ],
+   "lamps": []
+  },
+  {
+   "n": 46,
+   "kind": "Mandir",
+   "room": "Dining",
+   "name": "Dining – Mandir #46",
+   "front": null,
+   "bbox": [
+    -3.4284,
+    -0.3349,
+    0,
+    -2.7187,
+    0.3328,
+    1.9802
+   ],
+   "args": [
+    [
+     724,
+     1030,
+     788,
+     1090
+    ]
+   ],
+   "lamps": []
+  },
+  {
+   "n": 47,
+   "kind": "Jaali screen",
+   "room": "Dining",
+   "name": "Dining – Jaali screen #47",
+   "front": null,
+   "bbox": [
+    -2.6677,
+    -0.4425,
+    0,
+    -0.5782,
+    -0.3825,
+    2.28
+   ],
+   "args": [
+    [
+     800,
+     1098,
+     1000,
+     1102
+    ]
+   ],
+   "lamps": []
+  },
+  {
+   "n": 48,
+   "kind": "Plant",
+   "room": "Dining",
+   "name": "Dining – Plant #48",
+   "front": null,
+   "bbox": [
+    -0.6507,
+    -0.5872,
+    0,
+    -0.1335,
+    -0.1077,
+    1.2427
+   ],
+   "args": [
+    1020,
+    1094,
+    0.9,
+    "mat:terracotta"
+   ],
+   "lamps": []
+  },
+  {
+   "n": 49,
+   "kind": "Counter",
+   "room": "Kitchen",
+   "name": "Kitchen – Counter #49",
+   "front": null,
+   "bbox": [
+    -2.9517,
+    7.0327,
+    0,
+    0.1826,
+    7.6386,
+    0.9
+   ],
+   "args": [
+    [
+     770,
+     300,
+     1077,
+     360
+    ],
+    "mat:cabIndigo",
+    "mat:quartz"
+   ],
+   "lamps": []
+  },
+  {
+   "n": 50,
+   "kind": "Counter",
+   "room": "Kitchen",
+   "name": "Kitchen – Counter #50",
+   "front": null,
+   "bbox": [
+    0.1623,
+    4.6668,
+    0,
+    0.7919,
+    7.6386,
+    0.9
+   ],
+   "args": [
+    [
+     1077,
+     300,
+     1137,
+     600
+    ],
+    "mat:cabIndigo",
+    "mat:quartz"
+   ],
+   "lamps": []
+  },
+  {
+   "n": 51,
+   "kind": "Counter",
+   "room": "Kitchen",
+   "name": "Kitchen – Counter #51",
+   "front": null,
+   "bbox": [
+    -2.1402,
+    4.2583,
+    0,
+    -0.0913,
+    5.02,
+    0.9
+   ],
+   "args": [
+    [
+     850,
+     560,
+     1050,
+     640
+    ],
+    "mat:oakLight",
+    "mat:quartz"
+   ],
+   "lamps": []
+  },
+  {
+   "n": 52,
+   "kind": "Stool",
+   "room": "Kitchen",
+   "name": "Kitchen – Stool #52",
+   "front": "N",
+   "bbox": [
+    -1.8761,
+    3.8657,
+    0,
+    -1.5725,
+    4.1693,
+    0.71
+   ],
+   "args": [
+    890,
+    668,
+    "N"
+   ],
+   "lamps": []
+  },
+  {
+   "n": 53,
+   "kind": "Stool",
+   "room": "Kitchen",
+   "name": "Kitchen – Stool #53",
+   "front": "N",
+   "bbox": [
+    -1.2676,
+    3.8657,
+    0,
+    -0.964,
+    4.1693,
+    0.71
+   ],
+   "args": [
+    950,
+    668,
+    "N"
+   ],
+   "lamps": []
+  },
+  {
+   "n": 54,
+   "kind": "Stool",
+   "room": "Kitchen",
+   "name": "Kitchen – Stool #54",
+   "front": "N",
+   "bbox": [
+    -0.659,
+    3.8657,
+    0,
+    -0.3554,
+    4.1693,
+    0.71
+   ],
+   "args": [
+    1010,
+    668,
+    "N"
+   ],
+   "lamps": []
+  },
+  {
+   "n": 55,
+   "kind": "Pendant lamp",
+   "room": "Kitchen",
+   "name": "Kitchen – Pendant lamp #55",
+   "front": null,
+   "bbox": [
+    -1.7442,
+    4.505,
+    1.6598,
+    -1.4002,
+    4.8491,
+    2.9
+   ],
+   "args": [
+    905,
+    600,
+    1.7,
+    17,
+    "mat:cane",
+    4
+   ],
+   "lamps": [
+    9
+   ]
+  },
+  {
+   "n": 56,
+   "kind": "Pendant lamp",
+   "room": "Kitchen",
+   "name": "Kitchen – Pendant lamp #56",
+   "front": null,
+   "bbox": [
+    -0.8313,
+    4.505,
+    1.6598,
+    -0.4873,
+    4.8491,
+    2.9
+   ],
+   "args": [
+    995,
+    600,
+    1.7,
+    17,
+    "mat:cane",
+    4
+   ],
+   "lamps": [
+    10
+   ]
+  },
+  {
+   "n": 57,
+   "kind": "Pot plant",
+   "room": "Kitchen",
+   "name": "Kitchen – Pot plant #57",
+   "front": null,
+   "bbox": [
+    0.357,
+    4.9109,
+    0,
+    0.5559,
+    5.1097,
+    0.3794
+   ],
+   "args": [
+    1105,
+    560,
+    9,
+    "mat:terracotta",
+    "mat:leaf2"
+   ],
+   "lamps": []
+  },
+  {
+   "n": 58,
+   "kind": "Vase",
+   "room": "Kitchen",
+   "name": "Kitchen – Vase #58",
+   "front": null,
+   "bbox": [
+    -2.8391,
+    7.2553,
+    0.9,
+    -2.6176,
+    7.4678,
+    1.4103
+   ],
+   "args": [
+    790,
+    330,
+    0.9,
+    "mat:ivory",
+    "mat:leaf"
+   ],
+   "lamps": []
+  },
+  {
+   "n": 59,
+   "kind": "Counter",
+   "room": "Wet Kitchen",
+   "name": "Wet Kitchen – Counter #59",
+   "front": null,
+   "bbox": [
+    -6.2597,
+    4.7912,
+    0,
+    -3.799,
+    5.3876,
+    2.25
+   ],
+   "args": [
+    [
+     444,
+     522,
+     686,
+     582
+    ],
+    "mat:cab",
+    "mat:stone",
+    "S"
+   ],
+   "lamps": []
+  },
+  {
+   "n": 60,
+   "kind": "Counter",
+   "room": "Wet Kitchen",
+   "name": "Wet Kitchen – Counter #60",
+   "front": null,
+   "bbox": [
+    -5.7125,
+    6.7825,
+    0,
+    -3.799,
+    7.387,
+    2.25
+   ],
+   "args": [
+    [
+     500,
+     328,
+     686,
+     384
+    ],
+    "mat:cab",
+    "mat:stone",
+    "N"
+   ],
+   "lamps": []
+  },
+  {
+   "n": 61,
+   "kind": "Bed",
+   "room": "Maid's Room",
+   "name": "Maid's Room – Bed #61",
+   "front": "E",
+   "bbox": [
+    -7.7363,
+    8.0959,
+    0,
+    -5.7028,
+    9.1075,
+    1.15
+   ],
+   "args": [
+    [
+     300,
+     162,
+     500,
+     252
+    ],
+    "W",
+    "mat:printSage",
+    "mat:oakLight"
+   ],
+   "lamps": []
+  },
+  {
+   "n": 62,
+   "kind": "Table",
+   "room": "Maid's Room",
+   "name": "Maid's Room – Table #62",
+   "front": null,
+   "bbox": [
+    -7.7363,
+    7.5137,
+    0,
+    -6.9197,
+    7.9307,
+    0.72
+   ],
+   "args": [
+    [
+     300,
+     272,
+     380,
+     314
+    ],
+    0.72,
+    "mat:oakLight"
+   ],
+   "lamps": []
+  },
+  {
+   "n": 63,
+   "kind": "Rug",
+   "room": "Maid's Room",
+   "name": "Maid's Room – Rug #63",
+   "front": null,
+   "bbox": [
+    -6.8177,
+    7.53,
+    0.004,
+    -5.8982,
+    8.0752,
+    0.018
+   ],
+   "args": [
+    [
+     390,
+     258,
+     480,
+     312
+    ],
+    "mat:kantha"
+   ],
+   "lamps": []
+  },
+  {
+   "n": 64,
+   "kind": "WC",
+   "room": "Maid's Bathroom",
+   "name": "Maid's Bathroom – WC #64",
+   "front": "S",
+   "bbox": [
+    -4.6217,
+    8.4978,
+    0.02,
+    -4.1562,
+    9.2275,
+    0.82
+   ],
+   "args": [
+    628,
+    180,
+    "N"
+   ],
+   "lamps": []
+  },
+  {
+   "n": 65,
+   "kind": "Vanity",
+   "room": "Maid's Bathroom",
+   "name": "Maid's Bathroom – Vanity #65",
+   "front": "W",
+   "bbox": [
+    -4.279,
+    7.5218,
+    0.3,
+    -3.789,
+    8.1681,
+    1.95
+   ],
+   "args": [
+    [
+     640,
+     250,
+     688,
+     312
+    ],
+    "E",
+    "mat:cab"
+   ],
+   "lamps": []
+  },
+  {
+   "n": 66,
+   "kind": "Shower",
+   "room": "Maid's Bathroom",
+   "name": "Maid's Bathroom – Shower #66",
+   "front": null,
+   "bbox": [
+    -4.9968,
+    8.4159,
+    0,
+    -4.609,
+    9.0868,
+    2.1
+   ],
+   "args": [
+    [
+     569,
+     160,
+     605,
+     225
+    ],
+    [
+     "E"
+    ],
+    "N"
+   ],
+   "lamps": []
+  },
+  {
+   "n": 67,
+   "kind": "Vanity",
+   "room": "Bathroom 1",
+   "name": "Bathroom 1 – Vanity #67",
+   "front": "S",
+   "bbox": [
+    -6.9504,
+    4.1653,
+    0.3,
+    -5.9861,
+    4.677,
+    1.95
+   ],
+   "args": [
+    [
+     378,
+     600,
+     470,
+     650
+    ],
+    "N",
+    "mat:oakLight"
+   ],
+   "lamps": []
+  },
+  {
+   "n": 68,
+   "kind": "WC",
+   "room": "Bathroom 1",
+   "name": "Bathroom 1 – WC #68",
+   "front": "S",
+   "bbox": [
+    -7.5608,
+    3.9688,
+    0.02,
+    -7.0952,
+    4.6975,
+    0.82
+   ],
+   "args": [
+    340,
+    632,
+    "N"
+   ],
+   "lamps": []
+  },
+  {
+   "n": 69,
+   "kind": "Shower",
+   "room": "Bathroom 1",
+   "name": "Bathroom 1 – Shower #69",
+   "front": null,
+   "bbox": [
+    -6.3015,
+    3.1887,
+    0,
+    -5.4585,
+    4.1305,
+    2.1
+   ],
+   "args": [
+    [
+     440,
+     655,
+     525,
+     746
+    ],
+    [
+     "W"
+    ],
+    "E"
+   ],
+   "lamps": []
+  },
+  {
+   "n": 70,
+   "kind": "Wall sconce",
+   "room": "Bathroom 1",
+   "name": "Bathroom 1 – Wall sconce #70",
+   "front": null,
+   "bbox": [
+    -6.5309,
+    4.6066,
+    1.78,
+    -6.4104,
+    4.7271,
+    2.0103
+   ],
+   "args": [
+    424,
+    601,
+    1.9,
+    2
+   ],
+   "lamps": [
+    11
+   ]
+  },
+  {
+   "n": 71,
+   "kind": "WC",
+   "room": "Powder Room",
+   "name": "Powder Room – WC #71",
+   "front": "E",
+   "bbox": [
+    -5.329,
+    4.0358,
+    0.02,
+    -4.5952,
+    4.5013,
+    0.82
+   ],
+   "args": [
+    570,
+    640,
+    "W"
+   ],
+   "lamps": []
+  },
+  {
+   "n": 72,
+   "kind": "Vanity",
+   "room": "Powder Room",
+   "name": "Powder Room – Vanity #72",
+   "front": "S",
+   "bbox": [
+    -4.679,
+    4.2088,
+    0.3,
+    -3.859,
+    4.677,
+    1.95
+   ],
+   "args": [
+    [
+     600,
+     600,
+     680,
+     645
+    ],
+    "N",
+    "mat:teakDark"
+   ],
+   "lamps": []
+  },
+  {
+   "n": 73,
+   "kind": "Plant",
+   "room": "Powder Room",
+   "name": "Powder Room – Plant #73",
+   "front": null,
+   "bbox": [
+    -5.3179,
+    3.2122,
+    0,
+    -5.0035,
+    3.5049,
+    0.7594
+   ],
+   "args": [
+    552,
+    730,
+    0.55,
+    "mat:brass"
+   ],
+   "lamps": []
+  },
+  {
+   "n": 74,
+   "kind": "Wall sconce",
+   "room": "Powder Room",
+   "name": "Powder Room – Wall sconce #74",
+   "front": null,
+   "bbox": [
+    -4.6092,
+    4.6168,
+    1.63,
+    -4.4887,
+    4.7373,
+    1.8603
+   ],
+   "args": [
+    612,
+    600,
+    1.75,
+    1.5
+   ],
+   "lamps": [
+    12
+   ]
+  },
+  {
+   "n": 75,
+   "kind": "Wall sconce",
+   "room": "Powder Room",
+   "name": "Powder Room – Wall sconce #75",
+   "front": null,
+   "bbox": [
+    -4.0492,
+    4.6168,
+    1.63,
+    -3.9287,
+    4.7373,
+    1.8603
+   ],
+   "args": [
+    668,
+    600,
+    1.75,
+    1.5
+   ],
+   "lamps": [
+    13
+   ]
+  },
+  {
+   "n": 76,
+   "kind": "Rug",
+   "room": "Bedroom 1",
+   "name": "Bedroom 1 – Rug #76",
+   "front": null,
+   "bbox": [
+    -6.9708,
+    0.2523,
+    0.004,
+    -4.519,
+    1.8163,
+    0.018
+   ],
+   "args": [
+    [
+     375,
+     880,
+     615,
+     1035
+    ],
+    "mat:rugJaipur"
+   ],
+   "lamps": []
+  },
+  {
+   "n": 77,
+   "kind": "Bed",
+   "room": "Bedroom 1",
+   "name": "Bedroom 1 – Bed #77",
+   "front": "S",
+   "bbox": [
+    -6.7564,
+    0.9586,
+    0,
+    -4.729,
+    3.0473,
+    1.15
+   ],
+   "args": [
+    [
+     400,
+     758,
+     590,
+     965
+    ],
+    "N",
+    "mat:printSage",
+    "mat:oakLight",
+    {
+     "headM": "mat:cane",
+     "runner": "mat:clay",
+     "accent": "mat:ochre"
+    }
+   ],
+   "lamps": []
+  },
+  {
+   "n": 78,
+   "kind": "Nightstand",
+   "room": "Bedroom 1",
+   "name": "Bedroom 1 – Nightstand #78",
+   "front": null,
+   "bbox": [
+    -7.1749,
+    2.6235,
+    0.05,
+    -6.7462,
+    3.0473,
+    0.92
+   ],
+   "args": [
+    [
+     355,
+     758,
+     397,
+     800
+    ],
+    "mat:oakLight"
+   ],
+   "lamps": [
+    14
+   ]
+  },
+  {
+   "n": 79,
+   "kind": "Nightstand",
+   "room": "Bedroom 1",
+   "name": "Bedroom 1 – Nightstand #79",
+   "front": null,
+   "bbox": [
+    -4.739,
+    2.6235,
+    0.05,
+    -4.319,
+    3.0473,
+    0.92
+   ],
+   "args": [
+    [
+     593,
+     758,
+     635,
+     800
+    ],
+    "mat:oakLight"
+   ],
+   "lamps": [
+    15
+   ]
+  },
+  {
+   "n": 80,
+   "kind": "Wardrobe",
+   "room": "Bedroom 1",
+   "name": "Bedroom 1 – Wardrobe #80",
+   "front": "W",
+   "bbox": [
+    -4.339,
+    0.5651,
+    0,
+    -3.569,
+    2.6639,
+    2.5
+   ],
+   "args": [
+    [
+     637,
+     800,
+     693,
+     1000
+    ],
+    "W",
+    "mat:teak",
+    2.35,
+    true
+   ],
+   "lamps": []
+  },
+  {
+   "n": 81,
+   "kind": "Table",
+   "room": "Bedroom 1",
+   "name": "Bedroom 1 – Table #81",
+   "front": null,
+   "bbox": [
+    -7.7363,
+    -0.2623,
+    0,
+    -6.4094,
+    0.222,
+    0.74
+   ],
+   "args": [
+    [
+     300,
+     1038,
+     430,
+     1086
+    ],
+    0.74,
+    "mat:oakLight",
+    "mat:teakDark"
+   ],
+   "lamps": []
+  },
+  {
+   "n": 82,
+   "kind": "Chair",
+   "room": "Bedroom 1",
+   "name": "Bedroom 1 – Chair #82",
+   "front": "S",
+   "bbox": [
+    -7.2974,
+    0.222,
+    0,
+    -6.8483,
+    0.666,
+    0.95
+   ],
+   "args": [
+    365,
+    1016,
+    "N",
+    "mat:sage",
+    "mat:teakDark",
+    "mat:cane"
+   ],
+   "lamps": []
+  },
+  {
+   "n": 83,
+   "kind": "Table lamp",
+   "room": "Bedroom 1",
+   "name": "Bedroom 1 – Table lamp #83",
+   "front": null,
+   "bbox": [
+    -7.6637,
+    -0.1517,
+    0.7421,
+    -7.4006,
+    0.1114,
+    1.24
+   ],
+   "args": [
+    320,
+    1062,
+    0.74,
+    "mat:clay",
+    2.5
+   ],
+   "lamps": [
+    16
+   ]
+  },
+  {
+   "n": 84,
+   "kind": "Armchair",
+   "room": "Bedroom 1",
+   "name": "Bedroom 1 – Armchair #84",
+   "front": "S",
+   "bbox": [
+    -7.7057,
+    2.2502,
+    0,
+    -6.9504,
+    3.0069,
+    1.02
+   ],
+   "args": [
+    340,
+    800,
+    "N",
+    "mat:boucle",
+    "mat:clay"
+   ],
+   "lamps": []
+  },
+  {
+   "n": 85,
+   "kind": "Plant",
+   "room": "Bedroom 1",
+   "name": "Bedroom 1 – Plant #85",
+   "front": null,
+   "bbox": [
+    -4.8856,
+    -0.1891,
+    0,
+    -4.4283,
+    0.2294,
+    1.1046
+   ],
+   "args": [
+    600,
+    1058,
+    0.8,
+    "mat:terracotta"
+   ],
+   "lamps": []
+  },
+  {
+   "n": 86,
+   "kind": "Curtains",
+   "room": "Bedroom 1",
+   "name": "Bedroom 1 – Curtains #86",
+   "front": null,
+   "bbox": [
+    -7.8486,
+    0.4339,
+    0.04,
+    -7.7975,
+    2.6941,
+    2.58
+   ],
+   "args": [
+    "x",
+    289,
+    805,
+    1005,
+    "mat:linenSheer"
+   ],
+   "lamps": []
+  },
+  {
+   "n": 87,
+   "kind": "Wardrobe",
+   "room": "Passage & Linen",
+   "name": "Passage & Linen – Wardrobe #87",
+   "front": "E",
+   "bbox": [
+    -5.319,
+    -1.8925,
+    0,
+    -4.594,
+    -0.4025,
+    2.6
+   ],
+   "args": [
+    [
+     537,
+     1099,
+     605,
+     1248
+    ],
+    "E",
+    "mat:oakLight",
+    2.6
+   ],
+   "lamps": []
+  },
+  {
+   "n": 88,
+   "kind": "Rug",
+   "room": "Passage & Linen",
+   "name": "Passage & Linen – Rug #88",
+   "front": null,
+   "bbox": [
+    -4.469,
+    -1.6625,
+    0.004,
+    -3.5038,
+    -0.6625,
+    0.018
+   ],
+   "args": [
+    [
+     620,
+     1125,
+     710,
+     1225
+    ],
+    "mat:kantha"
+   ],
+   "lamps": []
+  },
+  {
+   "n": 89,
+   "kind": "Wall sconce",
+   "room": "Passage & Linen",
+   "name": "Passage & Linen – Wall sconce #89",
+   "front": null,
+   "bbox": [
+    -3.6075,
+    -0.4628,
+    1.68,
+    -3.487,
+    -0.3423,
+    1.9103
+   ],
+   "args": [
+    700,
+    1099,
+    1.8,
+    2
+   ],
+   "lamps": [
+    17
+   ]
+  },
+  {
+   "n": 90,
+   "kind": "Vanity",
+   "room": "Bathroom 2",
+   "name": "Bathroom 2 – Vanity #90",
+   "front": "S",
+   "bbox": [
+    -6.9504,
+    -0.9125,
+    0.3,
+    -5.9861,
+    -0.4025,
+    1.95
+   ],
+   "args": [
+    [
+     378,
+     1099,
+     470,
+     1149
+    ],
+    "N",
+    "mat:oakLight"
+   ],
+   "lamps": []
+  },
+  {
+   "n": 91,
+   "kind": "WC",
+   "room": "Bathroom 2",
+   "name": "Bathroom 2 – WC #91",
+   "front": "S",
+   "bbox": [
+    -7.5608,
+    -1.1018,
+    0.02,
+    -7.0952,
+    -0.3825,
+    0.82
+   ],
+   "args": [
+    340,
+    1131,
+    "N"
+   ],
+   "lamps": []
+  },
+  {
+   "n": 92,
+   "kind": "Shower",
+   "room": "Bathroom 2",
+   "name": "Bathroom 2 – Shower #92",
+   "front": null,
+   "bbox": [
+    -6.3015,
+    -1.8925,
+    0,
+    -5.4585,
+    -0.9625,
+    2.1
+   ],
+   "args": [
+    [
+     440,
+     1155,
+     525,
+     1248
+    ],
+    [
+     "W"
+    ],
+    "E"
+   ],
+   "lamps": []
+  },
+  {
+   "n": 93,
+   "kind": "Wall sconce",
+   "room": "Bathroom 2",
+   "name": "Bathroom 2 – Wall sconce #93",
+   "front": null,
+   "bbox": [
+    -6.5309,
+    -0.4728,
+    1.78,
+    -6.4104,
+    -0.3523,
+    2.0103
+   ],
+   "args": [
+    424,
+    1100,
+    1.9,
+    2
+   ],
+   "lamps": [
+    18
+   ]
+  },
+  {
+   "n": 94,
+   "kind": "Rug",
+   "room": "Bedroom 2",
+   "name": "Bedroom 2 – Rug #94",
+   "front": null,
+   "bbox": [
+    -6.9708,
+    -4.0508,
+    0.004,
+    -4.519,
+    -2.4363,
+    0.018
+   ],
+   "args": [
+    [
+     375,
+     1300,
+     615,
+     1460
+    ],
+    "mat:rugKilim2"
+   ],
+   "lamps": []
+  },
+  {
+   "n": 95,
+   "kind": "Bed",
+   "room": "Bedroom 2",
+   "name": "Bedroom 2 – Bed #95",
+   "front": "N",
+   "bbox": [
+    -6.7564,
+    -5.3222,
+    0,
+    -4.729,
+    -3.2436,
+    1.15
+   ],
+   "args": [
+    [
+     400,
+     1380,
+     590,
+     1586
+    ],
+    "S",
+    "mat:printIndigo",
+    "mat:teak",
+    {
+     "accent": "mat:ochre",
+     "runner": "mat:ivory"
+    }
+   ],
+   "lamps": []
+  },
+  {
+   "n": 96,
+   "kind": "Nightstand",
+   "room": "Bedroom 2",
+   "name": "Bedroom 2 – Nightstand #96",
+   "front": null,
+   "bbox": [
+    -7.1749,
+    -5.3222,
+    0.05,
+    -6.7462,
+    -4.8984,
+    0.92
+   ],
+   "args": [
+    [
+     355,
+     1544,
+     397,
+     1586
+    ],
+    "mat:teak"
+   ],
+   "lamps": [
+    19
+   ]
+  },
+  {
+   "n": 97,
+   "kind": "Nightstand",
+   "room": "Bedroom 2",
+   "name": "Bedroom 2 – Nightstand #97",
+   "front": null,
+   "bbox": [
+    -4.739,
+    -5.3222,
+    0.05,
+    -4.319,
+    -4.8984,
+    0.92
+   ],
+   "args": [
+    [
+     593,
+     1544,
+     635,
+     1586
+    ],
+    "mat:teak"
+   ],
+   "lamps": [
+    20
+   ]
+  },
+  {
+   "n": 98,
+   "kind": "Wardrobe",
+   "room": "Bedroom 2",
+   "name": "Bedroom 2 – Wardrobe #98",
+   "front": "W",
+   "bbox": [
+    -4.339,
+    -5.1002,
+    0,
+    -3.569,
+    -2.85,
+    2.5
+   ],
+   "args": [
+    [
+     637,
+     1345,
+     693,
+     1560
+    ],
+    "W",
+    "mat:teak",
+    2.35,
+    true
+   ],
+   "lamps": []
+  },
+  {
+   "n": 99,
+   "kind": "Table",
+   "room": "Bedroom 2",
+   "name": "Bedroom 2 – Table #99",
+   "front": null,
+   "bbox": [
+    -6.7156,
+    -2.5372,
+    0,
+    -5.289,
+    -2.0327,
+    0.74
+   ],
+   "args": [
+    [
+     400,
+     1260,
+     540,
+     1310
+    ],
+    0.74,
+    "mat:oakLight",
+    "mat:teakDark"
+   ],
+   "lamps": []
+  },
+  {
+   "n": 100,
+   "kind": "Chair",
+   "room": "Bedroom 2",
+   "name": "Bedroom 2 – Chair #100",
+   "front": "N",
+   "bbox": [
+    -6.2108,
+    -2.9812,
+    0,
+    -5.7809,
+    -2.5372,
+    0.95
+   ],
+   "args": [
+    470,
+    1332,
+    "S",
+    "mat:clay",
+    "mat:teakDark",
+    "mat:cane"
+   ],
+   "lamps": []
+  },
+  {
+   "n": 101,
+   "kind": "Table lamp",
+   "room": "Bedroom 2",
+   "name": "Bedroom 2 – Table lamp #101",
+   "front": null,
+   "bbox": [
+    -6.643,
+    -2.4064,
+    0.7421,
+    -6.3799,
+    -2.1433,
+    1.24
+   ],
+   "args": [
+    420,
+    1284,
+    0.74,
+    "mat:brass",
+    2.5
+   ],
+   "lamps": [
+    21
+   ]
+  },
+  {
+   "n": 102,
+   "kind": "Pouf",
+   "room": "Bedroom 2",
+   "name": "Bedroom 2 – Pouf #102",
+   "front": null,
+   "bbox": [
+    -7.5304,
+    -2.8405,
+    0,
+    -7.1256,
+    -2.4357,
+    0.39
+   ],
+   "args": [
+    340,
+    1320,
+    20,
+    "mat:ochre"
+   ],
+   "lamps": []
+  },
+  {
+   "n": 103,
+   "kind": "Curtains",
+   "room": "Bedroom 2",
+   "name": "Bedroom 2 – Curtains #103",
+   "front": null,
+   "bbox": [
+    -7.8486,
+    -5.1305,
+    0.04,
+    -7.7975,
+    -2.8702,
+    2.58
+   ],
+   "args": [
+    "x",
+    289,
+    1355,
+    1555,
+    "mat:linenSheer"
+   ],
+   "lamps": []
+  },
+  {
+   "n": 104,
+   "kind": "Vanity",
+   "room": "Master Bathroom",
+   "name": "Master Bathroom – Vanity #104",
+   "front": "E",
+   "bbox": [
+    -7.8486,
+    -7.0725,
+    0.3,
+    -7.3178,
+    -5.5725,
+    1.95
+   ],
+   "args": [
+    [
+     289,
+     1612,
+     340,
+     1760
+    ],
+    "W",
+    "mat:teakDark"
+   ],
+   "lamps": []
+  },
+  {
+   "n": 105,
+   "kind": "Wall sconce",
+   "room": "Master Bathroom",
+   "name": "Master Bathroom – Wall sconce #105",
+   "front": null,
+   "bbox": [
+    -7.8986,
+    -5.9228,
+    1.83,
+    -7.7781,
+    -5.8023,
+    2.0603
+   ],
+   "args": [
+    290,
+    1640,
+    1.95,
+    2
+   ],
+   "lamps": [
+    22
+   ]
+  },
+  {
+   "n": 106,
+   "kind": "Wall sconce",
+   "room": "Master Bathroom",
+   "name": "Master Bathroom – Wall sconce #106",
+   "front": null,
+   "bbox": [
+    -7.8986,
+    -6.8428,
+    1.83,
+    -7.7781,
+    -6.7223,
+    2.0603
+   ],
+   "args": [
+    290,
+    1732,
+    1.95,
+    2
+   ],
+   "lamps": [
+    23
+   ]
+  },
+  {
+   "n": 107,
+   "kind": "WC",
+   "room": "Master Bathroom",
+   "name": "Master Bathroom – WC #107",
+   "front": "S",
+   "bbox": [
+    -6.7442,
+    -6.1818,
+    0.02,
+    -6.2787,
+    -5.4625,
+    0.82
+   ],
+   "args": [
+    420,
+    1634,
+    "N"
+   ],
+   "lamps": []
+  },
+  {
+   "n": 108,
+   "kind": "Shower",
+   "room": "Master Bathroom",
+   "name": "Master Bathroom – Shower #108",
+   "front": null,
+   "bbox": [
+    -6.0056,
+    -6.3625,
+    0,
+    -5.039,
+    -5.4825,
+    2.1
+   ],
+   "args": [
+    [
+     470,
+     1602,
+     565,
+     1690
+    ],
+    [
+     "W"
+    ],
+    "N"
+   ],
+   "lamps": []
+  },
+  {
+   "n": 109,
+   "kind": "Plant",
+   "room": "Master Bathroom",
+   "name": "Master Bathroom – Plant #109",
+   "front": null,
+   "bbox": [
+    -7.2876,
+    -7.7192,
+    0,
+    -6.9419,
+    -7.4059,
+    0.8285
+   ],
+   "args": [
+    360,
+    1810,
+    0.6,
+    "mat:brass"
+   ],
+   "lamps": []
+  },
+  {
+   "n": 110,
+   "kind": "Rug",
+   "room": "Master Bedroom",
+   "name": "Master Bedroom – Rug #110",
+   "front": null,
+   "bbox": [
+    -3.769,
+    -8.4625,
+    0.004,
+    -0.8622,
+    -6.6625,
+    0.018
+   ],
+   "args": [
+    [
+     690,
+     1720,
+     975,
+     1900
+    ],
+    "mat:rugJaipur"
+   ],
+   "lamps": []
+  },
+  {
+   "n": 111,
+   "kind": "Bed",
+   "room": "Master Bedroom",
+   "name": "Master Bedroom – Bed #111",
+   "front": "S",
+   "bbox": [
+    -3.3878,
+    -7.6125,
+    0,
+    -1.278,
+    -5.4875,
+    1.15
+   ],
+   "args": [
+    [
+     730,
+     1602.5,
+     930,
+     1815
+    ],
+    "N",
+    "mat:ivory",
+    "mat:teakDark",
+    {
+     "headM": "mat:clay",
+     "runner": "mat:printClay",
+     "accent": "mat:velvetTeal"
+    }
+   ],
+   "lamps": []
+  },
+  {
+   "n": 112,
+   "kind": "Nightstand",
+   "room": "Master Bedroom",
+   "name": "Master Bedroom – Nightstand #112",
+   "front": null,
+   "bbox": [
+    -3.819,
+    -5.9225,
+    0.05,
+    -3.3777,
+    -5.5025,
+    0.92
+   ],
+   "args": [
+    [
+     685,
+     1604,
+     727,
+     1646
+    ]
+   ],
+   "lamps": [
+    24
+   ]
+  },
+  {
+   "n": 113,
+   "kind": "Nightstand",
+   "room": "Master Bedroom",
+   "name": "Master Bedroom – Nightstand #113",
+   "front": null,
+   "bbox": [
+    -1.2882,
+    -5.9225,
+    0.05,
+    -0.8622,
+    -5.5025,
+    0.92
+   ],
+   "args": [
+    [
+     933,
+     1604,
+     975,
+     1646
+    ]
+   ],
+   "lamps": [
+    25
+   ]
+  },
+  {
+   "n": 114,
+   "kind": "Bench",
+   "room": "Master Bedroom",
+   "name": "Master Bedroom – Bench #114",
+   "front": null,
+   "bbox": [
+    -3.0937,
+    -8.0425,
+    0,
+    -1.5722,
+    -7.6825,
+    0.52
+   ],
+   "args": [
+    [
+     755,
+     1822,
+     905,
+     1858
+    ],
+    "mat:teakDark",
+    "mat:printIndigo"
+   ],
+   "lamps": []
+  },
+  {
+   "n": 115,
+   "kind": "Wardrobe",
+   "room": "Master Bedroom",
+   "name": "Master Bedroom – Wardrobe #115",
+   "front": "E",
+   "bbox": [
+    -4.819,
+    -9.1025,
+    0,
+    -4.179,
+    -6.4725,
+    2.5
+   ],
+   "args": [
+    [
+     587,
+     1705,
+     645,
+     1960
+    ],
+    "E",
+    "mat:teakDark",
+    2.35,
+    true
+   ],
+   "lamps": []
+  },
+  {
+   "n": 116,
+   "kind": "Armchair",
+   "room": "Master Bedroom",
+   "name": "Master Bedroom – Armchair #116",
+   "front": "E",
+   "bbox": [
+    -3.999,
+    -8.9525,
+    0,
+    -3.2255,
+    -8.2125,
+    1.02
+   ],
+   "args": [
+    705,
+    1912,
+    "W",
+    "mat:boucle",
+    "mat:ochre"
+   ],
+   "lamps": []
+  },
+  {
+   "n": 117,
+   "kind": "Floor lamp",
+   "room": "Master Bedroom",
+   "name": "Master Bedroom – Floor lamp #117",
+   "front": null,
+   "bbox": [
+    -3.1541,
+    -9.1148,
+    0,
+    -2.7695,
+    -8.7303,
+    1.78
+   ],
+   "args": [
+    768,
+    1946,
+    4
+   ],
+   "lamps": [
+    26
+   ]
+  },
+  {
+   "n": 118,
+   "kind": "Round table",
+   "room": "Master Bedroom",
+   "name": "Master Bedroom – Round table #118",
+   "front": null,
+   "bbox": [
+    -3.073,
+    -8.5143,
+    0,
+    -2.7694,
+    -8.2107,
+    0.5
+   ],
+   "args": [
+    772,
+    1890,
+    15,
+    0.5,
+    "mat:brass"
+   ],
+   "lamps": []
+  },
+  {
+   "n": 119,
+   "kind": "Console",
+   "room": "Master Bedroom",
+   "name": "Master Bedroom – Console #119",
+   "front": "W",
+   "bbox": [
+    0.5782,
+    -6.9225,
+    0,
+    1.0202,
+    -6.3525,
+    0.8
+   ],
+   "args": [
+    [
+     1118,
+     1690,
+     1158,
+     1745
+    ],
+    "mat:teakDark",
+    0.8,
+    "mat:teakDark",
+    "W"
+   ],
+   "lamps": []
+  },
+  {
+   "n": 120,
+   "kind": "Mirror",
+   "room": "Master Bedroom",
+   "name": "Master Bedroom – Mirror #120",
+   "front": "W",
+   "bbox": [
+    1.0116,
+    -6.9193,
+    1.1632,
+    1.0396,
+    -6.3457,
+    1.7368
+   ],
+   "args": [
+    1159.5,
+    1717,
+    "E",
+    26,
+    1.45
+   ],
+   "lamps": []
+  },
+  {
+   "n": 121,
+   "kind": "Vase",
+   "room": "Master Bedroom",
+   "name": "Master Bedroom – Vase #121",
+   "front": null,
+   "bbox": [
+    0.6915,
+    -6.613,
+    0.8,
+    0.9165,
+    -6.4022,
+    1.3103
+   ],
+   "args": [
+    1138,
+    1705,
+    0.8,
+    "mat:ivory",
+    "mat:magenta"
+   ],
+   "lamps": []
+  },
+  {
+   "n": 122,
+   "kind": "Plant",
+   "room": "Master Bedroom",
+   "name": "Master Bedroom – Plant #122",
+   "front": null,
+   "bbox": [
+    0.4923,
+    -9.2714,
+    0,
+    0.9539,
+    -8.8536,
+    1.1046
+   ],
+   "args": [
+    1130,
+    1960,
+    0.8,
+    "mat:brass"
+   ],
+   "lamps": []
+  },
+  {
+   "n": 123,
+   "kind": "Curtains",
+   "room": "Master Bedroom",
+   "name": "Master Bedroom – Curtains #123",
+   "front": null,
+   "bbox": [
+    0.9549,
+    -9.0825,
+    0.04,
+    1.0093,
+    -6.8425,
+    2.58
+   ],
+   "args": [
+    "x",
+    1153,
+    1750,
+    1950,
+    "mat:linenSheer"
+   ],
+   "lamps": []
+  },
+  {
+   "n": 124,
+   "kind": "Rug",
+   "room": "Family Lounge",
+   "name": "Family Lounge – Rug #124",
+   "front": null,
+   "bbox": [
+    -2.8908,
+    -4.9387,
+    0.004,
+    -0.1014,
+    -3.3949,
+    0.018
+   ],
+   "args": [
+    [
+     775,
+     1395,
+     1050,
+     1548
+    ],
+    "mat:rugKilim"
+   ],
+   "lamps": []
+  },
+  {
+   "n": 125,
+   "kind": "TV unit",
+   "room": "Family Lounge",
+   "name": "Family Lounge – TV unit #125",
+   "front": "N",
+   "bbox": [
+    -3.043,
+    -5.3423,
+    0.1,
+    -0.2029,
+    -4.9387,
+    1.78
+   ],
+   "args": [
+    [
+     760,
+     1550,
+     1040,
+     1588
+    ],
+    "S",
+    "mat:teak"
+   ],
+   "lamps": []
+  },
+  {
+   "n": 126,
+   "kind": "Sofa",
+   "room": "Family Lounge",
+   "name": "Family Lounge – Sofa #126",
+   "front": "S",
+   "bbox": [
+    -2.7387,
+    -3.3949,
+    0,
+    -0.2029,
+    -2.4363,
+    0.84
+   ],
+   "args": [
+    [
+     790,
+     1300,
+     1040,
+     1395
+    ],
+    "N",
+    "mat:velvetTeal",
+    [
+     "mat:ochre",
+     "mat:ivory",
+     "mat:clay"
+    ]
+   ],
+   "lamps": []
+  },
+  {
+   "n": 127,
+   "kind": "Console",
+   "room": "Family Lounge",
+   "name": "Family Lounge – Console #127",
+   "front": "N",
+   "bbox": [
+    -2.6474,
+    -2.4161,
+    0,
+    -0.2942,
+    -2.1235,
+    0.78
+   ],
+   "args": [
+    [
+     800,
+     1270,
+     1030,
+     1297
+    ],
+    "mat:teak",
+    0.78,
+    "mat:teak",
+    "N"
+   ],
+   "lamps": []
+  },
+  {
+   "n": 128,
+   "kind": "Table lamp",
+   "room": "Family Lounge",
+   "name": "Family Lounge – Table lamp #128",
+   "front": null,
+   "bbox": [
+    -2.5456,
+    -2.3963,
+    0.7821,
+    -2.2825,
+    -2.1332,
+    1.28
+   ],
+   "args": [
+    822,
+    1283,
+    0.78,
+    "mat:ivory"
+   ],
+   "lamps": [
+    27
+   ]
+  },
+  {
+   "n": 129,
+   "kind": "Vase",
+   "room": "Family Lounge",
+   "name": "Family Lounge – Vase #129",
+   "front": null,
+   "bbox": [
+    -0.6583,
+    -2.3652,
+    0.78,
+    -0.4369,
+    -2.1541,
+    1.2903
+   ],
+   "args": [
+    1005,
+    1283,
+    0.78,
+    "mat:clay",
+    "mat:marigold"
+   ],
+   "lamps": []
+  },
+  {
+   "n": 130,
+   "kind": "Books",
+   "room": "Family Lounge",
+   "name": "Family Lounge – Books #130",
+   "front": null,
+   "bbox": [
+    -1.8258,
+    -2.3606,
+    0.78,
+    -1.3186,
+    -2.1689,
+    0.88
+   ],
+   "args": [
+    905,
+    1283,
+    0.78
+   ],
+   "lamps": []
+  },
+  {
+   "n": 131,
+   "kind": "Table",
+   "room": "Family Lounge",
+   "name": "Family Lounge – Table #131",
+   "front": null,
+   "bbox": [
+    -1.9779,
+    -4.4544,
+    0,
+    -0.9129,
+    -3.849,
+    0.36
+   ],
+   "args": [
+    [
+     865,
+     1440,
+     970,
+     1500
+    ],
+    0.36,
+    "mat:teak",
+    "mat:teakDark",
+    0.06
+   ],
+   "lamps": []
+  },
+  {
+   "n": 132,
+   "kind": "Urli",
+   "room": "Family Lounge",
+   "name": "Family Lounge – Urli #132",
+   "front": null,
+   "bbox": [
+    -1.5922,
+    -4.2934,
+    0.36,
+    -1.3088,
+    -4.01,
+    0.4893
+   ],
+   "args": [
+    917,
+    1470,
+    0.36,
+    14
+   ],
+   "lamps": []
+  },
+  {
+   "n": 133,
+   "kind": "Armchair",
+   "room": "Family Lounge",
+   "name": "Family Lounge – Armchair #133",
+   "front": "E",
+   "bbox": [
+    -3.3473,
+    -4.525,
+    0,
+    -2.5865,
+    -3.7783,
+    1.02
+   ],
+   "args": [
+    768,
+    1470,
+    "W",
+    "mat:blush",
+    "mat:ochre"
+   ],
+   "lamps": []
+  },
+  {
+   "n": 134,
+   "kind": "Pouf",
+   "room": "Family Lounge",
+   "name": "Family Lounge – Pouf #134",
+   "front": null,
+   "bbox": [
+    -0.598,
+    -4.3642,
+    0,
+    -0.1729,
+    -3.9392,
+    0.39
+   ],
+   "args": [
+    1022,
+    1470,
+    21,
+    "mat:ochre"
+   ],
+   "lamps": []
+  },
+  {
+   "n": 135,
+   "kind": "Floor lamp",
+   "room": "Family Lounge",
+   "name": "Family Lounge – Floor lamp #135",
+   "front": null,
+   "bbox": [
+    -0.314,
+    -2.4268,
+    0,
+    0.0706,
+    -2.0422,
+    1.78
+   ],
+   "args": [
+    1048,
+    1280
+   ],
+   "lamps": [
+    28
+   ]
+  },
+  {
+   "n": 136,
+   "kind": "Plant",
+   "room": "Family Lounge",
+   "name": "Family Lounge – Plant #136",
+   "front": null,
+   "bbox": [
+    -3.5249,
+    -2.6231,
+    0,
+    -2.8928,
+    -2.0478,
+    1.5189
+   ],
+   "args": [
+    742,
+    1290,
+    1.1,
+    "mat:brass"
+   ],
+   "lamps": []
+  },
+  {
+   "n": 137,
+   "kind": "Plant",
+   "room": "Family Lounge",
+   "name": "Family Lounge – Plant #137",
+   "front": null,
+   "bbox": [
+    -3.4838,
+    -5.3901,
+    0,
+    -3.0241,
+    -4.9717,
+    1.1046
+   ],
+   "args": [
+    738,
+    1572,
+    0.8,
+    "mat:terracotta"
+   ],
+   "lamps": []
+  },
+  {
+   "n": 138,
+   "kind": "Curtains",
+   "room": "Family Lounge",
+   "name": "Family Lounge – Curtains #138",
+   "front": null,
+   "bbox": [
+    0.9549,
+    -5.3825,
+    0.04,
+    1.0093,
+    -0.6925,
+    2.58
+   ],
+   "args": [
+    "x",
+    1153,
+    1140,
+    1580,
+    "mat:linenSheer"
+   ],
+   "lamps": []
+  },
+  {
+   "n": 139,
+   "kind": "Rug",
+   "room": "Bedroom 3",
+   "name": "Bedroom 3 – Rug #139",
+   "front": null,
+   "bbox": [
+    7.4445,
+    0.3027,
+    0.004,
+    8.9492,
+    2.3208,
+    0.018
+   ],
+   "args": [
+    [
+     1790,
+     830,
+     1940,
+     1030
+    ],
+    "mat:rugIndigo"
+   ],
+   "lamps": []
+  },
+  {
+   "n": 140,
+   "kind": "Bed",
+   "room": "Bedroom 3",
+   "name": "Bedroom 3 – Bed #140",
+   "front": "E",
+   "bbox": [
+    6.2585,
+    0.4642,
+    0,
+    8.3974,
+    2.1593,
+    1.15
+   ],
+   "args": [
+    [
+     1674.5,
+     850,
+     1885,
+     1010
+    ],
+    "W",
+    "mat:printIvory",
+    "mat:teak",
+    {
+     "headM": "mat:cane",
+     "runner": "mat:velvetTeal",
+     "accent": "mat:ochre"
+    }
+   ],
+   "lamps": []
+  },
+  {
+   "n": 141,
+   "kind": "Nightstand",
+   "room": "Bedroom 3",
+   "name": "Bedroom 3 – Nightstand #141",
+   "front": null,
+   "bbox": [
+    6.266,
+    2.1492,
+    0.05,
+    6.7122,
+    2.573,
+    0.92
+   ],
+   "args": [
+    [
+     1675,
+     805,
+     1717,
+     847
+    ],
+    "mat:teak"
+   ],
+   "lamps": [
+    29
+   ]
+  },
+  {
+   "n": 142,
+   "kind": "Nightstand",
+   "room": "Bedroom 3",
+   "name": "Bedroom 3 – Nightstand #142",
+   "front": null,
+   "bbox": [
+    6.266,
+    0.0505,
+    0.05,
+    6.7122,
+    0.4742,
+    0.92
+   ],
+   "args": [
+    [
+     1675,
+     1013,
+     1717,
+     1055
+    ],
+    "mat:teak"
+   ],
+   "lamps": [
+    30
+   ]
+  },
+  {
+   "n": 143,
+   "kind": "Wardrobe",
+   "room": "Bedroom 3",
+   "name": "Bedroom 3 – Wardrobe #143",
+   "front": "W",
+   "bbox": [
+    8.9291,
+    1.5741,
+    0,
+    9.551,
+    3.8262,
+    2.5
+   ],
+   "args": [
+    [
+     1942,
+     690,
+     1998,
+     900
+    ],
+    "W",
+    "mat:teak",
+    2.35,
+    true
+   ],
+   "lamps": []
+  },
+  {
+   "n": 144,
+   "kind": "Table",
+   "room": "Bedroom 3",
+   "name": "Bedroom 3 – Table #144",
+   "front": null,
+   "bbox": [
+    6.7423,
+    3.465,
+    0,
+    8.1467,
+    3.9962,
+    0.74
+   ],
+   "args": [
+    [
+     1720,
+     670,
+     1860,
+     720
+    ],
+    0.74,
+    "mat:oakLight",
+    "mat:teakDark"
+   ],
+   "lamps": []
+  },
+  {
+   "n": 145,
+   "kind": "Chair",
+   "room": "Bedroom 3",
+   "name": "Bedroom 3 – Chair #145",
+   "front": "N",
+   "bbox": [
+    7.2238,
+    2.9867,
+    0,
+    7.6652,
+    3.465,
+    0.95
+   ],
+   "args": [
+    1790,
+    742,
+    "S",
+    "mat:sage",
+    "mat:teakDark",
+    "mat:cane"
+   ],
+   "lamps": []
+  },
+  {
+   "n": 146,
+   "kind": "Table lamp",
+   "room": "Bedroom 3",
+   "name": "Bedroom 3 – Table lamp #146",
+   "front": null,
+   "bbox": [
+    6.8113,
+    3.6097,
+    0.7421,
+    7.0745,
+    3.8728,
+    1.24
+   ],
+   "args": [
+    1740,
+    694,
+    0.74,
+    "mat:brass",
+    2.5
+   ],
+   "lamps": [
+    31
+   ]
+  },
+  {
+   "n": 147,
+   "kind": "Plant",
+   "room": "Bedroom 3",
+   "name": "Bedroom 3 – Plant #147",
+   "front": null,
+   "bbox": [
+    9.0533,
+    -0.2294,
+    0,
+    9.5111,
+    0.189,
+    1.1046
+   ],
+   "args": [
+    1972,
+    1062,
+    0.8,
+    "mat:terracotta"
+   ],
+   "lamps": []
+  },
+  {
+   "n": 148,
+   "kind": "Curtains",
+   "room": "Bedroom 3",
+   "name": "Bedroom 3 – Curtains #148",
+   "front": null,
+   "bbox": [
+    7.4746,
+    -0.3159,
+    0.04,
+    9.6147,
+    -0.2623,
+    2.58
+   ],
+   "args": [
+    "y",
+    1086,
+    1805,
+    1995,
+    "mat:linenSheer"
+   ],
+   "lamps": []
+  },
+  {
+   "n": 149,
+   "kind": "Vanity",
+   "room": "Bathroom 3",
+   "name": "Bathroom 3 – Vanity #149",
+   "front": "E",
+   "bbox": [
+    4.6114,
+    1.7053,
+    0.3,
+    5.1112,
+    2.6336,
+    1.95
+   ],
+   "args": [
+    [
+     1514,
+     800,
+     1562,
+     890
+    ],
+    "W",
+    "mat:oakLight"
+   ],
+   "lamps": []
+  },
+  {
+   "n": 150,
+   "kind": "WC",
+   "room": "Bathroom 3",
+   "name": "Bathroom 3 – WC #150",
+   "front": "E",
+   "bbox": [
+    4.591,
+    0.9276,
+    0.02,
+    5.3191,
+    1.3932,
+    0.82
+   ],
+   "args": [
+    1546,
+    945,
+    "W"
+   ],
+   "lamps": []
+  },
+  {
+   "n": 151,
+   "kind": "Shower",
+   "room": "Bathroom 3",
+   "name": "Bathroom 3 – Shower #151",
+   "front": null,
+   "bbox": [
+    4.6114,
+    -0.4725,
+    0,
+    6.1006,
+    0.5651,
+    2.1
+   ],
+   "args": [
+    [
+     1514,
+     1005,
+     1660,
+     1106
+    ],
+    [
+     "N"
+    ],
+    "S"
+   ],
+   "lamps": []
+  },
+  {
+   "n": 152,
+   "kind": "Wall sconce",
+   "room": "Bathroom 3",
+   "name": "Bathroom 3 – Wall sconce #152",
+   "front": null,
+   "bbox": [
+    4.5614,
+    2.1092,
+    1.83,
+    4.6819,
+    2.2297,
+    2.0603
+   ],
+   "args": [
+    1515,
+    845,
+    1.95,
+    2
+   ],
+   "lamps": [
+    32
+   ]
+  },
+  {
+   "n": 153,
+   "kind": "Rug",
+   "room": "Deck & Terrace Garden",
+   "name": "Deck & Terrace Garden – Rug #153",
+   "front": null,
+   "bbox": [
+    4.1977,
+    -3.849,
+    0.004,
+    6.151,
+    -1.7625,
+    0.018
+   ],
+   "args": [
+    [
+     1470,
+     1235,
+     1665,
+     1440
+    ],
+    "mat:rugDhurrie"
+   ],
+   "lamps": []
+  },
+  {
+   "n": 154,
+   "kind": "Jhoola swing",
+   "room": "Deck & Terrace Garden",
+   "name": "Deck & Terrace Garden – Jhoola swing #154",
+   "front": "S",
+   "bbox": [
+    4.3932,
+    -1.5625,
+    0.4,
+    5.9986,
+    -0.9125,
+    2.9
+   ],
+   "args": [
+    [
+     1490,
+     1150,
+     1650,
+     1215
+    ],
+    "N"
+   ],
+   "lamps": []
+  },
+  {
+   "n": 155,
+   "kind": "Armchair",
+   "room": "Deck & Terrace Garden",
+   "name": "Deck & Terrace Garden – Armchair #155",
+   "front": "W",
+   "bbox": [
+    5.3968,
+    -2.8097,
+    0,
+    6.161,
+    -2.063,
+    1.02
+   ],
+   "args": [
+    1628,
+    1300,
+    "E",
+    "mat:boucle",
+    "mat:clay"
+   ],
+   "lamps": []
+  },
+  {
+   "n": 156,
+   "kind": "Armchair",
+   "room": "Deck & Terrace Garden",
+   "name": "Deck & Terrace Garden – Armchair #156",
+   "front": "W",
+   "bbox": [
+    5.3968,
+    -3.7683,
+    0,
+    6.161,
+    -3.0216,
+    1.02
+   ],
+   "args": [
+    1628,
+    1395,
+    "E",
+    "mat:boucle",
+    "mat:sage"
+   ],
+   "lamps": []
+  },
+  {
+   "n": 157,
+   "kind": "Round table",
+   "room": "Deck & Terrace Garden",
+   "name": "Deck & Terrace Garden – Round table #157",
+   "front": null,
+   "bbox": [
+    4.5123,
+    -3.2547,
+    0,
+    5.2409,
+    -2.5261,
+    0.4
+   ],
+   "args": [
+    1540,
+    1345,
+    36,
+    0.4,
+    "mat:teak",
+    "mat:teakDark"
+   ],
+   "lamps": []
+  },
+  {
+   "n": 158,
+   "kind": "Urli",
+   "room": "Deck & Terrace Garden",
+   "name": "Deck & Terrace Garden – Urli #158",
+   "front": null,
+   "bbox": [
+    4.7349,
+    -3.0321,
+    0.4,
+    5.0183,
+    -2.7487,
+    0.5293
+   ],
+   "args": [
+    1540,
+    1345,
+    0.4,
+    14
+   ],
+   "lamps": []
+  },
+  {
+   "n": 159,
+   "kind": "Pouf",
+   "room": "Deck & Terrace Garden",
+   "name": "Deck & Terrace Garden – Pouf #159",
+   "front": null,
+   "bbox": [
+    4.1706,
+    -3.8698,
+    0,
+    4.6159,
+    -3.4245,
+    0.39
+   ],
+   "args": [
+    1490,
+    1420,
+    22,
+    "mat:ochre"
+   ],
+   "lamps": []
+  },
+  {
+   "n": 160,
+   "kind": "Plant",
+   "room": "Deck & Terrace Garden",
+   "name": "Deck & Terrace Garden – Plant #160",
+   "front": null,
+   "bbox": [
+    1.1931,
+    -1.3259,
+    0,
+    1.8905,
+    -0.6992,
+    1.6569
+   ],
+   "args": [
+    1210,
+    1160,
+    1.2,
+    "mat:terracotta"
+   ],
+   "lamps": []
+  },
+  {
+   "n": 161,
+   "kind": "Plant",
+   "room": "Deck & Terrace Garden",
+   "name": "Deck & Terrace Garden – Plant #161",
+   "front": null,
+   "bbox": [
+    1.2453,
+    -4.3142,
+    0,
+    1.9427,
+    -3.6865,
+    1.6569
+   ],
+   "args": [
+    1215,
+    1455,
+    1.2,
+    "mat:terracotta"
+   ],
+   "lamps": []
+  },
+  {
+   "n": 162,
+   "kind": "Lantern",
+   "room": "Deck & Terrace Garden",
+   "name": "Deck & Terrace Garden – Lantern #162",
+   "front": null,
+   "bbox": [
+    4.1167,
+    -4.1519,
+    0,
+    4.2787,
+    -3.99,
+    0.48
+   ],
+   "args": [
+    1470,
+    1462
+   ],
+   "lamps": []
+  },
+  {
+   "n": 163,
+   "kind": "Lantern",
+   "room": "Deck & Terrace Garden",
+   "name": "Deck & Terrace Garden – Lantern #163",
+   "front": null,
+   "bbox": [
+    4.3612,
+    -4.2326,
+    0,
+    4.5231,
+    -4.0707,
+    0.48
+   ],
+   "args": [
+    1495,
+    1470
+   ],
+   "lamps": []
+  },
+  {
+   "n": 164,
+   "kind": "Lantern",
+   "room": "Deck & Terrace Garden",
+   "name": "Deck & Terrace Garden – Lantern #164",
+   "front": null,
+   "bbox": [
+    1.5467,
+    -1.9935,
+    0,
+    1.7086,
+    -1.8316,
+    0.48
+   ],
+   "args": [
+    1220,
+    1250
+   ],
+   "lamps": []
+  },
+  {
+   "n": 165,
+   "kind": "Lantern",
+   "room": "Deck & Terrace Garden",
+   "name": "Deck & Terrace Garden – Lantern #165",
+   "front": null,
+   "bbox": [
+    6.0701,
+    -1.8935,
+    0,
+    6.232,
+    -1.7316,
+    0.48
+   ],
+   "args": [
+    1665,
+    1240
+   ],
+   "lamps": []
+  },
+  {
+   "n": 166,
+   "kind": "Pot plant",
+   "room": "Deck & Terrace Garden",
+   "name": "Deck & Terrace Garden – Pot plant #166",
+   "front": null,
+   "bbox": [
+    2.2969,
+    -1.0782,
+    0,
+    2.6283,
+    -0.7468,
+    0.6323
+   ],
+   "args": [
+    1300,
+    1150,
+    15,
+    "mat:terracotta",
+    "mat:marigold"
+   ],
+   "lamps": []
+  },
+  {
+   "n": 167,
+   "kind": "Pot plant",
+   "room": "Deck & Terrace Garden",
+   "name": "Deck & Terrace Garden – Pot plant #167",
+   "front": null,
+   "bbox": [
+    2.7063,
+    -1.1141,
+    0,
+    2.9494,
+    -0.871,
+    0.4637
+   ],
+   "args": [
+    1335,
+    1158,
+    11,
+    "mat:terracotta",
+    "mat:marigold"
+   ],
+   "lamps": []
+  },
+  {
+   "n": 168,
+   "kind": "Pot plant",
+   "room": "Deck & Terrace Garden",
+   "name": "Deck & Terrace Garden – Pot plant #168",
+   "front": null,
+   "bbox": [
+    1.9868,
+    -1.043,
+    0,
+    2.2078,
+    -0.8221,
+    0.4215
+   ],
+   "args": [
+    1265,
+    1152,
+    10,
+    "mat:terracotta",
+    "mat:marigold"
+   ],
+   "lamps": []
+  },
+  {
+   "n": 169,
+   "kind": "Tree",
+   "room": "Deck & Terrace Garden",
+   "name": "Deck & Terrace Garden – Tree #169",
+   "front": null,
+   "bbox": [
+    7.3637,
+    -3.3417,
+    0,
+    8.7691,
+    -2.1364,
+    2.5026
+   ],
+   "args": [
+    1850,
+    1330
+   ],
+   "lamps": []
+  },
+  {
+   "n": 170,
+   "kind": "Tree",
+   "room": "Deck & Terrace Garden",
+   "name": "Deck & Terrace Garden – Tree #170",
+   "front": null,
+   "bbox": [
+    3.0211,
+    -5.8138,
+    0,
+    4.424,
+    -4.6086,
+    2.5026
+   ],
+   "args": [
+    1420,
+    1575
+   ],
+   "lamps": []
+  },
+  {
+   "n": 171,
+   "kind": "Tulsi planter",
+   "room": "Deck & Terrace Garden",
+   "name": "Deck & Terrace Garden – Tulsi planter #171",
+   "front": null,
+   "bbox": [
+    7.1837,
+    -4.1113,
+    0,
+    7.7705,
+    -3.5866,
+    1.3011
+   ],
+   "args": [
+    1790,
+    1440
+   ],
+   "lamps": []
+  },
+  {
+   "n": 172,
+   "kind": "Shrub",
+   "room": "Deck & Terrace Garden",
+   "name": "Deck & Terrace Garden – Shrub #172",
+   "front": null,
+   "bbox": [
+    6.441,
+    -1.3138,
+    -0.0285,
+    7.0436,
+    -0.7112,
+    0.4536
+   ],
+   "args": [
+    1720,
+    1160,
+    30
+   ],
+   "lamps": []
+  },
+  {
+   "n": 173,
+   "kind": "Shrub",
+   "room": "Deck & Terrace Garden",
+   "name": "Deck & Terrace Garden – Shrub #173",
+   "front": null,
+   "bbox": [
+    8.8083,
+    -1.354,
+    -0.0323,
+    9.4913,
+    -0.671,
+    0.514
+   ],
+   "args": [
+    1960,
+    1160,
+    34
+   ],
+   "lamps": []
+  },
+  {
+   "n": 174,
+   "kind": "Shrub",
+   "room": "Deck & Terrace Garden",
+   "name": "Deck & Terrace Garden – Shrub #174",
+   "front": null,
+   "bbox": [
+    6.481,
+    -5.2196,
+    -0.0342,
+    7.2042,
+    -4.4964,
+    0.5443
+   ],
+   "args": [
+    1730,
+    1540,
+    36
+   ],
+   "lamps": []
+  },
+  {
+   "n": 175,
+   "kind": "Shrub",
+   "room": "Deck & Terrace Garden",
+   "name": "Deck & Terrace Garden – Shrub #175",
+   "front": null,
+   "bbox": [
+    8.8485,
+    -4.5539,
+    -0.0285,
+    9.4511,
+    -3.9513,
+    0.4536
+   ],
+   "args": [
+    1960,
+    1480,
+    30
+   ],
+   "lamps": []
+  },
+  {
+   "n": 176,
+   "kind": "Shrub",
+   "room": "Deck & Terrace Garden",
+   "name": "Deck & Terrace Garden – Shrub #176",
+   "front": null,
+   "bbox": [
+    8.0259,
+    -5.7839,
+    -0.0304,
+    8.6687,
+    -5.1411,
+    0.4838
+   ],
+   "args": [
+    1880,
+    1600,
+    32
+   ],
+   "lamps": []
+  },
+  {
+   "n": 177,
+   "kind": "Shrub",
+   "room": "Deck & Terrace Garden",
+   "name": "Deck & Terrace Garden – Shrub #177",
+   "front": null,
+   "bbox": [
+    1.4949,
+    -5.4013,
+    -0.0323,
+    2.1778,
+    -4.7183,
+    0.514
+   ],
+   "args": [
+    1240,
+    1560,
+    34
+   ],
+   "lamps": []
+  },
+  {
+   "n": 178,
+   "kind": "Shrub",
+   "room": "Deck & Terrace Garden",
+   "name": "Deck & Terrace Garden – Shrub #178",
+   "front": null,
+   "bbox": [
+    2.4102,
+    -5.8237,
+    -0.0247,
+    2.9325,
+    -5.3014,
+    0.3931
+   ],
+   "args": [
+    1320,
+    1610,
+    26
+   ],
+   "lamps": []
+  },
+  {
+   "n": 179,
+   "kind": "Shrub",
+   "room": "Deck & Terrace Garden",
+   "name": "Deck & Terrace Garden – Shrub #179",
+   "front": null,
+   "bbox": [
+    4.7592,
+    -5.7839,
+    -0.0304,
+    5.402,
+    -5.1411,
+    0.4838
+   ],
+   "args": [
+    1560,
+    1600,
+    32
+   ],
+   "lamps": []
+  },
+  {
+   "n": 180,
+   "kind": "Shrub",
+   "room": "Deck & Terrace Garden",
+   "name": "Deck & Terrace Garden – Shrub #180",
+   "front": null,
+   "bbox": [
+    5.6355,
+    -5.1191,
+    -0.0247,
+    6.1578,
+    -4.5969,
+    0.3931
+   ],
+   "args": [
+    1640,
+    1540,
+    26
+   ],
+   "lamps": []
+  },
+  {
+   "n": 181,
+   "kind": "Shrub",
+   "room": "Deck & Terrace Garden",
+   "name": "Deck & Terrace Garden – Shrub #181",
+   "front": null,
+   "bbox": [
+    6.6015,
+    -2.4756,
+    -0.0228,
+    7.0836,
+    -1.9935,
+    0.3629
+   ],
+   "args": [
+    1730,
+    1280,
+    24
+   ],
+   "lamps": []
+  },
+  {
+   "n": 182,
+   "kind": "Shrub",
+   "room": "Deck & Terrace Garden",
+   "name": "Deck & Terrace Garden – Shrub #182",
+   "front": null,
+   "bbox": [
+    8.7883,
+    -2.6975,
+    -0.0247,
+    9.3106,
+    -2.1752,
+    0.3931
+   ],
+   "args": [
+    1950,
+    1300,
+    26
+   ],
+   "lamps": []
+  },
+  {
+   "n": 183,
+   "kind": "Pot plant",
+   "room": "Deck & Terrace Garden",
+   "name": "Deck & Terrace Garden – Pot plant #183",
+   "front": null,
+   "bbox": [
+    6.3649,
+    -4.6312,
+    0,
+    6.7184,
+    -4.2776,
+    0.6744
+   ],
+   "args": [
+    1700,
+    1500,
+    16,
+    "mat:terracotta",
+    "mat:marigold"
+   ],
+   "lamps": []
+  },
+  {
+   "n": 184,
+   "kind": "Pot plant",
+   "room": "Deck & Terrace Garden",
+   "name": "Deck & Terrace Garden – Pot plant #184",
+   "front": null,
+   "bbox": [
+    6.6599,
+    -4.2843,
+    0,
+    6.925,
+    -4.0191,
+    0.5058
+   ],
+   "args": [
+    1725,
+    1470,
+    12,
+    "mat:terracotta",
+    "mat:marigold"
+   ],
+   "lamps": []
+  },
+  {
+   "n": 185,
+   "kind": "Pot plant",
+   "room": "Deck & Terrace Garden",
+   "name": "Deck & Terrace Garden – Pot plant #185",
+   "front": null,
+   "bbox": [
+    6.3309,
+    -4.1613,
+    0,
+    6.5518,
+    -3.9403,
+    0.4215
+   ],
+   "args": [
+    1690,
+    1460,
+    10,
+    "mat:terracotta",
+    "mat:marigold"
+   ],
+   "lamps": []
+  },
+  {
+   "n": 186,
+   "kind": "Chair",
+   "room": "West Balcony",
+   "name": "West Balcony – Chair #186",
+   "front": "E",
+   "bbox": [
+    -8.7597,
+    1.6952,
+    0,
+    -8.3061,
+    2.1392,
+    0.95
+   ],
+   "args": [
+    220,
+    870,
+    "W",
+    "mat:caneM",
+    "mat:teakDark",
+    "mat:cane"
+   ],
+   "lamps": []
+  },
+  {
+   "n": 187,
+   "kind": "Chair",
+   "room": "West Balcony",
+   "name": "West Balcony – Chair #187",
+   "front": "E",
+   "bbox": [
+    -8.7597,
+    0.888,
+    0,
+    -8.3061,
+    1.3319,
+    0.95
+   ],
+   "args": [
+    220,
+    950,
+    "W",
+    "mat:caneM",
+    "mat:teakDark",
+    "mat:cane"
+   ],
+   "lamps": []
+  },
+  {
+   "n": 188,
+   "kind": "Chair",
+   "room": "West Balcony",
+   "name": "West Balcony – Chair #188",
+   "front": "E",
+   "bbox": [
+    -8.7597,
+    -3.8692,
+    0,
+    -8.3061,
+    -3.4252,
+    0.95
+   ],
+   "args": [
+    220,
+    1420,
+    "W",
+    "mat:caneM",
+    "mat:teakDark",
+    "mat:cane"
+   ],
+   "lamps": []
+  },
+  {
+   "n": 189,
+   "kind": "Chair",
+   "room": "West Balcony",
+   "name": "West Balcony – Chair #189",
+   "front": "E",
+   "bbox": [
+    -8.7597,
+    -4.6764,
+    0,
+    -8.3061,
+    -4.2324,
+    0.95
+   ],
+   "args": [
+    220,
+    1500,
+    "W",
+    "mat:caneM",
+    "mat:teakDark",
+    "mat:cane"
+   ],
+   "lamps": []
+  },
+  {
+   "n": 190,
+   "kind": "Plant",
+   "room": "West Balcony",
+   "name": "West Balcony – Plant #190",
+   "front": null,
+   "bbox": [
+    -8.6521,
+    4.2101,
+    0,
+    -8.0738,
+    4.7353,
+    1.3808
+   ],
+   "args": [
+    235,
+    620,
+    1,
+    "mat:terracotta"
+   ],
+   "lamps": []
+  },
+  {
+   "n": 191,
+   "kind": "Plant",
+   "room": "West Balcony",
+   "name": "West Balcony – Plant #191",
+   "front": null,
+   "bbox": [
+    -8.6521,
+    -1.7737,
+    0,
+    -8.0738,
+    -1.2514,
+    1.3808
+   ],
+   "args": [
+    235,
+    1210,
+    1,
+    "mat:terracotta"
+   ],
+   "lamps": []
+  },
+  {
+   "n": 192,
+   "kind": "Plant",
+   "room": "West Balcony",
+   "name": "West Balcony – Plant #192",
+   "front": null,
+   "bbox": [
+    -8.6521,
+    -5.4727,
+    0,
+    -8.0738,
+    -4.9497,
+    1.3808
+   ],
+   "args": [
+    235,
+    1575,
+    1,
+    "mat:terracotta"
+   ],
+   "lamps": []
+  },
+  {
+   "n": 193,
+   "kind": "Pot plant",
+   "room": "West Balcony",
+   "name": "West Balcony – Pot plant #193",
+   "front": null,
+   "bbox": [
+    -8.9858,
+    3.5338,
+    0,
+    -8.6985,
+    3.8211,
+    0.548
+   ],
+   "args": [
+    190,
+    700,
+    13,
+    "mat:terracotta",
+    "mat:marigold"
+   ],
+   "lamps": []
+  },
+  {
+   "n": 194,
+   "kind": "Pot plant",
+   "room": "West Balcony",
+   "name": "West Balcony – Pot plant #194",
+   "front": null,
+   "bbox": [
+    -8.4188,
+    -0.7562,
+    0,
+    -8.1315,
+    -0.4689,
+    0.548
+   ],
+   "args": [
+    245,
+    1120,
+    13,
+    "mat:terracotta",
+    "mat:marigold"
+   ],
+   "lamps": []
+  },
+  {
+   "n": 195,
+   "kind": "Pot plant",
+   "room": "West Balcony",
+   "name": "West Balcony – Pot plant #195",
+   "front": null,
+   "bbox": [
+    -8.9858,
+    -2.5799,
+    0,
+    -8.6985,
+    -2.2927,
+    0.548
+   ],
+   "args": [
+    190,
+    1300,
+    13,
+    "mat:terracotta",
+    "mat:marigold"
+   ],
+   "lamps": []
+  },
+  {
+   "n": 196,
+   "kind": "Shrub",
+   "room": "West Balcony",
+   "name": "West Balcony – Shrub #196",
+   "front": null,
+   "bbox": [
+    -9.4948,
+    4.2577,
+    -0.019,
+    -9.0931,
+    4.6594,
+    0.3024
+   ],
+   "args": [
+    144,
+    621.3954257040264,
+    20
+   ],
+   "lamps": []
+  },
+  {
+   "n": 197,
+   "kind": "Shrub",
+   "room": "West Balcony",
+   "name": "West Balcony – Shrub #197",
+   "front": null,
+   "bbox": [
+    -9.4948,
+    3.2832,
+    -0.019,
+    -9.0931,
+    3.6849,
+    0.3024
+   ],
+   "args": [
+    144,
+    718.2058371152756,
+    20
+   ],
+   "lamps": []
+  },
+  {
+   "n": 198,
+   "kind": "Shrub",
+   "room": "West Balcony",
+   "name": "West Balcony – Shrub #198",
+   "front": null,
+   "bbox": [
+    -9.4948,
+    2.1462,
+    -0.019,
+    -9.0931,
+    2.548,
+    0.3024
+   ],
+   "args": [
+    144,
+    827.3909161693374,
+    20
+   ],
+   "lamps": []
+  },
+  {
+   "n": 199,
+   "kind": "Shrub",
+   "room": "West Balcony",
+   "name": "West Balcony – Shrub #199",
+   "front": null,
+   "bbox": [
+    -9.4948,
+    1.209,
+    -0.019,
+    -9.0931,
+    1.6108,
+    0.3024
+   ],
+   "args": [
+    144,
+    920.2717148956245,
+    20
+   ],
+   "lamps": []
+  },
+  {
+   "n": 200,
+   "kind": "Shrub",
+   "room": "West Balcony",
+   "name": "West Balcony – Shrub #200",
+   "front": null,
+   "bbox": [
+    -9.4948,
+    0.3259,
+    -0.019,
+    -9.0931,
+    0.7276,
+    0.3024
+   ],
+   "args": [
+    144,
+    1007.7985494340763,
+    20
+   ],
+   "lamps": []
+  },
+  {
+   "n": 201,
+   "kind": "Shrub",
+   "room": "West Balcony",
+   "name": "West Balcony – Shrub #201",
+   "front": null,
+   "bbox": [
+    -9.4948,
+    -0.6957,
+    -0.019,
+    -9.0931,
+    -0.294,
+    0.3024
+   ],
+   "args": [
+    144,
+    1108.2295173468206,
+    20
+   ],
+   "lamps": []
+  },
+  {
+   "n": 202,
+   "kind": "Shrub",
+   "room": "West Balcony",
+   "name": "West Balcony – Shrub #202",
+   "front": null,
+   "bbox": [
+    -9.4948,
+    -1.5803,
+    -0.019,
+    -9.0931,
+    -1.1786,
+    0.3024
+   ],
+   "args": [
+    144,
+    1196.6929596693687,
+    20
+   ],
+   "lamps": []
+  },
+  {
+   "n": 203,
+   "kind": "Shrub",
+   "room": "West Balcony",
+   "name": "West Balcony – Shrub #203",
+   "front": null,
+   "bbox": [
+    -9.4948,
+    -2.5782,
+    -0.019,
+    -9.0931,
+    -2.1764,
+    0.3024
+   ],
+   "args": [
+    144,
+    1294.1519061891138,
+    20
+   ],
+   "lamps": []
+  },
+  {
+   "n": 204,
+   "kind": "Shrub",
+   "room": "West Balcony",
+   "name": "West Balcony – Shrub #204",
+   "front": null,
+   "bbox": [
+    -9.4948,
+    -3.6421,
+    -0.019,
+    -9.0931,
+    -3.2404,
+    0.3024
+   ],
+   "args": [
+    144,
+    1399.5945650430372,
+    20
+   ],
+   "lamps": []
+  },
+  {
+   "n": 205,
+   "kind": "Shrub",
+   "room": "West Balcony",
+   "name": "West Balcony – Shrub #205",
+   "front": null,
+   "bbox": [
+    -9.4948,
+    -4.6006,
+    -0.019,
+    -9.0931,
+    -4.1988,
+    0.3024
+   ],
+   "args": [
+    144,
+    1494.5785974522953,
+    20
+   ],
+   "lamps": []
+  },
+  {
+   "n": 206,
+   "kind": "Shrub",
+   "room": "West Balcony",
+   "name": "West Balcony – Shrub #206",
+   "front": null,
+   "bbox": [
+    -9.4948,
+    -5.4666,
+    -0.019,
+    -9.0931,
+    -5.0649,
+    0.3024
+   ],
+   "args": [
+    144,
+    1580.4078779418057,
+    20
+   ],
+   "lamps": []
+  },
+  {
+   "n": 207,
+   "kind": "Shrub",
+   "room": "West Balcony",
+   "name": "West Balcony – Shrub #207",
+   "front": null,
+   "bbox": [
+    -9.4855,
+    8.126,
+    -0.0323,
+    -8.8025,
+    8.809,
+    0.514
+   ],
+   "args": [
+    160,
+    220,
+    34
+   ],
+   "lamps": []
+  },
+  {
+   "n": 208,
+   "kind": "Shrub",
+   "room": "West Balcony",
+   "name": "West Balcony – Shrub #208",
+   "front": null,
+   "bbox": [
+    -8.8141,
+    7.3463,
+    -0.0266,
+    -8.2517,
+    7.9087,
+    0.4233
+   ],
+   "args": [
+    220,
+    300,
+    28
+   ],
+   "lamps": []
+  },
+  {
+   "n": 209,
+   "kind": "Shrub",
+   "room": "West Balcony",
+   "name": "West Balcony – Shrub #209",
+   "front": null,
+   "bbox": [
+    -9.539,
+    6.3249,
+    -0.0285,
+    -8.9364,
+    6.9275,
+    0.4536
+   ],
+   "args": [
+    150,
+    400,
+    30
+   ],
+   "lamps": []
+  },
+  {
+   "n": 210,
+   "kind": "Shrub",
+   "room": "West Balcony",
+   "name": "West Balcony – Shrub #210",
+   "front": null,
+   "bbox": [
+    -8.7425,
+    5.6354,
+    -0.0247,
+    -8.2202,
+    6.1577,
+    0.3931
+   ],
+   "args": [
+    225,
+    470,
+    26
+   ],
+   "lamps": []
+  },
+  {
+   "n": 211,
+   "kind": "Shrub",
+   "room": "West Balcony",
+   "name": "West Balcony – Shrub #211",
+   "front": null,
+   "bbox": [
+    -9.2894,
+    5.0595,
+    -0.0228,
+    -8.8073,
+    5.5416,
+    0.3629
+   ],
+   "args": [
+    170,
+    530,
+    24
+   ],
+   "lamps": []
+  },
+  {
+   "n": 212,
+   "kind": "Shrub",
+   "room": "West Balcony",
+   "name": "West Balcony – Shrub #212",
+   "front": null,
+   "bbox": [
+    -9.4453,
+    -6.3638,
+    -0.0285,
+    -8.8427,
+    -5.7612,
+    0.4536
+   ],
+   "args": [
+    160,
+    1660,
+    30
+   ],
+   "lamps": []
+  },
+  {
+   "n": 213,
+   "kind": "Shrub",
+   "room": "West Balcony",
+   "name": "West Balcony – Shrub #213",
+   "front": null,
+   "bbox": [
+    -8.9259,
+    -7.404,
+    -0.0323,
+    -8.243,
+    -6.721,
+    0.514
+   ],
+   "args": [
+    215,
+    1760,
+    34
+   ],
+   "lamps": []
+  },
+  {
+   "n": 214,
+   "kind": "Shrub",
+   "room": "West Balcony",
+   "name": "West Balcony – Shrub #214",
+   "front": null,
+   "bbox": [
+    -9.4587,
+    -7.5835,
+    -0.0209,
+    -9.0168,
+    -7.1416,
+    0.3326
+   ],
+   "args": [
+    150,
+    1790,
+    22
+   ],
+   "lamps": []
+  },
+  {
+   "n": 215,
+   "kind": "Chair",
+   "room": "Master Balcony",
+   "name": "Master Balcony – Chair #215",
+   "front": "W",
+   "bbox": [
+    1.6068,
+    -7.9825,
+    0,
+    2.066,
+    -7.5425,
+    0.95
+   ],
+   "args": [
+    1240,
+    1830,
+    "E",
+    "mat:caneM",
+    "mat:teakDark",
+    "mat:cane"
+   ],
+   "lamps": []
+  },
+  {
+   "n": 216,
+   "kind": "Plant",
+   "room": "Master Balcony",
+   "name": "Master Balcony – Plant #216",
+   "front": null,
+   "bbox": [
+    1.8772,
+    -9.1214,
+    0,
+    2.3421,
+    -8.7036,
+    1.1046
+   ],
+   "args": [
+    1265,
+    1945,
+    0.8,
+    "mat:terracotta"
+   ],
+   "lamps": []
+  }
+ ]
+}

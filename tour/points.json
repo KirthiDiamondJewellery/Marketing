@@ -1,0 +1,211 @@
+[
+ {
+  "id": "foyer",
+  "name": "Foyer",
+  "xy": [
+   2.3,
+   4.75
+  ],
+  "links": [
+   "living",
+   "dining",
+   "deck"
+  ]
+ },
+ {
+  "id": "living",
+  "name": "Living room",
+  "xy": [
+   2.9,
+   -0.1
+  ],
+  "links": [
+   "foyer",
+   "dining",
+   "kitchen",
+   "family",
+   "deck",
+   "bed3"
+  ]
+ },
+ {
+  "id": "dining",
+  "name": "Dining",
+  "xy": [
+   -0.2,
+   3.2
+  ],
+  "links": [
+   "foyer",
+   "living",
+   "kitchen",
+   "powder",
+   "family",
+   "deck",
+   "bed1"
+  ]
+ },
+ {
+  "id": "kitchen",
+  "name": "Kitchen",
+  "xy": [
+   -1.1,
+   5.9
+  ],
+  "links": [
+   "living",
+   "dining"
+  ]
+ },
+ {
+  "id": "powder",
+  "name": "Powder room",
+  "xy": [
+   -4.63,
+   3.93
+  ],
+  "z": 1.45,
+  "links": [
+   "dining"
+  ]
+ },
+ {
+  "id": "family",
+  "name": "Family lounge",
+  "xy": [
+   -0.6,
+   -4.0
+  ],
+  "links": [
+   "living",
+   "dining",
+   "deck",
+   "master",
+   "bed2"
+  ]
+ },
+ {
+  "id": "master",
+  "name": "Master bedroom",
+  "xy": [
+   0.2,
+   -8.0
+  ],
+  "links": [
+   "walkin",
+   "family",
+   "master_bath"
+  ]
+ },
+ {
+  "id": "walkin",
+  "name": "Walk-in wardrobe",
+  "xy": [
+   -3.93,
+   -8.45
+  ],
+  "links": [
+   "master",
+   "master_bath"
+  ]
+ },
+ {
+  "id": "master_bath",
+  "name": "Master bathroom",
+  "xy": [
+   -6.44,
+   -6.17
+  ],
+  "z": 1.45,
+  "links": [
+   "master",
+   "walkin"
+  ]
+ },
+ {
+  "id": "bed1",
+  "name": "Bedroom 1",
+  "xy": [
+   -5.72,
+   0.39
+  ],
+  "links": [
+   "dining",
+   "bath1"
+  ]
+ },
+ {
+  "id": "bath1",
+  "name": "Bathroom 1",
+  "xy": [
+   -6.9,
+   3.93
+  ],
+  "z": 1.45,
+  "links": [
+   "bed1"
+  ]
+ },
+ {
+  "id": "bed2",
+  "name": "Bedroom 2",
+  "xy": [
+   -7.01,
+   -2.68
+  ],
+  "links": [
+   "family",
+   "bath2"
+  ]
+ },
+ {
+  "id": "bath2",
+  "name": "Bathroom 2",
+  "xy": [
+   -7.14,
+   -1.3
+  ],
+  "z": 1.45,
+  "links": [
+   "bed2"
+  ]
+ },
+ {
+  "id": "bed3",
+  "name": "Bedroom 3",
+  "xy": [
+   8.06,
+   3.09
+  ],
+  "links": [
+   "living",
+   "bath3"
+  ]
+ },
+ {
+  "id": "bath3",
+  "name": "Bathroom 3",
+  "xy": [
+   5.36,
+   1.13
+  ],
+  "z": 1.45,
+  "links": [
+   "bed3"
+  ]
+ },
+ {
+  "id": "deck",
+  "name": "Deck & terrace",
+  "xy": [
+   3.4,
+   -2.6
+  ],
+  "links": [
+   "foyer",
+   "living",
+   "dining",
+   "family"
+  ]
+ }
+]
