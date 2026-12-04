@@ -1,0 +1,234 @@
+{
+ "package": "feature_light",
+ "spot": "lounge",
+ "removed": [
+  {
+   "name": "Living – Floor lamp #21",
+   "bounds": [
+    [
+     1.038,
+     0.568,
+     0.0
+    ],
+    [
+     1.502,
+     1.032,
+     1.62
+    ]
+   ],
+   "why": "the lantern replaces it as the corner light"
+  },
+  {
+   "name": "Lamp 3",
+   "at": [
+    1.27,
+    0.8,
+    1.43
+   ],
+   "why": "floor lamp #21's point light"
+  }
+ ],
+ "created": [
+  "v8_feature_light teak stub (rafter 02 line)",
+  "v8_feature_light Driftwood lantern",
+  "v8_feature_light shade paper",
+  "v8_feature_light shade ribs",
+  "v8_feature_light driftwood branch",
+  "v8_feature_light cane tendril",
+  "v8_feature_light glow",
+  "v8_feature_light brass rose and grip",
+  "v8_feature_light twisted cord"
+ ],
+ "notes": [
+  "hang line snapped to Dining – ceiling rafter 02 (y 0.800)"
+ ],
+ "cleared_previous_run": [],
+ "support": {
+  "kind": "teak stub, rafter section 0.10 x 0.14, carries the dining rafter 02 line",
+  "from_header": "Dining – ceiling header east",
+  "header_face_x": 1.0313,
+  "stub_x": [
+   1.0313,
+   1.49
+  ],
+  "y": 0.8003,
+  "top_runs": [
+   [
+    1.0313,
+    1.2357,
+    2.9027
+   ],
+   [
+    1.2357,
+    1.49,
+    2.9087
+   ]
+  ],
+  "underside_z": 2.767,
+  "note": "underside level with dining rafter 02; top follows the soffit (6 mm step at the dining/living line), 0.3 mm off it"
+ },
+ "lantern": {
+  "hang_xy": [
+   1.27,
+   0.8
+  ],
+  "plan_px": [
+   1178,
+   977
+  ],
+  "face_azimuth_deg": 66.0,
+  "hook_underside_z": 2.767,
+  "shade": {
+   "width": 0.516,
+   "height": 0.744,
+   "top_z": 2.54,
+   "tip_z": 1.796
+  },
+  "lowest_point_z": 1.382,
+  "highest_point_z": 2.761,
+  "overall_bbox": [
+   [
+    0.939,
+    0.548,
+    1.382
+   ],
+   [
+    1.673,
+    1.066,
+    2.761
+   ]
+  ],
+  "branch_extent_tip_to_root_m": 1.379,
+  "branch_path_length_main_limb_m": 1.76,
+  "branch_path_length_with_long_root_m": 2.16,
+  "cord_visible_length_m": 0.164,
+  "ribs": 9,
+  "light": {
+   "type": "point inside shade",
+   "watts_blender": 5.0,
+   "kelvin": 2700.0,
+   "radius": 0.035,
+   "z": 2.274
+  }
+ },
+ "check": {
+  "intersections": [],
+  "floating": [],
+  "contacts": [
+   [
+    "v8_feature_light brass rose and grip",
+    "v8_feature_light teak stub (rafter 02 line)",
+    0.0
+   ],
+   [
+    "v8_feature_light brass rose and grip",
+    "v8_feature_light twisted cord",
+    0.0
+   ],
+   [
+    "v8_feature_light cane tendril",
+    "v8_feature_light driftwood branch",
+    0.0
+   ],
+   [
+    "v8_feature_light driftwood branch",
+    "v8_feature_light shade ribs",
+    0.0
+   ],
+   [
+    "v8_feature_light driftwood branch",
+    "v8_feature_light twisted cord",
+    0.75
+   ],
+   [
+    "v8_feature_light shade paper",
+    "v8_feature_light shade ribs",
+    0.0
+   ],
+   [
+    "v8_feature_light shade paper",
+    "v8_feature_light twisted cord",
+    0.0
+   ],
+   [
+    "v8_feature_light shade ribs",
+    "v8_feature_light twisted cord",
+    0.0
+   ],
+   [
+    "v8_feature_light teak stub (rafter 02 line)",
+    "Ceilings",
+    0.3
+   ],
+   [
+    "v8_feature_light teak stub (rafter 02 line)",
+    "Dining – ceiling header east",
+    0.3
+   ]
+  ],
+  "clearances": [
+   {
+    "what": "curtains",
+    "min_m": 0.943,
+    "nearest": "Living – Curtains #26_cloth1"
+   },
+   {
+    "what": "chairs",
+    "min_m": 0.356,
+    "nearest": "v8_living Lounge chair (teak + cane)_wood"
+   },
+   {
+    "what": "other lamps / pendants",
+    "min_m": 0.681,
+    "nearest": "Living – Table lamp #20 shade"
+   },
+   {
+    "what": "walls",
+    "min_m": 1.041,
+    "nearest": "Walls"
+   },
+   {
+    "what": "beams / ceiling",
+    "min_m": 0.045,
+    "nearest": "Dining – ceiling header east"
+   }
+  ],
+  "plan_clearances": {
+   "to_brick_wall_x4.467_m": 2.794,
+   "to Bedroom 1 – Ceiling pendant": 6.352,
+   "to Bedroom 2 – Ceiling pendant": 7.046,
+   "to Bedroom 3 – Ceiling pendant": 6.135,
+   "to Dining – Pendant lamp #38": 2.156,
+   "to Dining – Pendant lamp #39": 2.028,
+   "to Dining – Pendant lamp #40": 2.025,
+   "to Family Lounge – Ceiling fan": 3.518,
+   "to Foyer – Pendant lamp #10": 3.614,
+   "to Kitchen – globe pendant": 4.23,
+   "to Kitchen – globe pendant.001": 3.789,
+   "to Living – Ceiling pendant": 0.743,
+   "to Living – gallery fancy_picture_frame_01": 2.767,
+   "to Living – gallery fancy_picture_frame_01.001": 2.77,
+   "to Living – gallery fancy_picture_frame_02": 2.67,
+   "to Master Bedroom – Ceiling fan": 7.565,
+   "to Master Walk-in – cane pendant": 8.414,
+   "to Powder Room – glass pendant 0": 6.517,
+   "to Powder Room – glass pendant 1": 6.387
+  },
+  "lowest_point_over_walkways": {
+   "slider_strip": "nothing over it",
+   "dining_living_route": 2.103
+  },
+  "lantern_bbox": [
+   [
+    0.939,
+    0.548,
+    1.382
+   ],
+   [
+    1.673,
+    1.066,
+    2.761
+   ]
+  ]
+ }
+}

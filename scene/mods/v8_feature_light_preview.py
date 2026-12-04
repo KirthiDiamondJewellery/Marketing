@@ -1,0 +1,50 @@
+"""Preview stills for v8_feature_light:  python3 v8_feature_light_preview.py in.blend outdir [spp] [scale%] [view ...]
+Cycles CPU, 1280x800, OIDN denoise, the blend's own colour management (Filmic, WB 6600).
+Preview-only light setup (not saved anywhere): every interior light is set to 2700 K blackbody, as v8_lighting does flat-wide.
+  evening: sun golden x0.05 and sky x0.10 (low dusk daylight), interior lamps on, exposure +0.1
+  day:     daylight exactly as in the blend; the lantern and the other lamps are on."""
+import bpy, sys, os, math
+from mathutils import Vector
+
+a = sys.argv[sys.argv.index('--') + 1:] if '--' in sys.argv else sys.argv[1:]
+blend, out = a[0], a[1]; spp = int(a[2]) if len(a) > 2 else 96; pct = int(a[3]) if len(a) > 3 else 100; want = a[4:]
+os.makedirs(out, exist_ok=True); bpy.ops.wm.open_mainfile(filepath=os.path.abspath(blend)); sc = bpy.context.scene
+EYE = 1.5
+EV_EXP = 0.1
+V = {   # name: (camera xyz, look-at xy, lens mm, shift_y, mood). Level cameras (straight verticals), framing by lens shift.
+    '01_hero':    ((2.95, 3.90, EYE), (1.45, 0.85), 24, -0.03, 'evening'),
+    '02_day':     ((2.95, 3.90, EYE), (1.45, 0.85), 24, -0.03, 'day'),
+    '03_detail':  ((2.15, 3.55, 1.62), (1.27, 0.80), 40, 0.17, 'evening'),
+    '04_context': ((2.30, 4.85, EYE), (1.25, 0.70), 24, 0.04, 'evening'),
+}
+c = sc.cycles; sc.render.engine = 'CYCLES'; c.device = 'CPU'; c.samples = spp; c.use_adaptive_sampling = True; c.adaptive_threshold = 0.015
+c.use_denoising = True
+try: c.denoiser = 'OPENIMAGEDENOISE'
+except Exception: pass
+c.max_bounces = 10; c.diffuse_bounces = 5; c.glossy_bounces = 4; c.transmission_bounces = 8; c.transparent_max_bounces = 12
+c.sample_clamp_indirect = 10
+sc.render.resolution_x, sc.render.resolution_y, sc.render.resolution_percentage = 1280, 800, pct
+sc.render.image_settings.file_format = 'JPEG'; sc.render.image_settings.quality = 92; sc.render.use_persistent_data = True
+ceil = bpy.data.objects.get('Ceilings')
+if ceil: ceil.hide_render = False
+# 2700 K everywhere (preview stand-in for v8_lighting), remember daylight
+sun = [o for o in bpy.data.objects if o.type == 'LIGHT' and o.data.type == 'SUN']
+for o in bpy.data.objects:
+    if o.type == 'LIGHT' and o.data.type != 'SUN':
+        flame = any(k in o.name.lower() for k in ('candle', 'diya', 'flame', 'urli'))
+        o.data.use_temperature = True; o.data.temperature = 2000.0 if flame else 2700.0; o.data.color = (1, 1, 1)
+sun_e = {o.name: o.data.energy for o in sun}
+bg = next((n for n in sc.world.node_tree.nodes if n.type == 'BACKGROUND'), None); bg_s = bg.inputs['Strength'].default_value if bg else 1.0
+exp0 = sc.view_settings.exposure
+cam = bpy.data.objects.new('v8fl_preview_cam', bpy.data.cameras.new('v8fl_preview_cam')); sc.collection.objects.link(cam); sc.camera = cam
+cam.data.sensor_width = 36; cam.data.sensor_fit = 'HORIZONTAL'; cam.data.clip_start = 0.05
+for name, (loc, txy, lens, shift, mood) in V.items():
+    if want and name not in want: continue
+    ev = mood == 'evening'
+    for o in sun: o.data.energy = sun_e[o.name] * (0.05 if ev else 1.0)
+    if bg: bg.inputs['Strength'].default_value = bg_s * (0.10 if ev else 1.0)
+    sc.view_settings.exposure = exp0 + (EV_EXP if ev else 0.0)
+    cam.data.lens = lens; cam.data.shift_y = shift
+    cam.location = loc; tgt = Vector((txy[0], txy[1], loc[2]))
+    cam.rotation_euler = (tgt - Vector(loc)).to_track_quat('-Z', 'Y').to_euler()
+    sc.render.filepath = os.path.join(out, f'{name}.jpg'); bpy.ops.render.render(write_still=True); print('wrote', sc.render.filepath, flush=True)
