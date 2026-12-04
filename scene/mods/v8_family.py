@@ -100,12 +100,12 @@ def m_velvet():
     L = nt.links.new; ob = decor._uvw(nt)
     crush = _noise(nt, ob, 6.0, 4.0, 0.62, 0.9, stretch=(1.0, 3.0, 1.0)); pile = _noise(nt, ob, 40.0, 3.0, 0.6, 0.5, stretch=(1.0, 6.0, 1.0)); fine = _noise(nt, ob, 220.0, 2.0)
     face = _N(nt, 'LayerWeight'); face.inputs['Blend'].default_value = 0.40
-    base = _ramp(nt, crush, [(0.25, col('#0b5040')), (0.55, col('#0d5c48')), (0.85, col('#12664f'))])
-    base = _mixc(nt, _math(nt, 'MULTIPLY', pile, 0.25), base, col('#094a3a'))
-    c = _mixc(nt, _math(nt, 'MULTIPLY', face.outputs['Facing'], 0.30), base, col('#1b6b4f'))
+    base = _ramp(nt, crush, [(0.25, col('#0f5a43')), (0.55, col('#145f48')), (0.85, col('#1b6b4f'))])
+    base = _mixc(nt, _math(nt, 'MULTIPLY', pile, 0.25), base, col('#0a4a37'))
+    c = _mixc(nt, _math(nt, 'MULTIPLY', face.outputs['Facing'], 0.30), base, col('#1f7a5a'))
     L(c, p.inputs['Base Color'])
     L(_math(nt, 'MULTIPLY_ADD', pile, 0.10, 0.66, clamp=True), p.inputs['Roughness']); p.inputs['Specular IOR Level'].default_value = 0.05
-    p.inputs['Sheen Weight'].default_value = 0.8; p.inputs['Sheen Roughness'].default_value = 0.40; p.inputs['Sheen Tint'].default_value = (*col('#3a8f78'), 1)
+    p.inputs['Sheen Weight'].default_value = 0.5; p.inputs['Sheen Roughness'].default_value = 0.45; p.inputs['Sheen Tint'].default_value = (*col('#2f8a6a'), 1)
     L(_bump(nt, fine, 0.05, 0.0004, _bump(nt, pile, 0.06, 0.0012)), p.inputs['Normal']); return m
 def m_teak(along='X', pale=False):
     """old teak #6b4423-#8a5a30 satin: per-plank grain offset (Object-Info random), grime in recesses (AO), worn lighter arrises (Bevel normal).
@@ -119,7 +119,7 @@ def m_teak(along='X', pale=False):
     g1 = _noise(nt, ob, 1.3, 5.0, 0.62, 1.6, stretch=st); g2 = _noise(nt, ob, 10.0, 3.0, 0.5, 0.0, stretch=st)
     rays = _noise(nt, ob, 22.0, 2.0, 0.5, 0.0, stretch=tuple(v * 0.25 for v in st)); mot = _noise(nt, ob, 3.0, 3.0, 0.6, 0.0)
     if pale: k = [(0.22, col('#6e5a44')), (0.50, col('#7d6345')), (0.80, col('#94795c'))]; dark = '#4f3f2e'; edge = '#b8ad9c'
-    else: k = [(0.22, col('#6b4423')), (0.50, col('#7d5530')), (0.80, col('#8a5a30'))]; dark = '#4e321b'; edge = '#a27648'     # true colour (renders are graded at 3500 K WB)
+    else: k = [(0.22, col('#6b4428')), (0.50, col('#7a4e2a')), (0.80, col('#8a5a30'))]; dark = '#4e3018'; edge = '#a07a50'     # true colour (renders are graded at 3500 K WB)
     c = _ramp(nt, g1, k)
     c = _mixc(nt, _math(nt, 'MULTIPLY', g2, 0.32), c, col(dark))
     c = _mixc(nt, _math(nt, 'MULTIPLY', _math(nt, 'SMOOTHSTEP', 0.62, 0.8, rays), 0.25), c, col(edge))
@@ -135,7 +135,7 @@ def m_teak(along='X', pale=False):
     if pale:      # old paint lodged in the carving
         paint = _mixc(nt, _math(nt, 'SMOOTHSTEP', 0.45, 0.55, _noise(nt, ob, 4.0, 2.0)), col('#4f6680'), col('#8e4a36'))
         c = _mixc(nt, _math(nt, 'MULTIPLY', _math(nt, 'SMOOTHSTEP', 0.15, 0.5, grime), _math(nt, 'SMOOTHSTEP', 0.4, 0.65, _noise(nt, ob, 9.0, 3.0))), c, paint)
-    c = _mixc(nt, _math(nt, 'MULTIPLY', _math(nt, 'SMOOTHSTEP', 0.05, 0.6, grime), 0.92), c, col('#1c1008'))
+    c = _mixc(nt, _math(nt, 'MULTIPLY', _math(nt, 'SMOOTHSTEP', 0.03, 0.45, grime), 0.95), c, col('#140a04'))
     L(c, p.inputs['Base Color'])
     L(_math(nt, 'MULTIPLY_ADD', _math(nt, 'ADD', g1, _math(nt, 'MULTIPLY', grime, 0.8)), 0.16, 0.48 if pale else 0.40, clamp=True), p.inputs['Roughness'])
     p.inputs['Coat Weight'].default_value = 0.0 if pale else 0.12; p.inputs['Coat Roughness'].default_value = 0.35
@@ -400,7 +400,7 @@ def lamp(name, H, R=None):
         b.lathe([(0, -0.010), (0.008, -0.006), (0.010, 0.0), (0.006, 0.004), (0, 0.005)], br, seg=10, M=_T(ca * rr, sa * rr, zr))
         wick_top = (ca * (rr + 0.006), sa * (rr + 0.006), zr + 0.010)
         f.tube([(ca * (rr - 0.004), sa * (rr - 0.004), zr + 0.002), wick_top], 0.0018, decor._m_plain('Decor cotton wick', '#e9e1cf', 0.9), seg=6)
-        bulbs.append(decor._flame(f, wick_top, h=0.022))
+        bulbs.append(decor._flame(f, wick_top, h=0.029))
     fo = f.obj(name + ' flames', angle=60)
     for i, sl in enumerate(fo.material_slots):
         if sl.material and sl.material.name == 'Decor flame': fo.material_slots[i].material = m_oil_flame()
@@ -412,10 +412,10 @@ def m_oil_flame():
     if m: return m
     m = bpy.data.materials.new(PFX + 'oil flame'); m.use_nodes = True; nt = m.node_tree; nt.nodes.remove(P(m)); out = next(n for n in nt.nodes if n.type == 'OUTPUT_MATERIAL')
     v = decor._sep(nt, decor._uvw(nt, 'UV'), 'Y')
-    c = _ramp(nt, v, [(0.0, (0.15, 0.20, 0.9)), (0.08, (1.0, 0.33, 0.06)), (0.25, (1.0, 0.60, 0.20)), (0.6, (1.0, 0.42, 0.08)), (1.0, (0.85, 0.18, 0.02))])
+    c = _ramp(nt, v, [(0.0, (0.15, 0.20, 0.9)), (0.08, (1.0, 0.25, 0.03)), (0.30, (1.0, 0.33, 0.045)), (0.6, (1.0, 0.24, 0.02)), (1.0, (0.8, 0.10, 0.01))])
     lp = _N(nt, 'LightPath'); k = _math(nt, 'MAXIMUM', lp.outputs['Is Camera Ray'], _math(nt, 'MULTIPLY', lp.outputs['Is Glossy Ray'], 0.3))
     body = _ramp(nt, v, [(0.0, 0.3), (0.2, 1.0), (0.65, 0.8), (1.0, 0.25)]); e = _N(nt, 'Emission'); nt.links.new(c, e.inputs['Color'])
-    nt.links.new(_math(nt, 'MULTIPLY', _math(nt, 'MULTIPLY', k, body), 9.0), e.inputs['Strength']); nt.links.new(e.outputs[0], out.inputs['Surface'])
+    nt.links.new(_math(nt, 'MULTIPLY', _math(nt, 'MULTIPLY', k, body), 3.2), e.inputs['Strength']); nt.links.new(e.outputs[0], out.inputs['Surface'])
     try: m.cycles.emission_sampling = 'NONE'
     except Exception: pass
     return m
@@ -424,10 +424,10 @@ def glass_bottle(name, H=0.27):
     """old hand-blown emerald glass bottle (repeats the sofa's emerald on the TV wall)"""
     g = bpy.data.materials.get(PFX + 'emerald glass')
     if not g:
-        g, nt, p = _new_mat(PFX + 'emerald glass'); p.inputs['Base Color'].default_value = (*col('#1e8a68'), 1); p.inputs['Transmission Weight'].default_value = 1.0
+        g, nt, p = _new_mat(PFX + 'emerald glass'); p.inputs['Base Color'].default_value = (*col('#3fb88a'), 1); p.inputs['Transmission Weight'].default_value = 1.0
         p.inputs['Roughness'].default_value = 0.06; p.inputs['IOR'].default_value = 1.5
         nt.links.new(_bump(nt, _noise(nt, decor._uvw(nt), 30.0, 2.0), 0.08, 0.0005), p.inputs['Normal'])
-        vol = _N(nt, 'VolumeAbsorption'); vol.inputs['Color'].default_value = (*col('#0f5a43'), 1); vol.inputs['Density'].default_value = 25.0
+        vol = _N(nt, 'VolumeAbsorption'); vol.inputs['Color'].default_value = (*col('#0f5a43'), 1); vol.inputs['Density'].default_value = 9.0
         out = next(n for n in nt.nodes if n.type == 'OUTPUT_MATERIAL'); nt.links.new(vol.outputs[0], out.inputs['Volume'])
     b = _B(); t = 0.003
     o = [(0, 0), (0.30, 0), (0.33, 0.02), (0.34, 0.20), (0.33, 0.45), (0.28, 0.55), (0.13, 0.66), (0.075, 0.74), (0.07, 0.93), (0.085, 0.96), (0.09, 1.0)]
@@ -472,7 +472,6 @@ def bracket_shelf(name, cx, z_top, W=0.70, D=0.22):
         # rosette on the outer face of the bracket
         M0 = _T(x + sgn * th / 2, y0 + 0.07, zb - 0.085) @ Matrix.Rotation(math.radians(-90 * sgn), 4, 'Z') @ _T(0, 0, 0)
         rosette(b, (0, 0, 0), 0.030, tk, lobes=8, depth=0.006, M0=M0)
-    for x in (cx - W / 2 + 0.03, cx + W / 2 - 0.03): drop(b, (x, y0 + D - 0.03, zb - 0.014), 0.085, 0.017, tk)
     root = new_root(name); adopt(root, *objs, b.obj(name + ' turned')); return root
 
 def door_fragment(name, x0, x1, H=1.50, T=0.05, z0=0.10):
@@ -585,8 +584,8 @@ def m_stripe_throw():
     if nt is None: return m
     L = nt.links.new; uv = decor._uvw(nt, 'UV'); u = decor._sep(nt, uv, 'X'); v = decor._sep(nt, uv, 'Y')
     f = _math(nt, 'FRACT', _math(nt, 'DIVIDE', v, 0.16))
-    st = [(0.0, '#e8dcc2'), (0.10, '#c48f22'), (0.225, '#e8dcc2'), (0.26, '#b51f5c'), (0.32, '#e8dcc2'), (0.36, '#9a3a1f'), (0.455, '#e8dcc2'),
-          (0.56, '#1c6a55'), (0.61, '#e8dcc2'), (0.70, '#c48f22'), (0.75, '#e8dcc2'), (0.80, '#b51f5c'), (0.86, '#e8dcc2')]
+    st = [(0.0, '#e8dcc2'), (0.10, '#c98f26'), (0.225, '#e8dcc2'), (0.26, '#b51f5c'), (0.32, '#e8dcc2'), (0.36, '#a0482a'), (0.455, '#e8dcc2'),
+          (0.56, '#1c6a55'), (0.61, '#e8dcc2'), (0.70, '#c98f26'), (0.75, '#e8dcc2'), (0.80, '#b51f5c'), (0.86, '#e8dcc2')]
     r = _N(nt, 'ValToRGB'); r.color_ramp.interpolation = 'CONSTANT'; el = r.color_ramp.elements
     el[0].position = st[0][0]; el[0].color = (*col(st[0][1]), 1); el[1].position = st[1][0]; el[1].color = (*col(st[1][1]), 1)
     for pos, c_ in st[2:]: e = el.new(pos); e.color = (*col(c_), 1)
@@ -716,6 +715,29 @@ def _pad(name, p00, p10, p01, T, crown, m, n=16):
     bv = o.modifiers.new('soft edge', 'BEVEL'); bv.width = 0.005; bv.segments = 3; bv.limit_method = 'ANGLE'; bv.angle_limit = math.radians(50)
     return o
 
+def _chair_cushion(ac, log):
+    """an emerald linen cushion leaning on the rani-pink armchair back (the emerald repeat at the far end of the room)"""
+    parts = [o for o in _family(ac) if o.type == 'MESH']; bm = bmesh.new()
+    for o in parts:
+        t = bmesh.new(); t.from_mesh(o.data); t.transform(o.matrix_world); tmp = bpy.data.meshes.new('_t'); t.to_mesh(tmp); t.free(); bm.from_mesh(tmp); bpy.data.meshes.remove(tmp)
+    bvh = BVHTree.FromBMesh(bm)
+    lo = Vector([min(v.co[i] for v in bm.verts) for i in range(3)]); hi = Vector([max(v.co[i] for v in bm.verts) for i in range(3)]); bm.free()
+    cy = (lo.y + hi.y) / 2; cx = (lo.x + hi.x) / 2
+    s0 = bvh.ray_cast(Vector((cx, cy, 1.5)), Vector((0, 0, -1))); zs = s0[0].z if s0[0] else 0.45
+    hb = bvh.ray_cast(Vector((hi.x + 0.3, cy, zs + 0.18)), Vector((-1, 0, 0))); xb = hb[0].x if hb[0] else lo.x + 0.15
+    c = soft.make_cushion(PFX + 'Cushion emerald (armchair)', 0.40, 0.40, color='#145f48', fabric='linen', piping='#0f5a43', lean=20.0); _chop(c)
+    bpy.context.view_layer.update(); d = c['dims']
+    c.rotation_euler = (0, 0, math.radians(90)); c.location = (xb + d[1] * 0.75, cy, zs)
+    bpy.context.view_layer.update()
+    for _ in range(80):
+        hi_hit, lo_hit = _hits_bvh(c, bvh, split=0.03)
+        if not hi_hit and not lo_hit: break
+        if hi_hit: c.location.x += 0.004
+        if lo_hit: c.location.z += 0.002
+        bpy.context.view_layer.update()
+    log('  armchair cushion at (%.3f, %.3f, %.3f)' % tuple(c.location)); adopt(ac, c)      # moves with the chair onto the rug
+    _created(c); [REPORT['created'].append(o.name) for o in _family(c)[1:]]
+
 def swaps(log):
     """de-duplicate: the TV-corner potted plant -> a snake plant in brass; the white gourd lamp on the cane console -> terracotta + linen lamp;
     the pouf -> rust boucle; the armchair pad -> natural linen (no more yellow)"""
@@ -791,6 +813,7 @@ def swaps(log):
             if o.type == 'MESH':
                 for i, sl in enumerate(o.material_slots): o.material_slots[i].link = 'OBJECT'; o.material_slots[i].material = m_teak('X')
                 REPORT['modified'].append(o.name + ' (old teak)')
+    if ac: _chair_cushion(ac, log)
     pl = _find(RP + 'Plant #136')
     if pl:
         pl.location.x += 0.03; pl.location.y += 0.26; REPORT['moved'].append(pl.name + ' (+30 mm x, +260 mm y: clear of the skirting and of the rug corner)')
