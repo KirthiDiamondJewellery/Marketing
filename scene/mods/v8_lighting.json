@@ -110,6 +110,20 @@
    "why": "bulb into the shade (was on the backplate)"
   },
   {
+   "name": "Family Lounge – Light",
+   "old": [
+    -1.22,
+    -3.115,
+    2.321
+   ],
+   "new": [
+    -1.22,
+    -3.115,
+    2.391
+   ],
+   "why": "inside the upstream amber fan glass"
+  },
+  {
    "name": "Master Bedroom – Light",
    "old": [
     -0.9,
@@ -178,7 +192,8 @@
   "Master Bedroom – Ceiling fan blade2",
   "Master Bedroom – Ceiling fan canopy",
   "Master Bedroom – Ceiling fan downrod",
-  "Master Bedroom – Ceiling fan motor"
+  "Master Bedroom – Ceiling fan motor",
+  "Fan amber glass 2700K emission x0.25"
  ],
  "coves": [
   "Bathroom 2 – wall washer: linear 1.45 m x 0.02 m, tilted 15 deg to the wall",
@@ -289,16 +304,16 @@
     "clip_pct_after": 0.0
    },
    "dining_a": {
-    "linear_pct": -0.5,
-    "display_pct": -1.3,
+    "linear_pct": 2.9,
+    "display_pct": 0.8,
     "clip_pct_before": 0.007,
     "clip_pct_after": 0.0064
    },
    "dining_b": {
-    "linear_pct": 2.3,
-    "display_pct": 0.5,
+    "linear_pct": 7.2,
+    "display_pct": 3.4,
     "clip_pct_before": 0.037,
-    "clip_pct_after": 0.0364
+    "clip_pct_after": 0.0334
    },
    "fit_maid": {
     "linear_pct": -21.5,
@@ -337,16 +352,16 @@
     "clip_pct_after": 0.0009
    },
    "living_a": {
-    "linear_pct": 4.6,
-    "display_pct": 2.9,
+    "linear_pct": 5.9,
+    "display_pct": 3.7,
     "clip_pct_before": 0.0007,
-    "clip_pct_after": 0.0119
+    "clip_pct_after": 0.0122
    },
    "living_b": {
-    "linear_pct": 1.0,
-    "display_pct": 0.2,
+    "linear_pct": 4.9,
+    "display_pct": 2.3,
     "clip_pct_before": 0.0017,
-    "clip_pct_after": 0.0017
+    "clip_pct_after": 0.0007
    },
    "master_a": {
     "linear_pct": 1.8,
@@ -361,10 +376,10 @@
     "clip_pct_after": 0.0
    },
    "passage_b": {
-    "linear_pct": 3.8,
-    "display_pct": 1.7,
+    "linear_pct": 7.8,
+    "display_pct": 3.9,
     "clip_pct_before": 0.0013,
-    "clip_pct_after": 0.0022
+    "clip_pct_after": 0.0023
    }
   },
   "bed2": {
@@ -372,8 +387,8 @@
    "display_pct": -3.1
   },
   "dining": {
-   "linear_pct": 1.0,
-   "display_pct": -0.4
+   "linear_pct": 5.1,
+   "display_pct": 2.1
   },
   "fit": {
    "linear_pct": -20.5,
@@ -384,16 +399,16 @@
    "display_pct": 7.5
   },
   "living": {
-   "linear_pct": 2.7,
-   "display_pct": 1.5
+   "linear_pct": 5.3,
+   "display_pct": 3.0
   },
   "master": {
    "linear_pct": 1.0,
    "display_pct": 0.3
   },
   "passage": {
-   "linear_pct": 3.8,
-   "display_pct": 1.7
+   "linear_pct": 7.8,
+   "display_pct": 3.9
   }
  },
  "sampled_hex": [
@@ -524,22 +539,22 @@
    "clip_pct": 0.0
   },
   {
-   "item": "master fan opal dome",
-   "target": "#f0d8a8-ish, not clipped",
-   "view": "master_b_after.jpg",
-   "sampled": "#e2d7c5",
-   "hue": 37,
-   "n": 143,
+   "item": "passage sconce shade: amber frosted glass",
+   "target": "amber, no white opal",
+   "view": "passage_b_after.jpg",
+   "sampled": "#caa184",
+   "hue": 25,
+   "n": 101,
    "clip_pct": 0.0
   },
   {
-   "item": "family fan amber glass (v7 kit, confirmed)",
-   "target": "amber, no white glass, no bulb",
+   "item": "family fan amber glass (lamp inside, low power)",
+   "target": "warm cream/amber ~#f0d8a8, not the brightest",
    "view": "dining_b_after.jpg",
-   "sampled": "#fcf3dc",
-   "hue": 43,
-   "n": 446,
-   "clip_pct": 5.16
+   "sampled": "#e7cda0",
+   "hue": 38,
+   "n": 512,
+   "clip_pct": 0.0
   }
  ],
  "preview_grade_per_view": {
@@ -614,7 +629,7 @@
   "passage_b": {
    "white_balance_K": 3000,
    "exposure": 0.1,
-   "plaster_RminusB": 26,
+   "plaster_RminusB": 27,
    "teak_hue": 14.3
   },
   "master_a": {
@@ -626,21 +641,21 @@
   "living_b": {
    "white_balance_K": 4200,
    "exposure": 0.1,
-   "plaster_RminusB": 8,
-   "teak_hue": 22.2
+   "plaster_RminusB": 9,
+   "teak_hue": 22.3
   },
   "dining_a": {
    "white_balance_K": 4200,
    "exposure": 0.1,
    "plaster_RminusB": 10,
-   "teak_hue": 24.0,
+   "teak_hue": 24.5,
    "sage_hue": 92
   },
   "dining_b": {
    "white_balance_K": 4200,
    "exposure": 0.1,
-   "plaster_RminusB": 3,
-   "teak_hue": 21.8
+   "plaster_RminusB": 4,
+   "teak_hue": 21.9
   }
  },
  "preview_chain": {
@@ -1117,10 +1132,10 @@
    "type": "POINT",
    "room": "Family Lounge",
    "kelvin": 2700.0,
-   "gain": 1.0,
+   "gain": 1.6,
    "kept_upstream": true,
    "energy_old": 70.0,
-   "energy_new": 70.0,
+   "energy_new": 112.0,
    "color_old": [
     1.0,
     1.0,
