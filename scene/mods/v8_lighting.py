@@ -49,7 +49,7 @@ ROOMS = [("Foyer", (1.04, 4.02, 3.38, 5.69)), ("Living", (1.03, -0.49, 4.49, 4.0
 # Measured per-room energy gains (see module doc, step 3, and v8_lighting.json 'measurement'). Rooms that were not measured
 # use the gain of the most similar measured room; anything outside every room uses DEFAULT_GAIN.
 ROOM_GAIN = {
-    'Living': 1.0, 'Dining': 1.0, 'Foyer': 1.0, 'Bedroom 2': 1.0, 'Master Bedroom': 1.0,
+    'Living': 0.93, 'Dining': 0.91, 'Foyer': 0.90, 'Bedroom 2': 0.95, 'Master Bedroom': 1.0,
 }
 SIMILAR = {'Family Lounge': 'Living', 'Deck & Terrace Garden': 'Living', 'Kitchen': 'Dining', 'Wet Kitchen': 'Dining',
            'Utility / Drying': 'Dining', "Maid's Room": 'Bedroom 2', "Maid's Bathroom": 'Bedroom 2', 'Passage & Linen': 'Foyer',
@@ -186,8 +186,11 @@ def fix_foyer(log=print, report=None):
         bpy.context.view_layer.update()
         b = _wbounds(_family(pend))
         if b is not None:
-            lo, hi = b; r = float(getattr(li.data, 'shadow_soft_size', 0.1))
-            target = Vector(((lo.x + hi.x) / 2, (lo.y + hi.y) / 2, lo.z - max(0.12, r + 0.04)))
+            lo, hi = b
+            li.data.shadow_soft_size = min(float(getattr(li.data, 'shadow_soft_size', 0.06)), 0.06)   # small bulb-sized source
+            try: li.visible_glossy = False                    # no blown sphere in the foyer mirror / brass
+            except AttributeError: pass
+            target = Vector(((lo.x + hi.x) / 2, (lo.y + hi.y) / 2, lo.z - 0.10))
             if (li.matrix_world.translation - target).length > 0.005:
                 old = tuple(round(v, 3) for v in li.matrix_world.translation)
                 li.parent = None; li.location = target
