@@ -19,7 +19,7 @@ sc.render.use_compositing = False
 cam = bpy.data.objects.new('v8prev cam', bpy.data.cameras.new('v8prev cam')); sc.collection.objects.link(cam); sc.camera = cam
 cam.data.sensor_width = 36; cam.data.clip_start = 0.05
 VIEWS = {   # (camera, look-at, lens mm, shift_y): level cameras (straight verticals), 1.45-1.55 m eye height, 24 mm
-    'door_view':      ((-4.20, -0.12, 1.50), (-6.6, 2.6), 24, 0.0),
+    'door_view':      ((-4.35, 0.78, 1.50), (-6.2, 3.3), 24, -0.04),
     'crib_wall':      ((-4.85, 2.40, 1.45), (-5.75, 0.0), 24, -0.16),
     'joinery':        ((-7.35, 2.62, 1.50), (-3.8, 2.55), 24, 0.04),
     'glider_corner':  ((-6.97, 2.62, 1.42), (-7.10, 0.20), 24, -0.205),

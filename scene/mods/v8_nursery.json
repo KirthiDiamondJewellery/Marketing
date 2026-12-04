@@ -602,5 +602,21 @@
   "v8_nursery Dhurrie rug",
   "v8_nursery Sage drapes",
   "v8_nursery Fill lights"
- ]
+ ],
+ "review_round1": {
+  "1 mural": "Replaced by the client jungle-walk artwork (references/nursery-mural/jungle_walk_2880x1440.png), composed round the wall chain at 792 src px/m (elephant ~0.6 m, banyan/mango ~1.6 m) by v8_nursery_mural_compose.py -> v8_nursery_mural.png (8813x1440). Elephants once, over the daybed (north/hero wall); south wall = mirrored mango+bamboo, banyan+langur, deer, parakeets over the passage door; cream kept at the sconce, window and joinery; lowest 150 mm fades to cream; paper grain; matte roughness 0.8.",
+  "2 daybed": "Rebuilt per nursery-daybed-ref: walnut satin, 45 mm platform with timber showing on 3 sides, 4 tapered 60->45 mm legs set in 120 mm, oatmeal woven-linen mattress (top 0.42 m), full-length 180 mm bolster at the wall, one chunky-knit ochre cushion with crease/sag, sage throw draped over the foot; old pad and slab removed.",
+  "3 layout": "Daybed alone on the north wall; crib on the south wall; glider in the SW corner angled 15 deg to the crib, drum table beside it, ottoman in front on the rug; rug 2.5 x 2.0 under the glider/ottoman/crib front legs; >= 0.6 m between groups; 0.95 m+ walkways; furniture 70-150 mm off door casings.",
+  "4 chandelier": "Rebuilt: cream ceiling rose, slim chain, turned 40 mm column, 5 smooth S/C-scroll arms (12 mm tube), bobeches, candle sleeves, 140 mm pleated linen shades, a glass drop per arm, ~0.65 m wide, 2700 K.",
+  "5 crown": "Matte painted ochre #c9a24a, roughness 0.6, no grain; stepped cove 170 mm drop with 3 fillets; continuous over joinery and window wall; 25 mm antique-brass drape rod with finials at 2.685 m just under it.",
+  "6 sage": "Shared 'Sage paint' #a3b39b eggshell with roughness variation; 40 mm ogee cap with shadow step; 100 mm base rail with 3 mm bevel and 6 mm shadow gap; wainscot stops at the casings; teak architrave round the passage opening.",
+  "7 knobs": "28-30 mm antique-brass mushroom knobs (shared 'Antique brass', lighter patina) on every drawer, door and the crib drawer.",
+  "8 niche": "Sage shelves with 25 mm nosing; LED in a channel behind a 10 mm lip with an opal diffuser at low emission + camera-invisible area wash lights -> even wash, no streaks.",
+  "9 light": "Camera-invisible window fill (200 W area, behind the sheers) + 2700 K ceiling bounce; sconce lowered to 6 W, wider, moved into clear cream space; whites ~240-245 at p99.",
+  "10 cameras": "Level 24 mm cameras at 1.42-1.50 m; crib_wall shows the whole crib; joinery excludes the chandelier; glider_corner has no crib rail in the foreground; daybed shows the whole daybed without cutting the ottoman.",
+  "11 crib": "Pillow/blanket removed; fitted sheet; folded sage muslin over the end rail.",
+  "12 lumbar": "500 x 300 pillow with soft centre crease and contrast ochre piping (indigo/ochre block print per the boy palette).",
+  "13 pitara": "Domed old-teak box 300 x 200 x 180 with antique-brass corner straps, lid straps, hasp and lock.",
+  "boy palette": "No pink anywhere: dusty-blue drum table, indigo block-print lumbar, sage/ochre dhurrie, sage muslin + throw, wooden elephant in the niche."
+ }
 }

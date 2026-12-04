@@ -36,7 +36,7 @@ def main(src, out):
         for (ex0, ey0, ex1, ey1) in erase:            # paint over motifs that must not appear here
             b[max(0, ey0 - rows[0]):max(0, ey1 - rows[0]), max(0, ex0 - x0):max(0, ex1 - x0)] = cream
         return b
-    def paste(b, u_left, mirror=True, feather=(0.08, 0.08), row0=0):
+    def paste(b, u_left, mirror=True, feather=(0.08, 0.08), row0=0, thr=8.0):
         """b in viewer orientation; u_left = chain u at the viewer's left edge (the larger u)"""
         im = Image.fromarray(np.clip(b, 0, 255).astype(np.uint8))
         im = im.resize((max(1, int(round(im.width * k))), max(1, int(round(im.height * k)))), Image.LANCZOS)
@@ -49,7 +49,8 @@ def main(src, out):
         xa, xb = max(0, cx0), min(W, cx0 + w); ya, yb = max(0, ry), min(H, ry + h)
         if xa >= xb: return
         # content mask: only paint differs from the artwork's own paper -> blank paper drops out, motifs sit on one even cream
-        diff = np.abs(arr - cream).sum(2); cm = np.clip((diff - 22.0) / 40.0, 0, 1)
+        dl = np.maximum(cream.mean() - arr.mean(2), 0); sat = np.maximum((arr.max(2) - arr.min(2)) - (cream.max() - cream.min()), 0)
+        diff = dl * 1.6 + sat * 1.3; cm = np.clip((diff - thr) / 40.0, 0, 1)        # darker or more saturated than the paper = paint
         cm = np.asarray(Image.fromarray((cm * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(2.0))).astype(np.float32) / 255
         vt = np.ones(h, np.float32); ft = int(0.16 * PX); vt[:ft] = np.linspace(0, 1, ft)             # soft top edge
         Afull = (al[None, :] * vt[:, None] * cm)[..., None]
@@ -62,9 +63,9 @@ def main(src, out):
     paste(block(2560, 2880), 3.72 + 0.43, mirror=True, feather=(0.06, 0.0))
     # SOUTH (viewer left = east): parakeets over the passage door, mirrored mango + bamboo, banyan + langur, then the deer, then cream
     paste(block(1650, 2060, rows=(120, 520), erase=((1650, 120, 1700, 260), (1960, 120, 2060, 170))), u_s(-3.80), mirror=False, feather=(0.10, 0.10), row0=120)
-    paste(block(2070, 2880), u_s(-4.62), mirror=False, feather=(0.20, 0.20))
-    paste(block(500, 1090, erase=((1040, 900, 1090, 1405),)), 9.33, mirror=True, feather=(0.20, 0.20))
-    paste(block(0, 520), 8.62, mirror=True, feather=(0.20, 0.22))
+    paste(block(2070, 2880), u_s(-4.62), mirror=False, feather=(0.16, 0.20), thr=48.0)
+    paste(block(500, 1090, erase=((1040, 900, 1090, 1405),)), 9.12, mirror=True, feather=(0.16, 0.16), thr=48.0)
+    paste(block(170, 530), 8.22, mirror=True, feather=(0.12, 0.12), thr=48.0)
     # EAST strip (mostly behind the open passage door): a palm from the left of the artwork, deer erased
     paste(block(0, 330, erase=(deer,)), 12.20, mirror=True, feather=(0.0, 0.08))
     # fade the lowest 150 mm above the cap to cream; light paper / lime grain
@@ -72,7 +73,7 @@ def main(src, out):
     canvas = canvas * f[:, None, None] + cream * (1 - f[:, None, None])
     rng = np.random.default_rng(3)
     lo = rng.normal(0, 1, (H // 48 + 2, W // 48 + 2)).astype(np.float32); lo = np.array(Image.fromarray(lo).resize((W, H), Image.BICUBIC))
-    canvas *= (1 + 0.010 * lo + 0.012 * (rng.random((H, W)).astype(np.float32) - 0.5))[..., None]
+    canvas *= (1 + 0.004 * lo + 0.012 * (rng.random((H, W)).astype(np.float32) - 0.5))[..., None]
     Image.fromarray(np.clip(canvas, 0, 255).astype(np.uint8)).save(out, optimize=True)
     print('mural', out, (W, H), 'cream', cream.round())
 
