@@ -64,6 +64,9 @@ def stage(man, work, fetch=True):
             if r.returncode == 0: ref = f'origin/{b}'; break
         sha = sh('git', 'rev-parse', m.get('sha') or ref).strip()          # 'sha' pins a commit (final manifest); else latest of ref
         subj = sh('git', 'log', '-1', '--format=%h %ci %s', sha).strip()
+        if m.get('min_sha'):                               # orchestrator: 'use <branch> @<sha> or later'
+            ok = subprocess.run(['git', 'merge-base', '--is-ancestor', m['min_sha'], sha], cwd=REPO).returncode == 0
+            if not ok: raise SystemExit(f"{stem}: {ref} @ {sha[:9]} does not contain the required {m['min_sha']}")
         files = [f for f in sh('git', 'ls-tree', '-r', '--name-only', sha, 'scene/mods/').split('\n') if f]
         stem = m['module']
         mine = [f for f in files if f == path or os.path.relpath(f, 'scene/mods').startswith((stem + '.', stem + '_'))]
@@ -258,6 +261,8 @@ def bake_albedo(materials, res=48):
     """mean diffuse albedo (linear RGB) of each material, by a Cycles DIFFUSE/COLOR bake onto a 2 x 2 m plane."""
     bpy = _bpy(); sc = bpy.context.scene; out = {}
     eng = sc.render.engine; sc.render.engine = 'CYCLES'; samp = sc.cycles.samples; sc.cycles.samples = 1
+    hidden = [o for o in bpy.data.objects if not o.hide_render]          # Cycles then syncs only the bake plane, not the 6 GB flat
+    for o in hidden: o.hide_render = True
     me = bpy.data.meshes.new('_bake_plane'); me.from_pydata([(-1, -1, 0), (1, -1, 0), (1, 1, 0), (-1, 1, 0)], [], [(0, 1, 2, 3)])
     me.uv_layers.new(); uv = me.uv_layers[0].data
     for i, c in enumerate([(0, 0), (1, 0), (1, 1), (0, 1)]): uv[i].uv = c
@@ -290,6 +295,8 @@ def bake_albedo(materials, res=48):
             p_.inputs['Metallic'].default_value = v
             if lk is not None: m.node_tree.links.new(lk, p_.inputs['Metallic'])
     bpy.data.objects.remove(ob); bpy.data.meshes.remove(me); bpy.data.images.remove(img)
+    for o in hidden:
+        if o.name in bpy.data.objects: o.hide_render = False
     sc.render.engine = eng; sc.cycles.samples = samp
     return out
 
@@ -322,7 +329,99 @@ def step_door_teak_retune(log):
     return rep
 
 
-GLOBAL = {'door_teak_retune': step_door_teak_retune}
+
+def _retune_mat(m, target_hex, before):
+    """multiply node in front of Base Color (grain kept), or the flat colour set; idempotent per material"""
+    nt = m.node_tree; bsdf = next((n for n in nt.nodes if n.type == 'BSDF_PRINCIPLED'), None)
+    if bsdf is None: return 'no Principled BSDF'
+    old = nt.nodes.get('integration finish retune')
+    if old is not None:
+        src = old.inputs[6].links[0].from_socket if old.inputs[6].is_linked else None
+        nt.nodes.remove(old)
+        if src is not None: nt.links.new(src, bsdf.inputs['Base Color'])
+    tgt = _hex2lin(target_hex)
+    if not bsdf.inputs['Base Color'].is_linked:
+        bsdf.inputs['Base Color'].default_value = (*tgt, 1.0); return 'flat base colour set'
+    gain = [t / max(b, 1e-4) for t, b in zip(tgt, before)]
+    mx = nt.nodes.new('ShaderNodeMix'); mx.name = mx.label = 'integration finish retune'; mx.data_type = 'RGBA'; mx.blend_type = 'MULTIPLY'
+    mx.inputs[0].default_value = 1.0; mx.inputs[7].default_value = (*gain, 1.0)
+    nt.links.new(bsdf.inputs['Base Color'].links[0].from_socket, mx.inputs[6]); nt.links.new(mx.outputs[2], bsdf.inputs['Base Color'])
+    return 'multiply node, gain %s' % [round(g, 3) for g in gain]
+
+
+def _hex_rgb(h): return [int(h[i:i + 2], 16) for i in (1, 3, 5)]
+
+
+def _in_range(h, lo, hi, tol=8):
+    a, l_, u = _hex_rgb(h), _hex_rgb(lo), _hex_rgb(hi)
+    return all(l_[i] - tol <= a[i] <= u[i] + tol for i in range(3))
+
+
+TEAK_SKIP = ('fabric', 'cover', 'cushion', 'groove', 'accent', 'end grain', 'ebonised', 'ebonized', 'glow', 'emit', 'bulb', 'light', 'Door teak')
+BRASS_TARGET, BRASS_ROUGH = '#ad8649', 0.35
+
+
+def step_finish_family_retune(log):
+    """orchestrator (Dec 4, 17:43): every teak-named material outside old teak #6b4428-#8a5a30 -> #7a4f2c; bright / polished brass -> antique
+    brass #ad8649 with roughness >= 0.35. Oak is left alone (the pantry oak is deliberate). Each change is logged with its measured albedo."""
+    bpy = _bpy(); rep = dict(teak=[], brass=[], kept=[])
+    teak = [m for m in bpy.data.materials if m.users and m.use_nodes and 'teak' in m.name.lower() and not any(k.lower() in m.name.lower() for k in TEAK_SKIP)]
+    brass = [m for m in bpy.data.materials if m.users and m.use_nodes and 'brass' in m.name.lower()
+             and not any(k in m.name.lower() for k in ('glow', 'emit', 'bulb', 'light'))]
+    alb = bake_albedo(teak + brass)
+    for m in teak:
+        b = alb.get(m.name)
+        if not b: rep['kept'].append(dict(material=m.name, why='bake failed')); continue
+        h = _lin2hex(b)
+        if _in_range(h, TEAK_LO, TEAK_HI): rep['kept'].append(dict(material=m.name, hex=h)); continue
+        how = _retune_mat(m, TEAK_TARGET, b); after = _lin2hex(bake_albedo([m])[m.name])
+        rep['teak'].append(dict(material=m.name, before=h, after=after, how=how)); log(f'[global] teak retune {m.name}: {h} -> {after} ({how})')
+    lum = lambda h: sum(w * c for w, c in zip((0.2126, 0.7152, 0.0722), _hex_rgb(h)))
+    for m in brass:
+        b = alb.get(m.name)
+        if not b: rep['kept'].append(dict(material=m.name, why='bake failed')); continue
+        h = _lin2hex(b); bright = any(k in m.name.lower() for k in ('bright', 'polish', 'mirror', 'shiny')) or lum(h) > lum(BRASS_TARGET) + 18
+        bsdf = next((n for n in m.node_tree.nodes if n.type == 'BSDF_PRINCIPLED'), None)
+        if not bright or bsdf is None: rep['kept'].append(dict(material=m.name, hex=h)); continue
+        how = _retune_mat(m, BRASS_TARGET, b)
+        r = bsdf.inputs['Roughness']
+        if not r.is_linked and r.default_value < BRASS_ROUGH: r.default_value = BRASS_ROUGH; how += f'; roughness -> {BRASS_ROUGH}'
+        elif r.is_linked:
+            mx = m.node_tree.nodes.new('ShaderNodeMath'); mx.operation = 'MAXIMUM'; mx.inputs[1].default_value = BRASS_ROUGH
+            m.node_tree.links.new(r.links[0].from_socket, mx.inputs[0]); m.node_tree.links.new(mx.outputs[0], r); how += f'; roughness max({BRASS_ROUGH})'
+        after = _lin2hex(bake_albedo([m])[m.name])
+        rep['brass'].append(dict(material=m.name, before=h, after=after, how=how)); log(f'[global] brass retune {m.name}: {h} -> {after} ({how})')
+    log(f"[global] finish families: {len(rep['teak'])} teak + {len(rep['brass'])} brass retuned, {len(rep['kept'])} kept")
+    return rep
+
+
+FLAME_WORDS = ('candle', 'diya', 'flame', 'kuthuvilakku', 'oil lamp', 'wick', 'tealight', 'fire', 'wax lit')
+DAYLIGHT_WORDS = ('sun', 'window fill', 'window', 'daylight', 'sky', 'fill')
+
+
+def step_lights_2700(log):
+    """orchestrator (Dec 4, 17:43): every light / emitter that is not 2700 K becomes 2700 K blackbody, energy kept; exceptions: diya /
+    candle / flame emitters and daylight / window fills"""
+    bpy = _bpy(); rep = dict(lights=[], emissive=[], skipped=[])
+    for o in bpy.data.objects:
+        if o.type != 'LIGHT': continue
+        n = o.name.lower(); L = o.data
+        if any(w in n for w in FLAME_WORDS) or any(w in n for w in DAYLIGHT_WORDS) or L.type == 'SUN': rep['skipped'].append(o.name); continue
+        cur = L.temperature if getattr(L, 'use_temperature', False) else None
+        flat = tuple(round(v, 3) for v in L.color)
+        if cur == 2700 and max(flat) - min(flat) < 0.01: continue
+        L.use_temperature = True; L.temperature = 2700; L.color = (1.0, 1.0, 1.0)
+        rep['lights'].append(dict(light=o.name, before=cur if cur is not None else f'colour {flat}', energy=round(L.energy, 2)))
+    for m in bpy.data.materials:
+        if not m.users or not m.use_nodes or any(w in m.name.lower() for w in FLAME_WORDS): continue
+        for nd in m.node_tree.nodes:
+            if nd.type == 'BLACKBODY' and not nd.inputs['Temperature'].is_linked and abs(nd.inputs['Temperature'].default_value - 2700) > 1:
+                rep['emissive'].append(dict(material=m.name, before=nd.inputs['Temperature'].default_value)); nd.inputs['Temperature'].default_value = 2700
+    for d in rep['lights']: log(f"[global] light -> 2700 K: {d['light']} (was {d['before']}, energy {d['energy']} kept)")
+    for d in rep['emissive']: log(f"[global] emissive -> 2700 K: {d['material']} (was {d['before']} K)")
+    return rep
+
+GLOBAL = {'door_teak_retune': step_door_teak_retune, 'finish_family_retune': step_finish_family_retune, 'lights_2700': step_lights_2700}
 
 
 # ============================================================================================ 3. main
