@@ -10,15 +10,19 @@ except Exception: pass
 sc.render.resolution_x, sc.render.resolution_y, sc.render.resolution_percentage = 1280, 800, 100
 sc.render.image_settings.file_format = 'JPEG'; sc.render.image_settings.quality = 90
 # (name, camera xyz, aim xy (level), lens, frame-centre z at the aim point)
-SHOTS = [
- ('bed2_wardrobe',             (-7.40, -3.98, 1.50), (-4.34, -3.98), 24, 1.62),
- ('bed2_cornice_corner',       (-6.20, -5.25, 1.55), (-4.34, -5.09), 32, 2.70),
- ('bed3_wardrobe',             ( 6.00,  3.30, 1.50), ( 8.93,  2.70), 24, 1.62),
- ('bed3_cornice_corner',       ( 7.00,  2.60, 1.55), ( 8.93,  3.82), 32, 2.70),
- ('maid_almirah',              (-7.70,  7.62, 1.50), (-5.65,  8.69), 24, 1.95),
- ('utility_tall_cupboard',     (-7.00,  6.62, 1.50), (-6.90,  5.18), 24, 2.36),
+SHOTS = [   # name, camera, aim (level), lens, frame-centre z, exposure EV   (integration chain: v5 -> v8_wallfix -> v8_rooms -> v8_fullheight)
+ ('bed2_wardrobe',             (-7.45, -3.60, 1.50), (-4.36, -4.40), 24, 1.60, 0.0),
+ ('bed2_cornice_corner',       (-6.40, -3.40, 1.55), (-4.36, -5.33), 32, 2.70, 0.3),
+ ('bed2_base',                 (-5.05, -2.40, 1.40), (-4.36, -3.60), 24, 0.70, 0.0),
+ ('bed3_wardrobe',             ( 9.50,  0.00, 1.50), ( 8.90,  3.69), 28, 1.60, 0.0),
+ ('bed3_cornice_corner',       ( 8.00,  2.40, 1.55), ( 9.55,  3.69), 32, 2.70, 0.3),
+ ('bed3_base',                 ( 7.00,  2.60, 1.40), ( 8.60,  3.69), 24, 0.85, 0.0),
+ ('maid_almirah',              (-7.70,  7.62, 1.50), (-5.65,  8.69), 24, 1.95, -0.3),
+ ('utility_tall_cupboard',     (-7.00,  6.62, 1.50), (-6.90,  5.18), 24, 2.36, 0.0),
+ ('utility_base',              (-7.00,  6.62, 1.40), (-6.90,  5.18), 24, 0.90, 0.0),
 ]
-for name, cam, aim, lens, zc in SHOTS:
+for name, cam, aim, lens, zc, ev in SHOTS:
+    sc.view_settings.exposure = ev
     if only and not any(k in name for k in only): continue
     cam = V(cam); d = V((aim[0] - cam.x, aim[1] - cam.y, 0)); D = d.length; d.normalize()
     cd = bpy.data.cameras.new(name); cd.lens = lens; cd.sensor_width = 36; cd.sensor_fit = 'HORIZONTAL'; cd.clip_start = 0.05
