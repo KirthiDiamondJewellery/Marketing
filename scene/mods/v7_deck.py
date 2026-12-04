@@ -375,8 +375,8 @@ def build_bar():
         o = _bottle(f'Bar bottle {k}', kind, mm, cap); o.location = (x, WALL_Y - 0.15, z1); A(o)
     car = _lathe('Bar carafe', [(0, 0), (0.045, 0), (0.05, 0.02), (0.052, 0.11), (0.03, 0.17), (0.026, 0.23), (0.031, 0.25), (0.027, 0.25), (0.022, 0.23), (0.026, 0.17), (0.047, 0.11), (0.045, 0.024), (0, 0.006)], clear, 40)
     car.location = (SH1 - 0.16, WALL_Y - 0.15, z1); A(car)
-    for k, x in enumerate((SH0 + 0.12, SH0 + 0.23)):
-        o = _wineglass(f'Bar shelf wine glass {k}', clear); o.location = (x, WALL_Y - 0.14, 1.67); A(o)
+    for k, (x, h, r) in enumerate(((SH0 + 0.12, 0.10, 0.036), (SH0 + 0.23, 0.085, 0.042))):      # two tumblers (stemmed glasses read as floating bowls from below)
+        o = _tumbler(f'Bar shelf tumbler {k}', clear, h=h, r=r); o.location = (x, WALL_Y - 0.14, 1.67 + 0.0005); A(o)
     bowl = _lathe('Bar shelf brass bowl', [(0, 0), (0.05, 0), (0.09, 0.04), (0.095, 0.05), (0.088, 0.05), (0.045, 0.006), (0, 0.006)], brass, 40); bowl.location = (SH1 - 0.17, WALL_Y - 0.14, 1.67); A(bowl)
     for k, x in enumerate(SCONCE_X):
         sc = VB.make_globe_sconce(PFX + f'Bar sconce {k}', brass); sc.matrix_world = _T(x, WALL_Y - 0.028, SCONCE_Z) @ _RZ(0); A(sc)
