@@ -4,7 +4,8 @@
     python3.13 tools/walk_v8.py split N                      # N balanced contiguous frame ranges (one per session), as F0 F1 lines
     python3.13 tools/walk_v8.py pathcheck                    # camera clearance against tall furniture / curtains in the v8 blend
     python3.13 tools/walk_v8.py wbplan [views.json]                # per-frame WB/EV: room WB from the overview probes, 1 s blends -> OUT/wb_plan.json
-    python3.13 tools/walk_v8.py frames F0 F1 [STEP]          # render frames [F0, F1) -> OUT/f_#####.exr (existing frames skipped)
+    python3.13 tools/walk_v8.py frames2 F0 F1               # RECOMMENDED: per-frame OIDN at SPP_DN (8) -> OUT/out/o_#####.png directly (no synth)
+    python3.13 tools/walk_v8.py frames F0 F1 [STEP]          # walk3 frames (6 spp EXR, needs synth; foil artefacts on v8 plaster)
     python3.13 tools/walk_v8.py synth F0 F1                  # accumulate + OIDN + grade -> OUT/out/o_#####.png (needs RADIUS frames
                                                              #   either side of the range: give each session its range +- 6 frames)
     python3.13 tools/walk_v8.py assemble [mp4]               # OUT/out/o_*.png -> renders/v8/Walkthrough-v8.mp4 (24 fps, interpolated)
@@ -82,6 +83,41 @@ def main():
             if not seg or seg[-1][1] != names[f]: seg.append([f, names[f], tgt[f][0], tgt[f][1]])
         for f0, n, wb, ev in seg: print(f'frame {f0:5d}  {n}: {wb:.0f} K {ev:+.2f} EV')
         print('wrote', pp)
+    elif mode == 'frames2':
+        # build-7 test: 6 spp + temporal synth leaves crinkled-foil OIDN artefacts on the bump-mapped plaster / terrazzo; a per-frame
+        # Cycles OIDN at SPP_DN (8) is clean (renders/v8-tests/walk_f252_ref_spp8.png) at ~1.2x the 6 spp cost. Same camera path, light
+        # paths, glass and grade as walk3/synth; writes the display-referred PNG straight to OUT/out/o_#####.png (no synth pass needed).
+        import bpy, time
+        f0, f1 = int(a[1]), int(a[2]); fps = float(os.environ['FPS']); res = int(os.environ['RES']); spp = int(os.environ.get('SPP_DN', '8'))
+        sys.path[:0] = [SCENE, os.path.join(SCENE, 'mods'), os.path.join(SCENE, 'tools')]
+        bpy.ops.wm.open_mainfile(filepath=os.environ['BLEND'])
+        import campath as cp, detglass
+        sc = bpy.context.scene; cam = sc.camera; detglass.fix_scene_glass()
+        ceil = bpy.data.objects.get('Ceilings')
+        if ceil: ceil.hide_render = False
+        c = sc.cycles; sc.render.engine = 'CYCLES'; c.device = 'CPU'; c.use_adaptive_sampling = False; c.samples = spp
+        c.use_denoising = True
+        try: c.denoiser = 'OPENIMAGEDENOISE'; c.denoising_input_passes = 'RGB_ALBEDO_NORMAL'; c.denoising_prefilter = 'ACCURATE'
+        except Exception as e: print('denoiser', e)
+        B = int(os.environ.get('BOUNCES', 8)); c.max_bounces = B; c.diffuse_bounces = int(os.environ.get('DIFF', 4)); c.glossy_bounces = min(B, 4)
+        c.transmission_bounces = B; c.transparent_max_bounces = max(B, 12); c.sample_clamp_indirect = float(os.environ['CLAMP_IND'])
+        c.caustics_reflective = False; c.caustics_refractive = False; c.blur_glossy = 1.0; c.use_animated_seed = False
+        if os.environ.get('GUIDING', '1') == '1':
+            try: c.use_guiding = True; c.use_surface_guiding = True; c.guiding_training_samples = 64
+            except Exception as e: print('guiding', e)
+        sc.render.use_persistent_data = True; sc.render.film_transparent = False; sc.render.use_motion_blur = False
+        sc.render.resolution_x, sc.render.resolution_y, sc.render.resolution_percentage = res, res * 9 // 16, 100
+        sc.render.image_settings.file_format = 'PNG'; sc.render.image_settings.color_mode = 'RGB'; sc.render.image_settings.color_depth = '8'
+        vs = sc.view_settings; vs.use_white_balance = True; ev0 = vs.exposure
+        pp = os.path.join(os.environ['OUT'], 'wb_plan.json'); plan = json.load(open(pp)) if os.path.exists(pp) else {}
+        od = os.path.join(os.environ['OUT'], 'out'); os.makedirs(od, exist_ok=True)
+        for f in range(f0, f1):
+            path = os.path.join(od, f'o_{f:05d}.png')
+            if os.path.exists(path): continue
+            k = plan.get(str(f)); vs.white_balance_temperature = k[0] if k else float(os.environ['WB']); vs.exposure = ev0 + (k[1] if k else 0.0)
+            cp.apply(cam, f / fps); c.seed = f; sc.render.filepath = path[:-4] + '.part.png'; t = time.time()
+            bpy.ops.render.render(write_still=True); os.replace(path[:-4] + '.part.png', path)
+            print(f'rendered {os.path.basename(path)} t={f / fps:.3f}s spp={spp} wb={vs.white_balance_temperature:.0f} in {time.time() - t:.1f}s', flush=True)
     elif mode == 'frames':
         os.makedirs(os.environ['OUT'], exist_ok=True)
         run_script(os.path.join(SCENE, 'walk3.py'), ['frames'] + a[1:],
