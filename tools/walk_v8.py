@@ -4,7 +4,9 @@
     python3.13 tools/walk_v8.py split N                      # N balanced contiguous frame ranges (one per session), as F0 F1 lines
     python3.13 tools/walk_v8.py pathcheck                    # camera clearance against tall furniture / curtains in the v8 blend
     python3.13 tools/walk_v8.py wbplan [views.json]                # per-frame WB/EV: room WB from the overview probes, 1 s blends -> OUT/wb_plan.json
-    python3.13 tools/walk_v8.py frames2 F0 F1               # RECOMMENDED: per-frame OIDN at SPP_DN (8) -> OUT/out/o_#####.png directly (no synth)
+    python3.13 tools/walk_v8.py frames2 F0 F1               # per-frame OIDN at SPP_DN (12), fixed SEED -> OUT/out/o_#####.png (no synth)
+    python3.13 tools/walk_v8.py segment K N                  # WORKER: segment K (0-based) of N = frames2 + CRF 12 H.264 OUT/seg_kKK.mp4 + .frames.json
+    python3.13 tools/walk_v8.py concat DIR [out.mp4]         # W: abutting seg_k*.mp4 from one blend -> the video (INTERP=1: minterpolate to 24 fps)
     python3.13 tools/walk_v8.py frames F0 F1 [STEP]          # walk3 frames (6 spp EXR, needs synth; foil artefacts on v8 plaster)
     python3.13 tools/walk_v8.py synth F0 F1                  # accumulate + OIDN + grade -> OUT/out/o_#####.png (needs RADIUS frames
                                                              #   either side of the range: give each session its range +- 6 frames)
@@ -88,7 +90,7 @@ def main():
         # Cycles OIDN at SPP_DN (8) is clean (renders/v8-tests/walk_f252_ref_spp8.png) at ~1.2x the 6 spp cost. Same camera path, light
         # paths, glass and grade as walk3/synth; writes the display-referred PNG straight to OUT/out/o_#####.png (no synth pass needed).
         import bpy, time
-        f0, f1 = int(a[1]), int(a[2]); fps = float(os.environ['FPS']); res = int(os.environ['RES']); spp = int(os.environ.get('SPP_DN', '8'))
+        f0, f1 = int(a[1]), int(a[2]); fps = float(os.environ['FPS']); res = int(os.environ['RES']); spp = int(os.environ.get('SPP_DN', '12'))
         sys.path[:0] = [SCENE, os.path.join(SCENE, 'mods'), os.path.join(SCENE, 'tools')]
         bpy.ops.wm.open_mainfile(filepath=os.environ['BLEND'])
         import campath as cp, detglass
@@ -102,6 +104,7 @@ def main():
         B = int(os.environ.get('BOUNCES', 8)); c.max_bounces = B; c.diffuse_bounces = int(os.environ.get('DIFF', 4)); c.glossy_bounces = min(B, 4)
         c.transmission_bounces = B; c.transparent_max_bounces = max(B, 12); c.sample_clamp_indirect = float(os.environ['CLAMP_IND'])
         c.caustics_reflective = False; c.caustics_refractive = False; c.blur_glossy = 1.0; c.use_animated_seed = False
+        SEED = int(os.environ.get('SEED', '0'))           # FIXED seed for every frame: the per-frame OIDN residual does not crawl (orchestrator 22:20)
         if os.environ.get('GUIDING', '1') == '1':
             try: c.use_guiding = True; c.use_surface_guiding = True; c.guiding_training_samples = 64
             except Exception as e: print('guiding', e)
@@ -115,9 +118,38 @@ def main():
             path = os.path.join(od, f'o_{f:05d}.png')
             if os.path.exists(path): continue
             k = plan.get(str(f)); vs.white_balance_temperature = k[0] if k else float(os.environ['WB']); vs.exposure = ev0 + (k[1] if k else 0.0)
-            cp.apply(cam, f / fps); c.seed = f; sc.render.filepath = path[:-4] + '.part.png'; t = time.time()
+            cp.apply(cam, f / fps); c.seed = SEED; sc.render.filepath = path[:-4] + '.part.png'; t = time.time()
             bpy.ops.render.render(write_still=True); os.replace(path[:-4] + '.part.png', path)
             print(f'rendered {os.path.basename(path)} t={f / fps:.3f}s spp={spp} wb={vs.white_balance_temperature:.0f} in {time.time() - t:.1f}s', flush=True)
+    elif mode == 'segment':
+        # worker deliverable: segment k of N (0-based) = frames2 over its range, then a CRF 12 H.264 segment + frames.json
+        k, n = int(a[1]), int(a[2]); nf, _ = nframes(); b = [round(i * nf / n) for i in range(n + 1)]; f0, f1 = b[k], b[k + 1]
+        if '--frames-only' not in a:
+            r = subprocess.run([sys.executable, os.path.abspath(__file__), 'frames2', str(f0), str(f1)], env=os.environ)
+            if r.returncode: sys.exit(r.returncode)
+        od = os.path.join(os.environ['OUT'], 'out'); have = [f for f in range(f0, f1) if os.path.exists(os.path.join(od, f'o_{f:05d}.png'))]
+        if len(have) != f1 - f0: sys.exit(f'segment {k}: {f1 - f0 - len(have)} frames missing in {od}; re-run frames2 {f0} {f1}')
+        seg = os.path.join(os.environ['OUT'], f'seg_k{k:02d}.mp4'); fps = os.environ['FPS']
+        subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-framerate', fps, '-start_number', str(f0), '-i', os.path.join(od, 'o_%05d.png'),
+                        '-frames:v', str(f1 - f0), '-c:v', 'libx264', '-preset', 'slow', '-crf', '12', '-pix_fmt', 'yuv420p', seg], check=True)
+        meta = dict(k=k, n=n, f0=f0, f1=f1, frames=f1 - f0, fps=float(fps), spp=int(os.environ.get('SPP_DN', '12')), seed=int(os.environ.get('SEED', '0')),
+                    blend=os.environ['BLEND'], blend_sha256=subprocess.run(['sha256sum', os.environ['BLEND']], capture_output=True, text=True).stdout.split()[0],
+                    wb_plan=os.path.exists(os.path.join(os.environ['OUT'], 'wb_plan.json')))
+        json.dump(meta, open(os.path.join(os.environ['OUT'], f'seg_k{k:02d}.frames.json'), 'w'), indent=1)
+        print('wrote', seg, meta)
+    elif mode == 'concat':
+        # W: segments seg_kNN.mp4 (from the worker branches) in order -> one video; INTERP=1 adds minterpolate 12 -> 24 fps
+        d = a[1]; segs = sorted(f for f in os.listdir(d) if f.startswith('seg_k') and f.endswith('.mp4'))
+        metas = [json.load(open(os.path.join(d, x[:-4] + '.frames.json'))) for x in segs]
+        assert [m['k'] for m in metas] == list(range(len(metas))), f'segments missing: have {[m["k"] for m in metas]}'
+        assert all(metas[i]['f1'] == metas[i + 1]['f0'] for i in range(len(metas) - 1)), 'frame ranges do not abut'
+        assert len({m['blend_sha256'] for m in metas}) == 1, 'segments rendered from different v8.blend files'
+        lst = os.path.join(d, 'concat.txt'); open(lst, 'w').write(''.join(f"file '{os.path.join(d, x)}'\n" for x in segs))
+        out = a[2] if len(a) > 2 else os.path.join(REPO, 'renders', 'v8', 'Walkthrough-v8.mp4'); os.makedirs(os.path.dirname(out), exist_ok=True)
+        vf = ['-vf', 'minterpolate=fps=24:mi_mode=mci:mc_mode=aobmc:me_mode=bidir:vsbmc=1,format=yuv420p'] if os.environ.get('INTERP') == '1' else []
+        subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-f', 'concat', '-safe', '0', '-i', lst] + vf +
+                       ['-c:v', 'libx264', '-preset', 'slow', '-crf', '16', '-pix_fmt', 'yuv420p', '-movflags', '+faststart', out], check=True)
+        print('wrote', out, f'{sum(m["frames"] for m in metas)} frames from {len(segs)} segments')
     elif mode == 'frames':
         os.makedirs(os.environ['OUT'], exist_ok=True)
         run_script(os.path.join(SCENE, 'walk3.py'), ['frames'] + a[1:],

@@ -23,6 +23,7 @@ def args():
     ap.add_argument('--res', default='1280x800'); ap.add_argument('--rooms', default=''); ap.add_argument('--list', action='store_true')
     ap.add_argument('--threads', type=int, default=0); ap.add_argument('--force', action='store_true')
     ap.add_argument('--build-log', default='~/w/out/integration/build_log.json')
+    ap.add_argument('--probe-only', action='store_true', help='only the per-room WB probe -> views.json (for walk_v8 wbplan), no full renders')
     ap.add_argument('--grade', default='auto', help="'auto' (neutral R-B test, coordinator 18:49), 'energy' (daylight vs lamp luminance), or a fixed WB in K")
     return ap.parse_args(sys.argv[sys.argv.index('--') + 1:] if '--' in sys.argv else sys.argv[1:])
 
@@ -407,7 +408,7 @@ def main():
         p, yaw = pick_camera(name, r, dg, cd.lens)
         cam.location = p; cam.rotation_euler = Euler((math.pi / 2, 0, yaw - math.pi / 2))
         bpy.context.view_layer.update()        # matrix_world must follow BEFORE the probe ray-casts (else they use the previous camera)
-        if os.path.exists(os.path.join(a.out, '%02d_%s.jpg' % (i, name.lower().replace(' & ', '_').replace(' / ', '_').replace("'", '').replace(' ', '_')))) and not a.force:
+        if not a.probe_only and os.path.exists(os.path.join(a.out, '%02d_%s.jpg' % (i, name.lower().replace(' & ', '_').replace(' / ', '_').replace("'", '').replace(' ', '_')))) and not a.force:
             print(f'[render] {name}: exists, skipped', flush=True); continue
         if a.grade == 'auto': g = probe_wb4(sc, tempfile.gettempdir(), room=name, cam=cam, dg=dg)
         elif a.grade == 'ladder3': g = probe_wb3(sc, tempfile.gettempdir(), room=name, cam=cam, dg=dg)
@@ -415,6 +416,11 @@ def main():
         elif a.grade == 'energy': g = probe_wb(sc, tempfile.gettempdir(), room=name)
         else: g = dict(wb=float(a.grade), ev=0.0)
         sc.view_settings.white_balance_temperature = g['wb']; sc.view_settings.exposure = ev0 + g['ev']
+        if a.probe_only:
+            meta['probe_%02d_%s' % (i, name)] = dict(room=name, rect=[round(v, 3) for v in r[:4]], cam=[round(v, 3) for v in p], wb=g['wb'],
+                                                    exposure_ev=round(sc.view_settings.exposure, 2), grade=g, probe_only=True)
+            json.dump(meta, open(os.path.join(a.out, 'views.json'), 'w'), indent=1); print(f"[probe] {name}: {g['wb']:.0f} K {g['ev']:+.2f} EV ({g['test']})", flush=True)
+            continue
         fn = '%02d_%s.jpg' % (i, name.lower().replace(' & ', '_').replace(' / ', '_').replace("'", '').replace(' ', '_'))
         sc.render.filepath = os.path.join(a.out, fn); t = time.time()
         if os.path.exists(sc.render.filepath) and not a.force: print(f'[render] {fn} exists, skipped', flush=True); continue

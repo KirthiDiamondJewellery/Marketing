@@ -516,10 +516,19 @@ def main():
     ap.add_argument('--no-fetch', action='store_true'); ap.add_argument('--no-stage', action='store_true')
     ap.add_argument('--from', dest='frm', type=int, default=1); ap.add_argument('--to', type=int, default=0)
     ap.add_argument('--checkpoint-every', type=int, default=0)
+    ap.add_argument('--pins', default='', help='FINAL_MANIFEST.json: {module: sha} pins every listed module (overrides prefer / min_sha)')
     ap.add_argument('--global-only', action='store_true', help='re-run only the global steps on out_blend (idempotent) and save it')
     ap.add_argument('--steps', default='', help='with --global-only: comma list of global steps (default: all in the manifest)')
     a = ap.parse_args(sys.argv[sys.argv.index('--') + 1:] if '--' in sys.argv else sys.argv[1:])
     man = json.load(open(a.manifest)); work = os.path.expanduser(a.workdir)
+    if a.pins:                                               # orchestrator's final SHA list at 00:30
+        P = json.load(open(a.pins)); P = P.get('modules', P)
+        for m in man['modules']:
+            sha = P.get(m['module'])
+            if isinstance(sha, dict): sha = sha.get('sha')
+            if sha: m['sha'] = sha; m.pop('prefer', None); m.pop('min_sha', None)
+        miss = [m['module'] for m in man['modules'] if m['module'] not in P]
+        if miss: print('[integrate] WARNING: modules without a pin (latest of their branch is used):', miss, flush=True)
     WORKDIR = work
     out_blend = os.path.expanduser(a.out or man['out_blend']); base = os.path.expanduser(man['base_blend'])
     idir = os.path.join(work, 'out', 'integration'); rdir = os.path.join(idir, 'reports'); os.makedirs(rdir, exist_ok=True)
