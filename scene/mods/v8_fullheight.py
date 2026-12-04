@@ -331,7 +331,7 @@ def _wall_limits(sc, dg, F, xr, yr, zs, skip, reach=0.06):
                              ('B', (cx, yr[1] - 0.012, 0), (0, 1, 0), 'x')):
         best = None
         for z in zs:
-            for f in (-0.35, 0, 0.35):
+            for f in (-0.48, -0.25, 0, 0.25, 0.48):        # full depth / width: a column may cover only the back of an end
                 q = list(p); q[2] = z
                 if span == 'y': q[1] = cy + f * (yr[1] - yr[0])
                 else: q[0] = cx + f * (xr[1] - xr[0])
