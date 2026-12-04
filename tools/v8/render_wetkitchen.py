@@ -22,7 +22,7 @@ if os.environ.get('SPP'): sc.cycles.samples = int(os.environ['SPP'])
 import json
 CAMS.update({k: tuple(v) for k, v in json.loads(os.environ.get('CAMS', '{}')).items()}); r.image_settings.file_format = 'JPEG'; r.image_settings.quality = 90
 vs = sc.view_settings
-WB = {'wet_kitchen_a': 4300.0}   # 06 is lamp-lit (no window): 3500 K   # daylight-dominant views; lamp-lit / evening views 3500 K
+WB = {'kitchen_arch_from_dining': 5000.0, 'passage_arch_from_lounge': 5000.0}   # STYLE @380a094: daylight-lit views 5000 K; the windowless wet kitchen + pantry are lamp-lit (3500 K)
 WB_K = 3500.0   # global preview grade (STYLE.md): lamps 2700 K, camera white balance 3500 K on every preview
 cd = bpy.data.cameras.new('v7cam'); cam = bpy.data.objects.new('v7cam', cd); sc.collection.objects.link(cam); sc.camera = cam
 cd.sensor_width = 36; cd.clip_start = 0.05
