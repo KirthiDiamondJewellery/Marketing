@@ -1,7 +1,8 @@
 {
  "package": "v8_skirting",
  "created": [
-  "v8_skirting Bedroom 1 – teak skirting",
+  "v8_skirting Foyer – entrance architrave",
+  "v8_skirting outside – entrance architrave",
   "v8_skirting Bedroom 2 – teak skirting",
   "v8_skirting Bedroom 3 – teak skirting",
   "v8_skirting Dining – teak skirting",
@@ -16,35 +17,110 @@
   "v8_skirting Wet Kitchen – stone skirting"
  ],
  "removed": [],
- "moved": [],
- "modified": [],
+ "moved": [
+  {
+   "group": "Door Foyer – outside",
+   "objects": [
+    "Door Foyer – outside brass",
+    "Door Foyer – outside hinge 1",
+    "Door Foyer – outside hinge 2",
+    "Door Foyer – outside hinge 3",
+    "Door Foyer – outside leaf"
+   ],
+   "delta_m": [
+    0.0325,
+    0.0
+   ],
+   "why": "door leaf set back inside its lining (it stood proud of the wall face)"
+  },
+  {
+   "group": "#103",
+   "objects": [
+    "Bedroom 2 – Curtains #103"
+   ],
+   "delta_m": [
+    0.0093,
+    0.0
+   ],
+   "why": "pushed off the wall so the skirting runs on behind it"
+  },
+  {
+   "group": "#137",
+   "objects": [
+    "Family Lounge – Plant #137"
+   ],
+   "delta_m": [
+    0.0,
+    0.0146
+   ],
+   "why": "pushed off the wall so the skirting runs on behind it"
+  },
+  {
+   "group": "#138",
+   "objects": [
+    "Family Lounge – Curtains #138"
+   ],
+   "delta_m": [
+    -0.0147,
+    0.0
+   ],
+   "why": "pushed off the wall so the skirting runs on behind it"
+  },
+  {
+   "group": "#140",
+   "objects": [
+    "Bedroom 3 – Bed #140"
+   ],
+   "delta_m": [
+    0.0158,
+    0.0
+   ],
+   "why": "pushed off the wall so the skirting runs on behind it"
+  },
+  {
+   "group": "#148",
+   "objects": [
+    "Bedroom 3 – Curtains #148"
+   ],
+   "delta_m": [
+    -0.0092,
+    0.0264
+   ],
+   "why": "pushed off the wall so the skirting runs on behind it"
+  }
+ ],
+ "modified": [
+  {
+   "name": "Threshold Wet Kitchen – Kitchen threshold",
+   "change": "material Stone threshold -> PBR Floor kota (floor of Wet Kitchen)"
+  }
+ ],
  "skipped_rooms": {
   "Bathroom 1": "already has skirting: Bathroom 1 – cove skirting N 0, Bathroom 1 – cove skirting S 0, Bathroom 1 – cove skirting W 0",
   "Master Bedroom": "already has skirting: Master Bedroom – teak skirting",
   "Powder Room": "already has skirting: Powder Room – skirting E, Powder Room – skirting N 0, Powder Room – skirting S 0, Powder Room – skirting W 0",
+  "Bedroom 1": "own base detail (nursery sage wainscot) - left to its package",
   "Deck & Terrace Garden": "outdoor",
   "West Balcony": "outdoor"
  },
  "length_m": {
-  "Bedroom 1": 8.94,
-  "Bedroom 2": 11.58,
-  "Bedroom 3": 11.0,
-  "Dining": 3.7,
-  "Family Lounge": 3.95,
-  "Foyer": 4.7,
-  "Kitchen": 2.42,
+  "Bedroom 2": 11.61,
+  "Bedroom 3": 12.77,
+  "Dining": 3.94,
+  "Family Lounge": 4.09,
+  "Foyer": 4.56,
+  "Kitchen": 2.36,
   "Living": 1.33,
   "Maid's Bathroom": 2.82,
   "Maid's Room": 7.42,
   "Passage & Linen": 0.6,
   "Utility / Drying": 6.03,
-  "Wet Kitchen": 3.23
+  "Wet Kitchen": 3.19
  },
  "pieces": {
-  "Bedroom 1": 7,
   "Bedroom 2": 7,
   "Bedroom 3": 12,
-  "Dining": 6,
+  "Dining": 7,
   "Family Lounge": 7,
   "Foyer": 4,
   "Kitchen": 5,
@@ -56,24 +132,12 @@
   "Wet Kitchen": 10
  },
  "stops": {
-  "Bedroom 1": [
-   "Bedroom 1 – Bed #77 wood Z",
-   "Bedroom 1 – Nightstand #78 mesh",
-   "Bedroom 1 – Nightstand #79 mesh",
-   "Door Bath 1 – Bed 1 threshold",
-   "Door Bed 1 – Passage & Linen threshold",
-   "Sliding door West Balcony – Bed 1 sill"
-  ],
   "Bedroom 2": [
-   "Bedroom 2 – Curtains #103_cloth1",
    "Door Bath 2 – Bed 2 threshold",
    "Door Passage & Linen – Bed 2 threshold",
    "Sliding door West Balcony – Bed 2 sill"
   ],
   "Bedroom 3": [
-   "Bedroom 3 – Bed #140 wood Z",
-   "Bedroom 3 – Curtains #148_cloth0",
-   "Bedroom 3 – Curtains #148_cloth1",
    "Bedroom 3 – Wardrobe #143 skirt",
    "Door Bed 3 – Bath 3 threshold",
    "Door Living – Bed 3 threshold",
@@ -84,16 +148,12 @@
   ],
   "Family Lounge": [
    "Door Family Lounge – Master Bed threshold",
-   "Family Lounge – Curtains #138_cloth0",
-   "Family Lounge – Curtains #138_cloth1",
-   "Family Lounge – TV unit #125 leg.001",
-   "Family Lounge – TV unit #125 leg.003",
    "Family Lounge – brick TV wall",
-   "Sliding door Family Lounge – Deck & Terrace Garden sill",
-   "potted_plant_01_pot.009"
+   "Sliding door Family Lounge – Deck & Terrace Garden sill"
   ],
   "Foyer": [
-   "Door Foyer – outside threshold"
+   "Door Foyer – outside threshold",
+   "v8_skirting Foyer – entrance architrave"
   ],
   "Kitchen": [
    "Kitchen fitout.graphite",
@@ -184,10 +244,10 @@
    ],
    "off": -3.469,
    "a": 3.9451,
-   "b": 4.0175,
+   "b": 3.9975,
    "ends": [
     "square",
-    "square"
+    "stop block"
    ]
   },
   {
@@ -281,7 +341,7 @@
    ]
   },
   {
-   "room": "Bedroom 1",
+   "room": "Bedroom 2",
    "n": [
     1.0,
     -0.0
@@ -291,29 +351,11 @@
     1.0
    ],
    "off": -7.869,
-   "a": -0.2825,
-   "b": 0.553,
+   "a": -5.3373,
+   "b": -5.0314,
    "ends": [
     "inner",
-    "square"
-   ]
-  },
-  {
-   "room": "Bedroom 1",
-   "n": [
-    1.0,
-    -0.0
-   ],
-   "d": [
-    0.0,
-    1.0
-   ],
-   "off": -7.869,
-   "a": 2.575,
-   "b": 3.0675,
-   "ends": [
-    "square",
-    "inner"
+    "stop block"
    ]
   },
   {
@@ -327,28 +369,10 @@
     1.0
    ],
    "off": -7.869,
-   "a": -5.3125,
-   "b": -5.0114,
-   "ends": [
-    "square",
-    "square"
-   ]
-  },
-  {
-   "room": "Bedroom 2",
-   "n": [
-    1.0,
-    -0.0
-   ],
-   "d": [
-    0.0,
-    1.0
-   ],
-   "off": -7.869,
-   "a": -2.9625,
+   "a": -2.9693,
    "b": -2.0125,
    "ends": [
-    "square",
+    "stop block",
     "inner"
    ]
   },
@@ -561,10 +585,10 @@
     1.0
    ],
    "off": -3.469,
-   "a": 4.0175,
+   "a": 4.0375,
    "b": 4.13,
    "ends": [
-    "square",
+    "stop block",
     "square"
    ]
   },
@@ -580,10 +604,10 @@
    ],
    "off": -3.469,
    "a": 5.5872,
-   "b": 5.79,
+   "b": 5.77,
    "ends": [
     "square",
-    "square"
+    "stop block"
    ]
   },
   {
@@ -597,10 +621,10 @@
     1.0
    ],
    "off": -3.469,
-   "a": 6.7116,
+   "a": 6.7316,
    "b": 7.6275,
    "ends": [
-    "square",
+    "stop block",
     "inner"
    ]
   },
@@ -634,10 +658,10 @@
    ],
    "off": 3.769,
    "a": -6.8277,
-   "b": -6.7116,
+   "b": -6.7316,
    "ends": [
     "square",
-    "square"
+    "stop block"
    ]
   },
   {
@@ -651,10 +675,10 @@
     -1.0
    ],
    "off": 3.769,
-   "a": -5.79,
+   "a": -5.77,
    "b": -4.7975,
    "ends": [
-    "square",
+    "stop block",
     "inner"
    ]
   },
@@ -835,7 +859,7 @@
    "b": -4.0175,
    "ends": [
     "square",
-    "square"
+    "outer"
    ]
   },
   {
@@ -852,8 +876,26 @@
    "a": 4.0175,
    "b": 5.6875,
    "ends": [
-    "square",
+    "outer",
     "inner"
+   ]
+  },
+  {
+   "room": "Dining",
+   "n": [
+    0.0,
+    -1.0
+   ],
+   "d": [
+    1.0,
+    0.0
+   ],
+   "off": -4.0175,
+   "a": 0.781,
+   "b": 1.036,
+   "ends": [
+    "outer",
+    "outer"
    ]
   },
   {
@@ -872,96 +914,6 @@
    "ends": [
     "inner",
     "outer"
-   ]
-  },
-  {
-   "room": "Bedroom 1",
-   "n": [
-    0.0,
-    -1.0
-   ],
-   "d": [
-    1.0,
-    0.0
-   ],
-   "off": -3.0675,
-   "a": -7.869,
-   "b": -7.8404,
-   "ends": [
-    "inner",
-    "square"
-   ]
-  },
-  {
-   "room": "Bedroom 1",
-   "n": [
-    0.0,
-    -1.0
-   ],
-   "d": [
-    1.0,
-    0.0
-   ],
-   "off": -3.0422,
-   "a": -4.3509,
-   "b": -3.569,
-   "ends": [
-    "square",
-    "square"
-   ]
-  },
-  {
-   "room": "Bedroom 1",
-   "n": [
-    -1.0,
-    -0.0
-   ],
-   "d": [
-    0.0,
-    -1.0
-   ],
-   "off": 3.569,
-   "a": -3.0175,
-   "b": 0.2825,
-   "ends": [
-    "square",
-    "inner"
-   ]
-  },
-  {
-   "room": "Bedroom 1",
-   "n": [
-    0.0,
-    1.0
-   ],
-   "d": [
-    -1.0,
-    0.0
-   ],
-   "off": -0.2825,
-   "a": 3.569,
-   "b": 3.7685,
-   "ends": [
-    "inner",
-    "square"
-   ]
-  },
-  {
-   "room": "Bedroom 1",
-   "n": [
-    0.0,
-    1.0
-   ],
-   "d": [
-    -1.0,
-    0.0
-   ],
-   "off": -0.2825,
-   "a": 4.5695,
-   "b": 7.869,
-   "ends": [
-    "square",
-    "inner"
    ]
   },
   {
@@ -1086,7 +1038,7 @@
    "a": -5.3625,
    "b": -2.0125,
    "ends": [
-    "square",
+    "inner",
     "outer"
    ]
   },
@@ -1102,10 +1054,10 @@
    ],
    "off": 3.569,
    "a": 2.0125,
-   "b": 5.3125,
+   "b": 5.3373,
    "ends": [
     "inner",
-    "square"
+    "inner"
    ]
   },
   {
@@ -1122,8 +1074,8 @@
    "a": 3.569,
    "b": 7.869,
    "ends": [
-    "square",
-    "square"
+    "inner",
+    "inner"
    ]
   },
   {
@@ -1155,11 +1107,11 @@
     0.0
    ],
    "off": -5.3625,
-   "a": 3.3254,
-   "b": 3.419,
+   "a": 3.2985,
+   "b": 3.4436,
    "ends": [
     "square",
-    "square"
+    "inner"
    ]
   },
   {
@@ -1192,7 +1144,7 @@
    ],
    "off": -1.031,
    "a": 0.4925,
-   "b": 0.7604,
+   "b": 0.8105,
    "ends": [
     "outer",
     "square"
@@ -1209,7 +1161,7 @@
     -1.0
    ],
    "off": -1.031,
-   "a": 5.3028,
+   "a": 5.2636,
    "b": 5.3625,
    "ends": [
     "square",
@@ -1300,27 +1252,9 @@
    ],
    "off": 6.2585,
    "a": -0.3381,
-   "b": 0.5193,
-   "ends": [
-    "square",
-    "square"
-   ]
-  },
-  {
-   "room": "Bedroom 3",
-   "n": [
-    1.0,
-    -0.0
-   ],
-   "d": [
-    0.0,
-    1.0
-   ],
-   "off": 6.2585,
-   "a": 2.1378,
    "b": 2.7547,
    "ends": [
-    "square",
+    "inner",
     "outer"
    ]
   },
@@ -1353,11 +1287,29 @@
     0.0
    ],
    "off": -0.3381,
-   "a": -7.547,
-   "b": -6.271,
+   "a": -9.551,
+   "b": -9.5029,
    "ends": [
-    "square",
+    "inner",
     "square"
+   ]
+  },
+  {
+   "room": "Bedroom 3",
+   "n": [
+    0.0,
+    1.0
+   ],
+   "d": [
+    -1.0,
+    0.0
+   ],
+   "off": -0.3381,
+   "a": -7.5729,
+   "b": -6.2585,
+   "ends": [
+    "stop block",
+    "inner"
    ]
   },
   {
@@ -1444,10 +1396,10 @@
    ],
    "off": -9.551,
    "a": -1.614,
-   "b": 0.279,
+   "b": 0.3381,
    "ends": [
     "square",
-    "square"
+    "inner"
    ]
   },
   {
@@ -1498,7 +1450,7 @@
    ],
    "off": -3.381,
    "a": -5.6875,
-   "b": -5.3025,
+   "b": -5.371,
    "ends": [
     "inner",
     "square"
@@ -1515,7 +1467,7 @@
     -1.0
    ],
    "off": -3.381,
-   "a": -4.3176,
+   "a": -4.2491,
    "b": -4.0175,
    "ends": [
     "square",
@@ -1559,13 +1511,13 @@
    ]
   }
  ],
- "total_length_m": 67.72,
+ "total_length_m": 60.72,
  "spec": {
   "timber": {
    "kind": "timber",
    "H": 0.1,
    "T": 0.014,
-   "c": 0.005,
+   "c": 0.004,
    "material": "v8_skirting teak"
   },
   "stone": {
