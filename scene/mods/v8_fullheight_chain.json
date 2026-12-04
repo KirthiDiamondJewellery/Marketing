@@ -2,7 +2,7 @@
  "module": "v8_fullheight",
  "round": 2,
  "rule": "All fittings such as cupboards, wall fittings and kitchen cupboards should be extended to the ceiling",
- "source": "x_kp_r.blend",
+ "source": "y_kp_r.blend",
  "removed": [
   "Bedroom 2 \u2013 Wardrobe #98 cornice",
   "Bedroom 2 \u2013 Wardrobe #98 dknob0",
@@ -2340,7 +2340,9 @@
     "R_part": null
    },
    "filler_blocked_by_furniture": {},
-   "door_swing_blocked_by": [],
+   "door_swing_blocked_by": [
+    "Openings"
+   ],
    "rehinged_for_room_door": [
     "Door Utility / Drying \u2013 Wet Kitchen lining"
    ],
