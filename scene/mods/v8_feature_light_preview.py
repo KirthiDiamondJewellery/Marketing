@@ -15,8 +15,8 @@ EV_EXP = 0.45
 V = {   # name: (camera xyz, look-at xy, lens mm, shift_y, mood). Level cameras (straight verticals), framing by lens shift.
     '01_hero':    ((0.90, 0.75, 1.60), (5.89, 1.10), 28, 0.03, 'evening'),   # frontal from the dining edge: shade on plain brick, >=25 px under the wall plate
     '02_day':     ((0.90, 0.75, 1.60), (5.89, 1.10), 28, 0.03, 'day'),
-    '03_detail':  ((1.40, 0.30, 1.62), (6.35, 1.00), 40, 0.20, 'evening'),   # along the hero sightline; checked clear of every gallery piece
-    '04_context': ((2.30, 4.85, EYE), (3.70, 1.00), 24, 0.04, 'evening'),   # foyer route (walkthrough)
+    '03_detail':  ((0.60, 0.75, 1.62), (5.60, 0.75), 45, 0.15, 'evening'),   # frontal: plain brick behind, >=25 px under the wall plate, no art overlap
+    '04_context': ((2.60, 4.85, EYE), (3.12, -0.12), 24, 0.05, 'evening'),   # foyer route; lantern on the left thirds line
 }
 c = sc.cycles; sc.render.engine = 'CYCLES'; c.device = 'CPU'; c.samples = spp; c.use_adaptive_sampling = True; c.adaptive_threshold = 0.015
 c.use_denoising = True
