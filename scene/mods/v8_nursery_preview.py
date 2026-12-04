@@ -18,13 +18,13 @@ sc.render.image_settings.file_format = 'JPEG'; sc.render.image_settings.quality 
 sc.render.use_compositing = False
 cam = bpy.data.objects.new('v8prev cam', bpy.data.cameras.new('v8prev cam')); sc.collection.objects.link(cam); sc.camera = cam
 cam.data.sensor_width = 36; cam.data.clip_start = 0.05
-VIEWS = {   # (camera, look-at, lens mm, shift_y): level cameras (straight verticals), 1.5 m eye height, 24-28 mm
-    'door_view':      ((-4.40, 0.20, 1.50), (-6.6, 2.6), 24, -0.10),
-    'crib_wall':      ((-5.90, 0.80, 1.50), (-5.90, 3.0), 24, -0.06),
-    'joinery':        ((-7.10, 1.75, 1.50), (-3.8, 1.75), 24, 0.0),
-    'glider_corner':  ((-4.85, 2.55, 1.50), (-7.1, 0.25), 24, -0.10),
-    'daybed':         ((-5.55, 2.30, 1.45), (-5.55, -0.3), 26, -0.12),
-    'from_bath_door': ((-7.35, 2.80, 1.55), (-4.6, 0.6), 24, -0.06),
+VIEWS = {   # (camera, look-at, lens mm, shift_y): level cameras (straight verticals), 1.45-1.55 m eye height, 24-28 mm
+    'door_view':      ((-4.20, -0.12, 1.50), (-6.6, 2.6), 24, 0.0),
+    'crib_wall':      ((-6.82, 0.95, 1.50), (-4.9, 2.95), 24, -0.03),
+    'joinery':        ((-7.30, 1.85, 1.45), (-3.8, 1.85), 24, 0.03),
+    'glider_corner':  ((-4.85, 2.55, 1.50), (-7.1, 0.25), 24, -0.11),
+    'daybed':         ((-4.95, 2.50, 1.40), (-5.75, -0.3), 24, -0.16),
+    'from_bath_door': ((-7.35, 2.80, 1.50), (-4.6, 0.6), 24, 0.06),
 }
 os.makedirs(out, exist_ok=True)
 for k, (loc, tgt, lens, sh) in VIEWS.items():

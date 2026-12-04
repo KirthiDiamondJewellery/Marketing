@@ -688,9 +688,6 @@ def make_glider(loc, yaw):
         cyl(f'Glider arm roll {sx:+d}', 0.068, D - 0.08, (sx * (W / 2 - 0.06), -0.02, 0.62), Lm, R, axis='Y', segs=32, bevel=0.03)
     blush = mat('linen blush', '#e2b3ae', rough=0.85, sheen=0.5, bump=(300, 0.15))
     box('Glider blush cushion', (0.42, 0.11, 0.27), (0, 0.15, 0.62), blush, R, bevel=0.05, segs=4, rot=Matrix.Rotation(math.radians(-12), 3, 'X'))
-    throw = mat('throw terracotta waffle', '#c99579', rough=0.95, sheen=0.5, bump=(420, 0.35))
-    box('Glider throw top', (0.16, 0.36, 0.014), (W / 2 - 0.06, 0.05, 0.695), throw, R, bevel=0.006)
-    box('Glider throw drop', (0.014, 0.36, 0.30), (W / 2 + 0.019, 0.05, 0.55), throw, R, bevel=0.006)
     piping = mat('piping rose', '#a86f6f', rough=0.7)
     tube('Glider cushion piping', [(-0.2, 0.093, 0.495), (0.2, 0.093, 0.495)], 0.005, piping, R, m=6)
     return R
@@ -733,8 +730,8 @@ def make_daybed(loc, yaw):
     cyl('Daybed bolster', 0.095, W - 0.26, (0.02, D / 2 - 0.15, 0.375 + 0.09), Lm, R, axis='X', segs=40, bevel=0.035)
     knit = woven('oatmeal knit', '#c8b394', scale=160.0)
     throw = mat('throw sage linen', '#9fae92', rough=0.95, sheen=0.5, bump=(380, 0.3))
-    box('Daybed folded throw', (0.34, D - 0.16, 0.035), (W / 2 - 0.27, -0.03, 0.375 + 0.0175), throw, R, bevel=0.015, segs=3)
-    box('Daybed throw fold', (0.32, D - 0.20, 0.03), (W / 2 - 0.27, -0.03, 0.41 + 0.015), throw, R, bevel=0.013, segs=3)
+    box('Daybed folded throw', (0.36, D - 0.18, 0.045), (W / 2 - 0.29, -0.04, 0.375 + 0.0225), throw, R, bevel=0.021, segs=4,
+        rot=Matrix.Rotation(math.radians(4), 3, 'Z'))
     box('Daybed knit cushion', (0.44, 0.15, 0.42), (-0.46, 0.13, 0.375 + 0.20), knit, R, bevel=0.07, segs=4, rot=Matrix.Rotation(math.radians(-14), 3, 'X') @ Matrix.Rotation(math.radians(8), 3, 'Z'))
     return R
 
@@ -751,7 +748,7 @@ def make_sconce(wall_pt, normal, z):
     pleated_shade('Sconce pleated shade', 0.115, 0.075, 0.17, 0.135, shade, R)
     for o in [q for q in R.children if q.name.endswith('pleated shade')]: o.location = (0, 0.17, 0)
     sphere('Sconce bulb', 0.025, (0, 0.17, 0.19), get_mat('Lamp bulb', mat('bulb', '#fff0d8', rough=0.3)), R)
-    ld = bpy.data.lights.new(PFX + 'Sconce light', 'POINT'); ld.energy = 9.0; ld.shadow_soft_size = 0.04; ld.color = WARM
+    ld = bpy.data.lights.new(PFX + 'Sconce light', 'POINT'); ld.energy = 13.0; ld.shadow_soft_size = 0.04; ld.color = WARM
     lo = bpy.data.objects.new(PFX + 'Sconce light', ld); _link(lo); lo.parent = R; lo.location = (0, 0.17, 0.20); LOG['created'].append(lo.name)
     return R
 
@@ -785,7 +782,7 @@ def make_chandelier(loc):
         sh = pleated_shade(f'Chandelier shade {k}', 0.075, 0.045, 0.10, 0.0, shade, R, n=18, depth=0.005)
         sh.location = (ex, ey, ez + 0.06)
         cyl(f'Chandelier shade clip {k}', 0.004, 0.05, (ex, ey, ez + 0.13), paint, R, segs=6)
-        ld = bpy.data.lights.new(f'{PFX}Chandelier light {k}', 'POINT'); ld.energy = 11.0; ld.shadow_soft_size = 0.02; ld.color = WARM
+        ld = bpy.data.lights.new(f'{PFX}Chandelier light {k}', 'POINT'); ld.energy = 18.0; ld.shadow_soft_size = 0.02; ld.color = WARM
         lo = bpy.data.objects.new(f'{PFX}Chandelier light {k}', ld); _link(lo); lo.parent = R; lo.location = (ex, ey, ez + 0.10); LOG['created'].append(lo.name)
     sphere('Chandelier finial', 0.03, (0, 0, ztop - 0.43), paint, R, scale=(1, 1, 1.4))
     return R
