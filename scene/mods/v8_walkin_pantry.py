@@ -67,7 +67,8 @@ RUNNER = 'Wet Kitchen – cream flatweave runner'; RUNNER_Y = (YT + PY0) / 2
 REMOVE = ['Wet kitchen pantry', 'Wet Kitchen – v7.skirt', 'Wet Kitchen – niche herb pot', 'Wet Kitchen – niche herb plant', 'Wet Kitchen – copper jug',
           'Wet Kitchen – downlight 0', 'Wet Kitchen – downlight 1', 'Utility door – teak casing', 'Wet Kitchen – brass towel rail',
           'Wet Kitchen – brass rail bracket 5.49', 'Wet Kitchen – brass rail bracket 5.74', 'Wet Kitchen – hanging linen towel',
-          'Wet Kitchen – hanging linen towel back', 'Wet Kitchen – hanging linen towel fold',          # v7 W-wall rail: the moved door opens there      # v7 brass ceiling cylinders are kept (shared helper)
+          'Wet Kitchen – hanging linen towel back', 'Wet Kitchen – hanging linen towel fold',          # v7 W-wall rail: the moved door opens there
+          'Wet Kitchen – niche brass vessel',                                                       # sat in the stripped v7 oak niche (would float)      # v7 brass ceiling cylinders are kept (shared helper)
           'Wet Kitchen – cream flatweave runner', 'Wet Kitchen – linen tea towel']             # v7 towel overhangs the worktop edge (floats)
 PENDANT = 'Wet Kitchen – copper bell pendant'
 RAFTERS = ((5.19, 5.31), (6.04, 6.16)); RFZ = 2.74                 # same section / line as 'Kitchen – rafter' and '.001'
