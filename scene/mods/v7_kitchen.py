@@ -575,10 +575,13 @@ def restyle_utility_door(casing=True):
             if ax == 0: hd.scale.y *= f
             else: hd.scale.x *= f
     if casing and not bpy.data.objects.get('Utility door – teak casing'):
-        cx = WX0 + 0.010
-        cs = [C.box('Utility door – teak casing jamb S', (0.020, 0.080, 2.088), (cx, UD_Y0 - 0.030, 1.044), teak, bevel=0.003),
-              C.box('Utility door – teak casing jamb N', (0.020, 0.080, 2.088), (cx, UD_Y1 + 0.030, 1.044), teak, bevel=0.003),
-              C.box('Utility door – teak casing head', (0.022, UD_Y1 - UD_Y0 + 0.14, 0.080), (cx + 0.001, (UD_Y0 + UD_Y1) / 2, 2.13), teak, bevel=0.003)]
+        li = bpy.data.objects.get(UDOOR + ' lining'); cx = WX0 + 0.010
+        if li: lo_, hi_ = C.bounds([li]); y0_, y1_ = lo_.y, hi_.y
+        else: y0_, y1_ = UD_Y0, UD_Y1
+        UD = (y0_, y1_)
+        cs = [C.box('Utility door – teak casing jamb S', (0.020, 0.080, 2.088), (cx, UD[0] - 0.030, 1.044), teak, bevel=0.003),
+              C.box('Utility door – teak casing jamb N', (0.020, 0.080, 2.088), (cx, UD[1] + 0.030, 1.044), teak, bevel=0.003),
+              C.box('Utility door – teak casing head', (0.022, UD[1] - UD[0] + 0.14, 0.080), (cx + 0.001, (UD[0] + UD[1]) / 2, 2.13), teak, bevel=0.003)]
         _link(VB._root('Utility door – teak casing', cs), _coll('Wet Kitchen'))
     LOG('v7: utility door: shaker old-teak leaf, teak lining%s, antique-brass lever + hinges' % (' + 80 mm casing' if casing else ''))
     return teak

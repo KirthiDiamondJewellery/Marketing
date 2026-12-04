@@ -239,11 +239,21 @@ def _rebuild_utility_wall():
     REP['modified'].append('Walls: W-wall strip x -6.389..-6.289 rebuilt, door opening y 5.844..6.678 -> 5.473..6.307 (%d faces replaced by 14)' % len(kill))
 
 def _move_door():
-    d = bpy.data.objects.get(DOOR)
-    if not d: LOG('v8wp: WARNING door missing'); return
-    mw = d.matrix_world.copy(); mw.translation.y += DY; d.matrix_world = mw
+    """(re)hang the Utility door in the moved opening, whatever built it before (v5 'Door …' or v8_wallfix 'v8_wallfix Door …', which follows
+    the corrected plan: 0.90 wide at y 5.778..6.678, head 2.4, swing flipped INTO the wet kitchen, where it would foul the sink run):
+    doors.make_door, 0.834 x 2.10 in the 100 mm wall, hinge at the N jamb (y 6.307), leaf open into the Utility; then the shared v7 restyle"""
+    import doors
+    old = [o for o in bpy.data.objects if o.name in (DOOR, 'v8_wallfix ' + DOOR)]
+    par = None
+    for o in old:
+        par = o.parent or par
+        for q in C.family(o)[::-1]: bpy.data.objects.remove(q, do_unlink=True)
+    d = doors.make_door(DOOR, 6.307 - 5.473, 0.10, hinge=1, swing=1, head=2.10, threshold='stone')
+    d.location = (-6.339, (5.473 + 6.307) / 2, 0.0); d.rotation_euler = (0, 0, math.pi / 2)
+    if par: d.parent = par; d.matrix_parent_inverse = par.matrix_world.inverted()
+    V7._link(d, V7._coll('Wet Kitchen')); bpy.context.view_layer.update()
     V7.restyle_utility_door(casing=False)                            # shaker old-teak leaf (in place), brass lever; no casing: 36 mm nib to the sink
-    REP['moved'].append('%s (+ lining, leaf, hinges, handle, threshold) dy %.3f -> lining y 5.473..6.307, hinge still north, swings into the Utility' % (DOOR, DY))
+    REP['moved'].append('%s re-hung in the moved opening (replacing %d earlier door roots): lining y 5.473..6.307, head 2.10, hinge north, leaf open into the Utility' % (DOOR, len(old)))
 
 def _plaster_lining(M):
     """no architrave: clamp the lining flush with both wall faces (x -6.389..-6.289) and finish it in the wall plaster, so the reveal reads as
@@ -787,6 +797,17 @@ def check(tol=0.006):
     return out
 
 # ================================================================================================ entry
+def build_door_stop(root):
+    """floor-mounted antique-brass dome stop on the Utility floor: the open leaf (90 deg, along -x on the hinge side) rests on it 0.64 m out,
+    so the leaf tip stays ~18 mm short of the utility counter front (x -7.206) and the lever never reaches that worktop"""
+    hx = -6.389; lf = bpy.data.objects.get(DOOR + ' leaf')
+    ly = C.bounds([lf])[1].y if lf else 6.307
+    ab = V7.m_antique_brass(); rub = mat('v8wp door stop rubber', '#2a2622', 0.7); sx, sy = hx - 0.64, ly + 0.031
+    d = V7._lathe_obj(PFX + 'utility door stop dome', [(0.0, 0.0), (0.03, 0.0), (0.03, 0.004), (0.024, 0.018), (0.016, 0.026), (0.0, 0.028)], ab, 40)
+    d.location = (sx, sy, 0.0)
+    b = C.cyl(PFX + 'utility door stop buffer', 0.013, 0.012, (sx, sy, 0.033), rub, segments=24, bevel=0.003)
+    adopt(root, d, b); REP['created'] += [d.name, b.name]; PLACED.append((d.name, sx, sy, 0.0))
+
 def apply(log=print):
     global LOG; LOG = log
     sc = bpy.context.scene; PLACED.clear(); JAR_N[0] = 0
@@ -797,7 +818,7 @@ def apply(log=print):
         _rebuild_utility_wall(); _move_door(); _move_runner(); sc['v8_walkin_pantry_moved'] = 1
     if not sc.get('v8_walkin_pantry_uppers'): _strip_v7_uppers(); sc['v8_walkin_pantry_uppers'] = 1
     M = _mats(); coll = _coll(); root = new_root(PFX + 'Walk-in pantry (root)'); _plaster_lining(M)
-    build_partition(M, root); build_joinery(M, root); build_tall_unit(M, root); build_skirting(M, root); build_wet_uppers(M, root); build_styling(M, root)
+    build_partition(M, root); build_joinery(M, root); build_tall_unit(M, root); build_skirting(M, root); build_wet_uppers(M, root); build_styling(M, root); build_door_stop(root)
     V7._link(root, coll); REP['created'].insert(0, root.name)
     for q in C.family(root):
         if q.type == 'LIGHT': q.data.use_temperature = True; q.data.temperature = 2700; q.data.color = (1, 1, 1)
