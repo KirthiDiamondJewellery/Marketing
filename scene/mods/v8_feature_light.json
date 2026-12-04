@@ -1,77 +1,8 @@
 {
  "package": "feature_light",
  "spot": "brick",
- "removed": [
-  {
-   "name": "Living – gallery fancy_picture_frame_01",
-   "bounds": [
-    [
-     4.44,
-     0.237,
-     1.833
-    ],
-    [
-     4.463,
-     0.931,
-     2.367
-    ]
-   ],
-   "why": "on the brick directly behind the lantern: brick left plain behind it (client)"
-  },
-  {
-   "name": "Living – gallery fancy_picture_frame_01.001",
-   "bounds": [
-    [
-     4.443,
-     0.282,
-     1.188
-    ],
-    [
-     4.463,
-     0.886,
-     1.652
-    ]
-   ],
-   "why": "on the brick directly behind the lantern: brick left plain behind it (client)"
-  },
-  {
-   "name": "Living – gallery fancy_picture_frame_02",
-   "bounds": [
-    [
-     4.342,
-     1.118,
-     1.26
-    ],
-    [
-     4.463,
-     2.01,
-     2.3
-    ]
-   ],
-   "why": "on the brick directly behind the lantern: brick left plain behind it (client)"
-  },
-  {
-   "name": "Living – Plant #22",
-   "bounds": [
-    [
-     3.842,
-     0.424,
-     0.0
-    ],
-    [
-     4.438,
-     0.976,
-     1.27
-    ]
-   ],
-   "why": "decor package S removes it; the lantern package owns the floor under the lantern and adds its own plant"
-  }
- ],
+ "removed": [],
  "created": [
-  "v8_feature_light corner plant pot (glazed petrol stoneware)",
-  "v8_feature_light corner plant mulch",
-  "v8_feature_light corner plant canes",
-  "v8_feature_light corner plant leaves",
   "v8_feature_light teak noggin (between rafters)",
   "v8_feature_light Driftwood lantern",
   "v8_feature_light shade paper",
@@ -84,6 +15,41 @@
  ],
  "notes": [],
  "cleared_previous_run": [],
+ "art_protected": [
+  "Foyer – Plant #9",
+  "Living – Armchair #13",
+  "Living – Pouf #23",
+  "Living – Pouf #24",
+  "Living – Round table #19",
+  "Living – Rug #11",
+  "Living – Table lamp #20",
+  "Living – Urli #17",
+  "Living – gallery fancy_picture_frame_02",
+  "v8_living Antique sandook (carved teak chest)",
+  "v8_living Antique sandook_brass",
+  "v8_living Antique sandook_teak",
+  "v8_living Arched antique mirror",
+  "v8_living Arched antique mirror_frame",
+  "v8_living Arched antique mirror_glass",
+  "v8_living Art Company School botanical",
+  "v8_living Art Company School botanical frame",
+  "v8_living Art block-print kantha panel",
+  "v8_living Art block-print kantha panel frame",
+  "v8_living Lounge chair (teak + cane)",
+  "v8_living Lounge chair (teak + cane)_cane",
+  "v8_living Lounge chair (teak + cane)_cushion",
+  "v8_living Lounge chair (teak + cane)_wood",
+  "v8_living Lounge chair_lumbar",
+  "v8_living Sofa",
+  "v8_living Sofa_base",
+  "v8_living Sofa_cushion0",
+  "v8_living Sofa_cushion1",
+  "v8_living Sofa_cushion2",
+  "v8_living Sofa_plinth",
+  "v8_living Sofa_throw",
+  "v8_living Sofa_throw_fringe",
+  "v8_living Sofa_upholstery"
+ ],
  "moved": [
   {
    "name": "Living – Ceiling pendant",
@@ -122,24 +88,8 @@
   }
  ],
  "plant": {
-  "name": "rubber plant (Ficus elastica) in a glazed petrol stoneware pot",
-  "xy": [
-   4.1,
-   0.7
-  ],
-  "pot": "dia 0.37 x 0.345 m",
-  "bounds": [
-   [
-    3.813,
-    0.45,
-    0.001
-   ],
-   [
-    4.376,
-    0.956,
-    1.167
-   ]
-  ]
+  "skipped": true,
+  "why": "footprint (4.10, 0.70) r 0.30 is taken by v8_living Sofa; the sofa end anchors the corner"
  },
  "support": {
   "kind": "teak noggin (rafter section 0.10 x 0.14) bridging two beam-ceiling rafters at the hang point",
@@ -219,31 +169,6 @@
     0.0
    ],
    [
-    "v8_feature_light corner plant canes",
-    "v8_feature_light corner plant leaves",
-    0.0
-   ],
-   [
-    "v8_feature_light corner plant canes",
-    "v8_feature_light corner plant mulch",
-    0.0
-   ],
-   [
-    "v8_feature_light corner plant leaves",
-    "v8_feature_light corner plant mulch",
-    0.08
-   ],
-   [
-    "v8_feature_light corner plant mulch",
-    "v8_feature_light corner plant pot (glazed petrol stoneware)",
-    1.0
-   ],
-   [
-    "v8_feature_light corner plant pot (glazed petrol stoneware)",
-    "Floor Living",
-    0.5
-   ],
-   [
     "v8_feature_light driftwood branch",
     "v8_feature_light shade paper",
     1.46
@@ -307,8 +232,8 @@
    },
    {
     "what": "sofa",
-    "min_m": 0.667,
-    "nearest": "v8_living Sofa_upholstery"
+    "min_m": 0.482,
+    "nearest": "v8_living Sofa_cushion0"
    },
    {
     "what": "track spots",
@@ -336,12 +261,11 @@
    "to Kitchen – globe pendant": 6.098,
    "to Kitchen – globe pendant.001": 5.353,
    "to Living – Ceiling pendant": 0.805,
+   "to Living – gallery fancy_picture_frame_02": 0.148,
    "to Master Bedroom – Ceiling fan": 8.533,
    "to Master Walk-in – cane pendant": 10.149,
    "to Powder Room – glass pendant 0": 8.9,
-   "to Powder Room – glass pendant 1": 8.773,
-   "lantern_to_own_corner_plant_m": 0.341,
-   "corner_plant_top_z": 1.167
+   "to Powder Room – glass pendant 1": 8.773
   },
   "lowest_point_over_walkways": {
    "slider_strip": 2.042,

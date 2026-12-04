@@ -844,6 +844,24 @@ def move_dome(D):
 
 
 # ---------------------------------------------------------------------------------------------------------------- apply
+ART_RADIUS = 0.6          # art on the brick within this plan distance of the hang point is cleared (coordinator, round 2)
+
+
+def _protected_names():
+    """names the living package (v8_living.json next to this file) created, moved or kept: never deleted here"""
+    out = set()
+    for fn in ('v8_living.json',):
+        path = os.path.join(HERE, fn)
+        if not os.path.exists(path): continue
+        try: d = json.load(open(path))
+        except Exception: continue
+        for k in ('created', 'moved', 'kept'):
+            for e in d.get(k, []) or []:
+                out.add(e.get('name') if isinstance(e, dict) else e)
+    out.discard(None)
+    return out
+
+
 def clear_previous():
     gone = []
     for o in [o for o in bpy.data.objects if o.name.startswith(PFX) or o.get(TAG)]:
@@ -878,12 +896,15 @@ def apply(log=print, spot=None):
     # ---- support
     # ---- art / sconces on the wall section behind the lantern: removed so the brick is plain behind it
     if S['clear_art']:
+        protected = _protected_names(); rep['art_protected'] = sorted(protected)
         for o in [o for o in bpy.data.objects if o.parent is None and not o.name.startswith(PFX)]:
             n = o.name.lower()
             if not any(k in n for k in ('gallery', 'art', 'frame', 'sconce', 'mirror', 'picture', 'print')): continue
+            if o.name.startswith('v8_') or o.name in protected: continue           # other packages' pieces are never touched
             mn, mx = _wbounds(_fam(o))
             if mn is None or mx.x < S['wall_x'] - 0.15: continue                     # only things on the wall face
-            if mx.y < y - SHADE_R - 0.12 or mn.y > y + SHADE_R + 0.12 or mx.z < 1.0: continue
+            dxy = math.hypot(max(mn.x - x, 0, x - mx.x), max(mn.y - y, 0, y - mx.y))
+            if dxy > ART_RADIUS or mx.z < 1.0: continue                             # only within 0.6 m of the hang point
             rep['removed'].append(dict(name=o.name, bounds=[[round(v, 3) for v in mn], [round(v, 3) for v in mx]],
                                        why='on the brick directly behind the lantern: brick left plain behind it (client)'))
             for c in reversed(_fam(o)): bpy.data.objects.remove(c, do_unlink=True)
@@ -900,7 +921,17 @@ def apply(log=print, spot=None):
             rep['removed'].append(dict(name=old.name, bounds=[[round(v, 3) for v in mn_], [round(v, 3) for v in mx_]],
                                        why='decor package S removes it; the lantern package owns the floor under the lantern and adds its own plant'))
             for c in reversed(_fam(old)): bpy.data.objects.remove(c, do_unlink=True)
-        pobjs, pinfo = build_plant(P); rep['plant'] = pinfo; rep['created'] += [o.name for o in pobjs]
+        px, py = P['xy']; R = 0.30; hit = None
+        for o in bpy.data.objects:                     # the plant only goes in when its footprint (incl. leaves) is free of furniture
+            if o.parent is not None or o.name.startswith(PFX) or o.type not in ('MESH', 'EMPTY'): continue
+            if not any(k in o.name.lower() for k in ('sofa', 'chair', 'table', 'pouf', 'plant', 'console', 'lamp')): continue
+            mn_, mx_ = _wbounds(_fam(o))
+            if mn_ is None or mn_.z > 1.2: continue
+            if mn_.x - R < px < mx_.x + R and mn_.y - R < py < mx_.y + R: hit = o.name; break
+        if hit:
+            rep['plant'] = dict(skipped=True, why='footprint (%.2f, %.2f) r %.2f is taken by %s; the sofa end anchors the corner' % (px, py, R, hit))
+        else:
+            pobjs, pinfo = build_plant(P); rep['plant'] = pinfo; rep['created'] += [o.name for o in pobjs]
         bpy.context.view_layer.update(); dg = bpy.context.evaluated_depsgraph_get()
     kind, under_z, a, hdr = find_support(sc, dg, (x, y), S['fallback'])
     teak = bpy.data.materials.get('Beam teak aged')
