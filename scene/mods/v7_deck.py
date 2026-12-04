@@ -233,6 +233,15 @@ def m_bottle(name, tint, dens=1.0):
     mx = _N(nt, 'MixShader'); nt.links.new(_math(nt, 'MULTIPLY', fr.outputs[0], 1.6, clamp=True), mx.inputs[0]); nt.links.new(m1.outputs[0], mx.inputs[1]); nt.links.new(gl.outputs[0], mx.inputs[2])
     nt.links.new(mx.outputs[0], out.inputs['Surface']); return m
 
+def m_balustrade_glass():
+    """low-iron balustrade glass with an anti-reflective feel: transparent + a weak Fresnel gloss (so interior lamps / the room do not mirror
+    across the river plate)"""
+    m = bpy.data.materials.get('V7 deck balustrade glass')
+    if m: return m
+    m = bpy.data.materials.new('V7 deck balustrade glass'); m.use_nodes = True; nt = m.node_tree; nt.nodes.remove(P(m)); out = next(n for n in nt.nodes if n.type == 'OUTPUT_MATERIAL')
+    tr = _N(nt, 'BsdfTransparent'); tr.inputs['Color'].default_value = (0.95, 0.97, 0.96, 1); gl = _N(nt, 'BsdfGlossy', Roughness=0.02); fr = _N(nt, 'Fresnel', IOR=1.5)
+    mx = _N(nt, 'MixShader'); nt.links.new(_math(nt, 'MULTIPLY', fr.outputs[0], 0.45, clamp=True), mx.inputs[0]); nt.links.new(tr.outputs[0], mx.inputs[1]); nt.links.new(gl.outputs[0], mx.inputs[2])
+    nt.links.new(mx.outputs[0], out.inputs['Surface']); return m
 def m_black_steel(): return mat('V7 deck black steel', '#141312', 0.42, 0.85)
 def m_smoked_glass(): return mat('V7 deck smoked glass', '#3a3127', 0.03, 0.0, Transmission_Weight=0.85, IOR=1.5)
 def _m_bb(name, strength):
@@ -629,7 +638,7 @@ def build_balustrade():
         if abs(p.z - 1.1) < 1e-3 and p.x > 1.2 and p.y < -0.5 and p.y > -6.2 and p.x < 9.8:
             v.co = Mi @ Vector((p.x, p.y, UPSTAND)); n += 1
     me.update(); LOG('v7 deck: parapet lowered to', UPSTAND, 'm (', n, 'verts)')
-    coll = _coll(ROOM); steel = m_black_steel(); teak = m_teak(); glass = decor._m_glass(); parts = []
+    coll = _coll(ROOM); steel = m_black_steel(); teak = m_teak(); glass = m_balustrade_glass(); parts = []
     for i, (a, b) in enumerate(zip(RAIL[:-1], RAIL[1:])):
         a, b = Vector((*a, 0)), Vector((*b, 0)); d = b - a; L = d.length; t = d.normalized(); ang = math.degrees(math.atan2(t.y, t.x))
         npan = max(1, math.ceil(L / 1.45)); pw = L / npan
