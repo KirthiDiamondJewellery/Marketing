@@ -272,6 +272,10 @@
    "what": "5 x 10 mm teak fillets under the top rail (r3: no black slits)"
   },
   {
+   "name": "v8_cane master headboard pocket fill (teak)",
+   "what": "2254 1 cm teak cells fill the dark pockets under the top rail flush to the panel face (r3)"
+  },
+  {
    "name": "v8_cane master headboard inset fill (block print)",
    "what": "5 block-print inset extensions up to the rail above (closes the black voids)"
   }
@@ -642,7 +646,8 @@
   "hidden (kept in file): Bedroom 1 \u2013 Armchair #84_cane -> v8_cane Bedroom 1 \u2013 Armchair #84_cane solid",
   "hidden (kept in file): Master Balcony \u2013 Chair #215_cane -> v8_cane Master Balcony \u2013 Chair #215_cane solid",
   "37 lamp point lights set to 2700 K blackbody",
-  "pendants: 3 new khadi shades, canopies + stems antique brass"
+  "pendants: 3 new khadi shades, canopies + stems antique brass",
+  "headboard pocket scan: 4746 hits, band z 1.182-1.351, ax 1 sgn 1 face -9.085, depth range -9.083..-9.052"
  ],
  "check": {
   "intersections": [],

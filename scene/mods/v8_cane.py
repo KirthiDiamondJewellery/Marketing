@@ -1661,7 +1661,7 @@ def do_headboard_fill():
                 for y in e.link_faces:
                     if y.material_index == idx and y.index not in seen: seen.add(y.index); st.append(y)
         groups.append(g)
-    deps = bpy.context.evaluated_depsgraph_get(); sc = bpy.context.scene; out = bmesh.new(); fil = bmesh.new(); n = 0
+    deps = bpy.context.evaluated_depsgraph_get(); sc = bpy.context.scene; out = bmesh.new(); fil = bmesh.new(); n = 0; tops = []; rails = []; ax_ = 1; sgn_ = 1; face_ = 0.0
     for g in groups:
         pts = np.array([(M @ v.co)[:] for f in g for v in f.verts]); lo, hi = pts.min(0), pts.max(0)
         nrm = (N3 @ sum((f.normal for f in g), Vector())).normalized()
@@ -1672,6 +1672,7 @@ def do_headboard_fill():
         hit = sc.ray_cast(deps, c, Vector((0, 0, 1)), distance=0.30)
         if not hit[0] or hit[1].z - hi[2] < 0.004: continue
         z1 = hit[1].z - 0.0008; size = [hi[0] - lo[0], hi[1] - lo[1], z1 - (hi[2] - 0.004)]; size[ax] = 0.004
+        tops.append(hi); rails.append(z1); ax_, sgn_, face_ = ax, sgn, face
         ctr = [(lo[0] + hi[0]) / 2, (lo[1] + hi[1]) / 2, (z1 + hi[2] - 0.004) / 2]; ctr[ax] = face - sgn * 0.0021
         join_bm(out, rbox_bm(tuple(size), tuple(ctr), 0.0008, 1, axis=2)); n += 1
         fs = [hi[0] - lo[0] + 0.012, hi[1] - lo[1] + 0.012, 0.010]; fs[ax] = 0.012          # r3: 10 mm teak fillet tight under the rail
@@ -1684,6 +1685,32 @@ def do_headboard_fill():
         tk = next((sl.material for sl in o.material_slots if sl.material and 'teak' in sl.material.name.lower()), None) or m_wood(PFX + 'old teak oiled satin', TEAK_OUT_HEX)
         ff = mk_obj(PFX + 'master headboard teak fillets', fil, tk, angle=30); ff.parent = o; ff.matrix_parent_inverse = o.matrix_world.inverted()
         LOG['created'].append(dict(name=ff.name, what=f'{n} x 10 mm teak fillets under the top rail (r3: no black slits)'))
+        # r3b: the black slits are deep pockets in the panel's top band (inset tops -> rail).  Ray-cast a 1 cm grid from the room side and
+        # fill every pocket deeper than 8 mm with teak, flush to the panel face.
+        lo_all = np.array([(M @ v.co)[:] for v in o.data.vertices]).min(0); hi_all = np.array([(M @ v.co)[:] for v in o.data.vertices]).max(0)
+        ztops = [g_[2] for g_ in tops]; zb0, zb1 = min(ztops) - 0.06, max(rails) + 0.002
+        other = 1 - ax_; hits = {}
+        bed = next((q for q in bpy.data.objects if q.name.startswith('Master Bedroom – King bed') and q.parent is None), None)
+        if bed: sgn_ = 1 if bed.matrix_world.translation[ax_] > face_ else -1                 # the room side is where the bed is (inset normals may be flipped)
+        zb1 += 0.03
+        for i in range(int((hi_all[other] - lo_all[other]) / 0.01) + 1):
+            for j in range(int((zb1 - zb0) / 0.01) + 1):
+                q = [0.0, 0.0, zb0 + j * 0.01]; q[other] = lo_all[other] + i * 0.01; q[ax_] = face_ + sgn_ * 0.045
+                d_ = [0.0, 0.0, 0.0]; d_[ax_] = -sgn_
+                h = sc.ray_cast(deps, Vector(q), Vector(d_), distance=0.5)
+                if h[0] and h[4] == o: hits[(i, j)] = h[1][ax_]
+        LOG['notes'].append(f'headboard pocket scan: {len(hits)} hits, band z {zb0:.3f}-{zb1:.3f}, ax {ax_} sgn {sgn_} face {face_:.3f}' + (f', depth range {min(hits.values()):.3f}..{max(hits.values()):.3f}' if hits else ''))
+        if hits:
+            front = np.percentile(list(hits.values()), 90) if sgn_ > 0 else np.percentile(list(hits.values()), 10)
+            pk = bmesh.new(); npk = 0
+            for (i, j), v in hits.items():
+                dep = (front - v) * sgn_
+                if dep < 0.008 or (v - face_) * sgn_ < 0.004 or zb0 + j * 0.01 < max(ztops) - 0.002: continue   # pockets only: not the inset face, above the inset tops
+                sz = [0.0105, 0.0105, 0.0105]; sz[ax_] = dep; c_ = [0.0, 0.0, zb0 + j * 0.01]; c_[other] = lo_all[other] + i * 0.01; c_[ax_] = front - sgn_ * dep / 2
+                join_bm(pk, rbox_bm(tuple(sz), tuple(c_), 0.0, 1, axis=2)); npk += 1
+            if npk:
+                pko = mk_obj(PFX + 'master headboard pocket fill (teak)', pk, tk, angle=30); pko.parent = o; pko.matrix_parent_inverse = o.matrix_world.inverted()
+                LOG['created'].append(dict(name=pko.name, what=f'{npk} 1 cm teak cells fill the dark pockets under the top rail flush to the panel face (r3)'))
         LOG['created'].append(dict(name=f.name, what=f'{n} block-print inset extensions up to the rail above (closes the black voids)'))
 
 def apply(log=print):
