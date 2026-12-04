@@ -1,0 +1,2 @@
+05:18:47 | WARNING: Mesh furn__foyer is not valid, and may be exported wrongly
+[  530.1s]   foyer: exported room_foyer.glb 1.60 MB, 43421 tris {'ceiling': 1372, 'floor': 110, 'furn': 27020, 'glass': 94, 'wall': 14825}, export 3s, ROOM TOTAL 529s
