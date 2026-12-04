@@ -843,10 +843,21 @@ def build_decor(u, sc, dg, log, removed, modified):
             B.box(f'scribe strip {side}', (a0, a1), (max(yf, pt[1]), yb), (0.0005, split_z), mat, bevel=0.002)
             B.box(f'loft scribe strip {side}', (a0, a1), (max(yf, pt[1]), yb), (split_z + bead_h + 0.0005, top - crown_h), mat, bevel=0.002)
     hp = []
+    # a room door close to one end (e.g. the utility / wet-kitchen door): that end leaf hinges on its inner side, so the pair opens
+    # away from the door and both can be used (knob moves to the outer stile)
+    flip = set(); near_doors = []
+    for dl in bpy.data.objects:
+        if dl.type != 'MESH' or not re.search(r'Door .* lining$', dl.name): continue
+        dlo, dhi = _wbbox([dl]); cs = [Fi @ Vector((x, y, 0)) for x in (dlo.x, dhi.x) for y in (dlo.y, dhi.y)]
+        fx0, fx1 = min(c.x for c in cs), max(c.x for c in cs); fy0, fy1 = min(c.y for c in cs), max(c.y for c in cs)
+        if fy1 > yf - 1.2 and fy0 < yb + 0.3:
+            if fx1 > xh - 0.05 and fx0 < xh + 0.6: flip.add(1); near_doors.append(dl.name)
+            if fx0 < xl + 0.05 and fx1 > xl - 0.6: flip.add(0); near_doors.append(dl.name)
     for tier, z0, z1 in tiers:
         for k, (x0, x1) in enumerate(((xl + 0.0015, mid - rv), (mid + rv, xh - 0.0015))):
             g = leaf(B, f'{tier} leaf{k}', x0, x1, z0, z1, yf, cy0, 'shaker', mat)
             x = (x1 - g['sw'] / 2) if k == 0 else (x0 + g['sw'] / 2)
+            if k in flip: x = (x0 + g['sw'] / 2) if k == 0 else (x1 - g['sw'] / 2)
             zz = 1.05 if tier == 'body' else z0 + g['br'] / 2
             B.knob(f'{tier} knob{k}', x, yf, zz, br); hp.append((tier, k, round(zz, 3)))
     z = top - crown_h
@@ -860,7 +871,7 @@ def build_decor(u, sc, dg, log, removed, modified):
     swing = _vol_hits(F, (xl, xh), (yf - min(0.45, (xh - xl) / 2), yf - 0.03), (plinth + 0.02, 2.0), set())   # the Decor mesh's other parts are real furniture
     return dict(unit=spec['unit'], kind='peacock-teal painted shaker almirah (re-made, same footprint)' if maid else "'Sage paint' shaker tall cupboard (re-made, same footprint)",
                 source=spec['source'], rooms=_rooms_of(o), old_top=round(old_top, 4), ceiling=round(zc, 4), ceiling_by=cn,
-                beam=(zmax - zc) > 0.005, new_top=round(top, 4), leaves=4, hardware_heights=hp, walls=walls, fillers=fill, filler_blocked_by_furniture=blocked, door_swing_blocked_by=swing, narrowed_for_swing=narrowed, width=round(fhi.x - flo.x, 3), obstructions=obs,
+                beam=(zmax - zc) > 0.005, new_top=round(top, 4), leaves=4, hardware_heights=hp, walls=walls, fillers=fill, filler_blocked_by_furniture=blocked, door_swing_blocked_by=swing, rehinged_for_room_door=sorted(set(near_doors)) if flip else [], narrowed_for_swing=narrowed, width=round(fhi.x - flo.x, 3), obstructions=obs,
                 created=[root.name] + [x.name for x in B.objs]), None
 
 
