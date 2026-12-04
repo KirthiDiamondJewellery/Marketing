@@ -11,7 +11,7 @@ bpy.ops.wm.open_mainfile(filepath=blend); sc = bpy.context.scene
 import v6_doors; v6_doors.apply(log=lambda *a: None)
 T = {'Plaster Paint Bedroom 2': '#e9dfcf', 'Plaster Paint Bedroom 3': '#e9dfcf', 'Plaster Paint Family Lounge': '#e9dfcf', 'Plaster Paint Living': '#e9dfcf',
      'v8_rooms ivory linen': '#efe8da', 'v8_rooms terracotta handloom': '#b5562f', 'v8_rooms rani khadi kantha': '#b8306e', 'v8 old teak': '#7a4e2c',
-     'v8_rooms aged terracotta': '#a65a3c', 'v8_rooms old teak oiled': '#7a4f2c', 'v8_rooms shade rani linen': 'rani'}
+     'v8_rooms aged terracotta': '#a65a3c', 'v8_rooms old teak oiled': '#7a4f2c', 'v8_rooms shade rani linen': 'rani', 'v8_rooms ikat teal saffron': 'ikat (teal #1f6f6a ground)', 'v8_rooms block print mustard teal': '#d4a22a ground', 'v8_rooms headboard mustard upholstery': '#c9961c', 'v8_rooms balcony plaster warm': '#e9dfcf', 'v8_rooms stool cushion terracotta': '#b5562f'}
 from PIL import Image
 cam = sc.camera; sc.render.resolution_x, sc.render.resolution_y = 1280, 800
 for n in shots:
