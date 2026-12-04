@@ -12,8 +12,8 @@ rx, ry = (int(v) for v in (sys.argv[4] if len(sys.argv) > 4 else '1280x800').spl
 only = sys.argv[5:]
 WB_DAY, WB_DUSK = 5000.0, 3500.0   # STYLE.md @380a094: daylight-lit views 5000 K, lamp-lit (dusk) views 3500 K
 VIEWS = {   # name: (eye, target, lens[, shift_y])  - eye 1.45-1.6 m, 24-28 mm, level-ish
-    'deck_bar_hero': ((5.00, -5.75, 1.50), (5.75, -1.60, 0.88), 24),          # the whole L, all stools + feet, foot rail, floor, slat head / soffit; clear foreground
-    'deck_bar_hero_dusk': ((5.00, -5.75, 1.50), (5.80, -1.60, 0.98), 24),     # a little more sky / river bend top right
+    'deck_bar_hero': ((4.55, -5.92, 1.50), (6.06, -1.89, 0.89), 26),          # the whole L, all stools + feet, foot rail, floor, slat head / soffit; clear foreground
+    'deck_bar_hero_dusk': ((4.55, -5.92, 1.50), (6.06, -1.89, 0.95), 26),     # a little more sky / river bend top right
     'deck_bar': ((4.85, -3.80, 1.45), (5.35, -1.00, 1.30), 28),
     'deck_bar_dusk': ((4.60, -3.90, 1.45), (6.60, -1.20, 1.40), 24),          # the lit backbar + return, the dusk sky over the east parapet
     'deck_bar_seat': ((5.40, -2.60, 1.45), (12.0, -3.0, 1.50), 24),          # counter <= ~10 % of the frame

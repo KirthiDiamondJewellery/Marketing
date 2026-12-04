@@ -96,17 +96,18 @@ def _place(name, cx, cy, rot=None):
     bpy.context.view_layer.update(); return o
 
 LAYOUT = [  # name, bbox centre x, y, rotation (deg, None = keep)  -- the whole terrace is decked now (see deck_garden())
-    ('Jhoola swing #154', 2.70, -2.70, None),            # faces S; 0.6 m nearer the balustrade; west of the bar sight line (hero shot)
+    ('Jhoola swing #154', 2.45, -2.70, None),            # faces S; 0.6 m nearer the balustrade; west of the bar hero sight line
     ('Round table #157', 2.82, -3.85, None),
     ('Urli #158', 2.88, -3.85, None),
     ('Armchair #155', 1.75, -4.25, 10.0),                # front (-Y) faces the river, a shallow V either side of the table
-    ('Armchair #156', 3.90, -4.25, -10.0),
+    ('Armchair #156', 3.65, -4.25, -10.0),
     ('Rug #153', 2.80, -3.50, None),
     ('Pouf #159', 1.80, -3.43, None),                    # with the seating group: between the jhoola and the west armchair
     ('Lantern #162', 2.62, -3.76, None),                 # onto the jhoola side table (lifted in relayout, 2200 K candle light)
     ('Lantern #165', 6.80, -0.78, None),
     ('Tree #170 planter', 7.20, -4.74, None),            # the two big tree pots stand south of the bar's sight line east to the river bend
     ('Tree #169 planter', 8.85, -4.40, None),
+    ('Tulsi planter #171', 9.25, -2.40, None),           # east edge, out of the bar hero frame
 ]
 
 DROP = ['Lantern #163', 'Lantern #164', 'Pot plant #168', 'Pot plant #183', 'Pot plant #184', 'Pot plant #185', 'Plant #161',
@@ -617,6 +618,7 @@ def build_beds():
         for k in range(n):
             xx = rng.uniform(d0, d1); yy = rng.uniform(-5.78, -5.54) if xx < 8.5 else rng.uniform(-5.62 + (xx - 8.5) * 0.4, -5.46 + (xx - 8.5) * 0.3)
             if not in_bed(xx): continue
+            if 4.25 < xx < 5.15 and kd in ('grass', 'alocasia', 'sans'): kd = 'mondo'   # low planting under the bar-hero standpoint
             sc_ = rng.uniform(0.7, 1.3); spots.append((xx, yy))
             if kd == 'grass':
                 _blades(gb, (xx, yy, zs), rng.randint(50, 80), rng.uniform(0.40, 0.90) * (0.85 + 0.15 * sc_), 0.10 * sc_, grass_m, rng, w=0.006, arch=0.30)
@@ -625,6 +627,8 @@ def build_beds():
                 s_ = rng.uniform(0.30, 0.40) * sc_ ** 0.3 / w0
                 o.rotation_euler = (0, 0, o.rotation_euler.z + rng.uniform(0, 2 * math.pi)); o.scale = tuple(v * s_ for v in o.scale); bpy.context.view_layer.update()
                 bb = _bbox(o); c = (bb[0] + bb[1]) / 2; o.location.x += xx - c.x; o.location.y += max(-5.72, min(-5.58, yy)) - c.y; o.location.z += zs - bb[0].z + 0.01
+            elif kd == 'mondo':
+                _blades(gb, (xx, yy, zs), rng.randint(40, 60), rng.uniform(0.14, 0.22), 0.10, mondo_m, rng, w=0.004, arch=0.4)
             elif kd in ('alocasia', 'fern'):
                 for q in range(rng.randint(3, 5)):                       # arrow leaves on stems, 0.35-0.6 m
                     a_ = rng.uniform(0.15, math.pi - 0.15); h = rng.uniform(0.25, 0.42) * sc_; tilt = rng.uniform(0.2, 0.5)   # leaves lean to the deck side (+y), never into the glass
@@ -816,7 +820,7 @@ def column_jasmine():
     if not cols: return
     lo, hi = C.bounds(cols); fy = hi.y                                      # deck-facing (north) face
     coll = _coll(ROOM); teak = m_teak(); brass = m_brass(); rng = random.Random(23); parts = []
-    x0, x1 = lo.x + 0.03, hi.x - 0.03; ty0, ty1 = fy + 0.004, fy + 0.26; tz1 = FLOOR_Z + 0.001 + 0.40
+    x0, x1 = lo.x + 0.17, hi.x - 0.03; ty0, ty1 = fy + 0.004, fy + 0.26; tz1 = FLOOR_Z + 0.001 + 0.40   # trellis + trough on the eastern 0.54 m of the face
     parts.append(_box('Column jasmine trough', x0, x1, ty0, ty1, FLOOR_Z + 0.001, tz1, teak, 0.004))
     parts.append(_box('Column jasmine trough mulch', x0 + 0.03, x1 - 0.03, ty0 + 0.03, ty1 - 0.03, tz1, tz1 + 0.004, mat('V7 deck bark mulch', '#4a3826', 0.95), 0.0))
     wx = [x0 + 0.06 + i * (x1 - x0 - 0.12) / 4 for i in range(5)]; wy = fy + 0.012; z0, z1 = tz1 + 0.02, 2.62
