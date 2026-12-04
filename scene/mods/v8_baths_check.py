@@ -74,8 +74,9 @@ for r in roots:
         for o2, (olo, ohi) in ob.items():
             if o2 in ms: continue
             ov = [min(hi[k], ohi[k]) - max(lo[k], olo[k]) for k in range(3)]
-            for k in range(2):
-                if all(ov[j] > 0.02 for j in range(3) if j != k) and (abs(lo[k] - ohi[k]) < 0.01 or abs(hi[k] - olo[k]) < 0.01): why = 'mounted on ' + o2.name
+            for k in range(3):
+                if all(ov[j] > 0.005 for j in range(3) if j != k) and (abs(lo[k] - ohi[k]) < 0.01 or abs(hi[k] - olo[k]) < 0.01): why = 'mounted on ' + o2.name
+            if not why and ov[0] > 0 and ov[1] > 0 and olo.z - 0.01 < hi.z < ohi.z + 0.01 and lo.z < olo.z: why = 'hanging from ' + o2.name
             if why: break
     if not why:
         c = Vector(((lo.x + hi.x) / 2, (lo.y + hi.y) / 2))

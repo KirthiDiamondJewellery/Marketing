@@ -1,5 +1,6 @@
 {
  "package": "baths",
+ "round": 2,
  "module": "scene/mods/v8_baths.py",
  "audit_items": [
   "#5",
@@ -14,27 +15,83 @@
   "#35",
   "#37"
  ],
+ "review": "reviews/v8/baths_r1.md",
  "removed": [
+  "Bathroom 1 – rain shower mixer plate",
+  "Bathroom 1 – rain shower mixer lever",
+  "Bathroom 1 – rain shower mixer knob",
+  "Bathroom 1 – rain shower head",
+  "Bathroom 1 – rain shower face",
+  "Bathroom 1 – rain shower arm rose",
+  "Bathroom 1 – rain shower arm",
+  "Bathroom 1 – rain shower",
+  "Bathroom 2 – round timber mirror glass",
+  "Bathroom 2 – round timber mirror frame",
+  "Bathroom 2 – round timber mirror",
   "Bathroom 2 – brick accent 0",
+  "Bathroom 3 – shower screen top rail",
+  "Bathroom 3 – shower screen glass",
+  "Bathroom 3 – shower screen foot",
+  "Bathroom 3 – shower screen channel",
+  "Bathroom 3 – shower screen",
   "Bathroom 3 – brick accent",
   "Powder Room – skirting E",
-  "Powder Room – skirting E root"
+  "Powder Room – skirting E root",
+  "Master Bathroom – mosaic wash 1",
+  "Master Bathroom – mosaic wash 0",
+  "Master Bathroom – mosaic pilaster 0",
+  "Master Bathroom – mosaic ledge",
+  "Master Bathroom – mosaic LED 1",
+  "Master Bathroom – mosaic LED 0",
+  "Master Bathroom – mosaic bed 1 0",
+  "Master Bathroom – mosaic bed 0 0",
+  "Master Bathroom – mosaic art 1",
+  "Master Bathroom – mosaic art 0",
+  "Master Bathroom – mosaic panel",
+  "Bathroom 1 – brass towel shelf lattice box side.003",
+  "Bathroom 1 – brass towel shelf lattice box side.002",
+  "Bathroom 1 – brass towel shelf lattice box side.001",
+  "Bathroom 1 – brass towel shelf lattice box side",
+  "Bathroom 1 – brass towel shelf lattice box rim",
+  "Bathroom 1 – brass towel shelf lattice box lid",
+  "Bathroom 1 – brass towel shelf lattice box knob",
+  "Bathroom 1 – brass towel shelf lattice box bottom",
+  "Bathroom 1 – brass towel shelf lattice box",
+  "Bathroom 1 – brass towel shelf pothos",
+  "Bathroom 1 – brass towel shelf water",
+  "Bathroom 2 – brass towel shelf jar",
+  "Bathroom 2 – brass towel shelf jar collar",
+  "Bathroom 2 – brass towel shelf pothos",
+  "Bathroom 2 – brass towel shelf water",
+  "Bathroom 3 – brass towel shelf jar",
+  "Bathroom 3 – brass towel shelf jar collar",
+  "Bathroom 3 – brass towel shelf lattice box side.003",
+  "Bathroom 3 – brass towel shelf lattice box side.002",
+  "Bathroom 3 – brass towel shelf lattice box side.001",
+  "Bathroom 3 – brass towel shelf lattice box side",
+  "Bathroom 3 – brass towel shelf lattice box rim",
+  "Bathroom 3 – brass towel shelf lattice box lid",
+  "Bathroom 3 – brass towel shelf lattice box knob",
+  "Bathroom 3 – brass towel shelf lattice box bottom",
+  "Bathroom 3 – brass towel shelf lattice box",
+  "Bathroom 3 – brass towel shelf pothos",
+  "Bathroom 3 – brass towel shelf pump",
+  "Bathroom 3 – brass towel shelf pump collar",
+  "Bathroom 3 – brass towel shelf soap",
+  "Bathroom 3 – brass towel shelf water",
+  "Powder Room – brass towel shelf lattice box side.003",
+  "Powder Room – brass towel shelf lattice box side.002",
+  "Powder Room – brass towel shelf lattice box side.001",
+  "Powder Room – brass towel shelf lattice box side",
+  "Powder Room – brass towel shelf lattice box rim",
+  "Powder Room – brass towel shelf lattice box lid",
+  "Powder Room – brass towel shelf lattice box knob",
+  "Powder Room – brass towel shelf lattice box bottom",
+  "Powder Room – brass towel shelf lattice box",
+  "Powder Room – brass towel shelf pothos",
+  "Powder Room – brass towel shelf water"
  ],
  "moved": [
-  {
-   "name": "Bathroom 1 – rain shower",
-   "from": [
-    -5.439,
-    3.9325,
-    0.0
-   ],
-   "to": [
-    -5.451,
-    3.9325,
-    0.0
-   ],
-   "note": "#15 onto the new zellige face"
-  },
   {
    "name": "Bathroom 1 – drain root",
    "from": [
@@ -47,21 +104,63 @@
     0.0,
     0.0
    ],
-   "note": "#15 onto the new zellige face"
+   "note": "#15 clear of the new zellige face"
   },
   {
-   "name": "Bathroom 2 – round timber mirror",
+   "name": "Bathroom 2 – floating vanity",
    "from": [
     -6.66,
     -0.3825,
-    1.58
+    0.0
    ],
    "to": [
-    -6.76,
+    -6.85,
     -0.3825,
-    1.58
+    0.0
    ],
-   "note": "#8 clear of the shower glass"
+   "note": "#8 vanity wall on one axis x -6.85"
+  },
+  {
+   "name": "Bathroom 2 – oval vessel",
+   "from": [
+    -6.66,
+    -0.6325,
+    0.84
+   ],
+   "to": [
+    -6.85,
+    -0.6325,
+    0.84
+   ],
+   "note": "#8 vanity wall on one axis x -6.85"
+  },
+  {
+   "name": "Bathroom 2 – brass mixer",
+   "from": [
+    -6.66,
+    -0.4325,
+    0.84
+   ],
+   "to": [
+    -6.85,
+    -0.4325,
+    0.84
+   ],
+   "note": "#8 vanity wall on one axis x -6.85"
+  },
+  {
+   "name": "Bathroom 2 – jute mat",
+   "from": [
+    -6.66,
+    -1.2,
+    0.0
+   ],
+   "to": [
+    -6.85,
+    -1.2,
+    0.0
+   ],
+   "note": "#8 vanity wall on one axis x -6.85"
   },
   {
    "name": "Bathroom 2 – sconce 0",
@@ -71,11 +170,11 @@
     1.56
    ],
    "to": [
-    -7.16,
+    -7.34,
     -0.3825,
-    1.56
+    1.61
    ],
-   "note": "#8 clear of the shower glass"
+   "note": "#8 symmetric beside the larger mirror"
   },
   {
    "name": "Bathroom 2 – sconce 1",
@@ -87,37 +186,9 @@
    "to": [
     -6.36,
     -0.3825,
-    1.56
+    1.61
    ],
-   "note": "#8 clear of the shower glass"
-  },
-  {
-   "name": "Bathroom 2 – oval vessel",
-   "from": [
-    -6.66,
-    -0.6325,
-    0.84
-   ],
-   "to": [
-    -6.76,
-    -0.6325,
-    0.84
-   ],
-   "note": "#8 clear of the shower glass"
-  },
-  {
-   "name": "Bathroom 2 – brass mixer",
-   "from": [
-    -6.66,
-    -0.4325,
-    0.84
-   ],
-   "to": [
-    -6.76,
-    -0.4325,
-    0.84
-   ],
-   "note": "#8 clear of the shower glass"
+   "note": "#8 symmetric beside the larger mirror"
   },
   {
    "name": "Vent West Balcony – Bath 2",
@@ -141,11 +212,25 @@
     0.0
    ],
    "to": [
-    4.86,
+    4.95,
     -0.4725,
     0.0
    ],
-   "note": "#5 off the louvred vent (x 5.13..5.64)"
+   "note": "#5 off the louvred vent, centred in the screened bay"
+  },
+  {
+   "name": "Vent Bath 3 – Deck & Terrace Garden",
+   "from": [
+    5.3866,
+    -0.5925,
+    1.85
+   ],
+   "to": [
+    5.755,
+    -0.5925,
+    1.85
+   ],
+   "note": "r1: louvre clear of the screen rail"
   },
   {
    "name": "Powder Room – brass towel shelf",
@@ -188,6 +273,34 @@
     2.27
    ],
    "note": "#37 above the raised mirror"
+  },
+  {
+   "name": "Powder Room – glass pendant 0",
+   "from": [
+    -4.68,
+    4.4975,
+    2.74
+   ],
+   "to": [
+    -4.83,
+    4.4975,
+    2.74
+   ],
+   "note": "r1: beside the mirror, not in front of it"
+  },
+  {
+   "name": "Powder Room – glass pendant 1",
+   "from": [
+    -4.57,
+    4.4275,
+    2.74
+   ],
+   "to": [
+    -4.72,
+    4.4275,
+    2.74
+   ],
+   "note": "r1: beside the mirror, not in front of it"
   }
  ],
  "created": [
@@ -195,7 +308,23 @@
   "v8_baths Bathroom 1 – shower zellige E 0",
   "v8_baths Bathroom 1 – shower zellige N 0",
   "v8_baths Bathroom 1 – shower zellige S 0",
+  "v8_baths Bathroom 1 – rain shower",
+  "v8_baths Bathroom 1 – rain shower arm",
+  "v8_baths Bathroom 1 – rain shower arm rose",
+  "v8_baths Bathroom 1 – rain shower face",
+  "v8_baths Bathroom 1 – rain shower head",
+  "v8_baths Bathroom 1 – rain shower mixer knob",
+  "v8_baths Bathroom 1 – rain shower mixer lever",
+  "v8_baths Bathroom 1 – rain shower mixer plate",
+  "v8_baths Bathroom 2 – round timber mirror",
+  "v8_baths Bathroom 2 – round timber mirror frame",
+  "v8_baths Bathroom 2 – round timber mirror glass",
   "v8_baths Bathroom 2 – brick accent",
+  "v8_baths Bathroom 3 – shower screen",
+  "v8_baths Bathroom 3 – shower screen channel",
+  "v8_baths Bathroom 3 – shower screen foot",
+  "v8_baths Bathroom 3 – shower screen glass",
+  "v8_baths Bathroom 3 – shower screen top rail",
   "v8_baths Bathroom 3 – brick accent",
   "v8_baths Powder Room – skirting E root",
   "v8_baths Powder Room – skirting E",
@@ -212,25 +341,128 @@
   "v8_baths Master Bathroom – cove uplight E",
   "v8_baths Master Bathroom – cove uplight S",
   "v8_baths Master Bathroom – cove uplight W",
-  "v8_baths Master Bathroom – mosaic ledge lip",
   "v8_baths Master Bathroom – shower wall wash",
   "v8_baths Master Bathroom – shower wash LED",
+  "v8_baths Master Bathroom – smalti lotus panel",
+  "v8_baths Master Bathroom – smalti LED",
+  "v8_baths Master Bathroom – smalti panel 0",
+  "v8_baths Master Bathroom – smalti sill",
+  "v8_baths Master Bathroom – smalti sill lip",
+  "v8_baths Master Bathroom – smalti trim E 0",
+  "v8_baths Master Bathroom – smalti trim W 0",
+  "v8_baths Master Bathroom – smalti wash",
   "v8_baths Bathroom 2 – wall washer lip",
-  "v8_baths Bathroom 3 – wall washer lip"
+  "v8_baths Bathroom 3 – wall washer lip",
+  "v8_baths Bathroom 2 – folded towels",
+  "v8_baths Bathroom 2 – folded towels 0",
+  "v8_baths Bathroom 2 – folded towels 1",
+  "v8_baths Bathroom 3 – folded towels",
+  "v8_baths Bathroom 3 – folded towels 0",
+  "v8_baths Bathroom 3 – folded towels 1",
+  "v8_baths Master Bathroom – folded towels",
+  "v8_baths Master Bathroom – folded towels 0",
+  "v8_baths Master Bathroom – folded towels 1",
+  "v8_baths Master Bathroom – bath mat",
+  "v8_baths Bathroom 1 – rhipsalis",
+  "v8_baths Bathroom 2 – apothecary",
+  "v8_baths Bathroom 2 – apothecary jar",
+  "v8_baths Bathroom 2 – apothecary lid",
+  "v8_baths Bathroom 2 – cotton bud 0",
+  "v8_baths Bathroom 2 – cotton bud 1",
+  "v8_baths Bathroom 2 – cotton bud 10",
+  "v8_baths Bathroom 2 – cotton bud 11",
+  "v8_baths Bathroom 2 – cotton bud 12",
+  "v8_baths Bathroom 2 – cotton bud 13",
+  "v8_baths Bathroom 2 – cotton bud 14",
+  "v8_baths Bathroom 2 – cotton bud 15",
+  "v8_baths Bathroom 2 – cotton bud 16",
+  "v8_baths Bathroom 2 – cotton bud 17",
+  "v8_baths Bathroom 2 – cotton bud 18",
+  "v8_baths Bathroom 2 – cotton bud 19",
+  "v8_baths Bathroom 2 – cotton bud 2",
+  "v8_baths Bathroom 2 – cotton bud 20",
+  "v8_baths Bathroom 2 – cotton bud 21",
+  "v8_baths Bathroom 2 – cotton bud 22",
+  "v8_baths Bathroom 2 – cotton bud 23",
+  "v8_baths Bathroom 2 – cotton bud 24",
+  "v8_baths Bathroom 2 – cotton bud 25",
+  "v8_baths Bathroom 2 – cotton bud 3",
+  "v8_baths Bathroom 2 – cotton bud 4",
+  "v8_baths Bathroom 2 – cotton bud 5",
+  "v8_baths Bathroom 2 – cotton bud 6",
+  "v8_baths Bathroom 2 – cotton bud 7",
+  "v8_baths Bathroom 2 – cotton bud 8",
+  "v8_baths Bathroom 2 – cotton bud 9",
+  "v8_baths Bathroom 2 – cotton bud tip 0",
+  "v8_baths Bathroom 2 – cotton bud tip 1",
+  "v8_baths Bathroom 2 – cotton bud tip 10",
+  "v8_baths Bathroom 2 – cotton bud tip 11",
+  "v8_baths Bathroom 2 – cotton bud tip 12",
+  "v8_baths Bathroom 2 – cotton bud tip 13",
+  "v8_baths Bathroom 2 – cotton bud tip 14",
+  "v8_baths Bathroom 2 – cotton bud tip 15",
+  "v8_baths Bathroom 2 – cotton bud tip 16",
+  "v8_baths Bathroom 2 – cotton bud tip 17",
+  "v8_baths Bathroom 2 – cotton bud tip 18",
+  "v8_baths Bathroom 2 – cotton bud tip 19",
+  "v8_baths Bathroom 2 – cotton bud tip 2",
+  "v8_baths Bathroom 2 – cotton bud tip 20",
+  "v8_baths Bathroom 2 – cotton bud tip 21",
+  "v8_baths Bathroom 2 – cotton bud tip 22",
+  "v8_baths Bathroom 2 – cotton bud tip 23",
+  "v8_baths Bathroom 2 – cotton bud tip 24",
+  "v8_baths Bathroom 2 – cotton bud tip 25",
+  "v8_baths Bathroom 2 – cotton bud tip 3",
+  "v8_baths Bathroom 2 – cotton bud tip 4",
+  "v8_baths Bathroom 2 – cotton bud tip 5",
+  "v8_baths Bathroom 2 – cotton bud tip 6",
+  "v8_baths Bathroom 2 – cotton bud tip 7",
+  "v8_baths Bathroom 2 – cotton bud tip 8",
+  "v8_baths Bathroom 2 – cotton bud tip 9",
+  "v8_baths Bathroom 3 – fern in terracotta",
+  "v8_baths Bathroom 3 – fern",
+  "v8_baths Bathroom 3 – fern pot",
+  "v8_baths Bathroom 3 – fern soil",
+  "v8_baths Bathroom 3 – rolled towel root",
+  "v8_baths Bathroom 3 – rolled towel",
+  "v8_baths Powder Room – soap dish root",
+  "v8_baths Powder Room – soap bar",
+  "v8_baths Powder Room – soap dish",
+  "v8_baths Bathroom 1 – shower screen edge cap",
+  "v8_baths Bathroom 2 – shower screen edge cap",
+  "v8_baths Bathroom 3 – shower screen edge cap",
+  "v8_baths Master Bathroom – shower screen edge cap",
+  "v8_baths Bathroom 2 – door casing",
+  "v8_baths Bathroom 2 – door casing E",
+  "v8_baths Bathroom 2 – door casing head",
+  "v8_baths Bathroom 2 – door casing W"
  ],
  "changed": [
+  "Bathroom 1 rain shower: square black set -> round 250 mm antique-brass set on the zellige face",
   "Bathroom 1 – downlight 1 spot: 24 -> 40 W (shower bay exposure)",
   "#15 Bathroom 1 wet bay clad in zellige (N, S, E), 12 mm",
   "Walls: vent y -1.463..-0.913 raised 0.3 m (24 verts): sill 1.85->2.15, head 2.3->2.5999999999999996",
   "Bathroom 2 brick: kept Bathroom 2 – brick accent wall (LED / wall washer), slips replaced by v8_baths Bathroom 2 – brick accent",
+  "Walls: vent x 5.1316..5.6416 moved to 5.5000..6.0100 (72 verts) - clear of the shower screen line",
   "Bathroom 3 brick: kept Bathroom 3 – brick accent wall (LED / wall washer), slips replaced by v8_baths Bathroom 3 – brick accent",
   "#35 Bathroom 3 vanity reeds -> v8_baths teak vertical (36 slots)",
   "#11 Walls: 2 powder north-wall face(s) bisected at x -3.569 and given Baths palm panorama",
-  "#26 verde marble lightened (walls +20 %, slab +20 %, floor +15 %, rough 0.12 -> 0.2): 6 slots",
+  "#26 verde marble: lighter book-matched slabs (#3f6b55 base, thin cream veins): 6 slots",
   "Master Bathroom – downlight 0 spot: 60.0 W",
   "Master Bathroom – downlight 1 spot: 40.0 W",
   "Master Bathroom – downlight 2 spot: 70.0 W, 75.0 deg",
-  "downlight trims Bathroom 2 / 3 -> antique brass (4 slots)"
+  "r1: master mosaic rebuilt as one continuous 12 mm hand-cut smalti lotus panel (pier removed), brass trim, 20 mm sill",
+  "downlight trims Bathroom 2 / 3 -> antique brass (4 slots)",
+  "r1: 290 bathroom metal slots (black / bronze / aged brass / trims) -> shared Antique brass",
+  "shower glass: low-iron clear (no tint)",
+  "r1 colour: towels / mats / folded stacks per bath in clashing pairs (pink+green, peacock+saffron, mustard+teal, indigo+mustard, rust+fuchsia)",
+  "master pothos: 40 leaves rescaled 0.6-1.2x, ~12 % yellowing",
+  "r1 repetition: shelf styling differs in every bath (rhipsalis / apothecary / fern / soap dish / pothos)",
+  "Bathroom 1 – roll holder rose: backplate enlarged to 68 mm so the arm reads as fixed to the wall",
+  "Bathroom 2 – roll holder rose: backplate enlarged to 68 mm so the arm reads as fixed to the wall",
+  "Bathroom 3 – roll holder rose: backplate enlarged to 68 mm so the arm reads as fixed to the wall",
+  "Powder Room – roll holder rose: backplate enlarged to 68 mm so the arm reads as fixed to the wall",
+  "powder skirting: olive paint -> honed cream stone 80 x 12 (4 slots), stops at the door lining"
  ],
  "skipped": []
 }
