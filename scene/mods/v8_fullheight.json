@@ -55,6 +55,10 @@
   "Bedroom 3 \u2013 Wardrobe #143 drawer2 panel",
   "Bedroom 3 \u2013 Wardrobe #143 drawer3",
   "Bedroom 3 \u2013 Wardrobe #143 drawer3 panel",
+  "Bedroom 3 \u2013 Wardrobe #143 foot",
+  "Bedroom 3 \u2013 Wardrobe #143 foot.001",
+  "Bedroom 3 \u2013 Wardrobe #143 foot.002",
+  "Bedroom 3 \u2013 Wardrobe #143 foot.003",
   "Bedroom 3 \u2013 Wardrobe #143 frieze",
   "Bedroom 3 \u2013 Wardrobe #143 knob0",
   "Bedroom 3 \u2013 Wardrobe #143 knob1",
@@ -63,16 +67,14 @@
  ],
  "moved": [],
  "modified": [
+  "Door Utility / Drying \u2013 Wet Kitchen leaf: parked 90 deg -> 0 deg (closed) about its hinge (-6.404, 6.65)",
   "Bedroom 2 \u2013 Wardrobe #98 carcass: material Wood #8a5a33 -> v8 old teak",
   "Bedroom 2 \u2013 Wardrobe #98 skirt: material Wood #8a5a33 -> v8 old teak",
   "Bedroom 3 \u2013 Wardrobe #143 carcass: material Wood #8a5a33 -> v8 old teak",
-  "Bedroom 3 \u2013 Wardrobe #143 foot: material Wood #8a5a33 -> v8 old teak",
-  "Bedroom 3 \u2013 Wardrobe #143 foot.001: material Wood #8a5a33 -> v8 old teak",
-  "Bedroom 3 \u2013 Wardrobe #143 foot.002: material Wood #8a5a33 -> v8 old teak",
-  "Bedroom 3 \u2013 Wardrobe #143 foot.003: material Wood #8a5a33 -> v8 old teak",
   "Bedroom 3 \u2013 Wardrobe #143 skirt: material Wood #8a5a33 -> v8 old teak",
   "Maid's Room \u2013 Decor: loose part(s) removed - Maid's Room \u2013 Decor: loose part (Wood oak light, 0.51 x 0.75 x 2.00 m) + dark grip line",
-  "Utility / Drying \u2013 Decor: loose part(s) removed - Utility / Drying \u2013 Decor: loose part (Plaster neutral, 0.97 x 0.37 x 2.20 m)"
+  "Utility / Drying \u2013 Decor: loose part(s) removed - Utility / Drying \u2013 Decor: loose part (Plaster neutral, 0.97 x 0.37 x 2.20 m)",
+  "Utility / Drying \u2013 Decor: Door Maid's Room \u2013 Utility / Drying lining: drying rack shortened to end at x -7.077 (3 rails cut, 1 post moved, 3 garments re-hung) -> zone x -7.052..-6.389, y 6.497..7.397 clear"
  ],
  "created": [
   {
@@ -268,6 +270,10 @@
    "unit": "Bedroom 2 \u2013 Wardrobe #98"
   },
   {
+   "name": "v8_fullheight Bedroom 2 \u2013 Wardrobe #98 mid rail",
+   "unit": "Bedroom 2 \u2013 Wardrobe #98"
+  },
+  {
    "name": "v8_fullheight Bedroom 2 \u2013 Wardrobe #98 waist bead",
    "unit": "Bedroom 2 \u2013 Wardrobe #98"
   },
@@ -369,6 +375,150 @@
   },
   {
    "name": "v8_fullheight Bedroom 2 \u2013 Wardrobe #98 loft leaf3 field",
+   "unit": "Bedroom 2 \u2013 Wardrobe #98"
+  },
+  {
+   "name": "v8_fullheight Bedroom 2 \u2013 Wardrobe #98 end L lower stile F",
+   "unit": "Bedroom 2 \u2013 Wardrobe #98"
+  },
+  {
+   "name": "v8_fullheight Bedroom 2 \u2013 Wardrobe #98 end L lower stile B",
+   "unit": "Bedroom 2 \u2013 Wardrobe #98"
+  },
+  {
+   "name": "v8_fullheight Bedroom 2 \u2013 Wardrobe #98 end L lower rail T",
+   "unit": "Bedroom 2 \u2013 Wardrobe #98"
+  },
+  {
+   "name": "v8_fullheight Bedroom 2 \u2013 Wardrobe #98 end L lower rail B",
+   "unit": "Bedroom 2 \u2013 Wardrobe #98"
+  },
+  {
+   "name": "v8_fullheight Bedroom 2 \u2013 Wardrobe #98 end L lower panel",
+   "unit": "Bedroom 2 \u2013 Wardrobe #98"
+  },
+  {
+   "name": "v8_fullheight Bedroom 2 \u2013 Wardrobe #98 end L lower field",
+   "unit": "Bedroom 2 \u2013 Wardrobe #98"
+  },
+  {
+   "name": "v8_fullheight Bedroom 2 \u2013 Wardrobe #98 end L body stile F",
+   "unit": "Bedroom 2 \u2013 Wardrobe #98"
+  },
+  {
+   "name": "v8_fullheight Bedroom 2 \u2013 Wardrobe #98 end L body stile B",
+   "unit": "Bedroom 2 \u2013 Wardrobe #98"
+  },
+  {
+   "name": "v8_fullheight Bedroom 2 \u2013 Wardrobe #98 end L body rail T",
+   "unit": "Bedroom 2 \u2013 Wardrobe #98"
+  },
+  {
+   "name": "v8_fullheight Bedroom 2 \u2013 Wardrobe #98 end L body rail B",
+   "unit": "Bedroom 2 \u2013 Wardrobe #98"
+  },
+  {
+   "name": "v8_fullheight Bedroom 2 \u2013 Wardrobe #98 end L body panel",
+   "unit": "Bedroom 2 \u2013 Wardrobe #98"
+  },
+  {
+   "name": "v8_fullheight Bedroom 2 \u2013 Wardrobe #98 end L body field",
+   "unit": "Bedroom 2 \u2013 Wardrobe #98"
+  },
+  {
+   "name": "v8_fullheight Bedroom 2 \u2013 Wardrobe #98 end L loft stile F",
+   "unit": "Bedroom 2 \u2013 Wardrobe #98"
+  },
+  {
+   "name": "v8_fullheight Bedroom 2 \u2013 Wardrobe #98 end L loft stile B",
+   "unit": "Bedroom 2 \u2013 Wardrobe #98"
+  },
+  {
+   "name": "v8_fullheight Bedroom 2 \u2013 Wardrobe #98 end L loft rail T",
+   "unit": "Bedroom 2 \u2013 Wardrobe #98"
+  },
+  {
+   "name": "v8_fullheight Bedroom 2 \u2013 Wardrobe #98 end L loft rail B",
+   "unit": "Bedroom 2 \u2013 Wardrobe #98"
+  },
+  {
+   "name": "v8_fullheight Bedroom 2 \u2013 Wardrobe #98 end L loft panel",
+   "unit": "Bedroom 2 \u2013 Wardrobe #98"
+  },
+  {
+   "name": "v8_fullheight Bedroom 2 \u2013 Wardrobe #98 end L loft field",
+   "unit": "Bedroom 2 \u2013 Wardrobe #98"
+  },
+  {
+   "name": "v8_fullheight Bedroom 2 \u2013 Wardrobe #98 end R lower stile F",
+   "unit": "Bedroom 2 \u2013 Wardrobe #98"
+  },
+  {
+   "name": "v8_fullheight Bedroom 2 \u2013 Wardrobe #98 end R lower stile B",
+   "unit": "Bedroom 2 \u2013 Wardrobe #98"
+  },
+  {
+   "name": "v8_fullheight Bedroom 2 \u2013 Wardrobe #98 end R lower rail T",
+   "unit": "Bedroom 2 \u2013 Wardrobe #98"
+  },
+  {
+   "name": "v8_fullheight Bedroom 2 \u2013 Wardrobe #98 end R lower rail B",
+   "unit": "Bedroom 2 \u2013 Wardrobe #98"
+  },
+  {
+   "name": "v8_fullheight Bedroom 2 \u2013 Wardrobe #98 end R lower panel",
+   "unit": "Bedroom 2 \u2013 Wardrobe #98"
+  },
+  {
+   "name": "v8_fullheight Bedroom 2 \u2013 Wardrobe #98 end R lower field",
+   "unit": "Bedroom 2 \u2013 Wardrobe #98"
+  },
+  {
+   "name": "v8_fullheight Bedroom 2 \u2013 Wardrobe #98 end R body stile F",
+   "unit": "Bedroom 2 \u2013 Wardrobe #98"
+  },
+  {
+   "name": "v8_fullheight Bedroom 2 \u2013 Wardrobe #98 end R body stile B",
+   "unit": "Bedroom 2 \u2013 Wardrobe #98"
+  },
+  {
+   "name": "v8_fullheight Bedroom 2 \u2013 Wardrobe #98 end R body rail T",
+   "unit": "Bedroom 2 \u2013 Wardrobe #98"
+  },
+  {
+   "name": "v8_fullheight Bedroom 2 \u2013 Wardrobe #98 end R body rail B",
+   "unit": "Bedroom 2 \u2013 Wardrobe #98"
+  },
+  {
+   "name": "v8_fullheight Bedroom 2 \u2013 Wardrobe #98 end R body panel",
+   "unit": "Bedroom 2 \u2013 Wardrobe #98"
+  },
+  {
+   "name": "v8_fullheight Bedroom 2 \u2013 Wardrobe #98 end R body field",
+   "unit": "Bedroom 2 \u2013 Wardrobe #98"
+  },
+  {
+   "name": "v8_fullheight Bedroom 2 \u2013 Wardrobe #98 end R loft stile F",
+   "unit": "Bedroom 2 \u2013 Wardrobe #98"
+  },
+  {
+   "name": "v8_fullheight Bedroom 2 \u2013 Wardrobe #98 end R loft stile B",
+   "unit": "Bedroom 2 \u2013 Wardrobe #98"
+  },
+  {
+   "name": "v8_fullheight Bedroom 2 \u2013 Wardrobe #98 end R loft rail T",
+   "unit": "Bedroom 2 \u2013 Wardrobe #98"
+  },
+  {
+   "name": "v8_fullheight Bedroom 2 \u2013 Wardrobe #98 end R loft rail B",
+   "unit": "Bedroom 2 \u2013 Wardrobe #98"
+  },
+  {
+   "name": "v8_fullheight Bedroom 2 \u2013 Wardrobe #98 end R loft panel",
+   "unit": "Bedroom 2 \u2013 Wardrobe #98"
+  },
+  {
+   "name": "v8_fullheight Bedroom 2 \u2013 Wardrobe #98 end R loft field",
    "unit": "Bedroom 2 \u2013 Wardrobe #98"
   },
   {
@@ -628,14 +778,6 @@
    "unit": "Bedroom 2 \u2013 Wardrobe #98"
   },
   {
-   "name": "v8_fullheight Bedroom 2 \u2013 Wardrobe #98 door escutcheon3",
-   "unit": "Bedroom 2 \u2013 Wardrobe #98"
-  },
-  {
-   "name": "v8_fullheight Bedroom 2 \u2013 Wardrobe #98 door keyhole3",
-   "unit": "Bedroom 2 \u2013 Wardrobe #98"
-  },
-  {
    "name": "v8_fullheight Bedroom 2 \u2013 Wardrobe #98 loft pull0 rosette",
    "unit": "Bedroom 2 \u2013 Wardrobe #98"
   },
@@ -665,6 +807,10 @@
   },
   {
    "name": "v8_fullheight Bedroom 2 \u2013 Wardrobe #98 loft pull3 ring",
+   "unit": "Bedroom 2 \u2013 Wardrobe #98"
+  },
+  {
+   "name": "v8_fullheight Bedroom 2 \u2013 Wardrobe #98 plinth",
    "unit": "Bedroom 2 \u2013 Wardrobe #98"
   },
   {
@@ -712,6 +858,10 @@
    "unit": "Bedroom 3 \u2013 Wardrobe #143"
   },
   {
+   "name": "v8_fullheight Bedroom 3 \u2013 Wardrobe #143 lower leaf0 field",
+   "unit": "Bedroom 3 \u2013 Wardrobe #143"
+  },
+  {
    "name": "v8_fullheight Bedroom 3 \u2013 Wardrobe #143 lower leaf1 stile L",
    "unit": "Bedroom 3 \u2013 Wardrobe #143"
   },
@@ -729,6 +879,10 @@
   },
   {
    "name": "v8_fullheight Bedroom 3 \u2013 Wardrobe #143 lower leaf1 panel",
+   "unit": "Bedroom 3 \u2013 Wardrobe #143"
+  },
+  {
+   "name": "v8_fullheight Bedroom 3 \u2013 Wardrobe #143 lower leaf1 field",
    "unit": "Bedroom 3 \u2013 Wardrobe #143"
   },
   {
@@ -752,6 +906,10 @@
    "unit": "Bedroom 3 \u2013 Wardrobe #143"
   },
   {
+   "name": "v8_fullheight Bedroom 3 \u2013 Wardrobe #143 lower leaf2 field",
+   "unit": "Bedroom 3 \u2013 Wardrobe #143"
+  },
+  {
    "name": "v8_fullheight Bedroom 3 \u2013 Wardrobe #143 lower leaf3 stile L",
    "unit": "Bedroom 3 \u2013 Wardrobe #143"
   },
@@ -769,6 +927,10 @@
   },
   {
    "name": "v8_fullheight Bedroom 3 \u2013 Wardrobe #143 lower leaf3 panel",
+   "unit": "Bedroom 3 \u2013 Wardrobe #143"
+  },
+  {
+   "name": "v8_fullheight Bedroom 3 \u2013 Wardrobe #143 lower leaf3 field",
    "unit": "Bedroom 3 \u2013 Wardrobe #143"
   },
   {
@@ -792,6 +954,10 @@
    "unit": "Bedroom 3 \u2013 Wardrobe #143"
   },
   {
+   "name": "v8_fullheight Bedroom 3 \u2013 Wardrobe #143 door leaf0 field",
+   "unit": "Bedroom 3 \u2013 Wardrobe #143"
+  },
+  {
    "name": "v8_fullheight Bedroom 3 \u2013 Wardrobe #143 door leaf1 stile L",
    "unit": "Bedroom 3 \u2013 Wardrobe #143"
   },
@@ -809,6 +975,10 @@
   },
   {
    "name": "v8_fullheight Bedroom 3 \u2013 Wardrobe #143 door leaf1 panel",
+   "unit": "Bedroom 3 \u2013 Wardrobe #143"
+  },
+  {
+   "name": "v8_fullheight Bedroom 3 \u2013 Wardrobe #143 door leaf1 field",
    "unit": "Bedroom 3 \u2013 Wardrobe #143"
   },
   {
@@ -832,6 +1002,10 @@
    "unit": "Bedroom 3 \u2013 Wardrobe #143"
   },
   {
+   "name": "v8_fullheight Bedroom 3 \u2013 Wardrobe #143 door leaf2 field",
+   "unit": "Bedroom 3 \u2013 Wardrobe #143"
+  },
+  {
    "name": "v8_fullheight Bedroom 3 \u2013 Wardrobe #143 door leaf3 stile L",
    "unit": "Bedroom 3 \u2013 Wardrobe #143"
   },
@@ -849,6 +1023,14 @@
   },
   {
    "name": "v8_fullheight Bedroom 3 \u2013 Wardrobe #143 door leaf3 panel",
+   "unit": "Bedroom 3 \u2013 Wardrobe #143"
+  },
+  {
+   "name": "v8_fullheight Bedroom 3 \u2013 Wardrobe #143 door leaf3 field",
+   "unit": "Bedroom 3 \u2013 Wardrobe #143"
+  },
+  {
+   "name": "v8_fullheight Bedroom 3 \u2013 Wardrobe #143 mid rail",
    "unit": "Bedroom 3 \u2013 Wardrobe #143"
   },
   {
@@ -880,6 +1062,10 @@
    "unit": "Bedroom 3 \u2013 Wardrobe #143"
   },
   {
+   "name": "v8_fullheight Bedroom 3 \u2013 Wardrobe #143 loft leaf0 field",
+   "unit": "Bedroom 3 \u2013 Wardrobe #143"
+  },
+  {
    "name": "v8_fullheight Bedroom 3 \u2013 Wardrobe #143 loft leaf1 stile L",
    "unit": "Bedroom 3 \u2013 Wardrobe #143"
   },
@@ -897,6 +1083,10 @@
   },
   {
    "name": "v8_fullheight Bedroom 3 \u2013 Wardrobe #143 loft leaf1 panel",
+   "unit": "Bedroom 3 \u2013 Wardrobe #143"
+  },
+  {
+   "name": "v8_fullheight Bedroom 3 \u2013 Wardrobe #143 loft leaf1 field",
    "unit": "Bedroom 3 \u2013 Wardrobe #143"
   },
   {
@@ -920,6 +1110,10 @@
    "unit": "Bedroom 3 \u2013 Wardrobe #143"
   },
   {
+   "name": "v8_fullheight Bedroom 3 \u2013 Wardrobe #143 loft leaf2 field",
+   "unit": "Bedroom 3 \u2013 Wardrobe #143"
+  },
+  {
    "name": "v8_fullheight Bedroom 3 \u2013 Wardrobe #143 loft leaf3 stile L",
    "unit": "Bedroom 3 \u2013 Wardrobe #143"
   },
@@ -940,15 +1134,7 @@
    "unit": "Bedroom 3 \u2013 Wardrobe #143"
   },
   {
-   "name": "v8_fullheight Bedroom 3 \u2013 Wardrobe #143 lower pilaster",
-   "unit": "Bedroom 3 \u2013 Wardrobe #143"
-  },
-  {
-   "name": "v8_fullheight Bedroom 3 \u2013 Wardrobe #143 door pilaster",
-   "unit": "Bedroom 3 \u2013 Wardrobe #143"
-  },
-  {
-   "name": "v8_fullheight Bedroom 3 \u2013 Wardrobe #143 loft pilaster",
+   "name": "v8_fullheight Bedroom 3 \u2013 Wardrobe #143 loft leaf3 field",
    "unit": "Bedroom 3 \u2013 Wardrobe #143"
   },
   {
@@ -956,19 +1142,255 @@
    "unit": "Bedroom 3 \u2013 Wardrobe #143"
   },
   {
+   "name": "v8_fullheight Bedroom 3 \u2013 Wardrobe #143 end R lower stile F",
+   "unit": "Bedroom 3 \u2013 Wardrobe #143"
+  },
+  {
+   "name": "v8_fullheight Bedroom 3 \u2013 Wardrobe #143 end R lower stile B",
+   "unit": "Bedroom 3 \u2013 Wardrobe #143"
+  },
+  {
+   "name": "v8_fullheight Bedroom 3 \u2013 Wardrobe #143 end R lower rail T",
+   "unit": "Bedroom 3 \u2013 Wardrobe #143"
+  },
+  {
+   "name": "v8_fullheight Bedroom 3 \u2013 Wardrobe #143 end R lower rail B",
+   "unit": "Bedroom 3 \u2013 Wardrobe #143"
+  },
+  {
+   "name": "v8_fullheight Bedroom 3 \u2013 Wardrobe #143 end R lower panel",
+   "unit": "Bedroom 3 \u2013 Wardrobe #143"
+  },
+  {
+   "name": "v8_fullheight Bedroom 3 \u2013 Wardrobe #143 end R lower field",
+   "unit": "Bedroom 3 \u2013 Wardrobe #143"
+  },
+  {
+   "name": "v8_fullheight Bedroom 3 \u2013 Wardrobe #143 end R body stile F",
+   "unit": "Bedroom 3 \u2013 Wardrobe #143"
+  },
+  {
+   "name": "v8_fullheight Bedroom 3 \u2013 Wardrobe #143 end R body stile B",
+   "unit": "Bedroom 3 \u2013 Wardrobe #143"
+  },
+  {
+   "name": "v8_fullheight Bedroom 3 \u2013 Wardrobe #143 end R body rail T",
+   "unit": "Bedroom 3 \u2013 Wardrobe #143"
+  },
+  {
+   "name": "v8_fullheight Bedroom 3 \u2013 Wardrobe #143 end R body rail B",
+   "unit": "Bedroom 3 \u2013 Wardrobe #143"
+  },
+  {
+   "name": "v8_fullheight Bedroom 3 \u2013 Wardrobe #143 end R body panel",
+   "unit": "Bedroom 3 \u2013 Wardrobe #143"
+  },
+  {
+   "name": "v8_fullheight Bedroom 3 \u2013 Wardrobe #143 end R body field",
+   "unit": "Bedroom 3 \u2013 Wardrobe #143"
+  },
+  {
+   "name": "v8_fullheight Bedroom 3 \u2013 Wardrobe #143 end R loft stile F",
+   "unit": "Bedroom 3 \u2013 Wardrobe #143"
+  },
+  {
+   "name": "v8_fullheight Bedroom 3 \u2013 Wardrobe #143 end R loft stile B",
+   "unit": "Bedroom 3 \u2013 Wardrobe #143"
+  },
+  {
+   "name": "v8_fullheight Bedroom 3 \u2013 Wardrobe #143 end R loft rail T",
+   "unit": "Bedroom 3 \u2013 Wardrobe #143"
+  },
+  {
+   "name": "v8_fullheight Bedroom 3 \u2013 Wardrobe #143 end R loft rail B",
+   "unit": "Bedroom 3 \u2013 Wardrobe #143"
+  },
+  {
+   "name": "v8_fullheight Bedroom 3 \u2013 Wardrobe #143 end R loft panel",
+   "unit": "Bedroom 3 \u2013 Wardrobe #143"
+  },
+  {
+   "name": "v8_fullheight Bedroom 3 \u2013 Wardrobe #143 end R loft field",
+   "unit": "Bedroom 3 \u2013 Wardrobe #143"
+  },
+  {
    "name": "v8_fullheight Bedroom 3 \u2013 Wardrobe #143 crown frieze",
    "unit": "Bedroom 3 \u2013 Wardrobe #143"
   },
   {
-   "name": "v8_fullheight Bedroom 3 \u2013 Wardrobe #143 crown cavetto 1",
+   "name": "v8_fullheight Bedroom 3 \u2013 Wardrobe #143 crown dentil0",
    "unit": "Bedroom 3 \u2013 Wardrobe #143"
   },
   {
-   "name": "v8_fullheight Bedroom 3 \u2013 Wardrobe #143 crown cavetto 2",
+   "name": "v8_fullheight Bedroom 3 \u2013 Wardrobe #143 crown dentil1",
    "unit": "Bedroom 3 \u2013 Wardrobe #143"
   },
   {
-   "name": "v8_fullheight Bedroom 3 \u2013 Wardrobe #143 crown cavetto 3",
+   "name": "v8_fullheight Bedroom 3 \u2013 Wardrobe #143 crown dentil2",
+   "unit": "Bedroom 3 \u2013 Wardrobe #143"
+  },
+  {
+   "name": "v8_fullheight Bedroom 3 \u2013 Wardrobe #143 crown dentil3",
+   "unit": "Bedroom 3 \u2013 Wardrobe #143"
+  },
+  {
+   "name": "v8_fullheight Bedroom 3 \u2013 Wardrobe #143 crown dentil4",
+   "unit": "Bedroom 3 \u2013 Wardrobe #143"
+  },
+  {
+   "name": "v8_fullheight Bedroom 3 \u2013 Wardrobe #143 crown dentil5",
+   "unit": "Bedroom 3 \u2013 Wardrobe #143"
+  },
+  {
+   "name": "v8_fullheight Bedroom 3 \u2013 Wardrobe #143 crown dentil6",
+   "unit": "Bedroom 3 \u2013 Wardrobe #143"
+  },
+  {
+   "name": "v8_fullheight Bedroom 3 \u2013 Wardrobe #143 crown dentil7",
+   "unit": "Bedroom 3 \u2013 Wardrobe #143"
+  },
+  {
+   "name": "v8_fullheight Bedroom 3 \u2013 Wardrobe #143 crown dentil8",
+   "unit": "Bedroom 3 \u2013 Wardrobe #143"
+  },
+  {
+   "name": "v8_fullheight Bedroom 3 \u2013 Wardrobe #143 crown dentil9",
+   "unit": "Bedroom 3 \u2013 Wardrobe #143"
+  },
+  {
+   "name": "v8_fullheight Bedroom 3 \u2013 Wardrobe #143 crown dentil10",
+   "unit": "Bedroom 3 \u2013 Wardrobe #143"
+  },
+  {
+   "name": "v8_fullheight Bedroom 3 \u2013 Wardrobe #143 crown dentil11",
+   "unit": "Bedroom 3 \u2013 Wardrobe #143"
+  },
+  {
+   "name": "v8_fullheight Bedroom 3 \u2013 Wardrobe #143 crown dentil12",
+   "unit": "Bedroom 3 \u2013 Wardrobe #143"
+  },
+  {
+   "name": "v8_fullheight Bedroom 3 \u2013 Wardrobe #143 crown dentil13",
+   "unit": "Bedroom 3 \u2013 Wardrobe #143"
+  },
+  {
+   "name": "v8_fullheight Bedroom 3 \u2013 Wardrobe #143 crown dentil14",
+   "unit": "Bedroom 3 \u2013 Wardrobe #143"
+  },
+  {
+   "name": "v8_fullheight Bedroom 3 \u2013 Wardrobe #143 crown dentil15",
+   "unit": "Bedroom 3 \u2013 Wardrobe #143"
+  },
+  {
+   "name": "v8_fullheight Bedroom 3 \u2013 Wardrobe #143 crown dentil16",
+   "unit": "Bedroom 3 \u2013 Wardrobe #143"
+  },
+  {
+   "name": "v8_fullheight Bedroom 3 \u2013 Wardrobe #143 crown dentil17",
+   "unit": "Bedroom 3 \u2013 Wardrobe #143"
+  },
+  {
+   "name": "v8_fullheight Bedroom 3 \u2013 Wardrobe #143 crown dentil18",
+   "unit": "Bedroom 3 \u2013 Wardrobe #143"
+  },
+  {
+   "name": "v8_fullheight Bedroom 3 \u2013 Wardrobe #143 crown dentil19",
+   "unit": "Bedroom 3 \u2013 Wardrobe #143"
+  },
+  {
+   "name": "v8_fullheight Bedroom 3 \u2013 Wardrobe #143 crown dentil20",
+   "unit": "Bedroom 3 \u2013 Wardrobe #143"
+  },
+  {
+   "name": "v8_fullheight Bedroom 3 \u2013 Wardrobe #143 crown dentil21",
+   "unit": "Bedroom 3 \u2013 Wardrobe #143"
+  },
+  {
+   "name": "v8_fullheight Bedroom 3 \u2013 Wardrobe #143 crown dentil22",
+   "unit": "Bedroom 3 \u2013 Wardrobe #143"
+  },
+  {
+   "name": "v8_fullheight Bedroom 3 \u2013 Wardrobe #143 crown dentil23",
+   "unit": "Bedroom 3 \u2013 Wardrobe #143"
+  },
+  {
+   "name": "v8_fullheight Bedroom 3 \u2013 Wardrobe #143 crown dentil24",
+   "unit": "Bedroom 3 \u2013 Wardrobe #143"
+  },
+  {
+   "name": "v8_fullheight Bedroom 3 \u2013 Wardrobe #143 crown dentil25",
+   "unit": "Bedroom 3 \u2013 Wardrobe #143"
+  },
+  {
+   "name": "v8_fullheight Bedroom 3 \u2013 Wardrobe #143 crown dentil26",
+   "unit": "Bedroom 3 \u2013 Wardrobe #143"
+  },
+  {
+   "name": "v8_fullheight Bedroom 3 \u2013 Wardrobe #143 crown dentil27",
+   "unit": "Bedroom 3 \u2013 Wardrobe #143"
+  },
+  {
+   "name": "v8_fullheight Bedroom 3 \u2013 Wardrobe #143 crown dentil28",
+   "unit": "Bedroom 3 \u2013 Wardrobe #143"
+  },
+  {
+   "name": "v8_fullheight Bedroom 3 \u2013 Wardrobe #143 crown dentil29",
+   "unit": "Bedroom 3 \u2013 Wardrobe #143"
+  },
+  {
+   "name": "v8_fullheight Bedroom 3 \u2013 Wardrobe #143 crown dentil30",
+   "unit": "Bedroom 3 \u2013 Wardrobe #143"
+  },
+  {
+   "name": "v8_fullheight Bedroom 3 \u2013 Wardrobe #143 crown dentil31",
+   "unit": "Bedroom 3 \u2013 Wardrobe #143"
+  },
+  {
+   "name": "v8_fullheight Bedroom 3 \u2013 Wardrobe #143 crown dentil32",
+   "unit": "Bedroom 3 \u2013 Wardrobe #143"
+  },
+  {
+   "name": "v8_fullheight Bedroom 3 \u2013 Wardrobe #143 crown dentil33",
+   "unit": "Bedroom 3 \u2013 Wardrobe #143"
+  },
+  {
+   "name": "v8_fullheight Bedroom 3 \u2013 Wardrobe #143 crown dentil34",
+   "unit": "Bedroom 3 \u2013 Wardrobe #143"
+  },
+  {
+   "name": "v8_fullheight Bedroom 3 \u2013 Wardrobe #143 crown dentil35",
+   "unit": "Bedroom 3 \u2013 Wardrobe #143"
+  },
+  {
+   "name": "v8_fullheight Bedroom 3 \u2013 Wardrobe #143 crown dentil36",
+   "unit": "Bedroom 3 \u2013 Wardrobe #143"
+  },
+  {
+   "name": "v8_fullheight Bedroom 3 \u2013 Wardrobe #143 crown dentil37",
+   "unit": "Bedroom 3 \u2013 Wardrobe #143"
+  },
+  {
+   "name": "v8_fullheight Bedroom 3 \u2013 Wardrobe #143 crown dentil38",
+   "unit": "Bedroom 3 \u2013 Wardrobe #143"
+  },
+  {
+   "name": "v8_fullheight Bedroom 3 \u2013 Wardrobe #143 crown dentil39",
+   "unit": "Bedroom 3 \u2013 Wardrobe #143"
+  },
+  {
+   "name": "v8_fullheight Bedroom 3 \u2013 Wardrobe #143 crown dentil40",
+   "unit": "Bedroom 3 \u2013 Wardrobe #143"
+  },
+  {
+   "name": "v8_fullheight Bedroom 3 \u2013 Wardrobe #143 crown dentil41",
+   "unit": "Bedroom 3 \u2013 Wardrobe #143"
+  },
+  {
+   "name": "v8_fullheight Bedroom 3 \u2013 Wardrobe #143 crown bed mould",
+   "unit": "Bedroom 3 \u2013 Wardrobe #143"
+  },
+  {
+   "name": "v8_fullheight Bedroom 3 \u2013 Wardrobe #143 crown cornice",
    "unit": "Bedroom 3 \u2013 Wardrobe #143"
   },
   {
@@ -976,7 +1398,7 @@
    "unit": "Bedroom 3 \u2013 Wardrobe #143"
   },
   {
-   "name": "v8_fullheight Bedroom 3 \u2013 Wardrobe #143 lower pull0 plate",
+   "name": "v8_fullheight Bedroom 3 \u2013 Wardrobe #143 lower pull0 rosette",
    "unit": "Bedroom 3 \u2013 Wardrobe #143"
   },
   {
@@ -984,15 +1406,7 @@
    "unit": "Bedroom 3 \u2013 Wardrobe #143"
   },
   {
-   "name": "v8_fullheight Bedroom 3 \u2013 Wardrobe #143 lower leaf0 hinge0.26",
-   "unit": "Bedroom 3 \u2013 Wardrobe #143"
-  },
-  {
-   "name": "v8_fullheight Bedroom 3 \u2013 Wardrobe #143 lower leaf0 hinge0.74",
-   "unit": "Bedroom 3 \u2013 Wardrobe #143"
-  },
-  {
-   "name": "v8_fullheight Bedroom 3 \u2013 Wardrobe #143 lower pull1 plate",
+   "name": "v8_fullheight Bedroom 3 \u2013 Wardrobe #143 lower pull1 rosette",
    "unit": "Bedroom 3 \u2013 Wardrobe #143"
   },
   {
@@ -1000,15 +1414,7 @@
    "unit": "Bedroom 3 \u2013 Wardrobe #143"
   },
   {
-   "name": "v8_fullheight Bedroom 3 \u2013 Wardrobe #143 lower leaf1 hinge0.26",
-   "unit": "Bedroom 3 \u2013 Wardrobe #143"
-  },
-  {
-   "name": "v8_fullheight Bedroom 3 \u2013 Wardrobe #143 lower leaf1 hinge0.74",
-   "unit": "Bedroom 3 \u2013 Wardrobe #143"
-  },
-  {
-   "name": "v8_fullheight Bedroom 3 \u2013 Wardrobe #143 lower pull2 plate",
+   "name": "v8_fullheight Bedroom 3 \u2013 Wardrobe #143 lower pull2 rosette",
    "unit": "Bedroom 3 \u2013 Wardrobe #143"
   },
   {
@@ -1016,15 +1422,7 @@
    "unit": "Bedroom 3 \u2013 Wardrobe #143"
   },
   {
-   "name": "v8_fullheight Bedroom 3 \u2013 Wardrobe #143 lower leaf2 hinge0.26",
-   "unit": "Bedroom 3 \u2013 Wardrobe #143"
-  },
-  {
-   "name": "v8_fullheight Bedroom 3 \u2013 Wardrobe #143 lower leaf2 hinge0.74",
-   "unit": "Bedroom 3 \u2013 Wardrobe #143"
-  },
-  {
-   "name": "v8_fullheight Bedroom 3 \u2013 Wardrobe #143 lower pull3 plate",
+   "name": "v8_fullheight Bedroom 3 \u2013 Wardrobe #143 lower pull3 rosette",
    "unit": "Bedroom 3 \u2013 Wardrobe #143"
   },
   {
@@ -1032,15 +1430,7 @@
    "unit": "Bedroom 3 \u2013 Wardrobe #143"
   },
   {
-   "name": "v8_fullheight Bedroom 3 \u2013 Wardrobe #143 lower leaf3 hinge0.26",
-   "unit": "Bedroom 3 \u2013 Wardrobe #143"
-  },
-  {
-   "name": "v8_fullheight Bedroom 3 \u2013 Wardrobe #143 lower leaf3 hinge0.74",
-   "unit": "Bedroom 3 \u2013 Wardrobe #143"
-  },
-  {
-   "name": "v8_fullheight Bedroom 3 \u2013 Wardrobe #143 door pull0 plate",
+   "name": "v8_fullheight Bedroom 3 \u2013 Wardrobe #143 door pull0 rosette",
    "unit": "Bedroom 3 \u2013 Wardrobe #143"
   },
   {
@@ -1048,15 +1438,7 @@
    "unit": "Bedroom 3 \u2013 Wardrobe #143"
   },
   {
-   "name": "v8_fullheight Bedroom 3 \u2013 Wardrobe #143 door leaf0 hinge1.03",
-   "unit": "Bedroom 3 \u2013 Wardrobe #143"
-  },
-  {
-   "name": "v8_fullheight Bedroom 3 \u2013 Wardrobe #143 door leaf0 hinge2.11",
-   "unit": "Bedroom 3 \u2013 Wardrobe #143"
-  },
-  {
-   "name": "v8_fullheight Bedroom 3 \u2013 Wardrobe #143 door pull1 plate",
+   "name": "v8_fullheight Bedroom 3 \u2013 Wardrobe #143 door pull1 rosette",
    "unit": "Bedroom 3 \u2013 Wardrobe #143"
   },
   {
@@ -1064,15 +1446,15 @@
    "unit": "Bedroom 3 \u2013 Wardrobe #143"
   },
   {
-   "name": "v8_fullheight Bedroom 3 \u2013 Wardrobe #143 door leaf1 hinge1.03",
+   "name": "v8_fullheight Bedroom 3 \u2013 Wardrobe #143 door escutcheon1",
    "unit": "Bedroom 3 \u2013 Wardrobe #143"
   },
   {
-   "name": "v8_fullheight Bedroom 3 \u2013 Wardrobe #143 door leaf1 hinge2.11",
+   "name": "v8_fullheight Bedroom 3 \u2013 Wardrobe #143 door keyhole1",
    "unit": "Bedroom 3 \u2013 Wardrobe #143"
   },
   {
-   "name": "v8_fullheight Bedroom 3 \u2013 Wardrobe #143 door pull2 plate",
+   "name": "v8_fullheight Bedroom 3 \u2013 Wardrobe #143 door pull2 rosette",
    "unit": "Bedroom 3 \u2013 Wardrobe #143"
   },
   {
@@ -1080,15 +1462,7 @@
    "unit": "Bedroom 3 \u2013 Wardrobe #143"
   },
   {
-   "name": "v8_fullheight Bedroom 3 \u2013 Wardrobe #143 door leaf2 hinge1.03",
-   "unit": "Bedroom 3 \u2013 Wardrobe #143"
-  },
-  {
-   "name": "v8_fullheight Bedroom 3 \u2013 Wardrobe #143 door leaf2 hinge2.11",
-   "unit": "Bedroom 3 \u2013 Wardrobe #143"
-  },
-  {
-   "name": "v8_fullheight Bedroom 3 \u2013 Wardrobe #143 door pull3 plate",
+   "name": "v8_fullheight Bedroom 3 \u2013 Wardrobe #143 door pull3 rosette",
    "unit": "Bedroom 3 \u2013 Wardrobe #143"
   },
   {
@@ -1096,15 +1470,15 @@
    "unit": "Bedroom 3 \u2013 Wardrobe #143"
   },
   {
-   "name": "v8_fullheight Bedroom 3 \u2013 Wardrobe #143 door leaf3 hinge1.03",
+   "name": "v8_fullheight Bedroom 3 \u2013 Wardrobe #143 door escutcheon3",
    "unit": "Bedroom 3 \u2013 Wardrobe #143"
   },
   {
-   "name": "v8_fullheight Bedroom 3 \u2013 Wardrobe #143 door leaf3 hinge2.11",
+   "name": "v8_fullheight Bedroom 3 \u2013 Wardrobe #143 door keyhole3",
    "unit": "Bedroom 3 \u2013 Wardrobe #143"
   },
   {
-   "name": "v8_fullheight Bedroom 3 \u2013 Wardrobe #143 loft pull0 plate",
+   "name": "v8_fullheight Bedroom 3 \u2013 Wardrobe #143 loft pull0 rosette",
    "unit": "Bedroom 3 \u2013 Wardrobe #143"
   },
   {
@@ -1112,11 +1486,7 @@
    "unit": "Bedroom 3 \u2013 Wardrobe #143"
   },
   {
-   "name": "v8_fullheight Bedroom 3 \u2013 Wardrobe #143 loft leaf0 hinge2.56",
-   "unit": "Bedroom 3 \u2013 Wardrobe #143"
-  },
-  {
-   "name": "v8_fullheight Bedroom 3 \u2013 Wardrobe #143 loft pull1 plate",
+   "name": "v8_fullheight Bedroom 3 \u2013 Wardrobe #143 loft pull1 rosette",
    "unit": "Bedroom 3 \u2013 Wardrobe #143"
   },
   {
@@ -1124,11 +1494,7 @@
    "unit": "Bedroom 3 \u2013 Wardrobe #143"
   },
   {
-   "name": "v8_fullheight Bedroom 3 \u2013 Wardrobe #143 loft leaf1 hinge2.56",
-   "unit": "Bedroom 3 \u2013 Wardrobe #143"
-  },
-  {
-   "name": "v8_fullheight Bedroom 3 \u2013 Wardrobe #143 loft pull2 plate",
+   "name": "v8_fullheight Bedroom 3 \u2013 Wardrobe #143 loft pull2 rosette",
    "unit": "Bedroom 3 \u2013 Wardrobe #143"
   },
   {
@@ -1136,11 +1502,7 @@
    "unit": "Bedroom 3 \u2013 Wardrobe #143"
   },
   {
-   "name": "v8_fullheight Bedroom 3 \u2013 Wardrobe #143 loft leaf2 hinge2.56",
-   "unit": "Bedroom 3 \u2013 Wardrobe #143"
-  },
-  {
-   "name": "v8_fullheight Bedroom 3 \u2013 Wardrobe #143 loft pull3 plate",
+   "name": "v8_fullheight Bedroom 3 \u2013 Wardrobe #143 loft pull3 rosette",
    "unit": "Bedroom 3 \u2013 Wardrobe #143"
   },
   {
@@ -1148,7 +1510,31 @@
    "unit": "Bedroom 3 \u2013 Wardrobe #143"
   },
   {
-   "name": "v8_fullheight Bedroom 3 \u2013 Wardrobe #143 loft leaf3 hinge2.56",
+   "name": "v8_fullheight Bedroom 3 \u2013 Wardrobe #143 plinth",
+   "unit": "Bedroom 3 \u2013 Wardrobe #143"
+  },
+  {
+   "name": "v8_fullheight Bedroom 3 \u2013 Wardrobe #143 bracket foot front-1",
+   "unit": "Bedroom 3 \u2013 Wardrobe #143"
+  },
+  {
+   "name": "v8_fullheight Bedroom 3 \u2013 Wardrobe #143 bracket foot side-1",
+   "unit": "Bedroom 3 \u2013 Wardrobe #143"
+  },
+  {
+   "name": "v8_fullheight Bedroom 3 \u2013 Wardrobe #143 bracket foot back-1",
+   "unit": "Bedroom 3 \u2013 Wardrobe #143"
+  },
+  {
+   "name": "v8_fullheight Bedroom 3 \u2013 Wardrobe #143 bracket foot front+1",
+   "unit": "Bedroom 3 \u2013 Wardrobe #143"
+  },
+  {
+   "name": "v8_fullheight Bedroom 3 \u2013 Wardrobe #143 bracket foot side+1",
+   "unit": "Bedroom 3 \u2013 Wardrobe #143"
+  },
+  {
+   "name": "v8_fullheight Bedroom 3 \u2013 Wardrobe #143 bracket foot back+1",
    "unit": "Bedroom 3 \u2013 Wardrobe #143"
   },
   {
@@ -1297,6 +1683,10 @@
   },
   {
    "name": "v8_fullheight Utility / Drying tall cupboard carcass",
+   "unit": "Utility / Drying tall cupboard"
+  },
+  {
+   "name": "v8_fullheight Utility / Drying tall cupboard waist quirk",
    "unit": "Utility / Drying tall cupboard"
   },
   {
@@ -1515,6 +1905,29 @@
    "filler_blocked_by_furniture": {
     "R": 0.27748450088500975
    },
+   "door_swing_blocked_by": [
+    "Bedroom 2 \u2013 Bed #95",
+    "Bedroom 2 \u2013 Nightstand #97 lamp",
+    "Bedroom 2 \u2013 Nightstand #97"
+   ],
+   "rehinged_for_wall_fixture": [
+    [
+     "lower",
+     3,
+     [
+      "Bedroom 2 \u2013 Bed #95",
+      "Bedroom 2 \u2013 Nightstand #97 lamp",
+      "Bedroom 2 \u2013 Nightstand #97"
+     ]
+    ],
+    [
+     "door",
+     3,
+     [
+      "Bedroom 2 \u2013 Nightstand #97 lamp"
+     ]
+    ]
+   ],
    "obstructions": [],
    "created": [
     "v8_fullheight Bedroom 2 \u2013 Wardrobe #98 lower leaf0 stile L",
@@ -1565,6 +1978,7 @@
     "v8_fullheight Bedroom 2 \u2013 Wardrobe #98 door leaf3 rail B",
     "v8_fullheight Bedroom 2 \u2013 Wardrobe #98 door leaf3 panel",
     "v8_fullheight Bedroom 2 \u2013 Wardrobe #98 door leaf3 field",
+    "v8_fullheight Bedroom 2 \u2013 Wardrobe #98 mid rail",
     "v8_fullheight Bedroom 2 \u2013 Wardrobe #98 waist bead",
     "v8_fullheight Bedroom 2 \u2013 Wardrobe #98 loft carcass",
     "v8_fullheight Bedroom 2 \u2013 Wardrobe #98 loft leaf0 stile L",
@@ -1591,6 +2005,42 @@
     "v8_fullheight Bedroom 2 \u2013 Wardrobe #98 loft leaf3 rail B",
     "v8_fullheight Bedroom 2 \u2013 Wardrobe #98 loft leaf3 panel",
     "v8_fullheight Bedroom 2 \u2013 Wardrobe #98 loft leaf3 field",
+    "v8_fullheight Bedroom 2 \u2013 Wardrobe #98 end L lower stile F",
+    "v8_fullheight Bedroom 2 \u2013 Wardrobe #98 end L lower stile B",
+    "v8_fullheight Bedroom 2 \u2013 Wardrobe #98 end L lower rail T",
+    "v8_fullheight Bedroom 2 \u2013 Wardrobe #98 end L lower rail B",
+    "v8_fullheight Bedroom 2 \u2013 Wardrobe #98 end L lower panel",
+    "v8_fullheight Bedroom 2 \u2013 Wardrobe #98 end L lower field",
+    "v8_fullheight Bedroom 2 \u2013 Wardrobe #98 end L body stile F",
+    "v8_fullheight Bedroom 2 \u2013 Wardrobe #98 end L body stile B",
+    "v8_fullheight Bedroom 2 \u2013 Wardrobe #98 end L body rail T",
+    "v8_fullheight Bedroom 2 \u2013 Wardrobe #98 end L body rail B",
+    "v8_fullheight Bedroom 2 \u2013 Wardrobe #98 end L body panel",
+    "v8_fullheight Bedroom 2 \u2013 Wardrobe #98 end L body field",
+    "v8_fullheight Bedroom 2 \u2013 Wardrobe #98 end L loft stile F",
+    "v8_fullheight Bedroom 2 \u2013 Wardrobe #98 end L loft stile B",
+    "v8_fullheight Bedroom 2 \u2013 Wardrobe #98 end L loft rail T",
+    "v8_fullheight Bedroom 2 \u2013 Wardrobe #98 end L loft rail B",
+    "v8_fullheight Bedroom 2 \u2013 Wardrobe #98 end L loft panel",
+    "v8_fullheight Bedroom 2 \u2013 Wardrobe #98 end L loft field",
+    "v8_fullheight Bedroom 2 \u2013 Wardrobe #98 end R lower stile F",
+    "v8_fullheight Bedroom 2 \u2013 Wardrobe #98 end R lower stile B",
+    "v8_fullheight Bedroom 2 \u2013 Wardrobe #98 end R lower rail T",
+    "v8_fullheight Bedroom 2 \u2013 Wardrobe #98 end R lower rail B",
+    "v8_fullheight Bedroom 2 \u2013 Wardrobe #98 end R lower panel",
+    "v8_fullheight Bedroom 2 \u2013 Wardrobe #98 end R lower field",
+    "v8_fullheight Bedroom 2 \u2013 Wardrobe #98 end R body stile F",
+    "v8_fullheight Bedroom 2 \u2013 Wardrobe #98 end R body stile B",
+    "v8_fullheight Bedroom 2 \u2013 Wardrobe #98 end R body rail T",
+    "v8_fullheight Bedroom 2 \u2013 Wardrobe #98 end R body rail B",
+    "v8_fullheight Bedroom 2 \u2013 Wardrobe #98 end R body panel",
+    "v8_fullheight Bedroom 2 \u2013 Wardrobe #98 end R body field",
+    "v8_fullheight Bedroom 2 \u2013 Wardrobe #98 end R loft stile F",
+    "v8_fullheight Bedroom 2 \u2013 Wardrobe #98 end R loft stile B",
+    "v8_fullheight Bedroom 2 \u2013 Wardrobe #98 end R loft rail T",
+    "v8_fullheight Bedroom 2 \u2013 Wardrobe #98 end R loft rail B",
+    "v8_fullheight Bedroom 2 \u2013 Wardrobe #98 end R loft panel",
+    "v8_fullheight Bedroom 2 \u2013 Wardrobe #98 end R loft field",
     "v8_fullheight Bedroom 2 \u2013 Wardrobe #98 crown frieze",
     "v8_fullheight Bedroom 2 \u2013 Wardrobe #98 crown dentil0",
     "v8_fullheight Bedroom 2 \u2013 Wardrobe #98 crown dentil1",
@@ -1655,8 +2105,6 @@
     "v8_fullheight Bedroom 2 \u2013 Wardrobe #98 door pull2 ring",
     "v8_fullheight Bedroom 2 \u2013 Wardrobe #98 door pull3 rosette",
     "v8_fullheight Bedroom 2 \u2013 Wardrobe #98 door pull3 ring",
-    "v8_fullheight Bedroom 2 \u2013 Wardrobe #98 door escutcheon3",
-    "v8_fullheight Bedroom 2 \u2013 Wardrobe #98 door keyhole3",
     "v8_fullheight Bedroom 2 \u2013 Wardrobe #98 loft pull0 rosette",
     "v8_fullheight Bedroom 2 \u2013 Wardrobe #98 loft pull0 ring",
     "v8_fullheight Bedroom 2 \u2013 Wardrobe #98 loft pull1 rosette",
@@ -1665,6 +2113,7 @@
     "v8_fullheight Bedroom 2 \u2013 Wardrobe #98 loft pull2 ring",
     "v8_fullheight Bedroom 2 \u2013 Wardrobe #98 loft pull3 rosette",
     "v8_fullheight Bedroom 2 \u2013 Wardrobe #98 loft pull3 ring",
+    "v8_fullheight Bedroom 2 \u2013 Wardrobe #98 plinth",
     "v8_fullheight Bedroom 2 \u2013 Wardrobe #98 bracket foot front-1",
     "v8_fullheight Bedroom 2 \u2013 Wardrobe #98 bracket foot side-1",
     "v8_fullheight Bedroom 2 \u2013 Wardrobe #98 bracket foot back-1",
@@ -1675,7 +2124,7 @@
   },
   {
    "unit": "Bedroom 3 \u2013 Wardrobe #143",
-   "kind": "two-stage antique almirah: 2+2 leaves either side of a centre pilaster, flat panels, 6 mm chamfered frames, cavetto crown, butterfly hinges, ring pulls",
+   "kind": "two-stage antique almirah: raised-and-fielded, dentil frieze, bracket feet, drop rings, escutcheons",
    "rooms": [
     "Bedroom 3"
    ],
@@ -1761,6 +2210,16 @@
     "R_part": null
    },
    "filler_blocked_by_furniture": {},
+   "door_swing_blocked_by": [],
+   "rehinged_for_wall_fixture": [
+    [
+     "lower",
+     3,
+     [
+      "Bedroom 3 \u2013 Bed #140"
+     ]
+    ]
+   ],
    "obstructions": [],
    "created": [
     "v8_fullheight Bedroom 3 \u2013 Wardrobe #143 lower leaf0 stile L",
@@ -1768,41 +2227,50 @@
     "v8_fullheight Bedroom 3 \u2013 Wardrobe #143 lower leaf0 rail T",
     "v8_fullheight Bedroom 3 \u2013 Wardrobe #143 lower leaf0 rail B",
     "v8_fullheight Bedroom 3 \u2013 Wardrobe #143 lower leaf0 panel",
+    "v8_fullheight Bedroom 3 \u2013 Wardrobe #143 lower leaf0 field",
     "v8_fullheight Bedroom 3 \u2013 Wardrobe #143 lower leaf1 stile L",
     "v8_fullheight Bedroom 3 \u2013 Wardrobe #143 lower leaf1 stile R",
     "v8_fullheight Bedroom 3 \u2013 Wardrobe #143 lower leaf1 rail T",
     "v8_fullheight Bedroom 3 \u2013 Wardrobe #143 lower leaf1 rail B",
     "v8_fullheight Bedroom 3 \u2013 Wardrobe #143 lower leaf1 panel",
+    "v8_fullheight Bedroom 3 \u2013 Wardrobe #143 lower leaf1 field",
     "v8_fullheight Bedroom 3 \u2013 Wardrobe #143 lower leaf2 stile L",
     "v8_fullheight Bedroom 3 \u2013 Wardrobe #143 lower leaf2 stile R",
     "v8_fullheight Bedroom 3 \u2013 Wardrobe #143 lower leaf2 rail T",
     "v8_fullheight Bedroom 3 \u2013 Wardrobe #143 lower leaf2 rail B",
     "v8_fullheight Bedroom 3 \u2013 Wardrobe #143 lower leaf2 panel",
+    "v8_fullheight Bedroom 3 \u2013 Wardrobe #143 lower leaf2 field",
     "v8_fullheight Bedroom 3 \u2013 Wardrobe #143 lower leaf3 stile L",
     "v8_fullheight Bedroom 3 \u2013 Wardrobe #143 lower leaf3 stile R",
     "v8_fullheight Bedroom 3 \u2013 Wardrobe #143 lower leaf3 rail T",
     "v8_fullheight Bedroom 3 \u2013 Wardrobe #143 lower leaf3 rail B",
     "v8_fullheight Bedroom 3 \u2013 Wardrobe #143 lower leaf3 panel",
+    "v8_fullheight Bedroom 3 \u2013 Wardrobe #143 lower leaf3 field",
     "v8_fullheight Bedroom 3 \u2013 Wardrobe #143 door leaf0 stile L",
     "v8_fullheight Bedroom 3 \u2013 Wardrobe #143 door leaf0 stile R",
     "v8_fullheight Bedroom 3 \u2013 Wardrobe #143 door leaf0 rail T",
     "v8_fullheight Bedroom 3 \u2013 Wardrobe #143 door leaf0 rail B",
     "v8_fullheight Bedroom 3 \u2013 Wardrobe #143 door leaf0 panel",
+    "v8_fullheight Bedroom 3 \u2013 Wardrobe #143 door leaf0 field",
     "v8_fullheight Bedroom 3 \u2013 Wardrobe #143 door leaf1 stile L",
     "v8_fullheight Bedroom 3 \u2013 Wardrobe #143 door leaf1 stile R",
     "v8_fullheight Bedroom 3 \u2013 Wardrobe #143 door leaf1 rail T",
     "v8_fullheight Bedroom 3 \u2013 Wardrobe #143 door leaf1 rail B",
     "v8_fullheight Bedroom 3 \u2013 Wardrobe #143 door leaf1 panel",
+    "v8_fullheight Bedroom 3 \u2013 Wardrobe #143 door leaf1 field",
     "v8_fullheight Bedroom 3 \u2013 Wardrobe #143 door leaf2 stile L",
     "v8_fullheight Bedroom 3 \u2013 Wardrobe #143 door leaf2 stile R",
     "v8_fullheight Bedroom 3 \u2013 Wardrobe #143 door leaf2 rail T",
     "v8_fullheight Bedroom 3 \u2013 Wardrobe #143 door leaf2 rail B",
     "v8_fullheight Bedroom 3 \u2013 Wardrobe #143 door leaf2 panel",
+    "v8_fullheight Bedroom 3 \u2013 Wardrobe #143 door leaf2 field",
     "v8_fullheight Bedroom 3 \u2013 Wardrobe #143 door leaf3 stile L",
     "v8_fullheight Bedroom 3 \u2013 Wardrobe #143 door leaf3 stile R",
     "v8_fullheight Bedroom 3 \u2013 Wardrobe #143 door leaf3 rail T",
     "v8_fullheight Bedroom 3 \u2013 Wardrobe #143 door leaf3 rail B",
     "v8_fullheight Bedroom 3 \u2013 Wardrobe #143 door leaf3 panel",
+    "v8_fullheight Bedroom 3 \u2013 Wardrobe #143 door leaf3 field",
+    "v8_fullheight Bedroom 3 \u2013 Wardrobe #143 mid rail",
     "v8_fullheight Bedroom 3 \u2013 Wardrobe #143 waist bead",
     "v8_fullheight Bedroom 3 \u2013 Wardrobe #143 loft carcass",
     "v8_fullheight Bedroom 3 \u2013 Wardrobe #143 loft leaf0 stile L",
@@ -1810,74 +2278,125 @@
     "v8_fullheight Bedroom 3 \u2013 Wardrobe #143 loft leaf0 rail T",
     "v8_fullheight Bedroom 3 \u2013 Wardrobe #143 loft leaf0 rail B",
     "v8_fullheight Bedroom 3 \u2013 Wardrobe #143 loft leaf0 panel",
+    "v8_fullheight Bedroom 3 \u2013 Wardrobe #143 loft leaf0 field",
     "v8_fullheight Bedroom 3 \u2013 Wardrobe #143 loft leaf1 stile L",
     "v8_fullheight Bedroom 3 \u2013 Wardrobe #143 loft leaf1 stile R",
     "v8_fullheight Bedroom 3 \u2013 Wardrobe #143 loft leaf1 rail T",
     "v8_fullheight Bedroom 3 \u2013 Wardrobe #143 loft leaf1 rail B",
     "v8_fullheight Bedroom 3 \u2013 Wardrobe #143 loft leaf1 panel",
+    "v8_fullheight Bedroom 3 \u2013 Wardrobe #143 loft leaf1 field",
     "v8_fullheight Bedroom 3 \u2013 Wardrobe #143 loft leaf2 stile L",
     "v8_fullheight Bedroom 3 \u2013 Wardrobe #143 loft leaf2 stile R",
     "v8_fullheight Bedroom 3 \u2013 Wardrobe #143 loft leaf2 rail T",
     "v8_fullheight Bedroom 3 \u2013 Wardrobe #143 loft leaf2 rail B",
     "v8_fullheight Bedroom 3 \u2013 Wardrobe #143 loft leaf2 panel",
+    "v8_fullheight Bedroom 3 \u2013 Wardrobe #143 loft leaf2 field",
     "v8_fullheight Bedroom 3 \u2013 Wardrobe #143 loft leaf3 stile L",
     "v8_fullheight Bedroom 3 \u2013 Wardrobe #143 loft leaf3 stile R",
     "v8_fullheight Bedroom 3 \u2013 Wardrobe #143 loft leaf3 rail T",
     "v8_fullheight Bedroom 3 \u2013 Wardrobe #143 loft leaf3 rail B",
     "v8_fullheight Bedroom 3 \u2013 Wardrobe #143 loft leaf3 panel",
-    "v8_fullheight Bedroom 3 \u2013 Wardrobe #143 lower pilaster",
-    "v8_fullheight Bedroom 3 \u2013 Wardrobe #143 door pilaster",
-    "v8_fullheight Bedroom 3 \u2013 Wardrobe #143 loft pilaster",
+    "v8_fullheight Bedroom 3 \u2013 Wardrobe #143 loft leaf3 field",
     "v8_fullheight Bedroom 3 \u2013 Wardrobe #143 filler L",
+    "v8_fullheight Bedroom 3 \u2013 Wardrobe #143 end R lower stile F",
+    "v8_fullheight Bedroom 3 \u2013 Wardrobe #143 end R lower stile B",
+    "v8_fullheight Bedroom 3 \u2013 Wardrobe #143 end R lower rail T",
+    "v8_fullheight Bedroom 3 \u2013 Wardrobe #143 end R lower rail B",
+    "v8_fullheight Bedroom 3 \u2013 Wardrobe #143 end R lower panel",
+    "v8_fullheight Bedroom 3 \u2013 Wardrobe #143 end R lower field",
+    "v8_fullheight Bedroom 3 \u2013 Wardrobe #143 end R body stile F",
+    "v8_fullheight Bedroom 3 \u2013 Wardrobe #143 end R body stile B",
+    "v8_fullheight Bedroom 3 \u2013 Wardrobe #143 end R body rail T",
+    "v8_fullheight Bedroom 3 \u2013 Wardrobe #143 end R body rail B",
+    "v8_fullheight Bedroom 3 \u2013 Wardrobe #143 end R body panel",
+    "v8_fullheight Bedroom 3 \u2013 Wardrobe #143 end R body field",
+    "v8_fullheight Bedroom 3 \u2013 Wardrobe #143 end R loft stile F",
+    "v8_fullheight Bedroom 3 \u2013 Wardrobe #143 end R loft stile B",
+    "v8_fullheight Bedroom 3 \u2013 Wardrobe #143 end R loft rail T",
+    "v8_fullheight Bedroom 3 \u2013 Wardrobe #143 end R loft rail B",
+    "v8_fullheight Bedroom 3 \u2013 Wardrobe #143 end R loft panel",
+    "v8_fullheight Bedroom 3 \u2013 Wardrobe #143 end R loft field",
     "v8_fullheight Bedroom 3 \u2013 Wardrobe #143 crown frieze",
-    "v8_fullheight Bedroom 3 \u2013 Wardrobe #143 crown cavetto 1",
-    "v8_fullheight Bedroom 3 \u2013 Wardrobe #143 crown cavetto 2",
-    "v8_fullheight Bedroom 3 \u2013 Wardrobe #143 crown cavetto 3",
+    "v8_fullheight Bedroom 3 \u2013 Wardrobe #143 crown dentil0",
+    "v8_fullheight Bedroom 3 \u2013 Wardrobe #143 crown dentil1",
+    "v8_fullheight Bedroom 3 \u2013 Wardrobe #143 crown dentil2",
+    "v8_fullheight Bedroom 3 \u2013 Wardrobe #143 crown dentil3",
+    "v8_fullheight Bedroom 3 \u2013 Wardrobe #143 crown dentil4",
+    "v8_fullheight Bedroom 3 \u2013 Wardrobe #143 crown dentil5",
+    "v8_fullheight Bedroom 3 \u2013 Wardrobe #143 crown dentil6",
+    "v8_fullheight Bedroom 3 \u2013 Wardrobe #143 crown dentil7",
+    "v8_fullheight Bedroom 3 \u2013 Wardrobe #143 crown dentil8",
+    "v8_fullheight Bedroom 3 \u2013 Wardrobe #143 crown dentil9",
+    "v8_fullheight Bedroom 3 \u2013 Wardrobe #143 crown dentil10",
+    "v8_fullheight Bedroom 3 \u2013 Wardrobe #143 crown dentil11",
+    "v8_fullheight Bedroom 3 \u2013 Wardrobe #143 crown dentil12",
+    "v8_fullheight Bedroom 3 \u2013 Wardrobe #143 crown dentil13",
+    "v8_fullheight Bedroom 3 \u2013 Wardrobe #143 crown dentil14",
+    "v8_fullheight Bedroom 3 \u2013 Wardrobe #143 crown dentil15",
+    "v8_fullheight Bedroom 3 \u2013 Wardrobe #143 crown dentil16",
+    "v8_fullheight Bedroom 3 \u2013 Wardrobe #143 crown dentil17",
+    "v8_fullheight Bedroom 3 \u2013 Wardrobe #143 crown dentil18",
+    "v8_fullheight Bedroom 3 \u2013 Wardrobe #143 crown dentil19",
+    "v8_fullheight Bedroom 3 \u2013 Wardrobe #143 crown dentil20",
+    "v8_fullheight Bedroom 3 \u2013 Wardrobe #143 crown dentil21",
+    "v8_fullheight Bedroom 3 \u2013 Wardrobe #143 crown dentil22",
+    "v8_fullheight Bedroom 3 \u2013 Wardrobe #143 crown dentil23",
+    "v8_fullheight Bedroom 3 \u2013 Wardrobe #143 crown dentil24",
+    "v8_fullheight Bedroom 3 \u2013 Wardrobe #143 crown dentil25",
+    "v8_fullheight Bedroom 3 \u2013 Wardrobe #143 crown dentil26",
+    "v8_fullheight Bedroom 3 \u2013 Wardrobe #143 crown dentil27",
+    "v8_fullheight Bedroom 3 \u2013 Wardrobe #143 crown dentil28",
+    "v8_fullheight Bedroom 3 \u2013 Wardrobe #143 crown dentil29",
+    "v8_fullheight Bedroom 3 \u2013 Wardrobe #143 crown dentil30",
+    "v8_fullheight Bedroom 3 \u2013 Wardrobe #143 crown dentil31",
+    "v8_fullheight Bedroom 3 \u2013 Wardrobe #143 crown dentil32",
+    "v8_fullheight Bedroom 3 \u2013 Wardrobe #143 crown dentil33",
+    "v8_fullheight Bedroom 3 \u2013 Wardrobe #143 crown dentil34",
+    "v8_fullheight Bedroom 3 \u2013 Wardrobe #143 crown dentil35",
+    "v8_fullheight Bedroom 3 \u2013 Wardrobe #143 crown dentil36",
+    "v8_fullheight Bedroom 3 \u2013 Wardrobe #143 crown dentil37",
+    "v8_fullheight Bedroom 3 \u2013 Wardrobe #143 crown dentil38",
+    "v8_fullheight Bedroom 3 \u2013 Wardrobe #143 crown dentil39",
+    "v8_fullheight Bedroom 3 \u2013 Wardrobe #143 crown dentil40",
+    "v8_fullheight Bedroom 3 \u2013 Wardrobe #143 crown dentil41",
+    "v8_fullheight Bedroom 3 \u2013 Wardrobe #143 crown bed mould",
+    "v8_fullheight Bedroom 3 \u2013 Wardrobe #143 crown cornice",
     "v8_fullheight Bedroom 3 \u2013 Wardrobe #143 crown scribe fillet",
-    "v8_fullheight Bedroom 3 \u2013 Wardrobe #143 lower pull0 plate",
+    "v8_fullheight Bedroom 3 \u2013 Wardrobe #143 lower pull0 rosette",
     "v8_fullheight Bedroom 3 \u2013 Wardrobe #143 lower pull0 ring",
-    "v8_fullheight Bedroom 3 \u2013 Wardrobe #143 lower leaf0 hinge0.26",
-    "v8_fullheight Bedroom 3 \u2013 Wardrobe #143 lower leaf0 hinge0.74",
-    "v8_fullheight Bedroom 3 \u2013 Wardrobe #143 lower pull1 plate",
+    "v8_fullheight Bedroom 3 \u2013 Wardrobe #143 lower pull1 rosette",
     "v8_fullheight Bedroom 3 \u2013 Wardrobe #143 lower pull1 ring",
-    "v8_fullheight Bedroom 3 \u2013 Wardrobe #143 lower leaf1 hinge0.26",
-    "v8_fullheight Bedroom 3 \u2013 Wardrobe #143 lower leaf1 hinge0.74",
-    "v8_fullheight Bedroom 3 \u2013 Wardrobe #143 lower pull2 plate",
+    "v8_fullheight Bedroom 3 \u2013 Wardrobe #143 lower pull2 rosette",
     "v8_fullheight Bedroom 3 \u2013 Wardrobe #143 lower pull2 ring",
-    "v8_fullheight Bedroom 3 \u2013 Wardrobe #143 lower leaf2 hinge0.26",
-    "v8_fullheight Bedroom 3 \u2013 Wardrobe #143 lower leaf2 hinge0.74",
-    "v8_fullheight Bedroom 3 \u2013 Wardrobe #143 lower pull3 plate",
+    "v8_fullheight Bedroom 3 \u2013 Wardrobe #143 lower pull3 rosette",
     "v8_fullheight Bedroom 3 \u2013 Wardrobe #143 lower pull3 ring",
-    "v8_fullheight Bedroom 3 \u2013 Wardrobe #143 lower leaf3 hinge0.26",
-    "v8_fullheight Bedroom 3 \u2013 Wardrobe #143 lower leaf3 hinge0.74",
-    "v8_fullheight Bedroom 3 \u2013 Wardrobe #143 door pull0 plate",
+    "v8_fullheight Bedroom 3 \u2013 Wardrobe #143 door pull0 rosette",
     "v8_fullheight Bedroom 3 \u2013 Wardrobe #143 door pull0 ring",
-    "v8_fullheight Bedroom 3 \u2013 Wardrobe #143 door leaf0 hinge1.03",
-    "v8_fullheight Bedroom 3 \u2013 Wardrobe #143 door leaf0 hinge2.11",
-    "v8_fullheight Bedroom 3 \u2013 Wardrobe #143 door pull1 plate",
+    "v8_fullheight Bedroom 3 \u2013 Wardrobe #143 door pull1 rosette",
     "v8_fullheight Bedroom 3 \u2013 Wardrobe #143 door pull1 ring",
-    "v8_fullheight Bedroom 3 \u2013 Wardrobe #143 door leaf1 hinge1.03",
-    "v8_fullheight Bedroom 3 \u2013 Wardrobe #143 door leaf1 hinge2.11",
-    "v8_fullheight Bedroom 3 \u2013 Wardrobe #143 door pull2 plate",
+    "v8_fullheight Bedroom 3 \u2013 Wardrobe #143 door escutcheon1",
+    "v8_fullheight Bedroom 3 \u2013 Wardrobe #143 door keyhole1",
+    "v8_fullheight Bedroom 3 \u2013 Wardrobe #143 door pull2 rosette",
     "v8_fullheight Bedroom 3 \u2013 Wardrobe #143 door pull2 ring",
-    "v8_fullheight Bedroom 3 \u2013 Wardrobe #143 door leaf2 hinge1.03",
-    "v8_fullheight Bedroom 3 \u2013 Wardrobe #143 door leaf2 hinge2.11",
-    "v8_fullheight Bedroom 3 \u2013 Wardrobe #143 door pull3 plate",
+    "v8_fullheight Bedroom 3 \u2013 Wardrobe #143 door pull3 rosette",
     "v8_fullheight Bedroom 3 \u2013 Wardrobe #143 door pull3 ring",
-    "v8_fullheight Bedroom 3 \u2013 Wardrobe #143 door leaf3 hinge1.03",
-    "v8_fullheight Bedroom 3 \u2013 Wardrobe #143 door leaf3 hinge2.11",
-    "v8_fullheight Bedroom 3 \u2013 Wardrobe #143 loft pull0 plate",
+    "v8_fullheight Bedroom 3 \u2013 Wardrobe #143 door escutcheon3",
+    "v8_fullheight Bedroom 3 \u2013 Wardrobe #143 door keyhole3",
+    "v8_fullheight Bedroom 3 \u2013 Wardrobe #143 loft pull0 rosette",
     "v8_fullheight Bedroom 3 \u2013 Wardrobe #143 loft pull0 ring",
-    "v8_fullheight Bedroom 3 \u2013 Wardrobe #143 loft leaf0 hinge2.56",
-    "v8_fullheight Bedroom 3 \u2013 Wardrobe #143 loft pull1 plate",
+    "v8_fullheight Bedroom 3 \u2013 Wardrobe #143 loft pull1 rosette",
     "v8_fullheight Bedroom 3 \u2013 Wardrobe #143 loft pull1 ring",
-    "v8_fullheight Bedroom 3 \u2013 Wardrobe #143 loft leaf1 hinge2.56",
-    "v8_fullheight Bedroom 3 \u2013 Wardrobe #143 loft pull2 plate",
+    "v8_fullheight Bedroom 3 \u2013 Wardrobe #143 loft pull2 rosette",
     "v8_fullheight Bedroom 3 \u2013 Wardrobe #143 loft pull2 ring",
-    "v8_fullheight Bedroom 3 \u2013 Wardrobe #143 loft leaf2 hinge2.56",
-    "v8_fullheight Bedroom 3 \u2013 Wardrobe #143 loft pull3 plate",
+    "v8_fullheight Bedroom 3 \u2013 Wardrobe #143 loft pull3 rosette",
     "v8_fullheight Bedroom 3 \u2013 Wardrobe #143 loft pull3 ring",
-    "v8_fullheight Bedroom 3 \u2013 Wardrobe #143 loft leaf3 hinge2.56"
+    "v8_fullheight Bedroom 3 \u2013 Wardrobe #143 plinth",
+    "v8_fullheight Bedroom 3 \u2013 Wardrobe #143 bracket foot front-1",
+    "v8_fullheight Bedroom 3 \u2013 Wardrobe #143 bracket foot side-1",
+    "v8_fullheight Bedroom 3 \u2013 Wardrobe #143 bracket foot back-1",
+    "v8_fullheight Bedroom 3 \u2013 Wardrobe #143 bracket foot front+1",
+    "v8_fullheight Bedroom 3 \u2013 Wardrobe #143 bracket foot side+1",
+    "v8_fullheight Bedroom 3 \u2013 Wardrobe #143 bracket foot back+1"
    ]
   },
   {
@@ -1929,6 +2448,15 @@
     "R_part": null
    },
    "filler_blocked_by_furniture": {},
+   "door_swing_blocked_by": [
+    "Maid's Room \u2013 Bed #61"
+   ],
+   "rehinged_for_room_door": [
+    "Door Maid's Room \u2013 Maid's Bath lining"
+   ],
+   "narrowed_for_swing": null,
+   "door_end_filler": null,
+   "width": 0.754,
    "obstructions": [],
    "created": [
     "v8_fullheight Maid's Room almirah",
@@ -1996,31 +2524,46 @@
     [
      "loft",
      0,
-     2.26
+     2.277
     ],
     [
      "loft",
      1,
-     2.26
+     2.277
     ]
    ],
    "walls": {
-    "L": 0.020413959503173828,
+    "L": null,
     "R": null,
     "B": 0.019347274780273437
    },
    "fillers": {
-    "L": 0.020413959503173828,
+    "L": 0.09041365432739258,
     "L_part": null,
     "R": null,
     "R_part": null
    },
    "filler_blocked_by_furniture": {},
+   "door_swing_blocked_by": [],
+   "rehinged_for_room_door": [
+    "Door Utility / Drying \u2013 Wet Kitchen lining"
+   ],
+   "narrowed_for_swing": [
+    "R",
+    0.251
+   ],
+   "door_end_filler": [
+    "L",
+    0.07,
+    "Door Utility / Drying \u2013 Wet Kitchen lining"
+   ],
+   "width": 0.666,
    "obstructions": [],
    "created": [
     "v8_fullheight Utility / Drying tall cupboard",
     "v8_fullheight Utility / Drying tall cupboard plinth",
     "v8_fullheight Utility / Drying tall cupboard carcass",
+    "v8_fullheight Utility / Drying tall cupboard waist quirk",
     "v8_fullheight Utility / Drying tall cupboard waist bead",
     "v8_fullheight Utility / Drying tall cupboard filler L",
     "v8_fullheight Utility / Drying tall cupboard body leaf0 stile L",

@@ -9,7 +9,8 @@ Units (found at run time, never by fixed coordinates; the measured originals are
 'v8fh_cut') so a re-run rebuilds the same thing after the originals were replaced):
   * Bedroom 2 – Wardrobe #* (storage.py antique almirah): re-fronted in old teak, raised-and-FIELDED frame-and-panel leaves,
     carved (dentil) frieze, bracket feet, antique-brass drop-ring pulls and escutcheons.
-  * Bedroom 3 – Wardrobe #*: re-fronted in old teak, plain CHAMFERED frame-and-panel leaves, exposed brass butterfly hinges,
+  * Bedroom 3 – Wardrobe #*: (r8) the SAME detail set as Bed 2 (raised fields, plain stiles, dentil crown, drop rings, concealed
+    hinges, bracket feet); earlier rounds: plain CHAMFERED frame-and-panel leaves, exposed brass butterfly hinges,
     ring pulls on plates; square feet kept (re-materialled).
     Both: the old mid cornice + frieze are replaced by a 35 mm waist bead at the loft line; a loft with the SAME leaf
     construction sits on it, aligned with the leaves below; the crown (frieze, bed mould, cornice, 15 mm scribe fillet) sits
@@ -160,7 +161,12 @@ def teak():
     # (rails carry v8_grain_rot = 90 deg), +-2 deg per board, and stretch 2.5x along the grain so the flat-sawn cathedral figure
     # reads as straight quarter-sawn streaks
     p0, rnd = _board_coords(N, L, jitter=(3.1, 2.3, 4.7), base=ROT90, wobble=math.radians(2.0))
-    mp = N('ShaderNodeMapping'); mp.inputs['Scale'].default_value = (0.4, 1.0, 1.0); L(p0, mp.inputs['Vector']); p = mp.outputs['Vector']
+    mp = N('ShaderNodeMapping'); mp.inputs['Scale'].default_value = (0.25, 1.0, 1.0); L(p0, mp.inputs['Vector'])
+    # across the grain (box-projection V = Z on vertical faces, Y on horizontal ones) the coordinate ping-pongs inside the scan's
+    # straightest band (rows v 0.424-0.570: no knots, no cathedral loops), i.e. book-matched straight-grain flitches
+    sx = N('ShaderNodeSeparateXYZ'); L(mp.outputs['Vector'], sx.inputs[0]); cx = N('ShaderNodeCombineXYZ'); L(sx.outputs[0], cx.inputs[0])
+    for i in (1, 2): L(_math(N, L, 'ADD', _math(N, L, 'PINGPONG', sx.outputs[i], 0.146), 0.424), cx.inputs[i])
+    p = cx.outputs[0]
     def tex(img, cs):
         t = N('ShaderNodeTexImage'); t.image = img; t.projection = 'BOX'; t.projection_blend = 0.15
         L(p, t.inputs['Vector']); return t
@@ -173,10 +179,17 @@ def teak():
     grime = N('ShaderNodeMix'); grime.data_type = 'RGBA'; grime.blend_type = 'MULTIPLY'
     L(_math(N, L, 'SUBTRACT', 1.0, ao.outputs['AO']), grime.inputs['Factor'])
     tint = N('ShaderNodeMix'); tint.data_type = 'RGBA'; tint.blend_type = 'MULTIPLY'; tint.inputs['Factor'].default_value = 1.0
-    L(hs.outputs['Color'], tint.inputs['A']); tint.inputs['B'].default_value = (0.636, 0.49, 0.39, 1)   # the doors' own teak tint
-    L(tint.outputs['Result'], grime.inputs['A']); grime.inputs['B'].default_value = (0.62, 0.55, 0.48, 1)
+    # tint calibrated so the straight band's mean albedo = STYLE's old teak #8a5a30 (true colour, top of the #6b4428-#8a5a30 range)
+    L(hs.outputs['Color'], tint.inputs['A']); tint.inputs['B'].default_value = (0.592, 0.457, 0.322, 1)
+    # fine straight dark streaks along the grain at ~12 %: quarter-sawn teak's mineral lines
+    sm = N('ShaderNodeMapping'); sm.inputs['Scale'].default_value = (1.5, 160.0, 160.0); L(p0, sm.inputs['Vector'])
+    sn = N('ShaderNodeTexNoise'); sn.inputs['Scale'].default_value = 1.0; sn.inputs['Detail'].default_value = 2.0; L(sm.outputs['Vector'], sn.inputs['Vector'])
+    sr = N('ShaderNodeMapRange'); sr.inputs['From Min'].default_value = 0.56; sr.inputs['From Max'].default_value = 0.72; L(sn.outputs['Fac'], sr.inputs['Value'])
+    st = N('ShaderNodeMix'); st.data_type = 'RGBA'; st.blend_type = 'MULTIPLY'; L(_math(N, L, 'MULTIPLY', sr.outputs['Result'], 0.13), st.inputs['Factor'])
+    L(tint.outputs['Result'], st.inputs['A']); st.inputs['B'].default_value = (0.36, 0.27, 0.2, 1)
+    L(st.outputs['Result'], grime.inputs['A']); grime.inputs['B'].default_value = (0.62, 0.55, 0.48, 1)
     L(grime.outputs['Result'], bs.inputs['Base Color'])
-    try: bs.inputs['Coat Weight'].default_value = 0.1; bs.inputs['Coat Roughness'].default_value = 0.22
+    try: bs.inputs['Coat Weight'].default_value = 0.05; bs.inputs['Coat Roughness'].default_value = 0.35      # satin oil, not lacquer
     except Exception: pass
     if 'rough' in imgs:
         rt = tex(imgs['rough'], 'Non-Color')
@@ -608,7 +621,7 @@ def _spec_almirah(r, kids):
 def build_almirah(u, sc, dg, log, removed, modified):
     r = u['host']; kids = u['parts']; base = r.name
     spec = _spec_almirah(r, kids)
-    style = 'fielded' if 'Bedroom 2' in base else 'chamfer'
+    style = 'fielded'                                   # one detail set for both bedroom almirahs (r8): Bed 2's
     F = r.matrix_world.normalized()
     clo, chi = Vector(spec['carcass'][0]), Vector(spec['carcass'][1]); ct = chi.z
     wood = teak(); br = brass()
@@ -657,7 +670,7 @@ def build_almirah(u, sc, dg, log, removed, modified):
                 ls[0]['x1'] = ls[1]['x0'] - 0.003; ls[3]['x0'] = ls[2]['x1'] + 0.003
     crown = ([('frieze', 0.045, 0.000, 0.012), ('bed mould', 0.012, 0.012, 0.024), ('cornice', 0.035, 0.030, 0.042)] if style == 'fielded' else
              [('frieze', 0.030, 0.000, 0.010), ('cavetto 1', 0.012, 0.007, 0.017), ('cavetto 2', 0.012, 0.015, 0.025), ('cavetto 3', 0.012, 0.026, 0.036)])
-    FIL = 0.005                                                             # visible scribe-fillet reveal under the ceiling
+    FIL = 0.010                                                             # visible scribe-fillet reveal under the ceiling (10 mm)
     crown_h = sum(c[1] for c in crown) + FIL; bead_h = 0.035
     sideL = exL and not fill['L']; sideR = exR and not fill['R']           # exposed ends get panelled (applied 10 mm frames)
     SP = 0.010; SPF = 0.018                                              # applied end frames 10 mm, raised fields 18 mm proud
@@ -728,7 +741,7 @@ def build_almirah(u, sc, dg, log, removed, modified):
         z += hh; ps_last, pf_last = (ps2 if (sideL or sideR) else ps), pf
     fl = max(0.0, ps_last - 0.010)
     B.box('crown scribe fillet', (xL - (min(fl, cap['L']) if exL else 0), xR + (min(fl, cap['R']) if exR else 0)), (yf - (pf_last - 0.010), yb), (z - 0.010, top),
-          darker(wood), bevel=0.0015, segments=1, rot=ROT90)
+          paint('#2a1a10', 'v8 fillet shadow', rough=(0.6, 0.7)), bevel=0.0015, segments=1, rot=ROT90)
     swing = _vol_hits(F, (xl, xh), (yf - 0.45, yf - 0.03), (0.15, 2.0), skip)
     # 5. hardware: antique brass, one pull per leaf on its meeting stile, same heights in every tier; Bed 3 butterfly hinges on
     #    the hinge-side stile face (inside the leaf, never past the carcass): 2 per tall leaf, 1 per loft leaf
@@ -805,8 +818,20 @@ def build_decor(u, sc, dg, log, removed, modified):
             if q1.z < 0.15 or q0.y > flo.y or q1.y < flo.y - sw or q1.x < flo.x or q0.x > fhi.x: continue
             if (q0.x + q1.x) / 2 < (flo.x + fhi.x) / 2 and q1.x + 0.03 < fhi.x - 0.6: flo.x = q1.x + 0.03; narrowed = ('L', round(q1.x + 0.03, 3))
             elif q0.x - 0.03 > flo.x + 0.6: fhi.x = q0.x - 0.03; narrowed = ('R', round(q0.x - 0.03, 3))
+    # a room door hinged within 0.3 m of an end (utility <-> wet kitchen): a 70 mm scribed filler at that end so the end leaf's
+    # 90 deg arc stops well short of the door's hinge, jamb and leaf
+    door_filler = None
+    if spec['style'] != 'maid':
+        for dl in bpy.data.objects:
+            if dl.type != 'MESH' or not re.search(r'Door .* lining$', dl.name): continue
+            dlo, dhi = _wbbox([dl]); cs = [Fi @ Vector((x, y, 0)) for x in (dlo.x, dhi.x) for y in (dlo.y, dhi.y)]
+            fx0, fx1 = min(c.x for c in cs), max(c.x for c in cs); fy0, fy1 = min(c.y for c in cs), max(c.y for c in cs)
+            if fy1 > flo.y - 1.2 and fy0 < fhi.y + 0.3:
+                if fx1 > fhi.x - 0.05 and fx0 < fhi.x + 0.3 and fhi.x - flo.x > 0.62: fhi.x -= 0.07; door_filler = ('R', 0.07, dl.name); break
+                if fx0 < flo.x + 0.05 and fx1 > flo.x - 0.3 and fhi.x - flo.x > 0.62: flo.x += 0.07; door_filler = ('L', 0.07, dl.name); break
     walls = _wall_limits(sc, dg, F, (flo.x, fhi.x), (flo.y, fhi.y), (1.2, 2.5), {o.name})
     fill = _side_fill(sc, dg, F, (flo.x, fhi.x), (flo.y, fhi.y), (1.0, 1.8), {o.name})
+    if door_filler and not fill[door_filler[0]]: fill[door_filler[0]] = 0.07 + GAP
     blocked = {}
     for sd in ('L', 'R'):
         if fill[sd]:
@@ -887,7 +912,7 @@ def build_decor(u, sc, dg, log, removed, modified):
     swing = _vol_hits(F, (xl, xh), (yf - min(0.45, (xh - xl) / 2), yf - 0.03), (plinth + 0.02, 2.0), set())   # the Decor mesh's other parts are real furniture
     return dict(unit=spec['unit'], kind='peacock-teal painted shaker almirah (re-made, same footprint)' if maid else "'Sage paint' shaker tall cupboard (re-made, same footprint)",
                 source=spec['source'], rooms=_rooms_of(o), old_top=round(old_top, 4), ceiling=round(zc, 4), ceiling_by=cn,
-                beam=(zmax - zc) > 0.005, new_top=round(top, 4), leaves=4, hardware_heights=hp, walls=walls, fillers=fill, filler_blocked_by_furniture=blocked, door_swing_blocked_by=swing, rehinged_for_room_door=sorted(set(near_doors)) if flip else [], narrowed_for_swing=narrowed, width=round(fhi.x - flo.x, 3), obstructions=obs,
+                beam=(zmax - zc) > 0.005, new_top=round(top, 4), leaves=4, hardware_heights=hp, walls=walls, fillers=fill, filler_blocked_by_furniture=blocked, door_swing_blocked_by=swing, rehinged_for_room_door=sorted(set(near_doors)) if flip else [], narrowed_for_swing=narrowed, door_end_filler=door_filler, width=round(fhi.x - flo.x, 3), obstructions=obs,
                 created=[root.name] + [x.name for x in B.objs]), None
 
 
@@ -940,6 +965,25 @@ def utility_door_clearance(log=print, need=0.90):
     return out
 
 
+def park_utility_door(log=print, angle=0.0):
+    """r8: the utility <-> wet-kitchen door leaf (+ its lever) is parked CLOSED (was 72 deg open on its floor stop), so the plan,
+    previews and film show it clear of the tall cupboard's leaves. Rotates leaf + handle about the leaf's own hinge origin.
+    Idempotent; returns a log line or None."""
+    root = bpy.data.objects.get('Door Utility / Drying – Wet Kitchen') or bpy.data.objects.get('v8_wallfix Door Utility / Drying – Wet Kitchen')
+    if not root: return None
+    lf = next((o for o in root.children if o.name.endswith(' leaf')), None)
+    if lf is None: return None
+    cur = math.degrees(lf.rotation_euler.z)
+    if abs(cur - angle) < 0.05: return None
+    piv = lf.matrix_world.translation.copy()
+    R = Matrix.Translation(piv) @ Matrix.Rotation(math.radians(angle - cur), 4, 'Z') @ Matrix.Translation(-piv)
+    for o in [lf] + [c for c in root.children if c.name.endswith(' handle') or c.name.endswith(' lever')]:
+        o.matrix_world = R @ o.matrix_world
+    bpy.context.view_layer.update()
+    msg = f'{lf.name}: parked {cur:.0f} deg -> {angle:.0f} deg (closed) about its hinge {tuple(round(v, 3) for v in piv[:2])}'
+    log('v8_fullheight: ' + msg); return msg
+
+
 # --------------------------------------------------------------------------------------------------------------- apply
 def clear(log=print):
     n = 0
@@ -956,6 +1000,11 @@ def apply(log=print):
     sc = bpy.context.scene
     units, skipped = discover(log)
     done, notdone, removed, modified = [], [], [], []
+    try:
+        msg = park_utility_door(log)
+        if msg: modified.append(msg)
+    except Exception as e:                                             # never fail the whole apply
+        import traceback; traceback.print_exc(); modified.append(f'utility door parking skipped: {e!r}')
     for u in units:
         dg = bpy.context.evaluated_depsgraph_get()
         fn = build_almirah if u['kind'] == 'almirah' else build_decor
