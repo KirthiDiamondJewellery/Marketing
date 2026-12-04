@@ -16,7 +16,7 @@ def bvh_of(objs):
     return (BVHTree.FromPolygons(V, F), np.array(V)) if F else (None, None)
 def hb(o):
     _, V = bvh_of(fam(o)); return (V.min(0), V.max(0)) if V is not None else (None, None)
-mine = [n for n in log['created'] if bpy.data.objects.get(n) and bpy.data.objects[n].parent is None] + [m['name'] for m in log['moved'] if bpy.data.objects.get(m['name'])]
+mine = list(dict.fromkeys([n for n in log['created'] if bpy.data.objects.get(n) and bpy.data.objects[n].parent is None] + [m['name'] for m in log['moved'] if bpy.data.objects.get(m['name']) and 'gallery' not in m['name']]))
 roots = [o for o in bpy.data.objects if o.parent is None]
 skip = ('Floor', 'Ceilings', 'Openings', 'Walls', 'Floor slab')
 others = []
@@ -68,7 +68,30 @@ print('== clearances (footprints of all furniture in the room, ignoring rugs)')
 zones = {'walkway along slider (x1.03..3.0, y-0.38..0.52)': (1.03, -0.38, 3.0, 0.52), 'open slider half approach (x3.0..4.44, y-0.49..0.45)': (3.0, -0.49, 4.44, 0.45),
          'Bed 3 door approach (x3.5..4.49, y3.06..3.98)': (3.5, 3.06, 4.49, 3.98), 'corridor north (x1.03..4.49, y3.06..4.0)': (1.03, 3.06, 4.49, 4.0)}
 fp = [(n, B[n][1].min(0), B[n][1].max(0)) for n in mine if 'Rug' not in n] + [(o.name, lo, hi) for o, lo, hi in others if 'Rug' not in o.name and hi[2] - lo[2] > 0.05 and lo[2] < 1.0]
+zones['foyer -> living opening (x1.6..2.9, y3.9..4.3)'] = (1.6, 3.9, 2.9, 4.3)
 for zn, (x0, y0, x1, y1) in zones.items():
-    hits = [n for n, lo, hi in fp if lo[0] < x1 and hi[0] > x0 and lo[1] < y1 and hi[1] > y0 and lo[2] < 1.2]
-    print(f'  {zn}: {"clear" if not hits else hits}')
+    hits = [n for n, lo, hi in fp if lo[0] < x1 and hi[0] > x0 and lo[1] < y1 and hi[1] > y0 and lo[2] < 1.2 and 'Curtains' not in n]
+    print(f'  {zn}: {"clear" if not hits else "!! " + str(hits)}')
+    if hits: ok = False
+print('== entrance door swing (hinge (3.38, 5.28), leaf 0.94 m, opens into the foyer)')
+H = Vector((3.38, 5.28, 0)); fpl = bpy.data.objects.get('Foyer – Plant #9')
+for o in ([fpl] if fpl else []) + [bpy.data.objects[n] for n in mine]:
+    _, V = bvh_of(fam(o))
+    if V is None: continue
+    W = V[V[:, 2] < 2.1]; d = np.hypot(W[:, 0] - H.x, W[:, 1] - H.y); inq = (W[:, 0] < H.x) & (W[:, 1] < H.y + 0.05)
+    bad = (d < 0.97) & inq
+    if bad.any(): print(f'  !! {o.name}: {int(bad.sum())} verts inside the door swing (min dist {d[inq].min():.3f})'); ok = False
+    elif o == fpl: print(f'  {o.name}: clear of the swing (min dist {d[inq].min() if inq.any() else 9:.3f})')
+print('== chair spacing')
+def mind(a, b):
+    ba = bvh_of(fam(bpy.data.objects[a]))[0]; _, Vb = bvh_of(fam(bpy.data.objects[b])); best = 9
+    for v in Vb[::3]:
+        h = ba.find_nearest(Vector(v), 1.0)
+        if h[0] is not None: best = min(best, h[3])
+    return best
+lc = next((n for n in mine if 'Lounge chair' in n), None)
+for other in ('Living – Armchair #13', 'Living – Round table #19', 'Living – Pouf #24'):
+    if lc and bpy.data.objects.get(other):
+        d = mind(lc, other); print(f'  {lc} <-> {other}: {d:.3f} m')
+        if other.endswith('#13') and d < 0.25: print('  !! chairs closer than 0.25 m'); ok = False
 print('RESULT', 'PASS' if ok else 'ISSUES')

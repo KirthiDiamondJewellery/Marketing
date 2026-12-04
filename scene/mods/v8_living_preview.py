@@ -7,11 +7,11 @@ os.makedirs(out, exist_ok=True); bpy.ops.wm.open_mainfile(filepath=os.path.abspa
 V = {   # name: (camera xy, look-at xy, lens mm, shift_y). Eye height 1.5 m, level camera (straight verticals), framing by lens shift.
     'top':          ((2.76, 1.76), (2.76, 1.7601), 'ORTHO', 0.0),
     'from_foyer':   ((2.25, 4.75), (3.20, 1.20), 24, -0.16),
-    'from_dining':  ((0.15, 2.95), (4.00, 1.25), 26, -0.17),
+    'from_dining':  ((0.15, 2.95), (4.00, 1.25), 24, 0.0),
     'sofa':         ((1.55, 1.45), (4.30, 2.05), 28, -0.20),
     'antique_chest':((1.55, 3.80), (3.00, 1.70), 28, -0.30),
-    'lounge_chair': ((3.30, 2.60), (1.60, 0.95), 24, -0.25),
-    'slider_plant': ((2.30, 3.70), (3.90, -0.40), 24, -0.14),
+    'lounge_chair': ((3.28, 2.78), (1.60, 0.90), 26, -0.12),
+    'slider_plant': ((2.15, 3.75), (3.80, -0.40), 24, 0.02),
     'door_lamp':    ((1.45, 1.35), (4.45, 3.45), 26, -0.12),
 }
 EYE = 1.5
@@ -19,7 +19,7 @@ c = sc.cycles; sc.render.engine = 'CYCLES'; c.device = 'CPU'; c.samples = spp; c
 c.use_denoising = True
 try: c.denoiser = 'OPENIMAGEDENOISE'
 except Exception: pass
-c.max_bounces = 8; c.diffuse_bounces = 4; c.glossy_bounces = 4; c.transparent_max_bounces = 12; c.sample_clamp_indirect = 10
+c.max_bounces = 8; c.diffuse_bounces = 4; c.glossy_bounces = 4; c.transparent_max_bounces = 12; c.sample_clamp_indirect = 0; c.sample_clamp_direct = 0
 sc.render.resolution_x, sc.render.resolution_y, sc.render.resolution_percentage = 1280, 800, 100
 sc.render.image_settings.file_format = 'JPEG'; sc.render.image_settings.quality = 90; sc.render.use_persistent_data = True
 ceil = bpy.data.objects.get('Ceilings')

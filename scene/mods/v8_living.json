@@ -15,6 +15,22 @@
    "why": "replaced by teak + cane lounge chair (audit #24, no leather)"
   },
   {
+   "name": "Living – Plant #22",
+   "why": "duplicate of the potted_plant_01 used flat-wide; replaced by a bird of paradise in a ribbed terracotta pot (audit #20 position fix)"
+  },
+  {
+   "name": "Living – Floor lamp #21",
+   "why": "second cream-drum lamp crowding the chair corner (round-2 review); the table lamp is the corner light. Audit #29 (door jamb) resolved by removal"
+  },
+  {
+   "name": "Lamp 3",
+   "why": "point light of the removed floor lamp"
+  },
+  {
+   "name": "Living – Round table #15",
+   "why": "small brass table no longer needed; the teal pouf takes its place by the lounge chair"
+  },
+  {
    "name": "Living – Round table #18",
    "why": "redundant low brass table next to the new coffee chest; it stood in the walkway along the slider"
   }
@@ -36,21 +52,6 @@
    "why": "onto the sandook top (its table was replaced)"
   },
   {
-   "name": "Living – Plant #22",
-   "from_": [
-    4.237,
-    -0.305,
-    0.0
-   ],
-   "to": [
-    4.14,
-    0.7,
-    0.0
-   ],
-   "lights": [],
-   "why": "off the open slider track / curtain / brick (audit #20), scaled x0.8, turned 90 deg"
-  },
-  {
    "name": "Living – Round table #19",
    "from_": [
     4.022,
@@ -58,8 +59,8 @@
     0.0
    ],
    "to": [
-    1.33,
-    1.55,
+    1.31,
+    1.6,
     0.0
    ],
    "lights": [],
@@ -73,46 +74,14 @@
     0.55
    ],
    "to": [
-    1.33,
-    1.55,
+    1.31,
+    1.6,
     0.551
    ],
    "lights": [
     "Lamp 2"
    ],
    "why": "with its side table"
-  },
-  {
-   "name": "Living – Floor lamp #21",
-   "from_": [
-    4.237,
-    2.906,
-    0.0
-   ],
-   "to": [
-    1.27,
-    0.8,
-    0.0
-   ],
-   "lights": [
-    "Lamp 3"
-   ],
-   "why": "shade overlapped the Bedroom 3 door jamb (audit #29); now a reading lamp behind the lounge chair"
-  },
-  {
-   "name": "Living – Round table #15",
-   "from_": [
-    1.836,
-    1.271,
-    0.0
-   ],
-   "to": [
-    2.66,
-    0.86,
-    0.0
-   ],
-   "lights": [],
-   "why": "side table for the lounge chair"
   },
   {
    "name": "Living – Rug #11",
@@ -127,7 +96,7 @@
     0.004
    ],
    "lights": [],
-   "why": "re-centred under the new seating group"
+   "why": "re-centred under the new seating group; basket-weave jute surface"
   },
   {
    "name": "Living – Armchair #13",
@@ -138,11 +107,11 @@
    ],
    "to": [
     1.904,
-    2.06,
+    2.52,
     0.0
    ],
    "lights": [],
-   "why": "nudged north to make room for the lounge chair"
+   "why": "moved north and turned toward the chest: >= 25 cm from the lounge chair"
   },
   {
    "name": "Living – Pouf #23",
@@ -157,7 +126,7 @@
     0.0
    ],
    "lights": [],
-   "why": "cleared from the new chest"
+   "why": "at the chest's north end"
   },
   {
    "name": "Living – Pouf #24",
@@ -167,22 +136,54 @@
     0.0
    ],
    "to": [
-    2.86,
-    1.25,
+    2.6,
+    0.78,
     0.0
    ],
    "lights": [],
-   "why": "cleared from Armchair #13 (audit #41)"
+   "why": "beside the lounge chair, clear of the chest and Armchair #13 (audit #41)"
+  },
+  {
+   "name": "Foyer – Plant #9",
+   "from_": [
+    3.11,
+    4.157,
+    0.0
+   ],
+   "to": [
+    3.05,
+    4.17,
+    0.0
+   ],
+   "lights": [],
+   "why": "out of the living corridor and the entrance-door swing (hinge y 5.27, radius 0.94); scaled x0.55"
+  },
+  {
+   "name": "Living – gallery ornate_mirror_01",
+   "why": "antiqued glass (rough 0.06-0.10, smoky, foxing), frame toned to aged brass, top tilted 4 deg off the brick so it reflects the room, not the ceiling"
+  },
+  {
+   "name": "Living – gallery fancy_picture_frame_02",
+   "why": "canvas swapped to an Indian miniature (art_miniature_s4); frame depth 0.120 -> 0.050 m, 7 mm off the brick (removes the dark slab)"
+  },
+  {
+   "name": "Living – gallery fancy_picture_frame_01",
+   "why": "frame finish gilt -> dark teak (one gilt frame per wall)"
+  },
+  {
+   "name": "Living – gallery fancy_picture_frame_01.001",
+   "why": "frame finish gilt -> dark teak (one gilt frame per wall)"
   }
  ],
  "created": [
   "v8_living Sofa",
-  "v8_living Sofa_fringe",
+  "v8_living Sofa_base",
+  "v8_living Sofa_cushion0",
+  "v8_living Sofa_cushion1",
+  "v8_living Sofa_cushion2",
   "v8_living Sofa_plinth",
-  "v8_living Sofa_scatter0",
-  "v8_living Sofa_scatter1",
-  "v8_living Sofa_scatter2",
   "v8_living Sofa_throw",
+  "v8_living Sofa_throw_fringe",
   "v8_living Sofa_upholstery",
   "v8_living Antique sandook (carved teak chest)",
   "v8_living Antique sandook_brass",
@@ -191,9 +192,19 @@
   "v8_living Lounge chair (teak + cane)_cane",
   "v8_living Lounge chair (teak + cane)_cushion",
   "v8_living Lounge chair (teak + cane)_wood",
-  "v8_living Lounge chair_lumbar"
+  "v8_living Lounge chair_lumbar",
+  "v8_living Plant (bird of paradise)",
+  "v8_living Plant (bird of paradise) pot",
+  "v8_living Plant (bird of paradise)_leaves",
+  "v8_living Plant (bird of paradise)_stems"
  ],
  "notes": [
-  "old sofa Living – Sofa #12 bounds [3.53, 0.4, 0.0]..[4.46, 2.73, 0.88]"
+  "old sofa Living – Sofa #12 bounds [3.53, 0.4, 0.0]..[4.46, 2.73, 0.88]",
+  "plant foliage fitted into its box: scale x 0.81, y 0.53",
+  "mirror glass faces re-surfaced: 80",
+  "COLOUR (client: colour and clash of colours): hero colours rust #a4462a, peacock teal #0f6f74, mustard #d6a31c on the warm base (cream sofa, brick, teak, brass). Rust: kantha cushion, rug outer border, lumbar print ink. Teal: jaal cushion, handloom throw, rug inner band, pouf #24. Mustard: lumbar cushion, throw stripes, rug pin-stripe, pouf #23. Walls, ceiling and floor are left calm; the miniature brings rani pink and leaf green.",
+  "PRINTS: the sofa stays solid cream (the v8_cane statement chairs carry the hero print). Printed accents only on cushions and the throw: hand-block buti and jaal, kantha running stitch, handloom stripe; UV-mapped at real scale (buti sprig and jaal diamond about 6-8 cm, kantha rows 2.5 cm apart). Cushions are small accents grouped on one sofa, so there are no two large prints in one sightline.",
+  "COORDINATION v8_feature_light (applied after this package): the floor lamp is removed; the only lamp left in the chair corner is the small table lamp #20. This package adds no pendant, sconce or art and nothing taller than 1.5 m in the living corners (the bird of paradise is 1.27 m); the ceiling above the corners is untouched.",
+  "COORDINATION v8_cane (applied after this package): this package adds no other cane, rattan or woven pieces. The lounge chair 'v8_living Lounge chair (teak + cane)' keeps its round-2 position and footprint (centre 1.95, 1.15; rot 137 deg) so v8_cane can swap it; it is not re-styled here."
  ]
 }
