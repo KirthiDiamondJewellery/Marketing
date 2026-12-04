@@ -949,7 +949,7 @@ def check(log=print):
 
 
 # ------------------------------------------------------------------------------------------------ entry
-def apply(log=print, door_ajar=True):
+def _apply(log=print, door_ajar=True):
     global LOG; LOG = log
     sc = bpy.context.scene
     if sc.get('v8_diningwall_applied'): log('v8_diningwall: already applied'); return REPORT
@@ -970,34 +970,54 @@ def apply(log=print, door_ajar=True):
     m_clay = _limewash('v8_diningwall peacock-teal limewash', '#0e5c68', 1.0, '#0f5e6b')   # true albedo, minimal hue drift so the whole run reads as one colour; (STYLE: no warm-light pre-compensation; previews graded at 3500 K WB)
     m_teak = _mat('Door teak', '#6b4428', 0.55)
     m_brass = _antique_brass()
-    prof, cuts = _top_profile(y0, yn)
+    try: prof, cuts = _top_profile(y0, yn)
+    except Exception as e: prof, cuts = [(y0, yn, CEIL)], []; REPORT.setdefault('errors', []).append(f'top profile: {e}')
     for c in cuts: REPORT['notes'].append(f'finish top stops under {c[3]} (z {c[2]:.3f}) for y {c[0]:.3f}..{c[1]:.3f}')
-    _strip_walls(y0, yn, None)
-    skin = _skin(y0, yn, prof, m_clay)
+    def step(label, fn, *a, **k):
+        """every sub-step is isolated: a failure is logged into the report and the chain continues (this module runs inside the shared
+        apply chain of all packages and must never fail it)"""
+        try: return fn(*a, **k)
+        except Exception as e:
+            import traceback
+            REPORT.setdefault('errors', []).append(f'{label}: {type(e).__name__}: {e}'); log('v8_diningwall: STEP FAILED', label, e)
+            log(traceback.format_exc())
+            return None
+    step('strip wallpaper', _strip_walls, y0, yn, None)
+    step('wall finish', _skin, y0, yn, prof, m_clay)
     if pa:
         top = prof[0][2] if prof else CEIL
         A, B = -1.913, -0.383                                        # passage-arch opening (v7_kitchen.build_passage_arch)
         yN = y0 - 0.015; yS = (A + B) - yN                           # the two pilasters frame the arch symmetrically
-        _pilaster(yN, top, m_teak, 'north', move_mandir=True)
-        _pilaster(yS, top, m_teak, 'south')
-        _extend_run(m_clay, top)
-    _, pb_s, pb_n = _architrave(yn, m_teak)
-    _skirting(y0, pb_s, pb_n, m_teak)
-    _wall_cabinet(niche_yc, m_teak, m_brass, prof[0][2] if prof else CEIL)
-    _tuck_end_chairs()
-    _bench_walkway()
-    _rug_and_lift()
-    if door_ajar: _door_ajar()
-    _pendants_brass(m_brass)
-    _raise_pendants()
-    _accents()
-    _mandir_teak(m_teak)
-    _powder_bulbs()
+        step('pilaster north', _pilaster, yN, top, m_teak, 'north', move_mandir=True)
+        step('pilaster south', _pilaster, yS, top, m_teak, 'south')
+        step('teal run', _extend_run, m_clay, top)
+    arch = step('architrave', _architrave, yn, m_teak)
+    if arch: step('skirting', _skirting, y0, arch[1], arch[2], m_teak)
+    step('vitrine', _wall_cabinet, niche_yc, m_teak, m_brass, prof[0][2] if prof else CEIL)
+    step('#39 end chairs', _tuck_end_chairs)
+    step('bench walkway', _bench_walkway)
+    step('rug + lift', _rug_and_lift)
+    if door_ajar: step('powder door', _door_ajar)
+    step('pendant brass', _pendants_brass, m_brass)
+    step('raise pendants', _raise_pendants)
+    step('accents', _accents)
+    step('mandir teak', _mandir_teak, m_teak)
+    step('powder bulbs', _powder_bulbs)
     bpy.context.view_layer.update()
     sc['v8_diningwall_applied'] = 1
     REPORT['geometry'] = dict(wall_run_y=[round(y0, 3), round(yn, 3)], finish_slab_x=[XW, XF], cabinet_centre_y=round(niche_yc, 3),
                               top_profile=[[round(a, 3), round(b, 3), round(z, 3)] for a, b, z in prof])
     return REPORT
+
+
+
+def apply(log=print, door_ajar=True):
+    """entry point for the shared apply chain: never raises (errors are logged and returned in REPORT['errors'])"""
+    try: return _apply(log=log, door_ajar=door_ajar)
+    except Exception as e:
+        import traceback
+        REPORT.setdefault('errors', []).append(f'apply: {type(e).__name__}: {e}'); log('v8_diningwall: FAILED (chain continues)', e); log(traceback.format_exc())
+        return REPORT
 
 
 if __name__ == '__main__':
