@@ -18,6 +18,8 @@ NF = int(math.floor(cp.DURATION * FPS)) + 1
 mode = sys.argv[1] if len(sys.argv) > 1 else 'info'
 if mode == 'info': print(f'path {cp.LENGTH:.1f} m, {cp.DURATION:.1f} s, {NF} frames at {FPS:g} fps'); sys.exit()
 bpy.ops.wm.open_mainfile(filepath=blend); scene = bpy.context.scene; cam = scene.camera
+if os.environ.get('DOORS6', '1') == '1':                   # v6: open the Bathroom 1 door + bed 2 nudges (mods/v6_doors.py)
+    sys.path.insert(0, os.path.join(HERE, 'mods')); import v6_doors; v6_doors.apply()
 ceil = bpy.data.objects.get('Ceilings')
 if ceil: ceil.hide_render = False
 scene.render.engine = 'CYCLES'; c = scene.cycles
