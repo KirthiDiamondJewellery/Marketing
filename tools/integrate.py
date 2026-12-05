@@ -602,7 +602,67 @@ def step_pendant_diffuser_guard(log):
     log(f"[global] pendant diffuser guard: {len(rep['removed_duplicates'])} duplicate diffusers removed, {len(rep['snapped'])} snapped, {len(rep['ok'])} already in place, {len(rep['no_cone'])} without a cone")
     return rep
 
-GLOBAL = {'door_teak_retune': step_door_teak_retune, 'finish_family_retune': step_finish_family_retune, 'lights_2700': step_lights_2700, 'door_leaf_heights': step_door_leaf_heights, 'final_heads_sweep': step_final_heads_sweep, 'brass_unify': step_brass_unify, 'pendant_diffuser_guard': step_pendant_diffuser_guard}
+DECOR_WORDS = ('lamp', 'vase', 'pot', 'plant', 'bowl', 'lantern', 'urli', 'candle', 'basket', 'gourd', 'sculpture', 'figurine', 'lota',
+               'jug', 'pitcher', 'planter', 'tray', 'decanter', 'bottle', 'jar', 'clock', 'mirror', 'frame', 'art', 'print', 'textile')
+NOT_DECOR = ('downlight', 'spot', 'pendant', 'sconce', 'fan', 'chandelier', 'light fixture', 'track', 'cove', 'beam', 'rafter', 'door',
+             'window', 'wardrobe', 'cabinet', 'kitchen', 'vanity', 'tap', 'shower', 'sink', 'basin', 'wc', 'toilet', 'skirting', 'wall',
+             'floor', 'ceiling', 'curtain', 'rod', 'rail', 'chair', 'stool', 'sofa', 'bed', 'table', 'console', 'desk', 'shelf', 'cushion')
+DECOR_MAX = 2
+
+
+def _decor_signature(r):
+    """identity of a decor piece = its mesh family geometry (vertex counts + world dims at 2 cm), independent of name / location"""
+    fam = [c for c in [r] + list(r.children_recursive) if c.type == 'MESH']
+    if not fam: return None
+    parts = []
+    for c in fam:
+        lo, hi = _world_bounds(c); d = hi - lo
+        parts.append((len(c.data.vertices), round(d.x / 0.02), round(d.y / 0.02), round(d.z / 0.02)))
+    return tuple(sorted(parts))
+
+
+def step_decor_max2(log, dry=False):
+    """orchestrator (00:34): the client's max-2 rule for decor. Roots whose name says decor (DECOR_WORDS, not NOT_DECOR fittings / furniture)
+    are grouped by geometry signature (the same asset copied around the flat); a group with more than 2 visible members keeps the 2 nearest
+    their own room centre and HIDES the rest (render + viewport, children and their lights too) - nothing is deleted. Counts are logged."""
+    bpy = _bpy(); rep = dict(groups=[], hidden=[])
+    rooms = []
+    for o in bpy.data.objects:
+        if o.type == 'MESH' and o.name.startswith('Floor ') and o.name != 'Floor slab':
+            lo, hi = _world_bounds(o); rooms.append((o.name[6:], lo, hi))
+    def room_of(p):
+        for n, lo, hi in rooms:
+            if lo.x <= p.x <= hi.x and lo.y <= p.y <= hi.y: return n, (lo + hi) / 2
+        return None, None
+    groups = {}
+    for r in bpy.data.objects:
+        if r.parent is not None or r.hide_render: continue
+        n = r.name.lower()
+        if not any(w in n for w in DECOR_WORDS) or 'drift' in n: continue          # planted drifts repeat by design
+        furn = ('chair', 'stool', 'sofa', 'bed', 'table', 'console', 'desk', 'shelf', 'cushion')
+        if any(w in n for w in NOT_DECOR if not ('lamp' in n and w in furn)): continue  # 'Table lamp #NN' is decor, the table is not
+        sig = _decor_signature(r)
+        if sig is None: continue
+        groups.setdefault(sig, []).append(r)
+    for sig, rs in groups.items():
+        if len(rs) <= DECOR_MAX: continue
+        scored = []
+        for r in rs:
+            fam = [c for c in [r] + list(r.children_recursive) if c.type == 'MESH']
+            lo, hi = _world_bounds(fam[0]); p = (lo + hi) / 2; rn, rc = room_of(p)
+            scored.append(((p - rc).xy.length if rc is not None else 99.0, r, rn))
+        scored.sort(key=lambda t: t[0]); keep = scored[:DECOR_MAX]; drop = scored[DECOR_MAX:]
+        rep['groups'].append(dict(count=len(rs), kept=[(t[1].name, t[2]) for t in keep], hidden=[(t[1].name, t[2]) for t in drop]))
+        log(f"[global] decor max-2: {len(rs)} x same asset ({rs[0].name}...): keep {[t[1].name for t in keep]}, hide {len(drop)}")
+        if dry: continue
+        for _, r, _ in drop:
+            for c in [r] + list(r.children_recursive):
+                c.hide_render = True; c.hide_set(True); rep['hidden'].append(c.name)
+    log(f"[global] decor max-2: {len(groups)} decor assets, {len(rep['groups'])} over the limit, {len(rep['hidden'])} objects hidden{' (DRY RUN)' if dry else ''}")
+    return rep
+
+GLOBAL = {'door_teak_retune': step_door_teak_retune, 'finish_family_retune': step_finish_family_retune, 'lights_2700': step_lights_2700, 'door_leaf_heights': step_door_leaf_heights, 'final_heads_sweep': step_final_heads_sweep, 'brass_unify': step_brass_unify, 'pendant_diffuser_guard': step_pendant_diffuser_guard, 'decor_max2': step_decor_max2,
+          'decor_max2_dry': lambda log: step_decor_max2(log, dry=True)}
 
 
 # ============================================================================================ 3. main
@@ -689,6 +749,12 @@ def main():
             for h in m.get('pre', []): hooks.update(PRE[h](name, dict(reports=rdir, work=work, entry=m), log) or {})
             _purge_staged(st)
             mod = importlib.import_module(name)
+            if m.get('seed') is not None:                       # orchestrator 00:34: deterministic v8_decor placements
+                import random as _r; _r.seed(m['seed'])
+                try:
+                    import numpy as _np; _np.random.seed(m['seed'])
+                except Exception: pass
+                log(f"[pre] random.seed({m['seed']})")
             fn = mod.apply; sig = inspect.signature(fn).parameters
             kw = {k: v for k, v in m.get('kwargs', {}).items() if k in sig}
             if 'log' in sig: kw['log'] = log

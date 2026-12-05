@@ -15,11 +15,12 @@ python3.13 tools/integrate.py --pins tools/FINAL_MANIFEST.json > ~/w/logs/final_
 grep -q "\[integrate\] done" ~/w/logs/final_build.log || { say "BUILD FAILED"; tail -30 ~/w/logs/final_build.log; exit 1; }
 RAISED=$(grep -c "\[integrate\] =====.*raised in" ~/w/logs/final_build.log || true)
 say "build done ($RAISED modules raised): $(grep '\[integrate\] done' ~/w/logs/final_build.log)"
+if [ -n "${SKIP_PROBE:-}" ] && [ -f ~/w/wbprobe/wb_plan.json ]; then say "SKIP_PROBE: reusing ~/w/wbprobe/wb_plan.json"; else
 rm -rf ~/w/wbprobe; mkdir -p ~/w/wbprobe
 python3.13 tools/integration_render.py --blend ~/w/out/v8.blend --out ~/w/wbprobe --probe-only > ~/w/logs/final_probe.log 2>&1
 say "WB probe: $(grep -c '^\[probe\]' ~/w/logs/final_probe.log) rooms"
 OUT=~/w/wbprobe python3.13 tools/walk_v8.py wbplan ~/w/wbprobe/views.json > ~/w/logs/final_wbplan.log 2>&1
-say "wb_plan: $(tail -1 ~/w/logs/final_wbplan.log)"
+say "wb_plan: $(tail -1 ~/w/logs/final_wbplan.log)"; fi
 cp ~/w/wbprobe/views.json audit/final_wb_views.json; cp ~/w/out/integration/build_log.json audit/integration_build_log.json
 git add tools/FINAL_MANIFEST.json audit/final_wb_views.json audit/integration_build_log.json
 git commit -q -m "final build from FINAL_MANIFEST.json: build log + per-room WB probe
