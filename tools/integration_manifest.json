@@ -19,6 +19,7 @@
   "door_leaf_heights",
   "brass_unify",
   "pendant_diffuser_guard",
+  "decor_max2",
   "lights_2700"
  ],
  "modules": [
@@ -95,7 +96,8 @@
     "tex/",
     "ph_cache/"
    ],
-   "note": "generated print textures live in scene/mods/tex/ on helper-s (staged with the module); Poly Haven models need the ph.py User-Agent; ORDER (orchestrator 22:18): runs BEFORE v8_family, which owns the family-lounge objects (#127 #128 #131 #132 #134 #136 #137)"
+   "note": "generated print textures live in scene/mods/tex/ on helper-s (staged with the module); Poly Haven models need the ph.py User-Agent; ORDER (orchestrator 22:18): runs BEFORE v8_family, which owns the family-lounge objects (#127 #128 #131 #132 #134 #136 #137)",
+   "seed": 13
   },
   {
    "module": "v8_family",
