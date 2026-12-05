@@ -27,14 +27,13 @@ SHOTS = [
  ('bed2_cornice_corner',   (-6.40, -3.40, 1.55), (-4.36, -5.33), 40, 2.78, 0.0, 20,  [(-4.33, -4.60, 2.60)], {}),
  ('bed2_base',             (-5.25, -2.25, 0.60), (-4.30, -3.25), 28, 0.42, 0.2, 15,  [(-4.33, -3.40, 0.50), (-4.33, -3.75, 0.40)], {}),
  ('bed2_south_end',        (-5.75, -3.75, 1.10), (-4.55, -5.10), 24, 0.95, 0.0, 12,  [(-4.33, -5.00, 0.50)], {}),
- ('bed3_wardrobe',         ( 9.00,  1.55, 1.50), ( 8.47,  3.71), 26, 1.76, 0.0, 0,   [( 8.20,  3.71, 1.50), ( 7.70,  3.71, 1.40)], dict(res=(1024, 1280), soften={'Lamp 31': 0.5}, card=(39, 2.0, 0.6), teak_min=20)),
- ('bed3_cornice_corner',   ( 7.40,  2.00, 1.55), ( 9.55,  3.69), 40, 2.78, 0.25, 0,  [( 9.10,  3.71, 2.55)], dict(soften={'Lamp 31': 0.5}, card=(39, 2.0, 0.6), teak_min=20)),
- ('bed3_base',             ( 7.00,  2.60, 1.40), ( 8.60,  3.69), 24, 0.85, 0.45, 0,  [( 8.20,  3.71, 0.60), ( 8.70, 3.71, 0.60)], dict(soften={'Lamp 31': 0.5}, card=(39, 2.0, 0.6), teak_min=20)),
+ ('bed3_wardrobe',         ( 9.00,  1.55, 1.50), ( 8.47,  3.71), 26, 1.76, 0.0, 0,   [( 8.20,  3.71, 1.50), ( 7.70,  3.71, 1.40)], dict(res=(1024, 1280), soften={'Lamp 31': (3.0, 0.5)}, card=(39, 4.0, 0.6), teak_min=20)),
+ ('bed3_cornice_corner',   ( 7.40,  2.00, 1.55), ( 9.55,  3.69), 40, 2.78, 0.25, 0,  [( 9.10,  3.71, 2.55)], dict(soften={'Lamp 31': 0.5}, card=(39, 2.0, 0.6), teak_min=22)),
+ ('bed3_base',             ( 7.00,  2.60, 1.40), ( 8.60,  3.69), 24, 0.85, 0.45, 0,  [( 8.20,  3.71, 0.60), ( 8.70, 3.71, 0.60)], dict(soften={'Lamp 31': 0.5}, card=(27, 2.0, 0.6), teak_min=20)),
  ('maid_almirah',          (-6.60,  7.58, 1.50), (-5.50,  8.58), 24, 1.85, -0.3, 0,  [(-5.50,  8.56, 1.40)], {}),
  ('maid_base',             (-5.85,  7.60, 1.00), (-5.50,  8.58), 18, 0.45, 0.0, 0,   [(-5.50,  8.56, 0.50)], {}),
  ('maid_top',              (-5.85,  7.60, 1.55), (-5.50,  8.58), 18, 2.55, 0.0, 0,   [(-5.50,  8.56, 2.50)], {}),
- ('utility_straight',      (-6.89,  7.05, 1.50), (-6.89,  5.21), 24, 1.70, -1.5, 15,  [(-6.70,  5.21, 1.60), (-7.05, 5.21, 2.50)],
-                                                                                     dict(res=(800, 1280), low=((-6.89, 6.25, 1.0), (-6.89, 5.21, 0.25), 40))),
+ ('utility_straight',      (-6.52,  7.10, 1.50), (-7.00,  5.21), 24, 1.95, -1.5, 15,  [(-6.70,  5.21, 1.60), (-7.05, 5.21, 2.50)], dict(res=(800, 1280), low=((-6.89, 6.25, 1.0), (-6.89, 5.21, 0.25), 20))),
  ('utility_tall_cupboard', (-7.62,  5.62, 1.55), (-6.85,  5.21), 24, 2.20, -1.2, 0,  [(-6.95,  5.22, 2.45), (-7.05, 5.22, 1.90)], {}),
  ('utility_base',          (-6.95,  6.25, 0.70), (-6.85,  5.21), 24, 0.45, -1.8, 0,  [(-6.80,  5.22, 0.60), (-6.60, 5.22, 0.30)], dict(low=((-6.85, 5.90, 0.40), (-6.85, 5.21, 0.15), 25))),
 ]
@@ -106,11 +105,12 @@ for shot in SHOTS:
         lamp = bpy.data.objects.new('v8fh preview room lamp', ld); sc.collection.objects.link(lamp); lamp.location = (-7.12, 6.06, 2.78)
     for ln, r0 in saved.items():                                     # undo the previous camera's lamp softening
         L_ = bpy.data.objects.get(ln)
-        if L_: L_.data.shadow_soft_size = r0
+        if L_: L_.data.shadow_soft_size, L_.data.energy = r0
     saved = {}
     for ln, r in ex.get('soften', {}).items():                       # this camera only: a larger lamp radius, no wall hotspot
         L_ = bpy.data.objects.get(ln)
-        if L_ and L_.type == 'LIGHT': saved[ln] = L_.data.shadow_soft_size; L_.data.shadow_soft_size = r
+        if L_ and L_.type == 'LIGHT': saved[ln] = (L_.data.shadow_soft_size, L_.data.energy); L_.data.shadow_soft_size = r[0] if isinstance(r, tuple) else r
+        if L_ and L_.type == 'LIGHT' and isinstance(r, tuple): L_.data.energy *= r[1]
     cam = V(cam); d = V((aim[0] - cam.x, aim[1] - cam.y, 0)); D = d.length; d.normalize()
     cd = bpy.data.cameras.new(name); cd.lens = lens; cd.sensor_width = 36; cd.sensor_fit = 'HORIZONTAL'; cd.clip_start = 0.05
     cd.shift_y = (zc - cam.z) / D * lens / 36.0
