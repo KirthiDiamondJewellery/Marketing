@@ -586,25 +586,26 @@
    "name": "West Balcony",
    "glb": "room_west_balcony.glb",
    "bbox": [
-    -9.539,
-    -0.034,
-    -9.107,
+    -9.88,
+    -0.061,
+    -9.277,
     -7.863,
     3.02,
-    7.813
+    8.037
    ],
-   "tris": 78602,
-   "bytes": 3082684,
+   "tris": 227200,
+   "bytes": 8944092,
    "kinds": {
     "ceiling": 64,
     "floor": 224,
+    "furn": 16690,
     "glass": 4,
-    "outdoor": 77539,
-    "wall": 771
+    "outdoor": 209491,
+    "wall": 727
    },
    "atlases": {
     "arch": 512,
-    "furn": 1536,
+    "furn": 2304,
     "metal": 512
    }
   },
