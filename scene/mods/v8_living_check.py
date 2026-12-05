@@ -30,6 +30,7 @@ _op = (fam(bpy.data.objects['Openings']) if bpy.data.objects.get('Openings') els
 opens = bvh_of(_op)[0]                                                          # v5 openings + the v8_wallfix rebuilds
 B = {}
 for n in mine: B[n] = bvh_of(fam(bpy.data.objects[n]))
+mine = [n for n in mine if B[n][1] is not None]                              # fully hidden (replaced) fittings have no render geometry
 ok = True
 print('== bounds / support')
 for n in mine:
