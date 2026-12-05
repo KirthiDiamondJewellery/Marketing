@@ -36,3 +36,5 @@ range enamel: #e9e0cc -> lit #927f6d / median #8c7a68 / shaded #736154 (05_wide,
 ```
 
 ## r6 (00:12 UTC): 01, 03, 05 re-rendered at 3000 K with module @31ba46b on the final chain (helper-x dbb5fa9, helper-k 598f5dc: rafters 4.818..6.618, pendants on 5.418). 02 and 04 are still the r5 images (@4fcd36e on helper-k 37443bf). grade_r6_01_03_05.json has the 3000 K rows for the new images.
+
+## r7 (post-freeze, preview only): all 5 views re-rendered at 3000 K from ONE build, module @035571e on the final chain (helper-x dbb5fa9, helper-k 598f5dc). grade.json / samples.json are for these images.
