@@ -68,12 +68,14 @@ XAX = (JF + EF) / 2           # passage axis -3.744
 DT = dict(x0=W2C - 0.475, x1=W2C + 0.475, y0=YS + 0.015, d=0.45, ztop=0.76)
 APRON = 0.090                 # rev 3: cusped apron 90 (was 110): underside 0.64 + 12 carcass -> 185 thigh room over the 0.467 stool top
 STOOL_YC = -8.845             # rev 3: stool tucked under the table (y -9.005..-8.685)
-SMIR = dict(half=0.118, fw=0.022, z_piv=1.10, posts=0.19, spring=0.070, zg0=-0.188)   # swing mirror 280 x 420 arched, posts 380 apart, pivots at 1.10  # dressing table 950 x 450 on the W2 axis (x -4.394..-3.444)
+STOOL_SEAT, STOOL_PAD = 0.450, 0.075   # rev 5: seat 450 (frame 0.375 + 75 cushion): 202 thigh room under the 0.652 drawer-box underside
+MIRROR_YAW = 8.0              # rev 4: swing-mirror stand turned on the table top (reflects the lit west run)
+SMIR = dict(half=0.145, fw=0.025, z_piv=1.10, posts=0.19, spring=0.085, zg0=-0.240, fillet=0.008)   # rev 5: 340 x 520 overall (glass 290 x 470), 25 teak + 8 brass fillet   # swing mirror 280 x 420 arched, posts 380 apart, pivots at 1.10  # dressing table 950 x 450 on the W2 axis (x -4.394..-3.444)
 FILL = 0.070                  # teak scribe filler at the south end of both top bands (alcove doors' hinge edge 21 clear of the blind)
 # bedroom full-length mirror (rev 3): MZ-12 column face, RECTANGULAR old-teak frame 480 x 1800 (45 frame, 8 mm antique-brass fillet),
 # z 0.20..2.00, centred y -6.68, on a teak wedge cleat that turns it 12 deg north (normal W12N): the north edge sits 12 off the column,
 # the south edge 62; from the pillows and from O1 the reflection runs north, clear of the bed
-MIRB = dict(yc=-6.68, w=0.480, z0=0.20, z1=2.00, frame=0.045, fillet=0.008, depth=0.028, cleat=0.010, turn=12.0)
+MIRB = dict(yc=-6.68, w=0.480, z0=0.20, z1=2.00, frame=0.045, fillet=0.010, depth=0.028, cleat=0.008, turn=0.0)   # rev 5: FLAT on 8 mm hidden French cleats (glass face x 0.945; bed foot -> face 0.90)
 DOORD_PARK = 84.0             # rev 3: door D parks at 84 deg on an antique-brass skirting stop on the MZ-12 face (its lever hit the column at 90)
 DSTOP = (-6.20, 0.10)         # door D stop on the column face: y, z
 # rev 3 "lights on top": slim 90 x 40 teak batten, 5 antique-brass cylinders with deep snoots (lens 25 behind a honeycomb louvre, 40-45 deg
@@ -83,7 +85,7 @@ SPOT_AIM = 25.0               # deg off vertical towards the run fronts
 SPOT_BEAM = 36.0              # deg (was 60)
 S4 = (W2C, -8.5775)           # S6 (fill) on a short teak spur at the W2 axis over the alcove mid-line, tilted 8 deg south
 S4_TILT = 8.0
-FACE = ((W2C - 0.22, -8.97), (W2C + 0.22, -8.97))   # S7 / S8: ceiling face lights over the table front (replace the wall lights WL1/WL2)
+FACE = ((W2C - 0.17, -8.97), (W2C + 0.17, -8.97))   # rev 5: W2 axis +-170 (74 to the band crown), flush 50 mm recessed brass-trimmed adjustable downlights   # S7 / S8: ceiling face lights over the table front (replace the wall lights WL1/WL2)
 FACE_TILT = 12.0              # deg, aimed north + inward onto the sitter's face (z 1.2-1.5)
 WLX = (-4.37, -3.47); WLZ = 1.45   # OPTION only (not built): dressing wall lights flanking W2
 SPOTS_Y = tuple(y for y, _ in SPOTS) + (S4[1],)
@@ -152,7 +154,7 @@ def _new_mat(name):
 def mat_teak():
     """old teak (#8a5a30-#6b4423, satin): scanned teak veneer mapped on per-board UVs in metres (grain along each board's length,
     random offset per board), low-frequency board tone variation, darker in recesses (AO), satin oil coat"""
-    m, new = _new_mat(PFX + 'old teak r3')
+    m, new = _new_mat(PFX + 'old teak r4')
     if not new: return m
     nt = m.node_tree; N = nt.nodes.new; L = nt.links.new; p = _P(m)
     maps = json.load(open(os.path.join(S, 'assets', 'tex', 'teak_veneer', 'maps.json')))
@@ -165,7 +167,7 @@ def mat_teak():
     tr = N('ShaderNodeTexImage'); tr.image = img('Rough', 'Non-Color'); L(mp.outputs[0], tr.inputs['Vector'])
     tn = N('ShaderNodeTexImage'); tn.image = img('nor_gl', 'Non-Color'); L(mp.outputs[0], tn.inputs['Vector'])
     # tint: scanned veneer mean (175,129,86) -> old teak mean ~#7c512c (golden mid brown, not red)
-    a = _srgb('#7c512c'); b = _srgb('#af8156'); tint = tuple(min(3.0, x / y) for x, y in zip(a, b))
+    a = _srgb('#7a4e2c'); b = _srgb('#af8156'); tint = tuple(min(3.0, x / y) for x, y in zip(a, b))   # rev 4: pulled to #7a4e2c
     mx = N('ShaderNodeMix'); mx.data_type = 'RGBA'; mx.blend_type = 'MULTIPLY'; mx.inputs[0].default_value = 1.0
     L(td.outputs['Color'], mx.inputs[6]); mx.inputs[7].default_value = (*tint, 1)
     # board-to-board tone: low-frequency noise on the (randomly offset) UVs
@@ -173,14 +175,17 @@ def mat_teak():
     vr = N('ShaderNodeMapRange'); vr.inputs['From Min'].default_value = 0.32; vr.inputs['From Max'].default_value = 0.68
     vr.inputs['To Min'].default_value = 0.90; vr.inputs['To Max'].default_value = 1.12; L(nz.outputs['Fac'], vr.inputs['Value'])   # rev 3: value x1.0
     nz2 = N('ShaderNodeTexNoise'); nz2.inputs['Scale'].default_value = 0.7; nz2.inputs['Detail'].default_value = 0.0; L(uv.outputs['UV'], nz2.inputs['Vector'])
-    hr = N('ShaderNodeMapRange'); hr.inputs['To Min'].default_value = 0.488; hr.inputs['To Max'].default_value = 0.502; L(nz2.outputs['Fac'], hr.inputs['Value'])   # rev 3: no red / plum drift
-    hs = N('ShaderNodeHueSaturation'); hs.inputs['Saturation'].default_value = 0.85
+    hr = N('ShaderNodeMapRange'); hr.inputs['To Min'].default_value = 0.503; hr.inputs['To Max'].default_value = 0.513; L(nz2.outputs['Fac'], hr.inputs['Value'])   # rev 3: no red / plum drift
+    hs = N('ShaderNodeHueSaturation'); hs.inputs['Saturation'].default_value = 0.58   # rev 5: old teak, not salmon (sat 0.74 -> 0.58, hue +1.3 % towards yellow)
     L(mx.outputs[2], hs.inputs['Color']); L(vr.outputs[0], hs.inputs['Value']); L(hr.outputs[0], hs.inputs['Hue'])
     ao = N('ShaderNodeAmbientOcclusion'); ao.inputs['Distance'].default_value = 0.06; ao.samples = 8
-    ar = N('ShaderNodeMapRange'); ar.inputs['To Min'].default_value = 0.70; ar.inputs['To Max'].default_value = 1.0; L(ao.outputs['AO'], ar.inputs['Value'])
-    ma = N('ShaderNodeMix'); ma.data_type = 'RGBA'; ma.blend_type = 'MULTIPLY'; ma.inputs[0].default_value = 1.0
-    cc = N('ShaderNodeCombineColor'); L(ar.outputs[0], cc.inputs[0]); L(ar.outputs[0], cc.inputs[1]); L(ar.outputs[0], cc.inputs[2])
-    L(hs.outputs[0], ma.inputs[6]); L(cc.outputs[0], ma.inputs[7]); L(ma.outputs[2], p.inputs['Base Color'])
+    # rev 4: AO / grime multiplies the neutral dark brown #2a1e14 (never magenta): factor = 0.32 x occlusion
+    ar = N('ShaderNodeMapRange'); ar.inputs['From Min'].default_value = 0.0; ar.inputs['From Max'].default_value = 1.0
+    ar.inputs['To Min'].default_value = 0.32; ar.inputs['To Max'].default_value = 0.0; L(ao.outputs['AO'], ar.inputs['Value'])
+    ma = N('ShaderNodeMix'); ma.data_type = 'RGBA'; ma.blend_type = 'MIX'; L(ar.outputs[0], ma.inputs[0])
+    gm = N('ShaderNodeMix'); gm.data_type = 'RGBA'; gm.blend_type = 'MULTIPLY'; gm.inputs[0].default_value = 1.0
+    L(hs.outputs[0], gm.inputs[6]); gm.inputs[7].default_value = (*_srgb('#2a1e14'), 1)
+    L(hs.outputs[0], ma.inputs[6]); L(gm.outputs[2], ma.inputs[7]); L(ma.outputs[2], p.inputs['Base Color'])
     rm = N('ShaderNodeMath'); rm.operation = 'MULTIPLY_ADD'; rm.use_clamp = True; rm.inputs[1].default_value = 0.20; rm.inputs[2].default_value = 0.36
     L(tr.outputs['Color'], rm.inputs[0]); L(rm.outputs[0], p.inputs['Roughness'])
     nm = N('ShaderNodeNormalMap'); nm.inputs['Strength'].default_value = 0.45; nm.uv_map = 'UVMap'; L(tn.outputs['Color'], nm.inputs['Color']); L(nm.outputs[0], p.inputs['Normal'])
@@ -231,16 +236,20 @@ def mat_glow(name, strength, hexc='#fff3e0', cam_hidden=False):
 
 def mat_limewash():
     """ivory lime-wash #ECE3D2, matt (0.9), soft large-scale mottling (walk-in walls / P passage face / block skim)"""
-    m, new = _new_mat(PFX + 'ivory lime-wash r3')
+    m, new = _new_mat(PFX + 'ivory lime-wash r4')
     if not new: return m
     nt = m.node_tree; N = nt.nodes.new; L = nt.links.new; p = _P(m); p.inputs['Roughness'].default_value = 0.9
     # rev 3: stronger, larger mottle (+-4 % value at ~600 mm) and a less saturated ivory (0.80 x the #ECE3D2 chroma) so it reads ivory next to teak
     tc = N('ShaderNodeTexCoord'); nz = N('ShaderNodeTexNoise'); nz.inputs['Scale'].default_value = 1.67; nz.inputs['Detail'].default_value = 5.0
     nz.inputs['Roughness'].default_value = 0.55; L(tc.outputs['Object'], nz.inputs['Vector'])
-    cr = N('ShaderNodeValToRGB'); cr.color_ramp.elements[0].position = 0.25; cr.color_ramp.elements[0].color = (*_srgb('#e3dccd'), 1)
-    cr.color_ramp.elements[1].position = 0.75; cr.color_ramp.elements[1].color = (*_srgb('#f4eee2'), 1); L(nz.outputs['Fac'], cr.inputs[0]); L(cr.outputs[0], p.inputs['Base Color'])
+    cr = N('ShaderNodeValToRGB'); cr.color_ramp.elements[0].position = 0.30; cr.color_ramp.elements[0].color = (*_srgb('#dfd6c5'), 1)
+    cr.color_ramp.elements[1].position = 0.70; cr.color_ramp.elements[1].color = (*_srgb('#f5efe3'), 1); L(nz.outputs['Fac'], cr.inputs[0]); L(cr.outputs[0], p.inputs['Base Color'])
+    # rev 4: lime-wash mottle also in roughness (0.82-0.95) and a soft trowel normal (brush clouds ~150 mm + fine grit)
+    rr = N('ShaderNodeMapRange'); rr.inputs['To Min'].default_value = 0.82; rr.inputs['To Max'].default_value = 0.95; L(nz.outputs['Fac'], rr.inputs['Value']); L(rr.outputs[0], p.inputs['Roughness'])
+    n3 = N('ShaderNodeTexNoise'); n3.inputs['Scale'].default_value = 7.0; n3.inputs['Detail'].default_value = 4.0; L(tc.outputs['Object'], n3.inputs['Vector'])
     n2 = N('ShaderNodeTexNoise'); n2.inputs['Scale'].default_value = 180.0; L(tc.outputs['Object'], n2.inputs['Vector'])
-    bp = N('ShaderNodeBump'); bp.inputs['Strength'].default_value = 0.06; L(n2.outputs['Fac'], bp.inputs['Height']); L(bp.outputs[0], p.inputs['Normal'])
+    hm = N('ShaderNodeMath'); hm.operation = 'MULTIPLY_ADD'; hm.inputs[1].default_value = 0.35; L(n2.outputs['Fac'], hm.inputs[0]); L(n3.outputs['Fac'], hm.inputs[2])
+    bp = N('ShaderNodeBump'); bp.inputs['Strength'].default_value = 0.10; L(hm.outputs[0], bp.inputs['Height']); L(bp.outputs[0], p.inputs['Normal'])
     return m
 
 def mat_reeded():
@@ -264,14 +273,17 @@ def mat_reeded():
 def mat_liner():
     """rev 3: pale oiled-ash / linen-wrapped liner #E6DCC8 (roughness 0.8, faint grain) for carcass backs, shelf boards and bay interiors,
     so the teak frame (end panels, stiles, lips, band doors, plinth, skirting) reads against a light interior"""
-    m, new = _new_mat(PFX + 'pale ash liner')
+    m, new = _new_mat(PFX + 'pale ash liner r4')
     if not new: return m
+    # rev 4: FLAT-SAWN pale ash, matte 0.8, no ribs / bands: base #E6DCC8 with a faint, long, low-contrast grain streak (+-2 % value)
     nt = m.node_tree; N = nt.nodes.new; L = nt.links.new; p = _P(m); p.inputs['Roughness'].default_value = 0.8
-    tc = N('ShaderNodeTexCoord'); mp = N('ShaderNodeMapping'); mp.inputs['Scale'].default_value = (1.0, 1.0, 40.0); L(tc.outputs['Object'], mp.inputs['Vector'])
-    wv = N('ShaderNodeTexWave'); wv.wave_type = 'BANDS'; wv.bands_direction = 'Z'; wv.inputs['Scale'].default_value = 0.6; wv.inputs['Distortion'].default_value = 6.0
-    wv.inputs['Detail'].default_value = 3.0; L(mp.outputs[0], wv.inputs['Vector'])
-    cr = N('ShaderNodeValToRGB'); cr.color_ramp.elements[0].color = (*_srgb('#ddd2bd'), 1); cr.color_ramp.elements[1].color = (*_srgb('#ebe2d0'), 1)
-    L(wv.outputs['Fac'], cr.inputs[0]); L(cr.outputs[0], p.inputs['Base Color'])
+    p.inputs['Specular IOR Level'].default_value = 0.35
+    tc = N('ShaderNodeTexCoord'); mp = N('ShaderNodeMapping'); mp.inputs['Scale'].default_value = (60.0, 60.0, 2.5); L(tc.outputs['Object'], mp.inputs['Vector'])
+    nz = N('ShaderNodeTexNoise'); nz.inputs['Scale'].default_value = 1.0; nz.inputs['Detail'].default_value = 2.0; nz.inputs['Roughness'].default_value = 0.4
+    L(mp.outputs[0], nz.inputs['Vector'])
+    cr = N('ShaderNodeValToRGB'); cr.color_ramp.elements[0].position = 0.3; cr.color_ramp.elements[0].color = (*_srgb('#e1d6c1'), 1)
+    cr.color_ramp.elements[1].position = 0.7; cr.color_ramp.elements[1].color = (*_srgb('#e9e0ce'), 1)
+    L(nz.outputs['Fac'], cr.inputs[0]); L(cr.outputs[0], p.inputs['Base Color'])
     return m
 
 def mat_fabric(hexc, kind='cotton'):
@@ -317,7 +329,7 @@ def materials():
              spot_brass=mat_plain('spot body antique brass', '#8A6A3A', 0.35, 1.0),
              leather=mat_plain('leather tan', '#7a4a2a', 0.42, bump=0.25, bump_scale=900.0), leather_dark=mat_plain('leather dark', '#3a2417', 0.4, bump=0.25, bump_scale=900.0),
              muslin=mat_cloth('#d9ccb4', 'cotton'), ivory_linen=mat_cloth('#efe6d4', 'linen'), insole=mat_plain('insole', '#6b4a33', 0.7))
-    M['zari'] = mat_plain('zari gold', '#b8914a', 0.38, 0.75, bump=0.25, bump_scale=1400.0)
+    M['zari'] = mat_plain('zari gold r4', '#c09a52', 0.36, 0.55, bump=0.25, bump_scale=1400.0)   # rev 4: gold zari band, slightly metallic
     M['amber'] = mat_plain('amber glass', '#b8742a', 0.06, Transmission_Weight=1.0, IOR=1.5)
     M['indigo_glaze'] = mat_plain('indigo glaze r3', '#2B3A55', 0.15, bump=0.05, bump_scale=200.0, Coat_Weight=0.6, Coat_Roughness=0.05)
     M['olive_glaze'] = mat_plain('olive glaze', '#5F6B3E', 0.25, bump=0.08, bump_scale=200.0)
@@ -328,6 +340,8 @@ def materials():
     M['liner'] = mat_liner()
     M['opal_plain'] = mat_plain('opal diffuser (non-emissive)', '#d9d2c4', 0.55, Transmission_Weight=0.0)   # rev 3: diffusers do not glow; hidden lights do
     M['lens'] = mat_glow('spot lens (recessed)', 1.2, '#ffe6c0')
+    M['blind_cassette'] = mat_plain('blind cassette (ivory powder-coat)', '#e9e1d0', 0.45)
+    M['mirror_r5'] = mat_plain('mirror glass r5 (silvered, rough 0.02)', '#e4e3df', 0.02, 1.0)
     M['louvre'] = mat_plain('honeycomb louvre (dark antique brass)', '#2a2118', 0.45, 0.8)
     return M
 
@@ -766,6 +780,58 @@ def arch_panel_above_skirting():
         q.data.update()
     if n: LOG['moved'].append(f'{o.name}  [{n} verts lifted to z 0.09, above the skirting]')
 
+def arch_r4():
+    """rev 4: the terracotta / madder arch is rebuilt so its apex sits fully below the ceiling (and any beam soffit) with >= 200 of clean
+    painted wall above it, and both bedside sconces sit fully inside the painted field ~150 in from its edge: straight sides up to just
+    above the sconces, then a flatter elliptical head. Bottom at 0.09 (above the skirting); same terracotta lime-wash material."""
+    o = bpy.data.objects.get(f'v8_wallfix {ROOM} – terracotta arch panel (south wall)')
+    if not o or o.type != 'MESH': LOG['notes'].append('arch_r4: arch panel missing'); return
+    bpy.context.view_layer.update(); lo, hi = _wbox(o); xc = BX; y0, y1 = lo.y, hi.y   # rev 5: centred on the bed axis, not the old panel box
+    mat = o.material_slots[0].material if o.material_slots else None
+    sc_boxes = []
+    for side in 'WE':
+        q = bpy.data.objects.get(f'v8_wallfix {ROOM} – bedside sconce {side}')
+        if q is None: continue
+        l2, h2 = _fam_box(q); sc_boxes.append((l2, h2))
+    dg = bpy.context.evaluated_depsgraph_get(); zc = 2.90
+    for dx in (-1.2, -0.6, 0.0, 0.6, 1.2):
+        h, l, n, i_, ob, mw = bpy.context.scene.ray_cast(dg, Vector((xc + dx, y1 + 0.03, 1.8)), Vector((0, 0, 1)), distance=3.0)
+        if h and ob is not o: zc = min(zc, l.z)
+    reach = max([max(abs(h2.x - xc), abs(l2.x - xc)) for l2, h2 in sc_boxes] or [1.38])
+    ztop = max([h2.z for l2, h2 in sc_boxes] or [1.75])
+    a = reach + 0.260; zs = ztop + 0.030; apex = min(zc - 0.300, 2.60, zs + 0.75 * a); b = max(0.25, apex - zs)   # rev 5: apex <= 2.60 (>= 300 below the 2.90 ceiling)
+    if zs + b > zc - 0.15: zs = zc - 0.15 - b
+    n_ = 48; arc = [(xc + a * math.cos(math.pi * k / n_), zs + b * math.sin(math.pi * k / n_)) for k in range(n_ + 1)]
+    poly = [(xc + a, 0.09)] + arc + [(xc - a, 0.09)]
+    bm = bmesh.new(); f = [bm.verts.new((x, y1, z)) for x, z in poly]; bk = [bm.verts.new((x, y0, z)) for x, z in poly]; k_ = len(poly)
+    bm.faces.new(f); bm.faces.new(bk[::-1])
+    for k in range(k_): bm.faces.new((f[k], bk[k], bk[(k + 1) % k_], f[(k + 1) % k_]))
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces[:])
+    me = bpy.data.meshes.new(PFX + 'terracotta arch r4'); bm.to_mesh(me); bm.free()
+    if mat: me.materials.append(mat)
+    for md in list(o.modifiers): o.modifiers.remove(md)
+    o.data = me; o.matrix_world = Matrix()
+    for c in list(o.children): c.parent = None
+    LOG['moved'].append(f'{o.name}: rebuilt (rev 4) half-width {a:.3f}, spring {zs:.3f}, apex {zs + b:.3f} (ceiling/beam soffit {zc:.3f}), sconce reach {reach:.3f}')
+    LOG['checks']['bedroom arch apex -> ceiling (>= 0.200)'] = round(zc - zs - b, 3)
+    LOG['checks']['bedroom arch centre x / half-width / spring / apex / sconce inset'] = [round(xc, 3), round(a, 3), round(zs, 3), round(zs + b, 3), round(a - reach, 3)]
+
+def brass_shared():
+    """rev 4: every walk-in brass part (spot bodies / canopies, rails, hooks, heel rods, pulls, head rail) on the SHARED 'Antique brass';
+    any copper / bronze / private spot-brass slot on a walk-in object is reassigned (the shared material itself is not edited)"""
+    ab = bpy.data.materials.get('Antique brass'); n = 0
+    if ab is None: return
+    for o in bpy.data.objects:
+        if o.type != 'MESH' or not (o.name.startswith(PFX) or o.name.startswith(WIN) or o.name.startswith('v8_wallfix ' + WIN)): continue
+        for sl in o.material_slots:
+            m = sl.material
+            if m is None or m is ab: continue
+            nm = m.name.lower()
+            if any(k in nm for k in ('copper', 'bronze', 'spot body antique brass', 'brass')) and 'louvre' not in nm and m.name != 'Antique brass':
+                if o.data.users > 1: o.data = o.data.copy()
+                sl.material = ab; n += 1
+    LOG['moved'].append(f'brass_shared: {n} slots -> Antique brass')
+
 def rug_lift():
     """furniture standing on the 14 mm Jaipur rug is raised 8 mm (rug compression) so the legs do not sink into it (idempotent)"""
     sc = bpy.context.scene; done = float(sc.get('v8_walkin_a2_rug_lift', 0.0)); dz = 0.008 - done
@@ -840,9 +906,16 @@ def fan_2700():
         for sl in fan.material_slots:
             m = sl.material
             if not m or not m.use_nodes or m.name.startswith(PFX): continue
-            n = m.copy(); n.name = PFX + 'fan opal 2700K 30%'; P_ = _P(n); nt = n.node_tree
-            bb = nt.nodes.new('ShaderNodeBlackbody'); bb.inputs[0].default_value = 2700.0; nt.links.new(bb.outputs[0], P_.inputs['Emission Color'])
-            P_.inputs['Emission Strength'].default_value = 0.30 * (P_.inputs['Emission Strength'].default_value or 2.5)
+            n = m.copy(); n.name = PFX + 'fan opal 2700K amber (emission only)'; nt = n.node_tree
+            # rev 5: the opal is a pure 2700 K emitter through an amber tint (#F2D9B0), strength 1.0: it ignores the fan's own point light
+            # (which sat right under it and lit it to a white disc) and reads as a warm amber glow at <= ~0.85 display value
+            for nd in [nd for nd in nt.nodes if nd.type != 'OUTPUT_MATERIAL']: nt.nodes.remove(nd)
+            out_ = next(nd for nd in nt.nodes if nd.type == 'OUTPUT_MATERIAL')
+            bb = nt.nodes.new('ShaderNodeBlackbody'); bb.inputs[0].default_value = 2700.0
+            tm = nt.nodes.new('ShaderNodeMix'); tm.data_type = 'RGBA'; tm.blend_type = 'MULTIPLY'; tm.inputs[0].default_value = 1.0
+            nt.links.new(bb.outputs[0], tm.inputs[6]); tm.inputs[7].default_value = (*_srgb('#f2d9b0'), 1)
+            em = nt.nodes.new('ShaderNodeEmission'); em.inputs['Strength'].default_value = 1.0; nt.links.new(tm.outputs[2], em.inputs['Color'])
+            nt.links.new(em.outputs[0], out_.inputs['Surface'])
             if fan.data.users > 1: fan.data = fan.data.copy()
             sl.material = n
         LOG['moved'].append(f'{fan.name}: opal 2700 K blackbody, 30 %')
@@ -852,6 +925,28 @@ def fan_2700():
         try: lt.data.use_temperature = True; lt.data.temperature = 2700
         except Exception: lt.data.color = (1.0, 0.71, 0.42)
         LOG['moved'].append(f'{lt.name}: 2700 K, {lt.data.energy:.1f} W (30 %)')
+
+def fan_on_axis():
+    """rev 5: the base fan hub / canopy / opal sat 154 mm west of its own point light (fan -1.054 vs light -0.900 in the base; the BX move
+    carried the offset over), so the light floated east of and below the opal. The fan family is moved onto the bed / beam axis BX (its
+    light already is), and the point light is put on the opal's centre line just below it. Idempotent (moves by the measured difference)."""
+    fan = bpy.data.objects.get(f'{ROOM} – Ceiling fan'); opal = bpy.data.objects.get(f'{ROOM} – Ceiling fan opal')
+    if fan is None: LOG['notes'].append('fan_on_axis: fan missing'); return
+    bpy.context.view_layer.update()
+    ref = opal if opal is not None else fan
+    lo, hi = _wbox(ref) if ref.type == 'MESH' else _fam_box(ref); dx = BX - (lo.x + hi.x) / 2
+    if abs(dx) > 0.0005:
+        if fan.parent is None: fan.location.x += dx
+        else: fan.matrix_world = _T(dx, 0, 0) @ fan.matrix_world
+        bpy.context.view_layer.update(); LOG['moved'].append(f'{fan.name}: +{dx:.3f} in x onto the bed / beam axis {BX}')
+    lo, hi = _wbox(ref) if ref.type == 'MESH' else _fam_box(ref)
+    lt = bpy.data.objects.get(f'{ROOM} – Light')
+    if lt is not None and lt.type == 'LIGHT':
+        if lt.parent is not None: mw = lt.matrix_world.copy(); lt.parent = None; lt.matrix_world = mw
+        lt.location = ((lo.x + hi.x) / 2, (lo.y + hi.y) / 2, lo.z - 0.025)
+        LOG['moved'].append(f'{lt.name}: on the opal centre line ({lt.location.x:.3f}, {lt.location.y:.3f}, {lt.location.z:.3f})')
+    fb = _fam_box(fan)
+    if fb: LOG['checks']['bedroom fan box (x0 y0 z0 x1 y1 z1)'] = [round(v, 3) for v in (fb[0].x, fb[0].y, fb[0].z, fb[1].x, fb[1].y, fb[1].z)]
 
 def drop_ceiling_cylinder():
     """rev 3: the wall-fix brass ceiling cylinder over the carved panel (off the bed axis, read as a stray object) and its carving spot are removed"""
@@ -929,33 +1024,31 @@ def _mirror_frame():
     return _T(xc, MIRB['yc'], 0.0) @ _Rz(-phi)
 
 def bedroom_mirror(M):
-    """full-length mirror in the BEDROOM (rev 3): rectangular old-teak frame 480 x 1800 (45 frame, 8 mm antique-brass fillet, 28 deep),
-    z 0.20..2.00, centred y -6.68 on the MZ-12 column face, on a teak wedge cleat that turns it 12 deg north (normal W12N): the reflection
-    seen from the pillows and from O1 runs north (door D / north wall), clear of the bed. North edge 12 off the column, south edge 62.
-    Fallback (if the column is refused): a freestanding teak cheval mirror 560 x 1800 against P at y -7.0, turned 20 deg north."""
+    """full-length mirror in the BEDROOM (rev 5): rectangular old-teak frame 480 x 1800 x 28 (45 stiles / rails with a 10 mm chamfer that
+    catches FD1's light, a 10 mm antique-brass inner fillet 2 behind the frame face with a 3 mm chamfer), glass 370 x 1690, z 0.20..2.00,
+    centred y -6.68 on the MZ-12 column face, hung FLAT on two 10 mm hidden teak French cleats: glass / frame face x 0.943, box
+    x 0.943..0.981, y -6.920..-6.440. (rev 3/4 turned it 12 deg N on wedge cleats: its south edge stood 137 proud and pinched the FD1 route
+    to 0.80, and from door D it showed the bed in 20 of 63 rays; flat it shows the bed in 3 of 63.)
+    Fallback (vastu / if the column is refused): a freestanding teak cheval mirror 560 x 1800 against P at y -7.0, turned 20 deg north."""
     A = Acc(115); w, z0, z1, fw, d = MIRB['w'], MIRB['z0'], MIRB['z1'], MIRB['frame'], MIRB['depth']; Mf = _mirror_frame(); fil = MIRB['fillet']
-    t = M['mteak']; hw = w / 2
-    A.box(t, -d, 0.0, -hw, -hw + fw, z0, z1, grain='z', M=Mf, bevel=0.003)                       # stiles
-    A.box(t, -d, 0.0, hw - fw, hw, z0, z1, grain='z', M=Mf, bevel=0.003)
-    A.box(t, -d, 0.0, -hw + fw - 0.001, hw - fw + 0.001, z1 - fw, z1, grain='y', M=Mf, bevel=0.003)   # rails
-    A.box(t, -d, 0.0, -hw + fw - 0.001, hw - fw + 0.001, z0, z0 + fw, grain='y', M=Mf, bevel=0.003)
-    b = M['brass']; xi0, xi1 = -d + 0.006, -d + 0.016                                                 # 8 mm fillet, 6 behind the frame face
-    A.box(b, xi0, xi1, -hw + fw, -hw + fw + fil, z0 + fw, z1 - fw, grain='z', M=Mf, bevel=0.001)
-    A.box(b, xi0, xi1, hw - fw - fil, hw - fw, z0 + fw, z1 - fw, grain='z', M=Mf, bevel=0.001)
-    A.box(b, xi0, xi1, -hw + fw + fil - 0.0005, hw - fw - fil + 0.0005, z1 - fw - fil, z1 - fw, grain='y', M=Mf, bevel=0.001)
-    A.box(b, xi0, xi1, -hw + fw + fil - 0.0005, hw - fw - fil + 0.0005, z0 + fw, z0 + fw + fil, grain='y', M=Mf, bevel=0.001)
+    t = M['mteak']; hw = w / 2; ch = 0.010
+    A.box(t, -d, 0.0, -hw, -hw + fw, z0, z1, grain='z', M=Mf, bevel=ch, seg=1)                      # stiles (10 mm chamfer)
+    A.box(t, -d, 0.0, hw - fw, hw, z0, z1, grain='z', M=Mf, bevel=ch, seg=1)
+    A.box(t, -d, 0.0, -hw + fw - 0.001, hw - fw + 0.001, z1 - fw, z1, grain='y', M=Mf, bevel=ch, seg=1)   # rails
+    A.box(t, -d, 0.0, -hw + fw - 0.001, hw - fw + 0.001, z0, z0 + fw, grain='y', M=Mf, bevel=ch, seg=1)
+    b = M['brass']; xi0, xi1 = -d + 0.002, -d + 0.014                                                 # 10 mm fillet, 2 behind the frame face
+    A.box(b, xi0, xi1, -hw + fw, -hw + fw + fil, z0 + fw, z1 - fw, grain='z', M=Mf, bevel=0.003, seg=1)
+    A.box(b, xi0, xi1, hw - fw - fil, hw - fw, z0 + fw, z1 - fw, grain='z', M=Mf, bevel=0.003, seg=1)
+    A.box(b, xi0, xi1, -hw + fw + fil - 0.0005, hw - fw - fil + 0.0005, z1 - fw - fil, z1 - fw, grain='y', M=Mf, bevel=0.003, seg=1)
+    A.box(b, xi0, xi1, -hw + fw + fil - 0.0005, hw - fw - fil + 0.0005, z0 + fw, z0 + fw + fil, grain='y', M=Mf, bevel=0.003, seg=1)
     A.box(M['mirror'], -0.016, -0.012, -hw + fw + 0.0005, hw - fw - 0.0005, z0 + fw + 0.0005, z1 - fw - 0.0005, grain='z', M=Mf, bevel=0)   # glass
     A.box(t, -0.012, -0.002, -hw + 0.010, hw - 0.010, z0 + 0.010, z1 - 0.010, grain='z', M=Mf, bevel=0)           # 10 teak back
-    # teak wedge cleats (hidden): column face -> mirror back, z 1.78-1.88 and 0.32-0.42
-    phi = math.radians(MIRB['turn'])
-    pb = [Mf @ Vector((0.0, y_, 0.0)) for y_ in (hw - 0.03, -hw + 0.03)]                               # back plane points N / S
+    # two hidden 10 mm teak French cleats (column face -> mirror back), z 1.78-1.88 and 0.32-0.42
     for za, zb in ((1.78, 1.88), (0.32, 0.42)):
-        vs = [(XC - 0.0005, pb[0].y, za), (XC - 0.0005, pb[1].y, za), (pb[1].x + 0.0005, pb[1].y, za), (pb[0].x + 0.0005, pb[0].y, za)]
-        vs = vs + [(x_, y_, zb) for x_, y_, _ in vs]
-        A.mesh(t, vs, [(0, 1, 2, 3), (7, 6, 5, 4), (0, 4, 5, 1), (1, 5, 6, 2), (2, 6, 7, 3), (3, 7, 4, 0)], 'z')
+        A.box(t, 0.0, MIRB['cleat'] - 0.0005, -hw + 0.03, hw - 0.03, za, zb, grain='y', M=Mf, bevel=0)
     o = A.build(PFX + f'{ROOM} – full-length mirror (old teak, brass fillet)', 30)
     nrm = (Mf.to_3x3() @ Vector((-1, 0, 0))).normalized()
-    o['spec'] = f'frame 480 x 1800 (45 teak + 8 brass fillet), glass 390 x 1710, 28 deep, z 200-2000, centred y {MIRB["yc"]}; wedge cleat, turned {MIRB["turn"]} deg N'
+    o['spec'] = f'frame 480 x 1800 x 28 (45 teak, 10 chamfer + 10 brass fillet), glass 370 x 1690, z 200-2000, centred y {MIRB["yc"]}; flat on 10 mm French cleats'
     o['normal'] = list(nrm); o['glass_frame'] = [list(Mf.col[i]) for i in range(4)]
     return [o]
 
@@ -1042,7 +1135,9 @@ def pocket_leaf(M, out_m=0.0):
         A.box(teak, s * 0.009, s * (t / 2 - 0.004), y0 + st + 0.045, y1 - st - 0.045, za + 0.045, zb - 0.045, grain='z', bevel=0.005, seg=3)
     A.box(M['reeded'], -0.004, 0.004, y0 + st, y1 - st, zl + lr / 2, Hl - tr, grain='z', bevel=0)
     for s in (-1, 1):
-        A.box(M['shadow'], s * (t / 2 - 0.006) - 0.006, s * (t / 2 - 0.006) + 0.006, -0.080, -0.040, zl - 0.075, zl + 0.075, grain='z', bevel=0.002)   # 12 deep tray
+        # rev 5: the 150 x 40 x 12 antique-brass flush tray reads as brass (the rev 4 dark 'recess' box sat flush in the stile face and read
+        # as a black slot): a brass tray floor 0.4 proud of the teak inside the 1.5-proud brass rim (the 12 mm recess is the joiner's cut)
+        A.box(brass, s * (t / 2) - 0.0010, s * (t / 2) + 0.0004, -0.0785, -0.0415, zl - 0.0735, zl + 0.0735, grain='z', bevel=0.0006)
         A.box(brass, s * (t / 2) - 0.0015, s * (t / 2) + 0.0015, -0.086, -0.034, zl + 0.073, zl + 0.083, grain='y', bevel=0.0012)
         A.box(brass, s * (t / 2) - 0.0015, s * (t / 2) + 0.0015, -0.086, -0.034, zl - 0.083, zl - 0.073, grain='y', bevel=0.0012)
         A.box(brass, s * (t / 2) - 0.0015, s * (t / 2) + 0.0015, -0.086, -0.078, zl - 0.075, zl + 0.075, grain='z', bevel=0.0012)
@@ -1138,6 +1233,17 @@ def _stile_strips(A, M, xf, ya, yb, z0, z1, s, tag):
         d = Vector((-s * 0.6, sy * 0.8, 0.0)).normalized()
         STRIPS.append((f'{tag} {"NS"[sy > 0]}', (xf - s * 0.035, yy + sy * 0.004, (z0 + z1) / 2), tuple(d), z1 - z0, None, 'stile'))
 
+def _panel(A, M, xb, xf, yb, ya, z0, z1, s, outer=0):
+    """rev 5: a 22 mm carcass division: an old-teak 22 x 22 front stile (the only teak seen inside a bay) with the pale ash liner behind it;
+    at the run ends (outer = +1 north face exposed, -1 south face exposed) the exposed half of the thickness stays old teak"""
+    A.box(M['teak'], xf - s * 0.022, xf, yb, ya, z0, z1, grain='z', bevel=0.0025)
+    if outer == 0:
+        A.box(M['liner'], xb, xf - s * 0.022, yb + 0.0003, ya - 0.0003, z0, z1, grain='z', bevel=0.0015); return
+    ym = (ya + yb) / 2
+    (ta, tb_), (la, lb) = ((ym, ya), (yb, ym)) if outer > 0 else ((yb, ym), (ym, ya))
+    A.box(M['teak'], xb, xf - s * 0.022, ta + 0.0002, tb_, z0, z1, grain='z', bevel=0.0015)
+    A.box(M['liner'], xb, xf - s * 0.022, la, lb - 0.0002, z0, z1, grain='z', bevel=0.0015)
+
 def _rail(A, brass, xr, ya, yb, zr):
     """oval aged-brass wardrobe rail (30 x 15) along y with end sockets on the bay panels"""
     L = (ya - yb) - 0.004
@@ -1161,17 +1267,24 @@ def _band_door(A, M, xf, ya, yb, za, zb, s=1, pull_end=1):
 
 DOORS = {}   # band leaves per side: list of (y north, y south, plane x) - sliding, for the checks
 
-def _top_band(A, M, xb, xf, yb0, yb1, sec_lines, s, lip_from, fill=0.0, side='W'):
+LAND_RAISE = 0.020   # rev 5: west band floor over the landing raised to 2.420 (D1's 2.375 leaf top sweeps under it: 45 clear, was 25)
+
+def _top_band(A, M, xb, xf, yb0, yb1, sec_lines, s, lip_from, fill=0.0, side='W', land=None):
     """closed cupboard band ZB..H from yb0 (north) to yb1 (south): carcass bottom + back, end panels; per section two SLIDING leaves on
     two tracks (front leaf on the front track, rear leaf 24 behind it, 20 overlap at the meeting stiles), doors 2.404..2.815,
     a 45 crown and a 40 fascia scribed to the ceiling above. 70 teak scribe filler at the south end."""
     teak = M['teak']; bt = 0.012; DOORS[side] = []
-    A.box(M['liner'], xb, xf - s * 0.046, yb1, yb0, ZB, ZB + T, grain='y', bevel=0.002)
+    yl = land if land is not None else yb0; dz = LAND_RAISE if land is not None else 0.0        # floor raised north of y = land
+    A.box(M['liner'], xb, xf - s * 0.046, yb1, yl, ZB, ZB + T, grain='y', bevel=0.002)
+    if land is not None:
+        A.box(M['liner'], xb, xf - s * 0.046, yl, yb0, ZB + dz, ZB + dz + T, grain='y', bevel=0.002)
+        A.box(teak, xf - s * 0.046, xf, yl, yb0 - 0.020, ZB + dz, ZB + dz + 0.004, grain='y', bevel=0.001)   # bottom track rail on the raised floor
     A.box(M['liner'], xb, xb + s * bt, yb1 + 0.001, yb0 - 0.001, ZB + T, H, grain='y', bevel=0)
-    A.box(teak, xb, xf - s * 0.046, yb0 - 0.020, yb0, ZB, H, grain='z', bevel=0.0015)
+    A.box(teak, xb, xf - s * 0.046, yb0 - 0.020, yb0, ZB + dz, H, grain='z', bevel=0.0015)
     A.box(teak, xb, xf - s * 0.046, yb1, yb1 + 0.020, ZB, H, grain='z', bevel=0.0015)
     A.box(teak, xf - s * 0.046, xf, yb1, lip_from, ZB - 0.025, ZB + 0.004, grain='y', bevel=0.003)            # lip + bottom track rail
-    A.box(M['shadow'], xf - s * 0.044, xf - s * 0.002, yb1 + fill, yb0 - 0.020, ZB + 0.004, ZB + 0.006, grain='y', bevel=0)   # track grooves
+    A.box(M['shadow'], xf - s * 0.044, xf - s * 0.002, yb1 + fill, yl, ZB + 0.004, ZB + 0.006, grain='y', bevel=0)   # track grooves
+    if land is not None: A.box(M['shadow'], xf - s * 0.044, xf - s * 0.002, yl, yb0 - 0.020, ZB + dz + 0.004, ZB + dz + 0.006, grain='y', bevel=0)
     secs = list(zip([yb0] + sec_lines, sec_lines + [yb1]))
     for si, (sa, sb) in enumerate(secs):
         last = si == len(secs) - 1
@@ -1180,7 +1293,8 @@ def _top_band(A, M, xb, xf, yb0, yb1, sec_lines, s, lip_from, fill=0.0, side='W'
         for k in range(2):
             ya = sa_ - k * dw + (0.010 if k == 1 else 0.0); yb = sa_ - (k + 1) * dw - (0.010 if k == 0 else 0.0)   # 20 overlap
             plane = xf if k == 0 else xf - s * 0.024
-            _band_door(A, M, plane, ya - 0.002, yb + 0.002, ZB + 0.006, DOOR_TOP, s=s, pull_end=(1 if k == 0 else -1))
+            zd = ZB + 0.006 + (dz if (land is not None and sb_ >= yl - 0.002) else 0.0)          # landing section rides on the raised floor
+            _band_door(A, M, plane, ya - 0.002, yb + 0.002, zd, DOOR_TOP, s=s, pull_end=(1 if k == 0 else -1))
             DOORS[side].append((round(ya, 4), round(yb, 4), round(plane, 4)))
     if fill > 0:                                                                                       # scribe filler, flush with the front track
         A.box(teak, xf - s * 0.020, xf, yb1, yb1 + fill - 0.002, ZB, DOOR_TOP, grain='z', bevel=0.002)
@@ -1201,9 +1315,9 @@ def joinery_west(M):
     teak, brass, sh = M['teak'], M['brass'], M['shadow']
     A = Acc(31); xb, xf = JB, JF; bt = 0.012
     A.box(M['liner'], xb, xb + bt, YE + 0.001, JY0 - 0.001, 0.10, ZB, grain='z', bevel=0)             # rev 3: pale ash / linen-wrapped back
-    for i, (ya, yb) in enumerate(W_PANELS):
+    for i, (ya, yb) in enumerate(W_PANELS):                                                        # rev 5: teak stile + ash liner divisions
         z0 = 0.0 if i in (0, len(W_PANELS) - 1) else 0.10
-        A.box(teak, xb, xf, yb, ya, z0, ZB, grain='z', bevel=0.0025)
+        _panel(A, M, xb, xf, yb, ya, z0, ZB, 1, outer=(1 if i == 0 else (-1 if i == len(W_PANELS) - 1 else 0)))
     for (ya, yb) in (W_PANELS[0], W_PANELS[-1]):                                                    # returns to the wall (batten / cavity gap)
         A.box(teak, XW + 0.001, xb + 0.001, yb, ya, 0.0, ZB, grain='z', bevel=0.0015)
     yi0, yi1 = W_PANELS[0][1], W_PANELS[-1][0]
@@ -1213,13 +1327,13 @@ def joinery_west(M):
         A.box(M['liner'], xb + bt, xf - 0.022, yb, ya, 0.10, 0.122, grain='y', bevel=0.002)             # base board (liner) + teak nosing
         A.box(teak, xf - 0.022, xf, yb + 0.0005, ya - 0.0005, 0.10, 0.122, grain='y', bevel=0.002)
         _shelf(A, M, xb + bt, xf, yb, ya, SH, 1, strip=f'west {"AB"[i]} z2.10')                     # bag shelf 2.10 (lip + rear-facing strip)
-        _stile_strips(A, M, xf, ya, yb, 0.15, 2.05, 1, f'west {"AB"[i]} stile')
+        _stile_strips(A, M, xf, ya, yb, 0.15, 1.95, 1, f'west {"AB"[i]} stile')
     xr = (xb + xf) / 2 + 0.01
     _rail(A, brass, xr, W_BAYS[0][0], W_BAYS[0][1], 1.98)                                            # WA long hang
     _rail(A, brass, xr, W_BAYS[1][0], W_BAYS[1][1], 1.98)                                            # WB double hang
     _rail(A, brass, xr, W_BAYS[1][0], W_BAYS[1][1], 1.03)
     mids = [(a + b) / 2 for a, b in W_PANELS]
-    secs = _top_band(A, M, xb, xf, BLKY - SKIM, YS, mids, 1, JY0, fill=FILL, side='W')
+    secs = _top_band(A, M, xb, xf, BLKY - SKIM, YS, mids, 1, JY0, fill=FILL, side='W', land=mids[0])
     A.box(teak, xf - 0.045, xf + 0.004, YE - 0.004, YE + 0.024, 0.0, ZB, grain='z', bevel=0.012, seg=4)   # 45 rounded-nose return at the alcove end
     for yv in (-6.95, -7.70):                                                                          # brass grille vents (cavity)
         A.box(brass, xf - 0.052, xf - 0.049, yv - 0.15, yv + 0.15, 0.03, 0.07, grain='y', bevel=0.001)
@@ -1232,9 +1346,9 @@ def joinery_east(M):
     teak, brass, sh = M['teak'], M['brass'], M['shadow']
     A = Acc(32); xb, xf = EBK, EF; bt = 0.012; s = -1
     A.box(M['liner'], xb - bt, xb, YE + 0.001, EY0 - 0.001, 0.0, ZB, grain='z', bevel=0)              # own back (screw-removable in front of the pocket), liner face
-    for i, (ya, yb) in enumerate(E_PANELS):
+    for i, (ya, yb) in enumerate(E_PANELS):                                                        # rev 5: teak stile + ash liner divisions
         z0 = 0.0 if i in (0, len(E_PANELS) - 1) else 0.10
-        A.box(teak, xf, xb - bt, yb, ya, z0, ZB, grain='z', bevel=0.0025)
+        _panel(A, M, xb - bt, xf, yb, ya, z0, ZB, s, outer=(1 if i == 0 else (-1 if i == len(E_PANELS) - 1 else 0)))
     yi0, yi1 = E_PANELS[0][1], E_PANELS[-1][0]
     A.box(teak, xf + 0.050, xb - bt, yi1, yi0, 0.0, 0.10, grain='y', bevel=0.002)
     A.box(sh, xf + 0.049, xf + 0.051, yi1, yi0, 0.0, 0.004, grain='y', bevel=0)
@@ -1251,7 +1365,7 @@ def joinery_east(M):
     A.box(teak, xf, xi, yb + 0.0005, ya - 0.0005, 0.930, 0.960, grain='y', bevel=0.006, seg=3)        # worktop (flush: passage stays 950)
     for zt in (1.32, 1.71, SH):
         _shelf(A, M, xi, xf, yb, ya, zt, s, strip=f'east A z{zt:.2f}')
-    _stile_strips(A, M, xf, ya, yb, 0.97, 2.05, s, 'east A stile')
+    _stile_strips(A, M, xf, ya, yb, 0.97, 1.95, s, 'east A stile')
     # ---- EB: 5 shoe levels (base 122 + shelves 290 / 460 / 630 / 800, brass shoe rods), shelf 1000, end-on short hang 1980, shelf 2100
     (ya, yb) = E_BAYS[1]
     for zt in (0.29, 0.46, 0.63, 0.80):
@@ -1260,7 +1374,7 @@ def joinery_east(M):
         A.cyl(brass, 0.005, -(ya - yb) / 2 + 0.0005, (ya - yb) / 2 - 0.0005, M=_T(xf + 0.016, (ya + yb) / 2, zt + 0.030) @ _Rx(math.pi / 2), seg=12)
     _shelf(A, M, xi, xf, yb, ya, 1.00, s, strip='east B z1.00')
     _shelf(A, M, xi, xf, yb, ya, SH, s, strip='east B z2.10')
-    _stile_strips(A, M, xf, ya, yb, 0.15, 2.05, s, 'east B stile')
+    _stile_strips(A, M, xf, ya, yb, 0.15, 1.95, s, 'east B stile')
     yc = (ya + yb) / 2                                                                                 # end-on rail (front-to-back) on two drops
     for xd in (xf + 0.058, xi - 0.025):
         A.box(brass, xd - 0.006, xd + 0.006, yc - 0.006, yc + 0.006, 1.975, SH - 0.022, grain='z', bevel=0.002)
@@ -1311,37 +1425,155 @@ def _hanger_parts(W, seated=True, bar=False, arms=True):
     bm.faces.new(rings[0][::-1]); bm.faces.new(rings[-1]); out.append((bm, 'brass'))
     return out
 
+def _sweep_bm(bm, path, radii, flat=0.5, seg=12, cap=True):
+    """tube along a polyline path (list of Vector), elliptical section (radius r, depth r*flat along local y), returns nothing (adds to bm)"""
+    rings = []
+    for i, p_ in enumerate(path):
+        t_ = (path[min(i + 1, len(path) - 1)] - path[max(i - 1, 0)]).normalized()
+        a_ = Vector((0, 1, 0)).cross(t_); a_ = a_.normalized() if a_.length > 1e-6 else Vector((1, 0, 0))
+        r = radii[i]; ring = []
+        for k in range(seg):
+            th = 2 * math.pi * k / seg
+            ring.append(bm.verts.new(p_ + a_ * (r * math.cos(th)) + Vector((0, 1, 0)) * (r * flat * math.sin(th))))
+        rings.append(ring)
+    for r0, r1 in zip(rings, rings[1:]):
+        for k in range(seg): bm.faces.new((r0[k], r0[(k + 1) % seg], r1[(k + 1) % seg], r1[k]))
+    if cap: bm.faces.new(rings[0][::-1])
+
+def _shirt_bm(kind, W, L, T, rs):
+    """rev 4 procedural hung garment (local frame: shoulders along x, front faces +y, hangs down from the shoulder line z = 0):
+    body tube with a real shoulder slope (55 mm drop to the sleeve head), chest / waist shaping and a shirt-tail hem, soft vertical front
+    creases growing towards the hem, two sleeves hanging at the sides (long: cuffs at ~0.58, short: 0.20), a collar (shirt: stand + two
+    pointed leaves; kurta: mandarin band; blouse / tunic: bound round neck) and a front placket with buttons.
+    Returns (cloth bmesh, button bmesh)."""
+    bm = bmesh.new(); bt = bmesh.new()
+    a0 = W / 2; nu, nv = 28, 30; ph = rs.rand(4) * 6.28; drop = rs.uniform(0.060, 0.075)
+    tail = 0.035 if kind == 'shirt' else 0.0; flare = {'shirt': 0.97, 'kurta': 1.06, 'blouse': 0.95, 'tunic': 1.02}[kind]
+    def hw(zz):                                  # half width down the body
+        t = -zz / L
+        if t < 0.30: return a0 * (1.0 - 0.12 * min(1.0, t / 0.12))
+        if t < 0.60: return a0 * (0.88 - 0.04 * (t - 0.30) / 0.30)
+        return a0 * (0.84 + (flare - 0.06 - 0.84) * (t - 0.60) / 0.40)
+    def hd(x, zz):                               # half depth: thin at the shoulder seam, fuller over the hanger, flat below
+        f = min(1.0, -zz / 0.07); full = T / 2 + (0.022 - T / 2 if T / 2 < 0.022 else 0.0) * math.exp(-(x / 0.10) ** 2) * max(0.0, 1 + zz / 0.30)
+        return 0.006 + (full - 0.006) * (f ** 0.6)
+    V = {}
+    for j in range(nv):
+        v = (j / (nv - 1)) ** 1.15; zz = -0.002 - (L - 0.002) * v
+        for i in range(nu):
+            t = 2 * math.pi * i / nu; c, s_ = math.cos(t), math.sin(t)
+            a = hw(zz); x = a * math.copysign(abs(c) ** 0.30, c)
+            b = hd(x, zz); y = b * math.copysign(abs(s_) ** 0.6, s_)
+            z = zz - drop * (abs(x) / a0) ** 1.3 * max(0.0, 1 - (-zz) / 0.22)               # shoulder slope at the top only
+            hang = -zz / L
+            if abs(s_) > 0.3:                                                                  # soft vertical front / back creases
+                y += math.copysign(1, s_) * (0.0015 + 0.0045 * hang) * math.sin(x * 2 * math.pi / 0.085 + ph[0 if s_ > 0 else 1]) * min(1.0, abs(x) / 0.03)
+            if j == nv - 1 and tail: z -= tail * (1 - (x / a0) ** 2)                            # shirt tail
+            V[i, j] = bm.verts.new((x, y, z))
+    for j in range(nv - 1):
+        for i in range(nu): bm.faces.new((V[i, j], V[(i + 1) % nu, j], V[(i + 1) % nu, j + 1], V[i, j + 1]))
+    bm.faces.new([V[i, 0] for i in range(nu)][::-1])
+    # sleeves hanging at the sides
+    sl = {'shirt': 0.60, 'kurta': 0.58, 'blouse': 0.20, 'tunic': 0.42}[kind] * (L / 0.78 if kind == 'shirt' else 1.0)
+    sl = min(sl, L * 0.92); r0 = 0.048 * W / 0.44
+    for sx in (-1, 1):
+        ns = 9; path = []; rad = []
+        for k in range(ns):
+            t = k / (ns - 1)
+            px = sx * (a0 - 0.046 + 0.010 * t)                                                 # inside the shoulder width (fits the 568 bay)
+            path.append(Vector((px, 0.010 * t + 0.004 * math.sin(ph[2] + t * 3), -drop - 0.030 - sl * t)))
+            rad.append(r0 * (1 - 0.30 * t) if not (kind in ('shirt',) and t > 0.88) else r0 * 0.76)   # cuff band
+        _sweep_bm(bm, path, rad, flat=0.42, seg=12)
+    yf = lambda zz: hd(0.0, zz) + 0.0010
+    if kind == 'shirt':                                                                        # collar stand + two pointed leaves
+        rg = []
+        for zc_, sc_ in ((-0.018, 1.0), (0.020, 0.93)):
+            rg.append([bm.verts.new((0.070 * sc_ * math.cos(2 * math.pi * k / 20), 0.040 * sc_ * math.sin(2 * math.pi * k / 20) - 0.004, zc_ + 0.006 * math.sin(2 * math.pi * k / 20)))
+                       for k in range(20)])
+        for k in range(20): bm.faces.new((rg[0][k], rg[0][(k + 1) % 20], rg[1][(k + 1) % 20], rg[1][k]))
+        for sx in (-1, 1):                                                                     # collar leaves folded down over the stand front
+            q = [bm.verts.new(p) for p in ((sx * 0.006, 0.046, 0.016), (sx * 0.062, 0.030, 0.014), (sx * 0.072, 0.046, -0.030), (sx * 0.030, 0.050, -0.062))]
+            bm.faces.new(q if sx > 0 else q[::-1])
+        pz0 = -0.035; pz1 = -L * 0.98
+    elif kind == 'kurta':                                                                      # mandarin band
+        rg = [[bm.verts.new((0.066 * math.cos(2 * math.pi * k / 20), 0.038 * math.sin(2 * math.pi * k / 20) - 0.003, zc_)) for k in range(20)] for zc_ in (-0.016, 0.016)]
+        for k in range(20): bm.faces.new((rg[0][k], rg[0][(k + 1) % 20], rg[1][(k + 1) % 20], rg[1][k]))
+        pz0 = -0.030; pz1 = -0.32
+    else:                                                                                      # bound round neck
+        rg = [[bm.verts.new((0.075 * math.cos(2 * math.pi * k / 20), 0.030 * math.sin(2 * math.pi * k / 20), zc_)) for k in range(20)] for zc_ in (-0.004, 0.004)]
+        for k in range(20): bm.faces.new((rg[0][k], rg[0][(k + 1) % 20], rg[1][(k + 1) % 20], rg[1][k]))
+        pz0 = -0.025; pz1 = -0.20 if kind == 'tunic' else -0.0
+    if pz1 < pz0 - 0.05:                                                                       # placket strip + buttons
+        n_ = 12; zs_ = [pz0 + (pz1 - pz0) * k / (n_ - 1) for k in range(n_)]
+        left = [bm.verts.new((-0.016, yf(z_) + 0.0015, z_)) for z_ in zs_]; right = [bm.verts.new((0.016, yf(z_) + 0.0015, z_)) for z_ in zs_]
+        for k in range(n_ - 1): bm.faces.new((left[k], right[k], right[k + 1], left[k + 1]))
+        nb = max(2, int((pz0 - pz1) / 0.090))
+        for k in range(nb + 1):
+            z_ = pz0 - 0.03 - (pz0 - pz1 - 0.06) * k / max(1, nb)
+            tb = bmesh.new(); bmesh.ops.create_cone(tb, cap_ends=True, cap_tris=False, segments=10, radius1=0.0055, radius2=0.0055, depth=0.002)
+            bmesh.ops.rotate(tb, verts=tb.verts, cent=(0, 0, 0), matrix=Matrix.Rotation(math.pi / 2, 3, 'X'))
+            bmesh.ops.translate(tb, vec=(0, yf(z_) + 0.0035, z_), verts=tb.verts)
+            me_ = bpy.data.meshes.new('_tmpbtn'); tb.to_mesh(me_); tb.free(); bt.from_mesh(me_); bpy.data.meshes.remove(me_)
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces[:])
+    return bm, bt
+
+def _folded_piece_bm(w, d, th, rs):
+    """rev 4 folded garment: crisp 90-degree corners (3 mm radius) at the back and sides, the FOLD (a half-round of the piece's
+    thickness) on the -x face towards the passage, a flat top with 1-2 mm of hand-unevenness, a slight skew along y"""
+    bm = bmesh.new(); prof = []; rr = 0.003; h = th / 2
+    for k in range(9):                                       # fold: half-round on -x, slightly flattened
+        a = math.pi / 2 + math.pi * k / 8; prof.append((-w / 2 + h * 0.85 + h * 0.85 * math.cos(a), h * math.sin(a)))
+    for cx, cz, a0_ in ((w / 2 - rr, -h + rr, -math.pi / 2), (w / 2 - rr, h - rr, 0.0)):
+        for k in range(4): a = a0_ + (math.pi / 2) * k / 3; prof.append((cx + rr * math.cos(a), cz + rr * math.sin(a)))
+    ny = 7; rings = []; sk = rs.uniform(-0.006, 0.006); bulge = rs.uniform(0.0008, 0.002)
+    for j in range(ny):
+        yy = -d / 2 + d * j / (ny - 1); t = yy / (d / 2)
+        dx = sk * t + rs.normal(0, 0.0012)
+        ring = []
+        for (px, pz) in prof:
+            top = pz > 0.3 * h; cz = pz + (bulge * (1 - t * t) * (1 - (2 * px / w) ** 2) if top else 0.0)
+            ring.append(bm.verts.new((px + dx, yy, cz)))
+        rings.append(ring)
+    n = len(prof)
+    for r0, r1 in zip(rings, rings[1:]):
+        for k in range(n): bm.faces.new((r0[k], r0[(k + 1) % n], r1[(k + 1) % n], r1[k]))
+    bm.faces.new(rings[0][::-1]); bm.faces.new(rings[-1]); bmesh.ops.recalc_face_normals(bm, faces=bm.faces[:])
+    return bm
+
 def _saree_bm(W, L, rs):
-    """saree folded over a saree-hanger bar (local bar at z = 0): two drapes of unequal length with soft pleat waves"""
-    bm = bmesh.new(); nu, nv = 18, 26; r = 0.018
-    ph = rs.rand(4) * 6.28; amp = rs.uniform(0.016, 0.024)
+    """rev 4 saree / dupatta folded over a saree-hanger bar (bar at z = 0, r 7): two thin silk drapes (~5 mm apart over the bar, the
+    fold of silk hugging it) of unequal length, soft VERTICAL folds (~75 mm pitch, amplitude growing to the hem), a slight splay; the
+    border flags mark a 45 mm zari band at both hems and the two selvedge columns"""
+    bm = bmesh.new(); nu, nv = 26, 64; r = 0.0105
+    ph = rs.rand(4) * 6.28; amp = rs.uniform(0.006, 0.009); a, b = 0.45, 0.55; LB = 0.86 * L
     def prof(s):
-        a = 0.42; b = 0.58
-        if s < a: t = s / a; return (r + 0.006 + 0.022 * (1 - t) ** 1.5, -L * (1 - t))
-        if s > b: t = (s - b) / (1 - b); return (-(r + 0.006 + 0.018 * t ** 1.5), -L * 0.86 * t)
-        t = (s - a) / (b - a) * math.pi; return (r * math.cos(t) + 0.004 * math.cos(t), r * math.sin(t) + 0.002)
+        if s < a: t = s / a; return (r + 0.010 * (1 - t) ** 2.0 + 0.0, -L * (1 - t))
+        if s > b: t = (s - b) / (1 - b); return (-(r + 0.010 * t ** 2.0), -LB * t)
+        t = (s - a) / (b - a) * math.pi; return (r * math.cos(t), r * math.sin(t) + 0.0015)
     V = {}
     for i in range(nu):
         u = -1 + 2 * i / (nu - 1); x = u * W / 2
         for j in range(nv):
-            s_ = j / (nv - 1); y, z = prof(s_); hang = abs(z) / L
-            y += math.copysign(1, y if abs(y) > 1e-6 else 1) * amp * hang * (math.sin(u * 9 + ph[0]) + 0.5 * math.sin(u * 19 + ph[1]))
-            xx = x * (1 - 0.06 * hang) + 0.01 * hang * math.sin(ph[2] + u * 3)
+            s_ = j / (nv - 1); y, z = prof(s_); hang = min(1.0, abs(z) / L)
+            fold = amp * (0.25 + hang) * (math.sin(x * 2 * math.pi / 0.075 + ph[0]) + 0.35 * math.sin(x * 2 * math.pi / 0.031 + ph[1]))
+            y += math.copysign(1, y if abs(y) > 1e-6 else 1) * (0.008 * hang) + fold * min(1.0, hang * 4)
+            xx = x * (1 - 0.05 * hang) + 0.006 * hang * math.sin(ph[2] + u * 3)
             V[i, j] = bm.verts.new((xx, y, z))
+    sA = a * 0.045 / L; sB = 1 - (1 - b) * 0.045 / LB
     border = []
     for i in range(nu - 1):
         for j in range(nv - 1):
             bm.faces.new((V[i, j], V[i + 1, j], V[i + 1, j + 1], V[i, j + 1]))
-            s_ = (j + 0.5) / (nv - 1); border.append(s_ < 0.06 or s_ > 0.955 or i in (0, nu - 2))
+            s_ = (j + 0.5) / (nv - 1); border.append(s_ < sA or s_ > sB or i in (0, nu - 2))
     return bm, border
 
 def garments(M, rs):
-    """rev 3: three silhouettes per rail, hem lengths varied +-80 mm, shoulder widths 400-460, fabric shader (sheen 0.3, weave normal 0.15,
-    cotton 0.55 / silk 0.35), hangers seated (6 mm flat teak hangers inside the shoulders, brass hooks bearing on the rail), sarees folded
-    over saree-hanger bars; colours from the hero set"""
+    """rev 4: procedurally built garments - shirts with collar, placket + buttons, sloped shoulders, sleeves hanging at the sides and soft
+    front creases; kurtas with a mandarin band; blouses / tunics with bound necks; sarees / dupattas as thin silk folded over the saree bar
+    with a gold zari band and soft vertical folds. FEWER pieces per rail (so each one reads); fabric shader sheen 0.3 + weave normal."""
     import v5_master as VM
-    out = []; xr = (JB + JF) / 2 + 0.01
-    mats = [M['teak'], M['brass'], M['zari'], M['muslin']]; idx = {}
+    xr = (JB + JF) / 2 + 0.01
+    mats = [M['teak'], M['brass'], M['zari'], M['muslin'], mat_fabric('#e9e1cf', 'button')]; idx = {}
     def mi(hexc, kind='cotton'):
         k = (hexc, kind)
         if k not in idx: idx[k] = len(mats); mats.append(mat_fabric(hexc, kind))
@@ -1350,53 +1582,55 @@ def garments(M, rs):
     def put(bm_parts, Mx):
         for bm_, role in bm_parts: mb.add_bm(bm_, {'teak': 0, 'brass': 1}[role], Mx)
     def garment(kind, hexc, fab, x, y, zr, W, L, T, endon=False):
-        vk = {'blouse': 'shirt', 'tunic': 'dress', 'skirt': 'dress'}.get(kind, kind)
         yaw = rs.normal(0, 0.035)
         Mx = (_T(y, x, zr - 0.045) @ _Rz(math.pi / 2 + yaw)) if endon else (_T(x, y, zr - 0.045) @ _Rz(yaw))
-        mb.add_bm(VM._garment_bm(vk, W, L, T, rs.randint(1 << 30)), mi(hexc, fab), Mx)
+        if kind == 'skirt':
+            mb.add_bm(VM._garment_bm('dress', W, L, T, rs.randint(1 << 30)), mi(hexc, fab), Mx)
+        else:
+            cb, bb = _shirt_bm(kind, W, L, T, rs); mb.add_bm(cb, mi(hexc, fab), Mx); mb.add_bm(bb, 4, Mx)
         put(_hanger_parts(W, arms=(kind != 'skirt'), bar=(kind == 'skirt')), Mx)
-    # ---- WA: 2 muslin lehenga covers, 2 long kurtas, 4 sarees folded over saree hangers
-    (ya, yb) = W_BAYS[0]; y = ya - 0.07
-    for k in range(2):
-        W = rs.uniform(0.50, 0.54); Mx = _T(xr, y, 1.98 - 0.045) @ _Rz(rs.normal(0, 0.03))
-        mb.add_bm(VM._garment_bm('kurta', W, rs.uniform(1.18, 1.30), rs.uniform(0.07, 0.085), rs.randint(1 << 20)), 3, Mx)
-        put(_hanger_parts(0.44), Mx); y -= 0.095
-    for hx, fab, L in ((INDIGO, 'cotton', rs.uniform(1.00, 1.10)), (OLIVE, 'silk', rs.uniform(0.96, 1.15))):
-        garment('kurta', hx, fab, xr, y, 1.98, rs.uniform(0.42, 0.46), L, rs.uniform(0.030, 0.040)); y -= 0.080
-    y -= 0.01
-    for hx in (MADDER, IVORY, INDIGO2, OLIVE2):
-        W = 0.40; L = rs.uniform(0.50, 0.62)
+    def saree(hx, y, zr, W, L):
         bm, border = _saree_bm(W, L, rs); bmb = bm.copy()
         bmesh.ops.delete(bm, geom=[f for f, b in zip(bm.faces, border) if b], context='FACES')
         bmesh.ops.delete(bmb, geom=[f for f, b in zip(bmb.faces, border) if not b], context='FACES')
-        Mx = _T(xr, y, 1.98 - 0.045) @ _Rz(rs.normal(0, 0.03))
+        Mx = _T(xr, y, zr - 0.045) @ _Rz(rs.normal(0, 0.03))
         mb.add_bm(bm, mi(hx, 'silk'), Mx @ _T(0, 0, -0.005)); mb.add_bm(bmb, 2, Mx @ _T(0, 0, -0.005))
         put(_hanger_parts(W, arms=False, bar=True), Mx)
-        y -= rs.uniform(0.060, 0.068)
+    # ---- WA: 1 muslin lehenga cover, 2 long kurtas, 3 sarees folded over saree hangers
+    (ya, yb) = W_BAYS[0]; y = ya - 0.075
+    W = rs.uniform(0.50, 0.54); Mx = _T(xr, y, 1.98 - 0.045) @ _Rz(rs.normal(0, 0.03))
+    mb.add_bm(VM._garment_bm('kurta', W, rs.uniform(1.18, 1.30), rs.uniform(0.07, 0.085), rs.randint(1 << 20)), 3, Mx)
+    put(_hanger_parts(0.44), Mx); y -= 0.125
+    for hx, fab, L in ((INDIGO, 'cotton', rs.uniform(1.00, 1.08)), (IVORY, 'silk', rs.uniform(0.96, 1.10))):
+        garment('kurta', hx, fab, xr, y, 1.98, rs.uniform(0.42, 0.46), L, rs.uniform(0.030, 0.036)); y -= 0.115
+    y -= 0.02
+    for hx in (MADDER, OLIVE2, INDIGO2):
+        saree(hx, y, 1.98, 0.40, rs.uniform(0.52, 0.62)); y -= rs.uniform(0.085, 0.095)
         if y < yb + 0.05: break
-    # ---- WB upper: shirts, blouses, short tunics (3 silhouettes)
-    (ya, yb) = W_BAYS[1]; y = ya - 0.055
-    top = [('shirt', IVORY, 'cotton'), ('shirt', INDIGO, 'cotton'), ('blouse', MADDER, 'silk'), ('tunic', OLIVE, 'cotton'),
-           ('shirt', ECRU, 'cotton'), ('blouse', IVORY, 'silk'), ('tunic', INDIGO2, 'cotton'), ('shirt', OAT, 'cotton')]
-    Lr = {'shirt': (0.68, 0.84), 'blouse': (0.50, 0.60), 'tunic': (0.72, 0.82), 'skirt': (0.58, 0.70)}
+    # ---- WB upper (rev 5): 8 pieces at ~75-90 c-c (shirts, two silk blouses, two tunics): a lived-in rail, hems varied
+    (ya, yb) = W_BAYS[1]; y = ya - 0.070
+    top = [('shirt', IVORY, 'cotton'), ('shirt', INDIGO, 'cotton'), ('blouse', MADDER, 'silk'), ('tunic', OLIVE, 'cotton'), ('shirt', ECRU, 'cotton'),
+           ('shirt', OAT, 'cotton'), ('blouse', IVORY, 'silk'), ('tunic', INDIGO2, 'cotton')]
+    Lr = {'shirt': (0.72, 0.80), 'blouse': (0.50, 0.56), 'tunic': (0.72, 0.80), 'skirt': (0.58, 0.66)}
     for kind, hx, fab in top:
-        W = rs.uniform(0.40, 0.46) if kind != 'blouse' else rs.uniform(0.38, 0.42); T_ = rs.uniform(0.028, 0.042)
-        garment(kind, hx, fab, xr, y, 1.98, W, rs.uniform(*Lr[kind]), T_); y -= T_ + rs.uniform(0.050, 0.062)
-    # ---- WB lower: folded trousers over bar hangers, two skirts on bar hangers, one shirt (3 silhouettes)
-    y = ya - 0.085
-    low = [('trousers', ECRU), ('trousers', INDIGO), ('skirt', OLIVE2), ('trousers', IVORY), ('shirt', OAT), ('trousers', OLIVE), ('skirt', MADDER), ('trousers', INDIGO2)]
+        W = rs.uniform(0.42, 0.46) if kind != 'blouse' else rs.uniform(0.38, 0.41); T_ = rs.uniform(0.026, 0.032)
+        garment(kind, hx, fab, xr, y, 1.98, W, rs.uniform(*Lr[kind]), T_); y -= rs.uniform(0.075, 0.090)
+        if y < yb + 0.06: break
+    # ---- WB lower: 5 pieces (folded trousers over bar hangers, one skirt, one shirt)
+    y = ya - 0.09
+    low = [('trousers', ECRU), ('trousers', INDIGO), ('skirt', OLIVE2), ('shirt', OAT), ('trousers', OLIVE)]
     for kind, hx in low:
         if kind == 'trousers':
-            bmT, _b = _saree_bm(0.36, rs.uniform(0.30, 0.38), rs)
+            bmT, _b = _saree_bm(0.36, rs.uniform(0.30, 0.36), rs)
             Mx = _T(xr, y, 1.03 - 0.045) @ _Rz(rs.normal(0, 0.03))
-            mb.add_bm(bmT, mi(hx, 'cotton'), Mx @ _T(0, 0, -0.005)); put(_hanger_parts(0.42, arms=False, bar=True), Mx); y -= 0.080
+            mb.add_bm(bmT, mi(hx, 'cotton'), Mx @ _T(0, 0, -0.005)); put(_hanger_parts(0.42, arms=False, bar=True), Mx); y -= 0.125
         else:
-            W = rs.uniform(0.36, 0.40) if kind == 'skirt' else rs.uniform(0.40, 0.44); T_ = rs.uniform(0.026, 0.036)
-            garment(kind, hx, 'cotton', xr, y, 1.03, W, rs.uniform(*Lr[kind]), T_); y -= T_ + 0.055
-    # ---- EB: end-on short hang (4 blouses at 60 mm, facing the passage)
-    (ea, eb) = E_BAYS[1]; yc = (ea + eb) / 2; xx = EF + 0.05
-    for hx, fab in ((IVORY, 'silk'), (MADDER, 'cotton'), (INDIGO, 'silk'), (OLIVE, 'cotton')):
-        garment('blouse', hx, fab, yc, xx, 1.98, rs.uniform(0.34, 0.37), rs.uniform(0.50, 0.58), rs.uniform(0.020, 0.026), endon=True); xx += 0.060
+            W = rs.uniform(0.36, 0.40) if kind == 'skirt' else rs.uniform(0.42, 0.45); T_ = rs.uniform(0.026, 0.032)
+            garment(kind, hx, 'cotton', xr, y, 1.03, W, rs.uniform(0.62, 0.68) if kind == 'shirt' else rs.uniform(*Lr[kind]), T_); y -= 0.140
+    # ---- EB: end-on short hang (3 blouses at 90 mm, facing the passage)
+    (ea, eb) = E_BAYS[1]; yc = (ea + eb) / 2; xx = EF + 0.095   # rev 5: first hook 37 clear of the front rail drop (was ON it)
+    for hx, fab in ((IVORY, 'silk'), (MADDER, 'cotton'), (INDIGO, 'silk')):
+        garment('blouse', hx, fab, yc, xx, 1.98, rs.uniform(0.34, 0.37), rs.uniform(0.50, 0.56), rs.uniform(0.020, 0.024), endon=True); xx += 0.085
     o = mb.build(PFX + f'{WIN} – garments (WA, WB, EB)', mats, angle=50); _own(o)
     sm = o.modifiers.new('soften', 'SUBSURF'); sm.levels = 1; sm.render_levels = 1
     return [o]
@@ -1434,24 +1668,47 @@ def _shoe_bm(kind, L, Wd, side, rs):
             parts.append((bm, 'upper'))
         return parts
     if kind in ('jutti', 'loafer'):
-        xcut = -L * (0.05 if kind == 'jutti' else 0.20); hgt = 0.045 if kind == 'jutti' else 0.058
-        bm = bmesh.new(); rings = []
-        for k, (zf, sf) in enumerate(((0.0, 1.0), (0.35, 0.98), (0.7, 0.86), (1.0, 0.55))):
-            ring = []
-            for x, y in pts:
-                xx = max(x, xcut); yy = y * sf * (1.0 if x >= xcut else max(0.25, 1 - (xcut - x) / (0.12 * L)))
-                ring.append(bm.verts.new((xx * (0.98 + 0.02 * sf), yy, st + hgt * zf * (0.55 + 0.45 * max(0.0, min(1.0, (xx - xcut) / (0.35 * L)))))))
-            rings.append(ring)
-        for r0, r1 in zip(rings, rings[1:]):
-            for i in range(n): bm.faces.new((r0[i], r0[(i + 1) % n], r1[(i + 1) % n], r1[i]))
-        try: bm.faces.new(rings[-1])
-        except ValueError: pass
-        bmesh.ops.remove_doubles(bm, verts=bm.verts, dist=1e-5); bmesh.ops.recalc_face_normals(bm, faces=bm.faces[:])
-        parts.append((bm, 'upper'))
-        if kind == 'jutti':
+        # rev 5: a real slip-on upper: a lofted leather shell over the last (toe box -> instep -> heel counter) with the foot opening cut
+        # out, toe spring 15 mm (the sole curves up under the toe), jutti: low vamp and a pointed, curled toe; loafer: higher vamp + a brass bit
+        jut = kind == 'jutti'; nu, nv = 30, 15
+        def wx(c):
+            c = max(-1.0, min(1.0, c)); sn = math.sqrt(max(0.0, 1 - c * c))
+            return Wd / 2 * sn * (0.70 + 0.30 * max(0.0, c) ** 0.7 - 0.10 * max(0.0, -c))
+        def Hx(c):
+            if jut: knots = ((-1.0, 0.030), (-0.75, 0.036), (-0.2, 0.044), (0.45, 0.032), (0.85, 0.016), (1.0, 0.004))
+            else: knots = ((-1.0, 0.046), (-0.80, 0.052), (-0.15, 0.066), (0.40, 0.046), (0.80, 0.030), (1.0, 0.010))
+            for (c0, h0), (c1, h1) in zip(knots, knots[1:]):
+                if c <= c1: t = (c - c0) / (c1 - c0); t = t * t * (3 - 2 * t); return h0 + (h1 - h0) * t
+            return knots[-1][1]
+        co, ac, vo = (-0.40, 0.60, 0.80) if jut else (-0.46, 0.44, 0.70)          # foot opening (ellipse in c / v)
+        bm = bmesh.new(); G = {}
+        for i in range(nu + 1):
+            c = -1 + 2 * i / nu; x = L / 2 * c; w_ = wx(c); h_ = Hx(c)
+            for j in range(nv + 1):
+                v = -1 + 2 * j / nv; z = st + h_ * max(0.0, 1 - v * v) ** 0.42
+                G[i, j] = bm.verts.new((x, v * w_ * (1.0 - 0.06 * max(0.0, 1 - v * v)), z))
+        for i in range(nu):
+            for j in range(nv):
+                cc = -1 + 2 * (i + 0.5) / nu; vv = -1 + 2 * (j + 0.5) / nv
+                if ((cc - co) / ac) ** 2 + (vv / vo) ** 2 < 1.0: continue                 # the opening
+                try: bm.faces.new((G[i, j], G[i + 1, j], G[i + 1, j + 1], G[i, j + 1]))
+                except ValueError: pass
+        bmesh.ops.remove_doubles(bm, verts=bm.verts, dist=1e-6)
+        lone = [v for v in bm.verts if not v.link_faces]
+        if lone: bmesh.ops.delete(bm, geom=lone, context='VERTS')
+        bmesh.ops.recalc_face_normals(bm, faces=bm.faces[:]); parts.append((bm, 'upper'))
+        if jut:                                                                   # zari-embroidered vamp patch + curled toe point
             bm2 = bmesh.new(); bmesh.ops.create_uvsphere(bm2, u_segments=16, v_segments=8, radius=1.0)
-            bmesh.ops.scale(bm2, vec=(0.05, Wd * 0.33, 0.012), verts=bm2.verts); bmesh.ops.translate(bm2, vec=(L * 0.22, 0, st + hgt * 0.80), verts=bm2.verts)
+            bmesh.ops.scale(bm2, vec=(0.045, Wd * 0.30, 0.006), verts=bm2.verts); bmesh.ops.translate(bm2, vec=(L * 0.18, 0, st + Hx(0.36) - 0.003), verts=bm2.verts)
             parts.append((bm2, 'trim'))
+        else:                                                                     # brass bit across the vamp
+            bm2 = bmesh.new(); bmesh.ops.create_cone(bm2, cap_ends=True, cap_tris=False, segments=10, radius1=0.0028, radius2=0.0028, depth=Wd * 0.62)
+            bmesh.ops.rotate(bm2, verts=bm2.verts, cent=(0, 0, 0), matrix=Matrix.Rotation(math.pi / 2, 3, 'X'))
+            bmesh.ops.translate(bm2, vec=(-L * 0.01 + L / 2 * 0.0, 0, st + Hx(-0.02) + 0.001), verts=bm2.verts); parts.append((bm2, 'trim'))
+        for bm_, role in parts:                                                   # toe spring 15 mm (+ jutti curl 12 mm at the tip)
+            for v in bm_.verts:
+                c = max(-1.0, min(1.0, v.co.x / (L / 2)))
+                v.co.z += 0.015 * max(0.0, (c - 0.45) / 0.55) ** 2 + (0.012 * max(0.0, (c - 0.85) / 0.15) ** 2 if jut else 0.0)
     else:
         for (x0, x1, y0, y1, zt) in ((L * 0.06, L * 0.14, -Wd * 0.40, Wd * 0.40, 0.030), (-L * 0.06, L * 0.02, -Wd * 0.46, Wd * 0.46, 0.036)):
             bm = bmesh.new(); bmesh.ops.create_cube(bm, size=1.0); bmesh.ops.scale(bm, vec=(x1 - x0, y1 - y0, 0.004), verts=bm.verts)
@@ -1465,11 +1722,11 @@ def shoes(M, rs):
     loafers and 2 pairs of 70 mm block heels in tan, oxblood and one indigo pair (no saffron / peach blobs)"""
     A = Acc(71); tan, ox, ind, dk = M['leather'], M['oxblood'], M['indigo_leather'], M['leather_dark']
     ins = M['insole']
-    sets = {'mojari_ox': ('jutti', 0.245, 0.085, {'sole': dk, 'upper': ox, 'insole': ins, 'trim': M['zari']}),
-            'mojari_tan': ('jutti', 0.24, 0.083, {'sole': dk, 'upper': tan, 'insole': ins, 'trim': M['zari']}),
-            'mojari_ind': ('jutti', 0.24, 0.083, {'sole': dk, 'upper': ind, 'insole': ins, 'trim': M['zari']}),
-            'loafer_tan': ('loafer', 0.270, 0.095, {'sole': dk, 'upper': tan, 'insole': ins, 'trim': M['brass']}),
-            'loafer_ox': ('loafer', 0.265, 0.093, {'sole': dk, 'upper': ox, 'insole': ins, 'trim': M['brass']}),
+    sets = {'mojari_ox': ('jutti', 0.260, 0.086, {'sole': dk, 'upper': ox, 'insole': ins, 'trim': M['zari']}),
+            'mojari_tan': ('jutti', 0.255, 0.084, {'sole': dk, 'upper': tan, 'insole': ins, 'trim': M['zari']}),
+            'mojari_ind': ('jutti', 0.255, 0.084, {'sole': dk, 'upper': ind, 'insole': ins, 'trim': M['zari']}),
+            'loafer_tan': ('loafer', 0.265, 0.094, {'sole': dk, 'upper': tan, 'insole': ins, 'trim': M['brass']}),
+            'loafer_ox': ('loafer', 0.260, 0.092, {'sole': dk, 'upper': ox, 'insole': ins, 'trim': M['brass']}),
             'kolhapuri': ('kolhapuri', 0.255, 0.092, {'sole': tan, 'upper': tan, 'insole': dk, 'trim': M['brass']}),
             'heel_ox': ('heel', 0.240, 0.080, {'sole': dk, 'upper': ox, 'insole': ins, 'trim': M['brass']}),
             'heel_tan': ('heel', 0.240, 0.080, {'sole': dk, 'upper': tan, 'insole': ins, 'trim': M['brass']})}
@@ -1500,8 +1757,8 @@ def shelf_styling(M, rs):
     def stack(x, yc, z0, cols):
         zz = z0
         for i, (hx, fb) in enumerate(cols):
-            th = rs.uniform(0.030, 0.042)
-            bm = VM._folded_bm(0.30 + rs.uniform(-0.012, 0.008), 0.28 + rs.uniform(-0.015, 0.01), th, rs.randint(1 << 20))
+            th = rs.uniform(0.025, 0.040)                                               # rev 4: crisp folds, 25-40 per piece, slightly uneven
+            bm = _folded_piece_bm(0.30 + rs.uniform(-0.012, 0.008), 0.28 + rs.uniform(-0.015, 0.01), th, rs)
             A.add_bm(bm, mat_fabric(hx, fb), 'x', _T(x + rs.normal(0, 0.006), yc + rs.normal(0, 0.007), zz + th / 2) @ _Rz(rs.normal(0, 0.025)))
             zz += th
     stack(xc, ea - 0.19, 1.32, [(IVORY, 'cotton'), (OAT, 'cotton'), (OLIVE, 'cotton'), (ECRU, 'cotton')])
@@ -1587,15 +1844,17 @@ def dressing_table(M, rs):
         A.box(M['shadow'], xa + 0.001, xb - 0.001, y1 - 0.013, y1 - 0.012, zd0 - 0.001, zd1 + 0.001, grain='x', bevel=0)
         _ring_pull(A, M, (xa + xb) / 2, y1 - 0.004, (zd0 + zd1) / 2 + 0.006, 1)
     # swing-mirror stand: teak base, two turned posts with brass finials, centred on W2 (posts x -4.107..-3.731)
-    xc, ym = W2C, y0 + 0.075; zb0 = zt + 0.002; zb1 = zb0 + 0.028
-    A.box(teak, xc - 0.215, xc + 0.215, ym - 0.055, ym + 0.055, zb0, zb1, grain='x', bevel=0.006, seg=3)
+    xc, ym = W2C, y0 + 0.112; zb0 = zt + 0.002; zb1 = zb0 + 0.028   # rev 4: base 37 further forward (turned stand clears the wall)
+    # rev 4: the whole swing-mirror stand is turned 8 deg on the table top so the glass reflects the lit west hanging run (not a blank wall)
+    MY = _T(xc, ym, 0) @ _Rz(math.radians(MIRROR_YAW)) @ _T(-xc, -ym, 0)
+    A.box(teak, xc - 0.215, xc + 0.215, ym - 0.055, ym + 0.055, zb0, zb1, grain='x', bevel=0.006, seg=3, M=MY)
     pz = SMIR['z_piv'] - zb1; px = SMIR['posts']; pin = px - (SMIR['half'] + SMIR['fw']) - 0.010 + 0.004   # rev 3: posts 380 apart, pivots at 1.10
     for sx in (-1, 1):
         A.lathe(teak, [(0.016, 0.0), (0.016, 0.012), (0.011, 0.020), (0.013, 0.06), (0.010, 0.10), (0.012, 0.16), (0.009, 0.30), (0.011, 0.34), (0.010, 0.36), (0.008, 0.40), (0.0, 0.40)],
-                M=_T(xc + sx * px, ym, zb1), seg=16)
-        A.lathe(brass, [(0.0, 0.0), (0.008, 0.002), (0.010, 0.010), (0.007, 0.020), (0.0, 0.024)], M=_T(xc + sx * px, ym, zb1 + 0.40), seg=14)
-        A.cyl(brass, 0.006, 0, pin, M=_T(xc + sx * px - sx * 0.010, ym, zb1 + pz) @ _Ry(-sx * math.pi / 2), seg=12)   # pivot pin into the frame
-        A.lathe(brass, [(0.0, 0.0), (0.010, 0.0), (0.012, 0.006), (0.006, 0.012), (0.0, 0.013)], M=_T(xc + sx * px + sx * 0.010, ym, zb1 + pz) @ _Ry(sx * math.pi / 2), seg=14)
+                M=MY @ _T(xc + sx * px, ym, zb1), seg=16)
+        A.lathe(brass, [(0.0, 0.0), (0.008, 0.002), (0.010, 0.010), (0.007, 0.020), (0.0, 0.024)], M=MY @ _T(xc + sx * px, ym, zb1 + 0.40), seg=14)
+        A.cyl(brass, 0.006, 0, pin, M=MY @ _T(xc + sx * px - sx * 0.010, ym, zb1 + pz) @ _Ry(-sx * math.pi / 2), seg=12)   # pivot pin into the frame
+        A.lathe(brass, [(0.0, 0.0), (0.010, 0.0), (0.012, 0.006), (0.006, 0.012), (0.0, 0.013)], M=MY @ _T(xc + sx * px + sx * 0.010, ym, zb1 + pz) @ _Ry(sx * math.pi / 2), seg=14)
     # styling (rev 2): brass tray + 2 amber bottles at the EAST end, olive-glazed lidded pot at the WEST end - clear of the mirror base
     tx, ty = x1 - 0.13, y0 + 0.22
     A.lathe(brass, [(0.0, 0.0), (0.095, 0.0), (0.105, 0.010), (0.108, 0.016), (0.102, 0.016), (0.096, 0.004), (0.0, 0.004)], M=_T(tx, ty, zt + 0.0004), seg=36)
@@ -1608,13 +1867,15 @@ def dressing_table(M, rs):
     out = [A.build(PFX + f'{WIN} – dressing table (teak, brass sabots)', 35)]
     # the swing mirror (own object, 280 x 420 arched, pivots on the pins at z 1.10, tilted back 8 degrees): from the stool it hides ~16 % of
     # W2's glass (it was 324 x 480 at 1.04: 45 %)
-    B = Acc(142); half, fw, zg0, spr = SMIR['half'], SMIR['fw'], SMIR['zg0'], SMIR['spring']
+    B = Acc(142); half, fw, zg0, spr, fil = SMIR['half'], SMIR['fw'], SMIR['zg0'], SMIR['spring'], SMIR['fillet']
     inner = _arch_loop(0.0, half, zg0, spr); outer = _arch_loop(0.0, half + fw, zg0 - fw, spr)
+    glass = _arch_loop(0.0, half - fil, zg0 + fil, spr)                                                   # rev 5: 340 x 520, 8 mm brass fillet
     _ring_profile(B, M['teak'], outer, inner, -0.012, 0.012, axis='y', grain='z')
-    _prism_profile(B, M['mirror'], inner, 0.002, 0.008, axis='y')
+    _ring_profile(B, brass, inner, glass, 0.003, 0.010, axis='y', grain='z')
+    _prism_profile(B, M['mirror_r5'], glass, 0.002, 0.008, axis='y')
     _prism_profile(B, M['teak'], outer, -0.012, -0.007, axis='y')
     o = B.build(PFX + f'{WIN} – dressing table swing mirror', 30)
-    o.matrix_world = _T(xc, ym, SMIR['z_piv']) @ _Rx(math.radians(8.0)); out.append(o)
+    o.matrix_world = MY @ _T(xc, ym, SMIR['z_piv']) @ _Rx(math.radians(4.0)); out.append(o)   # rev 4: stand turned, glass tilted back 4 deg
     # 1 W warm LED hidden in the top of the frame, washing the sitter's face (2700 K)
     Mm = o.matrix_world; p_ = Mm @ Vector((0.0, 0.016, spr + half - 0.004)); d_ = (Mm.to_3x3() @ Vector((0, 0.85, -0.53))).normalized()
     LED_EXTRA.append((PFX + f'{WIN} – swing-mirror top LED (1 W)', tuple(p_), tuple(d_), 0.6, (0.12, 0.008)))
@@ -1626,7 +1887,7 @@ def stool(M):
     single H-stretcher at 120; cushion in a deep-indigo dabu / ajrakh block print with a small madder motif (the walk-in's one print).
     Centred on W2, half tucked under the apron."""
     teak, brass = M['teak'], M['brass']; A = Acc(151)
-    w, d, zs = 0.44, 0.32, 0.46; xc = W2C; yc = STOOL_YC; pad = 0.070; zr = zs - pad   # rev 3: tucked under the table
+    w, d = 0.44, 0.32; xc = W2C; yc = STOOL_YC; pad = STOOL_PAD; zr = STOOL_SEAT - pad - 0.0068   # rev 5: cushion top 0.450 (was 0.467)
     x0, x1, y0, y1 = xc - w / 2, xc + w / 2, yc - d / 2, yc + d / 2
     legs = ((x0 + 0.035, y0 + 0.035), (x1 - 0.035, y0 + 0.035), (x0 + 0.035, y1 - 0.035), (x1 - 0.035, y1 - 0.035))
     for (lx, ly) in legs:
@@ -1671,22 +1932,75 @@ def _w2_reveal():
     out['frame'] = n; LOG['probe']['W2 reveal'] = {k: (round(v, 4) if isinstance(v, float) else v) for k, v in out.items()}
     return out
 
+def mat_blind_linen():
+    """rev 4: ivory linen for the pleated blind: warm off-white #EFE6D4, matte, ~0.3 translucent (daylight glows softly through), fine weave"""
+    m, new = _new_mat(PFX + 'ivory linen blind (0.3 translucent)')
+    if not new: return m
+    nt = m.node_tree; N = nt.nodes.new; L = nt.links.new; p = _P(m); out = next(n for n in nt.nodes if n.type == 'OUTPUT_MATERIAL')
+    p.inputs['Base Color'].default_value = (*_srgb('#efe6d4'), 1); p.inputs['Roughness'].default_value = 0.88
+    p.inputs['Sheen Weight'].default_value = 0.25; p.inputs['Sheen Roughness'].default_value = 0.4
+    tl = N('ShaderNodeBsdfTranslucent'); tl.inputs['Color'].default_value = (*_srgb('#f0d8b0'), 1)   # rev 6: warmer, weaker transmission (read blue-grey)
+    mx = N('ShaderNodeMixShader'); mx.inputs[0].default_value = 0.16; L(p.outputs[0], mx.inputs[1]); L(tl.outputs[0], mx.inputs[2]); L(mx.outputs[0], out.inputs['Surface'])
+    tc = N('ShaderNodeTexCoord'); w1 = N('ShaderNodeTexWave'); w1.wave_type = 'BANDS'; w1.bands_direction = 'X'; w1.inputs['Scale'].default_value = 500.0
+    w1.inputs['Distortion'].default_value = 2.0; L(tc.outputs['Object'], w1.inputs['Vector'])
+    bp = N('ShaderNodeBump'); bp.inputs['Strength'].default_value = 0.12; bp.inputs['Distance'].default_value = 0.001; L(w1.outputs['Fac'], bp.inputs['Height']); L(bp.outputs[0], p.inputs['Normal'])
+    tl.inputs['Normal'] if 'Normal' in tl.inputs else None
+    return m
+
+BLIND = dict(x0=-4.155, x1=-3.685, z0=0.456, z1=2.334, y0=-9.165, y1=-9.150, zmid=1.52)   # rev 6: bottom rail clears the reveal sill skin (0.452); band up to 1.52 so it reads above the mirror
+
 def roman_blind(M):
-    """rev 3: frame-fixed 25 mm pleated ivory-linen blind INSIDE the W2 reveal, TOP-DOWN / BOTTOM-UP: the bottom rail parks on the sill and
-    the middle rail at the table-top height (0.76), so the glass below the table is screened and the face-height daylight above stays open.
-    Antique-brass head rail; nothing projects in front of the cupboards."""
-    rv = _w2_reveal(); A = Acc(101); lin = M['ivory_linen']; x0, x1 = rv['x0'] + 0.006, rv['x1'] - 0.006; ya, yb = YS - 0.0225, YS - 0.0465
-    A.box(M['brass'], x0, x1, yb, ya, OH - 0.022, OH - 0.002, grain='x', bevel=0.002)                 # head rail (antique brass)
-    zs = max(rv['z0'], W2Z[0]) + 0.004; zm = DT['ztop']
-    A.box(M['teak'], x0 + 0.002, x1 - 0.002, yb + 0.003, ya - 0.003, zs, zs + 0.014, grain='x', bevel=0.002)   # bottom rail on the sill
-    A.box(M['teak'], x0 + 0.002, x1 - 0.002, yb + 0.003, ya - 0.003, zm - 0.014, zm, grain='x', bevel=0.002)   # middle rail at 0.76
-    n = max(4, int(round((zm - 0.014 - zs - 0.014) / 0.025))); h = (zm - 0.014 - zs - 0.014) / n
-    for k in range(n):                                                                                 # 25 mm pleats, zig-zag
-        zz = zs + 0.014 + h * k; dy = 0.004 if k % 2 else 0.0
-        A.box(lin, x0 + 0.003, x1 - 0.003, yb + 0.004 + dy, ya - 0.004 - (0.004 - dy), zz, zz + h, grain='x', bevel=0.0012)
-    for xx in (x0 + 0.08, x1 - 0.08):                                                                  # cords from the head rail
-        A.cyl(M['muslin'], 0.0008, zm, OH - 0.022, M=_T(xx, (ya + yb) / 2, 0), seg=6)
-    return [A.build(PFX + f'{WIN} – W2 pleated linen blind (top-down / bottom-up, in the reveal)', 40)]
+    """rev 5: BEAD-FIXED ('perfect-fit' type) top-down / bottom-up pleated ivory-linen blind, sized to W2's glass sight line 470 x 1968
+    (x -4.155..-3.685, z 0.366..2.334) in a 15 mm cassette clipped to the glazing beads at y -9.150..-9.165: nothing beyond the inner sash
+    line, nothing in the 19.5 mm wall reveal, the dressing table can stay 15 off the wall. Bottom rail parks on the bottom bead (z 0.366 =
+    the glass line; the structural sill is 0.30); middle rail at z 1.06 (300 above the 0.76 table top) in the day state: the pleated band
+    screens the glass behind and under the table and reads above it; the glass is clear from 1.06 to the head. 25 mm pleats (a real
+    zig-zag sheet), ivory linen #EFE6D4 ~0.32 translucent. Head cassette ivory powder-coat with antique-brass end caps; middle and bottom
+    rails antique brass. (rev 4 modelled the blind inside the window frame: 972 face overlaps with the sash ring; it could not be built.)"""
+    # rev 5 (test): PROBE the real opening the blind sits in at its back plane (y -9.1645): the glazing-bead lips (x -4.1495 / -3.6885)
+    # and the plastered reveal (the wall opening is z 0.45..2.30 at the reveal: the frame's bottom / top rails are partly buried, so the
+    # glass is seen from the room only above the 0.45 reveal sill); 2 mm fitting clearance all round
+    dg = bpy.context.evaluated_depsgraph_get()
+    def _hit(o, d):
+        o = Vector(o); d = Vector(d)
+        for _ in range(8):                                    # step through our own skins (reveal lime-wash etc.)
+            h, l, n, i, ob, mw = bpy.context.scene.ray_cast(dg, o, d, distance=1.6)
+            if not h: return None
+            if not ob.name.startswith(PFX): return l
+            o = l + d * 0.0002
+        return None
+    yp = BLIND['y0'] + 0.0005
+    lw_ = _hit((W2C, yp, 1.2), (-1, 0, 0)); le_ = _hit((W2C, yp, 1.2), (1, 0, 0))
+    ld_ = _hit((W2C, yp, 1.2), (0, 0, -1)); lu_ = _hit((W2C, yp, 1.2), (0, 0, 1))
+    if lw_ is not None and abs(lw_.x - BLIND['x0']) < 0.04: BLIND['x0'] = round(lw_.x + 0.002, 4)
+    if le_ is not None and abs(le_.x - BLIND['x1']) < 0.04: BLIND['x1'] = round(le_.x - 0.002, 4)
+    if ld_ is not None and abs(ld_.z - BLIND['z0']) < 0.15: BLIND['z0'] = round(ld_.z + 0.003, 4)
+    if lu_ is not None and abs(lu_.z - BLIND['z1']) < 0.15: BLIND['z1'] = round(lu_.z - 0.003, 4)
+    LOG['probe']['W2 blind opening (bead lips / reveal sill / head) -> blind'] = dict(BLIND)
+    B_ = BLIND; A = Acc(101); lin = mat_blind_linen(); br = M['brass']; cas = M['blind_cassette']
+    x0, x1, ya, yb = B_['x0'], B_['x1'], B_['y1'], B_['y0']; yc = (ya + yb) / 2
+    A.box(cas, x0 + 0.006, x1 - 0.006, yb, ya, B_['z1'] - 0.030, B_['z1'], grain='x', bevel=0.002)          # head cassette (ivory)
+    for xe in (x0, x1 - 0.006):                                                                          # antique-brass end caps
+        A.box(br, xe, xe + 0.006, yb, ya, B_['z1'] - 0.030, B_['z1'], grain='z', bevel=0.0012)
+    zs = B_['z0']; zm = B_['zmid']
+    A.box(br, x0 + 0.002, x1 - 0.002, yb + 0.002, ya - 0.002, zs, zs + 0.014, grain='x', bevel=0.002)    # bottom rail on the bead
+    A.box(br, x0 + 0.002, x1 - 0.002, yb + 0.002, ya - 0.002, zm - 0.016, zm, grain='x', bevel=0.002)    # middle rail at 1.06
+    za, zb_ = zs + 0.014, zm - 0.016; n = max(4, int(round((zb_ - za) / 0.025))); h = (zb_ - za) / n
+    nx = 24; vs = []; fs = []
+    for k in range(n + 1):
+        zz = za + h * k; yy = yc + (0.0045 if k % 2 else -0.0045)
+        for i in range(nx + 1):
+            xx = x0 + 0.004 + (x1 - x0 - 0.008) * i / nx
+            vs.append((xx, yy + 0.0006 * math.sin(i * 1.7 + k * 0.9), zz))
+    for k in range(n):
+        for i in range(nx):
+            a_ = k * (nx + 1) + i; fs.append((a_, a_ + 1, a_ + nx + 2, a_ + nx + 1))
+    A.mesh(lin, vs, fs, grain='x')
+    for xx in (x0 + 0.06, x1 - 0.06):                                                                    # lift cords: head -> middle -> bottom rail
+        A.cyl(M['muslin'], 0.0006, zs + 0.014, B_['z1'] - 0.030, M=_T(xx, yc + 0.0055, 0), seg=6)
+    o = A.build(PFX + f'{WIN} – W2 pleated linen blind (bead-fixed TDBU, glass sight line)', 0)
+    o['spec'] = f'bead-fixed TDBU pleated linen {1000 * (x1 - x0):.0f} x {1000 * (B_["z1"] - B_["z0"]):.0f}, 15 cassette y -9.150..-9.165; bottom rail z {B_["z0"]:.3f}, middle rail z {zm:.2f}'
+    return [o]
 
 def reveal_skins(M):
     """rev 3: W2's internal reveal (jambs, head, sill between the wall face and the frame) painted in the ivory lime-wash, so the black frame
@@ -1748,37 +2062,61 @@ def _spot(A, M, x, y, zb, tilt_y, mat, tilt_x=0.0):
         A.box(M['louvre'], -0.0283, 0.0283, -0.0007, 0.0007, -0.132, -0.120, grain='x', M=Mc @ _Rz(k * math.pi / 4), bevel=0)
     return Mc @ Vector((0, 0, -0.140))
 
+def _downlight(A, M, x, y, zc):
+    """rev 5: flush recessed adjustable mini downlight: 50 mm antique-brass trim ring (3 thick, 6 mm face), a dark honeycomb baffle disc
+    recessed behind it and a small warm lens: nothing projects below the surface it is set in (z = zc)"""
+    A.cyl(M['brass'], 0.025, zc - 0.003, zc, M=_T(x, y, 0), seg=40, bevel=0.0012)                       # trim ring (outer face)
+    A.cyl(M['louvre'], 0.019, zc - 0.0035, zc - 0.0030, M=_T(x, y, 0), seg=32)                          # baffle mouth (dark)
+    A.cyl(M['lens'], 0.008, zc - 0.0038, zc - 0.0034, M=_T(x, y, 0), seg=20)                            # lens glint
+
 def ceiling_lights(M, lights):
     """'lights on top' (rev 3): a 90 x 40 teak batten (bedroom-beam timber, 6 mm arris) on the passage axis, block-face skim -> south wall;
     S1 straight down on the landing, S2-S5 aimed 25 deg alternately W / E across the passage onto the run fronts (36 deg optics, beam centres
     ~z 1.7, the cones reach the base); S6 (fill) on a short spur over the alcove mid-line, tilted 8 deg south; S7 / S8 face lights on the
     ceiling over the table front, aimed 12 deg onto the sitter's face. C1: a faint 2700 K glow from a 20 mm rebate on each batten side,
     thrown outwards 300-400 mm across the ceiling (0.5 W each)."""
-    A = Acc(131); w, d = BATTEN; mat = M['spot_brass']
-    y0, y1 = YS, BLKY - SKIM; zb = H - d
-    A.box(M['beam'], XAX - w / 2, XAX + w / 2, y0, y1, zb, H, grain='y', bevel=0.006, seg=2)
-    for sx in (-1, 1):                                                                                 # 20 mm rebates (C1 channel)
-        A.box(M['shadow'], XAX + sx * (w / 2 - 0.006), XAX + sx * (w / 2 + 0.0005), y0 + 0.02, y1 - 0.02, H - 0.022, H - 0.004, grain='y', bevel=0)
+    A = Acc(131); w, d = BATTEN; mat = M['brass']   # rev 4: spot bodies + canopies on the SHARED 'Antique brass'
+    # rev 5: ONE continuous batten from 50 off the landing's north wall (block skim) to 50 off the W2 wall, 45-degree chamfered ends;
+    # a 20 x 20 rebate on each top edge (C1 channel) with a 3 mm opal cover laid in it, 15 below the ceiling line
+    y0, y1 = YS + 0.050, BLKY - SKIM - 0.050; zb = H - d; rb = 0.020
+    def _bat(xa, xb_, ztop):
+        ch = min(d, ztop - zb)
+        _prism_profile(A, M['beam'], [(y0, ztop), (y1, ztop), (y1 - ch, zb), (y0 + ch, zb)], xa, xb_, axis='x', grain='y', bevel=0.003)
+    _bat(XAX - w / 2 + rb, XAX + w / 2 - rb, H)                                                        # core, up to the ceiling
+    for sx in (-1, 1):                                                                                 # side cheeks below the 20 x 20 rebates
+        xa, xb_ = sorted((XAX + sx * (w / 2 - rb), XAX + sx * w / 2)); _bat(xa, xb_, H - rb)
+        xa, xb_ = sorted((XAX + sx * (w / 2 - rb + 0.001), XAX + sx * (w / 2 - 0.002)))
+        A.box(M['opal_plain'], xa, xb_, y0 + rb + 0.01, y1 - rb - 0.01, H - 0.015 - 0.003, H - 0.015, grain='y', bevel=0)   # 3 mm opal cover
+        A.box(M['shadow'], xa, xb_, y0 + rb + 0.01, y1 - rb - 0.01, H - rb, H - rb + 0.001, grain='y', bevel=0)              # channel floor
     for k, (ys, side) in enumerate(SPOTS):
         ty = 0.0 if side == '0' else math.radians(SPOT_AIM) * (1 if side == 'W' else -1)
         p = _spot(A, M, XAX, ys, zb, ty, mat)
         lights.append(_light(PFX + f'{WIN} – ceiling spot S{k + 1} light', 'SPOT', tuple(p), 10.0 if side == '0' else 14.0, size=0.015, rot=(0, ty, 0), spot=(SPOT_BEAM, 0.35)))
-    # S6: short teak spur from the batten to the W2 axis at the alcove mid-line, tilted 8 deg south onto the table top (fill)
-    A.box(M['beam'], S4[0] - 0.035, XAX - w / 2 + 0.002, S4[1] - 0.035, S4[1] + 0.035, zb, H, grain='x', bevel=0.004)
-    tx4 = -math.radians(S4_TILT)
-    p = _spot(A, M, S4[0], S4[1], zb, 0.0, mat, tilt_x=tx4)
-    lights.append(_light(PFX + f'{WIN} – ceiling spot S{len(SPOTS) + 1} (table fill) light', 'SPOT', tuple(p), 7.0, size=0.015, rot=(tx4, 0, 0), spot=(SPOT_BEAM, 0.4)))
-    # S7 / S8: face lights on the ceiling over the table front (replace the wall lights): aimed north + inward onto the face (z 1.2-1.5)
+    # rev 4: S6 sits ON the batten (no spur, no drop) at the alcove mid-line, aimed south-west onto the dressing-table top (warm pool)
+    tgt6 = Vector((W2C, -8.92, DT['ztop'])); src6 = Vector((XAX, S4[1], zb - 0.026)); d6 = (tgt6 - src6).normalized()
+    tx6 = math.atan2(d6.y, -d6.z); ty6 = -math.atan2(d6.x, math.hypot(d6.y, d6.z))
+    p = _spot(A, M, XAX, S4[1], zb, ty6, mat, tilt_x=tx6)
+    lights.append(_light(PFX + f'{WIN} – ceiling spot S{len(SPOTS) + 1} (table pool) light', 'SPOT', tuple(p), 11.0, size=0.015, rot=(tx6, ty6, 0), spot=(40.0, 0.45)))
+    # S7 / S8 (rev 5): FLUSH 50 mm brass-trimmed recessed adjustable downlights (no stems, no canopy) at the W2 axis +-170, y -8.97:
+    # S7 in the ceiling (trim 83 to the west band crown), S8 recessed into the batten underside (it falls on the batten line, 5 off its
+    # axis; a 32-deep mini gimbal fits the 40 batten). Both aimed ~9 deg N + ~6 deg inward: beam centre on the sitter's face (W2 axis, y -8.75, z 1.35)
     for k, (fx, fy) in enumerate(FACE):
-        face = Vector((W2C, -8.80, 1.35)); src = Vector((fx, fy, H - 0.10)); dv = (face - src).normalized()
-        tx_ = math.atan2(dv.y, -dv.z); ty_ = -math.atan2(dv.x, math.hypot(dv.y, dv.z))
-        p = _spot(A, M, fx, fy, H, ty_, mat, tilt_x=tx_)
-        lights.append(_light(PFX + f'{WIN} – ceiling face light S{len(SPOTS) + 2 + k} light', 'SPOT', tuple(p), 6.0, size=0.015, rot=(tx_, ty_, 0), spot=(SPOT_BEAM, 0.45)))
+        on_bat = abs(fx - XAX) < w / 2; zc = zb if on_bat else H
+        face = Vector((W2C, -8.75, 1.35)); src = Vector((fx, fy, zc - 0.012)); dv = (face - src).normalized()
+        _downlight(A, M, fx, fy, zc)
+        lights.append(_light(PFX + f'{WIN} – recessed face light S{len(SPOTS) + 2 + k} light', 'SPOT', tuple(src), 9.0, size=0.012,
+                             rot=_rot_from(dv, (1, 0, 0)), spot=(44.0, 0.5)))
+        LOG['notes'].append(f'S{len(SPOTS) + 2 + k}: ({fx:.3f}, {fy:.3f}) {"in the batten underside" if on_bat else "in the ceiling"}, aim N {math.degrees(math.atan2(dv.y, -dv.z)):.1f} / x {math.degrees(math.atan2(dv.x, -dv.z)):.1f} deg')
     # C1: faint ceiling glow from the batten rebates, thrown outwards (up and 60 deg out)
+    # rev 4: C1 cut ~60 % (0.5 -> 0.2 W) and diffused: a wider (60 mm) source set 25 mm lower and further out, aimed 45 deg out, so the ceiling
+    # shows a soft gradient and no hard line along the batten
     for sx in (-1, 1):
-        dv = (sx * math.sin(math.radians(60)), 0.0, math.cos(math.radians(60)))
-        lights.append(_light(PFX + f'{WIN} – batten ceiling glow C1 {"WE"[sx > 0]}', 'AREA', (XAX + sx * (w / 2 + 0.002), (y0 + y1) / 2, H - 0.013), 0.5,
-                             sx=0.008, sy=(y1 - y0) - 0.10, rot=_rot_from(dv, (0, 1, 0))))
+        # rev 5: a broader, further source (100 mm wide, 60 out, 60 below the ceiling, aimed 55 deg out) at 0.15 W: the wash starts
+        # ~100 off the batten and fades over ~400; no line (the rev 4 source sat 15 under the plaster and drew a hot stripe)
+        dv = (sx * math.sin(math.radians(55)), 0.0, math.cos(math.radians(55)))
+        lo = _light(PFX + f'{WIN} – batten ceiling glow C1 {"WE"[sx > 0]}', 'AREA', (XAX + sx * (w / 2 + 0.060), (y0 + y1) / 2, H - 0.060), 0.15,
+                    sx=0.100, sy=(y1 - y0) - 0.10, rot=_rot_from(dv, (0, 1, 0)))   # camera-invisible (hidden); only its wash reads
+        lights.append(lo)
     return [A.build(PFX + f'{WIN} – ceiling batten + brass cylinder spots', 40)]
 
 def strips(lights):
@@ -1788,11 +2126,12 @@ def strips(lights):
     the vertical ones are camera-hidden."""
     for (nm, loc, dv, L, e, kind) in STRIPS:
         if kind == 'shelf':
-            o = _light(PFX + f'{WIN} – in-bay strip {nm}', 'AREA', loc, 2.2 * L, sx=0.010, sy=L, rot=_rot_from(dv, (0, 1, 0)), hidden=False); lights.append(o)
+            o = _light(PFX + f'{WIN} – in-bay strip {nm}', 'AREA', loc, 0.8 * L,   # rev 5: -0.5 stop more (bay soffits <= ~0.85)
+                        sx=0.010, sy=L, rot=_rot_from(dv, (0, 1, 0)), hidden=False); lights.append(o)
             try: o.visible_glossy = False
             except Exception: pass
         else:
-            lights.append(_light(PFX + f'{WIN} – vertical bay strip {nm}', 'AREA', loc, 1.1 * L, sx=0.010, sy=L, rot=_rot_from(dv, (0, 0, 1))))
+            lights.append(_light(PFX + f'{WIN} – vertical bay strip {nm}', 'AREA', loc, 0.75 * L, sx=0.010, sy=L, rot=_rot_from(dv, (0, 0, 1))))   # rev 5: -30 % (shelf soffits <= ~0.85)
     for (nm, loc, dv, e, (sx_, sy_)) in LED_EXTRA:
         lights.append(_light(nm, 'AREA', loc, e, sx=sx_, sy=sy_, rot=_rot_from(dv, (1, 0, 0))))
     lights.append(_light(PFX + f'{WIN} – night route toe-kick (PIR, off)', 'AREA', (EF + 0.06, (E_BAYS[0][0] + E_BAYS[0][1]) / 2, 0.012), 0.0, sx=0.02, sy=0.70, rot=(0, math.radians(180), 0)))
@@ -1895,7 +2234,7 @@ def _bvh(o, shrink=0.0015):
     return out
 
 def checks():
-    bpy.context.view_layer.update(); cl = {}; issues = []
+    bpy.context.view_layer.update(); cl = {k: v for k, v in LOG['checks'].items() if k not in ('clearances', 'issues')}; issues = []
     get = lambda n: _fam_box(bpy.data.objects[n]) if n in bpy.data.objects else None
     # ---------------- bedroom
     bed = get(f'{ROOM} – King bed (antique teak)'); bench = get(f'v8_wallfix {ROOM} – end-of-bed bench')
@@ -1950,30 +2289,30 @@ def checks():
     if bad: issues.append(('door D swing', sorted(set(bad))))
     mo = bpy.data.objects.get(PFX + f'{ROOM} – full-length mirror (old teak, brass fillet)'); mir = get(mo.name) if mo else None
     if mir:
-        lo, hi = mir; cl['bedroom mirror box (MZ-12 column face, turned %.0f deg N)' % MIRB['turn']] = [round(v, 3) for v in (lo.x, lo.y, lo.z, hi.x, hi.y, hi.z)]
+        lo, hi = mir; cl['bedroom mirror box (MZ-12 column face, flat on French cleats)'] = [round(v, 3) for v in (lo.x, lo.y, lo.z, hi.x, hi.y, hi.z)]
         cl['bedroom mirror on the column face (y >= -6.95, cleats on the face)'] = bool(lo.y >= -6.95 and abs(hi.x - XC) < 0.003)
         cl['bedroom mirror north edge -> door D arc (y -6.339)'] = round(-6.339 - hi.y, 3)
-        if bed: cl['bed foot corner -> mirror (point pinch on route D -> FD1, >= 0.80)'] = round(lo.x - bed[1].x, 3)
+        if bed: cl['bed foot / duvet -> mirror face (route D -> FD1, >= 0.90)'] = round(lo.x - bed[1].x, 3)
         if not lo.y >= -6.95: issues.append(('fixing', 'mirror off the column face'))
         if hi.y > -6.339: issues.append(('door D', 'mirror inside the door D arc'))
-        if bed and lo.x - bed[1].x < 0.795: issues.append(('clearance', 'bed foot -> mirror < 0.80'))
-        # what the mirror shows: eye -> 3 x 5 points on the glass -> reflect -> first hit (bed family = 'BED')
+        if bed and lo.x - bed[1].x < 0.895: issues.append(('clearance', 'bed foot -> mirror < 0.90'))
+        # what the mirror shows: eye -> 7 x 9 points on the glass -> reflect -> first hit (bed family = 'BED')
         Mf = _mirror_frame(); nr = Vector(mo['normal']); bedfam = {q.name for q in _family(bpy.data.objects[f'{ROOM} – King bed (antique teak)'])} if bed else set()
         hw = MIRB['w'] / 2 - MIRB['frame'] - 0.01; refl = {}
         for tag, eye in (('O1 threshold (-2.70, -6.05, 1.60)', (-2.70, -6.05, 1.60)), ('O1 seated / bedroom side (-2.45, -6.20, 1.45)', (-2.45, -6.20, 1.45)),
                          ('pillows (BX, -8.70, 0.90)', (BX, -8.70, 0.90)), ('door D threshold (0.55, -5.60, 1.60)', (0.55, -5.60, 1.60)),
                          ('route D -> FD1 mid (0.30, -6.60, 1.60)', (0.30, -6.60, 1.60))):
             hits_ = {}
-            for yy in np.linspace(-hw, hw, 3):
-                for zz in np.linspace(MIRB['z0'] + 0.15, MIRB['z1'] - 0.15, 5):
+            for yy in np.linspace(-hw, hw, 7):
+                for zz in np.linspace(MIRB['z0'] + MIRB['frame'] + 0.01, MIRB['z1'] - MIRB['frame'] - 0.01, 9):
                     pg = Mf @ Vector((-0.016, yy, zz)); e = Vector(eye); d = (pg - e).normalized()
                     if d.dot(nr) >= 0: hits_['back of mirror'] = hits_.get('back of mirror', 0) + 1; continue
                     r_ = d - 2 * d.dot(nr) * nr; dist, ob = _ray_d(pg + r_ * 0.01, r_, 12.0, skip=())
                     k = 'BED' if ob in bedfam else (ob or 'none')[:38]
                     hits_[k] = hits_.get(k, 0) + 1
             refl[tag] = hits_
-        cl['mirror shows (15 rays per eye)'] = refl
-        cl['mirror shows the bed from (eyes)'] = [t for t, h_ in refl.items() if h_.get('BED')]
+        cl['mirror shows (63 rays per eye)'] = refl
+        cl['mirror shows the bed from (eyes): BED rays of 63'] = {t: h_.get('BED', 0) for t, h_ in refl.items()}
     dd = next((o for o in bpy.data.objects if o.parent is not None and o.parent.name == 'Openings' and o.get('v8') == 'D' and o.name.endswith('– Master Bed')), None)
     if dd is not None:
         kd = {q.name.split(' – Master Bed ')[-1]: q for q in dd.children}
@@ -2001,7 +2340,7 @@ def checks():
     cl['table front -> run end panels (sitting zone)'] = round(YE - (DT['y0'] + DT['d']), 3)
     cl['table on the W2 axis (table centre / W2 centre)'] = [round((DT['x0'] + DT['x1']) / 2, 3), round(W2C, 3)]
     # W2 glazing (0.60 x 2.10): table top + apron 0.62..0.76 across, (legs outside the jambs), stand base, swing mirror + 2 posts
-    blocked = 0.60 * (0.030 + APRON) + 0.30 * 0.030 + 0.28 * 0.42 + 2 * 0.022 * 0.37
+    blocked = 0.60 * (0.030 + APRON) + 0.30 * 0.030 + 0.34 * 0.52 + 2 * 0.022 * 0.37
     cl['W2 glazing blocked by table + swing mirror (of 1.26 m2)'] = f'{blocked:.3f} m2 = {100 * blocked / 1.26:.0f} %'
     pl = get(PLANT)
     if pl: cl['plant (east alcove recess) box x / gap to the table end / to P'] = [round(pl[0].x, 3), round(pl[1].x, 3), round(pl[0].x - DT['x1'], 3), round(PX0 - pl[1].x, 3)]
@@ -2010,7 +2349,8 @@ def checks():
         for q in _family(d1):
             if q.name.endswith(' leaf'):
                 lo, hi = _wbox(q); cl['D1 leaf parked box'] = [round(v, 3) for v in (lo.x, lo.y, lo.z, hi.x, hi.y, hi.z)]
-                cl['D1 leaf top -> band underside'] = round(ZB - hi.z, 3)
+                cl['D1 leaf top -> west band underside over the landing (>= 0.040)'] = round(ZB + LAND_RAISE - hi.z, 3)
+                if ZB + LAND_RAISE - hi.z < 0.040: issues.append(('D1 leaf top too close to the band', round(ZB + LAND_RAISE - hi.z, 3)))
         pv = bpy.data.objects.get(PFX + 'D1 leaf pivot')
         if pv:
             lf = next(q for q in _family(d1) if q.name.endswith(' leaf')); px_, py_ = pv.matrix_world.translation.x, pv.matrix_world.translation.y
@@ -2035,7 +2375,7 @@ def checks():
     # band doors SLIDE (bypass, no swing): spot bodies (canopy, body, louvre; tilted) -> nearest door plane, horizontal
     worst = 9.0
     for k, (ys, sd) in enumerate(list(SPOTS) + [(S4[1], '0')] + [(fy, 'F') for fx, fy in FACE]):
-        xs_ = XAX if k < len(SPOTS) else (S4[0] if k == len(SPOTS) else FACE[k - len(SPOTS) - 1][0])
+        xs_ = XAX if k < len(SPOTS) else (XAX if k == len(SPOTS) else FACE[k - len(SPOTS) - 1][0])
         off = 0.0 if sd in ('0', 'F') else 0.135 * math.sin(math.radians(SPOT_AIM)) * (-1 if sd == 'W' else 1)
         for side in ('W', 'E'):
             for (yn_, ys_, xp) in DOORS.get(side, []):
@@ -2095,10 +2435,25 @@ def checks():
         cl['swing mirror z / x'] = [round(b[0].z, 3), round(b[1].z, 3), round(b[0].x, 3), round(b[1].x, 3)]
         if b[0].z < DT['ztop'] + 0.028 + 0.005: issues.append(('swing mirror hits the stand base', round(b[0].z, 3)))
         if b[0].x < W2C - SMIR['posts'] + 0.011 or b[1].x > W2C + SMIR['posts'] - 0.011: issues.append(('swing mirror hits a post', round(b[0].x, 3), round(b[1].x, 3)))
+    # rev 5: the bead-fixed blind against W2's frame, sash, beads and glass (exact triangle overlap, 1.5 mm shrink)
+    bl = bpy.data.objects.get(PFX + f'{WIN} – W2 pleated linen blind (bead-fixed TDBU, glass sight line)')
+    if bl:
+        tb_ = _bvh(bl); res = {}
+        for o in bpy.data.objects:
+            if o.type != 'MESH' or o is bl or o.name.startswith(PFX) or not _alive(o): continue
+            lo, hi = _wbox(o)
+            if hi.x < -4.26 or lo.x > -3.58 or hi.y < -9.30 or lo.y > -9.10 or hi.z < 0.25 or lo.z > 2.45: continue
+            if (hi.x - lo.x) > 3.0 or (hi.y - lo.y) > 3.0: continue                        # whole-building wall / floor meshes: rays below
+            k = sum(len(t1.overlap(t2)) for t1 in tb_ for t2 in _bvh(o)); res[o.name[:48]] = k
+            if k: issues.append(('W2 blind collides', o.name[:40], k))
+        cl['W2 blind vs W2 frame / sash / glass (BVH faces)'] = res
+        bb = _wbox(bl); cl['W2 blind box (x0 y0 z0 x1 y1 z1)'] = [round(v, 3) for v in (bb[0].x, bb[0].y, bb[0].z, bb[1].x, bb[1].y, bb[1].z)]
+        g_, gn_ = _ray_d((W2C, YS + 0.2, 1.6), (0, -1, 0), 1.0, skip=('blind',)); cl['W2 first surface behind the blind line (y) / object'] = [round(YS + 0.2 - g_, 4) if g_ else None, gn_]
     st = get(PFX + f'{WIN} – dressing stool cushion (indigo block print)')
     za_ = DT['ztop'] - 0.030 - APRON
     if st:
-        cl['stool top -> apron underside (tuck-under; seated thigh room = this)'] = round(za_ - st[1].z, 3)
+        cl['stool top -> apron cusp tips / drawer-box underside (seated thigh room)'] = [round(za_ - st[1].z, 3), round(za_ + 0.012 - st[1].z, 3)]
+        cl['stool cushion top z'] = round(st[1].z, 3)
         cl['stool tucked y / table front'] = [round(st[0].y, 3), round(st[1].y, 3), round(DT['y0'] + DT['d'], 3)]
     if st and st[1].z > za_ - 0.02: issues.append(('stool does not tuck under', round(st[1].z, 3)))
     # ---------------- walls / partition: nothing penetrates (planes of the rectangular rooms)
@@ -2183,7 +2538,7 @@ def apply():
     ceiling_lights(M, lights); block_skim(M); limewash_skins(M); strips(lights); runner(M); skirting(M)
     bedroom_mirror(M)
     for f in (lambda: door_d_park(M), textile_to_north_wall, lambda: plant_to_alcove(M), no_cane, lambda: balcony_chair_slats(M), fd1_sheer,
-              arch_panel_above_skirting, rug_lift, buried_decor, fan_2700, drop_ceiling_cylinder, pillow_sag, lambda: duvet_roll(M)):
+              arch_panel_above_skirting, arch_r4, rug_lift, buried_decor, fan_2700, fan_on_axis, drop_ceiling_cylinder, pillow_sag, lambda: duvet_roll(M), brass_shared):
         try: f()
         except Exception as e:
             import traceback; LOG['notes'].append(f'{getattr(f, "__name__", "fn")} ' + repr(e)[:150]); traceback.print_exc()
