@@ -10,8 +10,8 @@
  "ev": 0.0,
  "res": 4096,
  "spp": 64,
- "seconds": 1216.6,
- "blend_sha256": "bcbc4e725591a6b0a3c604ba16d3977ba37e19c2318af251a1f90692885b17b8",
+ "seconds": 1432.4,
+ "blend_sha256": "346e8743300576fb010559c0b3d5a0802947c2a1958ef6c01741e7310b7ac51a",
  "worker": "v03",
  "band": 1,
  "three_pos": [
@@ -19,7 +19,7 @@
   1.5,
   -5.9
  ],
- "blend_branch": "apartment-13c-larder",
+ "blend_branch": "apartment-13c-dryfix",
  "border": {
   "min_x": 0.0,
   "max_x": 1.0,
