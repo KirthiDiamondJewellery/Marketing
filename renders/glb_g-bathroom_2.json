@@ -1,0 +1,286 @@
+{
+ "version": 1,
+ "units": "m",
+ "up": "y",
+ "floorY": 0,
+ "ceilingY": 2.774,
+ "rooms": [
+  {
+   "id": "bathroom_2",
+   "name": "Bathroom 2",
+   "glb": "room_bathroom_2.glb",
+   "bbox": [
+    -8.073,
+    0.0,
+    0.338,
+    -5.431,
+    2.903,
+    1.95
+   ],
+   "tris": 34555,
+   "bytes": 717548,
+   "kinds": {
+    "ceiling": 1412,
+    "floor": 2,
+    "furn": 24786,
+    "glass": 1876,
+    "wall": 6479
+   },
+   "atlases": {
+    "arch": 512,
+    "furn": 512,
+    "metal": 512
+   }
+  }
+ ],
+ "spawn": {
+  "pos": [
+   2.3,
+   1.6,
+   -4.75
+  ],
+  "yaw": -3.0185,
+  "room": "foyer",
+  "yawConvention": "three.js Euler Y; 0 looks along -Z"
+ },
+ "panos": [
+  {
+   "id": "foyer",
+   "name": "Foyer",
+   "pos": [
+    2.3,
+    1.5,
+    -4.75
+   ],
+   "img": "pano_foyer.jpg",
+   "links": [
+    "living",
+    "dining",
+    "deck"
+   ]
+  },
+  {
+   "id": "living",
+   "name": "Living room",
+   "pos": [
+    2.9,
+    1.5,
+    0.1
+   ],
+   "img": "pano_living.jpg",
+   "links": [
+    "foyer",
+    "dining",
+    "kitchen",
+    "family",
+    "deck",
+    "bed3"
+   ]
+  },
+  {
+   "id": "dining",
+   "name": "Dining",
+   "pos": [
+    -0.2,
+    1.5,
+    -3.2
+   ],
+   "img": "pano_dining.jpg",
+   "links": [
+    "foyer",
+    "living",
+    "kitchen",
+    "powder",
+    "family",
+    "deck",
+    "bed1"
+   ]
+  },
+  {
+   "id": "kitchen",
+   "name": "Kitchen",
+   "pos": [
+    -1.1,
+    1.5,
+    -5.9
+   ],
+   "img": "pano_kitchen.jpg",
+   "links": [
+    "living",
+    "dining"
+   ]
+  },
+  {
+   "id": "powder",
+   "name": "Powder room",
+   "pos": [
+    -4.63,
+    1.45,
+    -3.93
+   ],
+   "img": "pano_powder.jpg",
+   "links": [
+    "dining"
+   ]
+  },
+  {
+   "id": "family",
+   "name": "Family lounge",
+   "pos": [
+    -0.6,
+    1.5,
+    4.0
+   ],
+   "img": "pano_family.jpg",
+   "links": [
+    "living",
+    "dining",
+    "deck",
+    "master",
+    "bed2"
+   ]
+  },
+  {
+   "id": "master",
+   "name": "Master bedroom",
+   "pos": [
+    0.2,
+    1.5,
+    8.0
+   ],
+   "img": "pano_master.jpg",
+   "links": [
+    "walkin",
+    "family",
+    "master_bath"
+   ]
+  },
+  {
+   "id": "walkin",
+   "name": "Walk-in wardrobe",
+   "pos": [
+    -3.93,
+    1.5,
+    8.45
+   ],
+   "img": "pano_walkin.jpg",
+   "links": [
+    "master",
+    "master_bath"
+   ]
+  },
+  {
+   "id": "master_bath",
+   "name": "Master bathroom",
+   "pos": [
+    -6.44,
+    1.45,
+    6.17
+   ],
+   "img": "pano_master_bath.jpg",
+   "links": [
+    "master",
+    "walkin"
+   ]
+  },
+  {
+   "id": "bed1",
+   "name": "Bedroom 1",
+   "pos": [
+    -5.72,
+    1.5,
+    -0.39
+   ],
+   "img": "pano_bed1.jpg",
+   "links": [
+    "dining",
+    "bath1"
+   ]
+  },
+  {
+   "id": "bath1",
+   "name": "Bathroom 1",
+   "pos": [
+    -6.9,
+    1.45,
+    -3.93
+   ],
+   "img": "pano_bath1.jpg",
+   "links": [
+    "bed1"
+   ]
+  },
+  {
+   "id": "bed2",
+   "name": "Bedroom 2",
+   "pos": [
+    -7.01,
+    1.5,
+    2.68
+   ],
+   "img": "pano_bed2.jpg",
+   "links": [
+    "family",
+    "bath2"
+   ]
+  },
+  {
+   "id": "bath2",
+   "name": "Bathroom 2",
+   "pos": [
+    -7.14,
+    1.45,
+    1.3
+   ],
+   "img": "pano_bath2.jpg",
+   "links": [
+    "bed2"
+   ]
+  },
+  {
+   "id": "bed3",
+   "name": "Bedroom 3",
+   "pos": [
+    8.06,
+    1.5,
+    -3.09
+   ],
+   "img": "pano_bed3.jpg",
+   "links": [
+    "living",
+    "bath3"
+   ]
+  },
+  {
+   "id": "bath3",
+   "name": "Bathroom 3",
+   "pos": [
+    5.36,
+    1.45,
+    -1.13
+   ],
+   "img": "pano_bath3.jpg",
+   "links": [
+    "bed3"
+   ]
+  },
+  {
+   "id": "deck",
+   "name": "Deck & terrace",
+   "pos": [
+    3.4,
+    1.5,
+    2.6
+   ],
+   "img": "pano_deck.jpg",
+   "links": [
+    "foyer",
+    "living",
+    "dining",
+    "family"
+   ]
+  }
+ ],
+ "panoConvention": "equirect; image centre looks along blender +X = three +X; image x = 0.5 - yaw/2pi, yaw CCW from +X seen from above",
+ "blend_sha256": "bcbc4e725591a6b0a3c604ba16d3977ba37e19c2318af251a1f90692885b17b8"
+}
