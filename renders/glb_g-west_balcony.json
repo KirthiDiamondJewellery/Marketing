@@ -17,19 +17,19 @@
     3.02,
     8.037
    ],
-   "tris": 226765,
-   "bytes": 8901884,
+   "tris": 133658,
+   "bytes": 6314732,
    "kinds": {
     "ceiling": 64,
     "floor": 224,
-    "furn": 16690,
+    "furn": 16540,
     "glass": 4,
-    "outdoor": 209056,
+    "outdoor": 116099,
     "wall": 727
    },
    "atlases": {
     "arch": 512,
-    "furn": 2304,
+    "furn": 2560,
     "metal": 512
    }
   }
@@ -285,5 +285,8 @@
  "panoConvention": "equirect; image centre looks along blender +X = three +X; image x = 0.5 - yaw/2pi, yaw CCW from +X seen from above",
  "blend_sha256": "bcbc4e725591a6b0a3c604ba16d3977ba37e19c2318af251a1f90692885b17b8",
  "worker": "v24",
- "tools_commit": "bcbbaf5 (apartment-13c-helper-w, shelf_pack margin fix)"
+ "tools_commit": "2a06b55 (apartment-13c-helper-w)",
+ "env": {
+  "B3_FLOOR": "drift:600"
+ }
 }
