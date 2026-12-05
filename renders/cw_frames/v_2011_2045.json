@@ -1,0 +1,1 @@
+{"worker": "v28", "f0": 2011, "f1": 2045, "count": 34, "blend_sha256": "1535c4fecd6c7d7a4d6c0eb1b30d98360749debda9f0708ae460629ec45488d3", "settings": {"FPS": 12, "RES": 1280, "SPP_DN": 12, "SEED": 0, "CLAMP_IND": 4, "GUIDING": 1, "mode": "frames2", "blend_branch": "apartment-13c-a2d", "blend_commit": "6c7985f"}}
