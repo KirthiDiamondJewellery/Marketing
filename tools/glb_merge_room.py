@@ -37,7 +37,8 @@ for g in glbs:
     data = git('show', f'{ref}:{g}', b=True); cur = os.path.join(SITE, os.path.basename(g))
     if os.path.exists(cur) and open(cur, 'rb').read() == data: continue
     tmp = os.path.join(tempfile.mkdtemp(), os.path.basename(g)); open(tmp, 'wb').write(data)
-    ch = shrink_glb(tmp) if len(data) > 6e6 else []
+    _above = float(os.environ.get('SHRINK_ABOVE', '6e6')); _px = int(os.environ.get('SHRINK_PX', '2048'))
+    ch = shrink_glb(tmp, max_px=_px) if len(data) > _above else []     # e.g. SHRINK_ABOVE=5e6 SHRINK_PX=1792 for the 5.0-5.5 MB rooms
     b = open(tmp, 'rb').read()
     assert b[:4] == b'glTF' and struct.unpack('<I', b[8:12])[0] == len(b), f'bad glTF header {g}'
     open(cur, 'wb').write(b)
