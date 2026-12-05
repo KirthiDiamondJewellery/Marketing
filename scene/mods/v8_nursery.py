@@ -1071,9 +1071,9 @@ def make_crib(loc, yaw):
     # peacock muslin hung over the near (room-side) rail: cloth sim over the arched rail and slats
     try:
         cols = [o for o in R.children if o.name.endswith('Crib arched rail -1') or ('Crib slat' in o.name and o.name.endswith('-1')) or o is msh]
-        mus = mat('peacock muslin gauze r12', '#3f8f92', rough=0.85, bump=(90, 0.45)); mp_ = _P(mus)
+        mus = mat('muslin sage cream r14', '#d9d8c0', rough=0.8, bump=(420, 0.3)); mp_ = _P(mus)
         if 'Sheen Weight' in mp_.inputs: mp_.inputs['Sheen Weight'].default_value = 0.2
-        if 'Transmission Weight' in mp_.inputs: mp_.inputs['Transmission Weight'].default_value = 0.3
+        if 'Transmission Weight' in mp_.inputs: mp_.inputs['Transmission Weight'].default_value = 0.35
         mo, _ = cloth_drape('Crib peacock muslin', R, -0.34, 0.06, -0.58, -0.16, 1.13, cols, mus, res=0.010, frames=80, stiff=0.12)
         subsurf_apply(mo, 1); solidify_apply(mo, 0.0006, 0.0)
     except Exception as e: LOG.setdefault('errors', []).append(f'crib muslin: {e!r}')
@@ -1525,7 +1525,7 @@ def make_bead_lamp(parent, loc):
     o = obj_from_bm('Lamp drum shade', bm, sh, P); solidify_apply(o, 0.003, 0.0)
     for zz in (zs + 0.006, zs + 0.129): torus_arc(f'Lamp shade trim {zz:.3f}', 0.1065, 0.003, 0, 2 * math.pi, (0, 0, zz), sh, P, n=48, m=6, plane='XY')
     sphere('Lamp bulb', 0.022, (0, 0, zs + 0.06), get_mat('Lamp bulb', mat('bulb', '#fff0d8', rough=0.3)), P)
-    ld = bpy.data.lights.new(PFX + 'Bead lamp light', 'POINT'); ld.energy = 4.0; ld.shadow_soft_size = 0.03; ld.color = WARM
+    ld = bpy.data.lights.new(PFX + 'Bead lamp light', 'POINT'); ld.energy = 2.5; ld.shadow_soft_size = 0.03; ld.color = WARM
     lo = bpy.data.objects.new(PFX + 'Bead lamp light', ld); _link(lo); lo.parent = P; lo.location = (0, 0, zs + 0.065); LOG['created'].append(lo.name)
     return P
 
@@ -1534,14 +1534,15 @@ def make_drum_table(loc):
     """450 mm peacock painted-wood drum table: lacquer with fine vertical brush texture, antique-brass foot ring; a flat-lidded painted
     pitara set off-centre with the bead table lamp beside it"""
     R = new_root('Peacock drum table', loc)
-    m = bpy.data.materials.get(PFX + 'peacock brushed lacquer r11')
+    m = bpy.data.materials.get(PFX + 'peacock painted wood r14')
     if not m:
-        m = mat('peacock brushed lacquer r11', '#1f6f73', rough=0.5, noise_var=0.05); nt = m.node_tree; p = _P(m); tc = next(n for n in nt.nodes if n.type == 'TEX_COORD')
+        m = mat('peacock painted wood r14', '#1f6f73', rough=0.65, noise_var=0.05); nt = m.node_tree; p = _P(m); tc = next(n for n in nt.nodes if n.type == 'TEX_COORD')
         w = nt.nodes.new('ShaderNodeTexWave'); w.wave_type = 'BANDS'; w.bands_direction = 'Z'; w.inputs['Scale'].default_value = 140; w.inputs['Distortion'].default_value = 8
         mp = nt.nodes.new('ShaderNodeMapping'); mp.inputs['Scale'].default_value = (1, 1, 0.08); nt.links.new(tc.outputs['Object'], mp.inputs['Vector']); nt.links.new(mp.outputs['Vector'], w.inputs['Vector'])
         b = nt.nodes.new('ShaderNodeBump'); b.inputs['Strength'].default_value = 0.08; b.inputs['Distance'].default_value = 0.0006
         nt.links.new(w.outputs['Fac'], b.inputs['Height']); nt.links.new(b.outputs['Normal'], p.inputs['Normal'])
-        rr = nt.nodes.new('ShaderNodeMapRange'); rr.inputs['To Min'].default_value = 0.45; rr.inputs['To Max'].default_value = 0.55
+        rr = nt.nodes.new('ShaderNodeMapRange'); rr.inputs['To Min'].default_value = 0.60; rr.inputs['To Max'].default_value = 0.70
+        if 'Specular IOR Level' in p.inputs: p.inputs['Specular IOR Level'].default_value = 0.3
         nt.links.new(w.outputs['Fac'], rr.inputs['Value']); nt.links.new(rr.outputs['Result'], p.inputs['Roughness'])
     bm = bmesh.new(); segs = 96; Rd, Hd, bv = 0.21, 0.50, 0.003             # clean level drum, 420 x 500, 3 mm top bevel
     prof = [(0.0, 0.004), (Rd - 0.004, 0.004), (Rd, 0.008), (Rd, Hd - bv), (Rd - bv * 0.3, Hd - bv * 0.3), (Rd - bv, Hd), (0.0, Hd)]
@@ -1704,7 +1705,7 @@ def make_rug(c, w=2.64, d=2.0):
         bw = nt.nodes.new('ShaderNodeRGBToBW'); nt.links.new(src, bw.inputs[0])
         mr = nt.nodes.new('ShaderNodeMapRange'); mr.inputs['From Min'].default_value = 0.55; mr.inputs['From Max'].default_value = 0.70
         nt.links.new(bw.outputs[0], mr.inputs['Value'])
-        hs = nt.nodes.new('ShaderNodeHueSaturation'); hs.inputs['Saturation'].default_value = 0.8; nt.links.new(src, hs.inputs['Color'])
+        hs = nt.nodes.new('ShaderNodeHueSaturation'); hs.inputs['Saturation'].default_value = 0.6; hs.inputs['Value'].default_value = 0.8; nt.links.new(src, hs.inputs['Color'])
         mx = nt.nodes.new('ShaderNodeMix'); mx.data_type = 'RGBA'; mx.inputs['B'].default_value = (*srgb('#eedcc0'), 1)
         nt.links.new(hs.outputs['Color'], mx.inputs['A']); nt.links.new(mr.outputs['Result'], mx.inputs['Factor']); nt.links.new(mx.outputs['Result'], p_.inputs['Base Color'])
     except Exception as e: LOG.setdefault('errors', []).append(f'rug mask: {e!r}')
@@ -1763,7 +1764,7 @@ def make_drapes():
         for jv in range(nv + 1):
             z = top - L * jv / nv; zf = jv / nv
             for iu in range(ny + 1):
-                t = iu / ny; y = y0 + (y1 - y0) * t; ph = (t + 0.15 / (2 * nfold) * math.sin(2 * math.pi * t * 3.3 + k * 1.7)) * nfold * 2 * math.pi
+                t = iu / ny; y = y0 + (y1 - y0) * t; ph = (t + 0.20 / (2 * nfold) * math.sin(2 * math.pi * t * 3.3 + k * 1.7)) * nfold * 2 * math.pi
                 fi = min(int(t * nfold * 2), len(amps) - 1)
                 A = 0.052 * amps[fi] * (1 + 0.35 * zf) * (1 + 0.08 * math.sin(3.1 * zf + fi))
                 x = rx + A * math.sin(ph + 0.25 * math.sin(zf * 2.3 + fi)) + 0.004 * math.sin(zf * 9 + iu * 0.3)
@@ -1802,7 +1803,7 @@ def make_drapes():
         bmh = bmesh.new(); bmh.from_mesh(me_); zmin = min(v.co.z for v in bmh.verts)
         bmesh.ops.delete(bmh, geom=[v for v in bmh.verts if v.co.z > zmin + 0.10], context='VERTS')
         for v in bmh.verts: v.co += v.normal * 0.0028
-        ho_ = obj_from_bm(f'Drape {k} hem', bmh, lin, R); solidify_apply(ho_, 0.0015, 0.0)
+        bmh.free()                                                  # r14: single turned hem, no offset cuff layer
         solidify_apply(o, 0.0015, 0.0)
         for i_ in range(nfold * 2 + 1):                                    # ripple-fold carriers at the heading, spacing jittered +-15 %
             step = (y1 - y0) / (nfold * 2); y = y0 + step * i_ + (rnd.uniform(-0.15, 0.15) * step if 0 < i_ < nfold * 2 else 0.0)
