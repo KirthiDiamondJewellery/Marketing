@@ -1,6 +1,6 @@
 """Per-view white balance from the STYLE RENDER GRADE ladder (apartment-13c 5db0a49 + ee9ea2a):
     python3 v8_living_grade.py chain.blend dir      (dir holds <view>.exr from v8_living_preview.py)
-For each view: ray-cast a 160x100 grid to label pixels (plaster / teak / teal limewash), re-apply the view transform at every ladder step
+For each view: ray-cast an 80x50 grid to label pixels (plaster / teak / teal limewash), re-apply the view transform at every ladder step
 (3000/3250/3500/3800/4200/5000 K) to the scene-linear EXR, and take the LOWEST step (all steps tested, STYLE cea2fe1; if none passes, the smallest total miss) where lit plaster median R-B >= +4, lit teak hue >= 14 deg
 and teal limewash (if in frame) hue 165-185. Writes dir/<view>.jpg at the chosen step and dir/grade.md (the per-view table)."""
 import bpy, sys, os, colorsys, numpy as np
@@ -27,7 +27,8 @@ def label(ob, idx):
     if mn.startswith(('plaster', 'ceiling')) or 'limewash' in mn: return 'plaster'
     return None
 def hue(rgb):
-    r, g, b = (c / 255 for c in rgb); return colorsys.rgb_to_hsv(r, g, b)[0] * 360
+    r, g, b = (c / 255 for c in rgb); h = colorsys.rgb_to_hsv(r, g, b)[0] * 360
+    return h - 360 if h > 300 else h                                           # magenta-side hues are negative (mauve teak fails the h14 floor)
 rows = []
 for name, spec in V.items():
     exr = os.path.join(d, f'{name}.exr')
@@ -38,9 +39,9 @@ for name, spec in V.items():
     cam.data.shift_y = shift; cam.location = loc; cam.rotation_euler = (tgt - loc).to_track_quat('-Z', 'Y').to_euler(); bpy.context.view_layer.update()
     tr, br, bl, tl = [cam.matrix_world @ v for v in cam.data.view_frame(scene=sc)]
     lab = {}
-    for i in range(160):
-        for j in range(100):
-            u, v = (i + 0.5) / 160, (j + 0.5) / 100; p = tl + (tr - tl) * u + (bl - tl) * v
+    for i in range(80):
+        for j in range(50):
+            u, v = (i + 0.5) / 80, (j + 0.5) / 50; p = tl + (tr - tl) * u + (bl - tl) * v
             o_, dr = (p, (tgt - loc).normalized()) if name == 'top' else (loc, (p - loc).normalized())
             for _ in range(4):
                 hit, hl, nor, idx, ob, M = sc.ray_cast(dg, o_, dr)

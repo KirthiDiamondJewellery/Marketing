@@ -46,6 +46,7 @@ for n in mine:
     for o, olo, ohi in others:
         if (ohi[:2] < lo[:2] - 0.02).any() or (olo[:2] > hi[:2] + 0.02).any(): continue
         if 'Rug' in o.name or 'Rug' in n: continue                 # legs stand in the rug pile
+        if 'Brass dome' in n and o.name.startswith('Living – Ceiling pendant'): print(f'  ok {n} x {o.name}: hangs from its own canopy rod (mount, expected)'); continue
         k = ov(b, bvh_of(fam(o))[0])
         if k: print(f'  !! {n} x {o.name}: {k} tri pairs'); ok = False
 for i, a in enumerate(mine):

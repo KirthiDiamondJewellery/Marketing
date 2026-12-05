@@ -1523,7 +1523,7 @@ def apply(layout=None):
         except Exception: pass
         Lp = _near_light((cx, cy, ztop - 0.3), 0.6)
         if Lp is not None:
-            Lp.location = (cx, cy, ztop - Hd + 0.06); Lp.data.energy = 12.0
+            Lp.location = (cx, cy, ztop - Hd + 0.06)                         # keeps its room energy; the diffuser itself reads ~10-12 W soft
             try: Lp.data.shadow_soft_size = 0.05; Lp.data.use_temperature = True; Lp.data.temperature = 2700
             except Exception: pass
             try: Lp.visible_glossy = False
@@ -1532,7 +1532,7 @@ def apply(layout=None):
             c.hide_render = True; c.hide_viewport = True
             LOG['removed'].append(dict(name=c.name, why='cream paper dome competed with the driftwood paper lantern (feature_light r4): hidden, replaced by a 400 mm antique-brass dome'))
         LOG['notes'].append(f'pendant: 400 mm antique-brass dome (lamp brass outside, light brass inside, opal diffuser 2700 K) at ({cx:.3f}, {cy:.3f}), rim z {ztop - Hd:.3f}, '
-                            f'same beam-mounted canopy and rod; lamp {Lp.name if Lp else "-"} 12 W 2700 K inside; the driftwood lantern stays the statement light')
+                            f'same beam-mounted canopy and rod; lamp {Lp.name if Lp else "-"} ({Lp.data.energy if Lp else 0:.0f} W) 2700 K inside; the driftwood lantern stays the statement light')
         return root
     _swap('brass dome', None, brass_dome, '')
     # --- 6. slider glass + glossy-hidden point lamps (no 'moons' in the glass)
