@@ -120,7 +120,9 @@ def copper(name='Kitchen v7 copper'):
     if m: return m
     m, nt, p = K._new(name); vec = K._obj_coords(nt); p.inputs['Metallic'].default_value = 1.0; p.inputs['Anisotropic'].default_value = 0.45
     nt.links.new(K._ramp(nt, K._noise(nt, vec, 40.0, 4.0, 0.6), [(0.25, (0.48, 0.25, 0.15)), (0.5, (0.72, 0.38, 0.24)), (0.75, (0.86, 0.48, 0.31))]), p.inputs['Base Color'])
-    nt.links.new(K._maprange(nt, K._noise(nt, vec, 18.0, 3.0), 0.22, 0.34, 0.3, 0.7), p.inputs['Roughness'])
+    nt.links.new(K._maprange(nt, K._noise(nt, vec, 18.0, 3.0), 0.35, 0.45, 0.3, 0.7), p.inputs['Roughness'])
+    hv = nt.nodes.new('ShaderNodeTexVoronoi'); hv.inputs['Scale'].default_value = 140.0; nt.links.new(vec, hv.inputs['Vector'])   # 5-10 mm hammer dimples
+    K._bump(nt, p, hv.outputs['Distance'], 0.25, 0.0008)
     return m
 
 def _clear_glass(name='Kitchen v7 clear glass'):
@@ -663,7 +665,7 @@ def _picture_light(B, y=None, ztop=None, L=0.30, reach=0.13):
     B.add('brass', _sweep([(WX1 - 0.01, y, zp), (WX1 - 0.06, y, zp + 0.02), (xt + 0.02, y, zt + 0.012), (xt, y, zt)], 0.006, 10))
     tube = _lathe([(0.0, -L / 2), (0.022, -L / 2), (0.024, -L / 2 + 0.006), (0.024, L / 2 - 0.006), (0.022, L / 2), (0.0, L / 2)], 24)
     B.add('brass', tube, _T(xt, y, zt) @ _RX(90))
-    B.add('bulb', _box(xt - 0.008, xt + 0.008, y - L / 2 + 0.02, y + L / 2 - 0.02, zt - 0.026, zt - 0.023))
+    B.add('frosted', _box(xt - 0.008, xt + 0.008, y - L / 2 + 0.02, y + L / 2 - 0.02, zt - 0.026, zt - 0.023))   # warm opal lip (no clipping)
     return Vector((xt, y, zt - 0.03))
 
 def _sconce(B, y, z=1.72):
@@ -952,7 +954,7 @@ def apply(verbose=True):
     if sk: objs.append(sk)
     for i, p in enumerate(pts): objs.append(_light(root, f'Kitchen v7 – pendant light {i + 1}', p, 28.0))
     for i, sc in enumerate(scs):
-        o = _light(root, f'Kitchen v7 – picture light {i + 1}', sc, 3.0, radius=0.02, kind='SPOT'); objs.append(o)
+        o = _light(root, f'Kitchen v7 – picture light {i + 1}', sc, 1.8, radius=0.02, kind='SPOT'); objs.append(o)
         o.data.spot_size = math.radians(80); o.data.spot_blend = 0.6
         o.rotation_euler = (Vector((WX1, PRINT_Y, PRINT_Z)) - sc).to_track_quat('-Z', 'Y').to_euler()
     for i, (loc, d, (en, deg)) in enumerate(spots):
