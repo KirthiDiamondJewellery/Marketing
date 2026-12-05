@@ -1,0 +1,32 @@
+{
+ "id": "walkin",
+ "room": "Master Bedroom",
+ "blender_xyz": [
+  -3.849,
+  -7.85,
+  1.5
+ ],
+ "wb": 3250.0,
+ "ev": 0.0,
+ "res": 4096,
+ "spp": 64,
+ "seconds": 1180.3,
+ "blend_sha256": "4cc2c259fea626a15070af35f14aa426c9526b195bd734a1cab54224fea1cc69",
+ "band": 1,
+ "border": {
+  "min_x": 0.0,
+  "max_x": 1.0,
+  "min_y": 0.48,
+  "max_y": 0.77
+ },
+ "filled_rows": [
+  472,
+  1064
+ ],
+ "three_pos": [
+  -3.849,
+  1.5,
+  7.85
+ ],
+ "script": "tools/pano_v8.py + band border (pano_band_tmp)"
+}
