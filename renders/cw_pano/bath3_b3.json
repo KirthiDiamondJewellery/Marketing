@@ -1,0 +1,34 @@
+{
+ "id": "bath3",
+ "room": "Bathroom 3",
+ "blender_xyz": [
+  5.36,
+  1.13,
+  1.45
+ ],
+ "wb": 3000.0,
+ "ev": 0.0,
+ "res": 4096,
+ "spp": 64,
+ "seconds": 865.3,
+ "blend_sha256": "346e8743300576fb010559c0b3d5a0802947c2a1958ef6c01741e7310b7ac51a",
+ "worker": "v04",
+ "band": 3,
+ "blend_branch": "apartment-13c-dryfix",
+ "manifest_pos": [
+  5.36,
+  1.45,
+  -1.13
+ ],
+ "border": {
+  "min_x": 0.0,
+  "max_x": 1.0,
+  "min_y": 0.0,
+  "max_y": 0.27,
+  "use_crop_to_border": false
+ },
+ "filled_rows": [
+  1496,
+  2047
+ ]
+}
