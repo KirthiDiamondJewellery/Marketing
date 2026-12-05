@@ -1,0 +1,32 @@
+{
+ "id": "walkin",
+ "room": "Master Bedroom",
+ "blender_xyz": [
+  -3.849,
+  -7.85,
+  1.5
+ ],
+ "wb": 3250.0,
+ "ev": 0.0,
+ "res": 4096,
+ "spp": 64,
+ "seconds": 764.4,
+ "blend_sha256": "346e8743300576fb010559c0b3d5a0802947c2a1958ef6c01741e7310b7ac51a",
+ "band": 0,
+ "pos": [
+  -3.849,
+  1.5,
+  7.85
+ ],
+ "border": {
+  "min_x": 0.0,
+  "max_x": 1.0,
+  "min_y": 0.73,
+  "max_y": 1.0
+ },
+ "filled_rows": [
+  0,
+  552
+ ],
+ "worker": "v22"
+}
