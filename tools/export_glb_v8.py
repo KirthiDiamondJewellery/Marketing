@@ -21,7 +21,7 @@ WB = float(os.environ.get('WB', '3500'))
 src = open(BAKE).read()
 PATCHES = [
     ("SRC_BLEND = os.path.join(S, 'out', 'v5.blend')", f"SRC_BLEND = {BLEND!r}"),
-    ("CACHE = os.path.join(HERE, 'cache')", "CACHE = os.path.join(HERE, 'cache_v8')"),
+    ("CACHE = os.path.join(HERE, 'cache')", f"CACHE = os.path.join(HERE, {os.environ.get('GLB_CACHE', 'cache_v8')!r})"),   # GLB_CACHE=cache_a2d for another blend
 ]
 for old, new in PATCHES:
     assert old in src, f'bake3d.py changed: anchor {old!r} not found'
