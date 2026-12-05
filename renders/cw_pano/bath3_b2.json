@@ -1,0 +1,33 @@
+{
+ "id": "bath3",
+ "room": "Bathroom 3",
+ "blender_xyz": [
+  5.36,
+  1.13,
+  1.45
+ ],
+ "wb": 3000.0,
+ "ev": 0.0,
+ "res": 4096,
+ "spp": 64,
+ "seconds": 1061.5,
+ "blend_sha256": "346e8743300576fb010559c0b3d5a0802947c2a1958ef6c01741e7310b7ac51a",
+ "band": 2,
+ "worker": "v00",
+ "rows_filled": [
+  984,
+  1576
+ ],
+ "border": {
+  "min_x": 0.0,
+  "max_x": 1.0,
+  "min_y": 0.23,
+  "max_y": 0.52,
+  "use_crop_to_border": false
+ },
+ "pos_threejs": [
+  5.36,
+  1.45,
+  -1.13
+ ]
+}
