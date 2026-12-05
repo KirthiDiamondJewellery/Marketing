@@ -1,0 +1,271 @@
+{
+ "package": "v8_dryrun_fixes",
+ "flags": {
+  "MASTER_FAN_BRASS": false,
+  "NIGHTSTAND_CANE": false,
+  "BED3_RELIGHT": false
+ },
+ "fixes": {
+  "B4": {
+   "checks": {
+    "slots_recoloured>=4": {
+     "ok": true,
+     "value": 5
+    }
+   },
+   "done": [
+    "Bathroom 1 \u2013 rolled towel slot 0: v8_baths 1 towel pink s -> v8_dry v8_baths 1 towel pink s (sage)",
+    "Bathroom 1 \u2013 rolled towel.002 slot 0: v8_baths 1 towel pink s -> v8_dry v8_baths 1 towel pink s (sage)",
+    "v8_baths Bathroom 1 \u2013 bath mat slot 0: v8_baths 1 mat bagru -> v8_dry v8_baths 1 mat bagru (sage)",
+    "v8_baths Bathroom 1 \u2013 pink tumbler slot 0: v8_baths rani pink glass -> v8_dry v8_baths rani pink glass (sage)",
+    "v8_baths Bathroom 1 \u2013 towel ring towel slot 0: v8_baths 1 hand towel dabu -> v8_dry v8_baths 1 hand towel dabu (sage)"
+   ]
+  },
+  "B7": {
+   "checks": {},
+   "done": [
+    "skipped: NIGHTSTAND_CANE = False (needs the client: brief says cane ONLY on the master nightstands + chik blinds; v8_master_walkin_a2 made them plain teak). Set True to restore cg_cane_d9b77e on the drawer-front slot."
+   ]
+  },
+  "GARMENT": {
+   "checks": {
+    "faces_recoloured": {
+     "ok": true,
+     "value": 1038
+    }
+   },
+   "done": [
+    "v8_walkin_a2d Master Walk-in \u2013 garments (WA, WB, EB): 1038 navy faces at y -6.80..-6.68 -> v8_dry v8_walkin_a2 fabric cotton #2b3a55 ochre"
+   ]
+  },
+  "P7": {
+   "checks": {},
+   "done": [
+    "skipped: BED3_RELIGHT = False (upgrade only; costs every Bedroom 3 frame + all bed3 bands)"
+   ]
+  },
+  "PF-05": {
+   "checks": {
+    "bottom_frosted": {
+     "ok": true,
+     "value": [
+      "v8_lighting lantern frosted glass"
+     ]
+    }
+   },
+   "done": [
+    "'Foyer \u2013 Pendant lamp #10 bottom': v8_lighting antique brass -> v8_lighting lantern frosted glass (opal underside)"
+   ]
+  },
+  "PM-02": {
+   "checks": {},
+   "done": [
+    "skipped: MASTER_FAN_BRASS = False (owner kept the teak blades)"
+   ]
+  },
+  "V0-03": {
+   "checks": {
+    "leaf_covers_opening>=0.9": {
+     "ok": true,
+     "value": 0.955
+    },
+    "leaf_in_wall_band": {
+     "ok": true,
+     "value": [
+      3.375,
+      3.415
+     ]
+    },
+    "leaf_no_overlap(walls)": {
+     "ok": true,
+     "value": []
+    },
+    "leaf_within_opening": {
+     "ok": true,
+     "value": [
+      4.3496,
+      5.3996,
+      4.3175,
+      5.4175
+     ]
+    }
+   },
+   "done": [
+    "entry leaf + brass turned +90.0 deg about the hinge pin (3.3680, 5.4011), then +15.4 mm across the wall to sit flush in the rebate; leaf now y 4.350..5.400, x 3.375..3.415",
+    "leaf touches (rebate / hinge knuckles, as any closed leaf): ['v8_wallfix Door Foyer \u2013 outside lining', 'v8_wallfix Door Foyer \u2013 outside hinge 1', 'v8_wallfix Door Foyer \u2013 outside hinge 2', 'v8_wallfix Door Foyer \u2013 outside hinge 3']"
+   ]
+  },
+  "V0-05": {
+   "checks": {
+    " door casing E: no colour attribute ['tone']": {
+     "ok": true,
+     "value": []
+    },
+    " door casing W: no colour attribute ['tone']": {
+     "ok": true,
+     "value": []
+    },
+    "no_tangent_normal_map_left_on_listed_objects": {
+     "ok": true,
+     "value": []
+    },
+    "or casing head: no colour attribute ['tone']": {
+     "ok": true,
+     "value": []
+    },
+    "slots_swapped>=5": {
+     "ok": true,
+     "value": 5
+    }
+   },
+   "done": [
+    "v8_baths Bathroom 2 \u2013 door casing E slot 0: Door teak -> v8_dry Door teak (bump)",
+    "v8_baths Bathroom 2 \u2013 door casing head slot 0: Door teak -> v8_dry Door teak (bump)",
+    "v8_baths Bathroom 2 \u2013 door casing W slot 0: Door teak -> v8_dry Door teak (bump)",
+    "v8_decor Foyer carved teak jharokha mirror slot 0: v8_decor old teak r5 -> v8_dry v8_decor old teak r5 (bump)",
+    "v8_decor Deck carved teak chowki slot 0: v8_decor old teak r5 -> v8_dry v8_decor old teak r5 (bump)"
+   ]
+  },
+  "V0-07": {
+   "checks": {
+    "light_inside_lamp": {
+     "ok": true,
+     "value": [
+      6.943,
+      3.741,
+      1.167
+     ]
+    }
+   },
+   "done": [
+    "v8_dry Bedroom 3 indigo desk lamp light: POINT 10 W 2700 K at (6.943, 3.741, 1.167)"
+   ]
+  },
+  "V1415-06": {
+   "checks": {},
+   "done": [
+    "v8_diningwall cabinet door glass: v8_diningwall cabinet glass -> v8_dry low-reflection cabinet glass (IOR 1.2, specular level 0.15: clear low-iron look, sky reflection about 1/3)"
+   ]
+  },
+  "V1698-08": {
+   "checks": {},
+   "done": [
+    "v8_rooms Bedroom 3 \u2013 Bed #140 pillow 2 flange: render-hidden"
+   ]
+  },
+  "V1981-03": {
+   "checks": {
+    "mounds_hidden>=4": {
+     "ok": true,
+     "value": 8
+    }
+   },
+   "done": [
+    "render-hidden 8 deck mulch mounds under the planter beds: ['v8_decor Deck mulch mound anthurium', 'v8_decor Deck mulch mound calathea', 'v8_decor Deck mulch mound calathea b', 'v8_decor Deck mulch mound iceplant', 'v8_decor Deck mulch mound iceplant b', 'v8_decor Deck mulch mound lantana orange', 'v8_decor Deck mulch mound lantana pink', 'v8_decor Deck mulch mound periwinkle']"
+   ]
+  },
+  "V283-02": {
+   "checks": {
+    "coincident_faces_removed": {
+     "ok": true,
+     "value": [
+      42,
+      0
+     ]
+    },
+    "max_vertex_move<1.2mm": {
+     "ok": true,
+     "value": 0.64
+    }
+   },
+   "done": [
+    "v8_wallfix Master Bedroom \u2013 teak and cane headboard panel: 16 loose parts shrunk 0.04 x (k+1) mm per side",
+    "v8_wallfix Master Bedroom \u2013 teak and cane headboard panel: mesh -> v8_dry v8_wallfix Master Bedroom \u2013 teak and cane headboard panel (parts apart); coincident coplanar face pairs 42 -> 0"
+   ]
+  },
+  "V849-02": {
+   "checks": {
+    "column_not_visible_through_seam": {
+     "ok": true,
+     "value": [
+      53,
+      0,
+      676
+     ]
+    },
+    "filler_no_overlap": {
+     "ok": true,
+     "value": []
+    }
+   },
+   "done": [
+    "v8_dry passage pocket end filler: x -3.580..-3.5692, y -2.0122..-1.9128, z 0.001..2.899, Plaster Paint Passage & Linen; column visible from the frame-1015 eye: 53 -> 0 of 676 rays"
+   ]
+  },
+  "bath3-ceiling-light-pool": {
+   "checks": {},
+   "done": [
+    "Bathroom 3 sconce 0 uplight: 6.00 -> 3.60 W, radius 0.020 -> 0.07 m, spot blend 1.0 (soft-edged pool)",
+    "Bathroom 3 sconce 1 uplight: 6.00 -> 3.60 W, radius 0.020 -> 0.07 m, spot blend 1.0 (soft-edged pool)"
+   ]
+  },
+  "bath3-underexposed": {
+   "checks": {},
+   "done": [
+    "Bathroom 3 downlight 0: 29.26 -> 46.82 W (x1.6, about +0.7 EV); wall washer unchanged",
+    "Bathroom 3 downlight 1: 29.26 -> 46.82 W (x1.6, about +0.7 EV); wall washer unchanged"
+   ]
+  }
+ },
+ "created": [
+  "v8_dry Bedroom 3 indigo desk lamp light",
+  "v8_dry passage pocket end filler"
+ ],
+ "not_here": {
+  "V0-02": "camera path",
+  "V283-06": "camera path",
+  "V283-08": "camera path",
+  "V566-02": "camera path",
+  "V566-03": "camera path",
+  "V566-10": "camera aim (campath)",
+  "V849-04": "camera path",
+  "V1132-05": "camera path",
+  "V1132-07": "camera path",
+  "V1415-01": "camera path",
+  "V1415-02": "camera path",
+  "V1981-04": "camera path",
+  "V1981-05": "camera path",
+  "PF-07": "pano camera position",
+  "PM-08": "pano camera position",
+  "PM-01": "pano sampling (render setting)",
+  "V0-08": "global sun (would change every exterior-lit frame)",
+  "V1415-05": "global sun",
+  "V849-06": "physical hinge-side gap of an open leaf; grade_frames post fallback",
+  "V849-09": "Bath 2 is only 1.53 m deep: moving roll holder / ring / spray 0.25 m puts them into the north wall",
+  "V849-03": "moving Plant #136 off the passage-arch pilaster (+0.25 m x, tested) puts it in front of the lounge side-table lamp in the dining -> lounge frames (~1698): needs a placement call",
+  "V0-10": "living dome pendant is centred on the rug; moving or dropping it is a styling call",
+  "V283-05": "walk-in garments: parallel garment stage",
+  "V566-05": "walk-in garments: parallel garment stage",
+  "V566-11": "walk-in garments: parallel garment stage"
+ },
+ "unresolved": {
+  "B6": "dining cone mouths render pure black: not the rim gallery (a 4 mm ring), not the linen transmission (set to 0: still black), not the hidden bulb (shown: still black); cause not found - left for a lighting pass",
+  "V566-07": "O1 top corner / pocket slot black: no coincident faces, bump-only limewash and teak and flat shading do not change it; the pocket band is the leaf edge inside the unlit pocket cavity (physical)"
+ },
+ "checks": {
+  "nothing_else_changed": {
+   "ok": true,
+   "value": {
+    "changed": [],
+    "removed": [],
+    "new_unowned": []
+   }
+  },
+  "idempotent": {
+   "ok": true,
+   "value": "second apply: no object, matrix, material, visibility or energy change"
+  }
+ },
+ "cleared_previous": 2,
+ "failed": []
+}
