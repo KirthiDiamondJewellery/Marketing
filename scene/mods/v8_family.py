@@ -654,7 +654,7 @@ def tv_wall(log):
     # one tall lamp and a smaller companion, 30-40 cm in from the right end; both stay below the screen (bottom z %.2f)
     for nm, H, dx in (('lamp tall', min(0.34, lo.z - top_z - 0.02), 0.52), ('lamp small', 0.25, 0.37)):
         l = lamp(PFX + 'Kuthuvilakku ' + nm, H); l.location = (x_end - dx, BRICK_Y + 0.024 + 0.20 + (0.03 if dx < 0.45 else 0.0), top_z)
-        g = decor.add_glow(l, power=1.8, color=(1.0, 0.50, 0.14), radius=0.005); g.name = PFX + 'Kuthuvilakku ' + nm + ' glow'     # ~1900 K oil-flame point light
+        g = decor.add_glow(l, power=3.5, color=(1.0, 0.50, 0.14), radius=0.005); g.name = PFX + 'Kuthuvilakku ' + nm + ' glow'     # ~1900 K oil-flame point light
         _created(l); [REPORT['created'].append(o.name) for o in _family(l)[1:]]
     wall_x0 = -3.30; lx = (wall_x0 + tvx0) / 2
     sh = bracket_shelf(PFX + 'Chettinad bracket shelf', lx, 1.30); _created(sh); [REPORT['created'].append(o.name) for o in _family(sh)[1:]]
@@ -683,7 +683,7 @@ def m_stripe_throw():
     slub = _noise(nt, decor._uvw(nt), 60.0, 2.0, 0.5, 0.0, stretch=(8.0, 1.0, 1.0))
     c = _mixc(nt, _math(nt, 'MULTIPLY', slub, 0.12), r.outputs['Color'], col('#5a4630'))
     weave = _math(nt, 'MULTIPLY', _math(nt, 'SINE', _math(nt, 'MULTIPLY', u, 2 * math.pi / 0.0025)), _math(nt, 'SINE', _math(nt, 'MULTIPLY', v, 2 * math.pi / 0.0025)))
-    L(c, p.inputs['Base Color']); p.inputs['Roughness'].default_value = 0.92; p.inputs['Sheen Weight'].default_value = 0.5; p.inputs['Sheen Roughness'].default_value = 0.5
+    L(c, p.inputs['Base Color']); p.inputs['Roughness'].default_value = 0.9; p.inputs['Sheen Weight'].default_value = 0.0     # no sheen lobe: slider daylight turned the bands violet
     L(_bump(nt, weave, 0.3, 0.0005, _bump(nt, slub, 0.2, 0.0008)), p.inputs['Normal']); return m
 
 def throw(name, bvh, lo, hi, armR, zs, W=0.50):
