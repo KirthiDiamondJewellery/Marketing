@@ -325,7 +325,7 @@
   "rug_min_margin_beyond_any_leg_m": 0.19
  },
  "open": [
-  "powder-room doorway: grey bar at z 2.10 = the shared 'Walls' mesh's old door-head soffit inside the opening (x -3.47..-3.58), under the 2.40 m lining; wallfix owner (packages do not cut Walls)",
+  "powder-room doorway grey bar (Walls faces at z 2.10 inside the 2.40 lining): fixed by v8_wallfix ad87e9d heads_to_linings in the final build; the r8.2 preview chain used an older wallfix",
   "brick_return: the 147 mm return reads only as a thin strip at 35 deg",
   "limewash arc banding on the far lounge face (spherical ring arcs far from centre)",
   "teak figure contrast -50 % and per-board offset not done"
