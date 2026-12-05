@@ -44,14 +44,14 @@
     2.903,
     1.95
    ],
-   "tris": 35230,
-   "bytes": 875012,
+   "tris": 34555,
+   "bytes": 717548,
    "kinds": {
-    "ceiling": 1470,
+    "ceiling": 1412,
     "floor": 2,
-    "furn": 25353,
+    "furn": 24786,
     "glass": 1876,
-    "wall": 6529
+    "wall": 6479
    },
    "atlases": {
     "arch": 512,
@@ -405,14 +405,14 @@
     3.02,
     9.285
    ],
-   "tris": 8684,
-   "bytes": 535152,
+   "tris": 8685,
+   "bytes": 535504,
    "kinds": {
     "ceiling": 18,
     "floor": 108,
     "furn": 1230,
     "glass": 34,
-    "outdoor": 7195,
+    "outdoor": 7196,
     "wall": 99
    },
    "atlases": {
