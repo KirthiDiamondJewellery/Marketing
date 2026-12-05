@@ -139,6 +139,7 @@ def terrain(X, Y):
     far_grove = (~near) * grove * sstep(60, 120, d)
     td = 0.020 * (rip * (0.4 + clump)) + 0.028 * grove_n + 0.002 * single + 0.016 * far_grove + 0.0005 * fields + 0.012 * sstep(1800, 3000, r) * (d > 200)
     td = td * sstep(3600, 3000, r) * (d > 4)
+    td = td * sstep(10.0, 14.0, np.hypot(X - 43.0, Y + 90.0))                    # the lone ball tree under the railing view (r6 review), probed at px 460,690
     pd = 0.004 * sstep(3.0, 7.0, d) * sstep(35.0, 20.0, d) * (~near) * gap
     pd = pd + 0.006 * near * sstep(2.0, 6.0, d) * sstep(45.0, 25.0, d) * sstep(0.55, 0.68, fbm(X / 35.0, Y / 35.0, 3, 28))
     pd = pd + 0.0008 * near * (d > 40) * (r > 30) * (r < 600) * sstep(0.55, 0.7, clump)
