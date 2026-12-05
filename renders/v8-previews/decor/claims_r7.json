@@ -1,0 +1,74 @@
+[
+ {
+  "wb_K": 5000,
+  "ev": 0.5,
+  "shot": "foyer_console_close",
+  "object": "v8_decor Foyer carved teak jharokha mirror",
+  "claim": "jharokha old teak (all parts)",
+  "target_albedo": "#6b4423-#8a5a30",
+  "render_hex": "#4d3323",
+  "render_hex_lit": "#8a654c",
+  "n": 174,
+  "lit_R-B": 62
+ },
+ {
+  "wb_K": 5000,
+  "ev": 0.25,
+  "shot": "deck_hurricane",
+  "object": "v8_decor Deck brass hurricane lamp",
+  "claim": "hurricane lamp aged brass",
+  "target_albedo": "#8a6a35-#a8853f",
+  "render_hex": "#563f23",
+  "render_hex_lit": "#7a6039",
+  "n": 529,
+  "lit_R-B": 65
+ },
+ {
+  "wb_K": 5000,
+  "ev": 0.25,
+  "shot": "deck_hurricane",
+  "object": "v8_decor Deck brass hurricane lamp",
+  "claim": "hurricane chimney clear glass (sees the candle)",
+  "target_albedo": "transmission 1, #f4efe4 tint",
+  "render_hex": "#635144",
+  "render_hex_lit": "#887575",
+  "n": 601,
+  "lit_R-B": 19
+ },
+ {
+  "wb_K": 3250,
+  "ev": 0.0,
+  "shot": "bed2_bolster",
+  "object": "v8_decor Bedroom 2 ribbed ochre lamp W",
+  "claim": "B2 lamp matte ochre glaze",
+  "target_albedo": "#b97a24",
+  "render_hex": "#7b4d35",
+  "render_hex_lit": "#b3917a",
+  "n": 601,
+  "lit_R-B": 57
+ },
+ {
+  "wb_K": 4200,
+  "ev": 0.0,
+  "shot": "bed3_desk_lamp",
+  "object": "v8_decor Bedroom 3 indigo ceramic desk lamp",
+  "claim": "B3 desk lamp indigo glaze",
+  "target_albedo": "#243a7a",
+  "render_hex": "#3e3238",
+  "render_hex_lit": "#5f5350",
+  "n": 547,
+  "lit_R-B": 15
+ },
+ {
+  "wb_K": 4200,
+  "ev": 0.0,
+  "shot": "bed3_desk_lamp",
+  "object": "v8_decor Bedroom 3 indigo ceramic desk lamp",
+  "claim": "B3 desk lamp khadi drum (lit)",
+  "target_albedo": "#ece3cf",
+  "render_hex": "#cdad7f",
+  "render_hex_lit": "#f8e7c8",
+  "n": 601,
+  "lit_R-B": 48
+ }
+]
