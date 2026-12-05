@@ -1,0 +1,1290 @@
+{
+ "package": "v8_wetkitchen_larder",
+ "prefix": "v8_scullery",
+ "removed": [
+  "v8_walkin_pantry arch partition  [walk-in pantry build (not chosen)]",
+  "v8_walkin_pantry east partition  [walk-in pantry build (not chosen)]",
+  "v8_walkin_pantry fill hood alcove  [walk-in pantry build (not chosen)]",
+  "v8_walkin_pantry fill tall-unit wall  [walk-in pantry build (not chosen)]",
+  "v8_walkin_pantry jaali.teak  [walk-in pantry build (not chosen)]",
+  "v8_walkin_pantry pantry joinery.bronze  [walk-in pantry build (not chosen)]",
+  "v8_walkin_pantry pantry joinery.dark  [walk-in pantry build (not chosen)]",
+  "v8_walkin_pantry pantry joinery.led  [walk-in pantry build (not chosen)]",
+  "v8_walkin_pantry pantry joinery.oak  [walk-in pantry build (not chosen)]",
+  "v8_walkin_pantry pantry joinery.oakx  [walk-in pantry build (not chosen)]",
+  "v8_walkin_pantry pantry joinery.plinth  [walk-in pantry build (not chosen)]",
+  "v8_walkin_pantry pantry joinery.sage  [walk-in pantry build (not chosen)]",
+  "v8_walkin_pantry pantry joinery.sage_in  [walk-in pantry build (not chosen)]",
+  "v8_walkin_pantry pantry joinery.terrazzo  [walk-in pantry build (not chosen)]",
+  "v8_walkin_pantry shelf LED B 1.58  [walk-in pantry build (not chosen)]",
+  "v8_walkin_pantry shelf LED B 1.88  [walk-in pantry build (not chosen)]",
+  "v8_walkin_pantry shelf LED B 2.13  [walk-in pantry build (not chosen)]",
+  "v8_walkin_pantry shelf LED E 1.58  [walk-in pantry build (not chosen)]",
+  "v8_walkin_pantry shelf LED E 1.88  [walk-in pantry build (not chosen)]",
+  "v8_walkin_pantry shelf LED E 2.13  [walk-in pantry build (not chosen)]",
+  "v8_walkin_pantry shelf LED W 1.58  [walk-in pantry build (not chosen)]",
+  "v8_walkin_pantry shelf LED W 1.88  [walk-in pantry build (not chosen)]",
+  "v8_walkin_pantry shelf LED W 2.13  [walk-in pantry build (not chosen)]",
+  "v8_walkin_pantry skirting.skirt  [walk-in pantry build (not chosen)]",
+  "v8_walkin_pantry B basket garlic garlic  [walk-in pantry build (not chosen)]",
+  "v8_walkin_pantry B basket garlic stoneware bowl  [walk-in pantry build (not chosen)]",
+  "v8_walkin_pantry B big jar 0 stoneware  [walk-in pantry build (not chosen)]",
+  "v8_walkin_pantry B big jar 1 stoneware  [walk-in pantry build (not chosen)]",
+  "v8_walkin_pantry B bowls 0  [walk-in pantry build (not chosen)]",
+  "v8_walkin_pantry B bowls 1  [walk-in pantry build (not chosen)]",
+  "v8_walkin_pantry B bowls 2  [walk-in pantry build (not chosen)]",
+  "v8_walkin_pantry B bowls 3  [walk-in pantry build (not chosen)]",
+  "v8_walkin_pantry B crock 090  [walk-in pantry build (not chosen)]",
+  "v8_walkin_pantry B crock 090 lid  [walk-in pantry build (not chosen)]",
+  "v8_walkin_pantry B indigo crock  [walk-in pantry build (not chosen)]",
+  "v8_walkin_pantry B indigo crock lid  [walk-in pantry build (not chosen)]",
+  "v8_walkin_pantry B jar 090 0 contents  [walk-in pantry build (not chosen)]",
+  "v8_walkin_pantry B jar 090 0 glass  [walk-in pantry build (not chosen)]",
+  "v8_walkin_pantry B jar 090 0 label  [walk-in pantry build (not chosen)]",
+  "v8_walkin_pantry B jar 090 0 lid  [walk-in pantry build (not chosen)]",
+  "v8_walkin_pantry B jar 090 1 contents  [walk-in pantry build (not chosen)]",
+  "v8_walkin_pantry B jar 090 1 glass  [walk-in pantry build (not chosen)]",
+  "v8_walkin_pantry B jar 090 1 label  [walk-in pantry build (not chosen)]",
+  "v8_walkin_pantry B jar 090 1 lid  [walk-in pantry build (not chosen)]",
+  "v8_walkin_pantry B jar 090 2 contents  [walk-in pantry build (not chosen)]",
+  "v8_walkin_pantry B jar 090 2 glass  [walk-in pantry build (not chosen)]",
+  "v8_walkin_pantry B jar 090 2 label  [walk-in pantry build (not chosen)]",
+  "v8_walkin_pantry B jar 090 2 lid  [walk-in pantry build (not chosen)]",
+  "v8_walkin_pantry B jar 090 3 contents  [walk-in pantry build (not chosen)]",
+  "v8_walkin_pantry B jar 090 3 glass  [walk-in pantry build (not chosen)]",
+  "v8_walkin_pantry B jar 090 3 label  [walk-in pantry build (not chosen)]",
+  "v8_walkin_pantry B jar 090 3 lid  [walk-in pantry build (not chosen)]",
+  "v8_walkin_pantry B jar 125 0  [walk-in pantry build (not chosen)]",
+  "v8_walkin_pantry B jar 125 0 label  [walk-in pantry build (not chosen)]",
+  "v8_walkin_pantry B jar 125 0 lid  [walk-in pantry build (not chosen)]",
+  "v8_walkin_pantry B jar 125 1 stoneware  [walk-in pantry build (not chosen)]",
+  "v8_walkin_pantry B linen 0  [walk-in pantry build (not chosen)]",
+  "v8_walkin_pantry B linen 1  [walk-in pantry build (not chosen)]",
+  "v8_walkin_pantry B linen 2  [walk-in pantry build (not chosen)]",
+  "v8_walkin_pantry B masala dabba  [walk-in pantry build (not chosen)]",
+  "v8_walkin_pantry B masala dabba knob  [walk-in pantry build (not chosen)]",
+  "v8_walkin_pantry B saffron tin  [walk-in pantry build (not chosen)]",
+  "v8_walkin_pantry B saffron tin lid  [walk-in pantry build (not chosen)]",
+  "v8_walkin_pantry B spice jar 1 achar barni  [walk-in pantry build (not chosen)]",
+  "v8_walkin_pantry B spice jar 1 cloth cap  [walk-in pantry build (not chosen)]",
+  "v8_walkin_pantry B spice jar 1 tie  [walk-in pantry build (not chosen)]",
+  "v8_walkin_pantry B spice jar 2 stoneware  [walk-in pantry build (not chosen)]",
+  "v8_walkin_pantry B spice jar 3 brass dabba  [walk-in pantry build (not chosen)]",
+  "v8_walkin_pantry B stoneware 0  [walk-in pantry build (not chosen)]",
+  "v8_walkin_pantry B stoneware 1  [walk-in pantry build (not chosen)]",
+  "v8_walkin_pantry B stoneware 2  [walk-in pantry build (not chosen)]",
+  "v8_walkin_pantry B teak crate potato  [walk-in pantry build (not chosen)]",
+  "v8_walkin_pantry B teak crate.teak  [walk-in pantry build (not chosen)]",
+  "v8_walkin_pantry B top jar 1  [walk-in pantry build (not chosen)]",
+  "v8_walkin_pantry B top jar 1 label  [walk-in pantry build (not chosen)]",
+  "v8_walkin_pantry B top jar 1 lid  [walk-in pantry build (not chosen)]",
+  "v8_walkin_pantry E bowls 0  [walk-in pantry build (not chosen)]",
+  "v8_walkin_pantry E bowls 1  [walk-in pantry build (not chosen)]",
+  "v8_walkin_pantry E bowls 2  [walk-in pantry build (not chosen)]",
+  "v8_walkin_pantry E crock 160  [walk-in pantry build (not chosen)]",
+  "v8_walkin_pantry E crock 160 lid  [walk-in pantry build (not chosen)]",
+  "v8_walkin_pantry E jar 160 0 brass lid  [walk-in pantry build (not chosen)]",
+  "v8_walkin_pantry E jar 160 0 dal  [walk-in pantry build (not chosen)]",
+  "v8_walkin_pantry E jar 160 0 ribbed glass  [walk-in pantry build (not chosen)]",
+  "v8_walkin_pantry E jar 160 1 stoneware  [walk-in pantry build (not chosen)]",
+  "v8_walkin_pantry E saffron tin  [walk-in pantry build (not chosen)]",
+  "v8_walkin_pantry E saffron tin lid  [walk-in pantry build (not chosen)]",
+  "v8_walkin_pantry E spice jar 0 stoneware  [walk-in pantry build (not chosen)]",
+  "v8_walkin_pantry E spice jar 2 achar barni  [walk-in pantry build (not chosen)]",
+  "v8_walkin_pantry E spice jar 2 cloth cap  [walk-in pantry build (not chosen)]",
+  "v8_walkin_pantry E spice jar 2 tie  [walk-in pantry build (not chosen)]",
+  "v8_walkin_pantry E spice jar 3 stoneware  [walk-in pantry build (not chosen)]",
+  "v8_walkin_pantry E spice jar 4 brass dabba  [walk-in pantry build (not chosen)]",
+  "v8_walkin_pantry E teak crate onions onion  [walk-in pantry build (not chosen)]",
+  "v8_walkin_pantry E teak crate onions.teak  [walk-in pantry build (not chosen)]",
+  "v8_walkin_pantry E toaster.bronze  [walk-in pantry build (not chosen)]",
+  "v8_walkin_pantry E toaster.dark  [walk-in pantry build (not chosen)]",
+  "v8_walkin_pantry E toaster.enamel  [walk-in pantry build (not chosen)]",
+  "v8_walkin_pantry E toaster  [walk-in pantry build (not chosen)]",
+  "v8_walkin_pantry E top jar 0 achar barni  [walk-in pantry build (not chosen)]",
+  "v8_walkin_pantry E top jar 0 cloth cap  [walk-in pantry build (not chosen)]",
+  "v8_walkin_pantry E top jar 0 tie  [walk-in pantry build (not chosen)]",
+  "v8_walkin_pantry E top jar 1 stoneware  [walk-in pantry build (not chosen)]",
+  "v8_walkin_pantry brass ceiling fitting lens  [walk-in pantry build (not chosen)]",
+  "v8_walkin_pantry brass ceiling fitting ring  [walk-in pantry build (not chosen)]",
+  "v8_walkin_pantry flush globe lamp  [walk-in pantry build (not chosen)]",
+  "v8_walkin_pantry flush globe  [walk-in pantry build (not chosen)]",
+  "v8_walkin_pantry indigo saffron dhurrie runner_body  [walk-in pantry build (not chosen)]",
+  "v8_walkin_pantry indigo saffron dhurrie runner_fringe  [walk-in pantry build (not chosen)]",
+  "v8_walkin_pantry indigo saffron dhurrie runner  [walk-in pantry build (not chosen)]",
+  "v8_walkin_pantry towel 0  [walk-in pantry build (not chosen)]",
+  "v8_walkin_pantry towel 1  [walk-in pantry build (not chosen)]",
+  "v8_walkin_pantry W basket onions onion  [walk-in pantry build (not chosen)]",
+  "v8_walkin_pantry W basket onions stoneware bowl  [walk-in pantry build (not chosen)]",
+  "v8_walkin_pantry W basket potatoes potato  [walk-in pantry build (not chosen)]",
+  "v8_walkin_pantry W basket potatoes stoneware bowl  [walk-in pantry build (not chosen)]",
+  "v8_walkin_pantry W big jar 0 stoneware  [walk-in pantry build (not chosen)]",
+  "v8_walkin_pantry W big jar 1 brass dabba  [walk-in pantry build (not chosen)]",
+  "v8_walkin_pantry W bowls 0  [walk-in pantry build (not chosen)]",
+  "v8_walkin_pantry W bowls 1  [walk-in pantry build (not chosen)]",
+  "v8_walkin_pantry W bowls 2  [walk-in pantry build (not chosen)]",
+  "v8_walkin_pantry W bowls 3  [walk-in pantry build (not chosen)]",
+  "v8_walkin_pantry W brass degchi  [walk-in pantry build (not chosen)]",
+  "v8_walkin_pantry W cream crock  [walk-in pantry build (not chosen)]",
+  "v8_walkin_pantry W cream crock lid  [walk-in pantry build (not chosen)]",
+  "v8_walkin_pantry W dal jar 0  [walk-in pantry build (not chosen)]",
+  "v8_walkin_pantry W dal jar 0 label  [walk-in pantry build (not chosen)]",
+  "v8_walkin_pantry W dal jar 0 lid  [walk-in pantry build (not chosen)]",
+  "v8_walkin_pantry W dal jar 1 stoneware  [walk-in pantry build (not chosen)]",
+  "v8_walkin_pantry W indigo tin  [walk-in pantry build (not chosen)]",
+  "v8_walkin_pantry W indigo tin lid  [walk-in pantry build (not chosen)]",
+  "v8_walkin_pantry W jar 125 0 achar barni  [walk-in pantry build (not chosen)]",
+  "v8_walkin_pantry W jar 125 0 cloth cap  [walk-in pantry build (not chosen)]",
+  "v8_walkin_pantry W jar 125 0 tie  [walk-in pantry build (not chosen)]",
+  "v8_walkin_pantry W jar 125 1 stoneware  [walk-in pantry build (not chosen)]",
+  "v8_walkin_pantry W linen 0  [walk-in pantry build (not chosen)]",
+  "v8_walkin_pantry W linen 1  [walk-in pantry build (not chosen)]",
+  "v8_walkin_pantry W linen 2  [walk-in pantry build (not chosen)]",
+  "v8_walkin_pantry W linen 3  [walk-in pantry build (not chosen)]",
+  "v8_walkin_pantry W matka  [walk-in pantry build (not chosen)]",
+  "v8_walkin_pantry W oil bottle 0 cork  [walk-in pantry build (not chosen)]",
+  "v8_walkin_pantry W oil bottle 0 glass  [walk-in pantry build (not chosen)]",
+  "v8_walkin_pantry W oil bottle 0 oil  [walk-in pantry build (not chosen)]",
+  "v8_walkin_pantry W oil bottle 1 cork  [walk-in pantry build (not chosen)]",
+  "v8_walkin_pantry W oil bottle 1 glass  [walk-in pantry build (not chosen)]",
+  "v8_walkin_pantry W oil bottle 1 oil  [walk-in pantry build (not chosen)]",
+  "v8_walkin_pantry W oil bottle 2 brass lota  [walk-in pantry build (not chosen)]",
+  "v8_walkin_pantry W pickle crock  [walk-in pantry build (not chosen)]",
+  "v8_walkin_pantry W pickle crock lid  [walk-in pantry build (not chosen)]",
+  "v8_walkin_pantry W spice jar 0 brass dabba  [walk-in pantry build (not chosen)]",
+  "v8_walkin_pantry W spice jar 2  [walk-in pantry build (not chosen)]",
+  "v8_walkin_pantry W spice jar 2 label  [walk-in pantry build (not chosen)]",
+  "v8_walkin_pantry W spice jar 2 lid  [walk-in pantry build (not chosen)]",
+  "v8_walkin_pantry W spice jar 3 stoneware  [walk-in pantry build (not chosen)]",
+  "v8_walkin_pantry W top jar 0 tiffin handle  [walk-in pantry build (not chosen)]",
+  "v8_walkin_pantry W top jar 0 tiffin lid  [walk-in pantry build (not chosen)]",
+  "v8_walkin_pantry W top jar 0 tiffin tier 0  [walk-in pantry build (not chosen)]",
+  "v8_walkin_pantry W top jar 0 tiffin tier 1  [walk-in pantry build (not chosen)]",
+  "v8_walkin_pantry W top jar 0 tiffin tier 2  [walk-in pantry build (not chosen)]",
+  "v8_walkin_pantry W top jar 1 achar barni  [walk-in pantry build (not chosen)]",
+  "v8_walkin_pantry W top jar 1 cloth cap  [walk-in pantry build (not chosen)]",
+  "v8_walkin_pantry W top jar 1 tie  [walk-in pantry build (not chosen)]",
+  "v8_walkin_pantry styling  [walk-in pantry build (not chosen)]",
+  "v8_walkin_pantry tall unit.bronze  [walk-in pantry build (not chosen)]",
+  "v8_walkin_pantry tall unit.plinth  [walk-in pantry build (not chosen)]",
+  "v8_walkin_pantry tall unit.sage  [walk-in pantry build (not chosen)]",
+  "v8_walkin_pantry tall unit.sage_in  [walk-in pantry build (not chosen)]",
+  "v8_walkin_pantry towel rail.bronze  [walk-in pantry build (not chosen)]",
+  "v8_walkin_pantry utility brass ceiling cylinder baffle  [walk-in pantry build (not chosen)]",
+  "v8_walkin_pantry utility brass ceiling cylinder body  [walk-in pantry build (not chosen)]",
+  "v8_walkin_pantry utility brass ceiling cylinder lens  [walk-in pantry build (not chosen)]",
+  "v8_walkin_pantry utility brass ceiling cylinder spot  [walk-in pantry build (not chosen)]",
+  "v8_walkin_pantry utility brass ceiling cylinder  [walk-in pantry build (not chosen)]",
+  "v8_walkin_pantry utility door stop buffer  [walk-in pantry build (not chosen)]",
+  "v8_walkin_pantry utility door stop dome  [walk-in pantry build (not chosen)]",
+  "v8_walkin_pantry utility warm fill  [walk-in pantry build (not chosen)]",
+  "v8_walkin_pantry wet uppers.bronze  [walk-in pantry build (not chosen)]",
+  "v8_walkin_pantry wet uppers.led  [walk-in pantry build (not chosen)]",
+  "v8_walkin_pantry wet uppers.sage  [walk-in pantry build (not chosen)]",
+  "v8_walkin_pantry wet uppers.sage_in  [walk-in pantry build (not chosen)]",
+  "v8_walkin_pantry wet uppers.spot  [walk-in pantry build (not chosen)]",
+  "v8_walkin_pantry wet uppers.terrazzo  [walk-in pantry build (not chosen)]",
+  "v8_walkin_pantry Walk-in pantry (root)  [walk-in pantry build (not chosen)]",
+  "collection v8_walkin_pantry (empty)",
+  "Wet Kitchen \u2013 v7.black  [old v7 south run incl. the HOB (rebuilt as the scullery run)]",
+  "Wet Kitchen \u2013 v7.brass  [old v7 south run incl. the HOB (rebuilt as the scullery run)]",
+  "Wet Kitchen \u2013 v7.bronze  [old v7 south run incl. the HOB (rebuilt as the scullery run)]",
+  "Wet Kitchen \u2013 v7.ceramic  [old v7 south run incl. the HOB (rebuilt as the scullery run)]",
+  "Wet Kitchen \u2013 v7.glass  [old v7 south run incl. the HOB (rebuilt as the scullery run)]",
+  "Wet Kitchen \u2013 v7.iron  [old v7 south run incl. the HOB (rebuilt as the scullery run)]",
+  "Wet Kitchen \u2013 v7.plinth  [old v7 south run incl. the HOB (rebuilt as the scullery run)]",
+  "Wet Kitchen \u2013 v7.sage  [old v7 south run incl. the HOB (rebuilt as the scullery run)]",
+  "Wet Kitchen \u2013 v7.sage_in  [old v7 south run incl. the HOB (rebuilt as the scullery run)]",
+  "Wet Kitchen \u2013 v7.steel_satin  [old v7 south run incl. the HOB (rebuilt as the scullery run)]",
+  "Wet Kitchen \u2013 v7.terrazzo  [old v7 south run incl. the HOB (rebuilt as the scullery run)]",
+  "Wet Kitchen \u2013 hood light 0  [hood light (no stove)]",
+  "Wet Kitchen \u2013 hood light 1  [hood light (no stove)]",
+  "Wet Kitchen \u2013 under-unit glow 0  [stale light of the removed uppers]",
+  "Wet Kitchen \u2013 under-unit glow 1  [stale light of the removed uppers]",
+  "Wet Kitchen \u2013 utensil crock  [cooking-only prop]",
+  "Wet Kitchen \u2013 spoon 0  [cooking-only prop]",
+  "Wet Kitchen \u2013 spoon 1  [cooking-only prop]",
+  "Wet Kitchen \u2013 spoon 2  [cooking-only prop]",
+  "Wet Kitchen \u2013 board  [cooking-only prop (chopping board)]",
+  "Door Utility / Drying \u2013 Wet Kitchen handle  [moved 0.834 door of the walk-in model; rebuilt 0.90 in the surveyed opening]",
+  "Door Utility / Drying \u2013 Wet Kitchen hinge 1  [moved 0.834 door of the walk-in model; rebuilt 0.90 in the surveyed opening]",
+  "Door Utility / Drying \u2013 Wet Kitchen hinge 2  [moved 0.834 door of the walk-in model; rebuilt 0.90 in the surveyed opening]",
+  "Door Utility / Drying \u2013 Wet Kitchen hinge 3  [moved 0.834 door of the walk-in model; rebuilt 0.90 in the surveyed opening]",
+  "Door Utility / Drying \u2013 Wet Kitchen leaf  [moved 0.834 door of the walk-in model; rebuilt 0.90 in the surveyed opening]",
+  "Door Utility / Drying \u2013 Wet Kitchen lining  [moved 0.834 door of the walk-in model; rebuilt 0.90 in the surveyed opening]",
+  "Door Utility / Drying \u2013 Wet Kitchen threshold  [moved 0.834 door of the walk-in model; rebuilt 0.90 in the surveyed opening]",
+  "Door Utility / Drying \u2013 Wet Kitchen  [moved 0.834 door of the walk-in model; rebuilt 0.90 in the surveyed opening]"
+ ],
+ "moved": [
+  "Wet Kitchen \u2013 copper bell pendant: pendant (+ canopy, rod, shade, diffuser, lamp) onto the surveyed ceiling point (-5.039, 6.063) on the room axis (d = +0.661, -0.004, -0.000)",
+  "Wet Kitchen \u2013 beam spot 0 lamp: re-aimed at the sink bowl (-5.909, 5.15, 0.75) (was 3.5 deg off)",
+  "Wet Kitchen \u2013 beam spot 1 lamp: re-aimed at the landing worktop (-4.36, 5.13, 0.91) (was 8.2 deg off)",
+  "Wet Kitchen \u2013 brass soap dish: -> (-5.47, 4.885, 0.91) (worktop beside the sink) (d = +0.090, -0.012, +0.000)",
+  "Wet Kitchen \u2013 soap: -> (-5.47, 4.885, 0.917) (worktop beside the sink) (d = +0.090, -0.012, +0.000)"
+ ],
+ "modified": [
+  "Walls: W-wall strip x -6.389..-6.289 restored to the SURVEYED state: wall | D6 opening y 5.778..6.678 head 2.4 | wall (21 faces replaced by 14; faces 3670 -> 3665). Removes the walk-in model's infill and closes its moved opening y 5.473..6.307 (a model artefact, never built): a restoration, not wall work"
+ ],
+ "created": [
+  "v8_scullery Door Utility / Drying \u2013 Wet Kitchen",
+  "v8_scullery Door Utility / Drying \u2013 Wet Kitchen lining",
+  "v8_scullery Door Utility / Drying \u2013 Wet Kitchen leaf",
+  "v8_scullery Door Utility / Drying \u2013 Wet Kitchen handle",
+  "v8_scullery Door Utility / Drying \u2013 Wet Kitchen hinge 1",
+  "v8_scullery Door Utility / Drying \u2013 Wet Kitchen hinge 2",
+  "v8_scullery Door Utility / Drying \u2013 Wet Kitchen hinge 3",
+  "v8_scullery Door Utility / Drying \u2013 Wet Kitchen threshold",
+  "v8_scullery S run.skirt",
+  "v8_scullery S run.sage_in",
+  "v8_scullery S run.sage",
+  "v8_scullery S run.bronze",
+  "v8_scullery S run.ceramic",
+  "v8_scullery S run.terrazzo",
+  "v8_scullery S run.steel",
+  "v8_scullery S run.dark",
+  "v8_scullery dishwasher door.sage",
+  "v8_scullery dishwasher door.bronze",
+  "v8_scullery dishwasher door.steel",
+  "v8_scullery dishwasher door",
+  "v8_scullery uppers.sage",
+  "v8_scullery uppers.oakx",
+  "v8_scullery uppers.bronze",
+  "v8_scullery uppers.led",
+  "v8_scullery uppers.oak",
+  "v8_scullery uppers.sage_in",
+  "v8_scullery uppers.pane",
+  "v8_scullery task strip sink + DW",
+  "v8_scullery task strip landing",
+  "v8_scullery glazed cupboard LED 0",
+  "v8_scullery glazed cupboard LED 1",
+  "v8_scullery glazed cupboard LED 2",
+  "v8_scullery glazed cupboard LED 3",
+  "v8_scullery glazed cupboard LED 4",
+  "v8_scullery glazed cupboard LED 5",
+  "v8_scullery larder drawer D1",
+  "v8_scullery larder drawer D1.oakx",
+  "v8_scullery larder drawer D1.oak",
+  "v8_scullery larder drawer D2",
+  "v8_scullery larder drawer D2.oakx",
+  "v8_scullery larder drawer D2.oak",
+  "v8_scullery tall W leaf lower",
+  "v8_scullery tall W leaf lower.sage",
+  "v8_scullery tall W leaf lower.bronze",
+  "v8_scullery tall W leaf upper",
+  "v8_scullery tall W leaf upper.sage",
+  "v8_scullery tall W leaf upper.bronze",
+  "v8_scullery larder W leaf lower",
+  "v8_scullery larder W leaf lower.sage",
+  "v8_scullery larder W leaf lower.bronze",
+  "v8_scullery larder W leaf lower.oakz",
+  "v8_scullery larder W leaf lower.oakx",
+  "v8_scullery larder W leaf upper",
+  "v8_scullery larder W leaf upper.sage",
+  "v8_scullery larder W leaf upper.bronze",
+  "v8_scullery larder E leaf lower",
+  "v8_scullery larder E leaf lower.sage",
+  "v8_scullery larder E leaf lower.bronze",
+  "v8_scullery larder E leaf lower.oakz",
+  "v8_scullery larder E leaf lower.oakx",
+  "v8_scullery larder E leaf upper",
+  "v8_scullery larder E leaf upper.sage",
+  "v8_scullery larder E leaf upper.bronze",
+  "v8_scullery tall E leaf lower",
+  "v8_scullery tall E leaf lower.sage",
+  "v8_scullery tall E leaf lower.bronze",
+  "v8_scullery tall E leaf upper",
+  "v8_scullery tall E leaf upper.sage",
+  "v8_scullery tall E leaf upper.bronze",
+  "v8_scullery N larder wall.skirt",
+  "v8_scullery N larder wall.sage",
+  "v8_scullery N larder wall.oakx",
+  "v8_scullery N larder wall.sage_in",
+  "v8_scullery N larder wall.oakz",
+  "v8_scullery N larder wall.bronze",
+  "v8_scullery N larder wall.dark",
+  "v8_scullery N larder wall.led",
+  "v8_scullery larder LED 1.40",
+  "v8_scullery larder LED 1.90 W",
+  "v8_scullery larder LED 1.90 E",
+  "v8_scullery skirting.skirt",
+  "v8_scullery styling",
+  "v8_scullery larder stand mixer base",
+  "v8_scullery larder stand mixer column",
+  "v8_scullery larder stand mixer head",
+  "v8_scullery larder stand mixer hub",
+  "v8_scullery larder stand mixer bowl",
+  "v8_scullery larder stand mixer bowl plate",
+  "v8_scullery larder stand mixer beater shaft",
+  "v8_scullery larder kitchen scales base",
+  "v8_scullery larder kitchen scales body",
+  "v8_scullery larder kitchen scales dial",
+  "v8_scullery larder kitchen scales needle",
+  "v8_scullery larder kitchen scales bowl",
+  "v8_scullery larder counter bowl 0",
+  "v8_scullery larder counter bowl 1",
+  "v8_scullery larder 1.40 jar 0 glass",
+  "v8_scullery larder 1.40 jar 0 contents",
+  "v8_scullery larder 1.40 jar 0 lid",
+  "v8_scullery larder 1.40 jar 1 glass",
+  "v8_scullery larder 1.40 jar 1 contents",
+  "v8_scullery larder 1.40 jar 1 lid",
+  "v8_scullery larder 1.40 jar 2 glass",
+  "v8_scullery larder 1.40 jar 2 contents",
+  "v8_scullery larder 1.40 jar 2 lid",
+  "v8_scullery larder 1.40 jar 3 glass",
+  "v8_scullery larder 1.40 jar 3 contents",
+  "v8_scullery larder 1.40 jar 3 lid",
+  "v8_scullery larder 1.40 bottle 0 glass",
+  "v8_scullery larder 1.40 bottle 0 oil",
+  "v8_scullery larder 1.40 bottle 0 cork",
+  "v8_scullery larder 1.40 bottle 0 label",
+  "v8_scullery larder 1.40 bottle 1 glass",
+  "v8_scullery larder 1.40 bottle 1 oil",
+  "v8_scullery larder 1.40 bottle 1 cork",
+  "v8_scullery larder 1.40 bottle 1 label",
+  "v8_scullery larder 1.40 bottle 2 glass",
+  "v8_scullery larder 1.40 bottle 2 oil",
+  "v8_scullery larder 1.40 bottle 2 cork",
+  "v8_scullery larder 1.40 bottle 2 label",
+  "v8_scullery larder 1.40 dabba 0",
+  "v8_scullery larder 1.40 dabba 0 cap",
+  "v8_scullery larder 1.40 dabba 1",
+  "v8_scullery larder 1.40 dabba 1 cap",
+  "v8_scullery larder 1.65 cookbooks 0",
+  "v8_scullery larder 1.65 cookbooks 1",
+  "v8_scullery larder 1.65 cookbooks 2",
+  "v8_scullery larder 1.65 cookbooks 3",
+  "v8_scullery larder 1.65 cookbooks 4",
+  "v8_scullery larder 1.65 cookbooks 5",
+  "v8_scullery larder 1.65 jar 0 glass",
+  "v8_scullery larder 1.65 jar 0 contents",
+  "v8_scullery larder 1.65 jar 0 lid",
+  "v8_scullery larder 1.65 jar 1 glass",
+  "v8_scullery larder 1.65 jar 1 contents",
+  "v8_scullery larder 1.65 jar 1 lid",
+  "v8_scullery larder 1.65 plate 0",
+  "v8_scullery larder 1.65 plate 1",
+  "v8_scullery larder 1.65 plate 2",
+  "v8_scullery larder 1.65 plate 3",
+  "v8_scullery larder 1.65 plate 4",
+  "v8_scullery larder 1.90 jar 0 glass",
+  "v8_scullery larder 1.90 jar 0 contents",
+  "v8_scullery larder 1.90 jar 0 lid",
+  "v8_scullery larder 1.90 jar 1 glass",
+  "v8_scullery larder 1.90 jar 1 contents",
+  "v8_scullery larder 1.90 jar 1 lid",
+  "v8_scullery larder 1.90 jar 2 glass",
+  "v8_scullery larder 1.90 jar 2 contents",
+  "v8_scullery larder 1.90 jar 2 lid",
+  "v8_scullery larder 1.90 jar 3 glass",
+  "v8_scullery larder 1.90 jar 3 contents",
+  "v8_scullery larder 1.90 jar 3 lid",
+  "v8_scullery larder 1.90 plate 0",
+  "v8_scullery larder 1.90 plate 1",
+  "v8_scullery larder 1.90 plate 2",
+  "v8_scullery larder 1.90 plate 3",
+  "v8_scullery larder 1.90 bowls 0",
+  "v8_scullery larder 1.90 bowls 1",
+  "v8_scullery larder 1.90 bowls 2",
+  "v8_scullery larder 2.15 brass vessel 0",
+  "v8_scullery larder 2.15 bharani",
+  "v8_scullery larder 2.15 bharani lid",
+  "v8_scullery larder 2.15 bharani small",
+  "v8_scullery larder 2.15 bharani small lid",
+  "v8_scullery rack plate 00",
+  "v8_scullery rack plate 01",
+  "v8_scullery rack plate 02",
+  "v8_scullery rack plate 03",
+  "v8_scullery rack plate 04",
+  "v8_scullery rack plate 05",
+  "v8_scullery rack cup 00",
+  "v8_scullery rack cup 01",
+  "v8_scullery rack cup 02",
+  "v8_scullery rack bowls 0 0",
+  "v8_scullery rack bowls 0 1",
+  "v8_scullery rack bowls 0 2",
+  "v8_scullery rack plate 10",
+  "v8_scullery rack plate 11",
+  "v8_scullery rack plate 12",
+  "v8_scullery rack plate 13",
+  "v8_scullery rack plate 14",
+  "v8_scullery rack plate 15",
+  "v8_scullery rack plate 16",
+  "v8_scullery rack plate 17",
+  "v8_scullery rack plate 18",
+  "v8_scullery rack plate 19",
+  "v8_scullery rack plate 110",
+  "v8_scullery rack cup 10",
+  "v8_scullery rack cup 11",
+  "v8_scullery rack cup 12",
+  "v8_scullery rack cup 13",
+  "v8_scullery rack bowls 1 0",
+  "v8_scullery rack bowls 1 1",
+  "v8_scullery rack bowls 1 2",
+  "v8_scullery landing glass 00",
+  "v8_scullery landing glass 01",
+  "v8_scullery landing glass 02",
+  "v8_scullery landing glass 03",
+  "v8_scullery landing bowls 0 0",
+  "v8_scullery landing bowls 0 1",
+  "v8_scullery landing bowls 0 2",
+  "v8_scullery landing cup 00",
+  "v8_scullery landing cup 01",
+  "v8_scullery landing cup 02",
+  "v8_scullery landing glass 10",
+  "v8_scullery landing glass 11",
+  "v8_scullery landing glass 12",
+  "v8_scullery landing glass 13",
+  "v8_scullery landing bowls 1 0",
+  "v8_scullery landing bowls 1 1",
+  "v8_scullery landing bowls 1 2",
+  "v8_scullery landing cup 10",
+  "v8_scullery landing cup 11",
+  "v8_scullery landing cup 12",
+  "v8_scullery landing plate 0",
+  "v8_scullery landing plate 1",
+  "v8_scullery landing plate 2",
+  "v8_scullery landing plate 3",
+  "v8_scullery landing katori 0",
+  "v8_scullery landing katori 1",
+  "v8_scullery landing tea towel",
+  "v8_scullery sink brush pot",
+  "v8_scullery sink brush handle",
+  "v8_scullery sink brush head",
+  "v8_scullery larder drawer D1 rice bin",
+  "v8_scullery larder drawer D1 rice bin lid",
+  "v8_scullery larder drawer D1 atta bin",
+  "v8_scullery larder drawer D1 dal tin",
+  "v8_scullery larder drawer D2 rice bin",
+  "v8_scullery larder drawer D2 rice bin lid",
+  "v8_scullery larder drawer D2 atta bin",
+  "v8_scullery larder drawer D2 dal tin",
+  "v8_scullery larder W rack bottle 00 glass",
+  "v8_scullery larder W rack bottle 00 oil",
+  "v8_scullery larder W rack bottle 00 cork",
+  "v8_scullery larder W rack bottle 00 label",
+  "v8_scullery larder W rack bottle 01 glass",
+  "v8_scullery larder W rack bottle 01 oil",
+  "v8_scullery larder W rack bottle 01 cork",
+  "v8_scullery larder W rack bottle 01 label",
+  "v8_scullery larder W rack bottle 02 glass",
+  "v8_scullery larder W rack bottle 02 oil",
+  "v8_scullery larder W rack bottle 02 cork",
+  "v8_scullery larder W rack bottle 02 label",
+  "v8_scullery larder W rack spice 10",
+  "v8_scullery larder W rack spice 10 fill",
+  "v8_scullery larder W rack spice 10 lid",
+  "v8_scullery larder W rack spice 11",
+  "v8_scullery larder W rack spice 11 fill",
+  "v8_scullery larder W rack spice 11 lid",
+  "v8_scullery larder W rack spice 12",
+  "v8_scullery larder W rack spice 12 fill",
+  "v8_scullery larder W rack spice 12 lid",
+  "v8_scullery larder W rack spice 13",
+  "v8_scullery larder W rack spice 13 fill",
+  "v8_scullery larder W rack spice 13 lid",
+  "v8_scullery larder W rack spice 14",
+  "v8_scullery larder W rack spice 14 fill",
+  "v8_scullery larder W rack spice 14 lid",
+  "v8_scullery larder W rack spice 15",
+  "v8_scullery larder W rack spice 15 fill",
+  "v8_scullery larder W rack spice 15 lid",
+  "v8_scullery larder W rack spice 16",
+  "v8_scullery larder W rack spice 16 fill",
+  "v8_scullery larder W rack spice 16 lid",
+  "v8_scullery larder W rack bottle 20 glass",
+  "v8_scullery larder W rack bottle 20 oil",
+  "v8_scullery larder W rack bottle 20 cork",
+  "v8_scullery larder W rack bottle 20 label",
+  "v8_scullery larder W rack bottle 21 glass",
+  "v8_scullery larder W rack bottle 21 oil",
+  "v8_scullery larder W rack bottle 21 cork",
+  "v8_scullery larder W rack bottle 21 label",
+  "v8_scullery larder W rack bottle 22 glass",
+  "v8_scullery larder W rack bottle 22 oil",
+  "v8_scullery larder W rack bottle 22 cork",
+  "v8_scullery larder W rack bottle 22 label",
+  "v8_scullery larder W rack spice 30",
+  "v8_scullery larder W rack spice 30 fill",
+  "v8_scullery larder W rack spice 30 lid",
+  "v8_scullery larder W rack spice 31",
+  "v8_scullery larder W rack spice 31 fill",
+  "v8_scullery larder W rack spice 31 lid",
+  "v8_scullery larder W rack spice 32",
+  "v8_scullery larder W rack spice 32 fill",
+  "v8_scullery larder W rack spice 32 lid",
+  "v8_scullery larder W rack spice 33",
+  "v8_scullery larder W rack spice 33 fill",
+  "v8_scullery larder W rack spice 33 lid",
+  "v8_scullery larder W rack spice 34",
+  "v8_scullery larder W rack spice 34 fill",
+  "v8_scullery larder W rack spice 34 lid",
+  "v8_scullery larder W rack spice 35",
+  "v8_scullery larder W rack spice 35 fill",
+  "v8_scullery larder W rack spice 35 lid",
+  "v8_scullery larder W rack spice 36",
+  "v8_scullery larder W rack spice 36 fill",
+  "v8_scullery larder W rack spice 36 lid",
+  "v8_scullery larder W rack spice 40",
+  "v8_scullery larder W rack spice 40 fill",
+  "v8_scullery larder W rack spice 40 lid",
+  "v8_scullery larder W rack spice 41",
+  "v8_scullery larder W rack spice 41 fill",
+  "v8_scullery larder W rack spice 41 lid",
+  "v8_scullery larder W rack spice 42",
+  "v8_scullery larder W rack spice 42 fill",
+  "v8_scullery larder W rack spice 42 lid",
+  "v8_scullery larder W rack spice 43",
+  "v8_scullery larder W rack spice 43 fill",
+  "v8_scullery larder W rack spice 43 lid",
+  "v8_scullery larder W rack spice 44",
+  "v8_scullery larder W rack spice 44 fill",
+  "v8_scullery larder W rack spice 44 lid",
+  "v8_scullery larder W rack spice 45",
+  "v8_scullery larder W rack spice 45 fill",
+  "v8_scullery larder W rack spice 45 lid",
+  "v8_scullery larder W rack spice 46",
+  "v8_scullery larder W rack spice 46 fill",
+  "v8_scullery larder W rack spice 46 lid",
+  "v8_scullery larder E rack spice 00",
+  "v8_scullery larder E rack spice 00 fill",
+  "v8_scullery larder E rack spice 00 lid",
+  "v8_scullery larder E rack spice 01",
+  "v8_scullery larder E rack spice 01 fill",
+  "v8_scullery larder E rack spice 01 lid",
+  "v8_scullery larder E rack spice 02",
+  "v8_scullery larder E rack spice 02 fill",
+  "v8_scullery larder E rack spice 02 lid",
+  "v8_scullery larder E rack spice 03",
+  "v8_scullery larder E rack spice 03 fill",
+  "v8_scullery larder E rack spice 03 lid",
+  "v8_scullery larder E rack spice 04",
+  "v8_scullery larder E rack spice 04 fill",
+  "v8_scullery larder E rack spice 04 lid",
+  "v8_scullery larder E rack spice 05",
+  "v8_scullery larder E rack spice 05 fill",
+  "v8_scullery larder E rack spice 05 lid",
+  "v8_scullery larder E rack spice 06",
+  "v8_scullery larder E rack spice 06 fill",
+  "v8_scullery larder E rack spice 06 lid",
+  "v8_scullery larder E rack bottle 10 glass",
+  "v8_scullery larder E rack bottle 10 oil",
+  "v8_scullery larder E rack bottle 10 cork",
+  "v8_scullery larder E rack bottle 10 label",
+  "v8_scullery larder E rack bottle 11 glass",
+  "v8_scullery larder E rack bottle 11 oil",
+  "v8_scullery larder E rack bottle 11 cork",
+  "v8_scullery larder E rack bottle 11 label",
+  "v8_scullery larder E rack bottle 12 glass",
+  "v8_scullery larder E rack bottle 12 oil",
+  "v8_scullery larder E rack bottle 12 cork",
+  "v8_scullery larder E rack bottle 12 label",
+  "v8_scullery larder E rack spice 20",
+  "v8_scullery larder E rack spice 20 fill",
+  "v8_scullery larder E rack spice 20 lid",
+  "v8_scullery larder E rack spice 21",
+  "v8_scullery larder E rack spice 21 fill",
+  "v8_scullery larder E rack spice 21 lid",
+  "v8_scullery larder E rack spice 22",
+  "v8_scullery larder E rack spice 22 fill",
+  "v8_scullery larder E rack spice 22 lid",
+  "v8_scullery larder E rack spice 23",
+  "v8_scullery larder E rack spice 23 fill",
+  "v8_scullery larder E rack spice 23 lid",
+  "v8_scullery larder E rack spice 24",
+  "v8_scullery larder E rack spice 24 fill",
+  "v8_scullery larder E rack spice 24 lid",
+  "v8_scullery larder E rack spice 25",
+  "v8_scullery larder E rack spice 25 fill",
+  "v8_scullery larder E rack spice 25 lid",
+  "v8_scullery larder E rack spice 26",
+  "v8_scullery larder E rack spice 26 fill",
+  "v8_scullery larder E rack spice 26 lid",
+  "v8_scullery larder E rack bottle 30 glass",
+  "v8_scullery larder E rack bottle 30 oil",
+  "v8_scullery larder E rack bottle 30 cork",
+  "v8_scullery larder E rack bottle 30 label",
+  "v8_scullery larder E rack bottle 31 glass",
+  "v8_scullery larder E rack bottle 31 oil",
+  "v8_scullery larder E rack bottle 31 cork",
+  "v8_scullery larder E rack bottle 31 label",
+  "v8_scullery larder E rack bottle 32 glass",
+  "v8_scullery larder E rack bottle 32 oil",
+  "v8_scullery larder E rack bottle 32 cork",
+  "v8_scullery larder E rack bottle 32 label",
+  "v8_scullery larder E rack spice 40",
+  "v8_scullery larder E rack spice 40 fill",
+  "v8_scullery larder E rack spice 40 lid",
+  "v8_scullery larder E rack spice 41",
+  "v8_scullery larder E rack spice 41 fill",
+  "v8_scullery larder E rack spice 41 lid",
+  "v8_scullery larder E rack spice 42",
+  "v8_scullery larder E rack spice 42 fill",
+  "v8_scullery larder E rack spice 42 lid",
+  "v8_scullery larder E rack spice 43",
+  "v8_scullery larder E rack spice 43 fill",
+  "v8_scullery larder E rack spice 43 lid",
+  "v8_scullery larder E rack spice 44",
+  "v8_scullery larder E rack spice 44 fill",
+  "v8_scullery larder E rack spice 44 lid",
+  "v8_scullery larder E rack spice 45",
+  "v8_scullery larder E rack spice 45 fill",
+  "v8_scullery larder E rack spice 45 lid",
+  "v8_scullery larder E rack spice 46",
+  "v8_scullery larder E rack spice 46 fill",
+  "v8_scullery larder E rack spice 46 lid"
+ ],
+ "notes": [
+  "Utility door D6: doors.make_door 0.90 x 2.40, teak lining, stone threshold, single teak leaf (old leaf materials kept) hinged on the S jamb (as in the current scene) swinging into the Utility; free swing 0..71 deg (first clash at 72 deg with the existing washer / sink stand). Modelled CLOSED with a concealed overhead door closer (no hold-open stay, no floor stop): standing open it would shut off the S end of the Utility - the Utility passage past the leaf is >= 0.60 only up to 14 deg (0.811 closed, 0.001 at 71 deg). If the client wants it to stand open, the alternative is the bi-fold from the walk-in study (0.82 clear, folds to 90 deg)",
+  "skirting: terracotta tile 100 x 8 between the runs, stopping at D6 and at the main-kitchen opening; no skirting exists on the Utility face (scanned)"
+ ],
+ "asserts": {
+  "old_builds_removed": {
+   "ok": true,
+   "value": {
+    "left": [],
+    "rays +y from y 6.0 z 1.2": [
+     [
+      -6.1,
+      6.804,
+      "v8_scullery tall W leaf lower.sage"
+     ],
+     [
+      -5.4,
+      6.804,
+      "v8_scullery larder W leaf lower.sage"
+     ],
+     [
+      -5.1,
+      6.804,
+      "v8_scullery larder W leaf lower.sage"
+     ],
+     [
+      -4.7,
+      6.804,
+      "v8_scullery larder E leaf lower.sage"
+     ],
+     [
+      -3.95,
+      6.804,
+      "v8_scullery tall E leaf lower.sage"
+     ]
+    ]
+   }
+  },
+  "no_hob_hood_gas": {
+   "ok": true,
+   "value": []
+  },
+  "walls_surveyed_D6_opening": {
+   "ok": true,
+   "value": {
+    "pass y5.8 z0.05": null,
+    "pass y5.8 z1.2": null,
+    "pass y5.8 z2.35": null,
+    "pass y6.23 z0.05": null,
+    "pass y6.23 z1.2": null,
+    "pass y6.23 z2.35": null,
+    "pass y6.65 z0.05": null,
+    "pass y6.65 z1.2": null,
+    "pass y6.65 z2.35": null,
+    "hit y5.7 z1.0": -6.289,
+    "hit y6.75 z1.0": -6.289,
+    "hit y6.23 z2.45": -6.289,
+    "hit y5.5 z1.0": -6.289,
+    "hit y5.62 z2.0": -6.289
+   }
+  },
+  "no_new_recess": {
+   "ok": true,
+   "value": {
+    "walls_faces_outside_W_strip_unchanged": true,
+    "faces_outside_strip": 3649,
+    "W_strip_faces": 16,
+    "W_strip == surveyed target (14 faces)": true,
+    "strip_extra": [],
+    "strip_missing": [],
+    "room_planes (S 4.797 / N 7.397 / E -3.769) all hit": true,
+    "misses": {},
+    "niche Z4-3": "surveyed 200 mm niche not cut in the model; left as it is (no joinery built into it)"
+   }
+  },
+  "D6_geometry": {
+   "ok": true,
+   "value": {
+    "lining": [
+     [
+      -6.395,
+      5.778,
+      0.0
+     ],
+     [
+      -6.283,
+      6.678,
+      2.4
+     ]
+    ],
+    "hinge1_y (S jamb)": 5.779,
+    "closed leaf x (in its rebate, Utility side of the opening)": [
+     -6.395,
+     -6.355
+    ],
+    "closed leaf y": [
+     5.78,
+     6.63
+    ]
+   }
+  },
+  "D6_swing_free": {
+   "ok": true,
+   "value": {
+    "model_state": "CLOSED (door closer; no hold-open)",
+    "free_swing_deg": 71,
+    "first_clash_deg": 72,
+    "clear_width_at_doorway (leaf at free swing)": 0.813,
+    "lining_clear": 0.82,
+    "Utility passage leaf/lever -> fixtures, closed": 0.811,
+    "Utility passage at 71 deg (transient, while passing through)": 0.001,
+    "largest angle with Utility passage >= 0.60": 14,
+    "leaf verts in the Utility corridor to the Maid door (x -7.206..-6.489, y > 6.20)": 0,
+    "Utility corridor width (existing sink stand -> WK wall; existing, unchanged)": 0.817,
+    "rule": "at its working (rest) angle the leaf leaves >= 0.60 to the Utility fixtures; it swings free far enough for >= 0.80 clear"
+   }
+  },
+  "larder_and_tall_doors_open_90plus": {
+   "ok": true,
+   "value": {
+    "swing_free_to": {
+     "tall W lower": {
+      "free_to_deg": 135,
+      "required": 95
+     },
+     "tall W upper": {
+      "free_to_deg": 135,
+      "required": 95
+     },
+     "larder W lower": {
+      "free_to_deg": 135,
+      "required": 115
+     },
+     "larder W upper": {
+      "free_to_deg": 135,
+      "required": 95
+     },
+     "larder E lower": {
+      "free_to_deg": 135,
+      "required": 115
+     },
+     "larder E upper": {
+      "free_to_deg": 135,
+      "required": 95
+     },
+     "tall E lower": {
+      "free_to_deg": 135,
+      "required": 95
+     },
+     "tall E upper": {
+      "free_to_deg": 135,
+      "required": 95
+     }
+    },
+    "sweep_extents": {
+     "tall W lower 0..min(free,120)": {
+      "x": [
+       -6.269,
+       -5.325
+      ],
+      "y_min": 6.17,
+      "verts_in_D6_or_opening_box_at_90": {
+       "D6 approach": 0,
+       "kitchen opening": 0
+      }
+     },
+     "tall W upper 0..min(free,120)": {
+      "x": [
+       -6.269,
+       -5.325
+      ],
+      "y_min": 6.17,
+      "verts_in_D6_or_opening_box_at_90": {
+       "D6 approach": 0,
+       "kitchen opening": 0
+      }
+     },
+     "larder W lower 0..min(free,120)": {
+      "x": [
+       -5.912,
+       -5.03
+      ],
+      "y_min": 6.212,
+      "verts_in_D6_or_opening_box_at_90": {
+       "D6 approach": 0,
+       "kitchen opening": 0
+      }
+     },
+     "larder W upper 0..min(free,120)": {
+      "x": [
+       -5.912,
+       -5.03
+      ],
+      "y_min": 6.212,
+      "verts_in_D6_or_opening_box_at_90": {
+       "D6 approach": 0,
+       "kitchen opening": 0
+      }
+     },
+     "larder E lower 0..min(free,120)": {
+      "x": [
+       -5.027,
+       -4.146
+      ],
+      "y_min": 6.212,
+      "verts_in_D6_or_opening_box_at_90": {
+       "D6 approach": 0,
+       "kitchen opening": 0
+      }
+     },
+     "larder E upper 0..min(free,120)": {
+      "x": [
+       -5.027,
+       -4.146
+      ],
+      "y_min": 6.212,
+      "verts_in_D6_or_opening_box_at_90": {
+       "D6 approach": 0,
+       "kitchen opening": 0
+      }
+     },
+     "tall E lower 0..min(free,120)": {
+      "x": [
+       -4.733,
+       -3.789
+      ],
+      "y_min": 6.171,
+      "verts_in_D6_or_opening_box_at_90": {
+       "D6 approach": 0,
+       "kitchen opening": 0
+      }
+     },
+     "tall E upper 0..min(free,120)": {
+      "x": [
+       -4.733,
+       -3.789
+      ],
+      "y_min": 6.171,
+      "verts_in_D6_or_opening_box_at_90": {
+       "D6 approach": 0,
+       "kitchen opening": 0
+      }
+     }
+    },
+    "pairs_open_together_clash": {
+     "tall W lower + larder W lower @ 90": false,
+     "larder E lower + tall E lower @ 90": false,
+     "larder W lower + larder E lower @ 115": false,
+     "tall W upper + larder W upper @ 90": false,
+     "larder E upper + tall E upper @ 90": false,
+     "larder W upper + larder E upper @ 110": false,
+     "tall W lower @90 vs DW door open": false,
+     "tall W upper @90 vs DW door open": false,
+     "larder W lower @90 vs DW door open": false,
+     "larder W upper @90 vs DW door open": false,
+     "larder E lower @90 vs DW door open": false,
+     "larder E upper @90 vs DW door open": false,
+     "tall E lower @90 vs DW door open": false,
+     "tall E upper @90 vs DW door open": false
+    },
+    "all_lower_leaves_open_together + drawers out (clash)": {
+     "tall W + larder W @90": false,
+     "tall W + larder E @90": false,
+     "tall W + tall E @90": false,
+     "larder W + larder E @90": false,
+     "larder W + tall E @90": false,
+     "larder E + tall E @90": false,
+     "larder drawer D1 out 0.3 (all 4 lower leaves @90)": false,
+     "larder drawer D1 out 0.45 (all 4 lower leaves @90)": false,
+     "larder drawer D2 out 0.3 (all 4 lower leaves @90)": false,
+     "larder drawer D2 out 0.45 (all 4 lower leaves @90)": false,
+     "larder W + larder E @115": false,
+     "larder drawer D1 out 0.3 (larder leaves @115)": false,
+     "larder drawer D1 out 0.45 (larder leaves @115)": false,
+     "larder drawer D2 out 0.3 (larder leaves @115)": false,
+     "larder drawer D2 out 0.45 (larder leaves @115)": false
+    },
+    "adjacent tall + larder leaves open together up to (deg)": {
+     "tall W + larder W": 90,
+     "larder E + tall E": 90
+    },
+    "rule": "open leaves stay west of the opening plane x -3.769 and never stand in front of D6 (x < -5.689)"
+   }
+  },
+  "aisle_ge_1m": {
+   "ok": true,
+   "value": {
+    "S_run_front_incl_pulls": 5.443,
+    "N_fronts_incl_knobs": 6.7667,
+    "clear": 1.324,
+    "worktop_to_larder_face": 1.361
+   }
+  },
+  "dw_open_pass_ge_0.6": {
+   "ok": true,
+   "value": {
+    "door_reaches_y": 6.142,
+    "left_to_N_run": 0.625
+   }
+  },
+  "openings_and_route_clear": {
+   "ok": true,
+   "value": {
+    "occupied": {
+     "D6 + WK approach": [],
+     "kitchen opening 0.918": [],
+     "route band (closed doors; 0.20 off the side walls, where the E-wall sconce hangs at 1.72-1.90)": []
+    },
+    "route": {
+     "WK route width (S run front -> larder fronts)": 1.324,
+     "D6 clear at the doorway (leaf fully open)": 0.813,
+     "kitchen opening": 0.9176,
+     "with a larder / tall leaf open 90 deg (transient)": 0.734,
+     "note": "Utility side (existing, unchanged): the sink stand (x <= -7.206) leaves 0.82 to the WK wall on the way to the Maid's Room door"
+    }
+   }
+  },
+  "storage_to_ceiling": {
+   "ok": true,
+   "value": {
+    "tops": {
+     "uppers.sage": 2.902,
+     "N larder wall.sage": 2.902
+    },
+    "ceiling": 2.903
+   }
+  },
+  "no_wood_above_2.70": {
+   "ok": true,
+   "value": {
+    "wood_faces_above_2.70": [],
+    "ceiling_timber_objects": [],
+    "highest_oak": "larder top-zone floor and top-zone shelves are painted; oak stops at 2.38 (larder) / 2.10 (tall units) / 2.10 (plate rack)"
+   }
+  },
+  "lamps_2700K": {
+   "ok": true,
+   "value": [
+    [
+     "Utility / Drying \u2013 Light",
+     true,
+     2700
+    ],
+    [
+     "v8_lighting Utility / Drying \u2013 semi-flush up-glow",
+     true,
+     2700
+    ],
+    [
+     "v8_scullery glazed cupboard LED 0",
+     true,
+     2700
+    ],
+    [
+     "v8_scullery glazed cupboard LED 1",
+     true,
+     2700
+    ],
+    [
+     "v8_scullery glazed cupboard LED 2",
+     true,
+     2700
+    ],
+    [
+     "v8_scullery glazed cupboard LED 3",
+     true,
+     2700
+    ],
+    [
+     "v8_scullery glazed cupboard LED 4",
+     true,
+     2700
+    ],
+    [
+     "v8_scullery glazed cupboard LED 5",
+     true,
+     2700
+    ],
+    [
+     "v8_scullery larder LED 1.40",
+     true,
+     2700
+    ],
+    [
+     "v8_scullery larder LED 1.90 E",
+     true,
+     2700
+    ],
+    [
+     "v8_scullery larder LED 1.90 W",
+     true,
+     2700
+    ],
+    [
+     "v8_scullery task strip landing",
+     true,
+     2700
+    ],
+    [
+     "v8_scullery task strip sink + DW",
+     true,
+     2700
+    ],
+    [
+     "Wet Kitchen \u2013 beam spot 0 lamp",
+     true,
+     2700
+    ],
+    [
+     "Wet Kitchen \u2013 beam spot 1 lamp",
+     true,
+     2700
+    ],
+    [
+     "Wet Kitchen \u2013 brass sconce lamp",
+     true,
+     2700
+    ],
+    [
+     "Wet Kitchen \u2013 copper bell pendant lamp",
+     true,
+     2700
+    ]
+   ]
+  },
+  "utility_one_fitting": {
+   "ok": true,
+   "value": {
+    "fittings": [
+     "v8_lighting Utility / Drying \u2013 semi-flush fitting"
+    ],
+    "brass_cylinders": []
+   }
+  },
+  "pendant": {
+   "ok": true,
+   "value": {
+    "canopy_top": 2.903,
+    "xy": [
+     -5.039,
+     6.063
+    ],
+    "shade_bottom": 2.097
+   }
+  },
+  "no_intersections": {
+   "ok": true,
+   "value": {
+    "created_vs_existing_overlaps": [],
+    "S_run_vs_N_wall": false,
+    "vertices_into_walls_floor_ceiling": [],
+    "existing_checked": 60,
+    "note": "door/drawer swing clashes are in larder_and_tall_doors_open_90plus / D6_swing_free"
+   }
+  },
+  "styled_items_supported": {
+   "ok": true,
+   "value": {
+    "items": 119,
+    "floating": []
+   }
+  },
+  "styled_items_headroom": {
+   "ok": true,
+   "value": {
+    "parts_checked": 325,
+    "tops_closer_than_10mm_to_the_board_above": [],
+    "parts_piercing_joinery (8% shrink test)": [],
+    "tightest_headroom": [
+     "v8_scullery larder 1.40 jar 1 lid",
+     0.0178
+    ]
+   }
+  },
+  "sockets": {
+   "ok": true,
+   "value": {
+    "S1 DW + RO (inside the sink base)": 0.4,
+    "S2 larder appliance counter (twin, on the oak back)": 1.05
+   }
+  },
+  "antique_brass": {
+   "ok": true,
+   "value": [
+    "Antique brass",
+    "matches #c0a066"
+   ]
+  },
+  "shelf_area_about_9.3": {
+   "ok": true,
+   "value": {
+    "tall_units_7_levels_x2": 4.687,
+    "larder_open_shelves_4": 2.154,
+    "larder_deep_drawers_2": 0.786,
+    "larder_door_racks_10_trays": 0.237,
+    "closed_top_zone_floors_3": 1.307,
+    "top_zone_shelves_3": 1.294,
+    "TOTAL_storage_m2": 10.46,
+    "total_without_top_zones": 7.86,
+    "total_without_the_new_top_zone_shelves": 9.17,
+    "appliance_counter_m2_(work surface, not counted)": 0.551,
+    "clear_heights_m": {
+     "larder shelf bays (clear above each board)": [
+      0.225,
+      0.225,
+      0.225,
+      0.23
+     ],
+     "counter -> first shelf underside": 0.475,
+     "top zone: floor -> shelf -> cornice": [
+      0.204,
+      0.225
+     ]
+    },
+    "like_for_like_with_feasibility (tall 7 levels + larder incl. counter + larder top zone)": 9.05
+   }
+  },
+  "idempotent": {
+   "ok": true,
+   "value": {
+    "second_run": {
+     "created": 407,
+     "removed_other_than_own": 0,
+     "moved": [],
+     "modified": [],
+     "asserts_all_ok": true
+    },
+    "scene_fingerprint_diff": {
+     "added": [],
+     "removed": [],
+     "changed": [],
+     "n_added": 0,
+     "n_removed": 0,
+     "n_changed": 0
+    }
+   }
+  }
+ },
+ "measurements": {
+  "ceiling_z": 2.903,
+  "input_flags": {
+   "v8_ceiling_wall_applied": "v1",
+   "v8_cw_post_applied": "v1",
+   "v8_walkin_pantry_applied": "1",
+   "v8_scullery_applied": "None"
+  },
+  "brass_material": [
+   "Antique brass",
+   "matches #c0a066"
+  ],
+  "plate_rack_dowels": {
+   "-6.271..-5.538": 17,
+   "-5.520..-4.938": 14
+  },
+  "pendant_shade_bottom": 2.097,
+  "utility_door": {
+   "model_state": "CLOSED (door closer; no hold-open)",
+   "free_swing_deg": 71,
+   "first_clash_deg": 72,
+   "clear_width_at_doorway (leaf at free swing)": 0.813,
+   "lining_clear": 0.82,
+   "Utility passage leaf/lever -> fixtures, closed": 0.811,
+   "Utility passage at 71 deg (transient, while passing through)": 0.001,
+   "largest angle with Utility passage >= 0.60": 14,
+   "leaf verts in the Utility corridor to the Maid door (x -7.206..-6.489, y > 6.20)": 0,
+   "Utility corridor width (existing sink stand -> WK wall; existing, unchanged)": 0.817
+  },
+  "pairs_open_together_max_deg": {
+   "tall W + larder W": 90,
+   "larder E + tall E": 90
+  },
+  "aisle": {
+   "S_run_front_incl_pulls": 5.443,
+   "N_fronts_incl_knobs": 6.7667,
+   "clear": 1.324,
+   "worktop_to_larder_face": 1.361
+  },
+  "dw_open": {
+   "door_reaches_y": 6.142,
+   "left_to_N_run": 0.625
+  },
+  "route": {
+   "WK route width (S run front -> larder fronts)": 1.324,
+   "D6 clear at the doorway (leaf fully open)": 0.813,
+   "kitchen opening": 0.9176,
+   "with a larder / tall leaf open 90 deg (transient)": 0.734,
+   "note": "Utility side (existing, unchanged): the sink stand (x <= -7.206) leaves 0.82 to the WK wall on the way to the Maid's Room door"
+  },
+  "shelf_area_m2": {
+   "tall_units_7_levels_x2": 4.687,
+   "larder_open_shelves_4": 2.154,
+   "larder_deep_drawers_2": 0.786,
+   "larder_door_racks_10_trays": 0.237,
+   "closed_top_zone_floors_3": 1.307,
+   "top_zone_shelves_3": 1.294,
+   "TOTAL_storage_m2": 10.46,
+   "total_without_top_zones": 7.86,
+   "total_without_the_new_top_zone_shelves": 9.17,
+   "appliance_counter_m2_(work surface, not counted)": 0.551,
+   "clear_heights_m": {
+    "larder shelf bays (clear above each board)": [
+     0.225,
+     0.225,
+     0.225,
+     0.23
+    ],
+    "counter -> first shelf underside": 0.475,
+    "top zone: floor -> shelf -> cornice": [
+     0.204,
+     0.225
+    ]
+   },
+   "like_for_like_with_feasibility (tall 7 levels + larder incl. counter + larder top zone)": 9.05
+  }
+ },
+ "wall_work": [
+  "NONE moved, cut, infilled or demolished. D6 is back in its surveyed opening (the walk-in model's infill / moved opening were never built)",
+  "No hood duct, no gas (cap any gas stub at the riser), no new recess, no chase in the Powder Room (S) wall or the Maid's Bath (N) wall: the larder socket is fed in the 25 mm service void behind the larder back panel, from below the N run",
+  "C1: one 25 mm cable drilling through the E wall at (-3.769, 7.20, 0.05) behind the E tall unit kick, from the main-kitchen side (hidden by its units)",
+  "C2: one 25 mm cable drilling through the E wall at (-3.769, 5.20, 0.30) behind the scullery E end panel (feeds S1 in the sink base via the plinth void)",
+  "Sink, DW and RO stay on the existing SW drain / supply (DW tee + angle valve and drain spigot inside the sink base)"
+ ],
+ "counts": {
+  "removed": 212,
+  "created": 407,
+  "moved": 5,
+  "modified": 1,
+  "styling_items": 119
+ },
+ "summary": {
+  "old_builds_removed": true,
+  "no_hob_hood_gas": true,
+  "walls_surveyed_D6_opening": true,
+  "no_new_recess": true,
+  "D6_geometry": true,
+  "D6_swing_free": true,
+  "larder_and_tall_doors_open_90plus": true,
+  "aisle_ge_1m": true,
+  "dw_open_pass_ge_0.6": true,
+  "openings_and_route_clear": true,
+  "storage_to_ceiling": true,
+  "no_wood_above_2.70": true,
+  "lamps_2700K": true,
+  "utility_one_fitting": true,
+  "pendant": true,
+  "no_intersections": true,
+  "styled_items_supported": true,
+  "styled_items_headroom": true,
+  "sockets": true,
+  "antique_brass": true,
+  "shelf_area_about_9.3": true,
+  "idempotent": true
+ }
+}
