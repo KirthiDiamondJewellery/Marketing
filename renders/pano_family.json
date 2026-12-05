@@ -1,0 +1,15 @@
+{
+ "id": "family",
+ "room": "Family Lounge",
+ "blender_xyz": [
+  -0.6,
+  -4.0,
+  1.5
+ ],
+ "wb": 3000.0,
+ "ev": 0.0,
+ "res": 4096,
+ "spp": 64,
+ "seconds": 3604.8,
+ "blend_sha256": "38cc567ba7495d03da90f76ce8e1aacfff7f2b6bbba7a69224ed6b6d7ea0dae0"
+}
