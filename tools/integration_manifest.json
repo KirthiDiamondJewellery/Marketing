@@ -89,6 +89,18 @@
    "source": "origin/apartment-13c-helper-m:scene/mods/v8_baths.py"
   },
   {
+   "module": "v8_diningwall",
+   "branch": "apartment-13c-helper-p",
+   "source": "origin/apartment-13c-helper-p:scene/mods/v8_diningwall.py",
+   "env": {
+    "V8DW_VARIANT": "teal"
+   },
+   "kwargs": {
+    "variant": "teal"
+   },
+   "note": "client chose option B (peacock-teal limewash + reeded teak pilaster); ORDER (orchestrator 00:46): runs BEFORE v8_decor (decor glazes the diningwall sideboard lamps via an object-level slot); diningwall needs only v5 base objects"
+  },
+  {
    "module": "v8_decor",
    "branch": "apartment-13c-helper-s",
    "source": "origin/apartment-13c-helper-s:scene/mods/v8_decor.py",
@@ -112,18 +124,6 @@
     "write_log"
    ],
    "min_sha": "6ee4f79"
-  },
-  {
-   "module": "v8_diningwall",
-   "branch": "apartment-13c-helper-p",
-   "source": "origin/apartment-13c-helper-p:scene/mods/v8_diningwall.py",
-   "env": {
-    "V8DW_VARIANT": "teal"
-   },
-   "kwargs": {
-    "variant": "teal"
-   },
-   "note": "client chose option B (peacock-teal limewash + reeded teak pilaster)"
   },
   {
    "module": "v8_linen",
