@@ -17,11 +17,12 @@ REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BAKE = os.path.join(REPO, 'model3d', 'bake3d.py')
 BLEND = os.path.expanduser(os.environ.get('BLEND', '~/w/out/v8.blend'))
 WB = float(os.environ.get('WB', '3500'))
+DECIMATE = os.environ.get('DECIMATE', '')
 
 src = open(BAKE).read()
 PATCHES = [
     ("SRC_BLEND = os.path.join(S, 'out', 'v5.blend')", f"SRC_BLEND = {BLEND!r}"),
-    ("CACHE = os.path.join(HERE, 'cache')", f"CACHE = os.path.join(HERE, {os.environ.get('GLB_CACHE', 'cache_v8')!r})"),   # GLB_CACHE=cache_a2d for another blend
+    ("CACHE = os.path.join(HERE, 'cache')", f"CACHE = os.path.join(HERE, {os.environ.get('GLB_CACHE', 'cache_v8') + ('_dec' + __import__('hashlib').md5(os.environ.get('DECIMATE', '').encode()).hexdigest()[:6] if os.environ.get('DECIMATE') else '')!r})"),   # GLB_CACHE=cache_a2d for another blend
     # shelf_pack: with very many islands (planted balconies) the per-island margins alone overflow the tile, so place(0) is None and the
     # bisection ends with pos = None (TypeError in zip). Halve the margin until a zero-scale placement fits, then pack as before.
     ("    lo_, hi_ = 0.0, 1.0 / max(float(W.max()), float(H.max()), 1e-9)",
@@ -41,7 +42,23 @@ src = src.replace(ANCHOR, ANCHOR + f"""
 def _open_graded(*a, **k):
     r = bpy.ops.wm.open_mainfile(*a, **k); vs = bpy.context.scene.view_settings
     vs.use_white_balance = True; vs.white_balance_temperature = {WB}
+    _fp = k.get('filepath', a[0] if a else '')
+    if {DECIMATE!r} and os.path.abspath(_fp) == os.path.abspath({BLEND!r}):
+        _decimate()
     return r
+
+def _decimate():
+    # opt-in (env DECIMATE=regex:ratio[;regex:ratio]): collapse-decimate matching meshes of the SOURCE blend in memory before prep
+    # (modifier stack evaluated, then the decimated copy replaces the mesh); the .blend on disk is never written
+    import re as _re
+    dg = bpy.context.evaluated_depsgraph_get()
+    for spec in {DECIMATE!r}.split(';'):
+        rx, ratio = spec.rsplit(':', 1); rx = _re.compile(rx); ratio = float(ratio)
+        for o in [o for o in bpy.data.objects if o.type == 'MESH' and rx.search(o.name)]:
+            n0 = sum(len(p.vertices) - 2 for p in o.data.polygons)
+            m = o.modifiers.new('_b3_decimate', 'DECIMATE'); m.decimate_type = 'COLLAPSE'; m.ratio = ratio; m.use_collapse_triangulate = True
+            dg.update(); me = bpy.data.meshes.new_from_object(o.evaluated_get(dg)); o.modifiers.clear(); o.data = me
+            print(f'  decimate {{o.name}}: {{n0}} -> {{sum(len(p.vertices) - 2 for p in me.polygons)}} tris (ratio {{ratio}})', flush=True)
 """, 1)
 sys.path.insert(0, os.path.join(REPO, 'scene'))          # bake3d imports detglass (scene/detglass.py); its own S is the repo root here
 sys.argv = [BAKE] + sys.argv[1:]
