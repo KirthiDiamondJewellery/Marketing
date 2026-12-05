@@ -8,6 +8,7 @@ from mathutils import Vector
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import v8_baths_preview as P
 LADDER = (3000, 3250, 3500, 3800, 4200, 5000)
+EV_OVERRIDE = {'bath3_vanity': 0.5, 'bath3_shower': 0.5}   # coordinator r6: Bath 3 +0.5 EV (dim, brick-lined)
 
 def masks(sc, cam, cd, view, step=5):
     loc, look, lens, sh = P.VIEWS[view]; cam.location = loc; cd.lens = lens; cd.shift_y = sh; cd.shift_x = 0.0
@@ -59,7 +60,7 @@ def main(a):
             os.remove(tp)
             if ok and pick is None: pick = K
         pick = pick or 5000; sc.view_settings.white_balance_temperature = pick
-        ev = 0.25 if pick >= 4200 and rows[pick]['mean'] < 95 else 0.0; sc.view_settings.exposure = ev0 + ev
+        ev = EV_OVERRIDE.get(n, 0.25 if pick >= 4200 and rows[pick]['mean'] < 95 else 0.0); sc.view_settings.exposure = ev0 + ev
         img.save_render(os.path.join(outd, n + '.jpg'), scene=sc); bpy.data.images.remove(img)
         rep[n] = {'wb_K': pick, 'ev': ev, 'ladder': rows}
         r = rows[pick]; print('GRADED', n, pick, 'K ev', ev, 'wall', r['wall'], 'teak', r['teak'], 'verde', r['verde'], flush=True)

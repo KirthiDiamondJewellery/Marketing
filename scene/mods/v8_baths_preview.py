@@ -3,7 +3,7 @@ import bpy, json, sys, os, math
 from mathutils import Vector
 VIEWS = {   # name: (camera xyz, look-at xy, lens mm, vertical shift) - eye height 1.5 m, level camera (straight verticals)
     'bath1_shower':      ((-7.55, 3.56, 1.5), (-5.55, 4.45), 24, 0.03),
-    'bath1_vanity':      ((-6.72, 3.22, 1.5), (-6.72, 4.69), 24, -0.06),
+    'bath1_vanity':      ((-6.72, 3.22, 1.5), (-6.72, 4.69), 24, -0.11),
     'bath2_vanity':      ((-6.30, -1.87, 1.5), (-6.85, -0.38), 24, -0.03),
     'bath2_sconce':      ((-6.85, -1.30, 1.5), (-6.85, -0.38), 24, 0.10),
     'bath2_vent':        ((-5.95, -0.75, 1.5), (-7.55, -1.85), 24, 0.08),
@@ -13,8 +13,8 @@ VIEWS = {   # name: (camera xyz, look-at xy, lens mm, vertical shift) - eye heig
     'powder_door':       ((-4.95, 4.40, 1.4), (-3.57, 3.55), 24, -0.40),
     'powder_pier':       ((-4.21, 3.26, 1.5), (-4.21, 4.69), 24, -0.03),
     'powder_shelf':      ((-3.92, 4.45, 1.5), (-4.85, 3.17), 24, -0.06),
-    'master_vanity':     ((-5.75, -6.20, 1.5), (-7.87, -6.20), 24, -0.10),
-    'master_shower':     ((-6.30, -5.55, 1.5), (-6.30, -7.81), 24, -0.03),
+    'master_vanity':     ((-5.75, -6.20, 1.5), (-7.87, -6.20), 24, -0.15),
+    'master_shower':     ((-6.30, -5.55, 1.5), (-6.30, -7.81), 28, -0.25),
     'master_mosaic':     ((-6.44, -7.35, 1.5), (-6.44, -5.46), 24, 0.17),
     'master_wide':       ((-7.20, -6.50, 1.5), (-5.40, -5.46), 24, 0.04),
 }
