@@ -1,0 +1,33 @@
+{
+ "id": "dining",
+ "room": "Dining",
+ "blender_xyz": [
+  -0.2,
+  3.2,
+  1.5
+ ],
+ "wb": 3500.0,
+ "ev": 0.0,
+ "res": 4096,
+ "spp": 64,
+ "seconds": 883.9,
+ "blend_sha256": "1535c4fecd6c7d7a4d6c0eb1b30d98360749debda9f0708ae460629ec45488d3",
+ "band": 3,
+ "worker": "v00",
+ "rows_filled": [
+  1496,
+  2047
+ ],
+ "border": {
+  "min_x": 0.0,
+  "max_x": 1.0,
+  "min_y": 0.0,
+  "max_y": 0.27,
+  "use_crop_to_border": false
+ },
+ "pos_threejs": [
+  -0.2,
+  1.5,
+  -3.2
+ ]
+}
