@@ -65,6 +65,32 @@ def video(partial):
         print('[video] wrote', out)
 
 
+def shrink_glb(path, max_px=2048, q=85):
+    """downscale embedded atlases larger than max_px (UVs are normalised, so geometry is untouched); rebuilds the BIN chunk"""
+    import struct, io
+    from PIL import Image
+    b = open(path, 'rb').read(); jl = struct.unpack('<I', b[12:16])[0]; j = json.loads(b[20:20 + jl])
+    bo = 20 + jl; bl = struct.unpack('<I', b[bo:bo + 4])[0]; binc = b[bo + 8:bo + 8 + bl]
+    views = [binc[v.get('byteOffset', 0):v.get('byteOffset', 0) + v['byteLength']] for v in j['bufferViews']]
+    changed = []
+    for im in j.get('images', []):
+        vi = im['bufferView']; I = Image.open(io.BytesIO(views[vi]))
+        if max(I.size) <= max_px: continue
+        f = max_px / max(I.size); J = I.convert('RGB').resize((round(I.width * f), round(I.height * f)), Image.LANCZOS)
+        o = io.BytesIO(); J.save(o, 'JPEG', quality=q, optimize=True); views[vi] = o.getvalue(); im['mimeType'] = 'image/jpeg'
+        changed.append(f'{I.size[0]}->{J.size[0]}px')
+    if not changed: return []
+    out = bytearray()
+    for v, data in zip(j['bufferViews'], views):
+        while len(out) % 4: out += b'\0'
+        v['byteOffset'] = len(out); v['byteLength'] = len(data); out += data
+    while len(out) % 4: out += b'\0'
+    j['buffers'][0]['byteLength'] = len(out)
+    js = json.dumps(j, separators=(',', ':')).encode(); js += b' ' * (-len(js) % 4)
+    g = b'glTF' + struct.pack('<II', 2, 12 + 8 + len(js) + 8 + len(out)) + struct.pack('<I', len(js)) + b'JSON' + js + struct.pack('<I', len(out)) + b'BIN\0' + bytes(out)
+    open(path, 'wb').write(g); return changed
+
+
 def glb(apply):
     site = os.path.join(REPO, 'model3d', 'site'); man = json.load(open(os.path.join(site, 'manifest.json')))
     stage = os.path.join(W, 'glb'); shutil.rmtree(stage, ignore_errors=True); os.makedirs(stage)
@@ -80,6 +106,11 @@ def glb(apply):
                 data = git('show', f'{ref}:{src}', binary=True); p = os.path.join(stage, grp, r['glb']); os.makedirs(os.path.dirname(p), exist_ok=True)
                 open(p, 'wb').write(data)
                 if data[:4] != b'glTF' or len(data) != r.get('bytes', len(data)): print(f'[glb] WARN {grp}/{r["glb"]}: magic {data[:4]!r} size {len(data)} vs manifest {r.get("bytes")}')
+                if len(data) > 6e6:
+                    ch = shrink_glb(p); r['bytes'] = os.path.getsize(p)
+                    if ch:
+                        r.setdefault('atlases', {}); r['atlases'] = {k: min(v, 2048) for k, v in r['atlases'].items()}
+                        print(f"[glb] {grp}/{r['glb']}: {len(data) / 1e6:.2f} MB > 6 MB -> atlas {ch} -> {r['bytes'] / 1e6:.2f} MB")
                 if r['id'] in got: print(f"[glb] {r['id']}: {got[r['id']][0]} superseded by {ref}:{grp}")
                 got[r['id']] = (f'{ref}:{grp}', r, p, gm.get('ceilingY'))
     old = {r['id']: r for r in man['rooms']}
