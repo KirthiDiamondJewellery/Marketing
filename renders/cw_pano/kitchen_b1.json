@@ -1,0 +1,30 @@
+{
+ "id": "kitchen",
+ "room": "Kitchen",
+ "blender_xyz": [
+  -1.1,
+  5.9,
+  1.5
+ ],
+ "wb": 3000.0,
+ "ev": 0.0,
+ "res": 4096,
+ "spp": 64,
+ "seconds": 1216.6,
+ "blend_sha256": "bcbc4e725591a6b0a3c604ba16d3977ba37e19c2318af251a1f90692885b17b8",
+ "worker": "v03",
+ "band": 1,
+ "three_pos": [
+  -1.1,
+  1.5,
+  -5.9
+ ],
+ "blend_branch": "apartment-13c-larder",
+ "border": {
+  "min_x": 0.0,
+  "max_x": 1.0,
+  "min_y": 0.48,
+  "max_y": 0.77,
+  "use_crop_to_border": false
+ }
+}
