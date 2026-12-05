@@ -268,12 +268,12 @@
     3.02,
     -3.787
    ],
-   "tris": 31171,
-   "bytes": 1283360,
+   "tris": 34245,
+   "bytes": 1416820,
    "kinds": {
-    "ceiling": 1546,
+    "ceiling": 1722,
     "floor": 110,
-    "furn": 28268,
+    "furn": 31166,
     "glass": 94,
     "wall": 1153
    },
@@ -379,12 +379,12 @@
     3.02,
     -7.46
    ],
-   "tris": 24201,
-   "bytes": 664528,
+   "tris": 23471,
+   "bytes": 642680,
    "kinds": {
     "ceiling": 91,
     "floor": 2,
-    "furn": 21903,
+    "furn": 21173,
     "wall": 2205
    },
    "atlases": {
