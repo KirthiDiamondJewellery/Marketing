@@ -232,26 +232,27 @@
    "name": "Family Lounge",
    "glb": "room_family_lounge.glb",
    "bbox": [
-    -3.546,
-    -0.0,
-    0.383,
+    -3.562,
+    -0.003,
+    0.41,
     1.121,
     3.02,
-    5.433
+    5.38
    ],
-   "tris": 82814,
-   "bytes": 2785736,
+   "tris": 68491,
+   "bytes": 2032056,
    "kinds": {
-    "ceiling": 12124,
+    "beam": 5938,
+    "ceiling": 4621,
     "floor": 2,
-    "furn": 61408,
-    "glass": 352,
-    "sheer": 8135,
-    "wall": 793
+    "furn": 47805,
+    "glass": 2494,
+    "sheer": 3394,
+    "wall": 4237
    },
    "atlases": {
     "arch": 768,
-    "furn": 1536,
+    "furn": 1792,
     "metal": 512
    }
   },
