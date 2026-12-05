@@ -49,7 +49,8 @@ SPOT = 'brick'
 SHADE_H, SHADE_R = 0.74, 0.255          # paper shade height / widest radius (photo: ~0.5 x 0.75)
 N_RIBS, TWIST = 9, 1.95                 # cane ribs and their spiral twist top->bottom (rad, ~112 deg as in the photo)
 RIB_R = 0.0055                          # split-cane rib radius (ribs stand ~3 mm proud of the puffed paper)
-BR_SCALE = 1.25                         # driftwood radius scale on the photo-measured radii
+BR_SCALE = 1.25                                                                                    # driftwood radius scale on the photo-measured radii
+UPPER_SWING = -22.0  # r6: upper limb swung 22 deg about the cord axis toward the 01 camera (sign by projection: 208 px vs 164 px of limb in 01)
 STUB_W, STUB_D, BEVEL = 0.10, 0.14, 0.012   # = v7 rafter section and bevel
 TAIL = 0.22                             # stub length beyond the hang point
 LIGHT_W, LIGHT_K = 12.0, 2700.0   # ~800 lm-equivalent         # point light inside the shade (tuned so the paper glows like a ~40 W-equivalent lamp)
@@ -441,17 +442,23 @@ def build_branch(sh, wood, cane, cord, parent, wall=None):
     W0 = [0.15, 0.12, 0.08, 0.04, 0.0, -0.012, -0.034, -0.034, -0.02, -0.005, 0.012, 0.03, 0.05, 0.06, 0.06, 0.06, 0.06,
           0.06, 0.06, 0.06, 0.07, 0.08, 0.09]
     main = []
-    for (px, py, r), w0 in zip(BRANCH_PX, W0):
-        r = r * BR_SCALE; p = place(px, py, r, w0); p = sh.clearance_push(p, r + 0.004); main.append((p, r))
+    for i_, ((px, py, r), w0) in enumerate(zip(BRANCH_PX, W0)):
+        r = r * BR_SCALE; p = place(px, py, r, w0)
+        # r6: only the upper limb (tip .. over the collar) swings about the cord axis toward the hero camera, fading out by point 8
+        f_ = max(0.0, 1.0 - i_ / 8.0); a_ = math.radians(UPPER_SWING) * f_
+        if f_ > 0: p = Vector((p.x * math.cos(a_) - p.y * math.sin(a_), p.x * math.sin(a_) + p.y * math.cos(a_), p.z))
+        p = sh.clearance_push(p, r + 0.004); main.append((p, r))
     sm = _catmull(main, 0.008)
     sm = [(sh.clearance_push(p, r + 0.0035), r) for p, r in sm]
     # knots: bulges along the main limb
-    knot_pts = [(main[i][0], f) for i, f in KNOTS]
+    knot_pts = [(main[i][0], f) for i, f in KNOTS]; tip_pt = sm[0][0]
     def drift(p, ang, s):
         n1 = noise.noise(p * 13.0 + Vector((3, 1, 2))); n2 = noise.noise(p * 41.0)
         groove = 0.05 * math.sin(7 * ang + 2.5 * noise.noise(p * 6.0))
         k = sum(f * math.exp(-((p - kp).length / 0.022) ** 2) * (0.6 + 0.4 * math.cos(ang * 2 + i)) for i, (kp, f) in enumerate(knot_pts))
-        return max(0.55, 1.0 + 0.14 * n1 + 0.05 * n2 + 1.3 * groove + k)
+        d_tip = (p - tip_pt).length                     # r6: last 50 mm flattened and twisted (broken wood, not a beak)
+        fl = 1.0 if d_tip > 0.05 else (1.0 - 0.42 * (1 - d_tip / 0.05) * abs(math.sin(ang + 9.0 * d_tip)))
+        return max(0.4, (1.0 + 0.14 * n1 + 0.05 * n2 + 1.3 * groove + k) * fl)
     bm = bmesh.new()
     _tube(bm, sm, 14, 1.0, rnoise=drift, tipk=0.12)
     # split, knobbly tip: two short diverging stubs out of the blunt end
@@ -459,9 +466,11 @@ def build_branch(sh, wood, cane, cord, parent, wall=None):
     if side.length < 1e-4: side = Vector((0, 1, 0))
     side.normalize()
     # r5: splintered end, three irregular prongs (no rounded head), each tapering to a near point
-    for sgn, ln, up in ((0.45, 0.034, -0.10), (-0.35, 0.026, -0.30), (0.05, 0.020, 0.12)):
-        d = (tdir + side * sgn + Vector((0, 0, up))).normalized(); r0 = sm[0][1] * 0.55
-        stub = [(t0 - tdir * 0.006 + d * (ln * k / 6) + side * (0.002 * math.sin(3.1 * k + sgn * 7)), r0 * (1 - 0.82 * k / 6)) for k in range(7)]
+    upv = side.cross(tdir).normalized()             # r6: three prongs, bases ~10 mm apart, unequal 40 / 25 / 15 mm
+    for sgn, ln, up, off in ((0.40, 0.040, -0.12, (0.005, 0.000)), (-0.38, 0.025, -0.30, (-0.005, -0.003)), (0.02, 0.015, 0.25, (0.000, 0.006))):
+        d = (tdir + side * sgn + Vector((0, 0, up))).normalized(); r0 = sm[0][1] * 0.5
+        base = t0 - tdir * 0.008 + side * off[0] + upv * off[1]
+        stub = [(base + d * (ln * k / 6) + side * (0.0015 * math.sin(3.1 * k + sgn * 7)), r0 * (1 - 0.85 * k / 6)) for k in range(7)]
         _tube(bm, stub, 6, 1.0, rnoise=lambda p, a, s_: max(0.45, 1.0 + 0.35 * noise.noise(p * 60.0) + 0.2 * math.sin(3 * a)), tipk=0.15)
     # roots: start inside the limb near the fork, trail below
     roots = ((ROOT_A_PX, 0.13), (ROOT_B_PX, 0.10)) if wall is None else ()

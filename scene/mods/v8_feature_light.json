@@ -131,19 +131,19 @@
   "highest_point_z": 2.433,
   "overall_bbox": [
    [
-    3.569,
+    3.68,
     0.473,
     1.357
    ],
    [
     4.2,
-    1.063,
+    1.188,
     2.433
    ]
   ],
   "branch_extent_tip_to_root_m": 0.892,
-  "branch_path_length_main_limb_m": 1.71,
-  "branch_path_length_with_long_root_m": 2.12,
+  "branch_path_length_main_limb_m": 1.69,
+  "branch_path_length_with_long_root_m": 2.09,
   "cord_visible_length_m": 0.345,
   "ribs": 9,
   "light": {
@@ -201,7 +201,7 @@
    [
     "v8_feature_light driftwood branch",
     "v8_feature_light twisted cord",
-    0.37
+    0.57
    ],
    [
     "v8_feature_light shade paper",
@@ -242,12 +242,12 @@
    },
    {
     "what": "chairs",
-    "min_m": 1.787,
+    "min_m": 1.788,
     "nearest": "v8_cane Lounge chair B (petrol velvet barrel) shell"
    },
    {
     "what": "other lamps / pendants / spots",
-    "min_m": 0.385,
+    "min_m": 0.419,
     "nearest": "Living – gallery spot 1"
    },
    {
@@ -257,7 +257,7 @@
    },
    {
     "what": "plants",
-    "min_m": 0.385,
+    "min_m": 0.419,
     "nearest": "Living – gallery spot 1"
    },
    {
@@ -279,24 +279,24 @@
   "plan_clearances": {
    "to_brick_wall_x4.467_m": 0.267,
    "shade_to_brick_m": 0.267,
-   "branch_or_roots_to_brick_m": 0.353,
-   "to Bedroom 1 – Ceiling pendant": 8.982,
-   "to Bedroom 2 – Ceiling pendant": 9.461,
+   "branch_or_roots_to_brick_m": 0.351,
+   "to Bedroom 1 – Ceiling pendant": 9.093,
+   "to Bedroom 2 – Ceiling pendant": 9.567,
    "to Bedroom 3 – Ceiling pendant": 3.608,
-   "to Dining – Pendant lamp #38": 4.714,
-   "to Dining – Pendant lamp #39": 4.657,
-   "to Dining – Pendant lamp #40": 4.655,
-   "to Family Lounge – Ceiling fan": 5.017,
-   "to Family Lounge – fan beam block": 5.921,
-   "to Foyer – Pendant lamp #10": 3.791,
-   "to Kitchen – globe pendant": 6.116,
-   "to Kitchen – globe pendant.001": 5.392,
-   "to Living – Ceiling pendant": 1.336,
-   "to Living – gallery fancy_picture_frame_02": 0.481,
-   "to Master Bedroom – Ceiling fan": 8.339,
-   "to Powder Room – glass pendant 0": 8.872,
-   "to Powder Room – glass pendant 1": 8.744,
-   "to v8_wallfix Master Walk-in – brass globe pendant": 10.981
+   "to Dining – Pendant lamp #38": 4.806,
+   "to Dining – Pendant lamp #39": 4.766,
+   "to Dining – Pendant lamp #40": 4.766,
+   "to Family Lounge – Ceiling fan": 5.108,
+   "to Family Lounge – fan beam block": 6.011,
+   "to Foyer – Pendant lamp #10": 3.71,
+   "to Kitchen – globe pendant": 6.137,
+   "to Kitchen – globe pendant.001": 5.397,
+   "to Living – Ceiling pendant": 1.267,
+   "to Living – gallery fancy_picture_frame_02": 0.372,
+   "to Master Bedroom – Ceiling fan": 8.392,
+   "to Powder Room – glass pendant 0": 8.928,
+   "to Powder Room – glass pendant 1": 8.8,
+   "to v8_wallfix Master Walk-in – brass globe pendant": 11.055
   },
   "lowest_point_over_walkways": {
    "slider_strip": "nothing over it",
@@ -304,13 +304,13 @@
   },
   "lantern_bbox": [
    [
-    3.569,
+    3.68,
     0.473,
     1.357
    ],
    [
     4.2,
-    1.063,
+    1.188,
     2.705
    ]
   ]
