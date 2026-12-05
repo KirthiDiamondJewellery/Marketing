@@ -72,8 +72,9 @@
   "MATERIAL OVERRIDE (object-linked, keep): dining pendant bulbs -> 2700 K blackbody 2.2, cone linings -> warm opal: Dining – Pendant lamp #38 bulb, Dining – Pendant lamp #38 cone, Dining – Pendant lamp #39 bulb, Dining – Pendant lamp #39 cone, Dining – Pendant lamp #40 bulb, Dining – Pendant lamp #40 cone",
   "MATERIAL OVERRIDE (object-linked, keep): Dining – Candle #37 candle, Dining – Table lamp #43 base, Dining – Table lamp #44 base, Dining – Vase #36 vase -> burnt-orange glaze / teal glass",
   "MATERIAL OVERRIDE (object-linked, keep): Dining – Table lamp #43 shade, Dining – Table lamp #44 shade -> warm linen #efe4cf, translucent",
-  "sideboard lamps: v8_diningwall lamp diffuser 43, Lamp 7 x0.18 2700 K r 6.5 cm, v8_diningwall lamp diffuser 44, Lamp 8 x0.18 2700 K r 6.5 cm",
+  "sideboard lamps: v8_diningwall lamp diffuser 43, v8_diningwall lamp liner 43, Lamp 7 x0.08 2700 K r 6.5 cm, v8_diningwall lamp diffuser 44, v8_diningwall lamp liner 44, Lamp 8 x0.08 2700 K r 6.5 cm",
   "MATERIAL OVERRIDE (object-linked, keep): pendant cones -> translucent linen + opal diffuser discs: Dining – Pendant lamp #38 cone, Dining – Pendant lamp #39 cone, Dining – Pendant lamp #40 cone",
+  "MATERIAL OVERRIDE (object-linked, keep): v8_wallfix Door Powder Room – Dining leaf Door teak -> v8_diningwall old teak",
   "Baths filament: emission -> blackbody 2700 K (feeds Emission Color), strength 25 -> 1.2",
   "Powder Room – glass pendant 0 lamp: 2700 K, 2.5 W",
   "Powder Room – glass pendant 1 lamp: 2700 K, 2.5 W"
@@ -165,7 +166,9 @@
   "v8_diningwall cabinet strip crown",
   "v8_diningwall cabinet strip under shelf",
   "v8_diningwall lamp diffuser 43",
+  "v8_diningwall lamp liner 43",
   "v8_diningwall lamp diffuser 44",
+  "v8_diningwall lamp liner 44",
   "v8_diningwall pendant diffuser 38",
   "v8_diningwall pendant rim gallery 38",
   "v8_diningwall pendant collar gallery 38",
@@ -200,7 +203,7 @@
   "r8: (1) sideboard lamps x0.27 of r6 power, 2700 K, 6.5 cm radius; shade transmission/subsurface 0.07; diffuser disc inside the shade 35 mm below its top. (2) ONE 'v8_diningwall old teak' (copy of 'Door teak', hue +0.035, sat x1.10, val x1.12, spec x0.6, coat x0.4; tone 0.82) on mandir, pilasters, vitrine carcass, architrave, skirting; shared 'Door teak' untouched. (3) teal albedo #196f74 -> #176680 (h195; h188 tested at h169-172), ramps verified value-only; 2700 K 60 W soft area fill high in the dining bay aimed at the west wall (camera/glossy invisible). (4) preview sun 10 deg higher, 4 deg disc: no daylight patch on the teal. (5) brick_return reframed 1.2 m eye / ~38 deg / 26 mm. (6) shikhara tiers 0.40/0.33/0.26/0.19, lintel/capital inside the 0.42 m footprint; arch_junction 15 deg squarer. (7) pendant cones on own translucent linen with weave bump; antique-brass rim and collar galleries. glass roughness 0.06.",
   "r8.1: 'v8_diningwall old teak' re-authored to the shared old-teak albedo #7a4e2c (W build-8 rehearsal measured r8 at #83621b): HueSat hue 0.535->0.499, sat 1.10->1.01, value 1.12->0.97 on the 'Door teak' copy; specular x0.6 / coat x0.4 kept (no teal mirror). Previews re-rendered from one build at 40 spp.",
   "r8.2: teal albedo back to true #186b78 (STYLE: no pre-compensation); mandir 70 mm further south (~235 mm to the pilaster plinth, ~259 mm to the sideboard); Lamp 7/8 x0.18; old teak grain mapping 3x finer, roughness satin 0.45 (contrast / per-board offset not done); previews from one build at 28 spp",
-  "r9 (module only, previews stay r8.2): sideboard lamp shades transmission/subsurface 0 + opaque cream liner from the rim to 60 % of the shade height (no sideways leak, downward cone kept); powder-room door leaf -> 'v8_diningwall old teak' (object-linked override); 'Peacock teal limewash' (name unchanged) world-space uniform mapping kept, brush arcs +-2 %, cloud +-3 % at 0.6-1.0 m scale. Not done: teak figure contrast / per-board offset, 3 mm return arris round-over."
+  "r9 (module only, previews stay r8.2): sideboard lamp shades transmission/subsurface 0 + opaque cream liner from the rim to 60 % of the shade height (downward cone kept); the liner alone left table_chairs (890,330) at L0.27, so Lamp 7/8 x0.08 of r6 (L0.20 at 16 spp test, field L0.13); powder-room door leaf -> 'v8_diningwall old teak' (object-linked override); 'Peacock teal limewash' (name unchanged) world-space uniform mapping kept, brush arcs +-2 %, cloud +-3 % at 0.6-1.0 m scale. Not done: teak figure contrast / per-board offset, 3 mm return arris round-over."
  ],
  "geometry": {
   "wall_run_y": [

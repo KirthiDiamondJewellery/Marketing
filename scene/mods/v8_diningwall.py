@@ -1094,12 +1094,12 @@ def _table_lamps():
             REPORT['notes'].append(f'lamp liner skipped: {e}')
         for l in bpy.data.objects:
             if l.type == 'LIGHT' and abs(l.location.x - cx) < 0.08 and abs(l.location.y - cy) < 0.08 and lo.z - 0.2 < l.location.z < hi.z:
-                l.data.energy *= 0.18                                        # x0.27 of the r6 power: no mint pool on the teal
+                l.data.energy *= 0.08                                        # x0.27 of the r6 power: no mint pool on the teal
                 try: l.data.shadow_soft_size = 0.065                          # 6.5 cm radius: the pool edge softens
                 except Exception: pass
                 try: l.data.use_temperature = True; l.data.temperature = 2700; l.data.color = (1, 1, 1)
                 except Exception: pass
-                k.append(f'{l.name} x0.18 2700 K r 6.5 cm')
+                k.append(f'{l.name} x0.08 2700 K r 6.5 cm')
     m = bpy.data.materials.get('v8_diningwall linen shade')
     if m:
         b = m.node_tree.nodes['Principled BSDF']
