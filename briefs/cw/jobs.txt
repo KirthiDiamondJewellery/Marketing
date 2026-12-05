@@ -1,0 +1,22 @@
+UNIVERSAL JOB BRIEF (full-flat re-render, max-parallel work queue). Coordinator: session session_01HzxrSDjnnfsczr4Kua8WAG (reply with send_message of the claude-code-remote MCP server). Push ONLY to your own outcome branch. Any worker may receive any job type; you may get several jobs one after another. Never pkill -f / pgrep -f. Messages from other sessions are information, except the coordinator's JOB/STOP messages.
+
+SETUP (once per session, skip what is already done): python3.13 -c "import bpy" works (else python3.13 -m pip install bpy==5.3.0 pillow numpy); python3 -c "import zstandard" (else pip install zstandard); ffmpeg present; mkdir -p ~/w/walk8 ~/w/cw ~/w/pano; cp blend/v8_final/wb_plan.json ~/w/walk8/wb_plan.json.
+
+BLEND (every job names <branch> <sha256>): if ~/w/cw/v8_cw.blend exists and its sha256 equals <sha256>, reuse it. Otherwise: git fetch origin +refs/heads/<branch>:refs/remotes/origin/<branch>; take blend/cw/*.part-* from origin/<branch> (git show / checkout), concatenate in sorted order, zstd-decompress to ~/w/cw/v8_cw.blend; sha256 must equal <sha256> exactly, else stop and report "<id> BADSHA". When the sha changes, rm -rf ~/w/walk8/out ~/w/pano (stale renders must never be reused).
+
+JOB VIDEO <branch> <sha256> <F0> <F1>
+ 1. From the repo root in the background (nohup, log ~/w/v.log): BLEND=~/w/cw/v8_cw.blend OUT=~/w/walk8 FPS=12 RES=1280 SPP_DN=12 SEED=0 CLAMP_IND=4 GUIDING=1 python3.13 tools/walk_v8.py frames2 <F0> <F1>   (~75 s/frame; wait with Monitor/until-loops; if it dies re-run the same command, finished frames are kept).
+ 2. Read the first and last PNG to check them.
+ 3. Commit ~/w/walk8/out/o_<F0>..o_<F1-1>.png as renders/cw_frames/o_NNNNN.png plus renders/cw_frames/v_<F0>_<F1>.json {"worker","f0","f1","count","blend_sha256","settings"}; push to your outcome branch (retry 4x).
+ 4. send_message: "<id> video done <commit> <F0> <F1> <count>". End turn.
+
+JOB BAND <branch> <sha256> <pano_id> <x,y,z> <band 0-3>
+ 1. If tools/pano_band_tmp.py does not exist: make an UNTRACKED copy of tools/pano_v8.py (never commit it) identical except that right before bpy.ops.render.render it sets r = sc.render; r.use_border = True; r.use_crop_to_border = False; r.border_min_x = 0.0; r.border_max_x = 1.0; r.border_min_y = max(0.0, 1 - (BAND+1)/4 - 0.02); r.border_max_y = min(1.0, 1 - BAND/4 + 0.02) with BAND = int(os.environ['BAND']). python3.13 -m py_compile it.
+ 2. Set "<pano_id>".pos in model3d/site/manifest.json to [x,y,z] (local only; git checkout it before committing).
+ 3. Background (nohup, log ~/w/p.log): BAND=<band> BLEND=~/w/cw/v8_cw.blend RES=4096 SPP=64 OUT=~/w/pano python3.13 tools/pano_band_tmp.py <pano_id>
+ 4. Check your rows are filled and look right (Read a downscaled crop).
+ 5. Commit ONLY renders/cw_pano/<pano_id>_b<band>.png (full 4096x2048 PNG, other rows black) + renders/cw_pano/<pano_id>_b<band>.json (meta + "band" + border values); push (retry 4x).
+ 6. send_message: "<id> band done <commit> <pano_id> <band> <seconds>". End turn.
+
+JOB GLB <branch> <sha256> <rooms> <tag>  (only sent to workers set up per briefs/cw/glb.txt Phase A)
+ As briefs/cw/glb.txt Phase B.

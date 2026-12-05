@@ -1,0 +1,476 @@
+{
+ "package": "v8_doors_open",
+ "moved": [
+  "v8_wallfix Door Bath 2 \u2013 Bed 2 leaf: loc (-0.3712, 0.0381, 0.007) rotz 20.00 -> loc (-0.3565, 0.0724, 0.007) rotz 87.20",
+  "v8_wallfix Door Bath 2 \u2013 Bed 2 handle: loc (0.2449, 0.2624, 1.0) rotz 20.00 -> loc (-0.3244, 0.7272, 1.0) rotz 87.20",
+  "v8_wallfix Door Bath 2 \u2013 Bed 2 hinge 1: loc (-0.3818, 0.063, 0.24) rotz 0.00 -> loc (-0.3818, 0.063, 0.24) rotz 87.20",
+  "v8_wallfix Door Bath 2 \u2013 Bed 2 hinge 2: loc (-0.3818, 0.063, 1.19) rotz 0.00 -> loc (-0.3818, 0.063, 1.19) rotz 87.20",
+  "v8_wallfix Door Bath 2 \u2013 Bed 2 hinge 3: loc (-0.3818, 0.063, 2.14) rotz 0.00 -> loc (-0.3818, 0.063, 2.14) rotz 87.20",
+  "v8_wallfix Door Powder Room \u2013 Dining leaf: loc (-0.3544, 0.0416, 0.007) rotz 34.43 -> loc (-0.3486, 0.0784, 0.007) rotz 87.00",
+  "v8_wallfix Door Powder Room \u2013 Dining handle: loc (0.1684, 0.3999, 1.0) rotz 34.43 -> loc (-0.3155, 0.7113, 1.0) rotz 87.00",
+  "v8_wallfix Door Powder Room \u2013 Dining hinge 1: loc (-0.3709, 0.063, 0.24) rotz 0.00 -> loc (-0.3709, 0.063, 0.24) rotz 87.00",
+  "v8_wallfix Door Powder Room \u2013 Dining hinge 2: loc (-0.3709, 0.063, 1.19) rotz 0.00 -> loc (-0.3709, 0.063, 1.19) rotz 87.00",
+  "v8_wallfix Door Powder Room \u2013 Dining hinge 3: loc (-0.3709, 0.063, 2.14) rotz 0.00 -> loc (-0.3709, 0.063, 2.14) rotz 87.00"
+ ],
+ "notes": [],
+ "checks": {
+  "asserts": {
+   "bath2_angle": {
+    "ok": true,
+    "value": [
+     87.2,
+     "pin fixed-point err 7.5e-09"
+    ]
+   },
+   "bath2_no_overlap": {
+    "ok": true,
+    "value": []
+   },
+   "bath2_gap>=5mm": {
+    "ok": true,
+    "value": [
+     0.0066,
+     "v8_wallfix Door Bath 2 \u2013 Bed 2 hinge 1",
+     "Walls"
+    ]
+   },
+   "bath2_swing_gap_5_10mm": {
+    "ok": true,
+    "value": [
+     0.0093,
+     "Walls"
+    ]
+   },
+   "bath2_in_room": {
+    "ok": true,
+    "value": "all parts in Floor Bathroom 2 x -7.869..-5.439 y -1.913..-0.383"
+   },
+   "powder_angle": {
+    "ok": true,
+    "value": [
+     87.0,
+     "pin fixed-point err 3.7e-08"
+    ]
+   },
+   "powder_no_overlap": {
+    "ok": true,
+    "value": []
+   },
+   "powder_gap>=5mm": {
+    "ok": true,
+    "value": [
+     0.0066,
+     "v8_wallfix Door Powder Room \u2013 Dining hinge 1",
+     "Walls"
+    ]
+   },
+   "powder_swing_gap_5_10mm": {
+    "ok": true,
+    "value": [
+     0.0082,
+     "Walls"
+    ]
+   },
+   "powder_in_room": {
+    "ok": true,
+    "value": "all parts in Floor Powder Room x -5.339..-3.569 y 3.167..4.697"
+   },
+   "nothing_else_changed": {
+    "ok": true,
+    "value": [
+     [],
+     [
+      4662,
+      3652,
+      736,
+      46,
+      179
+     ],
+     [
+      4662,
+      3652,
+      736,
+      46,
+      179
+     ]
+    ]
+   },
+   "idempotent": {
+    "ok": true,
+    "value": "second apply: 0 matrices changed"
+   }
+  },
+  "issues": []
+ },
+ "doors": {
+  "bath2": {
+   "proximity_candidates": [],
+   "parts": [
+    "v8_wallfix Door Bath 2 \u2013 Bed 2 leaf",
+    "v8_wallfix Door Bath 2 \u2013 Bed 2 handle",
+    "v8_wallfix Door Bath 2 \u2013 Bed 2 hinge 1",
+    "v8_wallfix Door Bath 2 \u2013 Bed 2 hinge 2",
+    "v8_wallfix Door Bath 2 \u2013 Bed 2 hinge 3"
+   ],
+   "pin_world": [
+    -7.8374,
+    -1.8995
+   ],
+   "before": {
+    "v8_wallfix Door Bath 2 \u2013 Bed 2 leaf": [
+     -0.371156,
+     0.038141,
+     0.007,
+     20.000003
+    ],
+    "v8_wallfix Door Bath 2 \u2013 Bed 2 handle": [
+     0.244906,
+     0.262369,
+     1.0,
+     20.000003
+    ],
+    "v8_wallfix Door Bath 2 \u2013 Bed 2 hinge 1": [
+     -0.3818,
+     0.063,
+     0.24,
+     0.0
+    ],
+    "v8_wallfix Door Bath 2 \u2013 Bed 2 hinge 2": [
+     -0.3818,
+     0.063,
+     1.19,
+     0.0
+    ],
+    "v8_wallfix Door Bath 2 \u2013 Bed 2 hinge 3": [
+     -0.3818,
+     0.063,
+     2.14,
+     0.0
+    ]
+   },
+   "before_world": {
+    "v8_wallfix Door Bath 2 \u2013 Bed 2 leaf": [
+     0.9396926,
+     -0.3420202,
+     0.0,
+     -7.826756,
+     0.3420202,
+     0.9396926,
+     0.0,
+     -1.9243593,
+     0.0,
+     0.0,
+     1.0,
+     0.007,
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "v8_wallfix Door Bath 2 \u2013 Bed 2 handle": [
+     0.9396926,
+     -0.3420202,
+     0.0,
+     -7.2106934,
+     0.3420202,
+     0.9396926,
+     0.0,
+     -1.7001307,
+     0.0,
+     0.0,
+     1.0,
+     1.0,
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "v8_wallfix Door Bath 2 \u2013 Bed 2 hinge 1": [
+     1.0,
+     0.0,
+     0.0,
+     -7.8374,
+     0.0,
+     1.0,
+     0.0,
+     -1.8995,
+     0.0,
+     0.0,
+     1.0,
+     0.24,
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "v8_wallfix Door Bath 2 \u2013 Bed 2 hinge 2": [
+     1.0,
+     0.0,
+     0.0,
+     -7.8374,
+     0.0,
+     1.0,
+     0.0,
+     -1.8995,
+     0.0,
+     0.0,
+     1.0,
+     1.1900001,
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "v8_wallfix Door Bath 2 \u2013 Bed 2 hinge 3": [
+     1.0,
+     0.0,
+     0.0,
+     -7.8374,
+     0.0,
+     1.0,
+     0.0,
+     -1.8995,
+     0.0,
+     0.0,
+     1.0,
+     2.1400001,
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   },
+   "angle_before_deg_about_pin": 20.0,
+   "angle_before_deg_rotation_euler": 20.0,
+   "changed_parts": 0,
+   "clearance": {
+    "v8_wallfix Door Bath 2 \u2013 Bed 2 leaf": [
+     0.015,
+     "Floor"
+    ],
+    "v8_wallfix Door Bath 2 \u2013 Bed 2 handle": [
+     0.0093,
+     "Walls"
+    ],
+    "v8_wallfix Door Bath 2 \u2013 Bed 2 hinge 1": [
+     0.0066,
+     "Walls"
+    ],
+    "v8_wallfix Door Bath 2 \u2013 Bed 2 hinge 2": [
+     0.0066,
+     "Walls"
+    ],
+    "v8_wallfix Door Bath 2 \u2013 Bed 2 hinge 3": [
+     0.0066,
+     "Walls"
+    ]
+   },
+   "min_gap": [
+    0.0066,
+    "v8_wallfix Door Bath 2 \u2013 Bed 2 hinge 1",
+    "Walls"
+   ],
+   "swing_gap": [
+    0.0093,
+    "Walls"
+   ],
+   "leaf_bbox_after": [
+    [
+     -7.832,
+     -1.8911,
+     0.007
+    ],
+    [
+     -7.7571,
+     -1.1744,
+     2.375
+    ]
+   ]
+  },
+  "powder": {
+   "proximity_candidates": [],
+   "parts": [
+    "v8_wallfix Door Powder Room \u2013 Dining leaf",
+    "v8_wallfix Door Powder Room \u2013 Dining handle",
+    "v8_wallfix Door Powder Room \u2013 Dining hinge 1",
+    "v8_wallfix Door Powder Room \u2013 Dining hinge 2",
+    "v8_wallfix Door Powder Room \u2013 Dining hinge 3"
+   ],
+   "pin_world": [
+    -3.582,
+    3.2003
+   ],
+   "before": {
+    "v8_wallfix Door Powder Room \u2013 Dining leaf": [
+     -0.354396,
+     0.041579,
+     0.007,
+     34.431417
+    ],
+    "v8_wallfix Door Powder Room \u2013 Dining handle": [
+     0.168364,
+     0.399941,
+     1.0,
+     34.431417
+    ],
+    "v8_wallfix Door Powder Room \u2013 Dining hinge 1": [
+     -0.3709,
+     0.063,
+     0.24,
+     0.0
+    ],
+    "v8_wallfix Door Powder Room \u2013 Dining hinge 2": [
+     -0.3709,
+     0.063,
+     1.19,
+     0.0
+    ],
+    "v8_wallfix Door Powder Room \u2013 Dining hinge 3": [
+     -0.3709,
+     0.063,
+     2.14,
+     0.0
+    ]
+   },
+   "before_world": {
+    "v8_wallfix Door Powder Room \u2013 Dining leaf": [
+     -0.5654194,
+     -0.8248035,
+     0.0,
+     -3.5605786,
+     0.8248035,
+     -0.5654194,
+     0.0,
+     3.2168036,
+     0.0,
+     0.0,
+     1.0,
+     0.007,
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "v8_wallfix Door Powder Room \u2013 Dining handle": [
+     -0.5654194,
+     -0.8248035,
+     0.0,
+     -3.9189415,
+     0.8248035,
+     -0.5654194,
+     0.0,
+     3.7395639,
+     0.0,
+     0.0,
+     1.0,
+     1.0,
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "v8_wallfix Door Powder Room \u2013 Dining hinge 1": [
+     -0.0,
+     -1.0,
+     0.0,
+     -3.582,
+     1.0,
+     -0.0,
+     0.0,
+     3.2003,
+     0.0,
+     0.0,
+     1.0,
+     0.24,
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "v8_wallfix Door Powder Room \u2013 Dining hinge 2": [
+     -0.0,
+     -1.0,
+     0.0,
+     -3.582,
+     1.0,
+     -0.0,
+     0.0,
+     3.2003,
+     0.0,
+     0.0,
+     1.0,
+     1.1900001,
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "v8_wallfix Door Powder Room \u2013 Dining hinge 3": [
+     -0.0,
+     -1.0,
+     0.0,
+     -3.582,
+     1.0,
+     -0.0,
+     0.0,
+     3.2003,
+     0.0,
+     0.0,
+     1.0,
+     2.1400001,
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   },
+   "angle_before_deg_about_pin": 34.43,
+   "angle_before_deg_rotation_euler": 34.43,
+   "changed_parts": 0,
+   "clearance": {
+    "v8_wallfix Door Powder Room \u2013 Dining leaf": [
+     0.015,
+     "Floor"
+    ],
+    "v8_wallfix Door Powder Room \u2013 Dining handle": [
+     0.0082,
+     "Walls"
+    ],
+    "v8_wallfix Door Powder Room \u2013 Dining hinge 1": [
+     0.0066,
+     "Walls"
+    ],
+    "v8_wallfix Door Powder Room \u2013 Dining hinge 2": [
+     0.0066,
+     "Walls"
+    ],
+    "v8_wallfix Door Powder Room \u2013 Dining hinge 3": [
+     0.0066,
+     "Walls"
+    ]
+   },
+   "min_gap": [
+    0.0066,
+    "v8_wallfix Door Powder Room \u2013 Dining hinge 1",
+    "Walls"
+   ],
+   "swing_gap": [
+    0.0082,
+    "Walls"
+   ],
+   "leaf_face_y_min": 3.2027,
+   "leaf_bbox_after": [
+    [
+     -4.2913,
+     3.2026,
+     0.007
+    ],
+    [
+     -3.5963,
+     3.2788,
+     2.375
+    ]
+   ]
+  }
+ }
+}
