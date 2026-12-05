@@ -1,0 +1,110 @@
+[
+ {
+  "wb_K": 5000,
+  "ev": 0.25,
+  "shot": "wbal_cluster_south",
+  "object": "Floor West Balcony",
+  "claim": "W. balcony band bark mulch (R-B >= +15)",
+  "target_albedo": "#2a1a0f-#6b4a30, base #4a3322",
+  "render_hex": "#171111",
+  "render_hex_lit": "#171111",
+  "n": 1,
+  "lit_R-B": 6
+ },
+ {
+  "wb_K": 5000,
+  "ev": 0.25,
+  "shot": "deck_wide",
+  "object": "Floor Deck & Terrace Garden",
+  "claim": "deck band bark mulch (R-B >= +15)",
+  "target_albedo": "#2a1a0f-#6b4a30, base #4a3322",
+  "render_hex": "#1d1410",
+  "render_hex_lit": "#201614",
+  "n": 2,
+  "lit_R-B": 12
+ },
+ {
+  "wb_K": 5000,
+  "ev": 0.25,
+  "shot": "deck_ground",
+  "object": "Floor Deck & Terrace Garden",
+  "claim": "deck band bark mulch (R-B >= +15)",
+  "target_albedo": "#2a1a0f-#6b4a30, base #4a3322",
+  "render_hex": "#231917",
+  "render_hex_lit": "#27221f",
+  "n": 7,
+  "lit_R-B": 8
+ },
+ {
+  "wb_K": 5000,
+  "ev": 0.25,
+  "shot": "deck_ground",
+  "object": "v8_decor Deck & Terrace Garden bed cover",
+  "claim": "returned decking (matches deck boards)",
+  "target_albedo": "PBR Floor deck",
+  "render_hex": "#524541",
+  "render_hex_lit": "#574f4d",
+  "n": 21,
+  "lit_R-B": 10
+ },
+ {
+  "wb_K": 5000,
+  "ev": 0.5,
+  "shot": "foyer_console_close",
+  "object": "v8_decor Foyer carved teak jharokha mirror",
+  "claim": "jharokha old teak (all parts)",
+  "target_albedo": "#6b4423-#8a5a30",
+  "render_hex": "#4d3323",
+  "render_hex_lit": "#8b654c",
+  "n": 174,
+  "lit_R-B": 63
+ },
+ {
+  "wb_K": 5000,
+  "ev": 0.25,
+  "shot": "deck_hurricane",
+  "object": "v8_decor Deck brass hurricane lamp",
+  "claim": "hurricane lamp aged brass",
+  "target_albedo": "#8a6a35-#a8853f",
+  "render_hex": "#563e23",
+  "render_hex_lit": "#7a5f39",
+  "n": 529,
+  "lit_R-B": 65
+ },
+ {
+  "wb_K": 5000,
+  "ev": 0.25,
+  "shot": "deck_hurricane",
+  "object": "v8_decor Deck brass hurricane lamp",
+  "claim": "hurricane chimney clear glass (sees the candle)",
+  "target_albedo": "transmission 1, #f4efe4 tint",
+  "render_hex": "#645145",
+  "render_hex_lit": "#887673",
+  "n": 601,
+  "lit_R-B": 21
+ },
+ {
+  "wb_K": 3500,
+  "ev": 0.0,
+  "shot": "bed1_lamp",
+  "object": "v8_decor Bedroom 1 teak lamp with khadi pleat",
+  "claim": "B1 lamp turned old teak",
+  "target_albedo": "#6b4423-#8a5a30",
+  "render_hex": "#5a3b2d",
+  "render_hex_lit": "#67483f",
+  "n": 601,
+  "lit_R-B": 40
+ },
+ {
+  "wb_K": 3500,
+  "ev": 0.0,
+  "shot": "bed1_lamp",
+  "object": "v8_decor Bedroom 1 teak lamp with khadi pleat",
+  "claim": "B1 lamp khadi pleat (lit)",
+  "target_albedo": "#ece3cf",
+  "render_hex": "n/a",
+  "render_hex_lit": "n/a",
+  "n": 0,
+  "lit_R-B": null
+ }
+]
