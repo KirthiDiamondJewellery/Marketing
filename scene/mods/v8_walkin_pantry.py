@@ -491,7 +491,7 @@ def build_wet_uppers(M, root):
     B = K._Batch(); FS = K._frame(WX1, WY0, 180); lx = lambda wx: WX1 - wx; yw = -WU_D; zt2 = 2.47; zc = H - 0.055; yu = WY0 + WU_D
     def fr(a, b_, z0, z1, hg, kz): K._front(B, FS, lx(b_), lx(a), z0, z1, yw, 'sage', shaker=True, hw='knob', hinge=hg, hwkey='bronze', knob_z=kz)
     FILL = 0.06                                                      # fixed sage end panels between each upper and the hood: no door
-    for xa, xb in ((HX0 - FILL, HX0), (HX1, HX1 + FILL)):            # stile sits behind the canopy, so every door opens
+    for xa, xb in ((HX0 - FILL + 0.003, HX0), (HX1, HX1 + FILL - 0.003)):   # 3 mm shadow-gap reveal at each upper door
         B.add('sage', K._box(xa, xb, WY0, WY0 + 0.425, WU0 - 0.028, H + 0.002, bevel=0.0015, seg=1))                  # r6: 60 mm sage cheeks as deep as the bell
         # (bell 0.42 deep): in plan the bell + band sit wholly between the cheek inner faces, so no flare can cross an upper's stile from any angle
     for a, b_ in ((WX0, HX0 - FILL), (HX1 + FILL, WX1)):
@@ -513,7 +513,7 @@ def build_wet_uppers(M, root):
     prof += [(yu, zc), (yb, zc)]
     G3 = 0.003                                                       # 3 mm shadow gap to the end panels
     B.add('sage', K._prism(prof, HX0 + G3, HX1 - G3, top_r=0.004, bot_r=0.004, seg=2), _ROT_YZX)
-    B.add('bronze', K._box(HX0 + G3, HX1 - G3, yb, yf0, HB, zb0, bevel=0.0015, seg=2))                                    # brass band (shared Antique brass), 1.5 mm arrises, underside = upper bottoms
+    B.add('bronze', K._box(HX0 + G3, HX1 - G3, yb, yf0, HB, zb0, bevel=0.0015, seg=3))                                    # brass band (shared Antique brass), 1.5 mm arrises, underside = upper bottoms
     B.add('bronze', K._box(HX0 + 0.045, HX1 - 0.045, yb + 0.03, yf0 - 0.045, HB - 0.0015, HB + 0.002, bevel=0.001, seg=1))     # brass filter, flush: no dark slot
     for sx in (-5.029 - 0.22, -5.029 + 0.22):
         B.add('spot', K._lathe([(0.028, 0.0), (0.028, -0.003), (0.0, -0.003)], 20), _T(sx, 5.10, HB - 0.0005))
@@ -532,7 +532,7 @@ def build_wet_uppers(M, root):
         B.add('spot', K._lathe([(0.0, 0.0), (0.014, 0.0), (0.014, 0.002), (0.0, 0.002)], 24), _T(x, y, RFZ - 0.096))
         li = VB._light(PFX + 'rafter spot %d' % i, 'SPOT', (x, y, RFZ - 0.102), 18.0, aim=(x, y, 0.0), size=0.02, spot=55); li.visible_camera = False; lights.append(li)
     for nm, loc, aim, e, sx_, sy_ in (('fill tall-unit wall', (-4.20, 6.10, 2.75), (-4.0, 6.75, 1.2), 8.0, 0.6, 0.3),       # low 2700 K fills (hidden), 30 x 60
-                                       ('fill hood alcove', (-5.03, 5.75, 2.45), (-5.03, 4.90, 1.8), 6.0, 0.6, 0.3)):
+                                       ('fill hood alcove', (-5.03, 5.75, 2.45), (-5.03, 4.90, 1.8), 4.5, 0.6, 0.3)):
         li = VB._light(PFX + nm, 'AREA', loc, e, aim=aim, sx=sx_, sy=sy_); li.visible_camera = False; li.visible_glossy = False; lights.append(li)
     objs = B.flush(root, PFX + 'wet uppers', M); adopt(root, *lights)
     pd = bpy.data.objects.get(PENDANT)
@@ -658,7 +658,7 @@ def crock(parts, M, R, u, z, r, h, m, name, lid=True):
                                    (r * (nk - 0.06), h * 0.9), (0.0, h * 0.9)], m, 40)
     o.location = (p.x, p.y, z); _add(parts, o, p.x, p.y, z)
     if lid:
-        l = V7._lathe_obj(PFX + name + ' lid', [(0.0, 0.0), (r * (nk + 0.04), 0.0), (r * (nk + 0.04), 0.008), (r * 0.6, 0.02), (r * 0.18, 0.026), (r * 0.2, 0.04), (0.0, 0.045)], m, 40)
+        l = V7._lathe_obj(PFX + name + ' lid', [(0.0, 0.0), (r * (nk + 0.04), 0.0), (r * (nk + 0.04), 0.008), (r * 0.6, 0.016), (0.0, 0.018)], m, 40)   # r8: flat lid, no finial
         l.location = (p.x, p.y, z + h); parts.append(l)
 
 def matka(parts, M, R, u, z, r, h, name):
@@ -718,7 +718,7 @@ def tin(parts, M, R, u, z, r, h, m, name):
     o = V7._lathe_obj(PFX + name, [(0.0, 0.0), (r - 0.004, 0.0), (r, 0.004), (r, h - 0.006), (r - 0.002, h), (0.0, h)], m, 48); o.location = (p.x, p.y, z)
     _add(parts, o, p.x, p.y, z)
     l = V7._lathe_obj(PFX + name + ' lid', [(0.0, 0.0), (r + 0.003, 0.0), (r + 0.003, 0.022), (r - 0.004, 0.03), (0.0, 0.032)], m, 48); l.location = (p.x, p.y, z + h - 0.012); parts.append(l)
-    k = V7._lathe_obj(PFX + name + ' knob', [(0.0, 0.0), (0.012, 0.0), (0.012, 0.008), (0.006, 0.016), (0.0, 0.017)], M['bronze'], 20); k.location = (p.x, p.y, z + h + 0.02); parts.append(k)
+    # r8: no knob finial on the tins
 
 def spice_tin(parts, M, R, u, z, name):
     """antique-brass masala dabba"""
@@ -833,10 +833,13 @@ def build_styling(M, root):
     REP['created'] += [o.name for o in tw]
     # ---------------- brass flush globe on the pantry ceiling (motion-sensor switched)
     x, y = (AR0 + AR1) / 2, (PY1 + WY1) / 2 + 0.0
-    gl = [C.cyl(PFX + 'flush globe canopy', 0.09, 0.025, (x, y, H - 0.0125), M['bronze'], segments=48, bevel=0.006)]
-    gg = VB._rev(PFX + 'flush globe glass', [(0.0, 0.0), (0.06, 0.004), (0.10, 0.03), (0.11, 0.07), (0.085, 0.11), (0.0, 0.12)][::-1], VB.m_opal(), 48)
-    gg.matrix_world = _T(x, y, H - 0.025) @ Matrix.Rotation(math.pi, 4, 'X'); gg.visible_shadow = False; gl.append(gg)
-    li = VB._light(PFX + 'flush globe lamp', 'POINT', (x, y, H - 0.09), 22.0, size=0.05); gl.append(li)
+    # r8: antique-brass gallery ring (280 mm) with a recessed cream opal lens (no flat white disc); emitter -35 %
+    lens = mat('v8wp brass fitting cream opal lens', '#f3e6cc', 0.5, Emission_Color='#ffcf9a', Emission_Strength=0.6)
+    gl = [V7._lathe_obj(PFX + 'brass ceiling fitting ring', [(0.0, 0.0), (0.14, 0.0), (0.14, -0.012), (0.135, -0.06), (0.128, -0.065), (0.122, -0.06),
+                                                             (0.122, -0.015), (0.0, -0.015)], M['bronze'], 64),
+          C.cyl(PFX + 'brass ceiling fitting lens', 0.118, 0.004, (0, 0, 0), lens, segments=64)]
+    gl[0].location = (x, y, H); gl[1].location = (x, y, H - 0.045); gl[1].visible_shadow = False
+    li = VB._light(PFX + 'flush globe lamp', 'POINT', (x, y, H - 0.03), 14.3, size=0.05); li.visible_camera = False; gl.append(li)
     li.data.use_temperature = True; li.data.temperature = 2700; li.data.color = (1, 1, 1)
     gr = VB._root(PFX + 'flush globe', gl); parts.append(gr)
     sty = new_root(PFX + 'styling'); adopt(sty, *[q for q in parts if q.parent is None]); adopt(root, sty)

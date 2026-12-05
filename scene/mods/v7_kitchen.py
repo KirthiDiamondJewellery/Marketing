@@ -100,7 +100,7 @@ def m_antique_brass():
     m['v8_brass_r5'] = 1; L = nt.links.new; vec = VB._wpos(nt)
     ao = _N(nt, 'AmbientOcclusion', Distance=0.015); ao.samples = 8
     n1 = _noise(nt, vec, 40.0, 4.0, 0.6)
-    base = _mixc(nt, _math(nt, 'MULTIPLY', n1, 0.6), col('#a48a4c'), col('#b89d5f'))           # yellow-gold brass (lit ~#a88a55-#c2a46e), worn highs lighter
+    base = col('#b08f55')                                                                       # r8: flat yellow-gold base (no brown noise in Base Color)
     base = _mixc(nt, _math(nt, 'SUBTRACT', 1.0, ao.outputs['AO']), base, col('#564b2c'))           # olive-brown patina in recesses (neutral, never magenta)
     L(base, p.inputs['Base Color']); p.inputs['Metallic'].default_value = 1.0
     L(_math(nt, 'MULTIPLY_ADD', _noise(nt, vec, 90.0, 3.0), 0.10, 0.35), p.inputs['Roughness'])       # 0.35-0.45
