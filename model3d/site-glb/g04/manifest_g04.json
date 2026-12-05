@@ -58,6 +58,35 @@
     "furn": 1024,
     "metal": 512
    }
+  },
+  {
+   "id": "deck_terrace_garden",
+   "name": "Deck & Terrace Garden",
+   "glb": "room_deck_terrace_garden.glb",
+   "bbox": [
+    -0.022,
+    -0.034,
+    -0.022,
+    9.806,
+    3.02,
+    6.403
+   ],
+   "tris": 193076,
+   "bytes": 8820008,
+   "kinds": {
+    "beam": 188,
+    "ceiling": 46,
+    "floor": 225,
+    "furn": 904,
+    "glass": 5102,
+    "outdoor": 186431,
+    "wall": 180
+   },
+   "atlases": {
+    "arch": 512,
+    "furn": 3584,
+    "metal": 1024
+   }
   }
  ],
  "spawn": {
