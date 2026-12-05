@@ -1,0 +1,15 @@
+{
+ "id": "bed3",
+ "room": "Bedroom 3",
+ "blender_xyz": [
+  8.06,
+  3.09,
+  1.5
+ ],
+ "wb": 5000.0,
+ "ev": 0.5,
+ "res": 4096,
+ "spp": 64,
+ "seconds": 2875.9,
+ "blend_sha256": "38cc567ba7495d03da90f76ce8e1aacfff7f2b6bbba7a69224ed6b6d7ea0dae0"
+}
