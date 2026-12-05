@@ -1,0 +1,28 @@
+{
+ "id": "bed2",
+ "room": "Bedroom 2",
+ "blender_xyz": [
+  -7.01,
+  -2.68,
+  1.5
+ ],
+ "wb": 3250.0,
+ "ev": 0.0,
+ "res": 4096,
+ "spp": 64,
+ "seconds": 816.1,
+ "blend_sha256": "1535c4fecd6c7d7a4d6c0eb1b30d98360749debda9f0708ae460629ec45488d3",
+ "worker": "v07",
+ "band": 3,
+ "border": {
+  "min_x": 0.0,
+  "max_x": 1.0,
+  "min_y": 0.0,
+  "max_y": 0.27
+ },
+ "manifest_pos": [
+  -7.01,
+  1.5,
+  2.68
+ ]
+}
