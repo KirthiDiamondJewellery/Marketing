@@ -123,7 +123,7 @@ def clear_glass_mat():
     m = bpy.data.materials.get(full)
     if m: return m
     m, nt, p = _new_mat(full)
-    _set(p, 'Transmission Weight', 1.0); _set(p, 'IOR', 1.5); _set(p, 'Roughness', 0.03); _set(p, 'Metallic', 0.0)
+    _set(p, 'Transmission Weight', 1.0); _set(p, 'IOR', 1.5); _set(p, 'Roughness', 0.02); _set(p, 'Metallic', 0.0)
     tc = nt.nodes.new('ShaderNodeTexCoord'); sp = nt.nodes.new('ShaderNodeSeparateXYZ'); nt.links.new(tc.outputs['Object'], sp.inputs[0])
     mr = nt.nodes.new('ShaderNodeMapRange'); mr.inputs['From Min'].default_value = 0.36; mr.inputs['From Max'].default_value = 0.43
     mr.inputs['To Min'].default_value = 0.0; mr.inputs['To Max'].default_value = 0.35; nt.links.new(sp.outputs['Z'], mr.inputs['Value'])
@@ -2646,6 +2646,26 @@ def family_guard(src, fn):
         LOG['skipped'].append(f'{src}: owned by v8_family (runs after decor): left untouched'); return
     return fn()
 
+def r6_finish():
+    """r6 review: ceramic lamp bodies satin (roughness 0.52 + faint glaze-noise bump, no mirror hotspots); the foyer table lamp's
+    mirror-gold base / stem -> the shared decor 'Antique brass' (object-level slot override, name contains 'brass')"""
+    for mn in ('olive bottle', 'indigo glaze', 'ochre matte glaze'):
+        m = bpy.data.materials.get(PFX + mn)
+        if not m or not m.use_nodes: continue
+        p = next((n for n in m.node_tree.nodes if n.type == 'BSDF_PRINCIPLED'), None)
+        if p is None: continue
+        for l in list(p.inputs['Roughness'].links): m.node_tree.links.remove(l)
+        p.inputs['Roughness'].default_value = 0.52
+        if not p.inputs['Normal'].is_linked: _noise_bump(m.node_tree, p, 40.0, 0.12, 0.0008)
+        LOG['modified'].append(f'{m.name}: satin roughness 0.52 + glaze-noise bump')
+    mb = mat_lota_brass()
+    for on in ('Foyer – Table lamp #3 base', 'Foyer – Table lamp #3 stem'):
+        o = bpy.data.objects.get(on)
+        if o is None or o.type != 'MESH': continue
+        for sl in o.material_slots:
+            if sl.material and 'brass' in sl.material.name.lower(): sl.link = 'OBJECT'; sl.material = mb
+        LOG['modified'].append(f'{on}: mirror gold -> v8_decor Antique brass')
+
 def cut_item(src, tag):
     """r5 scope cut: the upstream object is removed outright (no replacement) and the cut is logged"""
     r = get_root(src)
@@ -2740,7 +2760,8 @@ def apply():
     _safe(lambda: swap_lamp('Master Bedroom – Bedside lamp W', 'Master Bedroom olive bottle lamp W', 'olive bottle', 'Master Bedroom – Bedside lamp W light', 0.88))
     _safe(lambda: swap_lamp('Bedroom 3 – Table lamp #146', 'Bedroom 3 indigo ceramic desk lamp', 'indigo khadi drum', 'Lamp 31', 0.9))
     _safe(lambda: swap_lamp('Bedroom 1 – Table lamp #83', 'Bedroom 1 teak lamp with khadi pleat', 'teak khadi pleat', 'Lamp 16'))   # gourd lamps: dining pair only
-    _safe(lambda: cut_item('Living – Pouf #24', 'teal ribbed pumpkin pouf'))   # r6 max-2: pumpkin pouf 3x -> mustard living + family #134 (owned)
+    _safe(lambda: cut_item('Living – Pouf #24', 'teal ribbed pumpkin pouf'))
+    _safe(lambda: r6_finish())   # r6 max-2: pumpkin pouf 3x -> mustard living + family #134 (owned)
     _safe(lambda: swap_deck_table())
     _safe(lambda: swap_lantern('Deck & Terrace Garden – Lantern #164', 'Deck diya cluster on brass thali', 'diya'))
     _safe(lambda: swap_lantern('Deck & Terrace Garden – Lantern #165', 'Deck brass hurricane lamp', 'hurricane'))
