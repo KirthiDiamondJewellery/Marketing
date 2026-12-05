@@ -22,7 +22,7 @@ DECIMATE = os.environ.get('DECIMATE', '')
 src = open(BAKE).read()
 PATCHES = [
     ("SRC_BLEND = os.path.join(S, 'out', 'v5.blend')", f"SRC_BLEND = {BLEND!r}"),
-    ("CACHE = os.path.join(HERE, 'cache')", f"CACHE = os.path.join(HERE, {os.environ.get('GLB_CACHE', 'cache_v8') + ('_dec' + __import__('hashlib').md5((os.environ.get('DECIMATE', '') + '|' + os.environ.get('B3_FLOOR', '')).encode()).hexdigest()[:6] if (os.environ.get('DECIMATE') or os.environ.get('B3_FLOOR')) else '')!r})"),   # GLB_CACHE=cache_a2d for another blend
+    ("CACHE = os.path.join(HERE, 'cache')", f"CACHE = os.path.join(HERE, {os.environ.get('GLB_CACHE', 'cache_v8') + ('_dec' + __import__('hashlib').md5((os.environ.get('DECIMATE', '') + '|' + os.environ.get('B3_FLOOR', '') + '|' + os.environ.get('B3_CAPSCALE', '')).encode()).hexdigest()[:6] if (os.environ.get('DECIMATE') or os.environ.get('B3_FLOOR') or os.environ.get('B3_CAPSCALE')) else '')!r})"),   # GLB_CACHE=cache_a2d for another blend
     # shelf_pack: with very many islands (planted balconies) the per-island margins alone overflow the tile, so place(0) is None and the
     # bisection ends with pos = None (TypeError in zip). Halve the margin until a zero-scale placement fits, then pack as before.
     ("    lo_, hi_ = 0.0, 1.0 / max(float(W.max()), float(H.max()), 1e-9)",
@@ -33,7 +33,8 @@ PATCHES = [
     # opt-in B3_FLOOR=regex:tris lowers bake3d's per-object decimation floor (1500) for matching objects only (dense planting)
     ("    def cap_of(n, k): return max(FLOOR, k * base[n])",
      "    _FL = os.environ.get('B3_FLOOR', ''); _FLRX = re.compile(_FL.rsplit(':', 1)[0]) if _FL else None\n"
-     "    def cap_of(n, k): return max(float(_FL.rsplit(':', 1)[1]) if _FLRX and _FLRX.search(n) else FLOOR, k * base[n])"),
+     "    _CS = os.environ.get('B3_CAPSCALE', ''); _CSRX = re.compile(_CS.rsplit(':', 1)[0]) if _CS else None\n"
+     "    def cap_of(n, k): return max(float(_FL.rsplit(':', 1)[1]) if _FLRX and _FLRX.search(n) else FLOOR, k * base[n]) * (float(_CS.rsplit(':', 1)[1]) if _CSRX and _CSRX.search(n) else 1.0)"),
 ]
 for old, new in PATCHES:
     assert old in src, f'bake3d.py changed: anchor {old!r} not found'
