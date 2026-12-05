@@ -1,0 +1,1 @@
+r8 build final8 sha256[:12]=00990c1b5d92 (module 17fb79f), 32 spp, per-view WB from qa/grade_r7.json (same cameras)
