@@ -127,15 +127,15 @@
     2.903,
     5.364
    ],
-   "tris": 70356,
-   "bytes": 2708588,
+   "tris": 71816,
+   "bytes": 2704868,
    "kinds": {
-    "ceiling": 4824,
+    "ceiling": 4801,
     "floor": 218,
-    "furn": 59637,
+    "furn": 61108,
     "glass": 2,
     "sheer": 3373,
-    "wall": 2302
+    "wall": 2314
    },
    "atlases": {
     "arch": 768,
