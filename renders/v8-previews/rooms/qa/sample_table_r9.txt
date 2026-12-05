@@ -1,0 +1,64 @@
+camera | WB K | EV | lit plaster R-B | lit teak hue | teal wall hue | note
+bed2_from_door | 3250 | +0.0 | 51 | 14.6 | None | 
+bed2_desk_walkway | 3000 | +0.0 | 36.0 | 15.0 | None | 
+bed2_slider_path | 3250 | +0.0 | 55 | 15.3 | None | 
+bed2_wide | 3250 | +0.0 | 56.0 | 15.2 | None | 
+bed3_from_entry | 3500 | +0.0 | 49 | 15.3 | None | 
+bed3_headboard | 3800 | +0.0 | 66.5 | 20.5 | 182.3 | 
+bed3_slider_path | 3000 | +0.0 | 25 | 15.8 | None | 
+bed3_wardrobe_alcove | 4200 | +0.5 | 57.0 | 13.6 | 177.5 | no step passes: 4200 K is closest (teak h13.6 vs 14, teal 177.5 ok); 5000 K breaks teal (141.5)
+family_curtain_end | 3000 | +0.0 | 32 | 15.6 | None | 
+west_balcony_frangipani | 5000 | +0.25 | -1.0 | 15.6 | None | outdoor, sky-lit: no step reaches R-B >= +4; 5000 K (top of ladder) gives -1 -> 5000 K +0.25 EV
+master_balustrade | 3250 | +0.0 | 32.0 | 15.0 | None | 
+
+camera | material | target | sampled lit hex | hue
+bed2_from_door | Plaster Paint Bedroom 2 | #e9dfcf | #866451 | h22
+bed2_from_door | v8 old teak | #7a4e2c | #783b28 | h14
+bed2_from_door | v8_rooms balcony plaster warm | #e9dfcf | #687899 | h220
+bed2_from_door | v8_rooms ikat teal saffron | ikat (teal #1f6f6a ground) | #5c5843 | h50
+bed2_from_door | v8_rooms ivory linen | #efe8da | #b1947e | h26
+bed2_from_door | v8_rooms terracotta handloom | #b5562f | #a04533 | h10
+bed2_desk_walkway | Plaster Paint Bedroom 2 | #e9dfcf | #baa494 | h25
+bed2_desk_walkway | v8 old teak | #7a4e2c | #7a4437 | h12
+bed2_desk_walkway | v8_rooms ikat teal saffron | ikat (teal #1f6f6a ground) | #a8796e | h11
+bed2_desk_walkway | v8_rooms stool cushion terracotta | #b5562f | #8d3c2f | h8
+bed2_slider_path | Plaster Paint Bedroom 2 | #e9dfcf | #a98a72 | h26
+bed2_slider_path | v8 old teak | #7a4e2c | #653626 | h15
+bed2_slider_path | v8_rooms balcony plaster warm | #e9dfcf | #68799a | h220
+bed2_slider_path | v8_rooms ikat teal saffron | ikat (teal #1f6f6a ground) | #7b4d3e | h15
+bed2_slider_path | v8_rooms ivory linen | #efe8da | #b1947e | h26
+bed2_slider_path | v8_rooms terracotta handloom | #b5562f | #994031 | h9
+bed2_wide | Plaster Paint Bedroom 2 | #e9dfcf | #a7856d | h25
+bed2_wide | v8 old teak | #7a4e2c | #6a3626 | h14
+bed2_wide | v8_rooms ikat teal saffron | ikat (teal #1f6f6a ground) | #555740 | h65
+bed2_wide | v8_rooms ivory linen | #efe8da | #b0937e | h25
+bed2_wide | v8_rooms terracotta handloom | #b5562f | #a14533 | h10
+bed3_from_entry | Plaster Paint Bedroom 3 | #e9dfcf | #876958 | h22
+bed3_from_entry | v8_rooms balcony plaster warm | #e9dfcf | #68728b | h223
+bed3_from_entry | v8_rooms block print mustard teal | #d4a22a ground | #916c48 | h30
+bed3_from_entry | v8_rooms headboard mustard upholstery | #c9961c | #6f411f | h25
+bed3_from_entry | v8_rooms ivory linen | #efe8da | #856754 | h23
+bed3_from_entry | v8_rooms rani khadi kantha | #b8306e | #863e5f | h332
+bed3_from_entry | v8_rooms shade rani linen | rani | #58101b | h351
+bed3_headboard | Plaster Paint Bedroom 3 | #e9dfcf | #9e7d5b | h30
+bed3_headboard | v8_rooms block print mustard teal | #d4a22a ground | #a6914e | h46
+bed3_headboard | v8_rooms headboard mustard upholstery | #c9961c | #8a652a | h37
+bed3_headboard | v8_rooms ivory linen | #efe8da | #997f6e | h24
+bed3_headboard | v8_rooms rani khadi kantha | #b8306e | #882d4e | h338
+bed3_headboard | v8_rooms shade rani linen | rani | #ac4479 | h329
+bed3_slider_path | Plaster Paint Bedroom 3 | #e9dfcf | #7e6a66 | h10
+bed3_slider_path | v8_rooms balcony plaster warm | #e9dfcf | #58749d | h216
+bed3_slider_path | v8_rooms rani khadi kantha | #b8306e | #7f3464 | h322
+bed3_slider_path | v8_rooms shade rani linen | rani | #541224 | h344
+bed3_wardrobe_alcove | Plaster Paint Bedroom 3 | #e9dfcf | #8f6b50 | h26
+bed3_wardrobe_alcove | v8 old teak | #7a4e2c | #512619 | h14
+bed3_wardrobe_alcove | v8_rooms rani khadi kantha | #b8306e | #7e1f2b | h352
+bed3_wardrobe_alcove | v8_rooms shade rani linen | rani | #c15588 | h332
+family_curtain_end | Plaster Paint Family Lounge | #e9dfcf | #af9989 | h25
+family_curtain_end | Plaster Paint Living | #e9dfcf | #ac9989 | h27
+family_curtain_end | v8_rooms balcony plaster warm | #e9dfcf | #59739c | h217
+west_balcony_frangipani | v8_rooms aged terracotta | #a65a3c | #87523e | h16
+west_balcony_frangipani | v8_rooms balcony plaster warm | #e9dfcf | #8f7f8a | h319
+master_balustrade | v8_rooms old teak oiled | #7a4f2c | #503736 | h2
+
+build final9 sha256[:12]=1eb9c379ae56 (module 0949061), 32 spp

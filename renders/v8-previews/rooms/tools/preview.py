@@ -18,16 +18,16 @@ SHOTS = {   # name: (eye xy, look-at xy, lens mm, shift_y) - level camera at 1.5
  'master_door':         ((-1.80,-8.40), (0.3,-5.6), 24, -0.05),
  'master_from_family':  ((0.55,-3.20), (0.5,-7.2), 24, -0.05),
  'master_plant_curtain':((-1.20,-7.00), (0.8,-9.0), 24, -0.05),
- 'master_balustrade':   ((-1.10,-7.85), (2.5,-8.3), 28, -0.05),
+ 'master_balustrade':   ((-1.10,-7.85), (2.5,-8.3), 22, -0.05),
  'maid_almirah':        ((-7.45,7.75), (-5.4,8.75), 24, -0.05),
  'maid_room':           ((-5.55,7.70), (-7.5,8.55), 24, -0.18),
  'maid_bath':           ((-5.10,7.85), (-3.9,8.20), 24, -0.20),
  'bed2_wide':           ((-7.45,-2.30), (-4.6,-4.6), 24, 0.04),
- 'west_balcony_frangipani': ((-8.55,3.95), (-8.80,6.7), 22, -0.15),
+ 'west_balcony_frangipani': ((-8.80,-1.10), (-8.85,6.8), 24, -0.15),
  'utility_frangipani':  ((-6.60,5.70), (-8.6,6.7), 24, 0.0),
  'kitchen_to_utility':  ((-1.30,6.40), (-8.6,6.75), 32, 0.0),
  'living_curtain_end':  ((2.80,1.30), (4.45,-0.45), 28, 0.15),
- 'family_curtain_end':  ((-0.70,-3.70), (1.0,-5.36), 28, 0.15),
+ 'family_curtain_end':  ((-2.50,-3.00), (1.0,-3.0), 20, 0.10),
 }
 bpy.ops.wm.open_mainfile(filepath=blend); sc=bpy.context.scene
 import v6_doors; v6_doors.apply(log=lambda *a: None)
