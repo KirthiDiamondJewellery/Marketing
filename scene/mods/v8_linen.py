@@ -232,34 +232,42 @@ def _pack(name, rgb):
 def _c(h): h = h.lstrip('#'); return [int(h[i:i + 2], 16) / 255 for i in (0, 2, 4)]
 
 def bagru_tile(name=PFX + 'bagru tile', N_=512):
-    """one 45 mm repeat of a Bagru-style hand-block print: two half-drop paisley buta (round body, curled tapering tip) in madder
-    #8a2a1a with a black outline and a saffron #e0a020 centre dot, black dot sprigs between, on unbleached cream #e9dfc8"""
+    """one 75 mm repeat of a Bagru-style hand-block print on unbleached cream #e9dfc8: four small buta florals (~35 mm) in madder
+    #8a2e1e with black #1b1712 outline blocks printed slightly out of register, black leaf sprigs, 5-10% print-density noise"""
     img = bpy.data.images.get(name)
     if img: return img
     import numpy as np
-    from PIL import Image as _I, ImageDraw as _D
-    S = N_ * 2; im = _I.new('RGB', (S, S), (233, 223, 200)); dr = _D.Draw(im)
-    def bez(p0, p1, p2, p3, n=16):
-        return [tuple((1 - t) ** 3 * a + 3 * (1 - t) ** 2 * t * b + 3 * (1 - t) * t * t * c + t ** 3 * d for a, b, c, d in zip(p0, p1, p2, p3)) for t in [k / n for k in range(n + 1)]]
-    def paisley(cx, cy, sc):
-        R = 0.17; pts = []
-        for k in range(0, 25):      # body arc from 100 deg clockwise to 10 deg (y down in image -> mirror)
-            a = math.radians(100 - k * (450 - 10 - 100 + 0) / 24.0 * 0 + 0)
-        arc = [(R * math.cos(math.radians(a)), R * math.sin(math.radians(a))) for a in [100 + k * (270 / 24.0) for k in range(25)]]
-        tail = bez(arc[-1], (0.30, 0.02), (0.30, -0.30), (0.12, -0.42)) + bez((0.12, -0.42), (0.02, -0.30), (-0.02, -0.12), arc[0])
-        poly = [(cx + sc * x, cy - sc * -y) for x, y in arc + tail]
-        return poly
-    for cx, cy in ((0.27, 0.62), (0.77, 0.12), (0.77, 1.12), (-0.23, 0.12), (-0.23, 1.12), (1.27, 0.62)):
-        P = [(x * S, y * S) for x, y in paisley(cx, cy, 0.62)]
-        dr.polygon(P, fill=(138, 42, 26), outline=(25, 20, 18), width=int(S * 0.012))
-        r = 0.045 * S; dr.ellipse((cx * S - r, (cy) * S - r, cx * S + r, cy * S + r), fill=(224, 160, 32), outline=(25, 20, 18), width=int(S * 0.006))
-    for cx, cy in ((0.77, 0.62), (0.27, 0.12), (0.27, 1.12)):
+    from PIL import Image as _I, ImageDraw as _D, ImageFilter as _F
+    S = N_ * 2; red = _I.new('L', (S, S), 0); blk = _I.new('L', (S, S), 0); dr, db = _D.Draw(red), _D.Draw(blk)
+    rr = random.Random(7)
+    def flower(cx, cy, r):
+        for k in range(6):                                   # six rounded petals
+            a = k * math.pi / 3 + 0.2; px, py = cx + r * 0.55 * math.cos(a), cy + r * 0.55 * math.sin(a); q = r * 0.36
+            dr.ellipse((px - q, py - q, px + q, py + q), fill=255)
+        q = r * 0.22; dr.ellipse((cx - q, cy - q, cx + q, cy + q), fill=0)
+        ox, oy = rr.uniform(-0.012, 0.012) * S, rr.uniform(-0.012, 0.012) * S      # outline block out of register
+        for k in range(6):
+            a = k * math.pi / 3 + 0.2; px, py = cx + ox + r * 0.55 * math.cos(a), cy + oy + r * 0.55 * math.sin(a); q = r * 0.36
+            db.ellipse((px - q, py - q, px + q, py + q), outline=255, width=max(2, int(S * 0.006)))
+        q = r * 0.12; db.ellipse((cx + ox - q, cy + oy - q, cx + ox + q, cy + oy + q), fill=255)
+        for sgn in (-1, 1):                                  # two leaf sprigs
+            lx, ly = cx + sgn * r * 1.15, cy + r * 0.9
+            db.ellipse((lx - r * 0.28, ly - r * 0.12, lx + r * 0.28, ly + r * 0.12), fill=255)
+    R_ = 0.115 * S
+    for cx, cy in ((0.25, 0.25), (0.75, 0.75), (0.75, -0.25), (-0.25, 0.75), (0.75, 1.25), (1.25, 0.75), (0.25, 1.25), (1.25, 0.25)):
+        flower(cx * S, cy * S, R_)
+    for cx, cy in ((0.75, 0.25), (0.25, 0.75)):           # small black dot sprigs between
         for k in range(5):
-            a = k * 2 * math.pi / 5; r = 0.018 * S; x, y = (cx + 0.05 * math.cos(a)) * S, (cy + 0.05 * math.sin(a)) * S
-            dr.ellipse((x - r, y - r, x + r, y + r), fill=(25, 20, 18))
-    im = im.resize((N_, N_), _I.LANCZOS)
-    a = np.asarray(im).astype(np.float32) / 255.0
-    return _pack(name, a)
+            a = k * 2 * math.pi / 5; x, y = (cx + 0.035 * math.cos(a)) * S, (cy + 0.035 * math.sin(a)) * S; q = 0.011 * S
+            db.ellipse((x - q, y - q, x + q, y + q), fill=255)
+    red = red.filter(_F.GaussianBlur(1.2)).resize((N_, N_), _I.LANCZOS); blk = blk.filter(_F.GaussianBlur(0.8)).resize((N_, N_), _I.LANCZOS)
+    a_r = np.asarray(red).astype(np.float32) / 255.0; a_b = np.asarray(blk).astype(np.float32) / 255.0
+    rs = np.random.RandomState(3); nz = rs.rand(N_ // 16 + 1, N_ // 16 + 1)
+    nz = np.kron(nz, np.ones((16, 16)))[:N_, :N_]; dens = 0.90 + 0.10 * nz          # 0-10% lighter print patches
+    out = np.ones((N_, N_, 3)) * np.array(_c('#e9dfc8'))
+    for a_, col in ((a_r * dens, '#8a2e1e'), (a_b * dens, '#1b1712')):
+        out = out * (1 - a_[..., None]) + np.array(_c(col)) * a_[..., None]
+    return _pack(name, out)
 
 def bagru_border(name=PFX + 'bagru border', N_=256):
     """border band for the folded edge: madder ground with black rules and a row of cream dots"""
@@ -920,7 +928,7 @@ def _apply(seed=30):
     stack(b1 - 0.014 - 0.20, b1 - 0.014, 0.520, [bagru] * 6, tie=False, tmin=0.0045, tmax=0.0055, depth=0.22, xc=XB + 0.40, tie_mat=saffron_rib, soft=True, top_fwd=0.014,
           fan=0.0, edge=bagru_edge)   # top napkin 14 mm forward + front drape (top_fwd)
     zt_w = stack(b0 + 0.012, b0 + 0.012 + sw, 0.520, [oat, indigo, oat], tmin=0.032, tmax=0.040, soft=True)
-    stack(b0 + 0.012, b0 + 0.012 + sw, zt_w - 0.0004, [saffron] * 3, tmin=0.0055, tmax=0.0065, soft=True)   # saffron towel folded in thirds   # waffle cotton in linen tones
+    stack(b0 + 0.012, b0 + 0.012 + sw, zt_w - 0.0004, [saffron] * 3, tmin=0.0055, tmax=0.0065, soft=True, top_fwd=0.006)   # soft front drape   # saffron towel folded in thirds   # waffle cotton in linen tones
     Ln.build(PFX + 'folded linens', smooth_angle=50, parent=root)
     Tw.build(PFX + 'terry towels', smooth_angle=50, parent=root)
     # the folded fronts face the open door, 45 mm from the door plane, so the cupboard strips only graze them: a soft area fill in front
@@ -938,7 +946,7 @@ def _apply(seed=30):
     # ---- books
     cloth_cols = ['#8c2e14', '#8a3018', '#7e2c14', '#c98f26', '#d6a31c', '#cf9a22', '#0e2560', '#10296a', '#0c2258', '#e8dcc4', '#b89a6a']   # deep rust (S>=0.8) / saffron / indigo / cream / sand
     cloths = [mat_plain('book cloth ' + c.lstrip('#'), c, 0.65 if c in ('#0e2560', '#10296a', '#0c2258') else 0.8, bump=0.35, bump_scale=1400, detail=2) for c in cloth_cols]
-    leathers = [mat_plain('book leather ' + c.lstrip('#'), c, 0.48, bump=0.28, bump_scale=160, detail=6) for c in ('#5a2a1e', '#7b4a2a', '#3a2418', '#6a3420')]
+    leathers = [mat_plain('book leather ' + c.lstrip('#'), c, 0.7, bump=0.28, bump_scale=160, detail=6) for c in ('#5a2a1e', '#4a2416', '#3a2418', '#5c2414')]   # deep, matte (no coral sheen)
     def fade(c):     # sun-faded toward old paper tan (never pink)
         r_, g_, b_ = [int(c[i:i + 2], 16) for i in (1, 3, 5)]
         return '#%02x%02x%02x' % tuple(int(min(255, v * 0.6 + t * 0.4)) for v, t in zip((r_, g_, b_), (0xc4, 0xa8, 0x7c)))
@@ -977,7 +985,7 @@ def _apply(seed=30):
         if flat: M = _T(xfront, y + h, z) @ _Rx(math.pi / 2)
         else: M = _T(xfront, y, z) @ _Rx(lean)
         bc_ = tuple(_P(m).inputs['Base Color'].default_value)[:3] if m.node_tree else (0, 0, 0)
-        if not paper and rnd.random() < 0.2 and bc_[2] <= bc_[0]: m = worn(m)      # 1 in 5 shows edge wear (never indigo: worn indigo reads lilac)
+        if not paper and rnd.random() < 0.2 and bc_[1] > 0.6 * bc_[0] and bc_[2] <= bc_[0]: m = worn(m)      # edge wear only on saffron / sand / cream (worn rust reads coral, worn indigo lilac)
         Bk.prism(m, poly, 0.0, h, grain='z', M=M, bevel=0.0 if paper else 0.0011)
         Bk.box(rnd.choice(pagesv), -d + 0.003, -sb - 0.0004, c + 0.0002, t - c - 0.0002, 0.0035, h - 0.0035, grain='z', M=M, bevel=0)
         if not paper:     # headcaps: the spine cloth rolled over at head and tail
