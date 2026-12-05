@@ -1,6 +1,6 @@
 {
  "package": "v8_diningwall",
- "round": 9,
+ "round": 10,
  "option": "B (client choice): teal limewash + reeded teak pilasters, run to the family-lounge brick TV wall",
  "render_grade": {
   "lamps": "2700 K blackbody (preview)",
@@ -14,11 +14,11 @@
    "door_head_junction": 0.5
   },
   "preview_only_hidden": {
-   "brick_return": "potted_plant_01_*.009 (family), Family Lounge – Armchair #133 + its v8_cane panel (they stand in front of the return)"
+   "brick_return": "potted_plant_01_*.009, Family Lounge – Armchair #133 (+ v8_cane panel), Family Lounge – TV unit #125"
   },
   "note": "all 13 views at 3500 K (teal-wall rule); every non-sun light 2700 K blackbody incl. the new dining fill",
   "sun_rotation_x_deg": "68 (preview; was 78): lands on the floor instead of a hard cyan patch on the teal under the vitrine",
-  "spp": 28
+  "spp": 64
  },
  "teal_albedo": "#186b78 (h188, true peacock, no pre-compensation; base2 #196c79), value-only cloud +-8 % / arcs +-4 % / chalk value-only; renders h169-172 under the 3500 K grade + 2700 K lamps",
  "run": [
@@ -203,7 +203,8 @@
   "r8: (1) sideboard lamps x0.27 of r6 power, 2700 K, 6.5 cm radius; shade transmission/subsurface 0.07; diffuser disc inside the shade 35 mm below its top. (2) ONE 'v8_diningwall old teak' (copy of 'Door teak', hue +0.035, sat x1.10, val x1.12, spec x0.6, coat x0.4; tone 0.82) on mandir, pilasters, vitrine carcass, architrave, skirting; shared 'Door teak' untouched. (3) teal albedo #196f74 -> #176680 (h195; h188 tested at h169-172), ramps verified value-only; 2700 K 60 W soft area fill high in the dining bay aimed at the west wall (camera/glossy invisible). (4) preview sun 10 deg higher, 4 deg disc: no daylight patch on the teal. (5) brick_return reframed 1.2 m eye / ~38 deg / 26 mm. (6) shikhara tiers 0.40/0.33/0.26/0.19, lintel/capital inside the 0.42 m footprint; arch_junction 15 deg squarer. (7) pendant cones on own translucent linen with weave bump; antique-brass rim and collar galleries. glass roughness 0.06.",
   "r8.1: 'v8_diningwall old teak' re-authored to the shared old-teak albedo #7a4e2c (W build-8 rehearsal measured r8 at #83621b): HueSat hue 0.535->0.499, sat 1.10->1.01, value 1.12->0.97 on the 'Door teak' copy; specular x0.6 / coat x0.4 kept (no teal mirror). Previews re-rendered from one build at 40 spp.",
   "r8.2: teal albedo back to true #186b78 (STYLE: no pre-compensation); mandir 70 mm further south (~235 mm to the pilaster plinth, ~259 mm to the sideboard); Lamp 7/8 x0.18; old teak grain mapping 3x finer, roughness satin 0.45 (contrast / per-board offset not done); previews from one build at 28 spp",
-  "r9 (module only, previews stay r8.2): sideboard lamp shades transmission/subsurface 0 + opaque cream liner from the rim to 60 % of the shade height (downward cone kept); the liner alone left table_chairs (890,330) at L0.27, so Lamp 7/8 x0.08 of r6 (L0.20 at 16 spp test, field L0.13); powder-room door leaf -> 'v8_diningwall old teak' (object-linked override); 'Peacock teal limewash' (name unchanged) world-space uniform mapping kept, brush arcs +-2 %, cloud +-3 % at 0.6-1.0 m scale. Not done: teak figure contrast / per-board offset, 3 mm return arris round-over."
+  "r9 (module only, previews stay r8.2): sideboard lamp shades transmission/subsurface 0 + opaque cream liner from the rim to 60 % of the shade height (downward cone kept); the liner alone left table_chairs (890,330) at L0.27, so Lamp 7/8 x0.08 of r6 (L0.20 at 16 spp test, field L0.13); powder-room door leaf -> 'v8_diningwall old teak' (object-linked override); 'Peacock teal limewash' (name unchanged) world-space uniform mapping kept, brush arcs +-2 %, cloud +-3 % at 0.6-1.0 m scale. Not done: teak figure contrast / per-board offset, 3 mm return arris round-over.",
+  "r10 (previews only, module 3806da5): all 13 views + QA re-rendered from one build (3806da5 + v8_cane@8affc59), 3500 K, 64 spp; brick_return square-on (1.4 m eye, 1.2 m out, 24 mm, shift -0.55) so the 147 mm return, brick arris and skirting stop read"
  ],
  "geometry": {
   "wall_run_y": [
