@@ -1,0 +1,738 @@
+{
+ "package": "v8_walkin_a2d",
+ "removed": [
+  "v8_walkin_a2 Master Bedroom \u2013 O1 teak architrave (bedroom face)  [O1 rebuilt in the moved P]",
+  "v8_walkin_a2 Master Bedroom \u2013 Plant (pachira, indigo-glazed pot) pot  [pachira dropped (DESIGN_A2D 4.3)]",
+  "v8_walkin_a2 Master Bedroom \u2013 teak skirting  [skirting refitted to the new P]",
+  "v8_walkin_a2 Master Walk-in \u2013 batten ceiling glow C1 E  [batten moved to x -3.849, 7 spots]",
+  "v8_walkin_a2 Master Walk-in \u2013 batten ceiling glow C1 W  [batten moved to x -3.849, 7 spots]",
+  "v8_walkin_a2 Master Walk-in \u2013 ceiling batten + brass cylinder spots  [batten moved to x -3.849, 7 spots]",
+  "v8_walkin_a2 Master Walk-in \u2013 ceiling spot S1 light  [batten moved to x -3.849, 7 spots]",
+  "v8_walkin_a2 Master Walk-in \u2013 ceiling spot S2 light  [batten moved to x -3.849, 7 spots]",
+  "v8_walkin_a2 Master Walk-in \u2013 ceiling spot S3 light  [batten moved to x -3.849, 7 spots]",
+  "v8_walkin_a2 Master Walk-in \u2013 ceiling spot S4 light  [batten moved to x -3.849, 7 spots]",
+  "v8_walkin_a2 Master Walk-in \u2013 ceiling spot S5 light  [batten moved to x -3.849, 7 spots]",
+  "v8_walkin_a2 Master Walk-in \u2013 ceiling spot S6 (table pool) light  [batten moved to x -3.849, 7 spots]",
+  "v8_walkin_a2 Master Walk-in \u2013 dhurrie runner_body  [runner re-centred on the new passage]",
+  "v8_walkin_a2 Master Walk-in \u2013 dhurrie runner_fringe  [runner re-centred on the new passage]",
+  "v8_walkin_a2 Master Walk-in \u2013 dhurrie runner  [runner re-centred on the new passage]",
+  "v8_walkin_a2 Master Walk-in \u2013 dressing stool cushion (indigo block print)  [A2b walk-in stool removed (A2d stool in the niche)]",
+  "v8_walkin_a2 Master Walk-in \u2013 dressing stool frame  [A2b walk-in stool removed (A2d stool in the niche)]",
+  "v8_walkin_a2 Master Walk-in \u2013 dressing table (teak, brass sabots)  [A2b dressing alcove removed (A2d: niche in P)]",
+  "v8_walkin_a2 Master Walk-in \u2013 dressing table swing mirror  [A2b dressing alcove removed (A2d: niche in P)]",
+  "v8_walkin_a2 Master Walk-in \u2013 garments (WA, WB, EB)  [rebuilt for WA / WB / WC / EB]",
+  "v8_walkin_a2 Master Walk-in \u2013 in-bay strip east A z1.32  [A2b bay strips (rebuilt with the A2d bays)]",
+  "v8_walkin_a2 Master Walk-in \u2013 in-bay strip east A z1.71  [A2b bay strips (rebuilt with the A2d bays)]",
+  "v8_walkin_a2 Master Walk-in \u2013 in-bay strip east A z2.10  [A2b bay strips (rebuilt with the A2d bays)]",
+  "v8_walkin_a2 Master Walk-in \u2013 in-bay strip east B z1.00  [A2b bay strips (rebuilt with the A2d bays)]",
+  "v8_walkin_a2 Master Walk-in \u2013 in-bay strip east B z2.10  [A2b bay strips (rebuilt with the A2d bays)]",
+  "v8_walkin_a2 Master Walk-in \u2013 in-bay strip west A z2.10  [A2b bay strips (rebuilt with the A2d bays)]",
+  "v8_walkin_a2 Master Walk-in \u2013 in-bay strip west B z2.10  [A2b bay strips (rebuilt with the A2d bays)]",
+  "v8_walkin_a2 Master Walk-in \u2013 ivory lime-wash skins (alcove walls)  [skins refitted to A2d]",
+  "v8_walkin_a2 Master Walk-in \u2013 lime plaster skim on the RCC block + notch face  [skins refitted to A2d]",
+  "v8_walkin_a2 Master Walk-in \u2013 night route toe-kick (PIR, off)  [A2b-only part (A2d replaces it)]",
+  "v8_walkin_a2 Master Walk-in \u2013 notch fill (continues the RCC block face)  [notch fill shortened to the new P]",
+  "v8_walkin_a2 Master Walk-in \u2013 O1 teak liners  [O1 rebuilt in the moved P]",
+  "v8_walkin_a2 Master Walk-in \u2013 partition P (solid south)  [P moved 230 W (rebuilt at x -3.099..-2.999)]",
+  "v8_walkin_a2 Master Walk-in \u2013 partition P head over O1  [P moved 230 W (rebuilt at x -3.099..-2.999)]",
+  "v8_walkin_a2 Master Walk-in \u2013 partition P north  [P moved 230 W (rebuilt at x -3.099..-2.999)]",
+  "v8_walkin_a2 Master Walk-in \u2013 partition P pocket head  [P moved 230 W (rebuilt at x -3.099..-2.999)]",
+  "v8_walkin_a2 Master Walk-in \u2013 partition P pocket skin bedroom side  [P moved 230 W (rebuilt at x -3.099..-2.999)]",
+  "v8_walkin_a2 Master Walk-in \u2013 partition P pocket skin passage side  [P moved 230 W (rebuilt at x -3.099..-2.999)]",
+  "v8_walkin_a2 Master Walk-in \u2013 pocket door leaf  [same leaf, rebuilt in the moved pocket]",
+  "v8_walkin_a2 Master Walk-in \u2013 recessed face light S7 light  [A2b-only part (A2d replaces it)]",
+  "v8_walkin_a2 Master Walk-in \u2013 recessed face light S8 light  [A2b-only part (A2d replaces it)]",
+  "v8_walkin_a2 Master Walk-in \u2013 shelf styling (sparse)  [rebuilt]",
+  "v8_walkin_a2 Master Walk-in \u2013 shoes (WA base, EB shelves)  [rebuilt]",
+  "v8_walkin_a2 Master Walk-in \u2013 swing-mirror top LED (1 W)  [swing-mirror LED removed]",
+  "v8_walkin_a2 Master Walk-in \u2013 teak skirting  [skirting refitted to the new P]",
+  "v8_walkin_a2 Master Walk-in \u2013 teak storage run (east, on the partition)  [A2b runs -> A2d runs]",
+  "v8_walkin_a2 Master Walk-in \u2013 teak storage run (west wall)  [A2b runs -> A2d runs]",
+  "v8_walkin_a2 Master Walk-in \u2013 vertical bay strip east A stile N  [A2b bay strips (rebuilt with the A2d bays)]",
+  "v8_walkin_a2 Master Walk-in \u2013 vertical bay strip east A stile S  [A2b bay strips (rebuilt with the A2d bays)]",
+  "v8_walkin_a2 Master Walk-in \u2013 vertical bay strip east B stile N  [A2b bay strips (rebuilt with the A2d bays)]",
+  "v8_walkin_a2 Master Walk-in \u2013 vertical bay strip east B stile S  [A2b bay strips (rebuilt with the A2d bays)]",
+  "v8_walkin_a2 Master Walk-in \u2013 vertical bay strip west A stile N  [A2b bay strips (rebuilt with the A2d bays)]",
+  "v8_walkin_a2 Master Walk-in \u2013 vertical bay strip west A stile S  [A2b bay strips (rebuilt with the A2d bays)]",
+  "v8_walkin_a2 Master Walk-in \u2013 vertical bay strip west B stile N  [A2b bay strips (rebuilt with the A2d bays)]",
+  "v8_walkin_a2 Master Walk-in \u2013 vertical bay strip west B stile S  [A2b bay strips (rebuilt with the A2d bays)]"
+ ],
+ "moved": [
+  "partition P: x -2.869..-2.769 -> -3.099..-2.999 (230 W); niche opening y -8.5785..-7.6425 x z 0..2.06 framed in the solid zone",
+  "notch fill: x -3.469..-2.869 -> -3.469..-3.099 (370 long); O1 liners + bedroom architrave on the new P (O1 y unchanged)",
+  "ceiling batten: axis x -3.744 -> -3.849; spots S1-S7 at y [-6.1, -6.8, -7.1, -7.4, -7.8, -8.35, -8.85] (A2b S6 spur / S7 / S8 face lights removed)",
+  "block skim starts at x -4.813 (clear of D1 parts ['v8_walkin_a2 Door Master Bath \u2013 Master Bed threshold'])",
+  "skirting: bedroom P run x -2.769 -> -2.999, broken at the niche architrave y -8.6255..-7.5955; walk-in S wall between the run fronts",
+  "brass_shared: 0 slots -> Antique brass"
+ ],
+ "created": [
+  "v8_walkin_a2d Master Walk-in \u2013 partition P (solid south, niche S trimmer)",
+  "v8_walkin_a2d Master Walk-in \u2013 partition P (solid, niche N trimmer + 100 solid to the pocket end stud)",
+  "v8_walkin_a2d Master Walk-in \u2013 partition P over the niche (box header 2.06-2.12 + board)",
+  "v8_walkin_a2d Master Walk-in \u2013 partition P pocket skin passage side",
+  "v8_walkin_a2d Master Walk-in \u2013 partition P pocket skin bedroom side",
+  "v8_walkin_a2d Master Walk-in \u2013 partition P pocket head",
+  "v8_walkin_a2d Master Walk-in \u2013 partition P north",
+  "v8_walkin_a2d Master Walk-in \u2013 partition P head over O1",
+  "v8_walkin_a2d Master Walk-in \u2013 notch fill (continues the RCC block face)",
+  "v8_walkin_a2d Master Walk-in \u2013 O1 teak liners",
+  "v8_walkin_a2d Master Bedroom \u2013 O1 teak architrave (bedroom face)",
+  "v8_walkin_a2d Master Walk-in \u2013 pocket door leaf",
+  "v8_walkin_a2d Master Bedroom \u2013 dressing niche in P (teak box, top, drawers, mirror 860 x 1100)",
+  "v8_walkin_a2d Master Bedroom \u2013 dressing niche architrave (teak 65 + brass fillet) + SO3",
+  "v8_walkin_a2d Master Bedroom \u2013 S1 teak bi-fold shutters (open, folded back on P)",
+  "v8_walkin_a2d Master Bedroom \u2013 niche stool frame (teak, brass sabots, tucked)",
+  "v8_walkin_a2d Master Bedroom \u2013 niche stool cushion (indigo block print)",
+  "v8_walkin_a2d Master Bedroom \u2013 niche LN1 jamb strip N (2700 K)",
+  "v8_walkin_a2d Master Bedroom \u2013 niche LN1 jamb strip S (2700 K)",
+  "v8_walkin_a2d Master Bedroom \u2013 niche LN2 head strip (2700 K)",
+  "v8_walkin_a2d Master Walk-in \u2013 teak storage run (west wall, WA / WB / WC, 550)",
+  "v8_walkin_a2d Master Walk-in \u2013 teak storage run (east on P, EA / EB / EN / EC, 350)",
+  "v8_walkin_a2d Master Walk-in \u2013 garments (WA, WB, EB)",
+  "v8_walkin_a2d Master Walk-in \u2013 garments (WC long hang)",
+  "v8_walkin_a2d Master Walk-in \u2013 shoes (WA + WC mojari rows, EB 10 pairs)",
+  "v8_walkin_a2d Master Walk-in \u2013 shelf styling (sparse)",
+  "v8_walkin_a2d Master Walk-in \u2013 ceiling spot S1 light",
+  "v8_walkin_a2d Master Walk-in \u2013 ceiling spot S2 light",
+  "v8_walkin_a2d Master Walk-in \u2013 ceiling spot S3 light",
+  "v8_walkin_a2d Master Walk-in \u2013 ceiling spot S4 light",
+  "v8_walkin_a2d Master Walk-in \u2013 ceiling spot S5 light",
+  "v8_walkin_a2d Master Walk-in \u2013 ceiling spot S6 light",
+  "v8_walkin_a2d Master Walk-in \u2013 ceiling spot S7 light",
+  "v8_walkin_a2d Master Walk-in \u2013 batten ceiling glow C1 W",
+  "v8_walkin_a2d Master Walk-in \u2013 batten ceiling glow C1 E",
+  "v8_walkin_a2d Master Walk-in \u2013 ceiling batten + brass cylinder spots S1-S7",
+  "v8_walkin_a2d Master Walk-in \u2013 lime plaster skim on the RCC block + notch face",
+  "v8_walkin_a2d Master Walk-in \u2013 ivory lime-wash skin (S wall round W2)",
+  "v8_walkin_a2d Master Walk-in \u2013 in-bay strip west A z2.10",
+  "v8_walkin_a2d Master Walk-in \u2013 vertical bay strip west A stile N",
+  "v8_walkin_a2d Master Walk-in \u2013 vertical bay strip west A stile S",
+  "v8_walkin_a2d Master Walk-in \u2013 in-bay strip west B z2.10",
+  "v8_walkin_a2d Master Walk-in \u2013 vertical bay strip west B stile N",
+  "v8_walkin_a2d Master Walk-in \u2013 vertical bay strip west B stile S",
+  "v8_walkin_a2d Master Walk-in \u2013 in-bay strip west C z2.10",
+  "v8_walkin_a2d Master Walk-in \u2013 vertical bay strip west C stile N",
+  "v8_walkin_a2d Master Walk-in \u2013 vertical bay strip west C stile S",
+  "v8_walkin_a2d Master Walk-in \u2013 in-bay strip east A z1.32",
+  "v8_walkin_a2d Master Walk-in \u2013 in-bay strip east A z1.71",
+  "v8_walkin_a2d Master Walk-in \u2013 in-bay strip east A z2.10",
+  "v8_walkin_a2d Master Walk-in \u2013 vertical bay strip east A stile N",
+  "v8_walkin_a2d Master Walk-in \u2013 vertical bay strip east A stile S",
+  "v8_walkin_a2d Master Walk-in \u2013 in-bay strip east B z1.00",
+  "v8_walkin_a2d Master Walk-in \u2013 in-bay strip east B z2.10",
+  "v8_walkin_a2d Master Walk-in \u2013 vertical bay strip east B stile N",
+  "v8_walkin_a2d Master Walk-in \u2013 vertical bay strip east B stile S",
+  "v8_walkin_a2d Master Walk-in \u2013 in-bay strip east N z2.10",
+  "v8_walkin_a2d Master Walk-in \u2013 in-bay strip east C z1.00",
+  "v8_walkin_a2d Master Walk-in \u2013 in-bay strip east C z1.40",
+  "v8_walkin_a2d Master Walk-in \u2013 in-bay strip east C z1.75",
+  "v8_walkin_a2d Master Walk-in \u2013 in-bay strip east C z2.10",
+  "v8_walkin_a2d Master Walk-in \u2013 vertical bay strip east C stile N",
+  "v8_walkin_a2d Master Walk-in \u2013 vertical bay strip east C stile S",
+  "v8_walkin_a2d Master Walk-in \u2013 night route toe-kick (PIR, off)",
+  "v8_walkin_a2d Master Walk-in \u2013 dhurrie runner",
+  "v8_walkin_a2d Master Walk-in \u2013 dhurrie runner_body",
+  "v8_walkin_a2d Master Walk-in \u2013 dhurrie runner_fringe",
+  "v8_walkin_a2d Master Walk-in \u2013 teak skirting",
+  "v8_walkin_a2d Master Bedroom \u2013 teak skirting"
+ ],
+ "notes": [
+  "garments: A2b recipe on WA / WB / EB (27244 west verts 5 % slimmer for the 550 run) + WC long hang",
+  "bedroom mirror on MZ-12 already hung flat (normal (-1.0, 0.0, 0.0)): kept",
+  "kept from A2b unchanged: D1 (re-hung, opens out) + pivot + flush pulls + brass wall stop; W2 TDBU linen blind + reveal lime-wash (DESIGN_A2D sec. 1); door D park + stop; column mirror (flat); bed set at -1.04; textile; fan; FD1 sheer",
+  "seat: the backless teak stool 440 x 320 (task brief); DESIGN_A2D recommends a low-back chair 480 x 400 (back <= 0.62) as the alternative",
+  "pbr stand-ins created (unused, purged on save): ['Master antique teak base']"
+ ],
+ "checks": {
+  "asserts": {
+   "P x walk-in / bedroom face": {
+    "value": [
+     -3.099,
+     -2.999
+    ],
+    "want": [
+     -3.099,
+     -2.999
+    ],
+    "ok": true
+   },
+   "walk-in width bath-wall face -> P walk-in face (rays at y -7.0, z 1.2)": {
+    "value": [
+     1.72,
+     "Walls",
+     "v8_walkin_a2d Master Walk-in \u2013 partition P pocket skin passage side"
+    ],
+    "want": 1.72,
+    "ok": true
+   },
+   "passage clear at z 0.11 (min / max over y -6.62..-9.05)": {
+    "value": [
+     0.8,
+     0.8013
+    ],
+    "want": ">= 0.800",
+    "ok": true
+   },
+   "passage clear at z 1.00 (min / max over y -6.62..-9.05)": {
+    "value": [
+     0.803,
+     1.67
+    ],
+    "want": ">= 0.800",
+    "ok": true
+   },
+   "passage clear at z 1.80 (min / max over y -6.62..-9.05)": {
+    "value": [
+     0.8565,
+     1.67
+    ],
+    "want": ">= 0.800",
+    "ok": true
+   },
+   "O1 clear width (pocket leaf stowed)": {
+    "value": 0.899,
+    "want": 0.899,
+    "ok": true
+   },
+   "D1 arc -> west run start (y -6.51)": {
+    "value": 0.124,
+    "want": "> 0 (0.124)",
+    "ok": true
+   },
+   "D1 arc -> P walk-in face": {
+    "value": 0.959,
+    "want": "> 0 (0.954)",
+    "ok": true
+   },
+   "anything inside P in the pocket zone y -7.5425..-6.5425 (other than skins / leaf / head)": {
+    "value": [],
+    "want": "[]",
+    "ok": true
+   },
+   "niche clear width (lining -> lining, z 1.30)": {
+    "value": 0.9,
+    "want": 0.9,
+    "ok": true
+   },
+   "niche clear head (z)": {
+    "value": 2.0,
+    "want": 2.0,
+    "ok": true
+   },
+   "mirror face x (424 from the bedroom face)": {
+    "value": [
+     -3.423,
+     0.424,
+     "v8_walkin_a2d Master Bedroom \u2013 dressing niche in P (teak box, top, drawers, mirror 860 x 1100)"
+    ],
+    "want": "-3.423 / 0.424",
+    "ok": true
+   },
+   "niche top z (stool / chair tuck under)": {
+    "value": 0.76,
+    "want": 0.76,
+    "ok": true
+   },
+   "top front edge flush with P bedroom face (x)": {
+    "value": -2.999,
+    "want": -2.999,
+    "ok": true
+   },
+   "niche depth incl. P (EN walk-in face -> P bedroom face)": {
+    "value": 0.45,
+    "want": 0.45,
+    "ok": true
+   },
+   "mirror glass 860 x 1100 (design)": {
+    "value": [
+     0.86,
+     1.1
+    ],
+    "want": [
+     0.86,
+     1.1
+    ],
+    "ok": true
+   },
+   "stool tucked fully under the top (x inside the front, y inside the linings)": {
+    "value": [
+     0.022,
+     0.094,
+     0.232,
+     0.232
+    ],
+    "want": "front >= 0.020 inside, 0.092 to back, 0.230 to linings",
+    "ok": true
+   },
+   "stool seat 0.450 / thigh room to the 0.650 apron": {
+    "value": [
+     0.4498,
+     0.2002
+    ],
+    "want": [
+     0.45,
+     0.2
+    ],
+    "ok": true
+   },
+   "S1 open: projection from P bedroom face (~0.065) / S pack end -> SO3 (y -8.97)": {
+    "value": [
+     0.07,
+     0.082
+    ],
+    "want": "<= 0.075 / >= 0.080",
+    "ok": true
+   },
+   "bed axis kept (scene v8_walkin_a2_bx / bed centre x)": {
+    "value": [
+     -1.04,
+     -1.043
+    ],
+    "want": -1.04,
+    "ok": true
+   },
+   "bed west strip P bedroom face -> bed posts (869)": {
+    "value": 0.8692,
+    "want": 0.869,
+    "ok": true
+   },
+   "seated envelope (-2.549) -> bed posts (419)": {
+    "value": 0.4192,
+    "want": 0.419,
+    "ok": true
+   },
+   "nightstand W -> P bedroom face (design 0.505; the built nightstand is 14 narrower than drawn)": {
+    "value": 0.519,
+    "want": ">= 0.505",
+    "ok": true
+   },
+   "nightstand W clear of the niche / architrave / stool / shutters (box overlap)": {
+    "value": [],
+    "want": "[]",
+    "ok": true
+   },
+   "bedroom mirror on MZ-12 hung FLAT (normal, box x0 x1)": {
+    "value": [
+     [
+      -1.0,
+      0.0,
+      0.0
+     ],
+     0.945,
+     0.9805
+    ],
+    "want": "(-1,0,0), on the column face",
+    "ok": true
+   },
+   "W2 glazing blocked by joinery (rays of 63, x across the glass, z sill -> head)": {
+    "value": {},
+    "want": "{}",
+    "ok": true
+   },
+   "sliding band doors: door planes -> nearest spot body (horizontal)": {
+    "value": 0.305,
+    "want": ">= 0.040",
+    "ok": true
+   },
+   "W run + band to the ceiling (top z) / to the S wall (min y)": {
+    "value": [
+     2.903,
+     -9.1125
+    ],
+    "want": [
+     2.903,
+     -9.1125
+    ],
+    "ok": true
+   },
+   "E run + band to the ceiling (top z) / to the S wall (min y)": {
+    "value": [
+     2.903,
+     -9.1125
+    ],
+    "want": [
+     2.903,
+     -9.1125
+    ],
+    "ok": true
+   },
+   "batten axis x / 7 spots": {
+    "value": [
+     -3.849,
+     7
+    ],
+    "want": [
+     -3.849,
+     7
+    ],
+    "ok": true
+   },
+   "nothing left standing on the A2b P bedroom-face line x -2.769 (thin, long objects)": {
+    "value": [],
+    "want": "[]",
+    "ok": true
+   },
+   "notch fill x -3.469..P walk-in face; P north reaches the N wall": {
+    "value": [
+     -3.469,
+     -3.099,
+     -5.4625
+    ],
+    "want": [
+     -3.469,
+     -3.099,
+     -5.4625
+    ],
+    "ok": true
+   },
+   "no cane in the suite / near the walk-in": {
+    "value": [],
+    "want": "[]",
+    "ok": true
+   }
+  },
+  "clearances": {
+   "bedroom width P bedroom face -> E wall": 4.03,
+   "bedroom area (4.030 x 3.650)": 14.71,
+   "landing depth W / E (block skim -> run starts)": [
+    0.893,
+    0.925
+   ],
+   "D1 leaf top -> west band underside over the landing (>= 0.040)": 0.045,
+   "objects touching P bedroom face in the pocket zone (skirting only expected; S1 N pack rests in front, not fixed)": [
+    "v8_walkin_a2d Master Bedroom \u2013 O1 teak architrave (bedroom face)"
+   ],
+   "niche box N lining -> pocket end stud face (-7.5425)": 0.1,
+   "niche architrave N edge -> pocket zone (53)": 0.053,
+   "niche apron underside z (drawers)": 0.65,
+   "walk-in face of EN (niche box back) x": -3.449,
+   "stool box x / y / seat z": [
+    -3.337,
+    -3.021,
+    -8.3285,
+    -7.8925,
+    0.4498
+   ],
+   "S1 shutter packs (open) box": [
+    -2.984,
+    -8.888,
+    0.03,
+    -2.929,
+    -7.333,
+    2.03
+   ],
+   "bed east side -> east wall": 0.987,
+   "nightstand W box (x0 y0 z0 x1 y1 z1)": [
+    -2.48,
+    -9.0405,
+    0.0,
+    -2.08,
+    -8.6405,
+    0.58
+   ],
+   "nightstand W N edge -> niche S architrave edge (y) / -> stool zone": [
+    -0.015,
+    0.31
+   ],
+   "bench -> north wall (>= 0.90)": 0.929,
+   "bed foot -> mirror face (>= 0.90)": 0.901,
+   "W2 jambs: west run front -> W2 W jamb / east run front -> W2 E jamb": [
+    0.03,
+    0.17
+   ],
+   "band door top -> batten underside": 0.048,
+   "W band leaves (sliding: y north, y south, plane x)": [
+    [
+     -5.6375,
+     -6.0892,
+     -4.249
+    ],
+    [
+     -6.0693,
+     -6.521,
+     -4.273
+    ],
+    [
+     -6.521,
+     -6.926,
+     -4.249
+    ],
+    [
+     -6.906,
+     -7.311,
+     -4.273
+    ],
+    [
+     -7.311,
+     -7.7163,
+     -4.249
+    ],
+    [
+     -7.6963,
+     -8.1015,
+     -4.273
+    ],
+    [
+     -8.1015,
+     -8.582,
+     -4.249
+    ],
+    [
+     -8.562,
+     -9.0425,
+     -4.273
+    ]
+   ],
+   "E band leaves (sliding: y north, y south, plane x)": [
+    [
+     -5.6375,
+     -6.1055,
+     -3.449
+    ],
+    [
+     -6.0855,
+     -6.5535,
+     -3.425
+    ],
+    [
+     -6.5535,
+     -6.833,
+     -3.449
+    ],
+    [
+     -6.813,
+     -7.0925,
+     -3.425
+    ],
+    [
+     -7.0925,
+     -7.372,
+     -3.449
+    ],
+    [
+     -7.352,
+     -7.6315,
+     -3.425
+    ],
+    [
+     -7.6315,
+     -8.1205,
+     -3.449
+    ],
+    [
+     -8.1005,
+     -8.5895,
+     -3.425
+    ],
+    [
+     -8.5895,
+     -8.826,
+     -3.449
+    ],
+    [
+     -8.806,
+     -9.0425,
+     -3.425
+    ]
+   ],
+   "floor / ceiling first hits across the moved P strip": {
+    "x -2.949 y -6.0": [
+     "Floor Master Bedroom z 0.000",
+     "Ceilings z 2.903"
+    ],
+    "x -2.949 y -7.0": [
+     "Floor Master Bedroom z 0.000",
+     "Ceilings z 2.903"
+    ],
+    "x -2.949 y -8.9": [
+     "Floor Master Bedroom z 0.000",
+     "Ceilings z 2.903"
+    ],
+    "x -2.884 y -6.0": [
+     "Floor Master Bedroom z 0.000",
+     "Ceilings z 2.903"
+    ],
+    "x -2.884 y -7.0": [
+     "Floor Master Bedroom z 0.000",
+     "Ceilings z 2.903"
+    ],
+    "x -2.884 y -8.9": [
+     "Floor Master Bedroom z 0.000",
+     "Ceilings z 2.903"
+    ],
+    "x -2.768 y -6.0": [
+     "Floor Master Bedroom z 0.000",
+     "Ceilings z 2.903"
+    ],
+    "x -2.768 y -7.0": [
+     "Floor Master Bedroom z 0.000",
+     "Ceilings z 2.903"
+    ],
+    "x -2.768 y -8.9": [
+     "Floor Master Bedroom z 0.000",
+     "Ceilings z 2.903"
+    ],
+    "x -2.819 y -6.0": [
+     "Floor Master Bedroom z 0.000",
+     "Ceilings z 2.903"
+    ],
+    "x -2.819 y -7.0": [
+     "Floor Master Bedroom z 0.000",
+     "Ceilings z 2.903"
+    ],
+    "x -2.819 y -8.9": [
+     "Floor Master Bedroom z 0.000",
+     "Ceilings z 2.903"
+    ]
+   },
+   "bedroom skirting rays at z 0.05 toward P": {
+    "y -9.05": [
+     [
+      "v8_walkin_a2d Master Bedroom \u2013 teak skir",
+      -2.987
+     ],
+     [
+      "v8_walkin_a2d Master Walk-in \u2013 partition",
+      -2.999
+     ]
+    ],
+    "y -8.95": [
+     [
+      "v8_walkin_a2d Master Bedroom \u2013 teak skir",
+      -2.987
+     ],
+     [
+      "v8_walkin_a2d Master Walk-in \u2013 partition",
+      -2.999
+     ]
+    ],
+    "y -7.2": [
+     [
+      "v8_walkin_a2d Master Bedroom \u2013 teak skir",
+      -2.987
+     ],
+     [
+      "v8_walkin_a2d Master Walk-in \u2013 partition",
+      -2.999
+     ]
+    ],
+    "y -6.95": [
+     [
+      "v8_walkin_a2d Master Bedroom \u2013 teak skir",
+      -2.987
+     ],
+     [
+      "v8_walkin_a2d Master Walk-in \u2013 partition",
+      -2.999
+     ]
+    ],
+    "y -6.7": [
+     [
+      "v8_walkin_a2d Master Bedroom \u2013 teak skir",
+      -2.987
+     ],
+     [
+      "v8_walkin_a2d Master Bedroom \u2013 teak skir",
+      -2.999
+     ]
+    ],
+    "y -5.53": [
+     [
+      "v8_walkin_a2d Master Bedroom \u2013 teak skir",
+      -2.987
+     ],
+     [
+      "v8_walkin_a2d Master Walk-in \u2013 partition",
+      -2.999
+     ]
+    ],
+    "niche floor (no skirting inside the niche)": [
+     [
+      "v8_walkin_a2d Master Bedroom \u2013 dressing ",
+      -3.431
+     ],
+     [
+      "v8_walkin_a2d Master Bedroom \u2013 dressing ",
+      -3.441
+     ]
+    ]
+   },
+   "bedroom north wall face over the old P strip (x -2.88): ray -> y / object": [
+    -5.4875,
+    "Walls"
+   ],
+   "floor-standing lowest z": {
+    "Master Bedroom \u2013 dressing niche in P (teak box, to": 0.0,
+    "Master Bedroom \u2013 niche stool frame (teak, brass sa": 0.0,
+    "Master Walk-in \u2013 teak storage run (east on P, EA /": 0.0,
+    "Master Walk-in \u2013 teak storage run (west wall, WA /": 0.0
+   },
+   "triangle collisions checked (families)": 13
+  },
+  "issues": []
+ },
+ "probe": {
+  "west y-7.05 z1.2": [
+   -4.819,
+   "Walls"
+  ],
+  "west y-7.05 z2.6": [
+   -4.819,
+   "Walls"
+  ],
+  "west y-7.6 z1.2": [
+   -4.819,
+   "Walls"
+  ],
+  "west y-7.6 z2.6": [
+   -4.819,
+   "Walls"
+  ],
+  "west y-8.4 z1.2": [
+   -4.819,
+   "Walls"
+  ],
+  "west y-8.4 z2.6": [
+   -4.819,
+   "Walls"
+  ],
+  "west y-8.9 z1.2": [
+   -4.819,
+   "Walls"
+  ],
+  "west y-8.9 z2.6": [
+   -4.819,
+   "Walls"
+  ],
+  "ceiling -3.7,-7.0": [
+   2.903,
+   "Ceilings"
+  ],
+  "ceiling -4.0,-8.3": [
+   2.903,
+   "Ceilings"
+  ],
+  "ceiling -3.6,-6.0": [
+   2.903,
+   "Ceilings"
+  ],
+  "south x-3.4": [
+   -9.1125,
+   "v8_wallfix infill wall 22 u-3.53"
+  ],
+  "south x-4.6": [
+   -9.1125,
+   "Walls"
+  ],
+  "block face": [
+   -5.7242,
+   "v8_walkin_a2 Door Master Bath \u2013 Master Bed leaf"
+  ],
+  "W2 glass": [
+   -9.1537,
+   "v8_walkin_a2 Master Walk-in \u2013 W2 pleated linen blind (bead-fixed TDBU, glass sight line)"
+  ],
+  "XW": -4.819,
+  "H": 2.903
+ }
+}
