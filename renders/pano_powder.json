@@ -1,0 +1,15 @@
+{
+ "id": "powder",
+ "room": "Powder Room",
+ "blender_xyz": [
+  -4.44,
+  3.8,
+  1.45
+ ],
+ "wb": 3000.0,
+ "ev": 0.0,
+ "res": 4096,
+ "spp": 64,
+ "seconds": 4597.6,
+ "blend_sha256": "38cc567ba7495d03da90f76ce8e1aacfff7f2b6bbba7a69224ed6b6d7ea0dae0"
+}
