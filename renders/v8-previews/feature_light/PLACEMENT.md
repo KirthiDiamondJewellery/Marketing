@@ -125,7 +125,7 @@ The mod deletes art only when all three hold:
 
 **On O rounds 3, 4 and 5 the mod deletes nothing.** Frame_01, frame_01.001, the old ornate mirror, Plant #22 and floor lamp #21 are all removed by O. Everything O placed or moved is protected and untouched: the Pichwai (frame_02), the kantha panel, the Company School botanical, the arched mirror, and all v8_living objects.
 
-## Views (round 4; every camera chosen by projection)
+## Views (round 5; every camera chosen by projection)
 
 Each camera passes four projection checks:
 - 0 lantern vertices over any gallery piece;
@@ -137,49 +137,49 @@ The dome is where O r7 hangs it (no preview-only shift).
 
 | file | camera | WB | result |
 |---|---|---|---|
-| `01_hero.jpg` (dusk) / `02_day.jpg` (lantern at 40 %) | (0.90, 0.75), 1.60 m, 28 mm, level, az +4°, shift 0.03, frontal from the dining edge | 3800 K / 5000 K +0.5 EV | lantern centred against plain brick, plate gap **32 px**, O's gallery and mirror whole to the left, curtain 19 % |
-| `03_detail.jpg` | (0.60, 0.75), 1.62 m, 45 mm, az 0°, shift 0.15 | 5000 K +0.5 EV | the shade, fibres, ribs, branch hook, kinked roots, cord and rose against plain brick, plate gap **57 px** |
-| `04_context.jpg` | (2.60, 4.85), 1.5 m, 24 mm, az −84°, foyer route | 3250 K | the lantern on the left thirds line against the brick; the dome whole and about 2 stops under the lantern |
+| `01_hero.jpg` (dusk) / `02_day.jpg` (lantern at 40 %) | (1.90, 1.65), 1.85 m, 28 mm, level, az −22.8°, shift 0 | 5000 K +0.5 EV / 5000 K +0.5 EV | **69 px** of plain brick between the lantern and the nearest frame (kantha panel); plate gap **38 px**; cushions out of frame; proof `crop_01_gallery_gap_2x.jpg`, `crop_02_gallery_gap_2x.jpg` |
+| `03_detail.jpg` | (0.60, 0.75), 1.62 m, 45 mm, az 0°, shift 0.15 | 5000 K +0.5 EV | shade, fibres, ribs, the new splintered downturned tip, roots, cord and rose against plain brick; proof `crop_03_tip_2x.jpg` |
+| `04_context.jpg` | (0.90, 3.00), 1.5 m, 35 mm, az −43.1°, shift 0.05 | 4200 K +0.25 EV | the whole shade against brick, curtain **64 px** right of it; the dome cut by the top edge, **0.76×** the shade's width, **263 px** clear; S-curved, separated roots, proof `crop_04_roots_2x.jpg` |
 
-## Render samples (round 4 regrade: target albedo → sampled render hex)
+## Render samples (round 5: sampled render hex and hue)
 
-All four previews come from **one build**: v5 → v8_wallfix @c56cdeb → v7 @c56cdeb → v8_living O r7 @0841cb1 → v8_cane → this mod (commit 38a0ad4, geometry and lighting unchanged since r4). The mod reports 0 intersections, 0 floating, nothing over either walkway, and no deletions. The stale images were overwritten.
+All four previews come from **one build**: v5 → v8_wallfix @c56cdeb → v7 @c56cdeb → v8_living O r7 @0841cb1 → v8_cane → this mod (round 5). Mod check: 0 intersections, 0 floating, nothing over either walkway, no deletions. The stale images were overwritten.
 
-**How sampled:** point rows are a 3 × 3 average at a face-on, ray-checked vertex. The "lit teak" and "lit plaster" rows are masked medians: a 160 × 100 pixel grid is ray-cast through the camera, and each hit is classed by material. Teak is every teak material except ebonised; plaster is every plaster paint plus the flat ceiling white; brick is excluded. Emitters and lamp glow (luma > 240 or a clipped channel) are dropped, and so are unlit pixels (plaster luma < 60, teak luma < 18). Raw data: `hex_samples.json` and `grade.json`.
+**Grade (STYLE 5db0a49 + ee9ea2a + cea2fe1):** each view is rendered once, then re-saved and measured at **every** ladder step. It keeps the lowest step where lit plaster R−B ≥ +4 and lit teak ≥ h14; there is no teal limewash or emerald sofa in frame. Columns: plaster R−B, teak hue.
 
-**White balance (STYLE 5db0a49 + ee9ea2a + cea2fe1).** Each view is rendered once at full quality. White balance is a view transform, so that render is re-saved at **every** ladder step and measured on those exact pixels, with the same grid as the table. The view keeps the lowest step that passes all checks: lit plaster median R−B ≥ +4, lit teak median ≥ h14, and teal limewash h165–185. No peacock-teal limewash and no emerald sofa are in any of these frames (0 teal pixels; the sofa is O's cream bouclé), so only the plaster and teak checks apply. +EV is used only on a 4200/5000 step when the view is dim (median frame luma < 70).
+| view | ladder steps tested (3000 → 5000 K) | chosen |
+|---|---|---|
+| 01_hero | +45, h10.3 ✗ | +53, h12.4 ✗ | +59, h12.9 ✗ | +66, h13.3 ✗ | +74, h13.7 ✗ | **+84, h15.0 ✓** | **5000 K +0.5 EV** |
+| 02_day | **+63, h16.1 ✓** (daylight) | **5000 K +0.5 EV** |
+| 03_detail | +52, h10.5 ✗ | +60, h12.4 ✗ | +68, h12.7 ✗ | +73, h13.3 ✗ | +82, h13.7 ✗ | **+91, h15.0 ✓** | **5000 K +0.5 EV** |
+| 04_context | +40, h10.5 ✗ | +49, h12.4 ✗ | +56, h13.0 ✗ | +63, h13.6 ✗ | **+71, h15.0 ✓** | **+80, h15.2 ✓** | **4200 K +0.25 EV** |
 
-| view | 3000 K | 3250 K | 3500 K | 3800 K | 4200 K | 5000 K | chosen |
-|---|---|---|---|---|---|---|---|
-| 01_hero (lamp-lit) | R−B +52, teak h12.0 ✗ | +59, h12.9 ✗ | +66, h13.6 ✗ | **+73, h15.0 ✓** | +81, h15.2 ✓ | +91, h15.3 ✓ | **3800 K**, +0 EV |
-| 02_day (daylight) | — | — | — | — | — | **+76, h16.7 ✓** | **5000 K**, +0.5 EV (dim: luma 38) |
-| 03_detail (lamp-lit) | +52, h10.5 ✗ | +59, h12.4 ✗ | +66, h12.9 ✗ | +72, h13.3 ✗ | +80, h13.6 ✗ | **+90, h15.0 ✓** | **5000 K**, +0.5 EV (dim) |
-| 04_context (lamp-lit) | +39, h13.5 ✗ | **+50, h15.2 ✓** | +60, h15.7 ✓ | +70, h16.8 ✓ | +79, h17.5 ✓ | +94, h18.1 ✓ | **3250 K**, +0 EV |
+The closer hero frame is mostly lantern-lit beam ceiling, like 03, so the teak only reaches h14 at 5000 K.
 
-03 needs the top step because its frame is mostly the lantern-lit beam ceiling. Under the 2700 K lantern alone the teak only clears h14 at 5000 K.
+**Samples:** each row is a target albedo → sampled render hex and hue. "Lit teak" and "lit plaster" are masked medians over a ray-classified pixel grid, using the same grid as the grade test. The other rows are 3 × 3 averages at face-on, ray-checked vertices. Raw data: `hex_samples.json`.
 
-| object | target | 01 (3800 K) | 02 (5000 K) | 03 (5000 K) | 04 (3250 K) |
-|---|---|---|---|---|---|
-| **lit teak, masked median** (STYLE ≥ h14) | Beam teak aged / sandook / furniture teak | **#391309 h15.0** (n 1643) | **#401708 h16.7** (n 2017) | **#421405 h15.0** (n 1963) | **#3f1c11 h15.2** (n 3275) |
-| **lit plaster, masked median** (R−B ≥ +4) | cream lime plaster / ceiling #e7decd | **#6f4225 h23.6, R−B +73** (n 721) | **#7b4d2a h24.7, +82** (n 1319) | **#743b17 h23.7, +93** (n 408) | **#72523f h24.2, +50** (n 1235) |
-| noggin underside (point) | Beam teak aged (shared) | #371105 h14.4 | #361206 h15.0 | #461103 h12.5 | #321008 h11.4 |
-| paper hot zone (bulb height) | #f6d2a8 thin, peach | #f4deb6 | #eecd84 | #f9e5ab | #efdec4 |
-| paper toward tip | #e09a55 thick, amber | #d3995e | #c88135 | #e3a84e | #d09a6f |
-| cane rib | #5e4630–#7a5a3a (stained bamboo splines) | #926a45 | #93632b | #7f4819 | #b69375 |
-| driftwood (upper limb, lit top) | #b9b1a3 (ridges #cfc8bb) | #56220f | #5b2a11 | #64280e | — |
-| driftwood (descending limb) | #b9b1a3 | #854e28 | #81481f | #a46327 | hidden/out |
-| cord | #e8dcc4 (2-ply, 6.5 mm) | #5f3723 | #73442c | #8a5026 | #482921 |
-| dome opal diffuser (underside) | #c9b08a, translucent #4a3a26; dome lamp 6 W | hidden/out | hidden/out | hidden/out | #885b3c |
-| brick beside shade | (not mine) lantern pool | #562c18 | #592e1a | #6d3512 | #4d2215 |
-| brick far (y 0.2, z 1.0) | (not mine) reference | #422213 | #58311b | hidden/out | #382016 |
+| object | 01 (5000 K) | 02 (5000 K) | 03 (5000 K) | 04 (4200 K) |
+|---|---|---|---|---|
+| paper hot zone (bulb height) | #fae6aa h45.0 | #efcc83 h40.6 | #f8e5ab h45.2 | #f6e1b4 h40.9 |
+| paper toward tip | #e3a951 h36.2 | #c88235 h31.4 | #e3a74d h36.0 | #dda360 h32.2 |
+| cane rib | #582b09 h25.8 | #5f2a0b h22.1 | #723f14 h27.4 | #774e24 h30.4 |
+| driftwood (descending limb) | hidden/out | hidden/out | #a86628 h29.1 | hidden/out |
+| cord | #804821 h24.6 | #774727 h24.0 | #854d24 h25.4 | #734023 h21.7 |
+| noggin underside | hidden/out | hidden/out | #3d1002 h14.2 | #391205 h15.0 |
+| brick beside shade | hidden/out | hidden/out | #763c17 h23.4 | hidden/out |
+| dome opal diffuser (underside) | hidden/out | hidden/out | hidden/out | hidden/out |
+| brick far (y 0.2, z 1.0) | #542810 h21.2 | #5c351e h22.3 | hidden/out | #421f0d h20.4 |
+| lit teak (masked median, n=1189, R-B +63) | #461606 h15.2 | — | — | — |
+| lit plaster (masked median, n=523, R-B +89) | #713b18 h23.9 | — | — | — |
+| lit teak (masked median, n=1484, R-B +52) | — | #471b0b h16.6 | — | — |
+| lit plaster (masked median, n=636, R-B +75) | — | #6d4020 h24.1 | — | — |
+| driftwood (upper limb, lit top) | — | — | #713112 h19.6 | — |
+| lit teak (masked median, n=1952, R-B +61) | — | — | #411405 h15.2 | — |
+| lit plaster (masked median, n=404, R-B +93) | — | — | #723b17 h23.9 | — |
+| lit teak (masked median, n=1359, R-B +53) | — | — | — | #3d1508 h15.0 |
+| lit plaster (masked median, n=789, R-B +75) | — | — | — | #6d4122 h25.1 |
 
-**Notes on the samples:**
-- **Teak:** the STYLE test is the median over all lit teak pixels, and it passes in every view (h15.0–16.7). The single noggin-underside point sits on the shadowed grazing face, deepest in shadow, and still reads h11–12 in 03 and 04. It is the dimmest teak in frame (luma ≈ 20), not representative of the lit timber.
-- **Dome vs lantern (04):** the dome underside reads #885b3c against the lantern hot zone #efdec4, about 2.5 stops lower (target ≥ 1.5).
-- **02 daylight:** the lantern runs at 40 %.
-- **Driftwood:** it reads warm tan because only the lantern lights it; the albedo is true (accepted by review r3).
-- **Cord:** it is only a few pixels wide, so the sample mixes in the dark beam behind it.
-- **Exposure:** the earlier flat +0.45 EV on dusk views is removed. STYLE allows +EV only on 4200/5000 steps, so 01 and 04 are at +0.
+**Not done in round 5 (LOWs, no time before the freeze):** paper strands/cloud/falloff, cord twist/grip/rose, 02 lantern at 10–15 %.
 
 ## Note for the client
 
