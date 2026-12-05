@@ -1,0 +1,500 @@
+{
+ "method": "frustum lens 20 / sensor 36 H / 1280x720 / shift_y -0.12 + scene.ray_cast occlusion (render visibility, door parts hidden, see-through glass passed), 4x4x4 samples per old/new door bbox (leaf + handle + hinges); planar mirrors via mirrored point; margin 3",
+ "campath": "/tmp/a2dwt/scene/campath.py",
+ "NF": 2262,
+ "blend_new": "/root/w/doors/v8_final_doors.blend",
+ "intervals": [
+  [
+   130,
+   201
+  ],
+  [
+   884,
+   964
+  ],
+  [
+   1052,
+   1119
+  ],
+  [
+   1566,
+   1689
+  ],
+  [
+   1966,
+   2028
+  ]
+ ],
+ "count": 408,
+ "intervals_direct": [
+  [
+   130,
+   201
+  ],
+  [
+   884,
+   964
+  ],
+  [
+   1052,
+   1119
+  ],
+  [
+   1566,
+   1689
+  ],
+  [
+   1966,
+   2028
+  ]
+ ],
+ "count_direct": 408,
+ "raw_frames_direct": 378,
+ "raw_frames_mirror_only": 0,
+ "intervals_bath2_old": [
+  [
+   1052,
+   1119
+  ]
+ ],
+ "intervals_bath2_new": [
+  [
+   1052,
+   1117
+  ]
+ ],
+ "intervals_powder_old": [
+  [
+   130,
+   201
+  ],
+  [
+   884,
+   964
+  ],
+  [
+   1566,
+   1689
+  ],
+  [
+   1966,
+   2027
+  ]
+ ],
+ "intervals_powder_new": [
+  [
+   131,
+   199
+  ],
+  [
+   1571,
+   1689
+  ],
+  [
+   1966,
+   2028
+  ]
+ ],
+ "mirror_frames": [],
+ "mirror_detail": {},
+ "camera_clearance": {
+  "bath2_old": {
+   "min_clear": 0.001,
+   "at_frame": 1117,
+   "frames_below_0_30": 43,
+   "first_last": [
+    1114,
+    1156
+   ]
+  },
+  "bath2_new": {
+   "min_clear": 0.311,
+   "at_frame": 1116,
+   "frames_below_0_30": 0,
+   "first_last": []
+  },
+  "powder_old": {
+   "min_clear": 0.571,
+   "at_frame": 1682,
+   "frames_below_0_30": 0,
+   "first_last": []
+  },
+  "powder_new": {
+   "min_clear": 0.61,
+   "at_frame": 1682,
+   "frames_below_0_30": 0,
+   "first_last": []
+  }
+ },
+ "panos": {
+  "living": {
+   "pos_blender": [
+    2.9,
+    -0.1,
+    1.5
+   ],
+   "targets": {
+    "powder_old": {
+     "n_direct": 27,
+     "n_mirror": 0,
+     "el_range": [
+      -5.5,
+      6.7
+     ],
+     "bands": [
+      1,
+      2
+     ],
+     "bands_direct": [
+      1,
+      2
+     ]
+    },
+    "powder_new": {
+     "n_direct": 2,
+     "n_mirror": 0,
+     "el_range": [
+      -5.5,
+      0.7
+     ],
+     "bands": [
+      1,
+      2
+     ],
+     "bands_direct": [
+      1,
+      2
+     ]
+    }
+   },
+   "bands": [
+    1,
+    2
+   ]
+  },
+  "dining": {
+   "pos_blender": [
+    -0.2,
+    3.2,
+    1.5
+   ],
+   "targets": {
+    "powder_old": {
+     "n_direct": 45,
+     "n_mirror": 0,
+     "el_range": [
+      -24.0,
+      14.0
+     ],
+     "bands": [
+      1,
+      2
+     ],
+     "bands_direct": [
+      1,
+      2
+     ]
+    },
+    "powder_new": {
+     "n_direct": 30,
+     "n_mirror": 0,
+     "el_range": [
+      -23.9,
+      13.6
+     ],
+     "bands": [
+      1,
+      2
+     ],
+     "bands_direct": [
+      1,
+      2
+     ]
+    }
+   },
+   "bands": [
+    1,
+    2
+   ]
+  },
+  "powder": {
+   "pos_blender": [
+    -4.44,
+    3.8,
+    1.45
+   ],
+   "targets": {
+    "powder_old": {
+     "n_direct": 60,
+     "n_mirror": 0,
+     "el_range": [
+      -73.7,
+      65.5
+     ],
+     "bands": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "bands_direct": [
+      0,
+      1,
+      2,
+      3
+     ]
+    },
+    "powder_new": {
+     "n_direct": 63,
+     "n_mirror": 0,
+     "el_range": [
+      -71.4,
+      62.3
+     ],
+     "bands": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "bands_direct": [
+      0,
+      1,
+      2,
+      3
+     ]
+    }
+   },
+   "bands": [
+    0,
+    1,
+    2,
+    3
+   ]
+  },
+  "family": {
+   "pos_blender": [
+    -0.6,
+    -4.0,
+    1.5
+   ],
+   "targets": {
+    "powder_old": {
+     "n_direct": 4,
+     "n_mirror": 0,
+     "el_range": [
+      -10.1,
+      0.6
+     ],
+     "bands": [
+      1,
+      2
+     ],
+     "bands_direct": [
+      1,
+      2
+     ]
+    }
+   },
+   "bands": [
+    1,
+    2
+   ]
+  },
+  "bed2": {
+   "pos_blender": [
+    -7.01,
+    -2.68,
+    1.5
+   ],
+   "targets": {
+    "bath2_old": {
+     "n_direct": 42,
+     "n_mirror": 0,
+     "el_range": [
+      -61.4,
+      43.6
+     ],
+     "bands": [
+      1,
+      2,
+      3
+     ],
+     "bands_direct": [
+      1,
+      2,
+      3
+     ]
+    },
+    "bath2_new": {
+     "n_direct": 60,
+     "n_mirror": 0,
+     "el_range": [
+      -55.2,
+      40.1
+     ],
+     "bands": [
+      1,
+      2,
+      3
+     ],
+     "bands_direct": [
+      1,
+      2,
+      3
+     ]
+    }
+   },
+   "bands": [
+    1,
+    2,
+    3
+   ]
+  },
+  "bath2": {
+   "pos_blender": [
+    -7.14,
+    -1.3,
+    1.45
+   ],
+   "targets": {
+    "bath2_old": {
+     "n_direct": 60,
+     "n_mirror": 0,
+     "el_range": [
+      -78.0,
+      71.7
+     ],
+     "bands": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "bands_direct": [
+      0,
+      1,
+      2,
+      3
+     ]
+    },
+    "bath2_new": {
+     "n_direct": 61,
+     "n_mirror": 0,
+     "el_range": [
+      -68.4,
+      58.3
+     ],
+     "bands": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "bands_direct": [
+      0,
+      1,
+      2,
+      3
+     ]
+    }
+   },
+   "bands": [
+    0,
+    1,
+    2,
+    3
+   ]
+  },
+  "bed3": {
+   "pos_blender": [
+    8.06,
+    3.09,
+    1.5
+   ],
+   "targets": {
+    "powder_old": {
+     "n_direct": 42,
+     "n_mirror": 0,
+     "el_range": [
+      -7.3,
+      4.2
+     ],
+     "bands": [
+      1,
+      2
+     ],
+     "bands_direct": [
+      1,
+      2
+     ]
+    },
+    "powder_new": {
+     "n_direct": 30,
+     "n_mirror": 0,
+     "el_range": [
+      -7.3,
+      4.2
+     ],
+     "bands": [
+      1,
+      2
+     ],
+     "bands_direct": [
+      1,
+      2
+     ]
+    }
+   },
+   "bands": [
+    1,
+    2
+   ]
+  },
+  "deck": {
+   "pos_blender": [
+    4.4,
+    -2.1,
+    1.5
+   ],
+   "targets": {
+    "powder_old": {
+     "n_direct": 24,
+     "n_mirror": 0,
+     "el_range": [
+      -4.2,
+      5.1
+     ],
+     "bands": [
+      1,
+      2
+     ],
+     "bands_direct": [
+      1,
+      2
+     ]
+    },
+    "powder_new": {
+     "n_direct": 2,
+     "n_mirror": 0,
+     "el_range": [
+      -4.2,
+      0.5
+     ],
+     "bands": [
+      1,
+      2
+     ],
+     "bands_direct": [
+      1,
+      2
+     ]
+    }
+   },
+   "bands": [
+    1,
+    2
+   ]
+  }
+ }
+}
