@@ -33,8 +33,9 @@ PATCHES = [
     # opt-in B3_FLOOR=regex:tris lowers bake3d's per-object decimation floor (1500) for matching objects only (dense planting)
     ("    def cap_of(n, k): return max(FLOOR, k * base[n])",
      "    _FL = os.environ.get('B3_FLOOR', ''); _FLRX = re.compile(_FL.rsplit(':', 1)[0]) if _FL else None\n"
-     "    _CS = os.environ.get('B3_CAPSCALE', ''); _CSRX = re.compile(_CS.rsplit(':', 1)[0]) if _CS else None\n"
-     "    def cap_of(n, k): return max(float(_FL.rsplit(':', 1)[1]) if _FLRX and _FLRX.search(n) else FLOOR, k * base[n]) * (float(_CS.rsplit(':', 1)[1]) if _CSRX and _CSRX.search(n) else 1.0)"),
+     "    _CS = [(re.compile(x.rsplit(':', 1)[0]), float(x.rsplit(':', 1)[1])) for x in os.environ.get('B3_CAPSCALE', '').split(';') if x]\n"
+     "    def _csf(n): return next((f for r, f in _CS if r.search(n)), 1.0)      # B3_CAPSCALE='rx1:f1;rx2:f2' - first match wins\n"
+     "    def cap_of(n, k): return max(float(_FL.rsplit(':', 1)[1]) if _FLRX and _FLRX.search(n) else FLOOR, k * base[n]) * _csf(n)"),
 ]
 for old, new in PATCHES:
     assert old in src, f'bake3d.py changed: anchor {old!r} not found'
