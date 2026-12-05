@@ -246,7 +246,7 @@
   },
   {
    "name": "v8_cane Bedroom 1 \u2013 Armchair #84_cane solid",
-   "why": "modelled cane lattice -> solid upholstered panel"
+   "why": "modelled cane lattice -> solid teak panel"
   },
   {
    "name": "v8_cane Master Balcony \u2013 Chair #215_cane solid",
@@ -287,16 +287,6 @@
   {
    "name": "Bedroom 1 \u2013 Armchair #84",
    "by_m": 0.3,
-   "dir": [
-    0,
-    -1,
-    0
-   ],
-   "why": "was intersecting Bedroom 1 \u2013 Nightstand"
-  },
-  {
-   "name": "Bedroom 1 \u2013 Armchair #84",
-   "by_m": 0.02,
    "dir": [
     0,
     -1,
@@ -468,8 +458,8 @@
    "object": "Bedroom 1 \u2013 Armchair #84_cane",
    "root": "Bedroom 1 \u2013 Armchair #84",
    "old": "seat_cane",
-   "new": "v8_cane boucle cream cushion v4 ede4d3",
-   "why": "cane panel -> cream boucle-linen panel (nursery: soft cream glider family)"
+   "new": "v8_cane walnut-teak satin",
+   "why": "cane panel -> solid oiled-teak back (r7 review: must read nothing like cane)"
   },
   {
    "object": "Bedroom 1 \u2013 Bed #77 cane",
@@ -563,6 +553,34 @@
    "why": "woven-cane inset (v8_wallfix headboard) -> madder + indigo block-print cotton inset, the master bedroom's one print accent"
   },
   {
+   "object": "Balustrade Master Balcony glass and rail",
+   "root": "Openings",
+   "old": "Steel brushed",
+   "new": "Antique brass",
+   "why": "r7: balustrade clamps / handrail -> antique brass"
+  },
+  {
+   "object": "v8_wallfix Sliding door Master Bed \u2013 Master Balcony frame",
+   "root": "Openings",
+   "old": "Aluminium bronze",
+   "new": "Antique brass",
+   "why": "r7: balustrade clamps / handrail -> antique brass"
+  },
+  {
+   "object": "v8_wallfix Sliding door Master Bed \u2013 Master Balcony panel A",
+   "root": "Openings",
+   "old": "Aluminium bronze",
+   "new": "Antique brass",
+   "why": "r7: balustrade clamps / handrail -> antique brass"
+  },
+  {
+   "object": "v8_wallfix Sliding door Master Bed \u2013 Master Balcony panel B",
+   "root": "Openings",
+   "old": "Aluminium bronze",
+   "new": "Antique brass",
+   "why": "r7: balustrade clamps / handrail -> antique brass"
+  },
+  {
    "object": "Bedroom 1 \u2013 Ceiling pendant canopy",
    "root": "Bedroom 1 \u2013 Ceiling pendant",
    "old": "Lamp black metal",
@@ -645,6 +663,8 @@
   "block print: indigo 31 % of the printed area",
   "hidden (kept in file): Bedroom 1 \u2013 Armchair #84_cane -> v8_cane Bedroom 1 \u2013 Armchair #84_cane solid",
   "hidden (kept in file): Master Balcony \u2013 Chair #215_cane -> v8_cane Master Balcony \u2013 Chair #215_cane solid",
+  "master balcony chair pulled 15 cm off the glass (0.64 m before)",
+  "master balcony: 4 metal slots -> antique brass, pad matte cotton r0.85",
   "37 lamp point lights set to 2700 K blackbody",
   "pendants: 3 new khadi shades, canopies + stems antique brass",
   "headboard pocket scan: 4746 hits, band z 1.182-1.351, ax 1 sgn 1 face -9.085, depth range -9.083..-9.052"

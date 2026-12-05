@@ -1127,7 +1127,7 @@ def _reface(r, o, panels, M):
 
 SWAP = [  # (object name prefix, room note, new material key, why)
     ('Family Lounge – Armchair', 'family', 'velvet_rust', 'cane back/seat panel -> rust velvet upholstered panel (family: indigo + rust accents)'),
-    ('Bedroom 1 – Armchair', 'bed1', 'linen_cream', 'cane panel -> cream boucle-linen panel (nursery: soft cream glider family)'),
+    ('Bedroom 1 – Armchair', 'bed1', 'wood', 'cane panel -> solid oiled-teak back (r7 review: must read nothing like cane)'),
     ('Bedroom 1 – Bed', 'bed1', 'linen_sage', 'cane-webbing headboard panel -> upholstered sage linen'),
     ('Bedroom 3 – Bed', 'bed3', 'linen_terracotta', 'cane-webbing headboard panel -> upholstered terracotta linen'),
     ('Master Balcony – Chair', 'master balcony', 'wood', 'cane seat/back -> solid oiled teak slats look'),
@@ -1445,7 +1445,7 @@ def do_solidify(extra):
             o[SOLID_KEY] = kind; o[SOLID_KEY + '_mat'] = sw['new']
         mat = bpy.data.materials.get(o.get(SOLID_KEY + '_mat', '')) or extra['linen_bin']
         lo = np.array([min(v.co[i] for v in o.data.vertices) for i in range(3)]); hi = np.array([max(v.co[i] for v in o.data.vertices) for i in range(3)])
-        if kind.startswith('panel'): bm = _solid_panels(o, mat, kind == 'panel_soft', cushion=(0.045 if _room_name(o.name).startswith('Bedroom 1 – Armchair') else 0.0)); why = 'modelled cane lattice -> solid ' + ('upholstered' if kind == 'panel_soft' else 'teak') + ' panel'
+        if kind.startswith('panel'): bm = _solid_panels(o, mat, kind == 'panel_soft', cushion=(0.045 if (kind == 'panel_soft' and _room_name(o.name).startswith('Bedroom 1 – Armchair')) else 0.0)); why = 'modelled cane lattice -> solid ' + ('upholstered' if kind == 'panel_soft' else 'teak') + ' panel'
         elif kind == 'bin':
             lo, hi = _cubby_fit(o, lo, hi); bm = _bin_bm(lo, hi, 2.0 if 'basket_02' in o.name else 3.2); why = 'modelled wicker basket -> sewn indigo linen bin, 3.5 cm clear of its cubby'
         else:                                                  # review r2: no rigid lid on a soft bin -- the wicker lid is hidden, nothing replaces it
@@ -1502,6 +1502,37 @@ def do_nudges():
 
 # ------------------------------------------------------------------------------------------------ review r2: lamps, pendants, headboard voids
 LAMP_RE = re.compile(r'– Light$|^Lamp \d+$|lamp|sconce|pendant', re.I)
+
+def do_master_balcony(M):
+    """r7 review: the glass balustrade's chrome / stainless clamps and handrail -> Antique brass; the chair pad -> matte cotton (rough 0.85);
+    the chair pulled 15 cm off the glass."""
+    import re as _re
+    brass = M['brass']; mrx = _re.compile(r'chrome|stainless|steel|alumin|metal|silver|nickel', _re.I); n = 0
+    for o in bpy.data.objects:
+        if o.type != 'MESH' or o.name.startswith(PFX) or o.hide_render: continue
+        r = o
+        while r.parent: r = r.parent
+        nm = (o.name + ' ' + r.name)
+        if 'Master Balcony' not in nm and 'Master balcony' not in nm: continue
+        for sl in o.material_slots:
+            if sl.material and mrx.search(sl.material.name) and 'brass' not in sl.material.name.lower():
+                old = sl.material.name; sl.link = 'OBJECT'; sl.material = brass; n += 1
+                LOG['material_swaps'].append(dict(object=o.name, root=r.name, old=old, new=brass.name, why='r7: balustrade clamps / handrail -> antique brass'))
+    pad = m_simple('matte cotton pad d9bd8c', '#D9BD8C', 0.85)
+    ch = bpy.data.objects.get('Master Balcony – Chair #215')
+    if ch:
+        for o in fam(ch):
+            for sl in getattr(o, 'material_slots', []):
+                if sl.material and sl.material.name.startswith('seat_linen'): sl.link = 'OBJECT'; sl.material = pad
+        sc = bpy.context.scene; deps = bpy.context.evaluated_depsgraph_get(); c = ch.matrix_world.translation.copy(); c.z = 0.5
+        best = None
+        for d in (Vector((1, 0, 0)), Vector((-1, 0, 0)), Vector((0, 1, 0)), Vector((0, -1, 0))):
+            h = sc.ray_cast(deps, c, d, distance=1.5)
+            if h[0] and 'glass' in (h[4].name + ' ' + ' '.join(s_.material.name for s_ in h[4].material_slots if s_.material)).lower():
+                if best is None or (h[1] - c).length < best[0]: best = ((h[1] - c).length, d)
+        if best:
+            ch.location -= best[1] * 0.15; LOG['notes'].append(f'master balcony chair pulled 15 cm off the glass ({best[0]:.2f} m before)')
+    LOG['notes'].append(f'master balcony: {n} metal slots -> antique brass, pad matte cotton r0.85')
 
 def do_lamps():
     """review r2 HIGH: every ceiling-pendant, table / bedside-lamp and sconce POINT light runs on a 2700 K blackbody (STYLE.md: lamps 2700 K).
@@ -1724,7 +1755,7 @@ def apply(log=print):
     for fn in (do_dining, do_living, do_console): step(fn, M)
     step(do_balcony); extra = step(do_swaps, M) or extra; step(do_nudges)
     if extra: step(do_solidify, extra); step(do_nudges)        # again: the padded cushion is thicker than the lattice it replaces
-    step(do_powder_towels); step(do_lamps); step(do_pendants, M); step(do_headboard_fill); step(do_dining_console)
+    step(do_master_balcony, M); step(do_powder_towels); step(do_lamps); step(do_pendants, M); step(do_headboard_fill); step(do_dining_console)
     bpy.context.view_layer.update()
     bpy.context.scene['v8_cane_applied'] = True
     log(f'v8_cane: removed {len(LOG["removed"])}, created {len(LOG["created"])}, swaps {len(LOG["material_swaps"])}, kept cane {len(LOG["kept_cane"])}')
