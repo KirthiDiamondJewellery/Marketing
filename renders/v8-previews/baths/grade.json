@@ -269,102 +269,102 @@
   "ladder": {
    "3000": {
     "wall": {
-     "rb": 51,
-     "hue": 26.4,
+     "rb": 52,
+     "hue": 25.7,
      "n": 19204
     },
     "teak": {
-     "rb": 64,
-     "hue": 17.0,
+     "rb": 69,
+     "hue": 16.6,
      "n": 976
     },
     "verde": null,
     "teal": null,
     "pass": true,
-    "mean": 104.0
+    "mean": 104.9
    },
    "3250": {
     "wall": {
-     "rb": 63,
-     "hue": 28.2,
+     "rb": 64,
+     "hue": 27.7,
      "n": 19204
     },
     "teak": {
-     "rb": 73,
-     "hue": 18.9,
+     "rb": 77,
+     "hue": 18.5,
      "n": 976
     },
     "verde": null,
     "teal": null,
     "pass": true,
-    "mean": 102.1
+    "mean": 103.0
    },
    "3500": {
     "wall": {
-     "rb": 74,
-     "hue": 29.6,
+     "rb": 75,
+     "hue": 29.2,
      "n": 19204
     },
     "teak": {
-     "rb": 80,
-     "hue": 19.5,
+     "rb": 84,
+     "hue": 19.3,
      "n": 976
     },
     "verde": null,
     "teal": null,
     "pass": true,
-    "mean": 100.4
+    "mean": 101.3
    },
    "3800": {
     "wall": {
-     "rb": 83,
+     "rb": 84,
      "hue": 30.0,
      "n": 19204
     },
     "teak": {
-     "rb": 86,
-     "hue": 20.6,
+     "rb": 90,
+     "hue": 20.2,
      "n": 976
     },
     "verde": null,
     "teal": null,
     "pass": true,
-    "mean": 98.8
+    "mean": 99.6
    },
    "4200": {
     "wall": {
-     "rb": 93,
-     "hue": 31.2,
+     "rb": 95,
+     "hue": 30.9,
      "n": 19204
     },
     "teak": {
-     "rb": 94,
-     "hue": 21.6,
+     "rb": 98,
+     "hue": 21.2,
      "n": 976
     },
     "verde": null,
     "teal": null,
     "pass": true,
-    "mean": 97.1
+    "mean": 97.9
    },
    "5000": {
     "wall": {
-     "rb": 109,
-     "hue": 32.1,
+     "rb": 111,
+     "hue": 31.6,
      "n": 19204
     },
     "teak": {
-     "rb": 104,
-     "hue": 22.4,
+     "rb": 108,
+     "hue": 21.9,
      "n": 976
     },
     "verde": null,
     "teal": null,
     "pass": true,
-    "mean": 94.5
+    "mean": 95.2
    }
   },
-  "build": "v8_baths d971e15 (frozen) + preview overlay v8_baths_r7_preview.py",
+  "build": "v8_baths d971e15 (frozen) + preview overlay r8 (v8_baths_r7_preview.py incl. r8 section)",
   "wb_reason": "3500 K: lamp-lit view, coordinator r7 grade (no bath view is daylight-led)"
  },
  "bath2_vent": {
@@ -533,32 +533,32 @@
   "ladder": {
    "3000": {
     "wall": {
-     "rb": 51,
-     "hue": 20.4,
+     "rb": 52,
+     "hue": 19.6,
      "n": 20134
     },
     "teak": {
-     "rb": 70,
+     "rb": 75,
      "hue": 16.0,
      "n": 952
     },
     "verde": null,
     "teal": {
      "rb": -26,
-     "hue": 167.3,
+     "hue": 167.0,
      "n": 768
     },
     "pass": true,
-    "mean": 56.0
+    "mean": 56.2
    },
    "3250": {
     "wall": {
-     "rb": 59,
-     "hue": 21.4,
+     "rb": 61,
+     "hue": 20.0,
      "n": 20134
     },
     "teak": {
-     "rb": 78,
+     "rb": 84,
      "hue": 17.6,
      "n": 952
     },
@@ -569,17 +569,17 @@
      "n": 768
     },
     "pass": false,
-    "mean": 55.1
+    "mean": 55.3
    },
    "3500": {
     "wall": {
-     "rb": 66,
-     "hue": 21.8,
+     "rb": 68,
+     "hue": 21.7,
      "n": 20134
     },
     "teak": {
-     "rb": 86,
-     "hue": 19.1,
+     "rb": 90,
+     "hue": 18.9,
      "n": 952
     },
     "verde": null,
@@ -589,16 +589,16 @@
      "n": 768
     },
     "pass": false,
-    "mean": 54.3
+    "mean": 54.5
    },
    "3800": {
     "wall": {
-     "rb": 73,
-     "hue": 22.6,
+     "rb": 74,
+     "hue": 21.7,
      "n": 20134
     },
     "teak": {
-     "rb": 92,
+     "rb": 98,
      "hue": 19.8,
      "n": 952
     },
@@ -609,17 +609,17 @@
      "n": 768
     },
     "pass": false,
-    "mean": 53.6
+    "mean": 53.7
    },
    "4200": {
     "wall": {
-     "rb": 80,
-     "hue": 23.4,
+     "rb": 81,
+     "hue": 22.8,
      "n": 20134
     },
     "teak": {
-     "rb": 100,
-     "hue": 20.8,
+     "rb": 105,
+     "hue": 20.4,
      "n": 952
     },
     "verde": null,
@@ -629,17 +629,17 @@
      "n": 768
     },
     "pass": false,
-    "mean": 52.8
+    "mean": 52.9
    },
    "5000": {
     "wall": {
-     "rb": 90,
-     "hue": 23.4,
+     "rb": 91,
+     "hue": 23.2,
      "n": 20134
     },
     "teak": {
-     "rb": 110,
-     "hue": 22.3,
+     "rb": 116,
+     "hue": 21.6,
      "n": 952
     },
     "verde": null,
@@ -649,10 +649,10 @@
      "n": 768
     },
     "pass": false,
-    "mean": 51.8
+    "mean": 51.9
    }
   },
-  "build": "v8_baths d971e15 (frozen) + preview overlay v8_baths_r7_preview.py",
+  "build": "v8_baths d971e15 (frozen) + preview overlay r8 (v8_baths_r7_preview.py incl. r8 section)",
   "wb_reason": "3500 K: lamp-lit view, coordinator r7 grade (no bath view is daylight-led); +0.5 EV per coordinator r6"
  },
  "master_mosaic": {
@@ -661,126 +661,126 @@
   "ladder": {
    "3000": {
     "wall": {
-     "rb": 29,
-     "hue": 37.2,
-     "n": 562
+     "rb": 30,
+     "hue": 34.3,
+     "n": 586
     },
     "teak": {
-     "rb": 73,
-     "hue": 20.0,
-     "n": 4871
+     "rb": 77,
+     "hue": 19.5,
+     "n": 1070
     },
     "verde": {
-     "rb": 8,
-     "hue": 96.5,
-     "n": 1810
+     "rb": 4,
+     "hue": 109.1,
+     "n": 2417
     },
     "teal": null,
     "pass": true,
-    "mean": 110.6
+    "mean": 112.6
    },
    "3250": {
     "wall": {
      "rb": 43,
      "hue": 36.3,
-     "n": 562
+     "n": 586
     },
     "teak": {
-     "rb": 82,
-     "hue": 22.1,
-     "n": 4871
+     "rb": 86,
+     "hue": 21.1,
+     "n": 1070
     },
     "verde": {
-     "rb": 20,
-     "hue": 73.6,
-     "n": 1810
+     "rb": 15,
+     "hue": 84.0,
+     "n": 2417
     },
     "teal": null,
     "pass": true,
-    "mean": 108.7
+    "mean": 110.7
    },
    "3500": {
     "wall": {
      "rb": 55,
      "hue": 34.9,
-     "n": 562
+     "n": 586
     },
     "teak": {
-     "rb": 90,
-     "hue": 23.1,
-     "n": 4871
+     "rb": 94,
+     "hue": 21.9,
+     "n": 1070
     },
     "verde": {
-     "rb": 29,
-     "hue": 61.9,
-     "n": 1810
+     "rb": 26,
+     "hue": 70.0,
+     "n": 2417
     },
     "teal": null,
     "pass": true,
-    "mean": 107.2
+    "mean": 109.1
    },
    "3800": {
     "wall": {
      "rb": 65,
-     "hue": 36.9,
-     "n": 562
+     "hue": 35.3,
+     "n": 586
     },
     "teak": {
-     "rb": 97,
-     "hue": 23.7,
-     "n": 4871
+     "rb": 101,
+     "hue": 23.0,
+     "n": 1070
     },
     "verde": {
-     "rb": 38,
-     "hue": 55.0,
-     "n": 1810
+     "rb": 35,
+     "hue": 60.0,
+     "n": 2417
     },
     "teal": null,
     "pass": true,
-    "mean": 105.6
+    "mean": 107.5
    },
    "4200": {
     "wall": {
      "rb": 78,
      "hue": 36.2,
-     "n": 562
+     "n": 586
     },
     "teak": {
-     "rb": 106,
-     "hue": 24.4,
-     "n": 4871
+     "rb": 109,
+     "hue": 23.6,
+     "n": 1070
     },
     "verde": {
-     "rb": 47,
-     "hue": 51.1,
-     "n": 1810
+     "rb": 44,
+     "hue": 54.1,
+     "n": 2417
     },
     "teal": null,
     "pass": true,
-    "mean": 103.8
+    "mean": 105.6
    },
    "5000": {
     "wall": {
-     "rb": 94,
+     "rb": 96,
      "hue": 37.0,
-     "n": 562
+     "n": 586
     },
     "teak": {
-     "rb": 119,
-     "hue": 25.4,
-     "n": 4871
+     "rb": 122,
+     "hue": 24.6,
+     "n": 1070
     },
     "verde": {
-     "rb": 61,
-     "hue": 46.3,
-     "n": 1810
+     "rb": 58,
+     "hue": 48.5,
+     "n": 2417
     },
     "teal": null,
     "pass": true,
-    "mean": 101.0
+    "mean": 102.8
    }
   },
-  "build": "v8_baths d971e15 (frozen) + preview overlay v8_baths_r7_preview.py",
+  "build": "v8_baths d971e15 (frozen) + preview overlay r8 (v8_baths_r7_preview.py incl. r8 section)",
   "wb_reason": "3000 K: hero-hue rule - the master verde holds h96-131 only at 3000 K (3500 K turns it olive h67-83); coordinator approved 01:27 UTC"
  },
  "master_shower": {
@@ -790,125 +790,125 @@
    "3000": {
     "wall": {
      "rb": 42,
-     "hue": 21.3,
-     "n": 1479
+     "hue": 21.4,
+     "n": 1591
     },
     "teak": {
-     "rb": 47,
-     "hue": 15.0,
-     "n": 2018
+     "rb": 46,
+     "hue": 15.3,
+     "n": 2132
     },
     "verde": {
-     "rb": -5,
-     "hue": 130.7,
-     "n": 15053
+     "rb": -3,
+     "hue": 127.8,
+     "n": 15123
     },
     "teal": null,
     "pass": true,
-    "mean": 94.9
+    "mean": 96.8
    },
    "3250": {
     "wall": {
-     "rb": 54,
+     "rb": 53,
      "hue": 25.1,
-     "n": 1479
+     "n": 1591
     },
     "teak": {
-     "rb": 54,
-     "hue": 16.8,
-     "n": 2018
+     "rb": 53,
+     "hue": 17.8,
+     "n": 2132
     },
     "verde": {
-     "rb": 10,
-     "hue": 99.0,
-     "n": 15053
+     "rb": 11,
+     "hue": 96.9,
+     "n": 15123
     },
     "teal": null,
     "pass": true,
-    "mean": 93.9
+    "mean": 95.7
    },
    "3500": {
     "wall": {
-     "rb": 64,
+     "rb": 63,
      "hue": 26.4,
-     "n": 1479
+     "n": 1591
     },
     "teak": {
      "rb": 59,
-     "hue": 18.2,
-     "n": 2018
+     "hue": 18.4,
+     "n": 2132
     },
     "verde": {
-     "rb": 22,
-     "hue": 82.0,
-     "n": 15053
+     "rb": 23,
+     "hue": 80.0,
+     "n": 15123
     },
     "teal": null,
     "pass": true,
-    "mean": 92.9
+    "mean": 94.7
    },
    "3800": {
     "wall": {
-     "rb": 75,
+     "rb": 73,
      "hue": 28.0,
-     "n": 1479
+     "n": 1591
     },
     "teak": {
-     "rb": 66,
-     "hue": 19.1,
-     "n": 2018
+     "rb": 65,
+     "hue": 19.5,
+     "n": 2132
     },
     "verde": {
      "rb": 34,
-     "hue": 70.2,
-     "n": 15053
+     "hue": 70.0,
+     "n": 15123
     },
     "teal": null,
     "pass": true,
-    "mean": 91.9
+    "mean": 93.6
    },
    "4200": {
     "wall": {
      "rb": 84,
-     "hue": 29.0,
-     "n": 1479
+     "hue": 28.6,
+     "n": 1591
     },
     "teak": {
-     "rb": 71,
-     "hue": 19.6,
-     "n": 2018
+     "rb": 70,
+     "hue": 20.3,
+     "n": 2132
     },
     "verde": {
      "rb": 47,
-     "hue": 62.4,
-     "n": 15053
+     "hue": 61.4,
+     "n": 15123
     },
     "teal": null,
     "pass": true,
-    "mean": 90.7
+    "mean": 92.4
    },
    "5000": {
     "wall": {
-     "rb": 99,
-     "hue": 30.0,
-     "n": 1479
+     "rb": 98,
+     "hue": 29.7,
+     "n": 1591
     },
     "teak": {
-     "rb": 80,
-     "hue": 20.5,
-     "n": 2018
+     "rb": 79,
+     "hue": 20.8,
+     "n": 2132
     },
     "verde": {
-     "rb": 65,
-     "hue": 54.7,
-     "n": 15053
+     "rb": 66,
+     "hue": 53.8,
+     "n": 15123
     },
     "teal": null,
     "pass": true,
-    "mean": 88.9
+    "mean": 90.5
    }
   },
-  "build": "v8_baths d971e15 (frozen) + preview overlay v8_baths_r7_preview.py",
+  "build": "v8_baths d971e15 (frozen) + preview overlay r8 (v8_baths_r7_preview.py incl. r8 section)",
   "wb_reason": "3000 K: hero-hue rule - the master verde holds h96-131 only at 3000 K (3500 K turns it olive h67-83); coordinator approved 01:27 UTC"
  },
  "master_vanity": {
@@ -917,19 +917,19 @@
   "ladder": {
    "3000": {
     "wall": {
-     "rb": 66,
-     "hue": 30.0,
-     "n": 82
+     "rb": 25,
+     "hue": 34.7,
+     "n": 448
     },
     "teak": {
-     "rb": 62,
-     "hue": 14.1,
-     "n": 2745
+     "rb": 71,
+     "hue": 17.5,
+     "n": 1583
     },
     "verde": {
-     "rb": 0,
-     "hue": 120.0,
-     "n": 13348
+     "rb": 1,
+     "hue": 117.0,
+     "n": 12814
     },
     "teal": null,
     "pass": true,
@@ -937,106 +937,106 @@
    },
    "3250": {
     "wall": {
-     "rb": 77,
-     "hue": 30.4,
-     "n": 82
+     "rb": 38,
+     "hue": 35.0,
+     "n": 448
     },
     "teak": {
-     "rb": 69,
-     "hue": 16.3,
-     "n": 2745
+     "rb": 80,
+     "hue": 18.9,
+     "n": 1583
     },
     "verde": {
      "rb": 13,
      "hue": 90.0,
-     "n": 13348
+     "n": 12814
     },
     "teal": null,
     "pass": true,
-    "mean": 82.1
+    "mean": 82.0
    },
    "3500": {
     "wall": {
-     "rb": 86,
-     "hue": 31.0,
-     "n": 82
+     "rb": 49,
+     "hue": 35.5,
+     "n": 448
     },
     "teak": {
-     "rb": 75,
-     "hue": 17.3,
-     "n": 2745
+     "rb": 86,
+     "hue": 20.2,
+     "n": 1583
     },
     "verde": {
      "rb": 24,
      "hue": 73.5,
-     "n": 13348
+     "n": 12814
     },
     "teal": null,
     "pass": true,
-    "mean": 81.1
+    "mean": 81.0
    },
    "3800": {
     "wall": {
-     "rb": 95,
-     "hue": 29.7,
-     "n": 82
+     "rb": 61,
+     "hue": 36.8,
+     "n": 448
     },
     "teak": {
-     "rb": 81,
-     "hue": 17.8,
-     "n": 2745
+     "rb": 93,
+     "hue": 21.1,
+     "n": 1583
     },
     "verde": {
-     "rb": 34,
-     "hue": 66.5,
-     "n": 13348
+     "rb": 35,
+     "hue": 63.2,
+     "n": 12814
     },
     "teal": null,
     "pass": true,
-    "mean": 80.1
+    "mean": 80.0
    },
    "4200": {
     "wall": {
-     "rb": 103,
-     "hue": 31.5,
-     "n": 82
+     "rb": 72,
+     "hue": 37.5,
+     "n": 448
     },
     "teak": {
-     "rb": 88,
-     "hue": 19.1,
-     "n": 2745
+     "rb": 101,
+     "hue": 21.7,
+     "n": 1583
     },
     "verde": {
-     "rb": 46,
-     "hue": 57.1,
-     "n": 13348
+     "rb": 45,
+     "hue": 57.0,
+     "n": 12814
     },
     "teal": null,
     "pass": true,
-    "mean": 79.0
+    "mean": 78.8
    },
    "5000": {
     "wall": {
-     "rb": 115,
-     "hue": 31.7,
-     "n": 82
+     "rb": 90,
+     "hue": 38.9,
+     "n": 448
     },
     "teak": {
-     "rb": 96,
-     "hue": 19.8,
-     "n": 2745
+     "rb": 111,
+     "hue": 22.7,
+     "n": 1583
     },
     "verde": {
-     "rb": 61,
-     "hue": 51.3,
-     "n": 13348
+     "rb": 60,
+     "hue": 51.1,
+     "n": 12814
     },
     "teal": null,
     "pass": true,
-    "mean": 77.3
+    "mean": 77.1
    }
   },
-  "build": "v8_baths d971e15 (frozen) + preview overlay v8_baths_r7_preview.py",
+  "build": "v8_baths d971e15 (frozen) + preview overlay r8 (v8_baths_r7_preview.py incl. r8 section)",
   "wb_reason": "3000 K: hero-hue rule - the master verde holds h96-131 only at 3000 K (3500 K turns it olive h67-83); coordinator approved 01:27 UTC"
  },
  "master_wide": {
@@ -1045,126 +1045,126 @@
   "ladder": {
    "3000": {
     "wall": {
-     "rb": 32,
-     "hue": 26.7,
-     "n": 2560
+     "rb": 34,
+     "hue": 27.7,
+     "n": 2541
     },
     "teak": {
-     "rb": 68,
-     "hue": 18.9,
-     "n": 5240
+     "rb": 62,
+     "hue": 18.2,
+     "n": 3294
     },
     "verde": {
-     "rb": 3,
-     "hue": 111.8,
-     "n": 7551
+     "rb": 2,
+     "hue": 113.7,
+     "n": 8226
     },
     "teal": null,
     "pass": true,
-    "mean": 91.6
+    "mean": 92.3
    },
    "3250": {
     "wall": {
      "rb": 45,
      "hue": 29.0,
-     "n": 2560
+     "n": 2541
     },
     "teak": {
-     "rb": 76,
-     "hue": 20.2,
-     "n": 5240
+     "rb": 70,
+     "hue": 19.8,
+     "n": 3294
     },
     "verde": {
-     "rb": 16,
-     "hue": 84.0,
-     "n": 7551
+     "rb": 15,
+     "hue": 87.9,
+     "n": 8226
     },
     "teal": null,
     "pass": true,
-    "mean": 90.1
+    "mean": 90.8
    },
    "3500": {
     "wall": {
      "rb": 55,
      "hue": 30.0,
-     "n": 2560
+     "n": 2541
     },
     "teak": {
-     "rb": 84,
-     "hue": 21.2,
-     "n": 5240
+     "rb": 76,
+     "hue": 20.7,
+     "n": 3294
     },
     "verde": {
-     "rb": 27,
-     "hue": 70.6,
-     "n": 7551
+     "rb": 26,
+     "hue": 72.4,
+     "n": 8226
     },
     "teal": null,
     "pass": true,
-    "mean": 88.8
+    "mean": 89.5
    },
    "3800": {
     "wall": {
-     "rb": 65,
+     "rb": 66,
      "hue": 30.7,
-     "n": 2560
+     "n": 2541
     },
     "teak": {
-     "rb": 91,
-     "hue": 22.1,
-     "n": 5240
+     "rb": 82,
+     "hue": 21.6,
+     "n": 3294
     },
     "verde": {
-     "rb": 37,
-     "hue": 61.5,
-     "n": 7551
+     "rb": 35,
+     "hue": 61.9,
+     "n": 8226
     },
     "teal": null,
     "pass": true,
-    "mean": 87.5
+    "mean": 88.2
    },
    "4200": {
     "wall": {
      "rb": 77,
      "hue": 31.6,
-     "n": 2560
+     "n": 2541
     },
     "teak": {
-     "rb": 98,
-     "hue": 22.9,
-     "n": 5240
+     "rb": 89,
+     "hue": 22.4,
+     "n": 3294
     },
     "verde": {
-     "rb": 47,
-     "hue": 55.1,
-     "n": 7551
+     "rb": 46,
+     "hue": 55.9,
+     "n": 8226
     },
     "teal": null,
     "pass": true,
-    "mean": 86.0
+    "mean": 86.7
    },
    "5000": {
     "wall": {
      "rb": 92,
-     "hue": 31.8,
-     "n": 2560
+     "hue": 31.9,
+     "n": 2541
     },
     "teak": {
-     "rb": 109,
-     "hue": 23.9,
-     "n": 5240
+     "rb": 99,
+     "hue": 23.2,
+     "n": 3294
     },
     "verde": {
-     "rb": 63,
-     "hue": 48.5,
-     "n": 7551
+     "rb": 61,
+     "hue": 49.8,
+     "n": 8226
     },
     "teal": null,
     "pass": true,
-    "mean": 83.9
+    "mean": 84.6
    }
   },
-  "build": "v8_baths d971e15 (frozen) + preview overlay v8_baths_r7_preview.py",
+  "build": "v8_baths d971e15 (frozen) + preview overlay r8 (v8_baths_r7_preview.py incl. r8 section)",
   "wb_reason": "3000 K: hero-hue rule - the master verde holds h96-131 only at 3000 K (3500 K turns it olive h67-83); coordinator approved 01:27 UTC"
  },
  "powder_door": {
