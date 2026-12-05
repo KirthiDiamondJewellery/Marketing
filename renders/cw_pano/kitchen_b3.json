@@ -1,0 +1,36 @@
+{
+ "id": "kitchen",
+ "room": "Kitchen",
+ "blender_xyz": [
+  -1.1,
+  5.9,
+  1.5
+ ],
+ "wb": 3000.0,
+ "ev": 0.0,
+ "res": 4096,
+ "spp": 64,
+ "seconds": 1070.2,
+ "blend_sha256": "bcbc4e725591a6b0a3c604ba16d3977ba37e19c2318af251a1f90692885b17b8",
+ "worker": "v05",
+ "band": 3,
+ "manifest_pos": [
+  -1.1,
+  1.5,
+  -5.9
+ ],
+ "border": {
+  "use_border": true,
+  "use_crop_to_border": false,
+  "min_x": 0.0,
+  "max_x": 1.0,
+  "min_y": 0.0,
+  "max_y": 0.27
+ },
+ "filled_rows": [
+  1496,
+  2047
+ ],
+ "branch": "apartment-13c-larder",
+ "branch_commit": "ecdb854"
+}
