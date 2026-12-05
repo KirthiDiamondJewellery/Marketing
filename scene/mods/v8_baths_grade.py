@@ -8,6 +8,9 @@ from mathutils import Vector
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import v8_baths_preview as P
 LADDER = (3000, 3250, 3500, 3800, 4200, 5000)
+# r7 coordinator: lamp-lit views 3500 K; master views 3000 K so the (greyer) verde stays in its h99-109 hero band
+WB_FORCE = {v: 3500 for v in ('bath1_shower', 'bath1_vanity', 'bath2_sconce', 'bath2_vanity', 'bath2_vent', 'bath3_shower', 'bath3_vanity', 'powder_door', 'powder_pier', 'powder_shelf')}
+WB_FORCE.update({v: 3000 for v in ('master_mosaic', 'master_shower', 'master_vanity', 'master_wide')})
 EV_OVERRIDE = {'bath3_vanity': 0.5, 'bath3_shower': 0.5}   # coordinator r6: Bath 3 +0.5 EV (dim, brick-lined)
 
 def masks(sc, cam, cd, view, step=5):
@@ -59,7 +62,7 @@ def main(a):
             rows[K] = {'wall': w, 'teak': t, 'verde': v, 'teal': tl, 'pass': ok, 'mean': round(mean, 1)}
             os.remove(tp)
             if ok and pick is None: pick = K
-        pick = pick or 5000; sc.view_settings.white_balance_temperature = pick
+        pick = WB_FORCE.get(n, pick or 5000); sc.view_settings.white_balance_temperature = pick
         ev = EV_OVERRIDE.get(n, 0.25 if pick >= 4200 and rows[pick]['mean'] < 95 else 0.0); sc.view_settings.exposure = ev0 + ev
         img.save_render(os.path.join(outd, n + '.jpg'), scene=sc); bpy.data.images.remove(img)
         rep[n] = {'wb_K': pick, 'ev': ev, 'ladder': rows}
