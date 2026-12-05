@@ -123,13 +123,81 @@ def backings():
             o.scale = (o.scale.x * (1.25 if o.dimensions.x > 0.05 else 1), o.scale.y * (1.25 if o.dimensions.y > 0.05 else 1), o.scale.z * 1.25); k += 1
     LOG.append(f'louvre backings enlarged 25 % ({k})')
 
+# ---------------------------------------------------------------- r8 (final review): preview-only
+def r8_pads():
+    """pads still read mint under the wash: darker TRUE sage-verde tesserae #3f6050 / #557562 (preview texture copy)"""
+    import numpy as np
+    from PIL import Image
+    m = bpy.data.materials.get('v8_baths smalti lotus andamento c')
+    node = next((n for n in m.node_tree.nodes if n.type == 'TEX_IMAGE' and n.image and 'albedo' in n.image.name), None) if m else None
+    if not node: return
+    a = np.asarray(Image.open(os.path.join(_HERE, 'v8_baths_tex', 'v8_smalti3c_2830x1650_albedo.png')).convert('RGB')).astype(np.float32) / 255
+    mx = a.max(2); mn = a.min(2); d = mx - mn + 1e-6; r, g, b = a[..., 0], a[..., 1], a[..., 2]
+    h = np.where(mx == g, 60 * ((b - r) / d) + 120, np.where(mx == r, (60 * ((g - b) / d)) % 360, 60 * ((r - g) / d) + 240))
+    mask = (h > 95) & (h < 200) & (d / (mx + 1e-6) > 0.10) & (mx > 0.15)
+    lum = 0.3 * r + 0.59 * g + 0.11 * b; t = np.clip((lum - 0.25) / 0.35, 0, 1)[..., None]
+    new = np.array([0x3f, 0x60, 0x50]) / 255 * (1 - t) + np.array([0x55, 0x75, 0x62]) / 255 * t
+    a[mask] = new[mask]
+    p = os.path.join(TMP, 'v8_smalti3c_r8_albedo.png'); Image.fromarray((a * 255).astype(np.uint8)).save(p)
+    img = bpy.data.images.load(p); img.colorspace_settings.name = node.image.colorspace_settings.name; node.image = img
+    LOG.append(f'r8 pads -> #3f6050/#557562 ({int(mask.sum())} px)')
+
+def m_qsawn():
+    """quarter-sawn old teak #8a5a30 -> #6b4428: fine straight vertical rays, per-object grain offset, no cathedral / knots"""
+    m = bpy.data.materials.get('r8 quarter-sawn teak')
+    if m: return m
+    m = bpy.data.materials.new('r8 quarter-sawn teak'); m.use_nodes = True; nt = m.node_tree; L = nt.links.new
+    p = next(n for n in nt.nodes if n.type == 'BSDF_PRINCIPLED'); p.inputs['Roughness'].default_value = 0.42
+    tc = nt.nodes.new('ShaderNodeTexCoord'); oi = nt.nodes.new('ShaderNodeObjectInfo')
+    add = nt.nodes.new('ShaderNodeVectorMath'); add.operation = 'ADD'
+    sc = nt.nodes.new('ShaderNodeVectorMath'); sc.operation = 'SCALE'; sc.inputs['Scale'].default_value = 7.0
+    L(oi.outputs['Random'], sc.inputs[0]); L(tc.outputs['Object'], add.inputs[0]); L(sc.outputs[0], add.inputs[1])
+    wv = nt.nodes.new('ShaderNodeTexWave'); wv.wave_type = 'BANDS'; wv.bands_direction = 'X'; wv.inputs['Scale'].default_value = 38.0
+    wv.inputs['Distortion'].default_value = 1.2; wv.inputs['Detail'].default_value = 3.0; wv.inputs['Detail Scale'].default_value = 0.6
+    L(add.outputs[0], wv.inputs['Vector'])
+    ns = nt.nodes.new('ShaderNodeTexNoise'); ns.inputs['Scale'].default_value = 3.0; L(add.outputs[0], ns.inputs['Vector'])
+    mixf = nt.nodes.new('ShaderNodeMath'); mixf.operation = 'MULTIPLY_ADD'; L(wv.outputs['Fac'], mixf.inputs[0]); mixf.inputs[1].default_value = 0.6; L(ns.outputs['Fac'], mixf.inputs[2])
+    rp = nt.nodes.new('ShaderNodeValToRGB'); e = rp.color_ramp.elements
+    e[0].position = 0.25; e[0].color = (*C.col('#6b4428'), 1); e[1].position = 0.95; e[1].color = (*C.col('#8a5a30'), 1)
+    L(mixf.outputs[0], rp.inputs['Fac']); L(rp.outputs['Color'], p.inputs['Base Color'])
+    return m
+
+def r8_teak():
+    q = m_qsawn(); n = 0
+    names = ('Master teak', 'Door teak', 'v8_baths old teak')
+    for o in bpy.data.objects:
+        if o.type != 'MESH': continue
+        for i, mm in enumerate(o.data.materials):
+            if mm and mm.name in names and (o.name.startswith(('Master Bathroom', 'Bathroom', 'Powder', 'v8_baths', 'v8_wallfix Door'))): o.data.materials[i] = q; n += 1
+    LOG.append(f'r8 quarter-sawn teak #8a5a30-#6b4428 on carcass / door leaves / mirror frames / ledges ({n} slots)')
+
+def r8_master():
+    r = o_('Master Bathroom – brass towel shelf')
+    if r: r.matrix_world = Matrix.Translation((0, -0.10, 0)) @ r.matrix_world
+    g = bpy.data.materials.get('v8_baths low-iron glass thin')
+    if g:
+        for q in g.node_tree.nodes:
+            if q.type == 'BSDF_TRANSPARENT': q.inputs['Color'].default_value = (*C.col('#f2efe8'), 1)
+    for nm in ('v8_baths louvre blade warm',):
+        m = bpy.data.materials.get(nm)
+        if m:
+            for q in m.node_tree.nodes:
+                if q.type == 'BSDF_PRINCIPLED': q.inputs['Roughness'].default_value = 0.85
+    import v5_baths as VB5
+    for pre in ('v8_wallfix Door Master Bath – Master Bed', 'Door Master Bath – Master Bed'):
+        if o_(pre + ' leaf') if not pre.startswith('v8_wallfix') else bpy.data.objects.get(pre + ' leaf'):
+            VB5._door_ajar(pre, 90.0); break
+    LOG.append('r8 master: hoop shelf -100 mm off the post, neutral glass tint #f2efe8, louvre blades R 0.85 (no sky glints), bath door swung fully open clear of the mosaic')
+
+TMP = '/tmp'
 def main(a):
     src, dst = a[0], a[1]
     bpy.ops.wm.open_mainfile(filepath=src); VB8._imports() if hasattr(VB8, '_imports') else None
-    for fn in (carcass, verde, glass, sconce1, powder, towels3, wash, backings):
+    for fn in (carcass, verde, glass, sconce1, powder, towels3, wash, backings, r8_teak, r8_master):
         try: fn()
         except Exception as e: LOG.append(f'SKIP {fn.__name__}: {e!r}')
-    try: pads(os.path.dirname(os.path.abspath(dst)))
+    global TMP; TMP = os.path.dirname(os.path.abspath(dst))
+    try: pads(TMP); r8_pads()
     except Exception as e: LOG.append(f'SKIP pads: {e!r}')
     bpy.context.view_layer.update(); bpy.ops.file.pack_all(); bpy.ops.wm.save_as_mainfile(filepath=dst)
     for l in LOG: print('R7', l)
