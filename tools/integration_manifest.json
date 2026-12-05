@@ -70,7 +70,8 @@
    ],
    "note": "the river panorama is rendered once (v7_river.py, 6144 px / 32 spp) into the persistent asset cache ~/w/assets/river and reused; taken from apartment-13c-helper-z when that branch has scene/mods/v7_deck.py (orchestrator), else apartment-13c",
    "pre": [
-    "wait_for_river_pano"
+    "wait_for_river_pano",
+    "river_pano_key"
    ],
    "prefer": [
     "apartment-13c-helper-z"

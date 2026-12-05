@@ -216,8 +216,27 @@ def hook_wait_for_river_pano(mod_name, ctx, log):
     return dict(waited_for_river_s=round(time.time() - t))
 
 
+
+def hook_river_pano_key(mod_name, ctx, log):
+    """the river panorama cache (<assets>/river/*.exr) is keyed by the md5 of the staged v7_river.py (sidecar <pano>.src_md5): a river
+    change (e.g. helper-z e77e130) deletes the stale pano so v7_deck renders the new one instead of shipping the old river."""
+    import hashlib
+    src = os.path.join(ctx['work'], 'stage', 'scene', 'mods', 'v7_river.py')
+    if not os.path.exists(src): return dict(river_key='no staged v7_river.py')
+    md5 = hashlib.md5(open(src, 'rb').read()).hexdigest(); rd = os.path.join(ctx['work'], 'assets', 'river'); out = {}
+    for f in sorted(os.listdir(rd)) if os.path.isdir(rd) else []:
+        if not f.endswith('.exr'): continue
+        side = os.path.join(rd, f + '.src_md5'); have = open(side).read().strip() if os.path.exists(side) else None
+        if have != md5:
+            os.remove(os.path.join(rd, f)); out[f] = f'deleted (cache key {have} != staged v7_river.py {md5})'
+            log(f'[pre] river pano {f}: stale (v7_river.py changed) -> deleted, v7_deck will re-render it')
+        else: out[f] = 'kept (key matches)'
+    # v7_deck renders a missing pano itself: record the key for the file it is about to write
+    open(os.path.join(rd, '.pending_src_md5'), 'w').write(md5) if os.path.isdir(rd) else None
+    return dict(river_key=md5, river_cache=out)
+
 PRE = {'delete_fullheight_in_master_walkin': hook_delete_fullheight_in_master_walkin, 'wait_for_river_pano': hook_wait_for_river_pano,
-       'fetch_textures': hook_fetch_textures}
+       'fetch_textures': hook_fetch_textures, 'river_pano_key': hook_river_pano_key}
 POST = {'write_log': hook_write_log}
 
 
@@ -676,6 +695,10 @@ def main():
             rec['apply_kwargs'] = sorted(kw)
             ret = fn(**kw)
             for h in m.get('post', []): hooks.update(POST[h](mod, dict(reports=rdir), log) or {})
+            rd_ = os.path.join(work, 'assets', 'river'); pk = os.path.join(rd_, '.pending_src_md5')
+            if name == 'v7_deck' and os.path.exists(pk):
+                for f in os.listdir(rd_):
+                    if f.endswith('.exr') and not os.path.exists(os.path.join(rd_, f + '.src_md5')): shutil.copy(pk, os.path.join(rd_, f + '.src_md5'))
         except Exception as e:
             status = 'raised'; tb = traceback.format_exc(); rec['exception'] = repr(e); rec['traceback'] = tb
             print(tb, flush=True)
