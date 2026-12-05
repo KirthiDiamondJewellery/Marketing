@@ -1,0 +1,15 @@
+{
+ "id": "dining",
+ "room": "Dining",
+ "blender_xyz": [
+  -0.2,
+  3.2,
+  1.5
+ ],
+ "wb": 3500.0,
+ "ev": 0.0,
+ "res": 4096,
+ "spp": 64,
+ "seconds": 3766.8,
+ "blend_sha256": "38cc567ba7495d03da90f76ce8e1aacfff7f2b6bbba7a69224ed6b6d7ea0dae0"
+}
