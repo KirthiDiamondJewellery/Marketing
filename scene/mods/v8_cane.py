@@ -1228,7 +1228,7 @@ def do_balcony():
     elif sc.get('v8_cane_balcony_slots'): slots = [tuple(q) for q in json.loads(sc['v8_cane_balcony_slots'])]
     if not slots: return
     teak = m_wood(PFX + 'old teak outdoor oiled satin', TEAK_OUT_HEX, rough=(0.42, 0.55), coat=0.08)
-    pad = m_linen('outdoor canvas mustard c9961c v2', BALC_PAD_HEX, sheen=0.05, rough=(0.84, 0.88), weave_mm=1.4, spec=0.1)
+    pad = m_linen('outdoor canvas mustard c9961c v3', BALC_PAD_HEX, sheen=0.0, rough=(0.85, 0.85), weave_mm=1.4, spec=0.05)   # r7: matte canvas, rough 0.85
     master = build_balcony_chair_master(teak, pad); deps = bpy.context.evaluated_depsgraph_get()
     SLIDER_X, WALK = -7.94, 0.90                                       # r3: face each other along the balcony, >= 0.9 m walkway from the slider face
     GAP_Y = {'186': (1.880, 0.0), '187': (0.975, math.pi), '188': (-2.900, 0.0), '189': (-3.920, math.pi)}   # centred in the gaps between the parapet ferns
@@ -1534,6 +1534,36 @@ def do_master_balcony(M):
             ch.location -= best[1] * 0.15; LOG['notes'].append(f'master balcony chair pulled 15 cm off the glass ({best[0]:.2f} m before)')
     LOG['notes'].append(f'master balcony: {n} metal slots -> antique brass, pad matte cotton r0.85')
 
+def do_balcony_table():
+    """r7 review: the brass drum side table (part of the joined 'West Balcony – Decor' mesh) stands in the slider walkway.  Its mesh islands
+    are moved between each chair pair, against the planting, leaving >= 0.9 m from the slider face."""
+    o = bpy.data.objects.get('West Balcony – Decor')
+    if o is None or o.get('v8_cane_table_moved'): return
+    me = o.data; M = o.matrix_world; Mi = M.inverted()
+    bidx = {i for i, sl in enumerate(o.material_slots) if sl.material and 'brass' in sl.material.name.lower()}
+    bm = bmesh.new(); bm.from_mesh(me); bm.verts.ensure_lookup_table(); seen = set(); moved = 0
+    for v0 in bm.verts:
+        if v0.index in seen: continue
+        st = [v0]; isl = []; seen.add(v0.index)
+        while st:
+            v = st.pop(); isl.append(v)
+            for e in v.link_edges:
+                w = e.other_vert(v)
+                if w.index not in seen: seen.add(w.index); st.append(w)
+        fs = {f for v in isl for f in v.link_faces}
+        if not fs or not all(f.material_index in bidx for f in fs): continue
+        co = np.array([(M @ v.co)[:] for v in isl]); lo, hi = co.min(0), co.max(0); c = (lo + hi) / 2
+        if not (-8.95 < c[0] < -8.1 and hi[2] < 0.7 and (hi[0] - lo[0]) < 0.6): continue
+        for yc in (1.4275, -3.41):                                   # between each chair pair
+            if abs(c[1] - yc) < 1.0:
+                tgt = Vector((-7.94 - 0.90 - (hi[0] - lo[0]) / 2 - 0.01, yc, c[2]))
+                d = Mi.to_3x3() @ (tgt - Vector(c))
+                for v in isl: v.co += d
+                moved += 1; LOG['notes'].append(f'balcony drum table island moved from ({c[0]:.2f},{c[1]:.2f}) to ({tgt.x:.2f},{tgt.y:.2f})')
+                break
+    if moved: bm.to_mesh(me); me.update(); o['v8_cane_table_moved'] = 1
+    bm.free()
+
 def do_lamps():
     """review r2 HIGH: every ceiling-pendant, table / bedside-lamp and sconce POINT light runs on a 2700 K blackbody (STYLE.md: lamps 2700 K).
     Lights that already run on 2700 K are left alone; spots / washers (other packages' architectural lighting) are not touched."""
@@ -1755,7 +1785,7 @@ def apply(log=print):
     for fn in (do_dining, do_living, do_console): step(fn, M)
     step(do_balcony); extra = step(do_swaps, M) or extra; step(do_nudges)
     if extra: step(do_solidify, extra); step(do_nudges)        # again: the padded cushion is thicker than the lattice it replaces
-    step(do_master_balcony, M); step(do_powder_towels); step(do_lamps); step(do_pendants, M); step(do_headboard_fill); step(do_dining_console)
+    step(do_master_balcony, M); step(do_balcony_table); step(do_powder_towels); step(do_lamps); step(do_pendants, M); step(do_headboard_fill); step(do_dining_console)
     bpy.context.view_layer.update()
     bpy.context.scene['v8_cane_applied'] = True
     log(f'v8_cane: removed {len(LOG["removed"])}, created {len(LOG["created"])}, swaps {len(LOG["material_swaps"])}, kept cane {len(LOG["kept_cane"])}')
