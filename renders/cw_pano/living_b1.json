@@ -1,0 +1,28 @@
+{
+ "id": "living",
+ "room": "Living",
+ "blender_xyz": [
+  2.9,
+  -0.1,
+  1.5
+ ],
+ "wb": 3000.0,
+ "ev": 0.0,
+ "res": 4096,
+ "spp": 64,
+ "seconds": 923.6,
+ "blend_sha256": "a09602a0d9237b7082cc67eaced65dc8a3b7c4cca48505d174e07d9624f070a6",
+ "worker": "v06",
+ "band": 1,
+ "pos_threejs": [
+  2.9,
+  1.5,
+  0.1
+ ],
+ "border": {
+  "min_x": 0.0,
+  "max_x": 1.0,
+  "min_y": 0.48,
+  "max_y": 0.77
+ }
+}
