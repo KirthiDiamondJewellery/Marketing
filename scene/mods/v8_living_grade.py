@@ -16,7 +16,7 @@ sc.view_settings.use_white_balance = True
 cam = bpy.data.objects.new('grade_cam', bpy.data.cameras.new('grade_cam')); sc.collection.objects.link(cam); sc.camera = cam
 cam.data.sensor_width = 36; cam.data.sensor_fit = 'HORIZONTAL'
 dg = bpy.context.evaluated_depsgraph_get()
-TOP_HIDE = ('Living – Ceiling pendant', 'Living – track', 'Ceilings')
+TOP_HIDE = ('Living – Ceiling pendant', 'Living – track', 'Ceilings', 'v8_living Brass dome')
 def root(o):
     while o.parent: o = o.parent
     return o

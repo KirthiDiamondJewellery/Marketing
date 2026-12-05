@@ -10,8 +10,8 @@ V = {   # name: (camera xy, look-at xy, lens mm, shift_y). Eye height 1.5 m, lev
     'from_dining':  ((-1.00, 3.35), (3.84, 1.27), 24, -0.14, 1.55),
     'sofa':         ((1.45, 1.55), (4.30, 1.85), 26, -0.10),
     'antique_chest':((1.55, 3.80), (3.00, 1.70), 28, -0.30),
-    'lounge_chair': ((3.85, 3.85), (1.33, 1.55), 26, -0.14),   # r8: frame raised ~3 deg (shift), pan 3.5 deg right (stepping back puts the camera in the passage wall)
-    'slider_plant': ((2.15, 3.75), (3.50, -0.50), 24, -0.10),   # r8: frame lowered (shift) + pan right ~4 deg so the moved dome is out of frame
+    'lounge_chair': ((3.85, 3.85), (1.33, 1.55), 26, -0.19),   # r8: frame raised ~3 deg (shift), pan 3.5 deg right (stepping back puts the camera in the passage wall)
+    'slider_plant': ((2.15, 3.75), (3.50, -0.50), 24, -0.18),   # r9: tilted further (shift -0.18) so the brass dome over the sandook is wholly out of frame; r8: frame lowered (shift) + pan right ~4 deg so the moved dome is out of frame
     'door_lamp':    ((1.20, 1.18), (4.45, 3.45), 24, -0.24),
 }
 EYE = 1.5
@@ -31,7 +31,7 @@ ceil = bpy.data.objects.get('Ceilings')
 if ceil: ceil.hide_render = False
 cam = bpy.data.objects.new('v8_preview_cam', bpy.data.cameras.new('v8_preview_cam')); sc.collection.objects.link(cam); sc.camera = cam
 cam.data.sensor_width = 36; cam.data.clip_start = 0.05
-hide_top = [o for o in bpy.data.objects if o.name.startswith(('Living – Ceiling pendant', 'Living – track', 'Ceilings'))]
+hide_top = [o for o in bpy.data.objects if o.name.startswith(('Living – Ceiling pendant', 'Living – track', 'Ceilings', 'v8_living Brass dome'))]
 for name, spec in V.items():
     xy, txy, lens, shift = spec[:4]; eye = spec[4] if len(spec) > 4 else EYE
     if name == 'top': loc, tgt = (xy[0], xy[1], 2.62), (txy[0], txy[1], 0.0)
