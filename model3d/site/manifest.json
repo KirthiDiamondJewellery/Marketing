@@ -45,7 +45,7 @@
     1.95
    ],
    "tris": 35230,
-   "bytes": 726764,
+   "bytes": 875012,
    "kinds": {
     "ceiling": 1470,
     "floor": 2,
@@ -72,7 +72,7 @@
     0.495
    ],
    "tris": 32970,
-   "bytes": 823796,
+   "bytes": 956016,
    "kinds": {
     "ceiling": 1468,
     "floor": 2,
@@ -99,7 +99,7 @@
     0.338
    ],
    "tris": 225818,
-   "bytes": 7251524,
+   "bytes": 7969768,
    "kinds": {
     "ceiling": 19690,
     "floor": 110,
@@ -111,7 +111,8 @@
    "atlases": {
     "arch": 768,
     "furn": 2048,
-    "metal": 512
+    "metal": 512,
+    "mural": 4096
    }
   },
   {
@@ -542,7 +543,7 @@
     9.363
    ],
    "tris": 8878,
-   "bytes": 966084,
+   "bytes": 1784504,
    "kinds": {
     "ceiling": 976,
     "floor": 168,

@@ -176,3 +176,24 @@ End the commit message with your session's attribution trailer. Then send:
 - [ ] `manifest_gNN.json` lists exactly your rooms.
 
 W merges the six `manifest_gNN.json` files into `model3d/site/manifest.json`, copies the GLBs into `model3d/site/`, and republishes the viewer.
+
+---
+
+# Pano worker brief: one 360° photo for the viewer (v8 final blend)
+
+You render one or more 4096x2048 equirectangular panos. Helper W collects them and commits `model3d/site/pano_<id>.jpg`.
+
+1. Set up and fetch the final blend exactly as in sections 1-2 of the render brief (sha256 must be `38cc567b…`).
+2. Render (~65 min per pano on 4 CPUs; run under a harness-tracked background task):
+   ```bash
+   git fetch origin apartment-13c-helper-w && git checkout --detach origin/apartment-13c-helper-w
+   BLEND=~/w/out/v8.blend RES=4096 SPP=64 OUT=~/w/pano python3.13 tools/pano_v8.py <id> [<id> ...] > ~/w/pano/log.txt 2>&1
+   ```
+   Ids: foyer living dining kitchen powder family master walkin master_bath bed1 bath1 bed2 bath2 bed3 bath3 deck.
+3. Convert and deliver (JPEG only, no PNG in git):
+   ```bash
+   OUT=~/w/pano python3.13 tools/pano_v8.py jpeg <id> ...        # writes model3d/site/pano_<id>.jpg (q85, <= 600 KB)
+   git checkout -B apartment-13c-pano-<id> && git add model3d/site/pano_<id>.jpg && cp ~/w/pano/pano_<id>.json renders/ 2>/dev/null
+   git commit -m "pano <id> from v8 final blend" && git push -u origin apartment-13c-pano-<id>
+   ```
+   Then send W: `pano <id> done <branch> <seconds>` plus the content of `~/w/pano/pano_<id>.json`.
