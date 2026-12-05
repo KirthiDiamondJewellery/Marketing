@@ -10,21 +10,21 @@
    "name": "Bathroom 1",
    "glb": "room_bathroom_1.glb",
    "bbox": [
-    -8.015,
+    -8.073,
     -0.0,
     -4.724,
     -5.436,
     2.903,
-    -3.136
+    -3.13
    ],
-   "tris": 70900,
-   "bytes": 1154472,
+   "tris": 53944,
+   "bytes": 1019372,
    "kinds": {
-    "ceiling": 225,
+    "ceiling": 1287,
     "floor": 2,
-    "furn": 18459,
-    "glass": 2204,
-    "wall": 50010
+    "furn": 29743,
+    "glass": 2116,
+    "wall": 20796
    },
    "atlases": {
     "arch": 512,
@@ -37,21 +37,21 @@
    "name": "Bathroom 2",
    "glb": "room_bathroom_2.glb",
    "bbox": [
-    -8.015,
+    -8.073,
     0.0,
     0.338,
     -5.431,
     2.903,
-    1.914
+    1.95
    ],
-   "tris": 33031,
-   "bytes": 719856,
+   "tris": 35230,
+   "bytes": 726764,
    "kinds": {
-    "ceiling": 1294,
+    "ceiling": 1470,
     "floor": 2,
-    "furn": 23184,
-    "glass": 2204,
-    "wall": 6347
+    "furn": 25353,
+    "glass": 1876,
+    "wall": 6529
    },
    "atlases": {
     "arch": 512,
@@ -66,23 +66,23 @@
    "bbox": [
     4.583,
     -0.0,
-    -2.771,
-    6.129,
+    -2.772,
+    6.613,
     2.909,
-    0.639
+    0.495
    ],
-   "tris": 35531,
-   "bytes": 790120,
+   "tris": 32970,
+   "bytes": 823796,
    "kinds": {
-    "ceiling": 1280,
+    "ceiling": 1468,
     "floor": 2,
-    "furn": 24467,
-    "glass": 2204,
-    "wall": 7578
+    "furn": 22982,
+    "glass": 436,
+    "wall": 8082
    },
    "atlases": {
     "arch": 512,
-    "furn": 512,
+    "furn": 1024,
     "metal": 512
    }
   },
@@ -92,21 +92,21 @@
    "glb": "room_bedroom_1.glb",
    "bbox": [
     -8.029,
-    -0.016,
+    -0.02,
     -3.174,
     -3.566,
     2.903,
     0.338
    ],
-   "tris": 90353,
-   "bytes": 2771620,
+   "tris": 225818,
+   "bytes": 7251524,
    "kinds": {
-    "ceiling": 6483,
+    "ceiling": 19690,
     "floor": 110,
-    "furn": 71356,
-    "glass": 2,
-    "sheer": 8214,
-    "wall": 4188
+    "furn": 192998,
+    "glass": 2582,
+    "sheer": 3374,
+    "wall": 7064
    },
    "atlases": {
     "arch": 768,
@@ -120,25 +120,25 @@
    "glb": "room_bedroom_2.glb",
    "bbox": [
     -8.029,
-    -0.016,
+    -0.02,
     1.906,
-    -3.566,
+    -3.569,
     2.903,
     5.364
    ],
-   "tris": 92993,
-   "bytes": 2116288,
+   "tris": 70356,
+   "bytes": 2708588,
    "kinds": {
-    "ceiling": 6422,
+    "ceiling": 4824,
     "floor": 218,
-    "furn": 73744,
+    "furn": 59637,
     "glass": 2,
-    "sheer": 8208,
-    "wall": 4399
+    "sheer": 3373,
+    "wall": 2302
    },
    "atlases": {
     "arch": 768,
-    "furn": 1280,
+    "furn": 2560,
     "metal": 512
    }
   },
@@ -147,25 +147,25 @@
    "name": "Bedroom 3",
    "glb": "room_bedroom_3.glb",
    "bbox": [
-    4.485,
-    -0.016,
-    -4.02,
-    9.595,
+    4.574,
+    -0.02,
+    -4.508,
+    9.751,
     2.909,
-    0.389
+    0.378
    ],
-   "tris": 81596,
-   "bytes": 1962036,
+   "tris": 52634,
+   "bytes": 2072416,
    "kinds": {
-    "ceiling": 5443,
-    "floor": 220,
-    "furn": 64108,
-    "sheer": 8201,
-    "wall": 3624
+    "ceiling": 3202,
+    "floor": 114,
+    "furn": 45049,
+    "sheer": 3338,
+    "wall": 931
    },
    "atlases": {
     "arch": 512,
-    "furn": 1280,
+    "furn": 2304,
     "metal": 512
    }
   },
@@ -174,27 +174,28 @@
    "name": "Deck & Terrace Garden",
    "glb": "room_deck_terrace_garden.glb",
    "bbox": [
-    1.025,
+    -0.022,
     -0.034,
-    0.486,
-    9.551,
+    -0.022,
+    9.806,
     3.02,
-    6.023
+    6.403
    ],
-   "tris": 116702,
-   "bytes": 4585796,
+   "tris": 193076,
+   "bytes": 6747324,
    "kinds": {
     "beam": 188,
     "ceiling": 46,
     "floor": 225,
-    "glass": 98,
-    "outdoor": 115044,
-    "wall": 1101
+    "furn": 904,
+    "glass": 5102,
+    "outdoor": 186431,
+    "wall": 180
    },
    "atlases": {
     "arch": 512,
-    "furn": 1792,
-    "metal": 768
+    "furn": 2048,
+    "metal": 1024
    }
   },
   {
@@ -203,25 +204,25 @@
    "glb": "room_dining.glb",
    "bbox": [
     -3.575,
-    -0.016,
+    -0.02,
     -4.02,
-    1.036,
+    4.501,
     3.02,
-    0.433
+    5.373
    ],
-   "tris": 70100,
-   "bytes": 2860692,
+   "tris": 108360,
+   "bytes": 3144288,
    "kinds": {
-    "beam": 1692,
-    "ceiling": 1441,
+    "beam": 3172,
+    "ceiling": 4651,
     "floor": 110,
-    "furn": 66358,
-    "glass": 92,
-    "wall": 407
+    "furn": 97449,
+    "glass": 1900,
+    "wall": 1078
    },
    "atlases": {
     "arch": 768,
-    "furn": 2048,
+    "furn": 1536,
     "metal": 512
    }
   },
@@ -259,24 +260,24 @@
    "glb": "room_foyer.glb",
    "bbox": [
     1.03,
-    -0.016,
+    -0.02,
     -5.728,
-    3.617,
+    3.637,
     3.02,
-    -3.873
+    -3.787
    ],
-   "tris": 43421,
-   "bytes": 1603856,
+   "tris": 31171,
+   "bytes": 1283360,
    "kinds": {
-    "ceiling": 1372,
+    "ceiling": 1546,
     "floor": 110,
-    "furn": 27020,
+    "furn": 28268,
     "glass": 94,
-    "wall": 14825
+    "wall": 1153
    },
    "atlases": {
     "arch": 512,
-    "furn": 1280,
+    "furn": 1536,
     "metal": 512
    }
   },
@@ -288,23 +289,23 @@
     -3.775,
     -0.016,
     -7.762,
-    0.787,
+    0.8,
     3.02,
-    -3.831
+    -3.948
    ],
-   "tris": 57514,
-   "bytes": 1656480,
+   "tris": 41739,
+   "bytes": 1763536,
    "kinds": {
-    "beam": 564,
-    "ceiling": 5548,
-    "floor": 110,
-    "furn": 50611,
-    "glass": 4,
-    "wall": 677
+    "beam": 972,
+    "ceiling": 22,
+    "floor": 326,
+    "furn": 39448,
+    "glass": 146,
+    "wall": 825
    },
    "atlases": {
     "arch": 768,
-    "furn": 1536,
+    "furn": 1792,
     "metal": 512
    }
   },
@@ -314,25 +315,26 @@
    "glb": "room_living.glb",
    "bbox": [
     1.015,
-    -0.0,
+    -0.02,
     -4.034,
-    4.604,
+    4.619,
     3.02,
-    0.668
+    0.652
    ],
-   "tris": 81089,
-   "bytes": 2038492,
+   "tris": 64068,
+   "bytes": 2217092,
    "kinds": {
-    "ceiling": 10115,
-    "floor": 2,
-    "furn": 61180,
-    "glass": 428,
-    "sheer": 8484,
-    "wall": 880
+    "beam": 2820,
+    "ceiling": 4218,
+    "floor": 110,
+    "furn": 52193,
+    "glass": 622,
+    "sheer": 3458,
+    "wall": 647
    },
    "atlases": {
-    "arch": 512,
-    "furn": 1024,
+    "arch": 768,
+    "furn": 1792,
     "metal": 512
    }
   },
@@ -343,19 +345,19 @@
    "bbox": [
     -5.125,
     -0.016,
-    -9.269,
+    -9.337,
     -3.763,
     3.02,
     -7.496
    ],
-   "tris": 13414,
-   "bytes": 411816,
+   "tris": 18382,
+   "bytes": 465964,
    "kinds": {
-    "ceiling": 228,
+    "ceiling": 36,
     "floor": 110,
-    "furn": 10490,
-    "glass": 1792,
-    "wall": 794
+    "furn": 15540,
+    "glass": 1604,
+    "wall": 1092
    },
    "atlases": {
     "arch": 512,
@@ -370,18 +372,18 @@
    "bbox": [
     -7.892,
     -0.0,
-    -9.123,
+    -9.11,
     -5.111,
     3.02,
     -7.46
    ],
-   "tris": 23043,
-   "bytes": 603976,
+   "tris": 24201,
+   "bytes": 664528,
    "kinds": {
-    "ceiling": 283,
+    "ceiling": 91,
     "floor": 2,
-    "furn": 19602,
-    "wall": 3156
+    "furn": 21903,
+    "wall": 2205
    },
    "atlases": {
     "arch": 512,
@@ -394,21 +396,26 @@
    "name": "master_balcony",
    "glb": "room_master_balcony.glb",
    "bbox": [
-    1.231,
+    1.025,
     -0.035,
     6.901,
     2.473,
-    1.11,
+    3.02,
     9.285
    ],
-   "tris": 13754,
-   "bytes": 514592,
+   "tris": 8684,
+   "bytes": 535152,
    "kinds": {
-    "glass": 32,
-    "outdoor": 13722
+    "ceiling": 18,
+    "floor": 108,
+    "furn": 1230,
+    "glass": 34,
+    "outdoor": 7195,
+    "wall": 99
    },
    "atlases": {
-    "furn": 512,
+    "arch": 512,
+    "furn": 1024,
     "metal": 512
    }
   },
@@ -417,21 +424,21 @@
    "name": "Master Bathroom",
    "glb": "room_master_bathroom.glb",
    "bbox": [
-    -7.893,
+    -7.874,
     0.0,
     5.46,
-    -4.98,
+    -4.984,
     2.903,
-    7.934
+    7.967
    ],
-   "tris": 22004,
-   "bytes": 611328,
+   "tris": 31186,
+   "bytes": 804896,
    "kinds": {
-    "ceiling": 1516,
+    "ceiling": 2460,
     "floor": 2,
-    "furn": 11937,
-    "glass": 2516,
-    "wall": 6033
+    "furn": 22586,
+    "glass": 2152,
+    "wall": 3986
    },
    "atlases": {
     "arch": 512,
@@ -445,27 +452,27 @@
    "glb": "room_master_bedroom.glb",
    "bbox": [
     -5.025,
-    -0.034,
+    -0.016,
     0.031,
-    1.257,
+    1.191,
     2.903,
-    9.34
+    9.722
    ],
-   "tris": 157405,
-   "bytes": 6044448,
+   "tris": 99269,
+   "bytes": 3890784,
    "kinds": {
-    "beam": 376,
-    "ceiling": 8949,
-    "floor": 326,
-    "furn": 133976,
-    "glass": 10,
-    "sheer": 8207,
-    "wall": 5561
+    "beam": 940,
+    "ceiling": 5966,
+    "floor": 218,
+    "furn": 79043,
+    "glass": 398,
+    "sheer": 3356,
+    "wall": 9348
    },
    "atlases": {
-    "arch": 768,
+    "arch": 1024,
     "furn": 3328,
-    "metal": 1024
+    "metal": 512
    }
   },
   {
@@ -474,23 +481,24 @@
    "glb": "room_passage_linen.glb",
    "bbox": [
     -5.347,
-    -0.016,
-    0.277,
-    -3.466,
+    -0.02,
+    0.276,
+    -3.444,
     2.903,
-    1.914
+    2.013
    ],
-   "tris": 8914,
-   "bytes": 354684,
+   "tris": 19194,
+   "bytes": 991016,
    "kinds": {
-    "ceiling": 248,
+    "ceiling": 56,
     "floor": 110,
-    "furn": 5591,
-    "wall": 2965
+    "furn": 18111,
+    "glass": 190,
+    "wall": 727
    },
    "atlases": {
     "arch": 512,
-    "furn": 768,
+    "furn": 1280,
     "metal": 512
    }
   },
@@ -502,22 +510,22 @@
     -5.342,
     -0.0,
     -4.7,
-    -3.561,
+    -3.545,
     2.903,
-    -3.16
+    -3.166
    ],
-   "tris": 31504,
-   "bytes": 738800,
+   "tris": 29519,
+   "bytes": 779256,
    "kinds": {
-    "ceiling": 2796,
+    "ceiling": 2823,
     "floor": 2,
-    "furn": 19403,
-    "glass": 2800,
-    "wall": 6503
+    "furn": 19273,
+    "glass": 3024,
+    "wall": 4397
    },
    "atlases": {
     "arch": 512,
-    "furn": 512,
+    "furn": 768,
     "metal": 512
    }
   },
@@ -551,25 +559,25 @@
    "name": "Utility / Drying",
    "glb": "room_utility_drying.glb",
    "bbox": [
-    -8.004,
-    -0.016,
+    -7.984,
+    -0.02,
     -7.504,
-    -6.385,
+    -6.384,
     2.903,
     -4.797
    ],
-   "tris": 9389,
-   "bytes": 337172,
+   "tris": 13594,
+   "bytes": 552532,
    "kinds": {
-    "ceiling": 201,
+    "ceiling": 9,
     "floor": 110,
-    "furn": 3079,
-    "glass": 8,
-    "wall": 5991
+    "furn": 11676,
+    "glass": 4,
+    "wall": 1795
    },
    "atlases": {
     "arch": 512,
-    "furn": 512,
+    "furn": 1024,
     "metal": 512
    }
   },
@@ -605,24 +613,26 @@
    "name": "Wet Kitchen",
    "glb": "room_wet_kitchen.glb",
    "bbox": [
-    -6.395,
-    -0.016,
+    -6.466,
+    -0.015,
     -7.4,
     -3.761,
-    2.903,
-    -4.791
+    2.913,
+    -4.796
    ],
-   "tris": 2374,
-   "bytes": 210636,
+   "tris": 79848,
+   "bytes": 2181584,
    "kinds": {
-    "ceiling": 216,
-    "floor": 110,
-    "furn": 1582,
-    "wall": 466
+    "beam": 1896,
+    "ceiling": 1286,
+    "floor": 2,
+    "furn": 72125,
+    "glass": 3476,
+    "wall": 1063
    },
    "atlases": {
     "arch": 512,
-    "furn": 768,
+    "furn": 1536,
     "metal": 512
    }
   }
