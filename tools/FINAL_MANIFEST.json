@@ -1,0 +1,26 @@
+{
+    "about": "Orchestrator freeze pins (00:30 UTC Dec 5): latest commit touching scene/mods/<module>.py on the owning branch.",
+    "modules": {
+        "v8_lighting": "c892bb5",
+        "v8_nursery": "fc9ba9d",
+        "v8_wallfix": "ad87e9d",
+        "v8_rooms": "0949061",
+        "v8_diningwall": "3806da5",
+        "v7_main_kitchen": "035571e",
+        "v8_living": "f974cb8",
+        "v8_walkin_pantry": "cbaf00e",
+        "v8_decor": "80eed0f",
+        "v8_cane": "2ad4dbb",
+        "v8_skirting": "1fe0d58",
+        "v7_dining_ceiling": "598f5dc",
+        "v7_kitchen": "cbaf00e",
+        "v8_fullheight": "88ef237",
+        "v8_feature_light": "758c59b",
+        "v8_settle": "bd519fb",
+        "v8_linen": "e0273c1",
+        "v8_master_walkin_a2": "d7fcc1f",
+        "v8_baths": "d971e15",
+        "v8_family": "6e7fe4c",
+        "v7_deck": "e77e130"
+    }
+}
