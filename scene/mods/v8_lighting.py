@@ -411,8 +411,8 @@ def antique_brass():
     nz.inputs['Detail'].default_value = 2.0; nz.inputs['Roughness'].default_value = 0.4
     L.new(tc.outputs['Object'], nz.inputs['Vector'])
     ramp = N.new('ShaderNodeValToRGB'); ramp.location = (-560, 200); e = ramp.color_ramp.elements
-    e[0].position = 0.30; e[0].color = (0.455, 0.286, 0.106, 1)      # #b5925b  (the integration 'brass unify' target is
-    e[1].position = 0.70; e[1].color = (0.503, 0.316, 0.118, 1)      # #bb985f   #b8955e, metallic 1, roughness 0.38)
+    e[0].position = 0.30; e[0].color = (0.505, 0.337, 0.127, 1)      # #bd9d63  (integration forces every 'brass'
+    e[1].position = 0.70; e[1].color = (0.549, 0.367, 0.139, 1)      # #c3a368   material to #c0a066)
     L.new(nz.outputs['Fac'], ramp.inputs['Fac']); L.new(ramp.outputs['Color'], p.inputs['Base Color'])
     rr = N.new('ShaderNodeMapRange'); rr.location = (-560, -150)
     rr.inputs['To Min'].default_value = 0.35; rr.inputs['To Max'].default_value = 0.41
@@ -556,13 +556,13 @@ def fix_lamps(log=print, report=None):
             a = math.atan2(v.co.y, v.co.x); k = 1 + 0.025 * math.cos(40 * a); v.co.x *= k; v.co.y *= k
         sol = drum.modifiers.new('thickness', 'SOLIDIFY'); sol.thickness = 0.002
         drum.location = Vector((dc.x, dc.y, z0))
-        ringp = [(R + 0.009, 0.0), (R + 0.010, -0.0045), (R + 0.009, -0.009), (R - 0.005, -0.009), (R - 0.005, 0.0)]   # 9 mm band wraps the pleat ends
+        ringp = [(R + 0.009, 0.0), (R + 0.010, -0.005), (R + 0.009, -0.010), (R - 0.005, -0.010), (R - 0.005, 0.0)]   # 10 mm band wraps the pleat ends
         top = _lathe(PREFIX + 'Bedroom 2 – drum top ring', ringp, brass, segs=96); top.location = drum.location
-        bot = _lathe(PREFIX + 'Bedroom 2 – drum bottom ring', ringp, brass, segs=96); bot.location = drum.location - Vector((0, 0, H - 0.009))
+        bot = _lathe(PREFIX + 'Bedroom 2 – drum bottom ring', ringp, brass, segs=96); bot.location = drum.location - Vector((0, 0, H - 0.010))
         dm = bpy.data.materials.get(PREFIX + 'drum diffuser') or _opal_mat().copy(); dm.name = PREFIX + 'drum diffuser'; dm[TAG] = 'created'
         for n in dm.node_tree.nodes:
             if n.type == 'BSDF_PRINCIPLED': n.inputs['Base Color'].default_value = (0.896, 0.776, 0.578, 1)   # #f3e4c8 warm
-        disc = _lathe(PREFIX + 'Bedroom 2 – drum opal disc', [(R - 0.006, 0.0), (R * 0.6, -0.004), (0.0, -0.005)], dm, segs=96)
+        disc = _lathe(PREFIX + 'Bedroom 2 – drum opal disc', [(R - 0.006, 0.0), (R * 0.75, -0.005), (R * 0.4, -0.0085), (0.0, -0.010)], dm, segs=96)   # 10 mm convex sag
         disc.modifiers.clear(); disc.location = drum.location - Vector((0, 0, H - 0.018)); disc.visible_shadow = False
         coll = dome.users_collection[0] if dome.users_collection else bpy.context.scene.collection
         for o in (drum, top, bot, disc): coll.objects.link(o); rep['created'].append(o.name)
@@ -726,7 +726,7 @@ def fix_fans(log=print, report=None):
         (opal.users_collection[0] if opal.users_collection else bpy.context.scene.collection).objects.link(ring)
         out.append(ring.name)
         dome = _lathe(PREFIX + opal.name.replace(' opal', ' opal dome'),
-                      [(r - 0.002, 0.0), (r - 0.006, -0.005), (r * 0.7, -0.012), (r * 0.35, -0.0155), (0.0, -0.016)],
+                      [(0.085, 0.0), (0.084, -0.012), (0.074, -0.028), (0.052, -0.040), (0.026, -0.044), (0.0, -0.045)],   # 170 mm dome, 45 mm proud
                       opal.material_slots[0].material, segs=64)
         dome.modifiers.clear(); dome.location = Vector((c.x, c.y, lo.z)); dome.visible_shadow = False
         (opal.users_collection[0] if opal.users_collection else bpy.context.scene.collection).objects.link(dome)
