@@ -71,14 +71,14 @@
     2.909,
     0.495
    ],
-   "tris": 32970,
-   "bytes": 956016,
+   "tris": 33004,
+   "bytes": 824116,
    "kinds": {
-    "ceiling": 1468,
+    "ceiling": 1458,
     "floor": 2,
-    "furn": 22982,
+    "furn": 23016,
     "glass": 436,
-    "wall": 8082
+    "wall": 8092
    },
    "atlases": {
     "arch": 512,
