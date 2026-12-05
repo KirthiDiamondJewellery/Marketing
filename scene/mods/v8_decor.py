@@ -123,7 +123,7 @@ def clear_glass_mat():
     m = bpy.data.materials.get(full)
     if m: return m
     m, nt, p = _new_mat(full)
-    _set(p, 'Transmission Weight', 1.0); _set(p, 'IOR', 1.5); _set(p, 'Roughness', 0.02); _set(p, 'Metallic', 0.0)
+    _set(p, 'Transmission Weight', 1.0); _set(p, 'IOR', 1.45); _set(p, 'Roughness', 0.03); _set(p, 'Metallic', 0.0)
     tc = nt.nodes.new('ShaderNodeTexCoord'); sp = nt.nodes.new('ShaderNodeSeparateXYZ'); nt.links.new(tc.outputs['Object'], sp.inputs[0])
     mr = nt.nodes.new('ShaderNodeMapRange'); mr.inputs['From Min'].default_value = 0.36; mr.inputs['From Max'].default_value = 0.43
     mr.inputs['To Min'].default_value = 0.0; mr.inputs['To Max'].default_value = 0.35; nt.links.new(sp.outputs['Z'], mr.inputs['Value'])
@@ -2511,7 +2511,7 @@ def lamp_body2(B, kind):
         lathe(B, [(0, z0 + 0.004), (r0 - 0.004, z0 + 0.004), (r0 - 0.004, z0 + 0.006), (0, z0 + 0.006)], shade_mat('diffuser linen', '#efe6d2'), 48)
     elif kind == 'indigo khadi drum':                         # Bedroom 3 desk: indigo-glazed ceramic baluster, khadi drum
         prof = [(0, 0), (0.065, 0), (0.07, 0.012), (0.09, 0.07), (0.095, 0.13), (0.075, 0.2), (0.04, 0.26), (0.03, 0.3), (0.036, 0.32), (0, 0.32)]
-        lathe(B, chaikin(prof, 2), reactive_glaze('#243a7a', '#5a6f9a', 0.22, 0.32, 'indigo glaze'), 72)
+        lathe(B, chaikin(prof, 2), reactive_glaze('#243a7a', '#243a7a', 0.22, 0.32, 'indigo glaze'), 72)
         lathe(B, [(0, 0.32), (0.02, 0.32), (0.014, 0.35), (0.012, 0.43), (0, 0.43)], mb, 24)
         z0, z1, r0, r1 = 0.35, 0.56, 0.15, 0.15
         lathe(B, [(r0, z0), (r1, z1), (r1 - 0.002, z1), (r0 - 0.002, z0)], shade_mat('khadi drum', '#ece3cf'), 72)
@@ -2658,6 +2658,31 @@ def r6_finish():
         p.inputs['Roughness'].default_value = 0.52
         if not p.inputs['Normal'].is_linked: _noise_bump(m.node_tree, p, 40.0, 0.12, 0.0008)
         LOG['modified'].append(f'{m.name}: satin roughness 0.52 + glaze-noise bump')
+    m = bpy.data.materials.get(PFX + 'indigo glaze')               # r7p: iron speckle on the uniform indigo
+    if m and m.use_nodes:
+        nt = m.node_tree; p = next((n for n in nt.nodes if n.type == 'BSDF_PRINCIPLED'), None); bc = p.inputs['Base Color'] if p else None
+        if bc is not None and bc.is_linked:
+            src = bc.links[0].from_socket; v = nt.nodes.new('ShaderNodeTexVoronoi'); v.inputs['Scale'].default_value = 140.0
+            tc = nt.nodes.new('ShaderNodeTexCoord'); nt.links.new(tc.outputs['Object'], v.inputs['Vector'])
+            th = nt.nodes.new('ShaderNodeMath'); th.operation = 'LESS_THAN'; th.inputs[1].default_value = 0.06; nt.links.new(v.outputs['Distance'], th.inputs[0])
+            mx = nt.nodes.new('ShaderNodeMix'); mx.data_type = 'RGBA'; mx.inputs['B'].default_value = (*col('#2a1e14'), 1)
+            nt.links.new(th.outputs[0], mx.inputs['Factor']); nt.links.new(src, mx.inputs['A']); nt.links.new(mx.outputs['Result'], bc)
+            LOG['modified'].append(m.name + ': uniform #243a7a + iron speckle')
+    for on in ('Dining – Table lamp #43 base', 'Dining – Table lamp #44 base'):   # r7p: dining sideboard pair -> satin glaze (decor copy)
+        o = bpy.data.objects.get(on)
+        if o is None or o.type != 'MESH': continue
+        for sl in o.material_slots:
+            if not sl.material or 'glaze' not in sl.material.name.lower(): continue
+            cp = bpy.data.materials.get(PFX + 'dining lamp satin glaze')
+            if cp is None:
+                cp = sl.material.copy(); cp.name = PFX + 'dining lamp satin glaze'
+                p = next((n for n in cp.node_tree.nodes if n.type == 'BSDF_PRINCIPLED'), None) if cp.use_nodes else None
+                if p is not None:
+                    for l in list(p.inputs['Roughness'].links): cp.node_tree.links.remove(l)
+                    p.inputs['Roughness'].default_value = 0.5
+                    if not p.inputs['Normal'].is_linked: _noise_bump(cp.node_tree, p, 40.0, 0.12, 0.0008)
+            sl.link = 'OBJECT'; sl.material = cp
+        LOG['modified'].append(on + ': satin glaze 0.5 + glaze bump (decor copy of the sideboard glaze)')
     mb = mat_lota_brass()
     for on in ('Foyer – Table lamp #3 base', 'Foyer – Table lamp #3 stem'):
         o = bpy.data.objects.get(on)
@@ -2694,16 +2719,20 @@ def swap_lantern(src, tag, kind):
         glass = clear_glass_mat()
         lathe(B, chaikin([(0.045, 0.09), (0.085, 0.16), (0.095, 0.25), (0.075, 0.36), (0.06, 0.42), (0.058, 0.42), (0.073, 0.36), (0.093, 0.25), (0.083, 0.16), (0.043, 0.09)], 1), glass, 56)
         lathe(B, [(0.07, 0.42), (0.072, 0.43), (0.06, 0.44), (0.058, 0.43)], mb, 40)
-        lathe(B, [(0, 0.09), (0.012, 0.09), (0.012, 0.16), (0, 0.17)], mat_wax(), 16)
-        ellipsoid(B, (0, 0, 0.185), (0.005, 0.005, 0.014), flame, 8, 5)
+        lathe(B, [(0, 0.09), (0.0375, 0.09), (0.0375, 0.195), (0.034, 0.2), (0, 0.2)], mat_wax(), 32)        # r7p: 7.5 x 11 cm pillar candle
+        tube(B, [Vector((0, 0, 0.198)), Vector((0, 0, 0.21))], 0.0008, M('wick', '#1a1410', 0.9), 4)
+        ellipsoid(B, (0, 0, 0.222), (0.005, 0.005, 0.013), flame, 8, 5)                                  # the one flame, on the wick
         for sx in (-1, 1): ellipsoid(B, (sx * 0.078, 0, 0.415), (0.006, 0.006, 0.008), mb, 8, 5)        # side lugs on the rim
         tube(B, [Vector((-0.078, 0, 0.415)), Vector((-0.07, 0.035, 0.45)), Vector((-0.03, 0.06, 0.47)), Vector((0.03, 0.06, 0.47)), Vector((0.07, 0.035, 0.45)), Vector((0.078, 0, 0.415))], 0.0025, mb, 6)   # bail hinged in the lugs, lying back
-        o = B.emit(tag, bevel=0.0); light_z = 0.18
+        o = B.emit(tag, bevel=0.0); light_z = 0.222
     remove_tree(r); link(o, like); o.location = (c.x, c.y, support_z(c.x, c.y, 0.05, 0.05, lo.z) + 0.001); o.rotation_euler = (0, 0, rng.uniform(0, 6.28))
     LOG['created'].append(o.name); _tag_src(o)
     ld = bpy.data.lights.new(PFX + tag + ' flame', 'POINT'); ld.energy = 1.5; ld.shadow_soft_size = 0.01
-    if hasattr(ld, 'use_temperature'): ld.use_temperature = True; ld.temperature = 1900.0
-    lo_ = bpy.data.objects.new(PFX + tag + ' flame', ld); link(lo_, like); lo_.location = (c.x, c.y, o.location.z + light_z); LOG['created'].append(lo_.name)
+    if hasattr(ld, 'use_temperature'): ld.use_temperature = True; ld.temperature = 2000.0
+    lo_ = bpy.data.objects.new(PFX + tag + ' flame', ld)
+    for a_ in ('visible_camera', 'visible_glossy', 'visible_transmission'):   # r7p: the light only lights; the flame mesh is the one visible flame
+        if hasattr(lo_, a_): setattr(lo_, a_, False)
+    link(lo_, like); lo_.location = (c.x, c.y, o.location.z + light_z); LOG['created'].append(lo_.name)
 
 def remove_cartoon_tree():
     """West Balcony – Decor carries a low-poly lollipop tree (materials 'Wood trunk', 'leaf', 'leaf2'): delete those faces"""
