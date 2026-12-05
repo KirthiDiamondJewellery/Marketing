@@ -3,52 +3,56 @@
   "01_hero",
   5000,
   "paper hot zone (bulb height)",
-  "#fae6aa",
+  "#f9e5ab",
   [
    650,
-   266
+   304
   ],
-  45.0
+  44.6
  ],
  [
   "01_hero",
   5000,
   "paper toward tip",
-  "#e3a951",
+  "#e2a54f",
   [
    643,
-   453
+   492
   ],
-  36.2
+  35.1
  ],
  [
   "01_hero",
   5000,
   "cane rib",
-  "#582b09",
+  "#632908",
   [
    635,
-   282
+   321
   ],
-  25.8
+  21.8
  ],
  [
   "01_hero",
   5000,
   "driftwood (descending limb)",
-  "hidden/out",
-  null
+  "#af6a2d",
+  [
+   706,
+   457
+  ],
+  28.2
  ],
  [
   "01_hero",
   5000,
   "cord",
-  "#804821",
+  "#7f4321",
   [
    637,
-   106
+   145
   ],
-  24.6
+  21.7
  ],
  [
   "01_hero",
@@ -75,26 +79,26 @@
   "01_hero",
   5000,
   "brick far (y 0.2, z 1.0)",
-  "#542810",
+  "#4e240c",
   [
    756,
-   689
+   727
   ],
-  21.2
+  21.8
  ],
  [
   "01_hero",
   5000,
-  "lit teak (masked median, n=1189, R-B +63)",
-  "#461606",
+  "lit teak (masked median, n=1710, R-B +63)",
+  "#461605",
   null,
   15.2
  ],
  [
   "01_hero",
   5000,
-  "lit plaster (masked median, n=523, R-B +89)",
-  "#713b18",
+  "lit plaster (masked median, n=634, R-B +89)",
+  "#713b17",
   null,
   23.9
  ],
@@ -102,52 +106,56 @@
   "02_day",
   5000,
   "paper hot zone (bulb height)",
-  "#efcc83",
+  "#d09b51",
   [
    650,
-   266
+   304
   ],
-  40.6
+  35.0
  ],
  [
   "02_day",
   5000,
   "paper toward tip",
-  "#c88235",
+  "#9d5623",
   [
    643,
-   453
+   492
   ],
-  31.4
+  25.1
  ],
  [
   "02_day",
   5000,
   "cane rib",
-  "#5f2a0b",
+  "#5f2b0c",
   [
    635,
-   282
+   321
   ],
-  22.1
+  22.4
  ],
  [
   "02_day",
   5000,
   "driftwood (descending limb)",
-  "hidden/out",
-  null
+  "#67381c",
+  [
+   706,
+   457
+  ],
+  22.4
  ],
  [
   "02_day",
   5000,
   "cord",
-  "#774727",
+  "#76442a",
   [
    637,
-   106
+   145
   ],
-  24.0
+  20.5
  ],
  [
   "02_day",
@@ -174,179 +182,164 @@
   "02_day",
   5000,
   "brick far (y 0.2, z 1.0)",
-  "#5c351e",
+  "#563118",
   [
    756,
-   689
+   727
   ],
-  22.3
+  24.2
  ],
  [
   "02_day",
   5000,
-  "lit teak (masked median, n=1484, R-B +52)",
-  "#471b0b",
+  "lit teak (masked median, n=1862, R-B +48)",
+  "#3b1709",
   null,
-  16.6
+  16.7
  ],
  [
   "02_day",
   5000,
-  "lit plaster (masked median, n=636, R-B +75)",
-  "#6d4020",
+  "lit plaster (masked median, n=567, R-B +66)",
+  "#6b4425",
+  null,
+  24.3
+ ],
+ [
+  "03_detail",
+  5000,
+  "paper hot zone (bulb height)",
+  "#fae4a9",
+  [
+   652,
+   321
+  ],
+  43.7
+ ],
+ [
+  "03_detail",
+  5000,
+  "paper toward tip",
+  "#e3a94f",
+  [
+   644,
+   562
+  ],
+  36.5
+ ],
+ [
+  "03_detail",
+  5000,
+  "cane rib",
+  "#5e260e",
+  [
+   627,
+   350
+  ],
+  18.0
+ ],
+ [
+  "03_detail",
+  5000,
+  "driftwood (descending limb)",
+  "#a35e22",
+  [
+   735,
+   520
+  ],
+  27.9
+ ],
+ [
+  "03_detail",
+  5000,
+  "cord",
+  "#8e5329",
+  [
+   636,
+   97
+  ],
+  25.0
+ ],
+ [
+  "03_detail",
+  5000,
+  "noggin underside",
+  "hidden/out",
+  null
+ ],
+ [
+  "03_detail",
+  5000,
+  "brick beside shade",
+  "#6f3a17",
+  [
+   803,
+   407
+  ],
+  23.9
+ ],
+ [
+  "03_detail",
+  5000,
+  "dome opal diffuser (underside)",
+  "hidden/out",
+  null
+ ],
+ [
+  "03_detail",
+  5000,
+  "brick far (y 0.2, z 1.0)",
+  "hidden/out",
+  null
+ ],
+ [
+  "03_detail",
+  5000,
+  "lit teak (masked median, n=1167, R-B +64)",
+  "#461506",
+  null,
+  15.2
+ ],
+ [
+  "03_detail",
+  5000,
+  "lit plaster (masked median, n=175, R-B +84)",
+  "#6b3a17",
   null,
   24.1
  ],
  [
-  "03_detail",
-  5000,
-  "paper hot zone (bulb height)",
-  "#f8e5ab",
-  [
-   616,
-   355
-  ],
-  45.2
- ],
- [
-  "03_detail",
-  5000,
-  "paper toward tip",
-  "#e3a74d",
-  [
-   620,
-   535
-  ],
-  36.0
- ],
- [
-  "03_detail",
-  5000,
-  "cane rib",
-  "#723f14",
-  [
-   636,
-   342
-  ],
-  27.4
- ],
- [
-  "03_detail",
-  5000,
-  "driftwood (descending limb)",
-  "#a86628",
-  [
-   700,
-   503
-  ],
-  29.1
- ],
- [
-  "03_detail",
-  5000,
-  "driftwood (upper limb, lit top)",
-  "#713112",
-  [
-   557,
-   209
-  ],
-  19.6
- ],
- [
-  "03_detail",
-  5000,
-  "cord",
-  "#854d24",
-  [
-   616,
-   169
-  ],
-  25.4
- ],
- [
-  "03_detail",
-  5000,
-  "noggin underside",
-  "#3d1002",
-  [
-   739,
-   33
-  ],
-  14.2
- ],
- [
-  "03_detail",
-  5000,
-  "brick beside shade",
-  "#763c17",
-  [
-   826,
-   414
-  ],
-  23.4
- ],
- [
-  "03_detail",
-  5000,
-  "dome opal diffuser (underside)",
-  "hidden/out",
-  null
- ],
- [
-  "03_detail",
-  5000,
-  "brick far (y 0.2, z 1.0)",
-  "hidden/out",
-  null
- ],
- [
-  "03_detail",
-  5000,
-  "lit teak (masked median, n=1952, R-B +61)",
-  "#411405",
-  null,
-  15.2
- ],
- [
-  "03_detail",
-  5000,
-  "lit plaster (masked median, n=404, R-B +93)",
-  "#723b17",
-  null,
-  23.9
- ],
- [
   "04_context",
   4200,
   "paper hot zone (bulb height)",
-  "#f6e1b4",
+  "#f6e1b3",
   [
-   478,
-   257
+   435,
+   309
   ],
-  40.9
+  41.2
  ],
  [
   "04_context",
   4200,
   "paper toward tip",
-  "#dda360",
+  "#dda460",
   [
-   483,
-   383
+   442,
+   468
   ],
-  32.2
+  32.6
  ],
  [
   "04_context",
   4200,
   "cane rib",
-  "#774e24",
+  "#592d12",
   [
-   496,
-   248
+   456,
+   294
   ],
-  30.4
+  22.8
  ],
  [
   "04_context",
@@ -359,10 +352,10 @@
   "04_context",
   4200,
   "cord",
-  "#734023",
+  "#814c2e",
   [
-   482,
-   129
+   440,
+   140
   ],
   21.7
  ],
@@ -370,12 +363,8 @@
   "04_context",
   4200,
   "noggin underside",
-  "#391205",
-  [
-   405,
-   10
-  ],
-  15.0
+  "hidden/out",
+  null
  ],
  [
   "04_context",
@@ -395,17 +384,17 @@
   "04_context",
   4200,
   "brick far (y 0.2, z 1.0)",
-  "#421f0d",
+  "#472412",
   [
-   531,
-   601
+   503,
+   740
   ],
   20.4
  ],
  [
   "04_context",
   4200,
-  "lit teak (masked median, n=1359, R-B +53)",
+  "lit teak (masked median, n=1777, R-B +52)",
   "#3d1508",
   null,
   15.0
@@ -413,9 +402,9 @@
  [
   "04_context",
   4200,
-  "lit plaster (masked median, n=789, R-B +75)",
-  "#6d4122",
+  "lit plaster (masked median, n=767, R-B +76)",
+  "#6b3e21",
   null,
-  25.1
+  24.3
  ]
 ]
