@@ -1,0 +1,13 @@
+{
+ "k": 23,
+ "n": 24,
+ "f0": 2168,
+ "f1": 2262,
+ "frames": 94,
+ "fps": 12.0,
+ "spp": 12,
+ "seed": 0,
+ "blend": "/root/w/out/v8.blend",
+ "blend_sha256": "38cc567ba7495d03da90f76ce8e1aacfff7f2b6bbba7a69224ed6b6d7ea0dae0",
+ "wb_plan": true
+}
