@@ -1948,6 +1948,24 @@ def r8_fixes():
         R['modified'].append({'name': sm.name, 'change': 'opaque ivory #f2e9d8 liner on the inside (backfacing), outer rani translucency 0.12', 'why': 'review r7 #5'})
 
 
+def r9_fixes():
+    # review r8 #1: no pink through the shade - outer rani translucency 0, the ivory liner alone lights the opening
+    sm = bpy.data.materials.get(P + 'shade rani linen')
+    if sm:
+        for n_ in sm.node_tree.nodes:
+            if n_.type == 'MIX_SHADER' and abs(n_.inputs[0].default_value - 0.12) < 1e-6: n_.inputs[0].default_value = 0.0
+    # review r8 #2: every low exterior parapet / coping face (all vertices below 1.3 m) -> warm plaster (Bed 3 + all balconies)
+    w = get('Walls'); wm = bpy.data.materials.get(P + 'balcony plaster warm')
+    if w and wm and not w.get('v8_r9'):
+        si = next(i for i, s in enumerate(w.material_slots) if s.material is wm)
+        ext = {i for i, s in enumerate(w.material_slots) if s.material and s.material.name in ('Plaster ext', 'Plaster neutral')}
+        mw = w.matrix_world; vs = w.data.vertices; k = 0
+        for p in w.data.polygons:
+            if p.material_index in ext and max((mw @ vs[i].co).z for i in p.vertices) <= 1.3: p.material_index = si; k += 1
+        w['v8_r9'] = 1
+        R['modified'].append({'name': 'Walls', 'change': f'{k} low exterior parapet / coping faces (z <= 1.3 m) -> warm plaster', 'why': 'review r8 #2'})
+
+
 # ---------------------------------------------------------------- West Balcony tree  (#13)
 def _bark_mat():
     m = bpy.data.materials.get(P + 'frangipani bark')
@@ -2187,7 +2205,7 @@ def apply(log=print):
     sc = bpy.context.scene
     if sc.get('v8_rooms_applied'): log('v8_rooms: already applied'); return R
     upd()
-    for step in (soffit_leftovers, bedroom2, bedroom3, master, maid, maid_almirah, maid_finish, balcony_tree, curtains, colour_story, bedroom2_r2, bedroom3_r2, maid_r2, curtain_rings_tidy, bedroom2_r3, bedroom3_r3, maid_r3, balustrade_r3, curtain_rods_r3, no_cane_r4, r4_fixes, r5_fixes, r6_fixes, r7_fixes, r8_fixes):
+    for step in (soffit_leftovers, bedroom2, bedroom3, master, maid, maid_almirah, maid_finish, balcony_tree, curtains, colour_story, bedroom2_r2, bedroom3_r2, maid_r2, curtain_rings_tidy, bedroom2_r3, bedroom3_r3, maid_r3, balustrade_r3, curtain_rods_r3, no_cane_r4, r4_fixes, r5_fixes, r6_fixes, r7_fixes, r8_fixes, r9_fixes):
         try: step()
         except Exception as e:
             import traceback; traceback.print_exc(); R['skipped'].append(f'{step.__name__}: ERROR {e!r}')

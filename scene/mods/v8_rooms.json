@@ -1553,6 +1553,11 @@
    "name": "v8_rooms shade rani linen",
    "change": "opaque ivory #f2e9d8 liner on the inside (backfacing), outer rani translucency 0.12",
    "why": "review r7 #5"
+  },
+  {
+   "name": "Walls",
+   "change": "512 low exterior parapet / coping faces (z <= 1.3 m) -> warm plaster",
+   "why": "review r8 #2"
   }
  ],
  "skipped": [],
