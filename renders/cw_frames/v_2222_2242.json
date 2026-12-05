@@ -1,0 +1,1 @@
+{"worker": "v19", "f0": 2222, "f1": 2242, "count": 20, "blend_sha256": "346e8743300576fb010559c0b3d5a0802947c2a1958ef6c01741e7310b7ac51a", "settings": {"FPS": 12, "RES": 1280, "SPP_DN": 12, "SEED": 0, "CLAMP_IND": 4, "GUIDING": 1, "campath_commit": "4a0f889", "cmd": "tools/walk_v8.py frames2 2222 2242"}}
