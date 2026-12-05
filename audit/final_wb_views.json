@@ -1,0 +1,1577 @@
+{
+ "probe_01_Bathroom 1": {
+  "room": "Bathroom 1",
+  "rect": [
+   -7.869,
+   3.167,
+   -5.439,
+   4.697
+  ],
+  "cam": [
+   -7.569,
+   3.467,
+   1.5
+  ],
+  "wb": 3000.0,
+  "exposure_ev": 0.1,
+  "grade": {
+   "wb": 3000.0,
+   "ev": 0.0,
+   "test": "lowest warm step",
+   "neutral_source": "all non-emissive pixels (little plaster in view)",
+   "neutral_px": 3992,
+   "teal_fraction": 0.0,
+   "candidates": {
+    "3000": {
+     "rb": 45.0,
+     "luma": 77.3,
+     "teal_hue": null,
+     "teak_hue": 14.0,
+     "emerald_hue": null,
+     "sage_hue": null
+    },
+    "3250": {
+     "rb": 55.0,
+     "luma": 76.7,
+     "teal_hue": null,
+     "teak_hue": 16.1,
+     "emerald_hue": null,
+     "sage_hue": null
+    },
+    "3500": {
+     "rb": 63.0,
+     "luma": 76.2,
+     "teal_hue": null,
+     "teak_hue": 16.7,
+     "emerald_hue": null,
+     "sage_hue": null
+    },
+    "3800": {
+     "rb": 71.0,
+     "luma": 75.7,
+     "teal_hue": null,
+     "teak_hue": 18.2,
+     "emerald_hue": null,
+     "sage_hue": null
+    },
+    "4200": {
+     "rb": 79.0,
+     "luma": 75.2,
+     "teal_hue": null,
+     "teak_hue": 18.6,
+     "emerald_hue": null,
+     "sage_hue": null
+    },
+    "5000": {
+     "rb": 92.0,
+     "luma": 74.5,
+     "teal_hue": null,
+     "teak_hue": 20.0,
+     "emerald_hue": null,
+     "sage_hue": null
+    }
+   }
+  },
+  "probe_only": true
+ },
+ "probe_02_Bathroom 2": {
+  "room": "Bathroom 2",
+  "rect": [
+   -7.869,
+   -1.913,
+   -5.439,
+   -0.383
+  ],
+  "cam": [
+   -7.569,
+   -1.613,
+   1.5
+  ],
+  "wb": 3000.0,
+  "exposure_ev": 0.1,
+  "grade": {
+   "wb": 3000.0,
+   "ev": 0.0,
+   "test": "lowest warm step",
+   "neutral_source": "plaster walls / ceilings",
+   "neutral_px": 920,
+   "teal_fraction": 0.0,
+   "candidates": {
+    "3000": {
+     "rb": 50.0,
+     "luma": 114.6,
+     "teal_hue": null,
+     "teak_hue": 15.2,
+     "emerald_hue": null,
+     "sage_hue": null
+    },
+    "3250": {
+     "rb": 62.0,
+     "luma": 113.8,
+     "teal_hue": null,
+     "teak_hue": 17.5,
+     "emerald_hue": null,
+     "sage_hue": null
+    },
+    "3500": {
+     "rb": 72.0,
+     "luma": 113.1,
+     "teal_hue": null,
+     "teak_hue": 19.5,
+     "emerald_hue": null,
+     "sage_hue": null
+    },
+    "3800": {
+     "rb": 82.0,
+     "luma": 112.3,
+     "teal_hue": null,
+     "teak_hue": 20.2,
+     "emerald_hue": null,
+     "sage_hue": null
+    },
+    "4200": {
+     "rb": 93.0,
+     "luma": 111.6,
+     "teal_hue": null,
+     "teak_hue": 21.3,
+     "emerald_hue": null,
+     "sage_hue": null
+    },
+    "5000": {
+     "rb": 109.0,
+     "luma": 110.4,
+     "teal_hue": null,
+     "teak_hue": 22.5,
+     "emerald_hue": null,
+     "sage_hue": null
+    }
+   }
+  },
+  "probe_only": true
+ },
+ "probe_03_Bathroom 3": {
+  "room": "Bathroom 3",
+  "rect": [
+   4.591,
+   -0.493,
+   6.121,
+   2.755
+  ],
+  "cam": [
+   5.821,
+   2.455,
+   1.5
+  ],
+  "wb": 3000.0,
+  "exposure_ev": 0.1,
+  "grade": {
+   "wb": 3000.0,
+   "ev": 0.0,
+   "test": "lowest warm step",
+   "neutral_source": "plaster walls / ceilings",
+   "neutral_px": 1478,
+   "teal_fraction": 0.0,
+   "candidates": {
+    "3000": {
+     "rb": 46.0,
+     "luma": 71.3,
+     "teal_hue": null,
+     "teak_hue": 17.9,
+     "emerald_hue": null,
+     "sage_hue": null
+    },
+    "3250": {
+     "rb": 55.0,
+     "luma": 70.7,
+     "teal_hue": null,
+     "teak_hue": 20.0,
+     "emerald_hue": null,
+     "sage_hue": null
+    },
+    "3500": {
+     "rb": 63.0,
+     "luma": 70.2,
+     "teal_hue": null,
+     "teak_hue": 20.3,
+     "emerald_hue": null,
+     "sage_hue": null
+    },
+    "3800": {
+     "rb": 71.0,
+     "luma": 69.8,
+     "teal_hue": null,
+     "teak_hue": 21.8,
+     "emerald_hue": null,
+     "sage_hue": null
+    },
+    "4200": {
+     "rb": 79.0,
+     "luma": 69.3,
+     "teal_hue": null,
+     "teak_hue": 21.7,
+     "emerald_hue": null,
+     "sage_hue": null
+    },
+    "5000": {
+     "rb": 90.0,
+     "luma": 68.6,
+     "teal_hue": null,
+     "teak_hue": 23.4,
+     "emerald_hue": null,
+     "sage_hue": null
+    }
+   }
+  },
+  "probe_only": true
+ },
+ "probe_04_Bedroom 1": {
+  "room": "Bedroom 1",
+  "rect": [
+   -7.869,
+   -0.283,
+   -3.569,
+   3.067
+  ],
+  "cam": [
+   -7.569,
+   0.017,
+   1.5
+  ],
+  "wb": 3800.0,
+  "exposure_ev": 0.1,
+  "grade": {
+   "wb": 3800.0,
+   "ev": 0.0,
+   "test": "lowest warm step",
+   "neutral_source": "plaster walls / ceilings",
+   "neutral_px": 45,
+   "teal_fraction": 0.0,
+   "candidates": {
+    "3000": {
+     "rb": -17.0,
+     "luma": 199.2,
+     "teal_hue": null,
+     "teak_hue": 3.5,
+     "emerald_hue": null,
+     "sage_hue": null
+    },
+    "3250": {
+     "rb": -7.0,
+     "luma": 199.1,
+     "teal_hue": null,
+     "teak_hue": 13.0,
+     "emerald_hue": null,
+     "sage_hue": null
+    },
+    "3500": {
+     "rb": 1.0,
+     "luma": 199.1,
+     "teal_hue": null,
+     "teak_hue": 16.1,
+     "emerald_hue": null,
+     "sage_hue": null
+    },
+    "3800": {
+     "rb": 9.0,
+     "luma": 198.7,
+     "teal_hue": null,
+     "teak_hue": 19.7,
+     "emerald_hue": null,
+     "sage_hue": null
+    },
+    "4200": {
+     "rb": 19.0,
+     "luma": 198.0,
+     "teal_hue": null,
+     "teak_hue": 22.6,
+     "emerald_hue": null,
+     "sage_hue": null
+    },
+    "5000": {
+     "rb": 36.0,
+     "luma": 197.4,
+     "teal_hue": null,
+     "teak_hue": 25.5,
+     "emerald_hue": null,
+     "sage_hue": null
+    }
+   }
+  },
+  "probe_only": true
+ },
+ "probe_05_Bedroom 2": {
+  "room": "Bedroom 2",
+  "rect": [
+   -7.869,
+   -5.363,
+   -3.569,
+   -2.013
+  ],
+  "cam": [
+   -3.869,
+   -2.313,
+   1.5
+  ],
+  "wb": 3250.0,
+  "exposure_ev": 0.1,
+  "grade": {
+   "wb": 3250.0,
+   "ev": 0.0,
+   "test": "lowest warm step (stepped up for hero hues: teal / teak / emerald / sage)",
+   "neutral_source": "plaster walls / ceilings",
+   "neutral_px": 1210,
+   "teal_fraction": 0.0,
+   "candidates": {
+    "3000": {
+     "rb": 39.0,
+     "luma": 96.3,
+     "teal_hue": null,
+     "teak_hue": 13.9,
+     "emerald_hue": null,
+     "sage_hue": null
+    },
+    "3250": {
+     "rb": 52.0,
+     "luma": 95.6,
+     "teal_hue": null,
+     "teak_hue": 15.5,
+     "emerald_hue": null,
+     "sage_hue": null
+    },
+    "3500": {
+     "rb": 61.0,
+     "luma": 95.0,
+     "teal_hue": null,
+     "teak_hue": 16.5,
+     "emerald_hue": null,
+     "sage_hue": null
+    },
+    "3800": {
+     "rb": 70.0,
+     "luma": 94.4,
+     "teal_hue": null,
+     "teak_hue": 18.6,
+     "emerald_hue": null,
+     "sage_hue": null
+    },
+    "4200": {
+     "rb": 81.0,
+     "luma": 93.7,
+     "teal_hue": null,
+     "teak_hue": 18.8,
+     "emerald_hue": null,
+     "sage_hue": null
+    },
+    "5000": {
+     "rb": 96.0,
+     "luma": 92.8,
+     "teal_hue": null,
+     "teak_hue": 19.8,
+     "emerald_hue": null,
+     "sage_hue": null
+    }
+   }
+  },
+  "probe_only": true
+ },
+ "probe_06_Bedroom 3": {
+  "room": "Bedroom 3",
+  "rect": [
+   4.591,
+   -0.338,
+   9.551,
+   4.307
+  ],
+  "cam": [
+   9.251,
+   -0.038,
+   1.5
+  ],
+  "wb": 5000.0,
+  "exposure_ev": 0.6,
+  "grade": {
+   "wb": 5000.0,
+   "ev": 0.5,
+   "test": "lowest warm step (stepped up for hero hues: teal / teak / emerald / sage)",
+   "neutral_source": "plaster walls / ceilings",
+   "neutral_px": 476,
+   "teal_fraction": 0.0,
+   "candidates": {
+    "3000": {
+     "rb": -1.0,
+     "luma": 68.0,
+     "teal_hue": null,
+     "teak_hue": 0.0,
+     "emerald_hue": null,
+     "sage_hue": null
+    },
+    "3250": {
+     "rb": 10.0,
+     "luma": 67.7,
+     "teal_hue": null,
+     "teak_hue": 7.7,
+     "emerald_hue": null,
+     "sage_hue": null
+    },
+    "3500": {
+     "rb": 18.0,
+     "luma": 67.3,
+     "teal_hue": null,
+     "teak_hue": 10.0,
+     "emerald_hue": null,
+     "sage_hue": null
+    },
+    "3800": {
+     "rb": 27.0,
+     "luma": 66.9,
+     "teal_hue": null,
+     "teak_hue": 12.3,
+     "emerald_hue": null,
+     "sage_hue": null
+    },
+    "4200": {
+     "rb": 36.0,
+     "luma": 66.6,
+     "teal_hue": null,
+     "teak_hue": 13.6,
+     "emerald_hue": null,
+     "sage_hue": null
+    },
+    "5000": {
+     "rb": 50.0,
+     "luma": 66.1,
+     "teal_hue": null,
+     "teak_hue": 15.3,
+     "emerald_hue": null,
+     "sage_hue": null
+    }
+   }
+  },
+  "probe_only": true
+ },
+ "probe_07_Deck & Terrace Garden": {
+  "room": "Deck & Terrace Garden",
+  "rect": [
+   1.231,
+   -6.023,
+   9.551,
+   -0.513
+  ],
+  "cam": [
+   1.531,
+   -0.813,
+   1.48
+  ],
+  "wb": 3500.0,
+  "exposure_ev": 0.1,
+  "grade": {
+   "wb": 3500.0,
+   "ev": 0.0,
+   "test": "lowest warm step",
+   "neutral_source": "plaster walls / ceilings",
+   "neutral_px": 138,
+   "teal_fraction": 0.0,
+   "candidates": {
+    "3000": {
+     "rb": -18.0,
+     "luma": 80.6,
+     "teal_hue": null,
+     "teak_hue": 3.8,
+     "emerald_hue": null,
+     "sage_hue": null
+    },
+    "3250": {
+     "rb": -7.0,
+     "luma": 80.0,
+     "teal_hue": null,
+     "teak_hue": 11.2,
+     "emerald_hue": null,
+     "sage_hue": null
+    },
+    "3500": {
+     "rb": 4.0,
+     "luma": 79.8,
+     "teal_hue": null,
+     "teak_hue": 16.3,
+     "emerald_hue": null,
+     "sage_hue": null
+    },
+    "3800": {
+     "rb": 12.0,
+     "luma": 79.4,
+     "teal_hue": null,
+     "teak_hue": 17.9,
+     "emerald_hue": null,
+     "sage_hue": null
+    },
+    "4200": {
+     "rb": 24.0,
+     "luma": 79.1,
+     "teal_hue": null,
+     "teak_hue": 20.9,
+     "emerald_hue": null,
+     "sage_hue": null
+    },
+    "5000": {
+     "rb": 40.0,
+     "luma": 78.6,
+     "teal_hue": null,
+     "teak_hue": 24.3,
+     "emerald_hue": null,
+     "sage_hue": null
+    }
+   }
+  },
+  "probe_only": true
+ },
+ "probe_08_Dining": {
+  "room": "Dining",
+  "rect": [
+   -3.469,
+   -0.413,
+   1.031,
+   4.017
+  ],
+  "cam": [
+   -3.169,
+   3.717,
+   1.5
+  ],
+  "wb": 3500.0,
+  "exposure_ev": 0.1,
+  "grade": {
+   "wb": 3500.0,
+   "ev": 0.0,
+   "test": "lowest warm step (stepped up for hero hues: teal / teak / emerald / sage)",
+   "neutral_source": "plaster walls / ceilings",
+   "neutral_px": 507,
+   "teal_fraction": 0.005,
+   "candidates": {
+    "3000": {
+     "rb": 33.0,
+     "luma": 68.8,
+     "teal_hue": null,
+     "teak_hue": 7.7,
+     "emerald_hue": null,
+     "sage_hue": null
+    },
+    "3250": {
+     "rb": 43.0,
+     "luma": 68.3,
+     "teal_hue": null,
+     "teak_hue": 12.9,
+     "emerald_hue": null,
+     "sage_hue": null
+    },
+    "3500": {
+     "rb": 51.0,
+     "luma": 68.0,
+     "teal_hue": null,
+     "teak_hue": 15.0,
+     "emerald_hue": null,
+     "sage_hue": null
+    },
+    "3800": {
+     "rb": 59.0,
+     "luma": 67.5,
+     "teal_hue": null,
+     "teak_hue": 17.7,
+     "emerald_hue": null,
+     "sage_hue": null
+    },
+    "4200": {
+     "rb": 67.0,
+     "luma": 67.1,
+     "teal_hue": null,
+     "teak_hue": 19.0,
+     "emerald_hue": null,
+     "sage_hue": null
+    },
+    "5000": {
+     "rb": 81.0,
+     "luma": 67.2,
+     "teal_hue": null,
+     "teak_hue": 20.4,
+     "emerald_hue": null,
+     "sage_hue": null
+    }
+   }
+  },
+  "probe_only": true
+ },
+ "probe_09_Family Lounge": {
+  "room": "Family Lounge",
+  "rect": [
+   -3.469,
+   -5.363,
+   1.031,
+   -0.413
+  ],
+  "cam": [
+   -3.169,
+   -5.063,
+   1.5
+  ],
+  "wb": 3000.0,
+  "exposure_ev": 0.1,
+  "grade": {
+   "wb": 3000.0,
+   "ev": 0.0,
+   "test": "lowest warm step",
+   "neutral_source": "plaster walls / ceilings",
+   "neutral_px": 321,
+   "teal_fraction": 0.0,
+   "candidates": {
+    "3000": {
+     "rb": 26.0,
+     "luma": 76.0,
+     "teal_hue": null,
+     "teak_hue": 357.7,
+     "emerald_hue": 168.5,
+     "sage_hue": null
+    },
+    "3250": {
+     "rb": 36.0,
+     "luma": 75.6,
+     "teal_hue": null,
+     "teak_hue": 7.3,
+     "emerald_hue": 164.3,
+     "sage_hue": null
+    },
+    "3500": {
+     "rb": 43.0,
+     "luma": 75.2,
+     "teal_hue": null,
+     "teak_hue": 10.2,
+     "emerald_hue": 156.0,
+     "sage_hue": null
+    },
+    "3800": {
+     "rb": 51.0,
+     "luma": 74.8,
+     "teal_hue": null,
+     "teak_hue": 13.5,
+     "emerald_hue": 144.7,
+     "sage_hue": null
+    },
+    "4200": {
+     "rb": 58.0,
+     "luma": 74.5,
+     "teal_hue": null,
+     "teak_hue": 16.8,
+     "emerald_hue": 128.6,
+     "sage_hue": null
+    },
+    "5000": {
+     "rb": 68.0,
+     "luma": 74.1,
+     "teal_hue": null,
+     "teak_hue": 20.3,
+     "emerald_hue": 107.1,
+     "sage_hue": null
+    }
+   }
+  },
+  "probe_only": true
+ },
+ "probe_10_Foyer": {
+  "room": "Foyer",
+  "rect": [
+   1.036,
+   4.017,
+   3.381,
+   5.687
+  ],
+  "cam": [
+   1.336,
+   5.387,
+   1.5
+  ],
+  "wb": 3800.0,
+  "exposure_ev": 0.1,
+  "grade": {
+   "wb": 3800.0,
+   "ev": 0.0,
+   "test": "lowest warm step (stepped up for hero hues: teal / teak / emerald / sage)",
+   "neutral_source": "plaster walls / ceilings",
+   "neutral_px": 1399,
+   "teal_fraction": 0.005,
+   "candidates": {
+    "3000": {
+     "rb": -13.0,
+     "luma": 40.2,
+     "teal_hue": null,
+     "teak_hue": 3.2,
+     "emerald_hue": null,
+     "sage_hue": null
+    },
+    "3250": {
+     "rb": -3.0,
+     "luma": 40.1,
+     "teal_hue": null,
+     "teak_hue": 10.0,
+     "emerald_hue": null,
+     "sage_hue": null
+    },
+    "3500": {
+     "rb": 5.0,
+     "luma": 40.1,
+     "teal_hue": null,
+     "teak_hue": 13.9,
+     "emerald_hue": null,
+     "sage_hue": null
+    },
+    "3800": {
+     "rb": 9.0,
+     "luma": 40.0,
+     "teal_hue": null,
+     "teak_hue": 16.2,
+     "emerald_hue": null,
+     "sage_hue": null
+    },
+    "4200": {
+     "rb": 16.0,
+     "luma": 39.9,
+     "teal_hue": null,
+     "teak_hue": 18.0,
+     "emerald_hue": null,
+     "sage_hue": null
+    },
+    "5000": {
+     "rb": 25.0,
+     "luma": 39.8,
+     "teal_hue": null,
+     "teak_hue": 20.5,
+     "emerald_hue": null,
+     "sage_hue": null
+    }
+   }
+  },
+  "probe_only": true
+ },
+ "probe_11_Kitchen": {
+  "room": "Kitchen",
+  "rect": [
+   -3.469,
+   4.017,
+   0.781,
+   7.627
+  ],
+  "cam": [
+   0.481,
+   4.317,
+   1.5
+  ],
+  "wb": 3000.0,
+  "exposure_ev": 0.1,
+  "grade": {
+   "wb": 3000.0,
+   "ev": 0.0,
+   "test": "sage kitchen fixed 3000 K (lit sage h65.7: ok)",
+   "neutral_source": "plaster walls / ceilings",
+   "neutral_px": 249,
+   "teal_fraction": 0.0,
+   "candidates": {
+    "3000": {
+     "rb": 30.0,
+     "luma": 97.0,
+     "teal_hue": null,
+     "teak_hue": 15.7,
+     "emerald_hue": null,
+     "sage_hue": 65.7
+    },
+    "3250": {
+     "rb": 43.0,
+     "luma": 96.3,
+     "teal_hue": null,
+     "teak_hue": 18.1,
+     "emerald_hue": null,
+     "sage_hue": 52.9
+    },
+    "3500": {
+     "rb": 52.0,
+     "luma": 95.8,
+     "teal_hue": null,
+     "teak_hue": 18.3,
+     "emerald_hue": null,
+     "sage_hue": 46.7
+    },
+    "3800": {
+     "rb": 62.0,
+     "luma": 95.2,
+     "teal_hue": null,
+     "teak_hue": 19.7,
+     "emerald_hue": null,
+     "sage_hue": 46.1
+    },
+    "4200": {
+     "rb": 73.0,
+     "luma": 94.5,
+     "teal_hue": null,
+     "teak_hue": 20.6,
+     "emerald_hue": null,
+     "sage_hue": 44.3
+    },
+    "5000": {
+     "rb": 88.0,
+     "luma": 93.7,
+     "teal_hue": null,
+     "teak_hue": 21.3,
+     "emerald_hue": null,
+     "sage_hue": 42.8
+    }
+   }
+  },
+  "probe_only": true
+ },
+ "probe_12_Living": {
+  "room": "Living",
+  "rect": [
+   1.031,
+   -0.493,
+   4.491,
+   4.017
+  ],
+  "cam": [
+   4.191,
+   -0.193,
+   1.5
+  ],
+  "wb": 3000.0,
+  "exposure_ev": 0.1,
+  "grade": {
+   "wb": 3000.0,
+   "ev": 0.0,
+   "test": "lowest warm step",
+   "neutral_source": "plaster walls / ceilings",
+   "neutral_px": 639,
+   "teal_fraction": 0.036,
+   "candidates": {
+    "3000": {
+     "rb": 24.0,
+     "luma": 77.8,
+     "teal_hue": 179.2,
+     "teak_hue": 15.7,
+     "emerald_hue": null,
+     "sage_hue": null
+    },
+    "3250": {
+     "rb": 34.0,
+     "luma": 77.3,
+     "teal_hue": 174.2,
+     "teak_hue": 17.7,
+     "emerald_hue": null,
+     "sage_hue": null
+    },
+    "3500": {
+     "rb": 42.0,
+     "luma": 77.0,
+     "teal_hue": 168.9,
+     "teak_hue": 20.0,
+     "emerald_hue": null,
+     "sage_hue": null
+    },
+    "3800": {
+     "rb": 50.0,
+     "luma": 76.6,
+     "teal_hue": 161.1,
+     "teak_hue": 20.9,
+     "emerald_hue": null,
+     "sage_hue": null
+    },
+    "4200": {
+     "rb": 58.0,
+     "luma": 76.3,
+     "teal_hue": 151.2,
+     "teak_hue": 21.5,
+     "emerald_hue": null,
+     "sage_hue": null
+    },
+    "5000": {
+     "rb": 71.0,
+     "luma": 75.7,
+     "teal_hue": 126.7,
+     "teak_hue": 24.1,
+     "emerald_hue": null,
+     "sage_hue": null
+    }
+   }
+  },
+  "probe_only": true
+ },
+ "probe_13_Maid's Bathroom": {
+  "room": "Maid's Bathroom",
+  "rect": [
+   -5.019,
+   7.497,
+   -3.769,
+   9.107
+  ],
+  "cam": [
+   -4.069,
+   7.797,
+   1.5
+  ],
+  "wb": 3000.0,
+  "exposure_ev": 0.1,
+  "grade": {
+   "wb": 3000.0,
+   "ev": 0.0,
+   "test": "lowest warm step",
+   "neutral_source": "plaster walls / ceilings",
+   "neutral_px": 1569,
+   "teal_fraction": 0.0,
+   "candidates": {
+    "3000": {
+     "rb": 36.0,
+     "luma": 153.6,
+     "teal_hue": null,
+     "teak_hue": 14.1,
+     "emerald_hue": null,
+     "sage_hue": null
+    },
+    "3250": {
+     "rb": 50.0,
+     "luma": 152.6,
+     "teal_hue": null,
+     "teak_hue": 17.2,
+     "emerald_hue": null,
+     "sage_hue": null
+    },
+    "3500": {
+     "rb": 61.0,
+     "luma": 151.7,
+     "teal_hue": null,
+     "teak_hue": 19.1,
+     "emerald_hue": null,
+     "sage_hue": null
+    },
+    "3800": {
+     "rb": 73.0,
+     "luma": 150.9,
+     "teal_hue": null,
+     "teak_hue": 20.0,
+     "emerald_hue": null,
+     "sage_hue": null
+    },
+    "4200": {
+     "rb": 84.0,
+     "luma": 149.9,
+     "teal_hue": null,
+     "teak_hue": 21.1,
+     "emerald_hue": null,
+     "sage_hue": null
+    },
+    "5000": {
+     "rb": 103.0,
+     "luma": 148.4,
+     "teal_hue": null,
+     "teak_hue": 23.7,
+     "emerald_hue": null,
+     "sage_hue": null
+    }
+   }
+  },
+  "probe_only": true
+ },
+ "probe_14_Maid's Room": {
+  "room": "Maid's Room",
+  "rect": [
+   -7.869,
+   7.497,
+   -5.119,
+   9.107
+  ],
+  "cam": [
+   -7.569,
+   8.807,
+   1.5
+  ],
+  "wb": 3000.0,
+  "exposure_ev": 0.1,
+  "grade": {
+   "wb": 3000.0,
+   "ev": 0.0,
+   "test": "lowest warm step",
+   "neutral_source": "plaster walls / ceilings",
+   "neutral_px": 1506,
+   "teal_fraction": 0.172,
+   "candidates": {
+    "3000": {
+     "rb": 33.0,
+     "luma": 164.8,
+     "teal_hue": 171.8,
+     "teak_hue": 18.3,
+     "emerald_hue": null,
+     "sage_hue": null
+    },
+    "3250": {
+     "rb": 46.0,
+     "luma": 163.9,
+     "teal_hue": 165.7,
+     "teak_hue": 20.0,
+     "emerald_hue": null,
+     "sage_hue": null
+    },
+    "3500": {
+     "rb": 57.0,
+     "luma": 163.0,
+     "teal_hue": 158.7,
+     "teak_hue": 21.8,
+     "emerald_hue": null,
+     "sage_hue": null
+    },
+    "3800": {
+     "rb": 68.0,
+     "luma": 162.2,
+     "teal_hue": 150.8,
+     "teak_hue": 23.5,
+     "emerald_hue": null,
+     "sage_hue": null
+    },
+    "4200": {
+     "rb": 80.0,
+     "luma": 161.2,
+     "teal_hue": 138.1,
+     "teak_hue": 24.7,
+     "emerald_hue": null,
+     "sage_hue": null
+    },
+    "5000": {
+     "rb": 99.0,
+     "luma": 159.6,
+     "teal_hue": 112.4,
+     "teak_hue": 26.1,
+     "emerald_hue": null,
+     "sage_hue": null
+    }
+   }
+  },
+  "probe_only": true
+ },
+ "probe_15_Master Bathroom": {
+  "room": "Master Bathroom",
+  "rect": [
+   -7.869,
+   -7.813,
+   -5.019,
+   -5.463
+  ],
+  "cam": [
+   -7.569,
+   -5.763,
+   1.5
+  ],
+  "wb": 3250.0,
+  "exposure_ev": 0.1,
+  "grade": {
+   "wb": 3250.0,
+   "ev": 0.0,
+   "test": "lowest warm step",
+   "neutral_source": "plaster walls / ceilings",
+   "neutral_px": 1766,
+   "teal_fraction": 0.0,
+   "candidates": {
+    "3000": {
+     "rb": 1.0,
+     "luma": 86.3,
+     "teal_hue": null,
+     "teak_hue": 30.0,
+     "emerald_hue": null,
+     "sage_hue": null
+    },
+    "3250": {
+     "rb": 14.0,
+     "luma": 86.2,
+     "teal_hue": null,
+     "teak_hue": 33.3,
+     "emerald_hue": null,
+     "sage_hue": null
+    },
+    "3500": {
+     "rb": 25.0,
+     "luma": 86.0,
+     "teal_hue": null,
+     "teak_hue": 31.4,
+     "emerald_hue": null,
+     "sage_hue": null
+    },
+    "3800": {
+     "rb": 36.0,
+     "luma": 85.8,
+     "teal_hue": null,
+     "teak_hue": 31.2,
+     "emerald_hue": null,
+     "sage_hue": null
+    },
+    "4200": {
+     "rb": 48.0,
+     "luma": 85.5,
+     "teal_hue": null,
+     "teak_hue": 29.5,
+     "emerald_hue": null,
+     "sage_hue": null
+    },
+    "5000": {
+     "rb": 65.0,
+     "luma": 85.3,
+     "teal_hue": null,
+     "teak_hue": 30.0,
+     "emerald_hue": null,
+     "sage_hue": null
+    }
+   }
+  },
+  "probe_only": true
+ },
+ "probe_16_Master Bedroom": {
+  "room": "Master Bedroom",
+  "rect": [
+   -4.819,
+   -9.113,
+   1.031,
+   -5.463
+  ],
+  "cam": [
+   0.731,
+   -5.763,
+   1.5
+  ],
+  "wb": 3250.0,
+  "exposure_ev": 0.1,
+  "grade": {
+   "wb": 3250.0,
+   "ev": 0.0,
+   "test": "lowest warm step (stepped up for hero hues: teal / teak / emerald / sage)",
+   "neutral_source": "plaster walls / ceilings",
+   "neutral_px": 339,
+   "teal_fraction": 0.0,
+   "candidates": {
+    "3000": {
+     "rb": 26.0,
+     "luma": 77.2,
+     "teal_hue": null,
+     "teak_hue": 0.0,
+     "emerald_hue": null,
+     "sage_hue": null
+    },
+    "3250": {
+     "rb": 38.0,
+     "luma": 76.7,
+     "teal_hue": null,
+     "teak_hue": 18.9,
+     "emerald_hue": null,
+     "sage_hue": null
+    },
+    "3500": {
+     "rb": 45.0,
+     "luma": 76.2,
+     "teal_hue": null,
+     "teak_hue": 26.9,
+     "emerald_hue": null,
+     "sage_hue": null
+    },
+    "3800": {
+     "rb": 55.0,
+     "luma": 75.7,
+     "teal_hue": null,
+     "teak_hue": 26.3,
+     "emerald_hue": null,
+     "sage_hue": null
+    },
+    "4200": {
+     "rb": 64.0,
+     "luma": 75.3,
+     "teal_hue": null,
+     "teak_hue": 29.4,
+     "emerald_hue": null,
+     "sage_hue": null
+    },
+    "5000": {
+     "rb": 78.0,
+     "luma": 74.7,
+     "teal_hue": null,
+     "teak_hue": 30.4,
+     "emerald_hue": null,
+     "sage_hue": null
+    }
+   }
+  },
+  "probe_only": true
+ },
+ "probe_17_Passage & Linen": {
+  "room": "Passage & Linen",
+  "rect": [
+   -5.339,
+   -1.913,
+   -3.469,
+   -0.383
+  ],
+  "cam": [
+   -3.769,
+   -0.683,
+   1.5
+  ],
+  "wb": 3250.0,
+  "exposure_ev": 0.1,
+  "grade": {
+   "wb": 3250.0,
+   "ev": 0.0,
+   "test": "lowest warm step (stepped up for hero hues: teal / teak / emerald / sage)",
+   "neutral_source": "plaster walls / ceilings",
+   "neutral_px": 705,
+   "teal_fraction": 0.0,
+   "candidates": {
+    "3000": {
+     "rb": 36.0,
+     "luma": 92.1,
+     "teal_hue": null,
+     "teak_hue": 13.6,
+     "emerald_hue": null,
+     "sage_hue": null
+    },
+    "3250": {
+     "rb": 47.0,
+     "luma": 91.3,
+     "teal_hue": null,
+     "teak_hue": 15.3,
+     "emerald_hue": null,
+     "sage_hue": null
+    },
+    "3500": {
+     "rb": 57.0,
+     "luma": 90.8,
+     "teal_hue": null,
+     "teak_hue": 16.4,
+     "emerald_hue": null,
+     "sage_hue": null
+    },
+    "3800": {
+     "rb": 66.0,
+     "luma": 90.1,
+     "teal_hue": null,
+     "teak_hue": 18.0,
+     "emerald_hue": null,
+     "sage_hue": null
+    },
+    "4200": {
+     "rb": 76.0,
+     "luma": 89.4,
+     "teal_hue": null,
+     "teak_hue": 19.1,
+     "emerald_hue": null,
+     "sage_hue": null
+    },
+    "5000": {
+     "rb": 89.0,
+     "luma": 88.7,
+     "teal_hue": null,
+     "teak_hue": 19.5,
+     "emerald_hue": null,
+     "sage_hue": null
+    }
+   }
+  },
+  "probe_only": true
+ },
+ "probe_18_Powder Room": {
+  "room": "Powder Room",
+  "rect": [
+   -5.339,
+   3.167,
+   -3.569,
+   4.697
+  ],
+  "cam": [
+   -5.039,
+   3.467,
+   1.5
+  ],
+  "wb": 3000.0,
+  "exposure_ev": 0.1,
+  "grade": {
+   "wb": 3000.0,
+   "ev": 0.0,
+   "test": "lowest warm step",
+   "neutral_source": "plaster walls / ceilings",
+   "neutral_px": 1157,
+   "teal_fraction": 0.0,
+   "candidates": {
+    "3000": {
+     "rb": 41.0,
+     "luma": 93.9,
+     "teal_hue": null,
+     "teak_hue": 14.3,
+     "emerald_hue": null,
+     "sage_hue": null
+    },
+    "3250": {
+     "rb": 52.0,
+     "luma": 93.3,
+     "teal_hue": null,
+     "teak_hue": 15.3,
+     "emerald_hue": null,
+     "sage_hue": null
+    },
+    "3500": {
+     "rb": 62.0,
+     "luma": 92.8,
+     "teal_hue": null,
+     "teak_hue": 15.3,
+     "emerald_hue": null,
+     "sage_hue": null
+    },
+    "3800": {
+     "rb": 72.0,
+     "luma": 92.2,
+     "teal_hue": null,
+     "teak_hue": 17.5,
+     "emerald_hue": null,
+     "sage_hue": null
+    },
+    "4200": {
+     "rb": 83.0,
+     "luma": 91.6,
+     "teal_hue": null,
+     "teak_hue": 17.3,
+     "emerald_hue": null,
+     "sage_hue": null
+    },
+    "5000": {
+     "rb": 98.0,
+     "luma": 90.8,
+     "teal_hue": null,
+     "teak_hue": 16.9,
+     "emerald_hue": null,
+     "sage_hue": null
+    }
+   }
+  },
+  "probe_only": true
+ },
+ "probe_19_Utility / Drying": {
+  "room": "Utility / Drying",
+  "rect": [
+   -7.869,
+   4.797,
+   -6.389,
+   7.397
+  ],
+  "cam": [
+   -6.689,
+   7.097,
+   1.5
+  ],
+  "wb": 3000.0,
+  "exposure_ev": 0.1,
+  "grade": {
+   "wb": 3000.0,
+   "ev": 0.0,
+   "test": "lowest warm step",
+   "neutral_source": "plaster walls / ceilings",
+   "neutral_px": 718,
+   "teal_fraction": 0.0,
+   "candidates": {
+    "3000": {
+     "rb": 26.0,
+     "luma": 183.0,
+     "teal_hue": null,
+     "teak_hue": 21.8,
+     "emerald_hue": null,
+     "sage_hue": null
+    },
+    "3250": {
+     "rb": 37.0,
+     "luma": 182.1,
+     "teal_hue": null,
+     "teak_hue": 24.5,
+     "emerald_hue": null,
+     "sage_hue": null
+    },
+    "3500": {
+     "rb": 45.0,
+     "luma": 181.4,
+     "teal_hue": null,
+     "teak_hue": 26.3,
+     "emerald_hue": null,
+     "sage_hue": null
+    },
+    "3800": {
+     "rb": 55.0,
+     "luma": 180.6,
+     "teal_hue": null,
+     "teak_hue": 28.1,
+     "emerald_hue": null,
+     "sage_hue": null
+    },
+    "4200": {
+     "rb": 68.0,
+     "luma": 179.7,
+     "teal_hue": null,
+     "teak_hue": 30.0,
+     "emerald_hue": null,
+     "sage_hue": null
+    },
+    "5000": {
+     "rb": 87.0,
+     "luma": 178.2,
+     "teal_hue": null,
+     "teak_hue": 31.3,
+     "emerald_hue": null,
+     "sage_hue": null
+    }
+   }
+  },
+  "probe_only": true
+ },
+ "probe_20_West Balcony": {
+  "room": "West Balcony",
+  "rect": [
+   -9.519,
+   -7.813,
+   -8.069,
+   9.107
+  ],
+  "cam": [
+   -9.219,
+   8.807,
+   1.48
+  ],
+  "wb": 3800.0,
+  "exposure_ev": 0.1,
+  "grade": {
+   "wb": 3800.0,
+   "ev": 0.0,
+   "test": "lowest warm step",
+   "neutral_source": "plaster walls / ceilings",
+   "neutral_px": 1782,
+   "teal_fraction": 0.0,
+   "candidates": {
+    "3000": {
+     "rb": -22.0,
+     "luma": 159.5,
+     "teal_hue": null,
+     "teak_hue": null,
+     "emerald_hue": null,
+     "sage_hue": null
+    },
+    "3250": {
+     "rb": -11.0,
+     "luma": 159.3,
+     "teal_hue": null,
+     "teak_hue": null,
+     "emerald_hue": null,
+     "sage_hue": null
+    },
+    "3500": {
+     "rb": 1.0,
+     "luma": 159.0,
+     "teal_hue": null,
+     "teak_hue": null,
+     "emerald_hue": null,
+     "sage_hue": null
+    },
+    "3800": {
+     "rb": 10.0,
+     "luma": 158.6,
+     "teal_hue": null,
+     "teak_hue": null,
+     "emerald_hue": null,
+     "sage_hue": null
+    },
+    "4200": {
+     "rb": 22.0,
+     "luma": 158.1,
+     "teal_hue": null,
+     "teak_hue": null,
+     "emerald_hue": null,
+     "sage_hue": null
+    },
+    "5000": {
+     "rb": 39.0,
+     "luma": 157.3,
+     "teal_hue": null,
+     "teak_hue": null,
+     "emerald_hue": null,
+     "sage_hue": null
+    }
+   }
+  },
+  "probe_only": true
+ },
+ "probe_21_Wet Kitchen": {
+  "room": "Wet Kitchen",
+  "rect": [
+   -6.289,
+   4.797,
+   -3.769,
+   7.397
+  ],
+  "cam": [
+   -5.989,
+   5.097,
+   1.5
+  ],
+  "wb": 3000.0,
+  "exposure_ev": 0.1,
+  "grade": {
+   "wb": 3000.0,
+   "ev": 0.0,
+   "test": "sage kitchen fixed 3000 K (lit sage h54.2: OUT of 55-85)",
+   "neutral_source": "plaster walls / ceilings",
+   "neutral_px": 799,
+   "teal_fraction": 0.0,
+   "candidates": {
+    "3000": {
+     "rb": 29.0,
+     "luma": 147.3,
+     "teal_hue": null,
+     "teak_hue": 24.6,
+     "emerald_hue": null,
+     "sage_hue": 54.2
+    },
+    "3250": {
+     "rb": 42.0,
+     "luma": 146.5,
+     "teal_hue": null,
+     "teak_hue": 25.9,
+     "emerald_hue": null,
+     "sage_hue": 47.7
+    },
+    "3500": {
+     "rb": 53.0,
+     "luma": 145.8,
+     "teal_hue": null,
+     "teak_hue": 26.3,
+     "emerald_hue": null,
+     "sage_hue": 44.7
+    },
+    "3800": {
+     "rb": 64.0,
+     "luma": 145.0,
+     "teal_hue": null,
+     "teak_hue": 27.2,
+     "emerald_hue": null,
+     "sage_hue": 42.5
+    },
+    "4200": {
+     "rb": 76.0,
+     "luma": 144.2,
+     "teal_hue": null,
+     "teak_hue": 28.7,
+     "emerald_hue": null,
+     "sage_hue": 42.1
+    },
+    "5000": {
+     "rb": 95.0,
+     "luma": 143.0,
+     "teal_hue": null,
+     "teak_hue": 27.8,
+     "emerald_hue": null,
+     "sage_hue": 40.6
+    }
+   }
+  },
+  "probe_only": true
+ }
+}
