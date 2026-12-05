@@ -98,19 +98,19 @@
     2.903,
     0.338
    ],
-   "tris": 224255,
-   "bytes": 7227104,
+   "tris": 160394,
+   "bytes": 5775128,
    "kinds": {
-    "ceiling": 19652,
+    "ceiling": 9029,
     "floor": 110,
-    "furn": 192313,
-    "glass": 1742,
+    "furn": 139675,
+    "glass": 1142,
     "sheer": 3374,
     "wall": 7064
    },
    "atlases": {
     "arch": 768,
-    "furn": 2048,
+    "furn": 1792,
     "metal": 512
    }
   },
