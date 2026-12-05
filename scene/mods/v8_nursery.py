@@ -1705,7 +1705,7 @@ def make_rug(c, w=2.64, d=2.0):
         mr = nt.nodes.new('ShaderNodeMapRange'); mr.inputs['From Min'].default_value = 0.55; mr.inputs['From Max'].default_value = 0.70
         nt.links.new(bw.outputs[0], mr.inputs['Value'])
         hs = nt.nodes.new('ShaderNodeHueSaturation'); hs.inputs['Saturation'].default_value = 0.8; nt.links.new(src, hs.inputs['Color'])
-        mx = nt.nodes.new('ShaderNodeMix'); mx.data_type = 'RGBA'; mx.inputs['B'].default_value = (*srgb('#e9e1cf'), 1)
+        mx = nt.nodes.new('ShaderNodeMix'); mx.data_type = 'RGBA'; mx.inputs['B'].default_value = (*srgb('#eedcc0'), 1)
         nt.links.new(hs.outputs['Color'], mx.inputs['A']); nt.links.new(mr.outputs['Result'], mx.inputs['Factor']); nt.links.new(mx.outputs['Result'], p_.inputs['Base Color'])
     except Exception as e: LOG.setdefault('errors', []).append(f'rug mask: {e!r}')
     bm = bmesh.new(); bmesh.ops.create_cube(bm, size=1.0); bmesh.ops.scale(bm, vec=(w, d, 0.008), verts=bm.verts)
