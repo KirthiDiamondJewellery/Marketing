@@ -581,6 +581,27 @@
    "why": "r7: balustrade clamps / handrail -> antique brass"
   },
   {
+   "object": "Family Lounge \u2013 Armchair #133_cushion",
+   "root": "Family Lounge \u2013 Armchair #133",
+   "old": "soft_velvet_b51f5c",
+   "new": "v8_cane velvet rust 9c3d22",
+   "why": "r7: armchair #133 rani pink -> rust velvet #9C3D22"
+  },
+  {
+   "object": "v8_family Armchair back panel",
+   "root": "Family Lounge \u2013 Armchair #133",
+   "old": "soft_velvet_b51f5c",
+   "new": "v8_cane velvet rust 9c3d22",
+   "why": "r7: armchair #133 rani pink -> rust velvet #9C3D22"
+  },
+  {
+   "object": "v8_family Armchair seat panel",
+   "root": "Family Lounge \u2013 Armchair #133",
+   "old": "soft_velvet_b51f5c",
+   "new": "v8_cane velvet rust 9c3d22",
+   "why": "r7: armchair #133 rani pink -> rust velvet #9C3D22"
+  },
+  {
    "object": "Bedroom 1 \u2013 Ceiling pendant canopy",
    "root": "Bedroom 1 \u2013 Ceiling pendant",
    "old": "Lamp black metal",
@@ -667,6 +688,7 @@
   "master balcony: 4 metal slots -> antique brass, pad matte cotton r0.85",
   "balcony drum table island moved from (-8.48,1.51) to (-8.99,1.43)",
   "balcony drum table island moved from (-8.48,-4.05) to (-8.99,-3.41)",
+  "armchair #133: 3 velvet slots -> rust #9C3D22",
   "37 lamp point lights set to 2700 K blackbody",
   "pendants: 3 new khadi shades, canopies + stems antique brass",
   "headboard pocket scan: 4746 hits, band z 1.182-1.351, ax 1 sgn 1 face -9.085, depth range -9.083..-9.052"

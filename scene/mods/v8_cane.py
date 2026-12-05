@@ -1564,6 +1564,18 @@ def do_balcony_table():
     if moved: bm.to_mesh(me); me.update(); o['v8_cane_table_moved'] = 1
     bm.free()
 
+def do_armchair_133():
+    """r7 review: family armchair #133 upholstery reads rani pink -> rust velvet #9C3D22 (object-level slot)."""
+    r = next((q for q in bpy.data.objects if q.parent is None and '#133' in q.name and 'rmchair' in q.name), None)
+    if r is None: return
+    rust = m_velvet('rust', '#9C3D22'); n = 0
+    for o in fam(r):
+        for sl in getattr(o, 'material_slots', []):
+            if sl.material and (sl.material.name.startswith('soft_velvet') or 'velvet' in sl.material.name.lower()) and not sl.material.name.startswith(PFX):
+                old = sl.material.name; sl.link = 'OBJECT'; sl.material = rust; n += 1
+                LOG['material_swaps'].append(dict(object=o.name, root=r.name, old=old, new=rust.name, why='r7: armchair #133 rani pink -> rust velvet #9C3D22'))
+    LOG['notes'].append(f'armchair #133: {n} velvet slots -> rust #9C3D22')
+
 def do_lamps():
     """review r2 HIGH: every ceiling-pendant, table / bedside-lamp and sconce POINT light runs on a 2700 K blackbody (STYLE.md: lamps 2700 K).
     Lights that already run on 2700 K are left alone; spots / washers (other packages' architectural lighting) are not touched."""
@@ -1785,7 +1797,7 @@ def apply(log=print):
     for fn in (do_dining, do_living, do_console): step(fn, M)
     step(do_balcony); extra = step(do_swaps, M) or extra; step(do_nudges)
     if extra: step(do_solidify, extra); step(do_nudges)        # again: the padded cushion is thicker than the lattice it replaces
-    step(do_master_balcony, M); step(do_balcony_table); step(do_powder_towels); step(do_lamps); step(do_pendants, M); step(do_headboard_fill); step(do_dining_console)
+    step(do_master_balcony, M); step(do_balcony_table); step(do_armchair_133); step(do_powder_towels); step(do_lamps); step(do_pendants, M); step(do_headboard_fill); step(do_dining_console)
     bpy.context.view_layer.update()
     bpy.context.scene['v8_cane_applied'] = True
     log(f'v8_cane: removed {len(LOG["removed"])}, created {len(LOG["created"])}, swaps {len(LOG["material_swaps"])}, kept cane {len(LOG["kept_cane"])}')
