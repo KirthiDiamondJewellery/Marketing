@@ -219,7 +219,7 @@ def _limewash(name, base, scale=1.0, base2=None, relief=1.0, cloud=0.16, stroke=
             if isinstance(v, (int, float)): mn.inputs[i].default_value = v
             else: L.new(v, mn.inputs[i])
         return mn.outputs['Value']
-    clouds = noise(1.8 * scale, 4.0, 0.55, dist=0.35)
+    clouds = noise(1.25 * scale, 4.0, 0.55, dist=0.35)                   # 0.6-1.0 m isotropic cloud (world space, uniform scale)
     huen = noise(1.1 * scale, 2.0, 0.5, loc=(7.3, 1.1, 3.7))
     chalk = noise(1.4 * scale, 3.0, 0.6, loc=(2.2, 9.1, 4.4))
     a1 = arcs(3.2 * scale, (0.3, 0.7, 0.2), (0, 0, 0)); a2 = arcs(2.6 * scale, (5.1, 2.3, 1.7), (90, 30, 0))
@@ -1081,6 +1081,17 @@ def _table_lamps():
         bmesh.ops.translate(bm, vec=(cx, cy, hi.z - 0.035), verts=res['verts'])
         d = _new_obj(PFX + f'lamp diffuser {o.name.split("#")[-1]}', bm, [bpy.data.materials.get('v8_diningwall linen shade') or _mat('v8_diningwall linen shade', '#efe4cf', 0.85)])
         k.append(d.name)
+        try:                                                                  # r9: opaque liner, rim -> 60 % of the shade height: no sideways leak
+            lm = bpy.data.materials.get('v8_diningwall shade liner') or _mat('v8_diningwall shade liner', '#e8dcc6', 0.9)
+            bl = bmesh.new(); bl.from_mesh(sh.data); bl.transform(M)
+            zc = lo.z + 0.60 * (hi.z - lo.z)
+            bmesh.ops.delete(bl, geom=[v for v in bl.verts if v.co.z > zc + 1e-4], context='VERTS')
+            for v in bl.verts:
+                dx, dy = v.co.x - cx, v.co.y - cy; v.co.x = cx + dx * 0.975; v.co.y = cy + dy * 0.975
+            bmesh.ops.reverse_faces(bl, faces=bl.faces)
+            ln = _new_obj(PFX + f'lamp liner {o.name.split("#")[-1]}', bl, [lm]); k.append(ln.name)
+        except Exception as e:
+            REPORT['notes'].append(f'lamp liner skipped: {e}')
         for l in bpy.data.objects:
             if l.type == 'LIGHT' and abs(l.location.x - cx) < 0.08 and abs(l.location.y - cy) < 0.08 and lo.z - 0.2 < l.location.z < hi.z:
                 l.data.energy *= 0.18                                        # x0.27 of the r6 power: no mint pool on the teal
@@ -1092,9 +1103,18 @@ def _table_lamps():
     m = bpy.data.materials.get('v8_diningwall linen shade')
     if m:
         b = m.node_tree.nodes['Principled BSDF']
-        try: b.inputs['Transmission Weight'].default_value = 0.07; b.inputs['Subsurface Weight'].default_value = 0.07
+        try: b.inputs['Transmission Weight'].default_value = 0.0; b.inputs['Subsurface Weight'].default_value = 0.0
         except Exception: pass
     if k: REPORT['modified'].append('sideboard lamps: ' + ', '.join(k))
+
+
+def _powder_leaf(m_teak):
+    """the powder-room door leaf onto the wall's ONE old teak (object-linked slot override; the leaf belongs to v6_doors / v8_wallfix)"""
+    lf = _ob('Door Powder Room – Dining leaf')
+    if not lf: return
+    for sl in lf.material_slots:
+        if sl.material and sl.material.name == 'Door teak': sl.link = 'OBJECT'; sl.material = m_teak
+    REPORT['modified'].append(f'MATERIAL OVERRIDE (object-linked, keep): {lf.name} Door teak -> {m_teak.name}')
 
 
 def _pendant_linen():
@@ -1308,7 +1328,7 @@ def _apply(log=print, door_ajar=True):
     # client, Dec 4: "I like colour and clash of colours" -> a confident deep peacock-teal limewash wall, the niche lined in burnt-orange
     # lime: teal / burnt orange / brass clash on purpose with the mismatched coloured chair seats (v8_cane)
     # ONE material on every teal face of the run: DESIGN teal #0f6f74 at true colour, saturation -10 % -> #196f74; cloud +-8 %
-    m_clay = _limewash('Peacock teal limewash', '#186b78', 1.0, '#196c79', cloud=0.08, stroke=0.04)   # true peacock h188, no pre-compensation (STYLE); renders h169-172 under the 3500 K grade
+    m_clay = _limewash('Peacock teal limewash', '#186b78', 1.0, '#196c79', cloud=0.03, stroke=0.02)   # true peacock h188, no pre-compensation (STYLE); renders h169-172 under the 3500 K grade
     m_teak = _mandir_local_teak(_mat('Door teak', '#6b4428', 0.55))      # ONE old teak on this wall (the shared 'Door teak' scan stays untouched)
     m_brass = _antique_brass()
     try: prof, cuts = _top_profile(y0, yn)
@@ -1351,6 +1371,7 @@ def _apply(log=print, door_ajar=True):
     step('table lamps', _table_lamps)
     step('pendant shades', _pendant_shades)
     step('dining fill', _dining_fill)
+    step('powder leaf teak', _powder_leaf, m_teak)
     step('powder bulbs', _powder_bulbs)
     bpy.context.view_layer.update()
     sc['v8_diningwall_applied'] = 1
