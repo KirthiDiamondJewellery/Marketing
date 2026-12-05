@@ -27,7 +27,9 @@ def px(path, boxes):
     im = np.asarray(Image.open(path).convert('RGB')).astype(float)
     return np.concatenate([im[y0:y1, x0:x1].reshape(-1, 3) for x0, y0, x1, y1 in boxes]) if boxes else None
 out = {}; MASKS = {}
+import os
 for c in PLASTER:
+    if not os.path.exists('%s/wb3800/%s.jpg' % (D, c)): continue
     rows = []
     for w in STEPS:
         f = '%s/wb%d/%s.jpg' % (D, w, c)

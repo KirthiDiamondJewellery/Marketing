@@ -52,6 +52,12 @@
   "v8_linen bay fill 0-1",
   "v8_linen bay fill 1-0",
   "v8_linen bay fill 1-1",
+  "v8_linen bay fill 2-0",
+  "v8_linen bay fill 2-1",
+  "v8_linen bay fill 3-0",
+  "v8_linen bay fill 3-1",
+  "v8_linen bay fill 4-0",
+  "v8_linen bay fill 4-1",
   "v8_linen books",
   "v8_linen carcass",
   "v8_linen cupboard puck M shelf",
@@ -129,9 +135,9 @@
    "v8_linen carcass": 89,
    "v8_linen folded linens": 13,
    "v8_linen terry towels": 4,
-   "v8_linen books": 8,
+   "v8_linen books": 7,
    "Floor Passage & Linen": 2
   },
-  "placed_items": 116
+  "placed_items": 115
  }
 }

@@ -768,7 +768,7 @@ def _apply(seed=30):
     # bays sit at V0.15-0.25 instead of crushing to navy (invisible to camera / glossy)
     bay_fills = []
     for bi, (b0, b1) in enumerate(lib):
-        for ri, (za, zb_) in enumerate(rows[:2]):     # behind the books, 45 mm off the back, light-linked to the carcass only (no book hot spots)
+        for ri, (za, zb_) in enumerate(rows):     # every row, equal power; behind the books, 45 mm off the back, light-linked to the carcass only (no book hot spots)
             bay_fills.append(_light(PFX + 'bay fill %d-%d' % (ri, bi), 'AREA', (XB + BACK + 0.048, (b0 + b1) / 2, (za + zb_) / 2), BAY_FILL_W,
                    size=(zb_ - za) * 0.8, size_y=b1 - b0 - 0.04, rot=(0, math.radians(90), 0), parent=root))
     # cornice meeting the ceiling (profile in x/z, extruded along y)
@@ -846,22 +846,23 @@ def _apply(seed=30):
     indigo = mat_cotton('waffle indigo', '#2d3f6b')
     saffron = mat_plain('saffron cotton towel', '#d08a1e', 0.9, bump=0.18, bump_scale=900)   # true saffron h36 S0.75, weave bump
     oat = mat_cotton('waffle oatmeal', '#d8ccb4')
-    bagru = mat_image('bagru hand-block print', bagru_tile(), scale=1.0 / 0.045); bagru_edge = mat_image('bagru border', bagru_border(), scale=1.0 / 0.040)
+    bagru = mat_image('bagru hand-block print', bagru_tile(), scale=1.0 / 0.075); bagru_edge = mat_image('bagru border', bagru_border(), scale=1.0 / 0.040)
     saffron_rib = mat_plain('ribbon saffron cotton', '#d6a31c', 0.6, bump=0.15, bump_scale=1800)
     rust = mat_cotton('cotton rust', '#a4502e')
     sand = mat_cotton('cotton sand', '#d2bc93')
     ribbon = mat_plain('ribbon ochre', '#b07a2a', 0.55, bump=0.1, bump_scale=2000)
     jute = mat_rope('seagrass rope coil', '#b89a6a')
     Ln = Acc(); Tw = Acc()          # Tw: terry towels, kept out of the linen face fill
-    def stack(sy0, sy1, zbase, mats, xc=XB + 0.30, tie=False, tmin=0.015, tmax=0.035, depth=0.33, tie_mat=None, fan=0.0, edge=None, soft=False, acc=None):
+    def stack(sy0, sy1, zbase, mats, xc=XB + 0.30, tie=False, tmin=0.015, tmax=0.035, depth=0.33, tie_mat=None, fan=0.0, edge=None, soft=False, acc=None, top_fwd=0.0):
         """folded cloth stack: tight 3-5 mm fold radius facing out, 1-2 mm sag, per-layer offsets 3-8 mm and 1-2 deg rotation;
         fan > 0 pushes each higher layer that much further forward; tie='band' adds one loose cotton band over the top and down front/back"""
         A_ = acc or Ln
         z = zbase + (0.0022 if tie else 0.0005); w = sy1 - sy0 - 0.010; fronts, backs = [], []
         for k, m in enumerate(mats):
             t = rnd.uniform(tmin, tmax); dy = rnd.uniform(-0.008, 0.008); dx = rnd.choice([-1, 1]) * rnd.uniform(0.004, 0.010) + fan * k
-            if tie or tmax < 0.01: dy = rnd.uniform(-0.004, 0.004); dx = rnd.choice([-1, 1]) * rnd.uniform(0.002, 0.004)   # thin cloths: 2-4 mm offsets
+            if tie or tmax < 0.01: dy = rnd.choice([-1, 1]) * rnd.uniform(0.003, 0.004); dx = rnd.choice([-1, 1]) * rnd.uniform(0.003, 0.004); rz = math.radians(rnd.choice([-1, 1]) * rnd.uniform(1.0, 2.0))   # thin cloths: 3-4 mm offsets, 1-2 deg yaw
             if (fan or tie) and k == len(mats) - 1: dx += 0.012            # top item fanned 12 mm forward so the border shows
+            if top_fwd and k == len(mats) - 1: dx += top_fwd
             wk = w * rnd.uniform(0.92, 1.0); dk = depth * rnd.uniform(0.93, 1.0); rz = math.radians(rnd.choice([-1, 1]) * rnd.uniform(1.2, 2.8))
             cx, cy = xc + dx, (sy0 + sy1) / 2 + dy
             sag = 0.0015 if (tie and k == len(mats) - 1) else rnd.uniform(0.002, 0.004)
@@ -873,7 +874,9 @@ def _apply(seed=30):
             else:
                 A_.fold(m, wk, dk, t, M=_T(cx, cy, z) @ _Rz(rz), sag=sag, m_edge=edge)
                 A_.fold(m, wk - 0.006, 0.05, t * 0.42, M=_T(cx - dk / 2 + 0.024, cy, z + t * 0.29) @ _Rz(rz), sag=0.0)   # open double edge at the back
-            PLACED.append(('linen', cx - dk * 0.3, cy, z)); z += t + 0.0006
+            if soft and top_fwd and k == len(mats) - 1:     # soft 9 mm drape of the top napkin over the front edge
+                A_.rounded(m, wk - 0.004, 0.006, 0.009 + t, rad=0.0028, M=_T(cx + (dk - 0.012) / 2 + 0.006 + 0.002, cy, z - 0.009) @ _Rz(rz), cuts=4)
+            PLACED.append(('linen', cx - dk * 0.3, cy, z)); z += t + (0.001 if tmax < 0.01 else 0.0006)   # 1 mm shadow gap between thin napkins
             fronts.append(cx + dk / 2 + abs(math.sin(rz)) * wk / 2); backs.append(cx - dk / 2 - abs(math.sin(rz)) * wk / 2)
         if tie:   # one saffron cotton band as a closed loop, tight to the stack (top, front, bottom, back), slightly askew
             cy = (sy0 + sy1) / 2 + 0.02; zt_ = z - 0.0006; xf, xb_ = max(fronts[:-1]) + 0.0004, min(backs) - 0.0004; tb = 0.0015
@@ -914,8 +917,8 @@ def _apply(seed=30):
                  M=_T(bcx, yc, z0b + wt + rr * 1.06 + 0.0005) @ _Ry(math.pi / 2) @ _Rz(rnd.uniform(0, 3)), seg=36, ribs=14, rib_amp=0.06)   # fluffy rolled towel
         PLACED.append(('rolled towel', bcx, yc, z0b + wt + 0.0005))
     stack(b0 + 0.012, b0 + 0.012 + sw - 0.012, BOT[1], [terry_sand, terry_white, terry_sand, terry_white, terry_sand], tmin=0.034, tmax=0.042, fan=0.003, acc=Tw)
-    stack(b1 - 0.014 - 0.20, b1 - 0.014, 0.520, [bagru] * 6, tie=False, tmin=0.0045, tmax=0.0055, depth=0.22, xc=XB + 0.40, tie_mat=saffron_rib, soft=True,
-          fan=1e-6, edge=bagru_edge)   # fan>0: top napkin 12 mm forward
+    stack(b1 - 0.014 - 0.20, b1 - 0.014, 0.520, [bagru] * 6, tie=False, tmin=0.0045, tmax=0.0055, depth=0.22, xc=XB + 0.40, tie_mat=saffron_rib, soft=True, top_fwd=0.014,
+          fan=0.0, edge=bagru_edge)   # top napkin 14 mm forward + front drape (top_fwd)
     zt_w = stack(b0 + 0.012, b0 + 0.012 + sw, 0.520, [oat, indigo, oat], tmin=0.032, tmax=0.040, soft=True)
     stack(b0 + 0.012, b0 + 0.012 + sw, zt_w - 0.0004, [saffron] * 3, tmin=0.0055, tmax=0.0065, soft=True)   # saffron towel folded in thirds   # waffle cotton in linen tones
     Ln.build(PFX + 'folded linens', smooth_angle=50, parent=root)
@@ -933,13 +936,13 @@ def _apply(seed=30):
     except Exception as e: rep['warnings'].append('linen face fill: %s' % e)
 
     # ---- books
-    cloth_cols = ['#8a3a22', '#94401f', '#a1482a', '#c98f26', '#d6a31c', '#cf9a22', '#0e2560', '#10296a', '#0c2258', '#e8dcc4', '#a8865a', '#96703f']   # rust / saffron / deep indigo + cream + kraft only
+    cloth_cols = ['#8c2e14', '#8a3018', '#7e2c14', '#c98f26', '#d6a31c', '#cf9a22', '#0e2560', '#10296a', '#0c2258', '#e8dcc4', '#b89a6a']   # deep rust (S>=0.8) / saffron / indigo / cream / sand
     cloths = [mat_plain('book cloth ' + c.lstrip('#'), c, 0.65 if c in ('#0e2560', '#10296a', '#0c2258') else 0.8, bump=0.35, bump_scale=1400, detail=2) for c in cloth_cols]
     leathers = [mat_plain('book leather ' + c.lstrip('#'), c, 0.48, bump=0.28, bump_scale=160, detail=6) for c in ('#5a2a1e', '#7b4a2a', '#3a2418', '#6a3420')]
     def fade(c):     # sun-faded toward old paper tan (never pink)
         r_, g_, b_ = [int(c[i:i + 2], 16) for i in (1, 3, 5)]
         return '#%02x%02x%02x' % tuple(int(min(255, v * 0.6 + t * 0.4)) for v, t in zip((r_, g_, b_), (0xc4, 0xa8, 0x7c)))
-    faded = [mat_plain('book faded ' + fade(c).lstrip('#'), fade(c), 0.85, bump=0.18, bump_scale=1400, detail=2) for c in ('#c98f26', '#a8865a', '#96703f', '#d6a31c')]   # faded saffron / kraft only (faded rust reads salmon)
+    faded = [mat_plain('book faded ' + fade(c).lstrip('#'), fade(c), 0.85, bump=0.18, bump_scale=1400, detail=2) for c in ('#c98f26', '#d6a31c')]   # faded saffron only (faded rust / kraft read pink)
     pages = mat_plain('book pages', '#e2d6bd', 0.9, bump=0.35, bump_scale=2200)
     pagesv = [pages, mat_plain('book pages ivory', '#d8ccb0', 0.9, bump=0.35, bump_scale=2200), mat_plain('book pages aged', '#c9b996', 0.9, bump=0.4, bump_scale=2200),
               mat_plain('book pages grey', '#cfc9bb', 0.9, bump=0.35, bump_scale=2200)]
@@ -952,7 +955,7 @@ def _apply(seed=30):
         if r < 0.36: return rnd.choice(faded)
         return rnd.choice(cloths)
     clusters = [[mat_plain('book cloth ' + c.lstrip('#'), c, 0.8, bump=0.35, bump_scale=1400, detail=2) for c in fam]
-                for fam in (('#d6a31c', '#c4901a', '#e2b846'), ('#a1482a', '#8a3a22', '#94401f'), ('#0e2560', '#10296a', '#0c2258'))]
+                for fam in (('#d6a31c', '#c4901a', '#e2b846'), ('#8c2e14', '#8a3018', '#7e2c14'), ('#0e2560', '#10296a', '#0c2258'))]
     Bk = Acc(); LBL = {'prev': None}
     def worn(m0):
         mw = bpy.data.materials.get(m0.name + ' worn')
