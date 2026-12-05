@@ -14,10 +14,10 @@ os.makedirs(out, exist_ok=True); bpy.ops.wm.open_mainfile(filepath=os.path.abspa
 EYE = 1.5
 EV_STEP = {4200: 0.25, 5000: 0.5}   # STYLE: +EV only on the 4200/5000 steps, only when the view is dim
 V = {   # name: (camera xyz, look-at xy, lens mm, shift_y, mood). Level cameras (straight verticals), framing by lens shift.
-    '01_hero':    ((1.90, 1.65, 1.85), (6.509, -0.288), 28, 0.0, 'evening'),  # r5: closer and left: 69 px of brick to the nearest frame, plate gap 38 px   # frontal from the dining edge: shade on plain brick, >=25 px under the wall plate
-    '02_day':     ((1.90, 1.65, 1.85), (6.509, -0.288), 28, 0.0, 'day'),
-    '03_detail':  ((0.60, 0.75, 1.62), (5.60, 0.75), 45, 0.15, 'evening'),   # frontal: plain brick behind, >=25 px under the wall plate, no art overlap
-    '04_context': ((0.90, 3.00, EYE), (4.550, -0.417), 35, 0.05, 'evening'),   # r5: the whole shade against brick (curtain 44 px right), dome cut by the top edge (0.77x shade, 285 px clear)
+    '01_hero':    ((1.90, 1.65, 1.85), (6.509, -0.288), 28, 0.03, 'evening'),  # r6: +0.03 shift (~1.5 deg) brings the ceiling rose in; 68 px of brick to the nearest frame
+    '02_day':     ((1.90, 1.65, 1.85), (6.509, -0.288), 28, 0.03, 'day'),
+    '03_detail':  ((1.40, 1.50, 1.75), (6.217, 0.159), 45, 0.12, 'evening'),   # r6: 0.8 m NW + pan: 72 px of brick to the mandala frame, plate gap 67 px
+    '04_context': ((0.90, 3.00, 1.60), (4.557, -0.41), 45, 0.10, 'evening'),   # r6: dome fully out, cushions not sliced, curtain 82 px right of the shade
 }
 c = sc.cycles; sc.render.engine = 'CYCLES'; c.device = 'CPU'; c.samples = spp; c.use_adaptive_sampling = True; c.adaptive_threshold = 0.015
 c.use_denoising = True
@@ -122,7 +122,7 @@ for name, (loc, txy, lens, shift, mood) in V.items():
     for o in sun: o.data.energy = sun_e[o.name] * (0.0 if ev else 1.0)          # dusk: sun below the horizon
     if bg: bg.inputs['Strength'].default_value = bg_s * (0.04 if ev else 1.0)
     sc.view_settings.exposure = exp0
-    if lantern_glow is not None: lantern_glow.data.energy = glow_e * (1.0 if ev else 0.4)   # review r3: lantern at 40 % by day
+    if lantern_glow is not None: lantern_glow.data.energy = glow_e * (1.0 if ev else 0.12)   # review r5: lantern at 12 % by day
     cam.data.lens = lens; cam.data.shift_y = shift
     cam.location = loc; tgt = Vector((txy[0], txy[1], loc[2]))
     cam.rotation_euler = (tgt - Vector(loc)).to_track_quat('-Z', 'Y').to_euler()
