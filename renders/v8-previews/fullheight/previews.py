@@ -27,13 +27,13 @@ SHOTS = [
  ('bed2_cornice_corner',   (-6.40, -3.40, 1.55), (-4.36, -5.33), 40, 2.78, 0.0, 20,  [(-4.33, -4.60, 2.60)], {}),
  ('bed2_base',             (-5.25, -2.25, 0.60), (-4.30, -3.25), 28, 0.42, 0.2, 15,  [(-4.33, -3.40, 0.50), (-4.33, -3.75, 0.40)], {}),
  ('bed2_south_end',        (-5.75, -3.75, 1.10), (-4.55, -5.10), 24, 0.95, 0.0, 12,  [(-4.33, -5.00, 0.50)], {}),
- ('bed3_wardrobe',         ( 9.00,  1.55, 1.50), ( 8.47,  3.71), 26, 1.76, 0.0, 60,  [( 8.20,  3.71, 1.50), ( 7.70,  3.71, 1.40)], dict(res=(1024, 1280), soften={'Lamp 31': 0.5}, teak_min=20)),
- ('bed3_cornice_corner',   ( 7.40,  2.00, 1.55), ( 9.55,  3.69), 40, 2.78, 0.25, 25, [( 9.10,  3.71, 2.55)], dict(soften={'Lamp 31': 0.5})),
- ('bed3_base',             ( 7.00,  2.60, 1.40), ( 8.60,  3.69), 24, 0.85, 0.45, 25, [( 8.20,  3.71, 0.60), ( 8.70, 3.71, 0.60)], dict(soften={'Lamp 31': 0.5})),
+ ('bed3_wardrobe',         ( 9.00,  1.55, 1.50), ( 8.47,  3.71), 26, 1.76, 0.0, 0,   [( 8.20,  3.71, 1.50), ( 7.70,  3.71, 1.40)], dict(res=(1024, 1280), soften={'Lamp 31': 0.5}, card=(39, 2.0, 0.6), teak_min=20)),
+ ('bed3_cornice_corner',   ( 7.40,  2.00, 1.55), ( 9.55,  3.69), 40, 2.78, 0.25, 0,  [( 9.10,  3.71, 2.55)], dict(soften={'Lamp 31': 0.5}, card=(39, 2.0, 0.6), teak_min=20)),
+ ('bed3_base',             ( 7.00,  2.60, 1.40), ( 8.60,  3.69), 24, 0.85, 0.45, 0,  [( 8.20,  3.71, 0.60), ( 8.70, 3.71, 0.60)], dict(soften={'Lamp 31': 0.5}, card=(39, 2.0, 0.6), teak_min=20)),
  ('maid_almirah',          (-6.60,  7.58, 1.50), (-5.50,  8.58), 24, 1.85, -0.3, 0,  [(-5.50,  8.56, 1.40)], {}),
  ('maid_base',             (-5.85,  7.60, 1.00), (-5.50,  8.58), 18, 0.45, 0.0, 0,   [(-5.50,  8.56, 0.50)], {}),
  ('maid_top',              (-5.85,  7.60, 1.55), (-5.50,  8.58), 18, 2.55, 0.0, 0,   [(-5.50,  8.56, 2.50)], {}),
- ('utility_straight',      (-6.89,  7.05, 1.50), (-6.89,  5.21), 24, 1.50, -1.5, 15,  [(-6.70,  5.21, 1.60), (-7.05, 5.21, 2.50)],
+ ('utility_straight',      (-6.89,  7.05, 1.50), (-6.89,  5.21), 24, 1.70, -1.5, 15,  [(-6.70,  5.21, 1.60), (-7.05, 5.21, 2.50)],
                                                                                      dict(res=(800, 1280), low=((-6.89, 6.25, 1.0), (-6.89, 5.21, 0.25), 40))),
  ('utility_tall_cupboard', (-7.62,  5.62, 1.55), (-6.85,  5.21), 24, 2.20, -1.2, 0,  [(-6.95,  5.22, 2.45), (-7.05, 5.22, 1.90)], {}),
  ('utility_base',          (-6.95,  6.25, 0.70), (-6.85,  5.21), 24, 0.45, -1.8, 0,  [(-6.80,  5.22, 0.60), (-6.60, 5.22, 0.30)], dict(low=((-6.85, 5.90, 0.40), (-6.85, 5.21, 0.15), 25))),
@@ -100,7 +100,8 @@ for shot in SHOTS:
     sc.view_settings.exposure = ev + float(os.environ.get('EV_' + name, '0'))
     lamp = bpy.data.objects.get('v8fh preview room lamp')
     if lamp: bpy.data.objects.remove(lamp, do_unlink=True)
-    if name.startswith('utility'):                                   # the room's 2700 K ceiling lamp on
+    real = any(o.type == 'LIGHT' and o.name.startswith('v8_lighting') and (o.matrix_world.translation - V((-7.12, 6.06, 2.8))).length < 0.4 for o in bpy.data.objects)
+    if name.startswith('utility') and not real:                      # the room's 2700 K ceiling lamp on (unless v8_lighting's fitting is in)
         ld = bpy.data.lights.new('v8fh preview room lamp', 'AREA'); ld.size = 0.35; ld.energy = 80; ld.color = K2700
         lamp = bpy.data.objects.new('v8fh preview room lamp', ld); sc.collection.objects.link(lamp); lamp.location = (-7.12, 6.06, 2.78)
     for ln, r0 in saved.items():                                     # undo the previous camera's lamp softening
@@ -122,6 +123,11 @@ for shot in SHOTS:
         ld = bpy.data.lights.new(name + ' fill', 'AREA'); ld.size = 1.2; ld.energy = fw; ld.color = K2700
         fill = bpy.data.objects.new(name + ' fill', ld); sc.collection.objects.link(fill)
         fill.location = cam - d * 0.3 + V((0, 0, 0.6)); fill.rotation_euler = (V((aim[0], aim[1], zc)) - fill.location).to_track_quat('-Z', 'Y').to_euler()
+    if ex.get('card'):                                       # r10: one shared 2700 K card for a room's views: W, size, shift to camera right
+        cw, csz, csh = ex['card']; rt = V((d.y, -d.x, 0))
+        ld = bpy.data.lights.new(name + ' card', 'AREA'); ld.size = csz; ld.energy = cw; ld.color = K2700
+        fill = bpy.data.objects.new(name + ' card', ld); sc.collection.objects.link(fill)
+        fill.location = cam - d * 0.3 + rt * csh + V((0, 0, 0.6)); fill.rotation_euler = (V((aim[0], aim[1], zc)) - fill.location).to_track_quat('-Z', 'Y').to_euler()
     if ex.get('low'):                                        # 0.5 m 2700 K bounce aimed at the base of the unit
         lowspec = ex['low']
         ld = bpy.data.lights.new(name + ' low', 'AREA'); ld.size = 0.5; ld.energy = lowspec[2]; ld.color = K2700
