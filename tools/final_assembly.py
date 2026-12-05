@@ -59,7 +59,7 @@ def video(partial):
         out = os.path.join(W, 'partial_12fps.mp4')
         subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-f', 'concat', '-safe', '0', '-i', lst, '-c', 'copy', out], check=True)
         print('[video] partial (stream copy, rehearsal only):', out); return
-    for fps, env in (('12', {}), ('24', {'INTERP': '1'})):
+    for fps, env in (('12', {}),):          # 12 fps native (orchestrator 03:43: minterpolate smears pans)
         out = os.path.join(W, f'Walkthrough-v8_{fps}fps.mp4')
         subprocess.run([sys.executable, os.path.join(REPO, 'tools', 'walk_v8.py'), 'concat', d, out], env={**os.environ, **env}, check=True)
         print('[video] wrote', out)

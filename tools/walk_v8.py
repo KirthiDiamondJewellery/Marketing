@@ -148,7 +148,7 @@ def main():
         out = a[2] if len(a) > 2 else os.path.join(REPO, 'renders', 'v8', 'Walkthrough-v8.mp4'); os.makedirs(os.path.dirname(out), exist_ok=True)
         vf = ['-vf', 'minterpolate=fps=24:mi_mode=mci:mc_mode=aobmc:me_mode=bidir:vsbmc=1,format=yuv420p'] if os.environ.get('INTERP') == '1' else []
         subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-f', 'concat', '-safe', '0', '-i', lst] + vf +
-                       ['-c:v', 'libx264', '-preset', 'slow', '-crf', '16', '-pix_fmt', 'yuv420p', '-movflags', '+faststart', out], check=True)
+                       ['-c:v', 'libx264', '-preset', 'slow', '-crf', '18', '-pix_fmt', 'yuv420p', '-movflags', '+faststart', out], check=True)
         print('wrote', out, f'{sum(m["frames"] for m in metas)} frames from {len(segs)} segments')
     elif mode == 'frames':
         os.makedirs(os.environ['OUT'], exist_ok=True)
