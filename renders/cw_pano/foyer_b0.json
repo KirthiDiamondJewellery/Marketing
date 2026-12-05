@@ -1,0 +1,34 @@
+{
+ "id": "foyer",
+ "room": "Foyer",
+ "blender_xyz": [
+  2.3,
+  4.75,
+  1.5
+ ],
+ "wb": 3800.0,
+ "ev": 0.0,
+ "res": 4096,
+ "spp": 64,
+ "seconds": 1054.9,
+ "blend_sha256": "346e8743300576fb010559c0b3d5a0802947c2a1958ef6c01741e7310b7ac51a",
+ "worker": "v16",
+ "band": 0,
+ "manifest_pos": [
+  2.3,
+  1.5,
+  -4.75
+ ],
+ "border": {
+  "use_border": true,
+  "use_crop_to_border": false,
+  "min_x": 0.0,
+  "max_x": 1.0,
+  "min_y": 0.73,
+  "max_y": 1.0
+ },
+ "filled_rows": [
+  0,
+  552
+ ]
+}
