@@ -567,6 +567,77 @@ def step_brass_unify(log):
         f"skipped {len(rep['skipped'])}: {[d['material'] for d in rep['skipped']]}")
     return rep
 
+def step_copper_to_brass(log, dry=False):
+    """orchestrator (00:55): copper is allowed ONLY in the main kitchen (v7_main_kitchen bells, kettle, thali). Every other user of a
+    metallic (>= 0.5) material whose base hue is 8-30 deg (copper / bronze) is re-linked to the shared 'Antique brass' datablock.
+    A material whose users are ALL main-kitchen objects (owner v7_main_kitchen, or centre inside 'Floor Kitchen') is kept; a mixed one keeps
+    its kitchen slots and loses the rest. Runs before brass_unify, which then gives the brass its one true look."""
+    import colorsys, mathutils
+    bpy = _bpy(); rep = dict(relinked=[], kept=[], target=None)
+    owner = {}
+    try: owner = json.load(open(os.path.join(os.path.expanduser('~/w/out/integration'), 'build_log.json'))).get('owner', {})
+    except Exception: pass
+    fk = bpy.data.objects.get('Floor Kitchen')
+    if fk is not None:
+        cs = [fk.matrix_world @ mathutils.Vector(c) for c in fk.bound_box]; kx = (min(c.x for c in cs), max(c.x for c in cs)); ky = (min(c.y for c in cs), max(c.y for c in cs))
+    def in_kitchen(o):
+        if owner.get(o.name) == 'v7_main_kitchen' or o.name.startswith('Kitchen v7'): return True
+        r = o
+        while r.parent is not None: r = r.parent
+        if owner.get(r.name) == 'v7_main_kitchen': return True
+        if fk is None: return False
+        c = o.matrix_world.translation; return kx[0] <= c.x <= kx[1] and ky[0] <= c.y <= ky[1]
+    def copperish(m):
+        if not m.use_nodes or m.node_tree is None: return None
+        if any(x.type == 'EMISSION' for x in m.node_tree.nodes): return None
+        b = next((x for x in m.node_tree.nodes if x.type == 'BSDF_PRINCIPLED'), None)
+        if b is None or b.inputs['Metallic'].is_linked or b.inputs['Metallic'].default_value < 0.5: return None
+        col = b.inputs['Base Color']
+        if col.is_linked:
+            src = col.links[0].from_node
+            if src.type == 'RGB': rgb = src.outputs[0].default_value[:3]
+            elif src.type == 'VALTORGB': els = src.color_ramp.elements; rgb = [sum(e.color[k] for e in els) / len(els) for k in range(3)]
+            elif src.type == 'MIX' or src.type == 'MIX_RGB':
+                ins = [i for i in src.inputs if i.type == 'RGBA' and not i.is_linked]
+                if not ins: return None
+                rgb = ins[0].default_value[:3]
+            else: return None
+        else: rgb = col.default_value[:3]
+        srgb = [(1.055 * max(c, 0) ** (1 / 2.4) - 0.055) if c > 0.0031308 else 12.92 * c for c in rgb]
+        h, sat, v = colorsys.rgb_to_hsv(*srgb)
+        return h * 360 if 8 <= h * 360 <= 30 and sat > 0.15 else None
+    users = {}
+    for o in bpy.data.objects:
+        for i, sl in enumerate(o.material_slots):
+            if sl.material is not None: users.setdefault(sl.material.name, []).append((o, i))
+    tgt = bpy.data.materials.get('Antique brass') or bpy.data.materials.get('v8_decor Antique brass') \
+        or next((m for m in bpy.data.materials if 'antique brass' in m.name.lower() and m.users), None)
+    if tgt is None:
+        tgt = bpy.data.materials.new('Antique brass'); tgt.use_nodes = True
+        b = next(x for x in tgt.node_tree.nodes if x.type == 'BSDF_PRINCIPLED'); b.inputs['Base Color'].default_value = (*_hex2lin(BRASS_UNIFY['base']), 1); b.inputs['Metallic'].default_value = 1.0
+    rep['target'] = tgt.name
+    for m in list(bpy.data.materials):
+        if m is tgt or not m.users or 'brass' in m.name.lower(): continue
+        hue = copperish(m)
+        if hue is None: continue
+        us = users.get(m.name, [])
+        out = [(o, i) for o, i in us if not in_kitchen(o)]
+        if not out:
+            rep['kept'].append(dict(material=m.name, hue=round(hue, 1), users=len(us))); continue
+        if not dry:
+            for o, i in out:
+                sl = o.material_slots[i]
+                if sl.link == 'OBJECT': sl.material = tgt
+                else: sl.link = 'OBJECT'; sl.material = tgt
+        rep['relinked'].append(dict(material=m.name, hue=round(hue, 1), relinked=len(out), kept_kitchen=len(us) - len(out),
+                                    objects=sorted({o.name for o, _ in out})[:12]))
+    for d in rep['relinked']: log(f"[global] copper->brass: {d['material']} (h{d['hue']}) {d['relinked']} slot(s) -> {tgt.name}, kitchen kept {d['kept_kitchen']}: {d['objects'][:6]}")
+    log(f"[global] copper->brass: {len(rep['relinked'])} materials re-linked, {len(rep['kept'])} kept (main kitchen only): {[d['material'] for d in rep['kept']]}{' (DRY RUN)' if dry else ''}")
+    fan = [o for o in bpy.data.objects if o.name.startswith('Master Bedroom') and 'fan' in o.name.lower() and any(w in o.name.lower() for w in ('canopy', 'downrod', 'motor'))]
+    rep['master_fan'] = {o.name: [s.material.name if s.material else None for s in o.material_slots] for o in fan}
+    log(f"[global] copper->brass: master fan parts {rep['master_fan']}")
+    return rep
+
 def step_pendant_diffuser_guard(log):
     """orchestrator (23:58): helper P's 'v8_diningwall pendant diffuser NN' discs floated ~0.3 m under the cone pendants. Guard: each diffuser
     more than 20 mm off is snapped (z only) to its cone's mouth + 6 mm (inside the cone). The cone is the nearest object in plan whose name
@@ -661,7 +732,7 @@ def step_decor_max2(log, dry=False):
     log(f"[global] decor max-2: {len(groups)} decor assets, {len(rep['groups'])} over the limit, {len(rep['hidden'])} objects hidden{' (DRY RUN)' if dry else ''}")
     return rep
 
-GLOBAL = {'door_teak_retune': step_door_teak_retune, 'finish_family_retune': step_finish_family_retune, 'lights_2700': step_lights_2700, 'door_leaf_heights': step_door_leaf_heights, 'final_heads_sweep': step_final_heads_sweep, 'brass_unify': step_brass_unify, 'pendant_diffuser_guard': step_pendant_diffuser_guard, 'decor_max2': step_decor_max2,
+GLOBAL = {'door_teak_retune': step_door_teak_retune, 'finish_family_retune': step_finish_family_retune, 'lights_2700': step_lights_2700, 'door_leaf_heights': step_door_leaf_heights, 'final_heads_sweep': step_final_heads_sweep, 'brass_unify': step_brass_unify, 'pendant_diffuser_guard': step_pendant_diffuser_guard, 'decor_max2': step_decor_max2, 'copper_to_brass': step_copper_to_brass, 'copper_to_brass_dry': lambda log: step_copper_to_brass(log, dry=True),
           'decor_max2_dry': lambda log: step_decor_max2(log, dry=True)}
 
 
