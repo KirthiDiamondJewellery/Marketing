@@ -33,6 +33,7 @@ for m in meta.values():          # rooms the worker says it baked
 for g in glbs:
     rid = os.path.basename(g)[5:-4]
     if want is not None and rid not in want: continue
+    if os.environ.get('ONLY_ROOMS') and rid not in os.environ['ONLY_ROOMS'].split(','): continue   # worker branches may carry older deliveries
     # only take GLBs this commit changed vs the site we have (workers' branches carry the whole site)
     data = git('show', f'{ref}:{g}', b=True); cur = os.path.join(SITE, os.path.basename(g))
     if os.path.exists(cur) and open(cur, 'rb').read() == data: continue
