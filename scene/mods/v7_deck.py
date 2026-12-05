@@ -103,7 +103,7 @@ LAYOUT = [  # name, bbox centre x, y, rotation (deg, None = keep)  -- the whole 
     ('Armchair #156', 3.40, -4.25, -10.0),
     ('Rug #153', 2.58, -3.50, None),
     ('Pouf #159', 1.80, -3.43, None),                    # with the seating group: between the jhoola and the west armchair
-    ('Lantern #162', 2.38, -3.77, None),                 # onto the jhoola side table (lifted in relayout, 2200 K candle light)
+    ('Lantern #162', 6.17, -3.25, None),                 # onto the bar return near its south end (lifted in relayout, 2200 K candle light)
     ('Lantern #165', 6.80, -0.78, None),
     ('Tree #170 planter', 7.20, -4.74, None),            # the two big tree pots stand south of the bar's sight line east to the river bend
     ('Tree #169 planter', 8.85, -4.40, None),
@@ -125,18 +125,19 @@ def relayout():
         if o: moved.append(name)
     lan = bpy.data.objects.get(PFX + 'Lantern #162'); tab = bpy.data.objects.get(PFX + 'Round table #157')
     if lan and tab:
-        bpy.context.view_layer.update(); lan.location.z += _bbox(tab)[1].z + 0.01 - _bbox(lan)[0].z; bpy.context.view_layer.update()
+        bpy.context.view_layer.update(); lan.location.z += TOP_P[1] + 0.0005 - _bbox(lan)[0].z; bpy.context.view_layer.update()
         lo, hi = _bbox(lan); c = (lo + hi) / 2
         li = VB._light(PFX + 'Lantern #162 candle', 'POINT', (c.x, c.y, lo.z + (hi.z - lo.z) * 0.35), 2.5, size=0.015)
+        li.data.temperature = 2100.0
         li.data.color = (1, 1, 1); li.data.use_temperature = True; li.data.temperature = 2200.0
         mw = li.matrix_world.copy(); li.parent = lan; li.matrix_world = mw
-    tp = bpy.data.objects.get(PFX + 'Tree #169 planter')                 # max 2 urns: this one becomes an indigo-glazed pot
-    if tp:
-        glaze = mat('V7 deck glaze indigo', '#2f3e6b', 0.22)
-        for q in C.family(tp):
+    tl = bpy.data.objects.get(PFX + 'Tulsi planter #171')               # the painted red pedestal becomes a plain terracotta urn (3 hero colours only)
+    if tl:
+        terra = mat('V7 deck terracotta', '#a8583a', 0.8)
+        for q in C.family(tl):
             if q.type == 'MESH':
                 for sl in q.material_slots:
-                    if sl.material and any(k in sl.material.name.lower() for k in ('terracotta', 'clay', 'pot', 'urn')): sl.material = glaze
+                    if sl.material and not any(k in sl.material.name.lower() for k in ('leaf', 'leaves', 'stem', 'soil', 'plant', 'tulsi_l', 'green', 'pebble')): sl.material = terra
     LOG('v7 deck: re-laid', len(moved), 'pieces')
     return moved
 
@@ -264,7 +265,7 @@ def m_fabric(name, hexc, sheen=0.35):
     L(_bump(nt, _noise(nt, vec, 900.0, 1.0), 0.12, 0.0004), p.inputs['Normal']); return m
 
 HERO = {'teal': '#1d6b68', 'saffron': '#e2962a', 'pink': '#c7346f'}     # deck hero colours, each used 3+ times
-def m_hero(k): return m_fabric('V7 deck cotton ' + k, HERO[k])
+def m_hero(k): return m_fabric('V7 deck cotton ' + k, HERO[k], sheen=0.08)          # low sheen: true colour, not washed out
 
 def m_bottle(name, tint, dens=1.0):
     m = bpy.data.materials.get(name)
@@ -487,6 +488,7 @@ def build_bar():
             A(VB._light(PFX + f'Bar sconce {k} scallop {nm}', 'SPOT', (x, WALL_Y - 0.075, SCONCE_Z + 0.08 * dz), 2.9, aim=(x, WALL_Y - 0.03, SCONCE_Z + 1.0 * dz), size=0.02, spot=58, blend=0.35))
     A(VB._light(PFX + 'Bar cooler lamp', 'AREA', ((cx0 + cx1) / 2, YF + 0.12, cz1 - 0.012), 14.0, aim=((cx0 + cx1) / 2, YF + 0.16, cz0), shape='RECTANGLE', sx=cx1 - cx0 - 0.08, sy=0.02, spread=150))
     # worktop-lip LED channels (2700 K, ~9 W/m): under the return's knee overhang and under the backbar worktop front -> warm pools on deck + fluting
+    A(VB._light(PFX + 'Bar wall grazer', 'SPOT', (6.95, WALL_Y2 - 0.12, 0.45), 18.0, aim=(6.95, WALL_Y2 - 0.02, 2.8), size=0.02, spot=40, blend=0.6))   # 2700 K grazing uplight from the planter onto the render wall
     A(VB._light(PFX + 'Bar return warm fill', 'AREA', ((XP0 + XP1) / 2 - 0.1, (YP1 + YF) / 2, 2.6), 30.0, aim=((XP0 + XP1) / 2 - 0.1, (YP1 + YF) / 2, 0.0), shape='RECTANGLE', sx=0.6, sy=YF - YP1, spread=90))
     A(VB._light(PFX + 'Bar return lip LED', 'AREA', (XP0 - 0.25, (YP1 + YF) / 2, TOP_P[0] - 0.004), 9.0 * (YF - YP1), aim=(XP0 - 0.25, (YP1 + YF) / 2, 0.0), shape='RECTANGLE', sx=0.02, sy=YF - YP1 - 0.1, spread=140))
     A(VB._light(PFX + 'Bar backbar lip LED', 'AREA', ((XB0 + XB1) / 2, YF - 0.012, TOP_B[0] - 0.004), 9.0 * (XB1 - XB0), aim=((XB0 + XB1) / 2, YF - 0.012, 0.0), shape='RECTANGLE', sx=XB1 - XB0 - 0.1, sy=0.02, spread=140))
@@ -577,7 +579,7 @@ def _offset_poly(pts, d):
 
 def build_beds():
     coll = _coll(ROOM); teak = m_teak(); parts = []
-    mulch = mat('V7 deck bark mulch', '#4a3826', 0.95)
+    mulch = mat('V7 deck soil mulch', '#3a2a1c', 0.9)
     # WD-04 (v8_wallfix): a 740 mm structural column stands on the terrace edge -> the bed is built in two runs either side of it
     cols = []
     for o in bpy.data.objects:
@@ -857,7 +859,7 @@ def column_jasmine():
     for o in cols:
         o.data.materials.clear(); o.data.materials.append(lime)
     lo, hi = C.bounds(cols)
-    coll = _coll(ROOM); teak = m_teak(); brass = mat('V7 deck trellis brass', '#9a7440', 0.35, 1.0); rng = random.Random(23); parts = []
+    coll = _coll(ROOM); teak = m_teak(); brass = mat('V7 deck trellis brass', '#a07a45', 0.3, 1.0); rng = random.Random(23); parts = []
     leaf = mat('V7 deck jasmine leaf', '#24401f', 0.38); stem = mat('V7 deck jasmine stem', '#4a5a2c', 0.7); flower = mat('V7 deck jasmine flower', '#f6f3ea', 0.5)
     lb = decor._B(); fb = decor._B()
     tz1 = FLOOR_Z + 0.001 + 0.40
@@ -866,7 +868,7 @@ def column_jasmine():
     faces = [('north', hi.y, 'x', nx0, hi.x - 0.03, Vector((0, 1, 0)), tz1),
              ('west', lo.x, 'y', lo.y + 0.06, hi.y - 0.04, Vector((-1, 0, 0)), FLOOR_Z + 0.001 + BED_H - 0.03)]
     parts.append(_box('Column jasmine trough', nx0, hi.x - 0.03, hi.y + 0.004, hi.y + 0.26, FLOOR_Z + 0.001, tz1, teak, 0.004))
-    parts.append(_box('Column jasmine trough mulch', nx0 + 0.03, hi.x - 0.06, hi.y + 0.034, hi.y + 0.23, tz1, tz1 + 0.004, mat('V7 deck bark mulch', '#4a3826', 0.95), 0.0))
+    parts.append(_box('Column jasmine trough mulch', nx0 + 0.015, hi.x - 0.045, hi.y + 0.019, hi.y + 0.245, tz1, tz1 + 0.004, mat('V7 deck soil mulch', '#3a2a1c', 0.9), 0.0))
     def P_(fc, a, off, z):                        # point on face fc at along-coordinate a, offset off from the face, height z
         nm, fixed, ax, a0, a1, n, zg = fc
         return Vector((a, fixed, z)) + n * off if ax == 'x' else Vector((fixed, a, z)) + n * off

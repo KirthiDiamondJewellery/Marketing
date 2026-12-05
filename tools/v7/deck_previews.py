@@ -95,9 +95,12 @@ def pick_wb(name):
     for wb in LADDER:
         vs.white_balance_temperature = wb; sc.render.filepath = fp; bpy.ops.render.render(write_still=True)
         rb = neutral_rb(fp); th = teak_hue(fp); hh, hf = hero_hue(fp)
-        ok = (rb == rb and rb >= 4.0) and (th != th or th >= 14.0) and (hf < 0.02 or hh != hh or 148.0 <= hh <= 185.0)
+        dusk_v = name.endswith('_dusk')
+        ok = (rb == rb and rb >= 4.0) and (th != th or th >= (20.0 if dusk_v else 14.0)) and (hf < 0.02 or hh != hh or 148.0 <= hh <= 185.0)
         print('probe', name, wb, 'R-B', rb, 'teak h', th, 'teal/emerald h', hh, 'share', round(hf, 3), 'OK' if ok else '', flush=True)
-        if ok: pick = wb; break
+        if ok:
+            pick = wb
+            if not dusk_v: break          # daylight: the LOWEST passing step; dusk: the HIGHEST step with teak h >= 20 + hero hues (coordinator r6 / W wbplan)
     os.remove(fp); sc.render.resolution_x, sc.render.resolution_y, c.samples = rx0, ry0, sp0
     return pick or 5000.0
 for name, v in VIEWS.items():

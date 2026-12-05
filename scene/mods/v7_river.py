@@ -142,7 +142,7 @@ def terrain(X, Y):
     pd = 0.004 * sstep(3.0, 7.0, d) * sstep(35.0, 20.0, d) * (~near) * gap
     pd = pd + 0.006 * near * sstep(2.0, 6.0, d) * sstep(45.0, 25.0, d) * sstep(0.55, 0.68, fbm(X / 35.0, Y / 35.0, 3, 28))
     pd = pd + 0.0008 * near * (d > 40) * (r > 30) * (r < 600) * sstep(0.55, 0.7, clump)
-    pd = pd * sstep(2500, 2000, r)
+    pd = 0.5 * pd * sstep(2500, 2000, r)                                       # fewer palms
     alb = alb * (1.0 - 0.22 * np.clip(grove_n, 0, 1))[:, None]                 # leaf litter / shade-dark ground under the groves
     # reeds / elephant grass in clumps at the water line; scrub over the slope and in the grass
     rd = 0.40 * sstep(-3.0, 0.0, d) * sstep(9.0, 4.5, d) * sstep(0.36, 0.46, fbm(X / 30.0, Y / 30.0, 3, 16)) * sstep(3000, 2000, r)   # ~60 % of the shore, open landings between
@@ -566,7 +566,7 @@ def build_ghat(coll, az_deg=-82.0):
             v.co = Vector((cx + ux * x_ + px * y_, cy + uy * x_ + py * y_, z0 + (v.co.z + 0.5) * h))
         for f in {f for v in g['verts'] for f in v.link_faces}: f.material_index = mi
     def at(du, dp): return ux * (r0 + du) + px * dp, uy * (r0 + du) + py * dp
-    nst, rise, run, W = 12, 0.45, 1.7, 72.0
+    nst, rise, run, W = 12, 0.75, 2.0, 72.0
     for k in range(nst):                         # each step: a block from the water up to its tread
         cx, cy = at(k * run + run / 2, 0.0); top = ZW - 0.6 + rise * (k + 1)
         box(cx, cy, ZW - 3.0, run, W, top - (ZW - 3.0) - 0.08, 0); box(cx, cy, top - 0.08, run, W, 0.08, 1)
@@ -580,7 +580,7 @@ def build_ghat(coll, az_deg=-82.0):
         box(cx, cy, ztop + 3.2, 4.2, 4.2, 0.4, 2)
         for k in range(4): box(cx, cy, ztop + 3.6 + k * 0.45, 3.2 * (1 - k / 4.5), 3.2 * (1 - k / 4.5), 0.45, 3 if k == 3 else 2)
     for k in range(48):                          # diyas: 48 small points along the steps, landing and shrine (lit in the lights pass)
-        qx, qy = at(du_top - 0.6 - 1.7 * (k % 3), -33 + (k // 3) * 4.4 + (k % 2) * 1.3); box(qx, qy, ztop - 0.45 * (k % 3), 0.22, 0.22, 0.22, 5)
+        qx, qy = at(du_top - 0.6 - 1.7 * (k % 3), -33 + (k // 3) * 4.4 + (k % 2) * 1.3); box(qx, qy, ztop - 0.75 * (k % 3), 0.35, 0.35, 0.35, 5)
     for k, (du, dp, ang) in enumerate(((-9.0, -12.0, 0.3), (-11.0, 8.0, -0.2), (-14.0, 20.0, 0.5), (-8.0, 26.0, 0.1))):   # moored boats
         cx, cy = at(du, dp); box(cx, cy, ZW - 0.4, 2.2, 8.0, 0.8, 4, ang)
     # temple: plinth, sanctum, a 22 m curvilinear shikhara in white courses with ochre bands, finial
@@ -588,7 +588,7 @@ def build_ghat(coll, az_deg=-82.0):
     box(tx, ty, zb - 1.0, 18.0, 18.0, 2.5, 0); box(tx, ty, zb + 1.5, 10.0, 10.0, 6.5, 2)
     h = zb + 8.0
     for k in range(12):
-        f = 1 - k / 12.5; box(tx, ty, h, 8.0 * f ** 0.65, 8.0 * f ** 0.65, 1.15, 3 if k % 3 == 2 else 2); h += 1.15
+        f = 1 - k / 12.5; box(tx, ty, h, 8.5 * f ** 0.65, 8.5 * f ** 0.65, 1.9, 3 if k % 3 == 2 else 2); h += 1.9
     box(tx, ty, h, 1.2, 1.2, 1.8, 3)
     for k in range(4):                           # temple lamps for the lights pass
         qx, qy = at(tu - 8.5, 9.0 - 3 + k * 2.0); box(qx, qy, zb + 1.6, 0.6, 0.6, 0.6, 5)
