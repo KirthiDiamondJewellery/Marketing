@@ -880,6 +880,10 @@ def do_dining_rug(body):
     lx = (max(v.co.x for v in me.vertices) - min(v.co.x for v in me.vertices)) * abs(sx)
     ly = (max(v.co.y for v in me.vertices) - min(v.co.y for v in me.vertices)) * abs(sy)
     img = flatweave_image(lx, ly); mat = m_flatweave(img)
+    Mi = body.matrix_world.inverted(); M_ = body.matrix_world        # r7 review: one flat plane 6 mm above the floor (only the fringe keeps its ripple)
+    for v in me.vertices:
+        w = M_ @ v.co; w.z = 0.006; v.co = Mi @ w
+    me.update(); LOG['notes'].append('dining rug body flattened to one plane at z 6 mm (fringe untouched)')
     for sl in body.material_slots:
         if sl.material is None or sl.material.name.startswith(PFX): continue
         old = sl.material.name; sl.link = 'OBJECT'; sl.material = mat

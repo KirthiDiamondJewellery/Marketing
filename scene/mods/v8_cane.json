@@ -67,7 +67,7 @@
    "at": [
     -1.924,
     0.572,
-    0.0112
+    0.006
    ],
    "rz_deg": 90,
    "seat": "teal #0B6670"
@@ -77,7 +77,7 @@
    "at": [
     -0.51,
     0.572,
-    0.0108
+    0.006
    ],
    "rz_deg": -90,
    "seat": "teal #0B6670"
@@ -87,7 +87,7 @@
    "at": [
     -1.924,
     1.312,
-    0.0107
+    0.006
    ],
    "rz_deg": 90,
    "seat": "mustard #C9961C"
@@ -97,7 +97,7 @@
    "at": [
     -0.51,
     1.312,
-    0.0113
+    0.006
    ],
    "rz_deg": -90,
    "seat": "mustard #C9961C"
@@ -107,7 +107,7 @@
    "at": [
     -1.924,
     2.052,
-    0.0115
+    0.006
    ],
    "rz_deg": 90,
    "seat": "teal #0B6670"
@@ -117,7 +117,7 @@
    "at": [
     -0.51,
     2.052,
-    0.0112
+    0.006
    ],
    "rz_deg": -90,
    "seat": "teal #0B6670"
@@ -127,7 +127,7 @@
    "at": [
     -1.217,
     2.622,
-    0.0112
+    0.006
    ],
    "rz_deg": 0,
    "seat": "rust #9E3B1E"
@@ -137,7 +137,7 @@
    "at": [
     -1.217,
     0.002,
-    0.011
+    0.006
    ],
    "rz_deg": 180,
    "seat": "rust #9E3B1E"
@@ -680,6 +680,7 @@
  },
  "notes": [
   "jacquard v4 (calligraphic): ochre 9.4 %, ink 3.0 %",
+  "dining rug body flattened to one plane at z 6 mm (fringe untouched)",
   "lounge pair: 0.25 m apart, 12 deg toe-in, 2.15 m from the sofa centre",
   "block print: indigo 31 % of the printed area",
   "hidden (kept in file): Bedroom 1 \u2013 Armchair #84_cane -> v8_cane Bedroom 1 \u2013 Armchair #84_cane solid",
