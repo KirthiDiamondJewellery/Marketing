@@ -1,0 +1,33 @@
+{
+ "id": "bed2",
+ "room": "Bedroom 2",
+ "blender_xyz": [
+  -7.01,
+  -2.68,
+  1.5
+ ],
+ "wb": 3250.0,
+ "ev": 0.0,
+ "res": 4096,
+ "spp": 64,
+ "seconds": 935.3,
+ "blend_sha256": "a09602a0d9237b7082cc67eaced65dc8a3b7c4cca48505d174e07d9624f070a6",
+ "band": 2,
+ "worker": "v00",
+ "rows_filled": [
+  984,
+  1576
+ ],
+ "border": {
+  "min_x": 0.0,
+  "max_x": 1.0,
+  "min_y": 0.23,
+  "max_y": 0.52,
+  "use_crop_to_border": false
+ },
+ "pos_threejs": [
+  -7.01,
+  1.5,
+  2.68
+ ]
+}
