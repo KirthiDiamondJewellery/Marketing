@@ -1,0 +1,28 @@
+{
+ "id": "master",
+ "room": "Master Bedroom",
+ "blender_xyz": [
+  0.2,
+  -6.2,
+  1.5
+ ],
+ "wb": 3250.0,
+ "ev": 0.0,
+ "res": 4096,
+ "spp": 64,
+ "seconds": 1047.5,
+ "blend_sha256": "1535c4fecd6c7d7a4d6c0eb1b30d98360749debda9f0708ae460629ec45488d3",
+ "worker": "v11",
+ "band": 2,
+ "border": {
+  "min_x": 0.0,
+  "max_x": 1.0,
+  "min_y": 0.23,
+  "max_y": 0.52
+ },
+ "pos_threejs": [
+  0.2,
+  1.5,
+  6.2
+ ]
+}
