@@ -459,16 +459,16 @@
     2.903,
     9.722
    ],
-   "tris": 99269,
-   "bytes": 3890784,
+   "tris": 101292,
+   "bytes": 4143212,
    "kinds": {
-    "beam": 940,
-    "ceiling": 5966,
+    "beam": 564,
+    "ceiling": 5949,
     "floor": 218,
-    "furn": 79043,
-    "glass": 398,
+    "furn": 80133,
+    "glass": 29,
     "sheer": 3356,
-    "wall": 9348
+    "wall": 11043
    },
    "atlases": {
     "arch": 1024,
@@ -752,7 +752,7 @@
    "pos": [
     0.2,
     1.5,
-    8.0
+    6.2
    ],
    "img": "pano_master.jpg",
    "links": [
@@ -765,9 +765,9 @@
    "id": "walkin",
    "name": "Walk-in wardrobe",
    "pos": [
-    -3.93,
+    -3.849,
     1.5,
-    8.45
+    7.85
    ],
    "img": "pano_walkin.jpg",
    "links": [
