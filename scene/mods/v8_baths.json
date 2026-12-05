@@ -525,6 +525,7 @@
   "v8_baths Bathroom 3 \u2013 arched mirror frame",
   "v8_baths Bathroom 3 \u2013 arched mirror glass",
   "v8_baths Bathroom 3 \u2013 brick accent",
+  "v8_baths Bathroom 3 \u2013 brick edge bead",
   "v8_baths Bathroom 3 \u2013 cylinder sconce 0",
   "v8_baths Bathroom 3 \u2013 cylinder sconce 0 arm",
   "v8_baths Bathroom 3 \u2013 cylinder sconce 0 glow",
@@ -611,6 +612,12 @@
   "v8_baths Master Bathroom \u2013 stabiliser clamp plate 0",
   "v8_baths Master Bathroom \u2013 stabiliser clamp plate 1",
   "v8_baths Master Bathroom \u2013 stabiliser wall rose",
+  "v8_baths Master Bathroom \u2013 vanity knob 0 0",
+  "v8_baths Master Bathroom \u2013 vanity knob 0 1",
+  "v8_baths Master Bathroom \u2013 vanity knob 1 0",
+  "v8_baths Master Bathroom \u2013 vanity knob 1 1",
+  "v8_baths Master Bathroom \u2013 vanity knob 2 0",
+  "v8_baths Master Bathroom \u2013 vanity knob 2 1",
   "v8_baths Powder Room \u2013 bud vase",
   "v8_baths Powder Room \u2013 bud vase stems",
   "v8_baths Powder Room \u2013 bud vase vase",
@@ -673,7 +680,8 @@
   "integration: 2 bath LED / lens emitters -> 2700 K blackbody; all module lamps 2700 K (master bench glow included)",
   "integration: 40 bath teak slots (Bath 2 / Bath 3 vanities, Bath 3 reeds) -> shared old teak #7a4f2c",
   "r5: 4 shower-screen glass slots -> thin low-iron architectural glass (no refraction ghosts)",
-  "r5: master light housings (4 slots) antique brass, vanity carcass old teak, mosaic wash x0.6 (2 emitters)"
+  "r5: master light housings (4 slots) antique brass, vanity carcass old teak, mosaic wash x0.6 (2 emitters)",
+  "r6: master carcass #8a5a30 + 6 brass knobs, Bathroom 3 \u2013 towel ring towel plain, Powder Room \u2013 brass towel shelf towel plain, Bath 3 brick edge bead"
  ],
  "skipped": [
   "vent raise (Vent West Balcony \u2013 Bath 2): v8_wallfix owns the openings",
@@ -702,5 +710,5 @@
  ],
  "render_grade": "STYLE RENDER GRADE (19:58 UTC, 5db0a49+ee9ea2a): lamps 2700 K blackbody, albedos true; per-view WB from the ladder by v8_baths_grade.py (lowest step with lit plaster R-B>=+4 excl. emitters, lit teak >= h14) -> 3000 K on all 14 views, no EV; see renders/v8-previews/baths/grade.json",
  "build": "v5 -> v8_wallfix (apartment-13c @c56cdeb) -> v8_baths; geometry check 0 problems (263 meshes)",
- "round": 5
+ "round": 6
 }

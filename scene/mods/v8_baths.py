@@ -1304,6 +1304,33 @@ def master5():
         if o.type == 'LIGHT' and 'Master Bathroom' in o.name and ('mosaic' in o.name or 'smalti' in o.name): o.data.energy *= 0.6; k += 1
     REP['changed'].append(f'r5: master light housings ({n} slots) antique brass, vanity carcass old teak, mosaic wash x0.6 ({k} emitters)')
 
+def round6():
+    """r6 review: master vanity carcass plain old teak #8a5a30 (no stripes, no red coat) + two 30 mm antique-brass knobs per door;
+    towel repeats - Bath 3 plain turmeric waffle, powder plain indigo waffle (stripe stays in Bath 2 only); Bath 3 brick edge bead"""
+    from common import bounds
+    ab = antique_brass(); done = []
+    car = _o('Master Bathroom – walnut vanity carcass')
+    if car:
+        m = C.mat(PFX + 'old teak #8a5a30', '#8a5a30', 0.45, 0.0)
+        for i in range(len(car.data.materials)): car.data.materials[i] = m
+        bpy.context.view_layer.update(); lo, hi = bounds([car]); n_d = 3; w = (hi.y - lo.y) / n_d
+        for d in range(n_d):
+            for j, dy in enumerate((-0.05, 0.05)):
+                k = C.cyl(PFX + f'Master Bathroom – vanity knob {d} {j}', 0.015, 0.022, (hi.x + 0.011, lo.y + w * (d + 0.5) + dy, hi.z - 0.07), ab, segments=32, bevel=0.003, axis='X')
+                _adopt(k, 'Master Bathroom')
+        done.append('master carcass #8a5a30 + 6 brass knobs')
+    tw3 = m_print(PFX + 'turmeric waffle', '#e2b01e', '#e2b01e', 'flat'); twp = m_print(PFX + 'indigo waffle', '#2f3f8f', '#2f3f8f', 'flat')
+    for nm, mt in ((PFX + 'Bathroom 3 – towel ring towel', tw3), ('Powder Room – brass towel shelf towel', twp)):
+        o = _o(nm)
+        if o:
+            for i in range(len(o.data.materials)): o.data.materials[i] = mt
+            done.append(nm.replace(PFX, '') + ' plain')
+    br = _o(PFX + 'Bathroom 3 – vanity brick wall')
+    if br:
+        x0 = RECT['Bathroom 3'][0]
+        b = C.box(PFX + 'Bathroom 3 – brick edge bead', (0.024, 0.010, H - 0.004), (x0 + 0.012, 1.605 - 0.006, H / 2), ab); _adopt(b, 'Bathroom 3'); done.append('Bath 3 brick edge bead')
+    REP['changed'].append('r6: ' + ', '.join(done))
+
 def lighting5():
     """integration r4: every bath LED strip / downlight lens emits a 2700 K blackbody (was #ffc58a, ~2000 K); v8_lighting owns no bath coves"""
     n = 0
@@ -1476,7 +1503,7 @@ def master4():
             _adopt(_root(PFX + f'{room} – shower panel fixings', parts), room)
     REP['changed'].append('r3: master shower = one straight fixed panel from the S wall (x -6.95) on a wall stabiliser bar; long screen + angled corner removed (walk-in)')
     # verde v7 (no stretch, no mirror, one joint per wall)
-    wall_m = m_verde2(PFX + 'verde marble v7', 1.43, 3.0, 0.0015, 0.2); floor_m = m_verde2(PFX + 'verde marble honed v7', 0.6, 0.6, 0.0018, 0.34)
+    wall_m = m_verde2(PFX + 'verde marble v7', 1.43, 3.0, 0.0015, 0.28); floor_m = m_verde2(PFX + 'verde marble honed v7', 0.6, 0.6, 0.0018, 0.34)   # r6: walls R 0.28
     slab_m = m_verde2(PFX + 'verde slab v7', 0.0, 0.0, 0.0, 0.35)      # r5: honed
     w = _o('Walls'); n = 0
     olds = [mm for mm in bpy.data.materials if mm.name.startswith(PFX + 'verde') and not mm.name.endswith('v7')]
@@ -1732,7 +1759,7 @@ def apply(log=print):
     sc = bpy.context.scene
     if sc.get(FLAG):
         log('v8_baths: already applied to this file, nothing to do'); return REP
-    for fn in (bathroom1, bathroom2, bathroom3, powder, master, finishing, metals, textiles, shelves, details, ledges, towels3, vanities3, bath2_vent3, powder_skirting3, screens4, opal4, master4, louvres4, mirrors4, colour4, powder4, details4, brick_disp4, doors4, lighting5, teak5, glass5, master5):
+    for fn in (bathroom1, bathroom2, bathroom3, powder, master, finishing, metals, textiles, shelves, details, ledges, towels3, vanities3, bath2_vent3, powder_skirting3, screens4, opal4, master4, louvres4, mirrors4, colour4, powder4, details4, brick_disp4, doors4, lighting5, teak5, glass5, master5, round6):
         try: fn()
         except Exception as e:
             import traceback; traceback.print_exc(); _skip(f'{fn.__name__}: {e!r}')
