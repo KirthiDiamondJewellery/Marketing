@@ -1529,7 +1529,7 @@ def apply(layout=None):
             except Exception: pass
             try: Lp.visible_glossy = False
             except Exception: pass
-        Pall = np.concatenate([np.array([c.matrix_world @ v.co for v in c.data.vertices]) for c in _family(pd) if c.type == 'MESH']); zc = Pall[:, 2].max()
+        Pall = np.concatenate([np.array([c.matrix_world @ v.co for v in c.data.vertices]) for c in _family(pd) if c.type == 'MESH']); zc = Pall[:, 2].max() - 0.004   # canopy stops 4 mm under the beam soffit
         rp = []; _add_cyl(rp, 0.005, 0.005, zc - ztop + 0.002, (0, 0, (zc + ztop) / 2 - ztop + Hd + 0.0015), segs=12); _add_cyl(rp, 0.045, 0.045, 0.015, (0, 0, zc - 0.0075 - ztop + Hd + 0.0015), segs=32)
         rpo = _mesh_obj(PFX + 'Brass dome_rod and canopy', _merge(rp), _mat_lamp_brass(), 40); _parent(root, rpo)
         domes = [c for c in _family(pd) if c.type == 'MESH']                   # the whole old fitting (shade, rod, canopy) goes: one fitting at this point

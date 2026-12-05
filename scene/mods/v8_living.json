@@ -43,7 +43,23 @@
    "why": "pumpkin mesh x3 in one sightline (review r3): low round peacock-teal velvet pouf 45 x 34, piped top seam, soft crown, covered button"
   },
   {
+   "name": "Living – Ceiling pendant bulb",
+   "why": "cream paper dome competed with the driftwood paper lantern (feature_light r4): hidden, replaced by a 400 mm antique-brass dome"
+  },
+  {
+   "name": "Living – Ceiling pendant canopy",
+   "why": "cream paper dome competed with the driftwood paper lantern (feature_light r4): hidden, replaced by a 400 mm antique-brass dome"
+  },
+  {
+   "name": "Living – Ceiling pendant cord",
+   "why": "cream paper dome competed with the driftwood paper lantern (feature_light r4): hidden, replaced by a 400 mm antique-brass dome"
+  },
+  {
    "name": "Living – Ceiling pendant dome",
+   "why": "cream paper dome competed with the driftwood paper lantern (feature_light r4): hidden, replaced by a 400 mm antique-brass dome"
+  },
+  {
+   "name": "Living – Ceiling pendant rim",
    "why": "cream paper dome competed with the driftwood paper lantern (feature_light r4): hidden, replaced by a 400 mm antique-brass dome"
   },
   {
@@ -209,6 +225,7 @@
   "v8_living Brass dome_opal diffuser",
   "v8_living Brass dome_outer",
   "v8_living Brass dome_rim",
+  "v8_living Brass dome_rod and canopy",
   "v8_living Art kalamkari tree of life",
   "v8_living Art kalamkari tree of life_backing",
   "v8_living Art kalamkari tree of life_frame",
