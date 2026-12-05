@@ -1,0 +1,36 @@
+{
+ "id": "kitchen",
+ "room": "Kitchen",
+ "blender_xyz": [
+  -1.1,
+  5.9,
+  1.5
+ ],
+ "wb": 3000.0,
+ "ev": 0.0,
+ "res": 4096,
+ "spp": 64,
+ "seconds": 953.7,
+ "blend_sha256": "346e8743300576fb010559c0b3d5a0802947c2a1958ef6c01741e7310b7ac51a",
+ "worker": "v05",
+ "band": 2,
+ "manifest_pos": [
+  -1.1,
+  1.5,
+  -5.9
+ ],
+ "border": {
+  "use_border": true,
+  "use_crop_to_border": false,
+  "min_x": 0.0,
+  "max_x": 1.0,
+  "min_y": 0.23,
+  "max_y": 0.52
+ },
+ "filled_rows": [
+  984,
+  1576
+ ],
+ "branch": "apartment-13c-dryfix",
+ "branch_commit": "263b63e"
+}
