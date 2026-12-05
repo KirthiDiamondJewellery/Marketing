@@ -1263,6 +1263,19 @@ def do_balcony():
         LOG['created'].append(dict(name=name, replaces=old, at=[round(x, 3), round(y, 3)], rz_deg=round(math.degrees(rz)), floor_z=[round(z, 4) for z in zs],
                                    what=f'old-teak outdoor armchair {TEAK_OUT_HEX} oiled satin, slatted seat + back, rounded arms, 2.5 mm arrises, solid mustard pad'))
     for o in master.values(): bpy.data.objects.remove(o, do_unlink=True)
+    bpy.context.view_layer.update(); cleared = []                       # r7 review: clear the planting under each chair footprint + 5 cm
+    chairs = [r for r in roots() if r.name.startswith(PFX + 'Balcony teak chair')]
+    for f in [q for q in bpy.data.objects if q.type == 'MESH' and q.name.startswith('fern') and not q.hide_render]:
+        flo, fhi = bounds([f])
+        for r in chairs:
+            clo, chi = bounds(fam(r))
+            if clo is None or flo is None: continue
+            if flo.x < chi.x + 0.05 and fhi.x > clo.x - 0.05 and flo.y < chi.y + 0.05 and fhi.y > clo.y - 0.05:
+                f.hide_render = True
+                try: f.hide_set(True)
+                except Exception: pass
+                cleared.append(f.name); break
+    if cleared: LOG['notes'].append(f'West Balcony: planting cleared under the chair footprints (+5 cm): {cleared}')
 
 def do_swaps(M):
     extra = dict(wood=M['wood'], velvet_rust=m_velvet('rust', '#9C3D22'), linen_cream=m_boucle('cream cushion v4', '#EDE4D3', loop_scale=150),
