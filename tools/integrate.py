@@ -42,6 +42,8 @@ def stage(man, work, fetch=True):
                 if r.returncode == 0 or b"couldn't find remote ref" in r.stderr: break
                 time.sleep(2 ** (k + 1))
             fetched[b] = r.returncode == 0
+    if fetch and any(m.get('sha') for m in man['modules']):          # pinned commits may sit on any helper branch: fetch them all
+        subprocess.run(['git', 'fetch', '-q', 'origin', '+refs/heads/apartment-13c*:refs/remotes/origin/apartment-13c*'], cwd=REPO)
     if os.path.isdir(st): shutil.rmtree(st)
     os.makedirs(st)
     tar = sh('git', 'archive', man['stage_ref'], *man['stage_paths'], binary=True)
