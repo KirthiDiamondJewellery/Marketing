@@ -638,6 +638,25 @@ def step_copper_to_brass(log, dry=False):
     log(f"[global] copper->brass: master fan parts {rep['master_fan']}")
     return rep
 
+LAMP_TRIM = ['Bedroom 1 – Nightstand #78 lamp', 'Bedroom 1 – Nightstand #79 lamp', 'Bedroom 2 – Table lamp #101', 'Foyer – Table lamp #3']
+LAMP_KEEP = ('Dining – Table lamp #43', 'Dining – Table lamp #44')
+
+def step_lamp_trim(log):
+    """orchestrator (01:15, traced by helper S): the v5 lamps.make_table_lamp ceramic lathe (338-vert base, per-instance scale) repeats
+    across rooms; hide (render + viewport) the WHOLE name group of the listed lamps (base, stem, shade, bulb, light), keep the dining pair"""
+    bpy = _bpy(); rep = dict(hidden={}, remaining=[])
+    for pre in LAMP_TRIM:
+        grp = [o for o in bpy.data.objects if o.name == pre or o.name.startswith(pre + ' ')]
+        for o in grp: o.hide_render = True; o.hide_viewport = True
+        rep['hidden'][pre] = sorted(o.name for o in grp)
+        log(f"[global] lamp trim: '{pre} *' -> {len(grp)} objects hidden: {sorted(o.name for o in grp)}")
+    import re
+    for o in bpy.data.objects:
+        if o.type == 'MESH' and not o.hide_render and re.search(r' – (Table lamp #\d+ base|Nightstand #\d+ lamp base)$', o.name) and len(o.data.vertices) == 338:
+            rep['remaining'].append(o.name)
+    log(f"[global] lamp trim: visible 338-vert lathe lamp bases left: {rep['remaining']}")
+    return rep
+
 def step_pendant_diffuser_guard(log):
     """orchestrator (23:58): helper P's 'v8_diningwall pendant diffuser NN' discs floated ~0.3 m under the cone pendants. Guard: each diffuser
     more than 20 mm off is snapped (z only) to its cone's mouth + 6 mm (inside the cone). The cone is the nearest object in plan whose name
@@ -732,7 +751,7 @@ def step_decor_max2(log, dry=False):
     log(f"[global] decor max-2: {len(groups)} decor assets, {len(rep['groups'])} over the limit, {len(rep['hidden'])} objects hidden{' (DRY RUN)' if dry else ''}")
     return rep
 
-GLOBAL = {'door_teak_retune': step_door_teak_retune, 'finish_family_retune': step_finish_family_retune, 'lights_2700': step_lights_2700, 'door_leaf_heights': step_door_leaf_heights, 'final_heads_sweep': step_final_heads_sweep, 'brass_unify': step_brass_unify, 'pendant_diffuser_guard': step_pendant_diffuser_guard, 'decor_max2': step_decor_max2, 'copper_to_brass': step_copper_to_brass, 'copper_to_brass_dry': lambda log: step_copper_to_brass(log, dry=True),
+GLOBAL = {'door_teak_retune': step_door_teak_retune, 'finish_family_retune': step_finish_family_retune, 'lights_2700': step_lights_2700, 'door_leaf_heights': step_door_leaf_heights, 'final_heads_sweep': step_final_heads_sweep, 'brass_unify': step_brass_unify, 'pendant_diffuser_guard': step_pendant_diffuser_guard, 'decor_max2': step_decor_max2, 'copper_to_brass': step_copper_to_brass, 'lamp_trim': step_lamp_trim, 'copper_to_brass_dry': lambda log: step_copper_to_brass(log, dry=True),
           'decor_max2_dry': lambda log: step_decor_max2(log, dry=True)}
 
 
