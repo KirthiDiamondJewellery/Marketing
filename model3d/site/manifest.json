@@ -181,15 +181,15 @@
     3.02,
     6.403
    ],
-   "tris": 193076,
-   "bytes": 6747324,
+   "tris": 193413,
+   "bytes": 6766996,
    "kinds": {
     "beam": 188,
     "ceiling": 46,
     "floor": 225,
-    "furn": 904,
+    "furn": 1874,
     "glass": 5102,
-    "outdoor": 186431,
+    "outdoor": 185798,
     "wall": 180
    },
    "atlases": {

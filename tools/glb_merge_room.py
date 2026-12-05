@@ -49,7 +49,14 @@ for g in glbs:
     e = man['rooms'][ids.index(rid)] if rid in ids else dict(id=rid, name=rid.replace('_', ' ').title(), glb=os.path.basename(g))
     for k in ('tris', 'kinds', 'bbox', 'atlases'):
         if ent and ent.get(k) is not None: e[k] = ent[k]
-    if ch and e.get('atlases'): e['atlases'] = {k: min(v, 2048) for k, v in e['atlases'].items()}
+    try:                                  # atlases as actually embedded (workers may deliver pre-shrunk GLBs with pre-shrink json)
+        import io
+        from PIL import Image
+        jl = struct.unpack('<I', b[12:16])[0]; jj = json.loads(b[20:20 + jl]); bo = 20 + jl + 8
+        e['atlases'] = {im['name'].rsplit('_', 1)[-1]: Image.open(io.BytesIO(b[bo + jj['bufferViews'][im['bufferView']].get('byteOffset', 0):
+                        bo + jj['bufferViews'][im['bufferView']].get('byteOffset', 0) + jj['bufferViews'][im['bufferView']]['byteLength']])).size[0]
+                        for im in jj.get('images', [])}
+    except Exception as ex: print('[merge] atlas read failed', ex)
     e['bytes'] = len(b)
     if rid not in ids: man['rooms'].append(e); ids.append(rid)
     print(f"[merge] {rid}: {len(data) / 1e6:.2f} MB{' -> shrunk ' + str(ch) + ' ' + format(len(b) / 1e6, '.2f') + ' MB' if ch else ''}, tris {e.get('tris')}")
