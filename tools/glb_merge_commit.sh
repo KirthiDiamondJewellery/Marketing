@@ -9,7 +9,7 @@ while [ $# -ge 2 ]; do
   OUT=$(python3.13 tools/glb_merge_room.py "$C"); echo "$OUT"
   echo "$OUT" | grep -q "accepted blend sha in meta: \['" || { echo "REJECTED $C (no accepted blend sha)"; git checkout -q -- model3d/site; continue; }
   echo "$OUT" | grep -q "header check: OK" || { echo "HEADER FAIL $C"; git checkout -q -- model3d/site; exit 1; }
-  MSG="$MSG $(echo "$OUT" | grep -oE '^\[merge\] [a-z0-9_]+:' | grep -v header | sed 's/\[merge\] //;s/://' | tr '\n' ' ')($B ${C:0:7})"
+  MSG="$MSG $(echo "$OUT" | grep ' MB' | grep -oE '^\[merge\] [a-z0-9_]+:' | sed 's/\[merge\] //;s/://' | tr '\n' ' ')($B ${C:0:7})"
 done
 git add model3d/site
 git diff --cached --quiet && { echo "nothing new"; exit 0; }
