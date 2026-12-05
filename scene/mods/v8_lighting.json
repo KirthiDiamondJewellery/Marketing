@@ -656,6 +656,10 @@
    "exposure": 0.1,
    "plaster_RminusB": 4,
    "teak_hue": 21.9
+  },
+  "master_fan": {
+   "white_balance_K": 3500,
+   "exposure": 0.1
   }
  },
  "preview_chain": {
@@ -2679,5 +2683,82 @@
    ],
    "was_temperature": true
   }
+ ],
+ "r5_sampled_hex": [
+  {
+   "item": "r5 antique brass (lantern frame)",
+   "target": "unify target #b8955e (lit)",
+   "view": "foyer_up_after.jpg",
+   "sampled": "#815b40",
+   "hue": 25,
+   "n": 9587,
+   "clip_pct": 0.0
+  },
+  {
+   "item": "r5 antique brass (semi-flush rim)",
+   "target": "unify target #b8955e (lit)",
+   "view": "fit_maid_after.jpg",
+   "sampled": "#ae8460",
+   "hue": 28,
+   "n": 4792,
+   "clip_pct": 0.0
+  },
+  {
+   "item": "r5 antique brass (master fan motor)",
+   "target": "unify target #b8955e (lit)",
+   "view": "master_fan_after.jpg",
+   "sampled": "#7f5d4d",
+   "hue": 19,
+   "n": 5787,
+   "clip_pct": 0.0
+  },
+  {
+   "item": "master fan glass dome",
+   "target": "warm, not clipped",
+   "view": "master_fan_after.jpg",
+   "sampled": "#e3d7c5",
+   "hue": 36,
+   "n": 2050,
+   "clip_pct": 0.0
+  },
+  {
+   "item": "Bed 2 drum diffuser",
+   "target": "#f3e4c8 warm, no bulb",
+   "view": "bed2_b_after.jpg",
+   "sampled": "#e6e0d9",
+   "hue": 32,
+   "n": 7107,
+   "clip_pct": 0.0
+  },
+  {
+   "item": "Bed 2 drum linen",
+   "target": "warm cream",
+   "view": "bed2_b_after.jpg",
+   "sampled": "#c7b093",
+   "hue": 33,
+   "n": 35964,
+   "clip_pct": 0.0
+  },
+  {
+   "item": "passage sconce amber glass",
+   "target": "~#f0cf98, even",
+   "view": "passage_b_after.jpg",
+   "sampled": "#cfbc9e",
+   "hue": 37,
+   "n": 10411,
+   "clip_pct": 0.0
+  }
+ ],
+ "r5_module_sha": "c892bb5",
+ "r5_previews": [
+  "master_fan_after.jpg",
+  "master_fan_before.jpg",
+  "foyer_up_after.jpg",
+  "foyer_a_after.jpg",
+  "bed2_a_after.jpg",
+  "bed2_b_after.jpg",
+  "passage_b_after.jpg",
+  "fit_maid_after.jpg",
+  "fit_utility_after.jpg"
  ]
 }
