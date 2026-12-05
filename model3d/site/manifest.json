@@ -156,7 +156,7 @@
     0.378
    ],
    "tris": 52634,
-   "bytes": 2072416,
+   "bytes": 2110552,
    "kinds": {
     "ceiling": 3202,
     "floor": 114,
@@ -721,9 +721,9 @@
    "id": "powder",
    "name": "Powder room",
    "pos": [
-    -4.63,
+    -4.44,
     1.45,
-    -3.93
+    -3.8
    ],
    "img": "pano_powder.jpg",
    "links": [
@@ -794,9 +794,9 @@
    "id": "bed1",
    "name": "Bedroom 1",
    "pos": [
-    -5.72,
+    -4.97,
     1.5,
-    -0.39
+    -1.3
    ],
    "img": "pano_bed1.jpg",
    "links": [
