@@ -1,0 +1,27 @@
+{
+ "id": "master_bath",
+ "room": "Master Bathroom",
+ "blender_xyz": [
+  -6.44,
+  -6.17,
+  1.45
+ ],
+ "wb": 3250.0,
+ "ev": 0.0,
+ "res": 4096,
+ "spp": 64,
+ "seconds": 892.0,
+ "blend_sha256": "1535c4fecd6c7d7a4d6c0eb1b30d98360749debda9f0708ae460629ec45488d3",
+ "band": 2,
+ "border": {
+  "min_x": 0.0,
+  "max_x": 1.0,
+  "min_y": 0.23,
+  "max_y": 0.52
+ },
+ "filled_rows": [
+  984,
+  1576
+ ],
+ "worker": "v22"
+}
