@@ -1516,6 +1516,7 @@ def apply(layout=None):
             dm = bpy.data.materials.new(PFX + 'opal diffuser 2700K'); dm.use_nodes = True; pz = _principled(dm)
             pz.inputs['Base Color'].default_value = (*_srgb2lin('#efe4cf'), 1); pz.inputs['Roughness'].default_value = 0.5
             pz.inputs['Emission Color'].default_value = (1.0, 0.72, 0.45, 1); pz.inputs['Emission Strength'].default_value = 2.5
+            if 'Transmission Weight' in pz.inputs: pz.inputs['Transmission Weight'].default_value = 0.7
         df = []; _add_cyl(df, R - 0.012, R - 0.012, 0.004, (0, 0, 0.03), segs=64); do = _mesh_obj(PFX + 'Brass dome_opal diffuser', _merge(df), dm, 30)
         root = _root(PFX + 'Brass dome pendant (400 mm, antique brass, 2700 K)'); _parent(root, ob, ib, ro, do)
         root.location = (cx, cy, ztop - Hd - 0.0015)
@@ -1523,11 +1524,15 @@ def apply(layout=None):
         except Exception: pass
         Lp = _near_light((cx, cy, ztop - 0.3), 0.6)
         if Lp is not None:
-            Lp.location = (cx, cy, ztop - Hd + 0.06)                         # keeps its room energy; the diffuser itself reads ~10-12 W soft
+            Lp.location = (cx, cy, ztop - Hd - 0.03)                         # just below the rim: not trapped by the dome, keeps its room energy
             try: Lp.data.shadow_soft_size = 0.05; Lp.data.use_temperature = True; Lp.data.temperature = 2700
             except Exception: pass
             try: Lp.visible_glossy = False
             except Exception: pass
+        Pall = np.concatenate([np.array([c.matrix_world @ v.co for v in c.data.vertices]) for c in _family(pd) if c.type == 'MESH']); zc = Pall[:, 2].max()
+        rp = []; _add_cyl(rp, 0.005, 0.005, zc - ztop + 0.002, (0, 0, (zc + ztop) / 2 - ztop + Hd + 0.0015), segs=12); _add_cyl(rp, 0.045, 0.045, 0.015, (0, 0, zc - 0.0075 - ztop + Hd + 0.0015), segs=32)
+        rpo = _mesh_obj(PFX + 'Brass dome_rod and canopy', _merge(rp), _mat_lamp_brass(), 40); _parent(root, rpo)
+        domes = [c for c in _family(pd) if c.type == 'MESH']                   # the whole old fitting (shade, rod, canopy) goes: one fitting at this point
         for c in domes:
             c.hide_render = True; c.hide_viewport = True
             LOG['removed'].append(dict(name=c.name, why='cream paper dome competed with the driftwood paper lantern (feature_light r4): hidden, replaced by a 400 mm antique-brass dome'))
