@@ -722,5 +722,99 @@
     "pixels": 4
    }
   }
+ },
+ "11_kitchen.jpg": {
+  "room": "Kitchen",
+  "rect": [
+   -3.469,
+   4.017,
+   0.781,
+   7.627
+  ],
+  "cam": [
+   0.481,
+   4.317,
+   1.5
+  ],
+  "yaw_deg": 140.0,
+  "lens": 20.0,
+  "wb": 3000.0,
+  "exposure_ev": 0.1,
+  "grade": {
+   "wb": 3000.0,
+   "ev": 0.0,
+   "test": "sage kitchen fixed 3000 K (lit sage h68.6: ok)",
+   "neutral_source": "plaster walls / ceilings",
+   "neutral_px": 221,
+   "teal_fraction": 0.0,
+   "candidates": {
+    "3000": {
+     "rb": 29.0,
+     "luma": 94.2,
+     "teal_hue": null,
+     "teak_hue": 14.0,
+     "emerald_hue": null,
+     "sage_hue": 68.6
+    },
+    "3250": {
+     "rb": 41.0,
+     "luma": 93.5,
+     "teal_hue": null,
+     "teak_hue": 19.6,
+     "emerald_hue": null,
+     "sage_hue": 54.4
+    },
+    "3500": {
+     "rb": 51.0,
+     "luma": 93.0,
+     "teal_hue": null,
+     "teak_hue": 20.0,
+     "emerald_hue": null,
+     "sage_hue": 49.1
+    },
+    "3800": {
+     "rb": 60.0,
+     "luma": 92.5,
+     "teal_hue": null,
+     "teak_hue": 19.7,
+     "emerald_hue": null,
+     "sage_hue": 46.9
+    },
+    "4200": {
+     "rb": 72.0,
+     "luma": 91.9,
+     "teal_hue": null,
+     "teak_hue": 21.0,
+     "emerald_hue": null,
+     "sage_hue": 44.3
+    },
+    "5000": {
+     "rb": 86.0,
+     "luma": 90.9,
+     "teal_hue": null,
+     "teak_hue": 20.8,
+     "emerald_hue": null,
+     "sage_hue": 44.1
+    }
+   }
+  },
+  "spp": 48,
+  "seconds": 315.8,
+  "samples": {
+   "Antique brass": {
+    "target_albedo": "#a88a55-#c2a46e (lit)",
+    "sampled_render": "#75523c",
+    "hue_deg": 23.2,
+    "pixels": 71,
+    "brass_ok": false,
+    "brass_flag": "dark bronze"
+   },
+   "Kitchen v7 old teak": {
+    "target_albedo": "#7a4f2c",
+    "sampled_render": "#5b3931",
+    "hue_deg": 11.4,
+    "pixels": 14
+   }
+  }
  }
 }
