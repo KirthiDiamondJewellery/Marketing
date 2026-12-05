@@ -2,78 +2,78 @@
  "deck_bar_hero": {
   "wb": 5000.0,
   "neutral_RB": 16.000015258789062,
-  "teak_hue": 22.758625030517578,
-  "teal_emerald_hue": 171.8181915283203,
-  "teal_emerald_share": 0.0021015625
+  "teak_hue": 22.784807205200195,
+  "teal_emerald_hue": 173.6842041015625,
+  "teal_emerald_share": 0.0021748046875
  },
  "deck_bar_hero_dusk": {
-  "wb": 3000.0,
-  "neutral_RB": 37.0,
-  "teak_hue": 16.551721572875977,
-  "teal_emerald_hue": 165.0,
-  "teal_emerald_share": 0.012759765625
+  "wb": 5000.0,
+  "neutral_RB": 50.0,
+  "teak_hue": 26.52631378173828,
+  "teal_emerald_hue": 185.4545440673828,
+  "teal_emerald_share": 0.00179296875
  },
  "deck_bar": {
-  "wb": 5000.0,
-  "neutral_RB": 18.000015258789062,
-  "teak_hue": 23.076921463012695,
-  "teal_emerald_hue": 192.0,
-  "teal_emerald_share": 0.001556640625
+  "wb": 4200.0,
+  "neutral_RB": 3.0000152587890625,
+  "teak_hue": 20.39999771118164,
+  "teal_emerald_hue": 177.14285278320312,
+  "teal_emerald_share": 0.0022421875
  },
  "deck_bar_dusk": {
-  "wb": 3000.0,
-  "neutral_RB": 15.0,
-  "teak_hue": 14.99999713897705,
-  "teal_emerald_hue": 160.0,
-  "teal_emerald_share": 0.001443359375
+  "wb": 5000.0,
+  "neutral_RB": 50.0,
+  "teak_hue": 25.517240524291992,
+  "teal_emerald_hue": 185.45455932617188,
+  "teal_emerald_share": 0.001794921875
  },
  "deck_bar_seat": {
   "wb": 5000.0,
-  "neutral_RB": -19.0,
-  "teak_hue": 17.999996185302734,
+  "neutral_RB": -19.000015258789062,
+  "teak_hue": 20.0,
   "teal_emerald_hue": 168.75,
-  "teal_emerald_share": 0.028044921875
+  "teal_emerald_share": 0.028005859375
  },
  "deck_from_living": {
   "wb": 5000.0,
   "neutral_RB": 15.0,
-  "teak_hue": 22.81690216064453,
-  "teal_emerald_hue": 160.0,
-  "teal_emerald_share": 0.0021279296875
+  "teak_hue": 22.702701568603516,
+  "teal_emerald_hue": 159.13043212890625,
+  "teal_emerald_share": 0.0021396484375
  },
  "deck_outward": {
   "wb": 5000.0,
   "neutral_RB": 11.0,
-  "teak_hue": 21.333330154418945,
-  "teal_emerald_hue": 183.8297882080078,
-  "teal_emerald_share": 0.0206923828125
+  "teak_hue": 21.176469802856445,
+  "teal_emerald_hue": 184.3373565673828,
+  "teal_emerald_share": 0.0211259765625
  },
  "deck_column": {
   "wb": 5000.0,
   "neutral_RB": -20.000015258789062,
-  "teak_hue": 15.65217399597168,
-  "teal_emerald_hue": 159.4736785888672,
-  "teal_emerald_share": 0.03342578125
+  "teak_hue": 16.03960418701172,
+  "teal_emerald_hue": 159.13043212890625,
+  "teal_emerald_share": 0.0349931640625
  },
  "river_from_railing": {
   "wb": 5000.0,
   "neutral_RB": -22.0,
   "teak_hue": NaN,
   "teal_emerald_hue": 152.0,
-  "teal_emerald_share": 0.100048828125
+  "teal_emerald_share": 0.09059765625
  },
  "master_window": {
   "wb": 5000.0,
   "neutral_RB": 9.0,
-  "teak_hue": 26.923072814941406,
+  "teak_hue": 26.769229888916016,
   "teal_emerald_hue": 180.0,
-  "teal_emerald_share": 0.0011630859375
+  "teal_emerald_share": 0.0012431640625
  },
  "bed1_window": {
   "wb": 3000.0,
-  "neutral_RB": 30.000015258789062,
-  "teak_hue": 18.305082321166992,
-  "teal_emerald_hue": 198.125,
-  "teal_emerald_share": 0.0023505859375
+  "neutral_RB": 31.0,
+  "teak_hue": 18.214284896850586,
+  "teal_emerald_hue": 198.5454559326172,
+  "teal_emerald_share": 0.002130859375
  }
 }
