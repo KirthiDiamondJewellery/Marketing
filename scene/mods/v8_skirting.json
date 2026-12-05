@@ -2132,19 +2132,19 @@
     "source_render": "r9 (same scene except Door teak antique, not visible in this view)"
    },
    "foyer_architrave_hinge_side": {
-    "WB_K": 5000,
+    "WB_K": 4200,
     "EV": 0,
     "teal_wall": true,
     "sage_view": false,
-    "all_pass": false,
+    "all_pass": true,
     "steps": [
      {
       "K": 3000,
-      "plaster_RB": -40.0,
-      "teal_h": 198.9,
-      "teak_h": -77.1,
+      "plaster_RB": -43.0,
+      "teal_h": 198.6,
+      "teak_h": -88.0,
       "sage_h": null,
-      "plaster_px": 104988,
+      "plaster_px": 59379,
       "pass": {
        "plaster": false,
        "teal": false,
@@ -2154,11 +2154,11 @@
      },
      {
       "K": 3250,
-      "plaster_RB": -25.0,
-      "teal_h": 197.3,
-      "teak_h": -36.9,
+      "plaster_RB": -29.0,
+      "teal_h": 197.0,
+      "teak_h": -34.3,
       "sage_h": null,
-      "plaster_px": 104986,
+      "plaster_px": 59372,
       "pass": {
        "plaster": false,
        "teal": false,
@@ -2168,11 +2168,11 @@
      },
      {
       "K": 3500,
-      "plaster_RB": -13.0,
-      "teal_h": 195.0,
-      "teak_h": -5.7,
+      "plaster_RB": -18.0,
+      "teal_h": 194.6,
+      "teak_h": -6.7,
       "sage_h": null,
-      "plaster_px": 105003,
+      "plaster_px": 59401,
       "pass": {
        "plaster": false,
        "teal": false,
@@ -2182,11 +2182,11 @@
      },
      {
       "K": 3800,
-      "plaster_RB": -1.0,
-      "teal_h": 190.9,
-      "teak_h": 9.2,
+      "plaster_RB": -6.0,
+      "teal_h": 190.3,
+      "teak_h": 9.6,
       "sage_h": null,
-      "plaster_px": 105022,
+      "plaster_px": 59378,
       "pass": {
        "plaster": false,
        "teal": false,
@@ -2196,34 +2196,20 @@
      },
      {
       "K": 4200,
-      "plaster_RB": 12.0,
-      "teal_h": 186.2,
-      "teak_h": 16.9,
+      "plaster_RB": 6.0,
+      "teal_h": 181.8,
+      "teak_h": 17.4,
       "sage_h": null,
-      "plaster_px": 104994,
+      "plaster_px": 59372,
       "pass": {
        "plaster": true,
-       "teal": false,
-       "teak": true,
-       "sage": true
-      }
-     },
-     {
-      "K": 5000,
-      "plaster_RB": 31.0,
-      "teal_h": 23.1,
-      "teak_h": 22.9,
-      "sage_h": null,
-      "plaster_px": 104987,
-      "pass": {
-       "plaster": true,
-       "teal": false,
+       "teal": true,
        "teak": true,
        "sage": true
       }
      }
     ],
-    "source_render": "r10"
+    "source_render": "r7 preview-only, pinned build 1fe0d58 (r10)"
    },
    "kitchen_opening_stop_blocks": {
     "WB_K": 5000,
@@ -2573,100 +2559,6 @@
     ],
     "source_render": "r9 (same scene except Door teak antique, not visible in this view)"
    },
-   "utility_west_wall": {
-    "WB_K": 5000,
-    "EV": 0,
-    "teal_wall": false,
-    "sage_view": false,
-    "all_pass": true,
-    "steps": [
-     {
-      "K": 3000,
-      "plaster_RB": -56.0,
-      "teal_h": null,
-      "teak_h": null,
-      "sage_h": null,
-      "plaster_px": 255969,
-      "pass": {
-       "plaster": false,
-       "teal": true,
-       "teak": true,
-       "sage": true
-      }
-     },
-     {
-      "K": 3250,
-      "plaster_RB": -40.0,
-      "teal_h": null,
-      "teak_h": null,
-      "sage_h": null,
-      "plaster_px": 256597,
-      "pass": {
-       "plaster": false,
-       "teal": true,
-       "teak": true,
-       "sage": true
-      }
-     },
-     {
-      "K": 3500,
-      "plaster_RB": -28.0,
-      "teal_h": null,
-      "teak_h": null,
-      "sage_h": null,
-      "plaster_px": 256980,
-      "pass": {
-       "plaster": false,
-       "teal": true,
-       "teak": true,
-       "sage": true
-      }
-     },
-     {
-      "K": 3800,
-      "plaster_RB": -15.0,
-      "teal_h": null,
-      "teak_h": null,
-      "sage_h": null,
-      "plaster_px": 256134,
-      "pass": {
-       "plaster": false,
-       "teal": true,
-       "teak": true,
-       "sage": true
-      }
-     },
-     {
-      "K": 4200,
-      "plaster_RB": -2.0,
-      "teal_h": null,
-      "teak_h": null,
-      "sage_h": null,
-      "plaster_px": 256766,
-      "pass": {
-       "plaster": false,
-       "teal": true,
-       "teak": true,
-       "sage": true
-      }
-     },
-     {
-      "K": 5000,
-      "plaster_RB": 17.0,
-      "teal_h": null,
-      "teak_h": null,
-      "sage_h": null,
-      "plaster_px": 255611,
-      "pass": {
-       "plaster": true,
-       "teal": true,
-       "teak": true,
-       "sage": true
-      }
-     }
-    ],
-    "source_render": "r9 (same scene except Door teak antique, not visible in this view)"
-   },
    "wet_kitchen_reveal_block": {
     "WB_K": 5000,
     "EV": 0,
@@ -2678,9 +2570,9 @@
       "K": 3000,
       "plaster_RB": -53.0,
       "teal_h": null,
-      "teak_h": -104.0,
+      "teak_h": -105.9,
       "sage_h": null,
-      "plaster_px": 244594,
+      "plaster_px": 261842,
       "pass": {
        "plaster": false,
        "teal": true,
@@ -2692,9 +2584,9 @@
       "K": 3250,
       "plaster_RB": -37.0,
       "teal_h": null,
-      "teak_h": -54.8,
+      "teak_h": -66.0,
       "sage_h": null,
-      "plaster_px": 246303,
+      "plaster_px": 265756,
       "pass": {
        "plaster": false,
        "teal": true,
@@ -2706,9 +2598,9 @@
       "K": 3500,
       "plaster_RB": -24.0,
       "teal_h": null,
-      "teak_h": -13.0,
+      "teak_h": -21.4,
       "sage_h": null,
-      "plaster_px": 244745,
+      "plaster_px": 263574,
       "pass": {
        "plaster": false,
        "teal": true,
@@ -2718,11 +2610,11 @@
      },
      {
       "K": 3800,
-      "plaster_RB": -12.0,
+      "plaster_RB": -11.0,
       "teal_h": null,
-      "teak_h": 6.0,
+      "teak_h": 3.2,
       "sage_h": null,
-      "plaster_px": 248448,
+      "plaster_px": 262893,
       "pass": {
        "plaster": false,
        "teal": true,
@@ -2734,9 +2626,9 @@
       "K": 4200,
       "plaster_RB": 2.0,
       "teal_h": null,
-      "teak_h": 17.8,
+      "teak_h": 14.5,
       "sage_h": null,
-      "plaster_px": 244506,
+      "plaster_px": 260966,
       "pass": {
        "plaster": false,
        "teal": true,
@@ -2748,9 +2640,9 @@
       "K": 5000,
       "plaster_RB": 22.0,
       "teal_h": null,
-      "teak_h": 23.2,
+      "teak_h": 21.3,
       "sage_h": null,
-      "plaster_px": 244526,
+      "plaster_px": 265057,
       "pass": {
        "plaster": true,
        "teal": true,
@@ -2759,7 +2651,7 @@
       }
      }
     ],
-    "source_render": "r9 (same scene except Door teak antique, not visible in this view)"
+    "source_render": "r7 preview-only, pinned build 1fe0d58 (r10)"
    },
    "wet_kitchen_stone": {
     "WB_K": 5000,
@@ -2854,6 +2746,326 @@
      }
     ],
     "source_render": "r9 (same scene except Door teak antique, not visible in this view)"
+   },
+   "family_brick_end": {
+    "WB_K": 5000,
+    "EV": 0,
+    "teal_wall": false,
+    "sage_view": false,
+    "all_pass": true,
+    "steps": [
+     {
+      "K": 3000,
+      "plaster_RB": -52.0,
+      "teal_h": null,
+      "teak_h": -27.3,
+      "sage_h": null,
+      "plaster_px": 147320,
+      "pass": {
+       "plaster": false,
+       "teal": true,
+       "teak": false,
+       "sage": true
+      }
+     },
+     {
+      "K": 3250,
+      "plaster_RB": -37.0,
+      "teal_h": null,
+      "teak_h": -7.5,
+      "sage_h": null,
+      "plaster_px": 145922,
+      "pass": {
+       "plaster": false,
+       "teal": true,
+       "teak": false,
+       "sage": true
+      }
+     },
+     {
+      "K": 3500,
+      "plaster_RB": -24.0,
+      "teal_h": null,
+      "teak_h": 6.0,
+      "sage_h": null,
+      "plaster_px": 146359,
+      "pass": {
+       "plaster": false,
+       "teal": true,
+       "teak": false,
+       "sage": true
+      }
+     },
+     {
+      "K": 3800,
+      "plaster_RB": -12.0,
+      "teal_h": null,
+      "teak_h": 11.5,
+      "sage_h": null,
+      "plaster_px": 146213,
+      "pass": {
+       "plaster": false,
+       "teal": true,
+       "teak": false,
+       "sage": true
+      }
+     },
+     {
+      "K": 4200,
+      "plaster_RB": 1.0,
+      "teal_h": null,
+      "teak_h": 16.2,
+      "sage_h": null,
+      "plaster_px": 145649,
+      "pass": {
+       "plaster": false,
+       "teal": true,
+       "teak": true,
+       "sage": true
+      }
+     },
+     {
+      "K": 5000,
+      "plaster_RB": 20.0,
+      "teal_h": null,
+      "teak_h": 18.9,
+      "sage_h": null,
+      "plaster_px": 146588,
+      "pass": {
+       "plaster": true,
+       "teal": true,
+       "teak": true,
+       "sage": true
+      }
+     }
+    ],
+    "source_render": "r7 preview-only, pinned build 1fe0d58 (r10)"
+   },
+   "linen_flank": {
+    "WB_K": 4200,
+    "EV": 0,
+    "teal_wall": false,
+    "sage_view": false,
+    "all_pass": true,
+    "steps": [
+     {
+      "K": 3000,
+      "plaster_RB": -40.0,
+      "teal_h": null,
+      "teak_h": -18.3,
+      "sage_h": null,
+      "plaster_px": 25206,
+      "pass": {
+       "plaster": false,
+       "teal": true,
+       "teak": false,
+       "sage": true
+      }
+     },
+     {
+      "K": 3250,
+      "plaster_RB": -25.0,
+      "teal_h": null,
+      "teak_h": -2.6,
+      "sage_h": null,
+      "plaster_px": 25443,
+      "pass": {
+       "plaster": false,
+       "teal": true,
+       "teak": false,
+       "sage": true
+      }
+     },
+     {
+      "K": 3500,
+      "plaster_RB": -13.0,
+      "teal_h": null,
+      "teak_h": 6.4,
+      "sage_h": null,
+      "plaster_px": 25229,
+      "pass": {
+       "plaster": false,
+       "teal": true,
+       "teak": false,
+       "sage": true
+      }
+     },
+     {
+      "K": 3800,
+      "plaster_RB": -1.0,
+      "teal_h": null,
+      "teak_h": 13.3,
+      "sage_h": null,
+      "plaster_px": 25436,
+      "pass": {
+       "plaster": false,
+       "teal": true,
+       "teak": false,
+       "sage": true
+      }
+     },
+     {
+      "K": 4200,
+      "plaster_RB": 12.0,
+      "teal_h": null,
+      "teak_h": 16.7,
+      "sage_h": null,
+      "plaster_px": 25437,
+      "pass": {
+       "plaster": true,
+       "teal": true,
+       "teak": true,
+       "sage": true
+      }
+     }
+    ],
+    "source_render": "r7 preview-only, pinned build 1fe0d58 (r10)"
+   },
+   "master_wall_lining": {
+    "WB_K": 3800,
+    "EV": 0,
+    "teal_wall": false,
+    "sage_view": false,
+    "all_pass": true,
+    "steps": [
+     {
+      "K": 3000,
+      "plaster_RB": -28.0,
+      "teal_h": null,
+      "teak_h": 7.7,
+      "sage_h": null,
+      "plaster_px": 40806,
+      "pass": {
+       "plaster": false,
+       "teal": true,
+       "teak": false,
+       "sage": true
+      }
+     },
+     {
+      "K": 3250,
+      "plaster_RB": -14.0,
+      "teal_h": null,
+      "teak_h": 11.2,
+      "sage_h": null,
+      "plaster_px": 40820,
+      "pass": {
+       "plaster": false,
+       "teal": true,
+       "teak": false,
+       "sage": true
+      }
+     },
+     {
+      "K": 3500,
+      "plaster_RB": -2.0,
+      "teal_h": null,
+      "teak_h": 13.0,
+      "sage_h": null,
+      "plaster_px": 40808,
+      "pass": {
+       "plaster": false,
+       "teal": true,
+       "teak": false,
+       "sage": true
+      }
+     },
+     {
+      "K": 3800,
+      "plaster_RB": 10.0,
+      "teal_h": null,
+      "teak_h": 15.1,
+      "sage_h": null,
+      "plaster_px": 40845,
+      "pass": {
+       "plaster": true,
+       "teal": true,
+       "teak": true,
+       "sage": true
+      }
+     }
+    ],
+    "source_render": "r7 preview-only, pinned build 1fe0d58 (r10)"
+   },
+   "powder_floor_junction": {
+    "WB_K": 4200,
+    "EV": 0,
+    "teal_wall": false,
+    "sage_view": false,
+    "all_pass": true,
+    "steps": [
+     {
+      "K": 3000,
+      "plaster_RB": -41.0,
+      "teal_h": null,
+      "teak_h": null,
+      "sage_h": null,
+      "plaster_px": 84766,
+      "pass": {
+       "plaster": false,
+       "teal": true,
+       "teak": true,
+       "sage": true
+      }
+     },
+     {
+      "K": 3250,
+      "plaster_RB": -27.0,
+      "teal_h": null,
+      "teak_h": null,
+      "sage_h": null,
+      "plaster_px": 84772,
+      "pass": {
+       "plaster": false,
+       "teal": true,
+       "teak": true,
+       "sage": true
+      }
+     },
+     {
+      "K": 3500,
+      "plaster_RB": -15.0,
+      "teal_h": null,
+      "teak_h": null,
+      "sage_h": null,
+      "plaster_px": 84767,
+      "pass": {
+       "plaster": false,
+       "teal": true,
+       "teak": true,
+       "sage": true
+      }
+     },
+     {
+      "K": 3800,
+      "plaster_RB": -3.0,
+      "teal_h": null,
+      "teak_h": null,
+      "sage_h": null,
+      "plaster_px": 84766,
+      "pass": {
+       "plaster": false,
+       "teal": true,
+       "teak": true,
+       "sage": true
+      }
+     },
+     {
+      "K": 4200,
+      "plaster_RB": 10.0,
+      "teal_h": null,
+      "teak_h": null,
+      "sage_h": null,
+      "plaster_px": 84780,
+      "pass": {
+       "plaster": true,
+       "teal": true,
+       "teak": true,
+       "sage": true
+      }
+     }
+    ],
+    "source_render": "r7 preview-only, pinned build 1fe0d58 (r10)"
    }
   }
  },
@@ -2918,82 +3130,6 @@
     "EV": 0
    },
    {
-    "view": "wet_kitchen_reveal_block",
-    "obj": "v8_skirting Kitchen – teak skirting",
-    "albedo": "#84583f",
-    "alb_hsv": [
-     22,
-     0.52,
-     132
-    ],
-    "render": "#765742",
-    "ren_hsv": [
-     24,
-     0.44,
-     118
-    ],
-    "n_lit": 78,
-    "WB_K": 5000,
-    "EV": 0
-   },
-   {
-    "view": "wet_kitchen_reveal_block",
-    "obj": "v8_skirting Wet Kitchen – stone skirting",
-    "albedo": "#5c554e",
-    "alb_hsv": [
-     30,
-     0.15,
-     92
-    ],
-    "render": "#4d4940",
-    "ren_hsv": [
-     42,
-     0.17,
-     77
-    ],
-    "n_lit": 193,
-    "WB_K": 5000,
-    "EV": 0
-   },
-   {
-    "view": "wet_kitchen_reveal_block",
-    "obj": "Floor Kitchen",
-    "albedo": "#a27453",
-    "alb_hsv": [
-     25,
-     0.49,
-     162
-    ],
-    "render": "#937052",
-    "ren_hsv": [
-     27,
-     0.44,
-     147
-    ],
-    "n_lit": 16,
-    "WB_K": 5000,
-    "EV": 0
-   },
-   {
-    "view": "wet_kitchen_reveal_block",
-    "obj": "Threshold Wet Kitchen – Kitchen threshold",
-    "albedo": "#525150",
-    "alb_hsv": [
-     30,
-     0.02,
-     82
-    ],
-    "render": "#67625c",
-    "ren_hsv": [
-     33,
-     0.11,
-     103
-    ],
-    "n_lit": 87,
-    "WB_K": 5000,
-    "EV": 0
-   },
-   {
     "view": "bed2_panel_mitre",
     "obj": "v8_skirting Bedroom 2 – teak skirting",
     "albedo": "#7e543a",
@@ -3048,82 +3184,6 @@
     ],
     "n_lit": 54,
     "WB_K": 4200,
-    "EV": 0
-   },
-   {
-    "view": "foyer_architrave_hinge_side",
-    "obj": "v8_skirting Foyer – entrance architrave",
-    "albedo": "#764928",
-    "alb_hsv": [
-     26,
-     0.66,
-     118
-    ],
-    "render": "#5a3521",
-    "ren_hsv": [
-     21,
-     0.63,
-     90
-    ],
-    "n_lit": 43,
-    "WB_K": 5000,
-    "EV": 0
-   },
-   {
-    "view": "foyer_architrave_hinge_side",
-    "obj": "v8_skirting Foyer – teak skirting",
-    "albedo": "#80553d",
-    "alb_hsv": [
-     21,
-     0.52,
-     128
-    ],
-    "render": "#7c5943",
-    "ren_hsv": [
-     23,
-     0.46,
-     124
-    ],
-    "n_lit": 121,
-    "WB_K": 5000,
-    "EV": 0
-   },
-   {
-    "view": "foyer_architrave_hinge_side",
-    "obj": "v8_skirting Living – teak skirting",
-    "albedo": "#966949",
-    "alb_hsv": [
-     25,
-     0.51,
-     150
-    ],
-    "render": "#8c6a51",
-    "ren_hsv": [
-     25,
-     0.42,
-     140
-    ],
-    "n_lit": 28,
-    "WB_K": 5000,
-    "EV": 0
-   },
-   {
-    "view": "foyer_architrave_hinge_side",
-    "obj": "v8_wallfix Door Foyer – outside threshold",
-    "albedo": "#b29e7c",
-    "alb_hsv": [
-     38,
-     0.3,
-     178
-    ],
-    "render": "#7b6f61",
-    "ren_hsv": [
-     32,
-     0.21,
-     123
-    ],
-    "n_lit": 21,
-    "WB_K": 5000,
     "EV": 0
    },
    {
@@ -3638,6 +3698,424 @@
     "n_lit": 43,
     "WB_K": 5000,
     "EV": 0
+   },
+   {
+    "view": "foyer_architrave_hinge_side",
+    "obj": "v8_skirting Foyer – entrance architrave",
+    "albedo": "#764928",
+    "alb_hsv": [
+     25,
+     0.66,
+     118
+    ],
+    "render": "#58382a",
+    "ren_hsv": [
+     18,
+     0.52,
+     88
+    ],
+    "n_lit": 43,
+    "WB_K": 4200,
+    "EV": 0
+   },
+   {
+    "view": "foyer_architrave_hinge_side",
+    "obj": "v8_skirting Foyer – teak skirting",
+    "albedo": "#7f553d",
+    "alb_hsv": [
+     22,
+     0.52,
+     127
+    ],
+    "render": "#765b50",
+    "ren_hsv": [
+     17,
+     0.32,
+     118
+    ],
+    "n_lit": 121,
+    "WB_K": 4200,
+    "EV": 0
+   },
+   {
+    "view": "foyer_architrave_hinge_side",
+    "obj": "v8_skirting Living – teak skirting",
+    "albedo": "#8b6043",
+    "alb_hsv": [
+     24,
+     0.52,
+     139
+    ],
+    "render": "#866b5d",
+    "ren_hsv": [
+     20,
+     0.31,
+     134
+    ],
+    "n_lit": 29,
+    "WB_K": 4200,
+    "EV": 0
+   },
+   {
+    "view": "foyer_architrave_hinge_side",
+    "obj": "v8_wallfix Door Foyer – outside lining",
+    "albedo": "#4e2d1a",
+    "alb_hsv": [
+     22,
+     0.67,
+     78
+    ],
+    "render": "#2e211e",
+    "ren_hsv": [
+     10,
+     0.34,
+     46
+    ],
+    "n_lit": 54,
+    "WB_K": 4200,
+    "EV": 0
+   },
+   {
+    "view": "wet_kitchen_reveal_block",
+    "obj": "v8_skirting Kitchen – teak skirting",
+    "albedo": "#8c6245",
+    "alb_hsv": [
+     24,
+     0.51,
+     140
+    ],
+    "render": "#715643",
+    "ren_hsv": [
+     25,
+     0.41,
+     113
+    ],
+    "n_lit": 32,
+    "WB_K": 5000,
+    "EV": 0
+   },
+   {
+    "view": "wet_kitchen_reveal_block",
+    "obj": "v8_skirting Wet Kitchen – stone skirting",
+    "albedo": "#5c554e",
+    "alb_hsv": [
+     30,
+     0.15,
+     92
+    ],
+    "render": "#544e46",
+    "ren_hsv": [
+     35,
+     0.17,
+     84
+    ],
+    "n_lit": 172,
+    "WB_K": 5000,
+    "EV": 0
+   },
+   {
+    "view": "wet_kitchen_reveal_block",
+    "obj": "Threshold Wet Kitchen – Kitchen threshold",
+    "albedo": "#54534e",
+    "alb_hsv": [
+     55,
+     0.07,
+     84
+    ],
+    "render": "#6a625c",
+    "ren_hsv": [
+     26,
+     0.13,
+     106
+    ],
+    "n_lit": 35,
+    "WB_K": 5000,
+    "EV": 0
+   },
+   {
+    "view": "family_brick_end",
+    "obj": "v8_skirting Family Lounge – teak skirting",
+    "albedo": "#80573a",
+    "alb_hsv": [
+     25,
+     0.55,
+     128
+    ],
+    "render": "#3e2218",
+    "ren_hsv": [
+     17,
+     0.61,
+     62
+    ],
+    "n_lit": 228,
+    "WB_K": 5000,
+    "EV": 0
+   },
+   {
+    "view": "family_brick_end",
+    "obj": "Family Lounge – brick TV wall",
+    "albedo": "#664125",
+    "alb_hsv": [
+     26,
+     0.64,
+     102
+    ],
+    "render": "#2c1b13",
+    "ren_hsv": [
+     19,
+     0.57,
+     44
+    ],
+    "n_lit": 39,
+    "WB_K": 5000,
+    "EV": 0
+   },
+   {
+    "view": "powder_floor_junction",
+    "obj": "Powder Room – skirting N 0",
+    "albedo": "#88866d",
+    "alb_hsv": [
+     58,
+     0.2,
+     136
+    ],
+    "render": "#4f4838",
+    "ren_hsv": [
+     42,
+     0.29,
+     79
+    ],
+    "n_lit": 37,
+    "WB_K": 4200,
+    "EV": 0
+   },
+   {
+    "view": "powder_floor_junction",
+    "obj": "Powder Room – skirting W 0",
+    "albedo": "#5f6648",
+    "alb_hsv": [
+     74,
+     0.29,
+     102
+    ],
+    "render": "#423e30",
+    "ren_hsv": [
+     50,
+     0.27,
+     66
+    ],
+    "n_lit": 36,
+    "WB_K": 4200,
+    "EV": 0
+   },
+   {
+    "view": "master_wall_lining",
+    "obj": "v8_wallfix Door Family Lounge – Master Bed lining",
+    "albedo": "#8e5d35",
+    "alb_hsv": [
+     27,
+     0.63,
+     142
+    ],
+    "render": "#5e372c",
+    "ren_hsv": [
+     13,
+     0.53,
+     94
+    ],
+    "n_lit": 166,
+    "WB_K": 3800,
+    "EV": 0
+   },
+   {
+    "view": "master_wall_lining",
+    "obj": "v8_wallfix Door Family Lounge – Master Bed threshold",
+    "albedo": "#8b5a35",
+    "alb_hsv": [
+     26,
+     0.62,
+     139
+    ],
+    "render": "#614042",
+    "ren_hsv": [
+     356,
+     0.34,
+     97
+    ],
+    "n_lit": 59,
+    "WB_K": 3800,
+    "EV": 0
+   },
+   {
+    "view": "master_wall_lining",
+    "obj": "v8_wallfix Master Bedroom – teak skirting",
+    "albedo": "#6d4327",
+    "alb_hsv": [
+     24,
+     0.64,
+     109
+    ],
+    "render": "#492316",
+    "ren_hsv": [
+     15,
+     0.69,
+     73
+    ],
+    "n_lit": 18,
+    "WB_K": 3800,
+    "EV": 0
+   },
+   {
+    "view": "linen_flank",
+    "obj": "v8_skirting Passage & Linen – teak skirting",
+    "albedo": "#7c523a",
+    "alb_hsv": [
+     22,
+     0.53,
+     124
+    ],
+    "render": "#5e4235",
+    "ren_hsv": [
+     19,
+     0.44,
+     94
+    ],
+    "n_lit": 71,
+    "WB_K": 4200,
+    "EV": 0
+   },
+   {
+    "view": "linen_flank",
+    "obj": "v8_wallfix Door Passage & Linen – Bed 2 lining",
+    "albedo": "#8d5c35",
+    "alb_hsv": [
+     27,
+     0.62,
+     141
+    ],
+    "render": "#72462e",
+    "ren_hsv": [
+     21,
+     0.6,
+     114
+    ],
+    "n_lit": 95,
+    "WB_K": 4200,
+    "EV": 0
+   },
+   {
+    "view": "linen_flank",
+    "obj": "v8_wallfix Door Passage & Linen – Bed 2 threshold",
+    "albedo": "#8d5c36",
+    "alb_hsv": [
+     26,
+     0.62,
+     141
+    ],
+    "render": "#845c47",
+    "ren_hsv": [
+     21,
+     0.46,
+     132
+    ],
+    "n_lit": 49,
+    "WB_K": 4200,
+    "EV": 0
+   },
+   {
+    "view": "linen_flank",
+    "obj": "Passage & Linen – Wardrobe #87 pull1",
+    "albedo": "#c19758",
+    "alb_hsv": [
+     36,
+     0.54,
+     193
+    ],
+    "render": "#795334",
+    "ren_hsv": [
+     27,
+     0.57,
+     121
+    ],
+    "n_lit": 87,
+    "WB_K": 4200,
+    "EV": 0
+   },
+   {
+    "view": "linen_flank",
+    "obj": "Passage & Linen – Wardrobe #87 pull0",
+    "albedo": "#be9456",
+    "alb_hsv": [
+     36,
+     0.55,
+     190
+    ],
+    "render": "#7e5535",
+    "ren_hsv": [
+     26,
+     0.58,
+     126
+    ],
+    "n_lit": 78,
+    "WB_K": 4200,
+    "EV": 0
+   },
+   {
+    "view": "linen_flank",
+    "obj": "Passage & Linen – Wardrobe #87 door2",
+    "albedo": "#e3b379",
+    "alb_hsv": [
+     33,
+     0.47,
+     227
+    ],
+    "render": "#a48365",
+    "ren_hsv": [
+     29,
+     0.38,
+     164
+    ],
+    "n_lit": 33,
+    "WB_K": 4200,
+    "EV": 0
+   },
+   {
+    "view": "linen_flank",
+    "obj": "Passage & Linen – Wardrobe #87 door1",
+    "albedo": "#e2b279",
+    "alb_hsv": [
+     33,
+     0.46,
+     226
+    ],
+    "render": "#916c50",
+    "ren_hsv": [
+     26,
+     0.45,
+     145
+    ],
+    "n_lit": 98,
+    "WB_K": 4200,
+    "EV": 0
+   },
+   {
+    "view": "linen_flank",
+    "obj": "Passage & Linen – Wardrobe #87 door0",
+    "albedo": "#deb47a",
+    "alb_hsv": [
+     35,
+     0.45,
+     222
+    ],
+    "render": "#8a6447",
+    "ren_hsv": [
+     26,
+     0.49,
+     138
+    ],
+    "n_lit": 89,
+    "WB_K": 4200,
+    "EV": 0
    }
   ]
  },
@@ -3654,7 +4132,8 @@
  ],
  "dropped_views": {
   "foyer_architrave_corner": "every inside camera position is blocked by the open entrance leaf (north leg and corner) or the bench (west run); foyer_architrave_hinge_side shows the architrave foot and Foyer skirting",
-  "master_bedroom_existing": "dropped (coordinator r5, low)"
+  "master_bedroom_existing": "dropped (coordinator r5, low)",
+  "utility_west_wall": "dropped r7: Utility run is concealed by the Decor lining, the view showed no skirting"
  },
  "lining_comparison": {
   "dining_powder_door": {
@@ -3677,5 +4156,18 @@
   "albedo_after": "#794b29",
   "target": "shared old teak ~#7a4e2c",
   "method": "linear gain (2.49, 2.68, 2.05) on base colour"
+ },
+ "r7_previews": {
+  "note": "preview-only round from the pinned module 1fe0d58; camera changes only, no scene changes",
+  "reframed": [
+   "foyer_architrave_hinge_side (20 deg right, landing out of frame)",
+   "wet_kitchen_reveal_block (0.8 m from the stop block)"
+  ],
+  "added": [
+   "family_brick_end",
+   "powder_floor_junction",
+   "master_wall_lining",
+   "linen_flank"
+  ]
  }
 }
