@@ -551,20 +551,34 @@ def step_pendant_diffuser_guard(log):
     more than 20 mm off is snapped (z only) to its cone's mouth + 6 mm (inside the cone). The cone is the nearest object in plan whose name
     has 'pendant' and 'shade' / 'cone' (same NN preferred). Logged; a no-op when P's fix is in."""
     bpy = _bpy(); from mathutils import Matrix; rep = dict(snapped=[], ok=[], no_cone=[])
-    difs = [o for o in bpy.data.objects if o.name.startswith('v8_diningwall pendant diffuser')]
+    # build 8: P's own 'v8_diningwall pendant diffuser NN' sit in the cone mouths; the floating ones are K's 'Dining – Pendant lamp #NN diffuser'
+    # (v7_dining_ceiling, z 1.622, 15 cm under the mouth). A pendant with BOTH keeps P's and loses K's duplicate; a lone diffuser is snapped.
+    pdif = [o for o in bpy.data.objects if o.name.startswith('v8_diningwall pendant diffuser')]
+    rep['removed_duplicates'] = []
+    for k in [o for o in bpy.data.objects if 'pendant' in o.name.lower() and o.name.lower().endswith(' diffuser') and not o.name.startswith('v8_diningwall')]:
+        klo, khi = _world_bounds(k); kc = (klo + khi) / 2
+        twin = next((d for d in pdif if (((_world_bounds(d)[0] + _world_bounds(d)[1]) / 2) - kc).xy.length < 0.03), None)
+        if twin is not None:
+            rep['removed_duplicates'].append(dict(removed=k.name, kept=twin.name, z=round(kc.z, 3)))
+            log(f'[global] pendant diffuser guard: removed duplicate {k.name} (z {kc.z:.3f}); kept {twin.name}')
+            bpy.data.objects.remove(k, do_unlink=True)
+    difs = pdif + [o for o in bpy.data.objects if o.name.startswith('Dining – Pendant lamp') and o.name.lower().endswith(' diffuser')]   # dining pendants ONLY
     cones = [o for o in bpy.data.objects if o.type == 'MESH' and 'pendant' in o.name.lower() and any(w in o.name.lower() for w in ('shade', 'cone'))
              and 'diffuser' not in o.name.lower()]
     for d in difs:
         dlo, dhi = _world_bounds(d); dc = (dlo + dhi) / 2; tag = d.name.split()[-1]
-        cand = sorted(cones, key=lambda c: (0 if c.name.split()[-1] == tag else 1, ((_world_bounds(c)[0] + _world_bounds(c)[1]) / 2 - dc).xy.length))
+        stem = d.name[:-len(' diffuser')] if d.name.lower().endswith(' diffuser') else None
+        cand = sorted(cones + [o for o in bpy.data.objects if stem and o.name == stem + ' cone'],
+                      key=lambda c: (0 if (stem and c.name == stem + ' cone') or c.name.split()[-1] == tag else 1, ((_world_bounds(c)[0] + _world_bounds(c)[1]) / 2 - dc).xy.length))
         if not cand: rep['no_cone'].append(d.name); continue
         c = cand[0]; clo, chi = _world_bounds(c); mouth = clo.z; target = mouth + 0.006
+        if (((clo + chi) / 2) - dc).xy.length > 0.10: rep['no_cone'].append(d.name); continue      # never snap to another fitting's cone
         dz = target - (dlo.z + dhi.z) / 2
         if abs(dz) <= 0.020: rep['ok'].append(d.name); continue
         d.matrix_world = Matrix.Translation((0, 0, dz)) @ d.matrix_world
         rep['snapped'].append(dict(diffuser=d.name, cone=c.name, dz_mm=round(dz * 1000)))
         log(f'[global] pendant diffuser guard: {d.name} moved {dz * 1000:+.0f} mm to {c.name} mouth + 6 mm')
-    log(f"[global] pendant diffuser guard: {len(rep['snapped'])} snapped, {len(rep['ok'])} already in place, {len(rep['no_cone'])} without a cone")
+    log(f"[global] pendant diffuser guard: {len(rep['removed_duplicates'])} duplicate diffusers removed, {len(rep['snapped'])} snapped, {len(rep['ok'])} already in place, {len(rep['no_cone'])} without a cone")
     return rep
 
 GLOBAL = {'door_teak_retune': step_door_teak_retune, 'finish_family_retune': step_finish_family_retune, 'lights_2700': step_lights_2700, 'door_leaf_heights': step_door_leaf_heights, 'final_heads_sweep': step_final_heads_sweep, 'brass_unify': step_brass_unify, 'pendant_diffuser_guard': step_pendant_diffuser_guard}
