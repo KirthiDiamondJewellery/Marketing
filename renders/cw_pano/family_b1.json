@@ -1,0 +1,32 @@
+{
+ "id": "family",
+ "room": "Family Lounge",
+ "blender_xyz": [
+  -0.6,
+  -4.0,
+  1.5
+ ],
+ "wb": 3000.0,
+ "ev": 0.0,
+ "res": 4096,
+ "spp": 64,
+ "seconds": 1267.6,
+ "blend_sha256": "a09602a0d9237b7082cc67eaced65dc8a3b7c4cca48505d174e07d9624f070a6",
+ "band": 1,
+ "pos": [
+  -0.6,
+  1.5,
+  4.0
+ ],
+ "border": {
+  "min_x": 0.0,
+  "max_x": 1.0,
+  "min_y": 0.48,
+  "max_y": 0.77
+ },
+ "filled_rows": [
+  472,
+  1064
+ ],
+ "worker": "v22"
+}
