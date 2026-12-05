@@ -816,5 +816,167 @@
     "pixels": 14
    }
   }
+ },
+ "12_living.jpg": {
+  "room": "Living",
+  "rect": [
+   1.031,
+   -0.493,
+   4.491,
+   4.017
+  ],
+  "cam": [
+   4.191,
+   -0.193,
+   1.5
+  ],
+  "yaw_deg": 126.9,
+  "lens": 20.0,
+  "wb": 3000.0,
+  "exposure_ev": 0.1,
+  "grade": {
+   "wb": 3000.0,
+   "ev": 0.0,
+   "test": "lowest warm step",
+   "neutral_source": "plaster walls / ceilings",
+   "neutral_px": 620,
+   "teal_fraction": 0.036,
+   "candidates": {
+    "3000": {
+     "rb": 20.0,
+     "luma": 76.0,
+     "teal_hue": 184.9,
+     "teak_hue": 14.2,
+     "emerald_hue": null,
+     "sage_hue": null
+    },
+    "3250": {
+     "rb": 30.0,
+     "luma": 75.6,
+     "teal_hue": 180.0,
+     "teak_hue": 17.3,
+     "emerald_hue": null,
+     "sage_hue": null
+    },
+    "3500": {
+     "rb": 38.0,
+     "luma": 75.2,
+     "teal_hue": 175.3,
+     "teak_hue": 19.7,
+     "emerald_hue": null,
+     "sage_hue": null
+    },
+    "3800": {
+     "rb": 45.0,
+     "luma": 74.8,
+     "teal_hue": 168.8,
+     "teak_hue": 19.8,
+     "emerald_hue": null,
+     "sage_hue": null
+    },
+    "4200": {
+     "rb": 55.0,
+     "luma": 74.6,
+     "teal_hue": 154.5,
+     "teak_hue": 22.0,
+     "emerald_hue": null,
+     "sage_hue": null
+    },
+    "5000": {
+     "rb": 66.0,
+     "luma": 73.9,
+     "teal_hue": 128.9,
+     "teak_hue": 22.9,
+     "emerald_hue": null,
+     "sage_hue": null
+    }
+   }
+  },
+  "spp": 48,
+  "seconds": 323.1,
+  "samples": {
+   "v8_living lamp brass gourd": {
+    "target_albedo": "#a88a55-#c2a46e (lit)",
+    "sampled_render": "#52312a",
+    "hue_deg": 10.5,
+    "pixels": 11,
+    "brass_ok": false,
+    "brass_flag": "dark bronze"
+   },
+   "Antique brass": {
+    "target_albedo": "#a88a55-#c2a46e (lit)",
+    "sampled_render": "#603826",
+    "hue_deg": 18.6,
+    "pixels": 44,
+    "brass_ok": false,
+    "brass_flag": "dark bronze"
+   },
+   "Door teak": {
+    "target_albedo": "#7a4f2c",
+    "sampled_render": "#713f2e",
+    "hue_deg": 15.2,
+    "pixels": 96
+   },
+   "v8_diningwall old teak": {
+    "target_albedo": "#7a4f2c",
+    "sampled_render": "#784b3c",
+    "hue_deg": 15.0,
+    "pixels": 53
+   },
+   "v8_lighting antique brass": {
+    "target_albedo": "#a88a55-#c2a46e (lit)",
+    "sampled_render": "#977c67",
+    "hue_deg": 26.2,
+    "pixels": 8,
+    "brass_ok": false,
+    "brass_flag": "dark bronze"
+   },
+   "Door teak antique": {
+    "target_albedo": "#7a4f2c",
+    "sampled_render": "#925847",
+    "hue_deg": 13.6,
+    "pixels": 136
+   },
+   "Brass door hardware": {
+    "target_albedo": "#a88a55-#c2a46e (lit)",
+    "sampled_render": "#814c3c",
+    "hue_deg": 13.9,
+    "pixels": 5,
+    "brass_ok": false,
+    "brass_flag": "copper / red"
+   },
+   "v8_decor old teak r5": {
+    "target_albedo": "#7a4f2c",
+    "sampled_render": "#81513f",
+    "hue_deg": 16.4,
+    "pixels": 21
+   },
+   "v8_cane old teak oiled satin": {
+    "target_albedo": "#7a4f2c",
+    "sampled_render": "#936f61",
+    "hue_deg": 16.8,
+    "pixels": 28
+   },
+   "Kitchen v7 old teak": {
+    "target_albedo": "#7a4f2c",
+    "sampled_render": "#725653",
+    "hue_deg": 5.8,
+    "pixels": 4
+   },
+   "v8_skirting teak": {
+    "target_albedo": "#7a4f2c (dining skirting)",
+    "sampled_render": "#1c1014",
+    "hue_deg": 340.0,
+    "pixels": 7
+   },
+   "v8_decor Antique brass": {
+    "target_albedo": "#a88a55-#c2a46e (lit)",
+    "sampled_render": "#56352a",
+    "hue_deg": 15.0,
+    "pixels": 13,
+    "brass_ok": false,
+    "brass_flag": "dark bronze"
+   }
+  }
  }
 }

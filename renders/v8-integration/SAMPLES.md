@@ -34,6 +34,18 @@ Sampled = median of the LIT half of the pixels showing that material (ray-cast g
 | v8_cane old teak oiled satin | #7a4f2c | #946645 | 25.1 | 09_family_lounge.jpg | 3800 K +0.00 EV (no step warm (tinted plaster) -> highest step with every hero hue in range) | 44 |
 | Antique brass | #a88a55-#c2a46e (lit) | #75523c FLAG dark bronze | 23.2 | 11_kitchen.jpg | 3000 K +0.00 EV (sage kitchen fixed 3000 K (lit sage h68.6: ok)) | 71 |
 | Kitchen v7 old teak | #7a4f2c | #5b3931 | 11.4 | 11_kitchen.jpg | 3000 K +0.00 EV (sage kitchen fixed 3000 K (lit sage h68.6: ok)) | 14 |
+| v8_living lamp brass gourd | #a88a55-#c2a46e (lit) | #52312a FLAG dark bronze | 10.5 | 12_living.jpg | 3000 K +0.00 EV (lowest warm step) | 11 |
+| Antique brass | #a88a55-#c2a46e (lit) | #603826 FLAG dark bronze | 18.6 | 12_living.jpg | 3000 K +0.00 EV (lowest warm step) | 44 |
+| Door teak | #7a4f2c | #713f2e | 15.2 | 12_living.jpg | 3000 K +0.00 EV (lowest warm step) | 96 |
+| v8_diningwall old teak | #7a4f2c | #784b3c | 15.0 | 12_living.jpg | 3000 K +0.00 EV (lowest warm step) | 53 |
+| v8_lighting antique brass | #a88a55-#c2a46e (lit) | #977c67 FLAG dark bronze | 26.2 | 12_living.jpg | 3000 K +0.00 EV (lowest warm step) | 8 |
+| Door teak antique | #7a4f2c | #925847 | 13.6 | 12_living.jpg | 3000 K +0.00 EV (lowest warm step) | 136 |
+| Brass door hardware | #a88a55-#c2a46e (lit) | #814c3c FLAG copper / red | 13.9 | 12_living.jpg | 3000 K +0.00 EV (lowest warm step) | 5 |
+| v8_decor old teak r5 | #7a4f2c | #81513f | 16.4 | 12_living.jpg | 3000 K +0.00 EV (lowest warm step) | 21 |
+| v8_cane old teak oiled satin | #7a4f2c | #936f61 | 16.8 | 12_living.jpg | 3000 K +0.00 EV (lowest warm step) | 28 |
+| Kitchen v7 old teak | #7a4f2c | #725653 | 5.8 | 12_living.jpg | 3000 K +0.00 EV (lowest warm step) | 4 |
+| v8_skirting teak | #7a4f2c (dining skirting) | #1c1014 | 340.0 | 12_living.jpg | 3000 K +0.00 EV (lowest warm step) | 7 |
+| v8_decor Antique brass | #a88a55-#c2a46e (lit) | #56352a FLAG dark bronze | 15.0 | 12_living.jpg | 3000 K +0.00 EV (lowest warm step) | 13 |
 | Antique brass | #a88a55-#c2a46e (lit) | #7d5f42 FLAG dark bronze | 29.5 | view_dining_wall.jpg | 3250 K +0.00 EV (lowest warm step (stepped up for hero hues: teal / teak / emerald / sage)) | 50 |
 | Beam spot brass patina | #a88a55-#c2a46e (lit) | #8c6956 FLAG dark bronze | 21.1 | view_dining_wall.jpg | 3250 K +0.00 EV (lowest warm step (stepped up for hero hues: teal / teak / emerald / sage)) | 4 |
 | Decor brass aged | #ad8649 | #a0775b | 24.3 | view_dining_wall.jpg | 3250 K +0.00 EV (lowest warm step (stepped up for hero hues: teal / teak / emerald / sage)) | 13 |
