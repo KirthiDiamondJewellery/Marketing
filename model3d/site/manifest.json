@@ -616,26 +616,26 @@
    "name": "Wet Kitchen",
    "glb": "room_wet_kitchen.glb",
    "bbox": [
-    -6.466,
+    -6.395,
     -0.015,
     -7.4,
     -3.761,
-    2.913,
+    2.903,
     -4.796
    ],
-   "tris": 79848,
-   "bytes": 2181584,
+   "tris": 72247,
+   "bytes": 1900892,
    "kinds": {
-    "beam": 1896,
-    "ceiling": 1286,
+    "beam": 970,
+    "ceiling": 1667,
     "floor": 2,
-    "furn": 72125,
-    "glass": 3476,
-    "wall": 1063
+    "furn": 44454,
+    "glass": 19004,
+    "wall": 6150
    },
    "atlases": {
-    "arch": 512,
-    "furn": 1536,
+    "arch": 768,
+    "furn": 1280,
     "metal": 512
    }
   }
