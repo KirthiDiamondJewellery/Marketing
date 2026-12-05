@@ -1019,6 +1019,7 @@ def _v5(name):
 
 
 WALL_MAT_WORDS = ('plaster', 'limewash', 'wallpaper', 'paint')
+STRUCT_WORDS = ('column', 'pier', 'stub', 'nib', 'rcc')
 NOT_WALL_WORDS = ('door', 'window', 'vent', 'sliding', 'lining', 'architrave', 'frame', 'run', 'panel', 'headboard', 'skirting',
                   'grille', 'bench', 'curtain', 'sheer', 'rug', 'runner')
 
@@ -1030,7 +1031,9 @@ def _is_wall(o):
     if o.name.startswith('Walls'): return True
     if not o.name.startswith('v8_wallfix '): return False
     low = o.name.lower()
-    if any(w in low for w in NOT_WALL_WORDS): return False
+    # a structural solid keeps its wall status even when its name mentions a neighbour, e.g. 'v8_wallfix M6/M3z 250 RCC
+    # column beside the bed2 door' (the word filter used to drop it, so the column got no skirting)
+    if any(w in low for w in NOT_WALL_WORDS) and not any(w in low for w in STRUCT_WORDS): return False
     if not any(m and any(w in m.name.lower() for w in WALL_MAT_WORDS) for m in o.data.materials): return False
     bb = [o.matrix_world @ Vector(c) for c in o.bound_box]
     return min(v.z for v in bb) <= 0.03 and max(v.z for v in bb) >= 2.4
