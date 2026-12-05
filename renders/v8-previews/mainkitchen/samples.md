@@ -34,3 +34,5 @@ range enamel: #e9e0cc -> lit #927e6c / median #8a7966 / shaded #766757 (01_entra
 range enamel: #e9e0cc -> lit #907e6c / median #8d7b68 / shaded #776556 (03_range_wall, WB 3000, n=1216)
 range enamel: #e9e0cc -> lit #927f6d / median #8c7a68 / shaded #736154 (05_wide, WB 3000, n=140)
 ```
+
+## r6 (00:12 UTC): 01, 03, 05 re-rendered at 3000 K with module @31ba46b on the final chain (helper-x dbb5fa9, helper-k 598f5dc: rafters 4.818..6.618, pendants on 5.418). 02 and 04 are still the r5 images (@4fcd36e on helper-k 37443bf). grade_r6_01_03_05.json has the 3000 K rows for the new images.
