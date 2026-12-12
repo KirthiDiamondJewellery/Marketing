@@ -1,0 +1,1011 @@
+{
+ "package": "v8_deck_plan",
+ "revision": 2,
+ "flags": {
+  "GARDEN_PLANTS": true,
+  "ROOF_TIE_BEAM": true,
+  "WB_MOUNDS_TO_STRIP": true,
+  "WB_PLANTS_IN_PARAPET": true,
+  "WB_CHAIRS_ON_TILE": false
+ },
+ "drawing": {
+  "source": "plans/working-drawing.pdf (WD-04), vector paths, 8.4813 cm per pt (511 cm = 60.25 pt)",
+  "deck_timber_outline_cm": {
+   "width": 511.0,
+   "depth_from_FD3_outer_line": 360.0,
+   "note": "black outline x 141.653..201.899 pt at y 178.067 pt; east edge y 135.621..178.067 pt; timber hatch lines y 135.618..178.067 pt"
+  },
+  "deck_dimension_strings_cm": {
+   "511": "timber width",
+   "350": "from the south face of the 30 cm shaft piers (y 136.801 pt, 10 cm proud of the FD3 outer line) to the timber edge",
+   "98": "timber edge to the north face of the 75 x 75 column (y 189.622 pt)"
+  },
+  "scene_vs_drawing": "wall face y -0.6925 -> column north face y -5.23 is 4.5375 m in the shell, 4.58 m on the drawing (shell 4.25 cm short): with the timber 3.60 from the wall face the strip to the column is 0.9375 m (drawing 0.98)",
+  "west_balcony_chain_cm": {
+   "drawing": "431 + 513 + 15 + 518 + 225 = 1702 (tile 513 + 15 + 518 = 1046, width 100, planter strip 45)",
+   "scene": "431 + 1026 + 235 = 1692 (tile 10.26 m, width 1.00, planter strip 0.45)",
+   "deviation": "tile -20 cm, south end garden +10 cm: shell (10 cm partitions), not changed here"
+  },
+  "master_balcony_cm": {
+   "drawing": "120 x 240 outer, 110 x 220 clear",
+   "scene": "slab 123.2 x 236, tile 116 x 232"
+  }
+ },
+ "scene": {
+  "deck_boards": [
+   1.231,
+   -4.2925,
+   6.341,
+   -0.7125
+  ],
+  "deck_wall_face": -0.6925,
+  "west_balcony_tile": [
+   -9.069,
+   -5.4625,
+   -8.069,
+   4.7975
+  ],
+  "master_balcony_slab": [
+   1.231,
+   -9.2725,
+   2.4626,
+   -6.9125
+  ]
+ },
+ "fixes": {
+  "CHECK": {
+   "checks": {
+    "deck_fully_under_roof": {
+     "ok": true,
+     "value": "315 of 315 grid points under the slab"
+    },
+    "deck_furniture_no_intersections": {
+     "ok": true,
+     "value": "none (BVH surface overlap of every loose mesh on the deck against all render-visible meshes; supports = deck boards / rug)"
+    },
+    "garden_open_to_sky(no_soffit_over_it)": {
+     "ok": true,
+     "value": {
+      "garden_m2": 26.3,
+      "soffits": "no downward face above 2.0 m over the terrace-garden outline (plants excepted)",
+      "tie_beam_soffit_m2": 0.216
+     }
+    },
+    "only_garden_things_stand_in_garden": {
+     "ok": true,
+     "value": [
+      "Deck & Terrace Garden \u2013 Bar counter east flutes",
+      "Deck & Terrace Garden \u2013 Column jasmine trough",
+      "Deck & Terrace Garden \u2013 Glazed planter pot",
+      "Deck & Terrace Garden \u2013 Planter bed",
+      "Deck & Terrace Garden \u2013 Planter bed 2",
+      "Deck & Terrace Garden \u2013 Planter bed sansevieria",
+      "Deck & Terrace Garden \u2013 Tree #169 planter pot",
+      "Deck & Terrace Garden \u2013 Tree #170 planter pot"
+     ]
+    }
+   },
+   "done": []
+  },
+  "DECK": {
+   "checks": {
+    "deck_timber_511_wide_360_from_wall_face": {
+     "ok": true,
+     "value": {
+      "drawing": {
+       "dimension_string_350_from_shaft_pier_face": 3.5,
+       "timber_edge_from_wall_face": 3.6,
+       "width": 5.11
+      },
+      "drawing_strip_to_column": 0.98,
+      "strip_to_column": 0.9375,
+      "timber_edge_from_wall_face": 3.6,
+      "visible_boards_from_slider_line": 3.58,
+      "width": 5.11
+     }
+    },
+    "decking_footprint==deck_rect(2cm)": {
+     "ok": true,
+     "value": {
+      "area_m2": 18.294,
+      "bbox": [
+       1.231,
+       -4.2925,
+       6.341,
+       -0.7125
+      ],
+      "objects": [
+       "v8_deckplan deck boards"
+      ],
+      "want": [
+       1.231,
+       -4.2925,
+       6.341,
+       -0.7125
+      ],
+      "want_area": 18.294
+     }
+    },
+    "no_decking_outside_deck_rect": {
+     "ok": true,
+     "value": []
+    }
+   },
+   "done": [
+    "'v8_decor Deck & Terrace Garden bed cover' (timber boards laid over x 1.23..8.75, y -5.22..-0.51) render- and viewport-hidden",
+    "'Floor Deck & Terrace Garden' (the room floor, all 'PBR Floor deck' out to x 9.55 / y -6.02, z -0.02) stays in place and visible; its slot is overridden at object level to 'Terrace soil' (the garden's sub-base, under the lawn and the mulch)",
+    "'v8_deckplan deck boards': timber deck x 1.231..6.341, y -4.2925..-0.7125, z -0.019, 'PBR Floor deck', boards north-south as drawn (world UVs of the old floor): 5.11 m wide, south edge 3.60 m from the Living wall's outer face (y -0.6925) = the drawn timber outline; r1 had it at y -4.2125",
+    "'v8_deckplan deck kerb south' / 'v8_deckplan deck kerb east': 8 cm 'Stone threshold' kerb (the stone of the slider sills), top -0.005 = 14 mm proud of the boards, south x 1.258..6.421 at y -4.3725..-4.2925, east at x 6.341..6.421 up to the stone margin along the Bedroom-3 wall"
+   ]
+  },
+  "GARDEN": {
+   "checks": {
+    "grass_touches_nothing_hard": {
+     "ok": true,
+     "value": "no blade intersects any of the 62 hard objects in the garden (BVH)"
+    },
+    "lawn_inside_garden_not_on_deck": {
+     "ok": true,
+     "value": {
+      "blades": 105200,
+      "north_of_wall_line": 0,
+      "on_deck": 0,
+      "vertices_outside_garden": 0
+     }
+    },
+    "no_bed_or_lawn_on_the_wall_strip(z-fight)": {
+     "ok": true,
+     "value": {
+      "bed_tops": {
+       "v8_deckplan garden mulch bar": -0.01,
+       "v8_deckplan garden mulch column": 0.0,
+       "v8_deckplan garden mulch east rim": -0.016
+      },
+      "floor_strip_z": -0.012,
+      "margin_top": 0.0,
+      "north_of_wall_line": []
+     }
+    },
+    "plants_grounded(-0.08..0.03)": {
+     "ok": true,
+     "value": {
+      "v8_deckplan garden bar anthurium 14 #10": -0.014,
+      "v8_deckplan garden bar anthurium 9 #11": -0.014,
+      "v8_deckplan garden bar anthurium 9 #9": -0.014,
+      "v8_deckplan garden bar calathea 3 #6": -0.014,
+      "v8_deckplan garden bar calathea 3 #8": -0.014,
+      "v8_deckplan garden bar calathea 8 #7": -0.014,
+      "v8_deckplan garden bar iceplant 1 #0": -0.014,
+      "v8_deckplan garden bar iceplant 1 #4": -0.014,
+      "v8_deckplan garden bar iceplant 2 #1": -0.014,
+      "v8_deckplan garden bar iceplant 2 #5": -0.014,
+      "v8_deckplan garden bar iceplant 3 #2": -0.014,
+      "v8_deckplan garden bar iceplant 4 #3": -0.014,
+      "v8_deckplan garden column iceplant 1 #14": -0.004,
+      "v8_deckplan garden column iceplant 3 #12": -0.004,
+      "v8_deckplan garden column iceplant 4 #13": -0.004
+     }
+    },
+    "plants_share_mesh_data": {
+     "ok": true,
+     "value": 15
+    }
+   },
+   "done": [
+    "'v8_deckplan garden lawn base': lawn ground (south strip y -6.023..-4.2925, east strip up to the Living wall line y -0.6925) at the finished level z -0.019, 20.6 m2 of the 26.3 m2 garden; its east edge meanders (x 8.44..8.66) along the bed under the existing drift plants",
+    "'v8_deckplan garden stone margin a' / 'v8_deckplan garden stone margin b': 18 / 15 cm 'Stone threshold' margin along the Bedroom-3 wall and in front of its slider sill (top 0.0); it covers the strip of the main 'Floor' object that lay bare at z -0.012 (r1 let grass and mulch run through that face)",
+    "bark-mulch beds ('v8_decor bark mulch r6'), soft edges: 'v8_deckplan garden mulch bar' behind the bar up to the stone margin, 'v8_deckplan garden mulch column' round the 74 x 74 column and the jasmine trough (top z 0.0 = the trough's underside, which hung 2 cm over the old floor), 'v8_deckplan garden mulch east rim' (5.1 m2, z -0.016) under the existing drift plants along the glass balustrade, where r1 left bare soil",
+    "15 plants: linked-data duplicates of existing v8_decor deck drift plants (iceplant, calathea, anthurium), bases on the mulch",
+    "'v8_deckplan garden lawn grass': 105200 grass blades (one lean triangle each, 30-85 mm, vertex-coloured, height / density / colour in soft patches, some dry blades), root and tip of every blade clear of beds and of the 62 hard objects in the garden; materials 'v8_deckplan lawn thatch' and 'v8_deckplan lawn grass' are procedural, made here (no imported asset)"
+   ]
+  },
+  "LAYOUT": {
+   "checks": {
+    "cameras_clear(walk>=0.30,pano>=0.45)": {
+     "ok": true,
+     "value": {
+      "pano_deck": 0.87,
+      "walkthrough_end": 0.658,
+      "walkthrough_inside_deck_edge_by": 0.012,
+      "walkthrough_min": 0.658
+     }
+    },
+    "clearances": {
+     "ok": true,
+     "value": {
+      "armchair_front_to_deck_edge": 0.06,
+      "armchair_gap": 0.11,
+      "armchair_to_bar_stool": 0.238,
+      "armchair_to_chowki": 0.07,
+      "bar_stool_to_backbar": 0.854,
+      "chowki_to_bar_end": 0.022,
+      "floor_cushion_to_west_armchair": 1.037,
+      "jhoola_back_to_living_sill": 1.356,
+      "jhoola_back_to_tulsi": 0.582,
+      "jhoola_beam_top_below_soffit": 0.429,
+      "jhoola_seat_corner_to_armchair": 0.817,
+      "jhoola_seat_front_to_deck_edge": 1.567,
+      "living_door_width_east_of_jhoola_post": 0.929,
+      "west_armchair_to_lounge_sill": 2.483
+     }
+    },
+    "lane_lounge_door_to_armchairs_free": {
+     "ok": true,
+     "value": {
+      "blocked_by": [],
+      "rect": [
+       1.262,
+       -4.2925,
+       3.72,
+       -3.345
+      ],
+      "width": 0.947
+     }
+    },
+    "loose_items_on_the_deck": {
+     "ok": true,
+     "value": {
+      "armchair_155": [
+       3.74,
+       -4.2325,
+       4.6099,
+       -3.381
+      ],
+      "armchair_156": [
+       4.72,
+       -4.2325,
+       5.5899,
+       -3.381
+      ],
+      "bar_stool_1": [
+       5.207,
+       -2.523,
+       5.733,
+       -1.997
+      ],
+      "bar_stool_2": [
+       5.207,
+       -3.143,
+       5.733,
+       -2.617
+      ],
+      "chowki": [
+       5.66,
+       -4.2625,
+       6.2919,
+       -3.6306
+      ],
+      "floor_cushion": [
+       2.1973,
+       -3.3304,
+       2.7027,
+       -2.825
+      ],
+      "hurricane_lamp": [
+       1.8992,
+       -1.3508,
+       2.1608,
+       -1.0892
+      ],
+      "jhoola": [
+       1.2973,
+       -2.725,
+       3.6027,
+       -2.075
+      ],
+      "lantern": [
+       6.0838,
+       -3.3246,
+       6.2562,
+       -3.1754
+      ],
+      "rug": [
+       1.5352,
+       -4.2125,
+       3.3648,
+       -2.1246
+      ],
+      "tulsi": [
+       1.3495,
+       -1.4931,
+       1.8505,
+       -1.0069
+      ],
+      "urli": [
+       5.8951,
+       -4.0874,
+       6.1768,
+       -3.8057
+      ]
+     }
+    },
+    "nothing_floats(|gap|<=1.5mm)": {
+     "ok": true,
+     "value": {
+      "armchair_155": 0.0,
+      "armchair_156": 0.0,
+      "bar_stool_1": -0.0,
+      "bar_stool_2": -0.0,
+      "chowki": 0.0,
+      "floor_cushion": 0.0,
+      "hurricane_lamp": 0.0,
+      "jhoola": 0.0,
+      "rug": 0.0,
+      "tulsi": -0.0005,
+      "urli_on_chowki": 0.001
+     }
+    },
+    "rug_between_jhoola_posts": {
+     "ok": true,
+     "value": {
+      "deck_edge": -4.2925,
+      "posts_inner_faces": [
+       1.507,
+       3.393
+      ],
+      "rug_x": [
+       1.5352,
+       3.3648
+      ],
+      "rug_y": [
+       -4.2125,
+       -2.1246
+      ]
+     }
+    },
+    "tulsi_planter_in_its_corner(not moved)": {
+     "ok": true,
+     "value": [
+      1.3495,
+      -1.4931,
+      -0.0195,
+      1.8505,
+      -1.0069,
+      1.4399
+     ]
+    },
+    "walking_lines>=0.80(grid)": {
+     "ok": true,
+     "value": {
+      "door_living": 1.506,
+      "door_lounge_on_deck": 1.112,
+      "obstacles": 125,
+      "widest_walker_m": {
+       "living_door__armchairs": 1.31,
+       "living_door__bar": 1.35,
+       "lounge_door__bar": 0.858,
+       "lounge_door__jhoola": 0.914,
+       "lounge_door__living_door": 0.858
+      }
+     }
+    }
+   },
+   "done": [
+    "jhoola: 'Deck & Terrace Garden \u2013 Jhoola swing #154' moved by (+0.000, +0.300, -0.0044) -> x 1.297..3.603, y -2.725..-2.075, z -0.019..2.471",
+    "rug: 'Deck & Terrace Garden \u2013 Rug #153' moved by (-0.131, +0.330, -0.0005) -> x 1.535..3.365, y -4.213..-2.125, z -0.020..-0.015",
+    "rug scaled x 0.93 about its centre (it was 1.967 m wide, the posts stand 1.886 m apart)",
+    "armchair 155: 'Deck & Terrace Garden \u2013 Armchair #155' moved by (+2.425, +0.443, -0.0047) -> x 3.740..4.610, y -4.233..-3.381, z -0.019..0.882",
+    "armchair 156: 'Deck & Terrace Garden \u2013 Armchair #156' moved by (+1.755, +0.443, -0.0046) -> x 4.720..5.590, y -4.233..-3.381, z -0.019..0.882",
+    "chowki: 'v8_decor Deck carved teak chowki' moved by (+3.406, -0.097, -0.0049) -> x 5.660..6.292, y -4.263..-3.631, z -0.019..0.301",
+    "urli: 'Deck & Terrace Garden \u2013 Urli #158' moved by (+3.406, -0.097, -0.0049) -> x 5.895..6.177, y -4.087..-3.806, z 0.302..0.383",
+    "floor cushion: 'v8_decor Deck saffron floor cushion' moved by (+0.550, +0.352, -0.0014) -> x 2.197..2.703, y -3.330..-2.825, z -0.015..0.161",
+    "hurricane lamp: 'v8_decor Deck brass hurricane lamp' moved by (-4.770, -0.440, -0.0000) -> x 1.899..2.161, y -1.351..-1.089, z -0.019..0.453",
+    "'v8_decor Deck brass hurricane lamp flame' (1.5 W point) moved with the lamp -> [2.03, -1.22, 0.203]",
+    "bar stool 1: 'Deck & Terrace Garden \u2013 Bar stool 1' moved by (+0.000, +0.400, +0.0005) -> x 5.207..5.733, y -2.523..-1.997, z -0.019..0.743",
+    "bar stool 2: 'Deck & Terrace Garden \u2013 Bar stool 2' moved by (+0.000, +0.400, +0.0005) -> x 5.207..5.733, y -3.143..-2.617, z -0.019..0.743",
+    "not moved: bar (backbar on the north wall + return on the deck east edge x 6.00..6.341), lantern #162 on the bar, the tulsi planter (its corner by the Living slider is free again), glazed planter / tree planters / column jasmine (they stand in the garden)"
+   ]
+  },
+  "MBALC": {
+   "checks": {
+    "balcony_tile_dims(drawing 120x240 outer, 110x220 clear)": {
+     "ok": true,
+     "value": {
+      "bbox": [
+       1.231,
+       -9.2125,
+       2.4,
+       -6.9125
+      ],
+      "l": 2.3,
+      "slab": [
+       1.2316,
+       2.36
+      ],
+      "w": 1.169
+     }
+    },
+    "roof_covers_balcony": {
+     "ok": true,
+     "value": [
+      1.231,
+      -9.2725,
+      2.4626,
+      -6.9125
+     ]
+    },
+    "roof_no_intersections": {
+     "ok": true,
+     "value": "none (it butts Ceilings / Walls and the top + east face of the MZ-03 RCC block)"
+    }
+   },
+   "done": [
+    "ASSUMPTION roof (a recessed balcony under the floor above): 'v8_deckplan roof Master Balcony slab' over the balcony slab x 1.231..2.4626, y -9.2725..-6.9125 (1.2316 x 2.36; drawing 120 x 240 outer, 110 x 220 clear), soffit 2.9, top 3.02; 0.23 x 0.50 edge beams (soffit 2.4) on the east, south and north edges; the south beam starts at the RCC block's east face x 1.840 (the block runs up to the soffit)"
+   ]
+  },
+  "ROOF": {
+   "checks": {
+    "beams_inside_roof_footprint_soffit_2.40": {
+     "ok": true,
+     "value": [
+      [
+       1.231,
+       -4.2925,
+       2.4,
+       6.341,
+       -4.0625,
+       2.9
+      ],
+      [
+       6.111,
+       -4.0625,
+       2.4,
+       6.341,
+       -0.745,
+       2.9
+      ]
+     ]
+    },
+    "downlights<=2_2700K": {
+     "ok": true,
+     "value": 2
+    },
+    "no_roof_slab_over_garden": {
+     "ok": true,
+     "value": {
+      "garden_m2": 26.3,
+      "outside_deck_rect": [],
+      "share": 0.0082,
+      "tie_beam_plan_m2": 0.216
+     }
+    },
+    "no_timber_in_roof": {
+     "ok": true,
+     "value": []
+    },
+    "roof_footprint==deck_rect(to_the_wall_face)": {
+     "ok": true,
+     "value": {
+      "deck_boards": [
+       1.231,
+       -4.2925,
+       6.341,
+       -0.7125
+      ],
+      "size": [
+       5.11,
+       3.6
+      ],
+      "slab": [
+       1.231,
+       -4.2925,
+       6.341,
+       -0.6925
+      ],
+      "wall_face": -0.6925
+     }
+    },
+    "roof_no_intersections": {
+     "ok": true,
+     "value": {
+      "jasmine_brushing_the_tie_beam": {},
+      "note": "none (it butts Ceilings / Walls / the column; the bar slat wall runs up to the soffit as it ran up to the wall head)"
+     }
+    },
+    "soffit_2.90_top_3.02": {
+     "ok": true,
+     "value": [
+      2.9,
+      3.02
+     ]
+    }
+   },
+   "done": [
+    "'v8_deckplan roof deck slab': x 1.231..6.341, y -4.2925..-0.6925 (the deck rect up to the wall face; it butts the 'Ceilings' slabs at x 1.231 and y -0.6925), soffit 2.9, top 3.02, 'Ceiling flat white'",
+    "'v8_deckplan roof deck beam south' / 'v8_deckplan roof deck beam east': 0.23 x 0.50 edge beams, soffit 2.4 (= the FD3 head line), along the open south edge (full length) and the open east edge (stops 3 mm short of the bar's slat-wall trim at y -0.742); white plaster, no timber",
+    "ROOF_TIE_BEAM: 'v8_deckplan roof deck tie beam to column' 0.23 wide, x 6.111..6.341, y -5.230..-4.2925 (0.94 m), soffit 2.4, top 3.02 (the roof's fascia line): the east edge beam carried on to the 74 x 74 column, which stands on the line of the deck's east edge in the drawing (scene: its east face is 2.1 cm inside that line), so that the roof's south-east corner is carried; 'v8_deckplan roof deck column head' brings the column (top 2.90) up to the roof top. 0.22 m2 of beam over the 26.3 m2 garden; no slab over the garden",
+    "downlight 0 at (2.45, -3.42): lens + antique-brass trim (linked mesh data of 'Bathroom 3 \u2013 downlight 0'), SPOT 20 W, 2700 K, cone 70 deg, blend 0.60, z 2.888",
+    "downlight 1 at (4.62, -3.0): lens + antique-brass trim (linked mesh data of 'Bathroom 3 \u2013 downlight 0'), SPOT 20 W, 2700 K, cone 70 deg, blend 0.60, z 2.888"
+   ]
+  },
+  "WBALC": {
+   "checks": {
+    "chairs_unmoved_passage>=0.75": {
+     "ok": true,
+     "value": {
+      "chairs": {
+       "186": [
+        -9.426,
+        1.595,
+        -0.0248,
+        -8.864,
+        2.2396,
+        0.8034
+       ],
+       "187": [
+        -9.426,
+        0.6154,
+        -0.02,
+        -8.864,
+        1.26,
+        1.0508
+       ],
+       "188": [
+        -9.426,
+        -3.185,
+        -0.02,
+        -8.864,
+        -2.5404,
+        1.101
+       ],
+       "189": [
+        -9.426,
+        -4.2796,
+        -0.0206,
+        -8.864,
+        -3.635,
+        0.8028
+       ]
+      },
+      "chairs_in_front_of_open_door_halves": {
+       "Bed 1": [
+        "187"
+       ],
+       "Bed 2": [
+        "189"
+       ]
+      },
+      "clear_width_chair_front_to_house_wall": 0.795,
+      "edited": [],
+      "note": "chairs as in the blend of record; they stood in front of the bedroom sliders before this module too"
+     }
+    },
+    "drift_plants_inside_parapet_outer_face": {
+     "ok": true,
+     "value": "218 drift plants checked, none past x -9.639"
+    },
+    "end_gardens_open_to_sky": {
+     "ok": true,
+     "value": {}
+    },
+    "mulch_mounds_inside_parapet": {
+     "ok": true,
+     "value": {}
+    },
+    "no_mulch_on_the_tile": {
+     "ok": true,
+     "value": {}
+    },
+    "plants_share_mesh_data": {
+     "ok": true,
+     "value": 18
+    },
+    "roof_footprint==tiled_strip": {
+     "ok": true,
+     "value": [
+      -9.069,
+      -5.4625,
+      -8.069,
+      4.7975
+     ]
+    },
+    "roof_no_intersections": {
+     "ok": true,
+     "value": "none (it butts Ceilings / Walls and the top of the NW-5/M2 duct box, z 2.90)"
+    },
+    "side_tables_no_intersections(plants excepted)": {
+     "ok": true,
+     "value": "none"
+    },
+    "side_tables_on_the_tile(|gap|<=1.5mm)": {
+     "ok": true,
+     "value": 0.0
+    },
+    "tile_footprint==1.00x10.26(2cm;shell,drawing_10.46)": {
+     "ok": true,
+     "value": {
+      "area_m2": 10.26,
+      "bbox": [
+       -9.069,
+       -5.4625,
+       -8.069,
+       4.7975
+      ],
+      "drawing_tile_length": 10.46,
+      "objects": [
+       "Floor West Balcony"
+      ],
+      "shell_deviation": "-0.20 m: the shell places the bedroom walls with 10 cm partitions; not changed by this module",
+      "want": [
+       -9.069,
+       -5.4625,
+       -8.069,
+       4.7975
+      ]
+     }
+    }
+   },
+   "done": [
+    "'v8_decor West Balcony bed cover' (a 0.70 m tile strip x -8.77..-8.07 over BOTH end gardens, y -7.81..-5.46 and 4.80..9.11) render- and viewport-hidden: the tile of 'Floor West Balcony' (x -9.069..-8.069, y -5.4625..4.7975 = 1.00 x 10.26 m) is the only tile left; the ends show the floor's 'Terrace soil'",
+    "end gardens (1.45 m wide, south y -7.8125..-5.4625, north y 4.7975..9.1075): bark mulch over the soil ('v8_deckplan W. Balcony end garden mulch south', 'v8_deckplan W. Balcony end garden mulch north', z -0.024 under the existing mounds), an 8 cm stone kerb across the tile at both ends ('v8_deckplan W. Balcony kerb south', 'v8_deckplan W. Balcony kerb north')",
+    "18 plants on the strip the tile cover used to hide (x -8.6..-8.2): linked-data duplicates of the existing west-balcony drift plants",
+    "WB_MOUNDS_TO_STRIP: 14 flat mulch mounds remapped in x (name, old x range, new x range): inside the parapet (x >= -9.515) and, along the tiled length, back to the planter-strip edge x -9.075: [('iceplant', [-9.805, -8.789], [-9.515, -9.075]), ('iceplant b', [-9.711, -8.859], [-9.515, -9.075]), ('iceplant c', [-9.84, -8.872], [-9.515, -8.872]), ('lantana orange', [-9.818, -8.703], [-9.515, -8.703]), ('lantana orange b', [-9.84, -8.752], [-9.515, -9.075]), ('lantana orange c', [-9.802, -8.868], [-9.515, -8.868]), ('lantana pink', [-9.8, -8.831], [-9.515, -9.075]), ('lantana pink b', [-9.86, -8.728], [-9.515, -9.075]), ('mondo', [-9.804, -8.832], [-9.515, -9.075]), ('mondo b', [-9.832, -8.798], [-9.515, -9.075]), ('mondo c', [-9.77, -8.947], [-9.515, -8.947]), ('periwinkle', [-9.578, -8.29], [-9.515, -8.29]), ('periwinkle b', [-9.702, -8.938], [-9.515, -8.938]), ('periwinkle c', [-9.806, -8.724], [-9.515, -9.075])]",
+    "WB_PLANTS_IN_PARAPET: 42 drift plants that reached past the parapet's outer face x -9.639 scaled in plan about the middle of their east edge to end at x -9.63 (name, old west-most vertex, plan factor): [('iceplant c 10', -9.654, 0.96), ('iceplant c 16', -9.701, 0.89), ('lantana orange 1', -9.855, 0.757), ('lantana orange 10', -9.824, 0.781), ('lantana orange 13', -9.724, 0.866), ('lantana orange 16', -9.733, 0.837), ('lantana orange 4', -9.703, 0.895), ('lantana orange 7', -9.762, 0.816), ('lantana orange b 1', -9.656, 0.957), ('lantana orange b 10', -9.752, 0.836), ('lantana orange b 13', -9.681, 0.909), ('lantana orange b 16', -9.798, 0.804), ('lantana orange b 4', -9.662, 0.943), ('lantana orange b 5', -9.647, 0.973), ('lantana orange b 7', -9.811, 0.778), ('lantana orange c 1', -9.764, 0.837), ('lantana orange c 10', -9.713, 0.88), ('lantana orange c 13', -9.787, 0.791), ('lantana orange c 16', -9.762, 0.825), ('lantana orange c 7', -9.816, 0.783), ('lantana pink 1', -9.707, 0.89), ('lantana pink 10', -9.794, 0.786), ('lantana pink 13', -9.778, 0.809), ('lantana pink 16', -9.744, 0.853), ('lantana pink 4', -9.829, 0.792), ('lantana pink 7', -9.677, 0.931), ('lantana pink 8', -9.678, 0.924), ('lantana pink b 1', -9.761, 0.863), ('lantana pink b 10', -9.68, 0.934), ('lantana pink b 13', -9.838, 0.739), ('lantana pink b 16', -9.65, 0.966), ('lantana pink b 4', -9.789, 0.791), ('lantana pink b 7', -9.881, 0.741), ('periwinkle b 1', -9.88, 0.729), ('periwinkle b 7', -9.692, 0.932), ('periwinkle b 8', -9.737, 0.838), ('periwinkle c 1', -9.679, 0.902), ('periwinkle c 13', -9.827, 0.79), ('periwinkle c 16', -9.675, 0.928), ('periwinkle c 18', -9.65, 0.976), ('periwinkle c 4', -9.672, 0.923), ('periwinkle c 7', -9.682, 0.927)]",
+    "'West Balcony \u2013 Decor' (the two side tables between the chair pairs) set down on the tile: dz -0.020",
+    "the four teak chairs keep their v8_cane places (back legs on the planter strip, fronts 0.79 m from the house wall): r1 had moved them 0.367 m onto the tile, which left a 0.43 m passage in front of the bedroom sliders",
+    "ASSUMPTION roof: 'v8_deckplan roof W. Balcony slab' x -9.069..-8.069, y -5.4625..4.7975, soffit 2.9, top 3.02; 0.23 x 0.50 edge beams (soffit 2.4) on the west edge and both ends; the end gardens and the planter strip stay open to sky"
+   ]
+  }
+ },
+ "created": [
+  "v8_deckplan deck boards",
+  "v8_deckplan deck kerb south",
+  "v8_deckplan deck kerb east",
+  "v8_deckplan garden lawn base",
+  "v8_deckplan garden stone margin a",
+  "v8_deckplan garden stone margin b",
+  "v8_deckplan garden mulch bar",
+  "v8_deckplan garden mulch column",
+  "v8_deckplan garden mulch east rim",
+  "v8_deckplan garden bar iceplant 1 #0",
+  "v8_deckplan garden bar iceplant 2 #1",
+  "v8_deckplan garden bar iceplant 3 #2",
+  "v8_deckplan garden bar iceplant 4 #3",
+  "v8_deckplan garden bar iceplant 1 #4",
+  "v8_deckplan garden bar iceplant 2 #5",
+  "v8_deckplan garden bar calathea 3 #6",
+  "v8_deckplan garden bar calathea 8 #7",
+  "v8_deckplan garden bar calathea 3 #8",
+  "v8_deckplan garden bar anthurium 9 #9",
+  "v8_deckplan garden bar anthurium 14 #10",
+  "v8_deckplan garden bar anthurium 9 #11",
+  "v8_deckplan garden column iceplant 3 #12",
+  "v8_deckplan garden column iceplant 4 #13",
+  "v8_deckplan garden column iceplant 1 #14",
+  "v8_deckplan garden lawn grass",
+  "v8_deckplan roof deck slab",
+  "v8_deckplan roof deck beam south",
+  "v8_deckplan roof deck beam east",
+  "v8_deckplan roof deck tie beam to column",
+  "v8_deckplan roof deck column head",
+  "v8_deckplan roof deck downlight 0 lens",
+  "v8_deckplan roof deck downlight 0 trim",
+  "v8_deckplan roof deck downlight 0 spot",
+  "v8_deckplan roof deck downlight 1 lens",
+  "v8_deckplan roof deck downlight 1 trim",
+  "v8_deckplan roof deck downlight 1 spot",
+  "v8_deckplan W. Balcony end garden mulch south",
+  "v8_deckplan W. Balcony end garden mulch north",
+  "v8_deckplan W. Balcony kerb south",
+  "v8_deckplan W. Balcony kerb north",
+  "v8_deckplan W. Balcony south lantana orange 3 #0",
+  "v8_deckplan W. Balcony south lantana orange 7 #1",
+  "v8_deckplan W. Balcony south lantana orange 12 #2",
+  "v8_deckplan W. Balcony south mondo 4 #3",
+  "v8_deckplan W. Balcony south mondo 9 #4",
+  "v8_deckplan W. Balcony south periwinkle b 3 #5",
+  "v8_deckplan W. Balcony north lantana pink b 2 #0",
+  "v8_deckplan W. Balcony north lantana pink b 9 #1",
+  "v8_deckplan W. Balcony north iceplant c 3 #2",
+  "v8_deckplan W. Balcony north iceplant c 8 #3",
+  "v8_deckplan W. Balcony north mondo c 2 #4",
+  "v8_deckplan W. Balcony north mondo c 7 #5",
+  "v8_deckplan W. Balcony north lantana orange c 4 #6",
+  "v8_deckplan W. Balcony north lantana orange c 11 #7",
+  "v8_deckplan W. Balcony north lantana pink b 13 #8",
+  "v8_deckplan W. Balcony north mondo c 11 #9",
+  "v8_deckplan W. Balcony north iceplant b 5 #10",
+  "v8_deckplan W. Balcony north lantana orange c 8 #11",
+  "v8_deckplan roof W. Balcony slab",
+  "v8_deckplan roof W. Balcony beam west",
+  "v8_deckplan roof W. Balcony beam south",
+  "v8_deckplan roof W. Balcony beam north",
+  "v8_deckplan roof Master Balcony slab",
+  "v8_deckplan roof Master Balcony beam east",
+  "v8_deckplan roof Master Balcony beam south",
+  "v8_deckplan roof Master Balcony beam north"
+ ],
+ "assumptions": {
+  "deck_depth": "the timber runs 3.60 m from the outer face of the Living wall (y -0.6925), as the drawing draws it; the drawing's \"350\" is measured from the face of the shaft piers, 10 cm proud of that wall, which the shell does not have at the deck.  The coordinator brief said 3.50 from the slider line (y -4.2125); DECK_DEPTH = 3.52 gives that back",
+  "deck_roof": "slab over exactly the deck rect (to the wall face), soffit 2.90, top 3.02, white; 0.23 x 0.50 edge beams south + east",
+  "roof_tie_beam": "ASSUMED (flag ROOF_TIE_BEAM): the east edge beam runs on 0.94 m over the garden to the 74 x 74 column and a head block brings the column up to the roof top, so that the roof's south-east corner is carried; 0.22 m2 of beam over the garden, no slab.  Off = the column stands free, the corner hangs",
+  "garden_corner": "the rounded SE corner (arc 204) stays the three chamfers of the existing parapet / balustrade / planter",
+  "west_balcony_roof": "ASSUMED: slab + edge beams over the tiled 1.00 x 10.26 m strip only; planter strip and end gardens open to sky",
+  "west_balcony_length": "the tiled length is 10.26 m in the shell, 10.46 m on the drawing (513 + 15 + 518): a shell deviation, not changed here",
+  "west_balcony_chairs": "the four teak chairs stay where v8_cane put them (back legs on the 45 cm planter strip, 0.79 m clear to the house wall); they stand in front of the bedroom sliders as before",
+  "master_balcony_roof": "ASSUMED: slab + edge beams over the balcony slab (recessed balcony under the floor above)",
+  "layout": "seats in one row facing south; the jhoola moved 0.30 m north, the rug scaled to 93 %, the bar stools 0.40 m north; the tulsi planter is not moved",
+  "camera": "walkthrough frames 2188-2261 walk along the deck's south edge (y -4.28..-3.75; 1.5 cm inside the timber edge at frame 2190); pano \"deck\" is taken at (4.4, -2.1) as on apartment-13c; the a2d worktree manifest still lists (3.4, -2.6), which is 0.14 m from the jhoola's east post"
+ },
+ "checks": {
+  "nothing_else_changed": {
+   "ok": true,
+   "value": {
+    "changed": [],
+    "removed": [],
+    "new_unowned": []
+   }
+  },
+  "nothing_indoors_changed": {
+   "ok": true,
+   "value": "146 pre-existing objects changed, all in outdoor collections: ['Deck & Terrace Garden', 'Structure', 'West Balcony']"
+  },
+  "nothing_deleted": {
+   "ok": true,
+   "value": []
+  },
+  "idempotent": {
+   "ok": true,
+   "value": "second apply: no object, matrix, material, visibility or energy change"
+  },
+  "idempotent_log": {
+   "ok": true,
+   "value": "second apply logs the same notes and check values"
+  }
+ },
+ "cleared_previous": 66,
+ "reset_to_original": 247,
+ "moved": {
+  "jhoola": {
+   "object": "Deck & Terrace Garden \u2013 Jhoola swing #154",
+   "delta": [
+    0.0,
+    0.3,
+    -0.0044
+   ],
+   "bbox": [
+    1.2973,
+    -2.725,
+    -0.019,
+    3.6027,
+    -2.075,
+    2.471
+   ]
+  },
+  "rug": {
+   "object": "Deck & Terrace Garden \u2013 Rug #153",
+   "delta": [
+    -0.1314,
+    0.3301,
+    -0.0005
+   ],
+   "bbox": [
+    1.5352,
+    -4.2125,
+    -0.02,
+    3.3648,
+    -2.1246,
+    -0.0153
+   ]
+  },
+  "armchair 155": {
+   "object": "Deck & Terrace Garden \u2013 Armchair #155",
+   "delta": [
+    2.425,
+    0.4432,
+    -0.0047
+   ],
+   "bbox": [
+    3.74,
+    -4.2325,
+    -0.019,
+    4.6099,
+    -3.381,
+    0.8817
+   ]
+  },
+  "armchair 156": {
+   "object": "Deck & Terrace Garden \u2013 Armchair #156",
+   "delta": [
+    1.755,
+    0.4432,
+    -0.0046
+   ],
+   "bbox": [
+    4.72,
+    -4.2325,
+    -0.019,
+    5.5899,
+    -3.381,
+    0.8817
+   ]
+  },
+  "chowki": {
+   "object": "v8_decor Deck carved teak chowki",
+   "delta": [
+    3.406,
+    -0.0965,
+    -0.0049
+   ],
+   "bbox": [
+    5.66,
+    -4.2625,
+    -0.019,
+    6.2919,
+    -3.6306,
+    0.301
+   ]
+  },
+  "urli": {
+   "object": "Deck & Terrace Garden \u2013 Urli #158",
+   "delta": [
+    3.406,
+    -0.0965,
+    -0.0049
+   ],
+   "bbox": [
+    5.8951,
+    -4.0874,
+    0.302,
+    6.1768,
+    -3.8057,
+    0.3828
+   ]
+  },
+  "floor cushion": {
+   "object": "v8_decor Deck saffron floor cushion",
+   "delta": [
+    0.55,
+    0.3523,
+    -0.0014
+   ],
+   "bbox": [
+    2.1973,
+    -3.3304,
+    -0.0153,
+    2.7027,
+    -2.825,
+    0.1614
+   ]
+  },
+  "hurricane lamp": {
+   "object": "v8_decor Deck brass hurricane lamp",
+   "delta": [
+    -4.77,
+    -0.44,
+    -0.0
+   ],
+   "bbox": [
+    1.8992,
+    -1.3508,
+    -0.019,
+    2.1608,
+    -1.0892,
+    0.4531
+   ]
+  },
+  "bar stool 1": {
+   "object": "Deck & Terrace Garden \u2013 Bar stool 1",
+   "delta": [
+    0.0,
+    0.4,
+    0.0005
+   ],
+   "bbox": [
+    5.207,
+    -2.523,
+    -0.019,
+    5.733,
+    -1.997,
+    0.7433
+   ]
+  },
+  "bar stool 2": {
+   "object": "Deck & Terrace Garden \u2013 Bar stool 2",
+   "delta": [
+    0.0,
+    0.4,
+    0.0005
+   ],
+   "bbox": [
+    5.207,
+    -3.143,
+    -0.019,
+    5.733,
+    -2.617,
+    0.7433
+   ]
+  }
+ },
+ "edited_objects": [
+  "Deck & Terrace Garden \u2013 Armchair #155",
+  "Deck & Terrace Garden \u2013 Armchair #156",
+  "Deck & Terrace Garden \u2013 Bar stool 1",
+  "Deck & Terrace Garden \u2013 Bar stool 2",
+  "Deck & Terrace Garden \u2013 Jhoola swing #154",
+  "Deck & Terrace Garden \u2013 Rug #153",
+  "Deck & Terrace Garden \u2013 Urli #158",
+  "Floor Deck & Terrace Garden",
+  "West Balcony \u2013 Decor",
+  "v8_decor Deck & Terrace Garden bed cover",
+  "v8_decor Deck brass hurricane lamp",
+  "v8_decor Deck brass hurricane lamp flame",
+  "v8_decor Deck carved teak chowki",
+  "v8_decor Deck saffron floor cushion",
+  "v8_decor W. Balcony drift iceplant 10",
+  "v8_decor W. Balcony drift iceplant 4",
+  "v8_decor W. Balcony drift iceplant c 10",
+  "v8_decor W. Balcony drift iceplant c 16",
+  "v8_decor W. Balcony drift iceplant c 5",
+  "v8_decor W. Balcony drift lantana orange 1",
+  "v8_decor W. Balcony drift lantana orange 10",
+  "v8_decor W. Balcony drift lantana orange 13",
+  "v8_decor W. Balcony drift lantana orange 16",
+  "v8_decor W. Balcony drift lantana orange 2",
+  "v8_decor W. Balcony drift lantana orange 4",
+  "v8_decor W. Balcony drift lantana orange 7",
+  "v8_decor W. Balcony drift lantana orange b 1",
+  "v8_decor W. Balcony drift lantana orange b 10",
+  "v8_decor W. Balcony drift lantana orange b 11",
+  "v8_decor W. Balcony drift lantana orange b 13",
+  "v8_decor W. Balcony drift lantana orange b 16",
+  "v8_decor W. Balcony drift lantana orange b 4",
+  "v8_decor W. Balcony drift lantana orange b 5",
+  "v8_decor W. Balcony drift lantana orange b 7",
+  "v8_decor W. Balcony drift lantana orange c 1",
+  "v8_decor W. Balcony drift lantana orange c 10",
+  "v8_decor W. Balcony drift lantana orange c 11",
+  "v8_decor W. Balcony drift lantana orange c 13",
+  "v8_decor W. Balcony drift lantana orange c 15",
+  "v8_decor W. Balcony drift lantana orange c 16",
+  "v8_decor W. Balcony drift lantana orange c 7",
+  "v8_decor W. Balcony drift lantana pink 1",
+  "v8_decor W. Balcony drift lantana pink 10",
+  "v8_decor W. Balcony drift lantana pink 13",
+  "v8_decor W. Balcony drift lantana pink 16",
+  "v8_decor W. Balcony drift lantana pink 4",
+  "v8_decor W. Balcony drift lantana pink 7",
+  "v8_decor W. Balcony drift lantana pink 8",
+  "v8_decor W. Balcony drift lantana pink b 1",
+  "v8_decor W. Balcony drift lantana pink b 10",
+  "v8_decor W. Balcony drift lantana pink b 13",
+  "v8_decor W. Balcony drift lantana pink b 16",
+  "v8_decor W. Balcony drift lantana pink b 4",
+  "v8_decor W. Balcony drift lantana pink b 7",
+  "v8_decor W. Balcony drift mondo 1",
+  "v8_decor W. Balcony drift mondo 14",
+  "v8_decor W. Balcony drift mondo c 9",
+  "v8_decor W. Balcony drift periwinkle 1",
+  "v8_decor W. Balcony drift periwinkle 12",
+  "v8_decor W. Balcony drift periwinkle 9",
+  "v8_decor W. Balcony drift periwinkle b 1",
+  "v8_decor W. Balcony drift periwinkle b 10",
+  "v8_decor W. Balcony drift periwinkle b 11",
+  "v8_decor W. Balcony drift periwinkle b 7",
+  "v8_decor W. Balcony drift periwinkle b 8",
+  "v8_decor W. Balcony drift periwinkle b 9",
+  "v8_decor W. Balcony drift periwinkle c 1",
+  "v8_decor W. Balcony drift periwinkle c 13",
+  "v8_decor W. Balcony drift periwinkle c 16",
+  "v8_decor W. Balcony drift periwinkle c 18",
+  "v8_decor W. Balcony drift periwinkle c 4",
+  "v8_decor W. Balcony drift periwinkle c 7",
+  "v8_decor W. Balcony mulch mound iceplant",
+  "v8_decor W. Balcony mulch mound iceplant b",
+  "v8_decor W. Balcony mulch mound iceplant c",
+  "v8_decor W. Balcony mulch mound lantana orange",
+  "v8_decor W. Balcony mulch mound lantana orange b",
+  "v8_decor W. Balcony mulch mound lantana orange c",
+  "v8_decor W. Balcony mulch mound lantana pink",
+  "v8_decor W. Balcony mulch mound lantana pink b",
+  "v8_decor W. Balcony mulch mound mondo",
+  "v8_decor W. Balcony mulch mound mondo b",
+  "v8_decor W. Balcony mulch mound mondo c",
+  "v8_decor W. Balcony mulch mound periwinkle",
+  "v8_decor W. Balcony mulch mound periwinkle b",
+  "v8_decor W. Balcony mulch mound periwinkle c",
+  "v8_decor West Balcony bed cover"
+ ],
+ "edited_children": 59,
+ "failed": []
+}
