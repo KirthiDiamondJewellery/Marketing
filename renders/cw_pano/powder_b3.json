@@ -10,10 +10,11 @@
  "ev": 0.0,
  "res": 4096,
  "spp": 64,
- "seconds": 864.5,
- "blend_sha256": "a09602a0d9237b7082cc67eaced65dc8a3b7c4cca48505d174e07d9624f070a6",
+ "seconds": 855.1,
+ "blend_sha256": "219b7e8fbe424dba6018fca7fe46bfe8fc7265982a1e4597f44d6391d51b719c",
  "worker": "v04",
  "band": 3,
+ "blend_branch": "apartment-13c-deckfix",
  "manifest_pos": [
   -4.44,
   1.45,
