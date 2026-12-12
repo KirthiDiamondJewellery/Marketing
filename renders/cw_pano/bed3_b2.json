@@ -10,8 +10,8 @@
  "ev": 0.5,
  "res": 4096,
  "spp": 64,
- "seconds": 1076.8,
- "blend_sha256": "a09602a0d9237b7082cc67eaced65dc8a3b7c4cca48505d174e07d9624f070a6",
+ "seconds": 1213.6,
+ "blend_sha256": "219b7e8fbe424dba6018fca7fe46bfe8fc7265982a1e4597f44d6391d51b719c",
  "worker": "v25",
  "band": 2,
  "pos_threejs": [
@@ -31,7 +31,7 @@
   "min_y": 0.23,
   "max_y": 0.52
  },
- "blend_branch": "apartment-13c-a2d",
- "blend_commit": "4725da7",
- "code_tree": "apartment-13c-a2d@4725da7"
+ "blend_branch": "apartment-13c-deckfix",
+ "blend_commit": "d52d573",
+ "code_tree": "apartment-13c-a2d@4a0f889"
 }
