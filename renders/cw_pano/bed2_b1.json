@@ -1,0 +1,33 @@
+{
+ "id": "bed2",
+ "room": "Bedroom 2",
+ "blender_xyz": [
+  -7.01,
+  -2.68,
+  1.5
+ ],
+ "wb": 3250.0,
+ "ev": 0.0,
+ "res": 4096,
+ "spp": 64,
+ "seconds": 1285.2,
+ "blend_sha256": "219b7e8fbe424dba6018fca7fe46bfe8fc7265982a1e4597f44d6391d51b719c",
+ "worker": "v20",
+ "band": 1,
+ "manifest_pos": [
+  -7.01,
+  1.5,
+  2.68
+ ],
+ "border": {
+  "min_x": 0.0,
+  "max_x": 1.0,
+  "min_y": 0.48,
+  "max_y": 0.77
+ },
+ "filled_rows": [
+  472,
+  1064
+ ],
+ "blend_branch": "apartment-13c-deckfix"
+}
