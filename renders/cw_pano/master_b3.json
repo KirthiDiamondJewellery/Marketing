@@ -1,0 +1,33 @@
+{
+ "id": "master",
+ "room": "Master Bedroom",
+ "blender_xyz": [
+  0.2,
+  -6.2,
+  1.5
+ ],
+ "wb": 3250.0,
+ "ev": 0.0,
+ "res": 4096,
+ "spp": 64,
+ "seconds": 929.5,
+ "blend_sha256": "219b7e8fbe424dba6018fca7fe46bfe8fc7265982a1e4597f44d6391d51b719c",
+ "band": 3,
+ "worker": "v17",
+ "pos_threejs": [
+  0.2,
+  1.5,
+  6.2
+ ],
+ "border": {
+  "min_x": 0.0,
+  "max_x": 1.0,
+  "min_y": 0.0,
+  "max_y": 0.27
+ },
+ "filled_rows": [
+  1496,
+  2047
+ ],
+ "code_commit": "4a0f889"
+}
