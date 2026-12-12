@@ -1,0 +1,34 @@
+{
+ "id": "family",
+ "room": "Family Lounge",
+ "blender_xyz": [
+  -0.6,
+  -4.0,
+  1.5
+ ],
+ "wb": 3000.0,
+ "ev": 0.0,
+ "res": 4096,
+ "spp": 64,
+ "seconds": 893.1,
+ "blend_sha256": "219b7e8fbe424dba6018fca7fe46bfe8fc7265982a1e4597f44d6391d51b719c",
+ "worker": "v04",
+ "band": 2,
+ "blend_branch": "apartment-13c-deckfix",
+ "manifest_pos": [
+  -0.6,
+  1.5,
+  4.0
+ ],
+ "border": {
+  "min_x": 0.0,
+  "max_x": 1.0,
+  "min_y": 0.23,
+  "max_y": 0.52,
+  "use_crop_to_border": false
+ },
+ "filled_rows": [
+  984,
+  1576
+ ]
+}
