@@ -1,0 +1,28 @@
+{
+ "id": "dining",
+ "room": "Dining",
+ "blender_xyz": [
+  -0.2,
+  3.2,
+  1.5
+ ],
+ "wb": 3500.0,
+ "ev": 0.0,
+ "res": 4096,
+ "spp": 64,
+ "seconds": 909.6,
+ "blend_sha256": "219b7e8fbe424dba6018fca7fe46bfe8fc7265982a1e4597f44d6391d51b719c",
+ "worker": "v11",
+ "band": 3,
+ "border": {
+  "min_x": 0.0,
+  "max_x": 1.0,
+  "min_y": 0.0,
+  "max_y": 0.27
+ },
+ "pos_threejs": [
+  -0.2,
+  1.5,
+  -3.2
+ ]
+}
