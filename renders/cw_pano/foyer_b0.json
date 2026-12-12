@@ -1,0 +1,28 @@
+{
+ "id": "foyer",
+ "room": "Foyer",
+ "blender_xyz": [
+  2.3,
+  4.75,
+  1.5
+ ],
+ "wb": 3800.0,
+ "ev": 0.0,
+ "res": 4096,
+ "spp": 64,
+ "seconds": 1227.8,
+ "blend_sha256": "219b7e8fbe424dba6018fca7fe46bfe8fc7265982a1e4597f44d6391d51b719c",
+ "worker": "v06",
+ "band": 0,
+ "pos_threejs": [
+  2.3,
+  1.5,
+  -4.75
+ ],
+ "border": {
+  "min_x": 0.0,
+  "max_x": 1.0,
+  "min_y": 0.73,
+  "max_y": 1.0
+ }
+}
