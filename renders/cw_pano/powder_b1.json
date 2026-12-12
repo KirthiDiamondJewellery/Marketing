@@ -10,8 +10,8 @@
  "ev": 0.0,
  "res": 4096,
  "spp": 64,
- "seconds": 792.2,
- "blend_sha256": "1535c4fecd6c7d7a4d6c0eb1b30d98360749debda9f0708ae460629ec45488d3",
+ "seconds": 816.6,
+ "blend_sha256": "219b7e8fbe424dba6018fca7fe46bfe8fc7265982a1e4597f44d6391d51b719c",
  "worker": "v06",
  "band": 1,
  "pos_threejs": [
