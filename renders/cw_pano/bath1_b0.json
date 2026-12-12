@@ -1,0 +1,28 @@
+{
+ "id": "bath1",
+ "room": "Bathroom 1",
+ "blender_xyz": [
+  -6.9,
+  3.93,
+  1.45
+ ],
+ "wb": 3000.0,
+ "ev": 0.0,
+ "res": 4096,
+ "spp": 64,
+ "seconds": 1126.5,
+ "blend_sha256": "219b7e8fbe424dba6018fca7fe46bfe8fc7265982a1e4597f44d6391d51b719c",
+ "worker": "v11",
+ "band": 0,
+ "border": {
+  "min_x": 0.0,
+  "max_x": 1.0,
+  "min_y": 0.73,
+  "max_y": 1.0
+ },
+ "pos_threejs": [
+  -6.9,
+  1.45,
+  -3.93
+ ]
+}
