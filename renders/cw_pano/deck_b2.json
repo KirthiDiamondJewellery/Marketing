@@ -1,0 +1,28 @@
+{
+ "id": "deck",
+ "room": "Deck & Terrace Garden",
+ "blender_xyz": [
+  4.4,
+  -2.1,
+  1.5
+ ],
+ "wb": 3500.0,
+ "ev": 0.0,
+ "res": 4096,
+ "spp": 64,
+ "seconds": 817.6,
+ "blend_sha256": "219b7e8fbe424dba6018fca7fe46bfe8fc7265982a1e4597f44d6391d51b719c",
+ "worker": "v06",
+ "band": 2,
+ "pos_threejs": [
+  4.4,
+  1.5,
+  2.1
+ ],
+ "border": {
+  "min_x": 0.0,
+  "max_x": 1.0,
+  "min_y": 0.23,
+  "max_y": 0.52
+ }
+}
