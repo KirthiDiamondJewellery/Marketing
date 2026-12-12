@@ -1,0 +1,37 @@
+{
+ "id": "powder",
+ "room": "Powder Room",
+ "blender_xyz": [
+  -4.44,
+  3.8,
+  1.45
+ ],
+ "wb": 3000.0,
+ "ev": 0.0,
+ "res": 4096,
+ "spp": 64,
+ "seconds": 986.1,
+ "blend_sha256": "219b7e8fbe424dba6018fca7fe46bfe8fc7265982a1e4597f44d6391d51b719c",
+ "worker": "v24",
+ "band": 2,
+ "pos_threejs": [
+  -4.44,
+  1.45,
+  -3.8
+ ],
+ "border": {
+  "use_border": true,
+  "use_crop_to_border": false,
+  "min_x": 0.0,
+  "max_x": 1.0,
+  "min_y": 0.23,
+  "max_y": 0.52
+ },
+ "filled_rows": [
+  984,
+  1576
+ ],
+ "blend_branch": "apartment-13c-deckfix",
+ "blend_commit": "d52d573",
+ "tool": "tools/pano_v8.py + band border (untracked copy)"
+}
