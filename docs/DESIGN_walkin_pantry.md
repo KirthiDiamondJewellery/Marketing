@@ -2,6 +2,9 @@
 
 Coordinates are Blender metres (x east, y north, z up; floor z 0, ceiling z 2.90). Source: out/plan.json and out/v7.blend (read only, not modified).
 
+> **Client change, Dec 5** ("Remove all the wooden ceiling features and remove the teal colour on the wall and replace with a textured wall on a white surface"): the two wet-kitchen teak rafters (and their wall plates) are **cancelled**. The wet-kitchen ceiling is plain flat white lime plaster at 2.90. The two antique-brass cylinder spots stay at the same plan positions (-5.95, 5.25) and (-4.12, 5.25), same aim, 2700 K, but surface-mounted on the plaster ceiling; the copper bell pendant hangs from a ceiling canopy at the same drop (bottom z 2.10). The rafter rows in sections 3 and 6 below are superseded (scene: scene/mods/v8_ceiling_wall.py).
+
+
 ## 0. Verdict (plain)
 - A closed walk-in pantry that takes the **full width of one end** of the wet kitchen does **not** fit under the rules. The room is only 2.52 x 2.60 m, and it is the only way into the Utility and, through the Utility, the Maid's Room.
 - The **closest variant that does fit** is a **U-shaped step-in pantry in the north-west corner** (internal 1.62 x 0.95 m). This needs **one change outside the wet kitchen**: the Utility door, in the 100 mm wet kitchen/Utility partition, moves 0.371 m south.

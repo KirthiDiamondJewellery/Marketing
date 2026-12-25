@@ -56,7 +56,7 @@ Every rule comes from the owner's own words or reference images (see `references
   | Foyer | emerald/teal walls, brass | oak, brass |
   | Living | red brick, rust, mustard, olive, tan leather | oak, brass, jute |
   | Dining | deep palm green, terracotta | oak, brass, teak |
-  | Kitchen | walnut, sage zellige, Calacatta marble | oak, brass |
+  | Kitchen, wet kitchen | deep olive paint, cream zellige, cream marble | brass, white plaster |
   | Family lounge | petrol and indigo, ochre, tan leather | oak, brass, brick |
   | Master suite | warm sand, burnt orange and terracotta, olive accents | oak, brass, cane |
   | Bathrooms | each different: sepia palm, green marble, stone relief and checker, warm beige with brick | brass, timber |
@@ -76,9 +76,11 @@ Every rule comes from the owner's own words or reference images (see `references
 
 ## Rooms
 
-- **The kitchen has warm walnut cabinets, glossy sage square zellige, a honed Calacatta marble island with waterfall ends, aged brass taps and pulls,
-  opal globe pendants and olive stools.** It is rustic, so it has no stainless hood and no chrome; the appliances are panelled.
-  <!-- 2026-12-03: "Warm walnut sage and marble sounds good ... make it feel rustic" -->
+- **Both kitchens have flat painted deep olive (`#4A4F35`) shaker cabinets, never a wood colour, with honed cream marble tops, cream zellige, antique
+  brass taps and pulls, and a white plaster hood. The wall facing the living room stays uncluttered; no wall is left blank where storage fits.**
+  No stainless hood and no chrome; the appliances are panelled or black.
+  Why: the client found the flat had too much wood, and the first kitchen wasted space and was cluttered on the wall facing the living room.
+  <!-- 2026-12-25: "there is too much wood i dont want a wood colour kitchen as well"; "deep olive"; "make the wet kitchen match the main kitchen" (replaces walnut + sage, 2026-12-03) -->
 - **The master suite is the special room: a king bed (1.93 m wide), a separate walk-in wardrobe reached from the bedroom, and the ensuite beyond
   it.**
   <!-- 2026-12-03: "Make the master bedroom more special, try to add a walk in wardrobe while still keeping a king size bed" -->
