@@ -1,0 +1,517 @@
+{
+ "package": "v9_mbalcony",
+ "revision": 2,
+ "drawing_cm": "120 x 240 outer, 110 x 220 clear, 10 past the north jamb of FD1, 30 past the south jamb",
+ "target": {
+  "outer": [
+   1.231,
+   -9.2625,
+   2.431,
+   -6.8625
+  ],
+  "clear": [
+   1.231,
+   -9.1625,
+   2.331,
+   -6.9625
+  ]
+ },
+ "was": {
+  "slab": [
+   1.231,
+   -9.2725,
+   2.4626,
+   -6.9125
+  ],
+  "tile": [
+   1.231,
+   -9.2125,
+   2.4,
+   -6.9125
+  ]
+ },
+ "assumptions": {
+  "kerb_height": "the drawing gives the 10 cm width only; top 5 cm over the tile",
+  "v8_deck_plan": "run after it; if v8_deck_plan.apply() is run again it rebuilds the roof at the old size and this module must follow"
+ },
+ "done": [
+  "'Floor slab' balcony part [1.231, -9.2725, 2.4626, -6.9125] -> [1.231, -9.2625, 2.431, -6.8625]",
+  "'Floor' terra tile [1.231, -9.2125, 2.4, -6.9125] -> [1.231, -9.1625, 2.331, -6.9625]",
+  "'v9_mbalcony block plaster': RCC block finished to x 1.861, y -9.2625..-8.9325, down to the slab",
+  "'v9_mbalcony kerb': 10 cm parapet base, z -0.035..0.03 (ASSUMED 5 cm over the tile), 'Stone threshold' like the deck kerb; south side from the RCC block x 1.861",
+  "'Balustrade Master Balcony glass and rail': glass planes x 2.381, y -9.2125 / -6.9125; clamps moved (side, old place, shift along the run) [('E', -8.974, 0.0305), ('E', -8.345, 0.0305), ('E', -7.84, 0.0305), ('E', -7.211, 0.0305), ('N', 1.5, -0.011), ('N', 2.153, -0.039), ('S', 1.5, 0.4801), ('S', 2.153, 0.0993)]; dz +0.049",
+  "shoe channels on the same lines; the south one starts at the RCC block",
+  "posts (moved only) in the corner squares of the channel: (2.381, -6.9125) and (2.381, -9.2125)",
+  "teak rails centred over glass and posts, top z 1.191 (1.211 over the tile; was 1.162)",
+  "roof slab and beams follow the outer rectangle [1.231, -9.2625, 2.431, -6.8625] (beams stay 0.23 x 0.50)",
+  "bougainvillea and pot moved by (-0.06, 0.092, 0.0)"
+ ],
+ "checks": {
+  "outer==1.200x2.400(1mm)": {
+   "ok": true,
+   "value": {
+    "size": [
+     1.2,
+     2.4
+    ],
+    "x": [
+     1.231,
+     2.431
+    ],
+    "y": [
+     -9.2625,
+     -6.8625
+    ]
+   }
+  },
+  "clear_tile==1.100x2.200(1mm)": {
+   "ok": true,
+   "value": {
+    "size": [
+     1.1,
+     2.2
+    ],
+    "x": [
+     1.231,
+     2.331
+    ],
+    "y": [
+     -9.1625,
+     -6.9625
+    ]
+   }
+  },
+  "clear_between_kerbs_and_kerb_width==0.100(1mm)": {
+   "ok": true,
+   "value": {
+    "clear_x": 1.1,
+    "clear_y": 2.2,
+    "east": 0.1,
+    "north": 0.1,
+    "south": 0.1
+   }
+  },
+  "past_FD1_jambs==0.10_north,0.30_south": {
+   "ok": true,
+   "value": {
+    "north": 0.1,
+    "south": 0.3
+   }
+  },
+  "guard_stands_on_the_kerb": {
+   "ok": true,
+   "value": "every vertex of glass, clamps, channel, posts and rails is over the 10 cm band"
+  },
+  "no_profile_stretched": {
+   "ok": true,
+   "value": "clamps rigid; posts 4 mm longer; panes, channels and rails changed length only, end profiles rigid"
+  },
+  "posts_on_kerb": {
+   "ok": true,
+   "value": [
+    0.03,
+    0.03
+   ]
+  },
+  "no_new_clash": {
+   "ok": true,
+   "value": {
+    "shoe_set_in_kerb_or_butt_joint": [
+     [
+      "Balustrade Master Balcony glass and rail",
+      "v9_mbalcony kerb"
+     ],
+     [
+      "Floor",
+      "v9_mbalcony block plaster"
+     ],
+     [
+      "Floor",
+      "v9_mbalcony kerb"
+     ],
+     [
+      "Master Balcony \u2013 rail post 0",
+      "Master Balcony \u2013 teak handrail 1"
+     ],
+     [
+      "Master Balcony \u2013 rail post 1",
+      "Master Balcony \u2013 teak handrail 1"
+     ],
+     [
+      "Master Balcony \u2013 teak handrail 0",
+      "Walls"
+     ],
+     [
+      "Master Balcony \u2013 teak handrail 2",
+      "v9_mbalcony block plaster"
+     ],
+     [
+      "Walls",
+      "v9_mbalcony block plaster"
+     ],
+     [
+      "Walls",
+      "v9_mbalcony kerb"
+     ],
+     [
+      "v8_deckplan roof Master Balcony beam south",
+      "v9_mbalcony block plaster"
+     ],
+     [
+      "v8_deckplan roof Master Balcony slab",
+      "v9_mbalcony block plaster"
+     ],
+     [
+      "v8_rooms Master balcony shoe channel 0",
+      "v9_mbalcony kerb"
+     ],
+     [
+      "v8_rooms Master balcony shoe channel 1",
+      "v9_mbalcony kerb"
+     ],
+     [
+      "v8_rooms Master balcony shoe channel 2",
+      "v9_mbalcony kerb"
+     ],
+     [
+      "v8_wallfix MZ-03 SE RCC block; 100 mm nib into the bedroo 1",
+      "v9_mbalcony block plaster"
+     ],
+     [
+      "v8_wallfix MZ-03 SE RCC block; 100 mm nib into the bedroo 3",
+      "v9_mbalcony block plaster"
+     ],
+     [
+      "v8_wallfix Sliding door Master Bed \u2013 Master Balcony sill",
+      "v9_mbalcony block plaster"
+     ],
+     [
+      "v8_wallfix Sliding door Master Bed \u2013 Master Balcony sill",
+      "v9_mbalcony kerb"
+     ],
+     [
+      "v9_mbalcony block plaster",
+      "v9_mbalcony kerb"
+     ]
+    ],
+    "cleared_by_this_module": [
+     [
+      "Balustrade Master Balcony glass and rail",
+      "Floor"
+     ],
+     [
+      "Balustrade Master Balcony glass and rail",
+      "v8_wallfix MZ-03 SE RCC block; 100 mm nib into the bedroo 1"
+     ],
+     [
+      "Floor",
+      "v8_rooms Master balcony shoe channel 2"
+     ],
+     [
+      "Master Balcony \u2013 teak handrail 0",
+      "Master Balcony \u2013 teak handrail 1"
+     ],
+     [
+      "Master Balcony \u2013 teak handrail 1",
+      "Master Balcony \u2013 teak handrail 2"
+     ],
+     [
+      "v8_deckplan roof Master Balcony beam south",
+      "v8_wallfix MZ-03 SE RCC block; 100 mm nib into the bedroo 1"
+     ],
+     [
+      "v8_deckplan roof Master Balcony beam south",
+      "v8_wallfix MZ-03 SE RCC block; 100 mm nib into the bedroo 3"
+     ],
+     [
+      "v8_rooms Master balcony shoe channel 0",
+      "v8_wallfix MZ-03 SE RCC block; 100 mm nib into the bedroo 1"
+     ],
+     [
+      "v8_rooms Master balcony shoe channel 2",
+      "v8_wallfix Sliding door Master Bed \u2013 Master Balcony sill"
+     ]
+    ],
+    "already_in_the_blend": [
+     [
+      "Balustrade Master Balcony glass and rail",
+      "v8_rooms Master balcony shoe channel 0"
+     ],
+     [
+      "Balustrade Master Balcony glass and rail",
+      "v8_rooms Master balcony shoe channel 1"
+     ],
+     [
+      "Balustrade Master Balcony glass and rail",
+      "v8_rooms Master balcony shoe channel 2"
+     ],
+     [
+      "Ceilings",
+      "Walls"
+     ],
+     [
+      "Ceilings",
+      "v8_deckplan roof Master Balcony slab"
+     ],
+     [
+      "Floor",
+      "Master Balcony \u2013 Chair #215_wood"
+     ],
+     [
+      "Floor",
+      "Walls"
+     ],
+     [
+      "Floor",
+      "v8_wallfix Sliding door Master Bed \u2013 Master Balcony sill"
+     ],
+     [
+      "Floor Master Bedroom",
+      "Walls"
+     ],
+     [
+      "Floor Master Bedroom",
+      "v8_walkin_a2d Master Bedroom \u2013 teak skirting"
+     ],
+     [
+      "Floor Master Bedroom",
+      "v8_wallfix MZ-03 SE RCC block; 100 mm nib into the bedroo 2"
+     ],
+     [
+      "Floor Master Bedroom",
+      "v8_wallfix MZ-12 RCC column 50 mm proud of the east wall  1"
+     ],
+     [
+      "Floor Master Bedroom",
+      "v8_wallfix Sliding door Master Bed \u2013 Master Balcony sill"
+     ],
+     [
+      "Floor slab",
+      "Walls"
+     ],
+     [
+      "Master Bedroom \u2013 Curtains #123_bracket0_arm",
+      "Walls"
+     ],
+     [
+      "Master Bedroom \u2013 Curtains #123_bracket1_arm",
+      "Walls"
+     ],
+     [
+      "Master Bedroom \u2013 Curtains #123_cloth1",
+      "Walls"
+     ],
+     [
+      "Master Bedroom \u2013 Curtains #123_cloth1",
+      "v8_walkin_a2d Master Bedroom \u2013 teak skirting"
+     ],
+     [
+      "Walls",
+      "v8_deckplan roof Master Balcony slab"
+     ],
+     [
+      "Walls",
+      "v8_walkin_a2d Master Bedroom \u2013 teak skirting"
+     ],
+     [
+      "Walls",
+      "v8_wallfix MZ-03 SE RCC block; 100 mm nib into the bedroo 1"
+     ],
+     [
+      "Walls",
+      "v8_wallfix MZ-03 SE RCC block; 100 mm nib into the bedroo 3"
+     ],
+     [
+      "Walls",
+      "v8_wallfix MZ-03 external ledge / duct (crossed box, 526) 1"
+     ],
+     [
+      "Walls",
+      "v8_wallfix MZ-12 RCC column 50 mm proud of the east wall  1"
+     ],
+     [
+      "Walls",
+      "v8_wallfix Sliding door Master Bed \u2013 Master Balcony frame"
+     ],
+     [
+      "Walls",
+      "v8_wallfix Sliding door Master Bed \u2013 Master Balcony sill"
+     ],
+     [
+      "v8_deckplan roof Master Balcony beam north",
+      "v8_deckplan roof Master Balcony slab"
+     ],
+     [
+      "v8_deckplan roof Master Balcony beam south",
+      "v8_deckplan roof Master Balcony slab"
+     ],
+     [
+      "v8_deckplan roof Master Balcony slab",
+      "v8_wallfix MZ-03 SE RCC block; 100 mm nib into the bedroo 1"
+     ],
+     [
+      "v8_deckplan roof Master Balcony slab",
+      "v8_wallfix MZ-03 SE RCC block; 100 mm nib into the bedroo 3"
+     ],
+     [
+      "v8_walkin_a2d Master Bedroom \u2013 teak skirting",
+      "v8_wallfix MZ-03 SE RCC block; 100 mm nib into the bedroo 2"
+     ],
+     [
+      "v8_walkin_a2d Master Bedroom \u2013 teak skirting",
+      "v8_wallfix MZ-12 RCC column 50 mm proud of the east wall  1"
+     ]
+    ]
+   }
+  },
+  "chair_plant_slider_clear": {
+   "ok": true,
+   "value": "none of the three clips anything it did not touch before"
+  },
+  "plant_to_glass>=5mm": {
+   "ok": true,
+   "value": 0.0359
+  },
+  "plant_to_block>=5mm": {
+   "ok": true,
+   "value": 0.0169
+  },
+  "rails_butt_no_overlap": {
+   "ok": true,
+   "value": [
+    [
+     1.231,
+     -6.9375,
+     1.151,
+     2.356,
+     -6.8875,
+     1.191
+    ],
+    [
+     2.356,
+     -9.2375,
+     1.151,
+     2.406,
+     -6.8875,
+     1.191
+    ],
+    [
+     1.861,
+     -9.2375,
+     1.151,
+     2.356,
+     -9.1875,
+     1.191
+    ]
+   ]
+  },
+  "posts_reach_the_rail": {
+   "ok": true,
+   "value": [
+    0.0,
+    0.0
+   ]
+  },
+  "slider_travel_free": {
+   "ok": true,
+   "value": {
+    "sweep_x": [
+     1.053,
+     1.209
+    ],
+    "wall_face": 1.231
+   }
+  },
+  "chair_on_tile_inside_clear": {
+   "ok": true,
+   "value": [
+    1.3786,
+    -7.9925,
+    -0.02,
+    1.916,
+    -7.5325,
+    0.83
+   ]
+  },
+  "roof==outer": {
+   "ok": true,
+   "value": [
+    [
+     1.231,
+     -9.2625,
+     2.9,
+     2.431,
+     -6.8625,
+     3.02
+    ],
+    [
+     2.201,
+     -9.2625,
+     2.4,
+     2.431,
+     -6.8625,
+     2.9
+    ],
+    [
+     1.232,
+     -7.0925,
+     2.4,
+     2.201,
+     -6.8625,
+     2.9
+    ],
+    [
+     1.861,
+     -9.2625,
+     2.4,
+     2.201,
+     -9.0325,
+     2.9
+    ]
+   ]
+  },
+  "idempotent": {
+   "ok": true,
+   "value": "second apply: no matrix, mesh, UV, material or visibility change; same check values"
+  },
+  "rest_of_floor_and_slab_mesh_untouched": {
+   "ok": true,
+   "value": {
+    "Floor": 20,
+    "Floor slab": 72
+   }
+  },
+  "nothing_else_changed": {
+   "ok": true,
+   "value": {
+    "objects_compared": 4929,
+    "edited_by_this_module": [
+     "Balustrade Master Balcony glass and rail",
+     "Floor",
+     "Floor slab",
+     "Master Balcony \u2013 rail post 0",
+     "Master Balcony \u2013 rail post 1",
+     "Master Balcony \u2013 teak handrail 0",
+     "Master Balcony \u2013 teak handrail 1",
+     "Master Balcony \u2013 teak handrail 2",
+     "v8_deckplan roof Master Balcony beam east",
+     "v8_deckplan roof Master Balcony beam north",
+     "v8_deckplan roof Master Balcony beam south",
+     "v8_deckplan roof Master Balcony slab",
+     "v8_decor Master Balcony bougainvillea",
+     "v8_decor Master Balcony bougainvillea pot",
+     "v8_decor Master Balcony bougainvillea pot clay",
+     "v8_rooms Master balcony shoe channel 0",
+     "v8_rooms Master balcony shoe channel 1",
+     "v8_rooms Master balcony shoe channel 2"
+    ],
+    "changed_in_this_run": 0
+   }
+  }
+ },
+ "created": [
+  "v9_mbalcony kerb",
+  "v9_mbalcony block plaster"
+ ],
+ "failed": []
+}

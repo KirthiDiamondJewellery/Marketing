@@ -1,0 +1,317 @@
+{
+ "package": "v9_kitchen",
+ "colourway": "C",
+ "removed": [],
+ "missing": [
+  "Kitchen v7.sage",
+  "Kitchen v7.terrazzo",
+  "Kitchen v7.range",
+  "Kitchen v7.black",
+  "Kitchen v7.iron",
+  "Kitchen v7.glass",
+  "Kitchen v7.oven_glass",
+  "Kitchen v7.steel",
+  "Kitchen v7.steel_satin",
+  "Kitchen v7.spot",
+  "Kitchen v7.hood_in",
+  "Kitchen v7.brass",
+  "Kitchen v7.bulb",
+  "Kitchen v7.copper",
+  "Kitchen v7.enamel",
+  "Kitchen v7.enamel_in",
+  "Kitchen v7.fireclay",
+  "Kitchen v7.cab_in",
+  "Kitchen v7.cab_led",
+  "Kitchen v7.glass_clear",
+  "Kitchen v7.glaze_indigo",
+  "Kitchen v7.glaze_ivory",
+  "Kitchen v7.glaze_ochre",
+  "Kitchen v7.glaze_sage",
+  "Kitchen v7.oak",
+  "Kitchen v7.mustard",
+  "Kitchen v7.teak",
+  "Kitchen v7.teak_dark",
+  "Kitchen v7.euc",
+  "Kitchen v7.flower",
+  "Kitchen v7.leaf",
+  "Kitchen v7.leaf2",
+  "Kitchen v7.lemon",
+  "Kitchen v7.soil",
+  "Kitchen v7.stem",
+  "Kitchen v7.terracotta",
+  "Kitchen v7.tea towel",
+  "Kitchen v7.frame_wood",
+  "Kitchen v7.frosted",
+  "Kitchen v7 \u2013 botanical print",
+  "Kitchen v7 \u2013 runner rug",
+  "Kitchen v7 \u2013 teak skirting",
+  "Kitchen v7 \u2013 pendant light 3",
+  "Kitchen v7 \u2013 picture light 1",
+  "v8_cw Kitchen \u2013 tall dresser sage frieze (cornice to ceiling)",
+  "Kitchen \u2013 Vase #58"
+ ],
+ "modified": [
+  "Kitchen arch wall: opening x -2.769..0.181, spring 1.85, crown 2.55",
+  "Kitchen v7 \u2013 beam spot 1: moved to the section-11 position, 2700 K",
+  "Kitchen v7 \u2013 beam spot 2: moved to the section-11 position, 2700 K",
+  "Kitchen v7 \u2013 beam spot 3: moved to the section-11 position, 2700 K",
+  "Kitchen v7 \u2013 beam spot 4: moved to the section-11 position, 2700 K",
+  "Kitchen v7 \u2013 beam spot 5: moved to the section-11 position, 2700 K",
+  "Kitchen v7 \u2013 beam spot 6: moved to the section-11 position, 2700 K",
+  "Kitchen v7 \u2013 pendant light 1: moved into the opal pendant",
+  "Kitchen v7 \u2013 pendant light 2: moved into the opal pendant",
+  "Kitchen v7 \u2013 window frame: material -> v9_kitchen window steel black",
+  "Kitchen v7 \u2013 window sill: material -> v9_kitchen calacatta marble"
+ ],
+ "created": [
+  "v9_kitchen Main kitchen (root)",
+  "v9_kitchen Zellige field.tile",
+  "v9_kitchen Zellige field.grout",
+  "v9_kitchen West cabinet.west",
+  "v9_kitchen West cabinet.stone",
+  "v9_kitchen West cabinet.shadow_west",
+  "v9_kitchen West cabinet.led",
+  "v9_kitchen West cabinet.ivory",
+  "v9_kitchen West cabinet.interior",
+  "v9_kitchen West cabinet.fluted",
+  "v9_kitchen Stools.stool_frame",
+  "v9_kitchen Stools.stool",
+  "v9_kitchen Stools.brass",
+  "v9_kitchen Skirting.teak",
+  "v9_kitchen Runner.weave",
+  "v9_kitchen Runner.fringe",
+  "v9_kitchen Plaster band.wall",
+  "v9_kitchen Pendants.brass",
+  "v9_kitchen Pendant glass.opal",
+  "v9_kitchen Objects.twig",
+  "v9_kitchen Objects.terracotta",
+  "v9_kitchen Objects.stone",
+  "v9_kitchen Objects.lime",
+  "v9_kitchen Objects.leaf2",
+  "v9_kitchen Objects.leaf",
+  "v9_kitchen Objects.ivory",
+  "v9_kitchen North run.steel",
+  "v9_kitchen North run.shadow",
+  "v9_kitchen North run.plinth",
+  "v9_kitchen North run.north",
+  "v9_kitchen North run.marble",
+  "v9_kitchen North run.fireclay",
+  "v9_kitchen North run.brass",
+  "v9_kitchen Island.shadow_island",
+  "v9_kitchen Island.plinth_island",
+  "v9_kitchen Island.marble",
+  "v9_kitchen Island.led",
+  "v9_kitchen Island.island",
+  "v9_kitchen Island.brass",
+  "v9_kitchen island overhang light",
+  "v9_kitchen Hood.plaster",
+  "v9_kitchen Hood.led",
+  "v9_kitchen Hood.filter",
+  "v9_kitchen Hood.brass",
+  "v9_kitchen hood light",
+  "v9_kitchen Hob.iron",
+  "v9_kitchen Hob.hob",
+  "v9_kitchen Hob.brass",
+  "v9_kitchen glazed bay light 2",
+  "v9_kitchen glazed bay light 1",
+  "v9_kitchen East bank.shadow",
+  "v9_kitchen East bank.plinth",
+  "v9_kitchen East bank.oven",
+  "v9_kitchen East bank.brass",
+  "v9_kitchen East bank.bank",
+  "v9_kitchen Duct (concealed).duct",
+  "v9_kitchen Ceiling spots.lens",
+  "v9_kitchen Ceiling spots.brass"
+ ],
+ "notes": [],
+ "measurements": {
+  "ceiling_z": 2.903,
+  "carcass_volume_m3": {
+   "North run": 1.633,
+   "East bank": 5.5837,
+   "Island": 0.5881,
+   "West cabinet": 0.8667
+  },
+  "objects": [
+   "ivory",
+   "lime",
+   "olive"
+  ],
+  "parts": 1118,
+  "triangles": 135440,
+  "removed_first_run": 48
+ },
+ "asserts": {
+  "clearances": {
+   "ok": true,
+   "value": {
+    "north worktop - island": [
+     1.067,
+     "need",
+     1.05
+    ],
+    "north fronts - island fronts": [
+     1.127,
+     "need",
+     1.05
+    ],
+    "island - east bank": [
+     1.06,
+     "need",
+     1.05
+    ],
+    "island - bank pulls": [
+     1.0292,
+     "need",
+     0.9
+    ],
+    "island - arch E reveal": [
+     1.05,
+     "need",
+     1.0499
+    ],
+    "island - west cabinet": [
+     0.94,
+     "need",
+     0.9
+    ],
+    "arch W corner - island corner": [
+     0.9177,
+     "need",
+     0.9
+    ],
+    "arch W corner - stool": [
+     0.9298,
+     "need",
+     0.9
+    ],
+    "wet-kitchen opening S jamb": [
+     0.1,
+     "need",
+     0.0
+    ],
+    "wet-kitchen opening N jamb": [
+     0.277,
+     "need",
+     0.0
+    ],
+    "hood - pan supports": [
+     0.69,
+     "need",
+     0.65
+    ],
+    "pendant - worktop": [
+     0.8,
+     "need",
+     0.75
+    ]
+   }
+  },
+  "inside_room": {
+   "ok": true,
+   "value": []
+  },
+  "tall_units_reach_ceiling": {
+   "ok": true,
+   "value": {
+    "East bank": 2.904,
+    "West cabinet": 2.904,
+    "Hood": 2.904,
+    "Plaster band": 2.904
+   }
+  },
+  "nothing_floats": {
+   "ok": true,
+   "value": "1118 parts all chained to floor, wall or ceiling"
+  },
+  "no_solid_clash": {
+   "ok": true,
+   "value": []
+  },
+  "no_coplanar_overlap": {
+   "ok": true,
+   "value": []
+  },
+  "no_wood_but_skirting": {
+   "ok": true,
+   "value": {
+    "v9_kitchen Skirting.teak": "V7 old teak"
+   }
+  },
+  "painted_edges_eased_2mm": {
+   "ok": true,
+   "value": [
+    0.002
+   ]
+  },
+  "old_fitout_gone": {
+   "ok": true,
+   "value": []
+  },
+  "nothing_else_changed": {
+   "ok": true,
+   "value": {
+    "changed": [],
+    "gone": []
+   }
+  },
+  "lights_2700K": {
+   "ok": true,
+   "value": {
+    "Kitchen v7 \u2013 beam spot 1": 2700.0,
+    "Kitchen v7 \u2013 beam spot 2": 2700.0,
+    "Kitchen v7 \u2013 beam spot 3": 2700.0,
+    "Kitchen v7 \u2013 beam spot 4": 2700.0,
+    "Kitchen v7 \u2013 beam spot 5": 2700.0,
+    "Kitchen v7 \u2013 beam spot 6": 2700.0,
+    "Kitchen v7 \u2013 pendant light 1": 2700.0,
+    "Kitchen v7 \u2013 pendant light 2": 2700.0,
+    "v9_kitchen glazed bay light 1": 2700.0,
+    "v9_kitchen glazed bay light 2": 2700.0,
+    "v9_kitchen hood light": 2700.0,
+    "v9_kitchen island overhang light": 2700.0
+   }
+  },
+  "arch_opening_2.95": {
+   "ok": true,
+   "value": [
+    -2.799,
+    -2.788,
+    -2.778,
+    -2.771,
+    -2.769,
+    0.181,
+    0.183,
+    0.19,
+    0.2,
+    0.211
+   ]
+  },
+  "wet_kitchen_opening_clear": {
+   "ok": true,
+   "value": []
+  },
+  "idempotent": {
+   "ok": true,
+   "value": {
+    "diff": []
+   }
+  }
+ },
+ "summary": {
+  "clearances": true,
+  "inside_room": true,
+  "tall_units_reach_ceiling": true,
+  "nothing_floats": true,
+  "no_solid_clash": true,
+  "no_coplanar_overlap": true,
+  "no_wood_but_skirting": true,
+  "painted_edges_eased_2mm": true,
+  "old_fitout_gone": true,
+  "nothing_else_changed": true,
+  "lights_2700K": true,
+  "arch_opening_2.95": true,
+  "wet_kitchen_opening_clear": true,
+  "idempotent": true
+ }
+}

@@ -1,0 +1,667 @@
+{
+ "package": "v9_wetkitchen",
+ "colourway": "C",
+ "geometry": [
+  "v8_scullery S run.sage: 1 x old front -6.289..-5.529 z 0.104 removed",
+  "v8_scullery S run.sage: 1 x old front -4.929..-4.349 z 0.726 removed",
+  "v8_scullery S run.sage: 1 x old front -4.929..-4.349 z 0.415 removed",
+  "v8_scullery S run.sage: 1 x old front -4.929..-4.349 z 0.104 removed",
+  "v8_scullery S run.sage: 1 x old front -4.349..-3.787 z 0.486 removed",
+  "v8_scullery S run.sage: 1 x old front -4.349..-3.787 z 0.104 removed",
+  "v8_scullery S run.bronze: 14 x cup-pull part removed",
+  "v8_scullery dishwasher door.sage: 1 x old front removed",
+  "v8_scullery dishwasher door.bronze: 2 x cup-pull part removed",
+  "v8_scullery S run.terrazzo: 9 x worktop board removed",
+  "v8_scullery S run.terrazzo: 1 x full-height back splash removed",
+  "v8_scullery uppers.pane: 4 x clear pane removed",
+  "v8_scullery uppers.sage: 1 x old front -6.271..-5.905 z 2.133 removed",
+  "v8_scullery uppers.sage: 1 x old front -5.905..-5.538 z 2.133 removed",
+  "v8_scullery uppers.sage: 1 x old front -5.520..-5.229 z 2.133 removed",
+  "v8_scullery uppers.sage: 1 x old front -5.229..-4.938 z 2.133 removed",
+  "v8_scullery uppers.sage: 1 x old front -4.920..-4.639 z 2.133 removed",
+  "v8_scullery uppers.sage: 1 x old front -4.639..-4.358 z 2.133 removed",
+  "v8_scullery uppers.sage: 1 x old front -4.340..-4.063 z 2.133 removed",
+  "v8_scullery uppers.sage: 1 x old front -4.063..-3.787 z 2.133 removed",
+  "v8_scullery uppers.sage: 7 x old front -4.920..-4.639 z 1.468 removed",
+  "v8_scullery uppers.sage: 7 x old front -4.639..-4.358 z 1.468 removed",
+  "v8_scullery uppers.sage: 7 x old front -4.340..-4.063 z 1.468 removed",
+  "v8_scullery uppers.sage: 7 x old front -4.063..-3.787 z 1.468 removed",
+  "v8_scullery uppers.bronze: 12 x knob part removed",
+  "v8_scullery uppers.sage: 2 x crown / cornice part removed",
+  "v8_scullery uppers.sage_in: 1 x locker carcass removed",
+  "v8_scullery N larder wall.sage: 7 x cornice / pilaster part removed",
+  "v8_scullery tall W leaf lower.sage: 1 x old front -6.269..-5.649 z 0.103 removed",
+  "v8_scullery tall W leaf lower.bronze: 1 x knob part removed",
+  "v8_scullery tall W leaf upper.sage: 1 x old front -6.269..-5.649 z 2.413 removed",
+  "v8_scullery tall W leaf upper.bronze: 1 x knob part removed",
+  "v8_scullery larder W leaf lower.sage: 1 x old front -5.609..-5.030 z 0.103 removed",
+  "v8_scullery larder W leaf lower.bronze: 1 x knob part removed",
+  "v8_scullery larder W leaf upper.sage: 1 x old front -5.609..-5.030 z 2.413 removed",
+  "v8_scullery larder W leaf upper.bronze: 1 x knob part removed",
+  "v8_scullery larder E leaf lower.sage: 1 x old front -5.027..-4.449 z 0.103 removed",
+  "v8_scullery larder E leaf lower.bronze: 1 x knob part removed",
+  "v8_scullery larder E leaf upper.sage: 1 x old front -5.027..-4.449 z 2.413 removed",
+  "v8_scullery larder E leaf upper.bronze: 1 x knob part removed",
+  "v8_scullery tall E leaf lower.sage: 1 x old front -4.409..-3.789 z 0.103 removed",
+  "v8_scullery tall E leaf lower.bronze: 1 x knob part removed",
+  "v8_scullery tall E leaf upper.sage: 1 x old front -4.409..-3.789 z 2.413 removed",
+  "v8_scullery tall E leaf upper.bronze: 1 x knob part removed",
+  "Wet Kitchen \u2013 copper bell pendant shade: 1 x brass bell removed",
+  "Wet Kitchen \u2013 copper bell pendant opal diffuser: 1 x diffuser disc removed",
+  "Wet Kitchen \u2013 copper bell pendant opal diffuser: 2 x spare rod / rose removed",
+  "Wet Kitchen \u2013 copper bell pendant rod: 1 x old rod removed",
+  "Wet Kitchen \u2013 copper bell pendant rod: 2 x spare cap / rose removed"
+ ],
+ "repainted": [
+  "v8_scullery S run.skirt: PBR Floor terra -> v9_wetkitchen plinth",
+  "v8_scullery N larder wall.skirt: PBR Floor terra -> v9_wetkitchen plinth",
+  "v8_scullery landing bowls 0 0: v8_scullery indigo stoneware -> v9_wetkitchen ivory stoneware",
+  "v8_scullery landing bowls 0 1: v8_scullery indigo stoneware -> v9_wetkitchen ivory stoneware",
+  "v8_scullery landing bowls 0 2: v8_scullery indigo stoneware -> v9_wetkitchen ivory stoneware",
+  "v8_scullery landing bowls 1 0: v8_scullery sage stoneware -> v9_wetkitchen ivory stoneware",
+  "v8_scullery landing bowls 1 1: v8_scullery sage stoneware -> v9_wetkitchen ivory stoneware",
+  "v8_scullery landing bowls 1 2: v8_scullery sage stoneware -> v9_wetkitchen ivory stoneware",
+  "v8_scullery landing cup 00: v8_scullery indigo stoneware -> v9_wetkitchen ivory stoneware",
+  "v8_scullery landing cup 01: v8_scullery cream stoneware -> v9_wetkitchen ivory stoneware",
+  "v8_scullery landing cup 02: v8_scullery indigo stoneware -> v9_wetkitchen ivory stoneware",
+  "v8_scullery landing cup 10: v8_scullery indigo stoneware -> v9_wetkitchen ivory stoneware",
+  "v8_scullery landing cup 11: v8_scullery cream stoneware -> v9_wetkitchen ivory stoneware",
+  "v8_scullery landing cup 12: v8_scullery indigo stoneware -> v9_wetkitchen ivory stoneware",
+  "v8_scullery landing katori 0: v8_scullery sage stoneware -> v9_wetkitchen ivory stoneware",
+  "v8_scullery landing katori 1: v8_scullery sage stoneware -> v9_wetkitchen ivory stoneware",
+  "v8_scullery rack bowls 0 0: v8_scullery cream stoneware -> v9_wetkitchen ivory stoneware",
+  "v8_scullery rack bowls 0 1: v8_scullery cream stoneware -> v9_wetkitchen ivory stoneware",
+  "v8_scullery rack bowls 0 2: v8_scullery cream stoneware -> v9_wetkitchen ivory stoneware",
+  "v8_scullery rack bowls 1 0: v8_scullery indigo stoneware -> v9_wetkitchen ivory stoneware",
+  "v8_scullery rack bowls 1 1: v8_scullery indigo stoneware -> v9_wetkitchen ivory stoneware",
+  "v8_scullery rack bowls 1 2: v8_scullery indigo stoneware -> v9_wetkitchen ivory stoneware",
+  "v8_scullery rack cup 00: v8_scullery sage stoneware -> v9_wetkitchen ivory stoneware",
+  "v8_scullery rack cup 01: v8_scullery cream stoneware -> v9_wetkitchen ivory stoneware",
+  "v8_scullery rack cup 02: v8_scullery sage stoneware -> v9_wetkitchen ivory stoneware",
+  "v8_scullery rack cup 10: v8_scullery sage stoneware -> v9_wetkitchen ivory stoneware",
+  "v8_scullery rack cup 11: v8_scullery cream stoneware -> v9_wetkitchen ivory stoneware",
+  "v8_scullery rack cup 12: v8_scullery sage stoneware -> v9_wetkitchen ivory stoneware",
+  "v8_scullery rack cup 13: v8_scullery cream stoneware -> v9_wetkitchen ivory stoneware",
+  "v8_scullery rack plate 00: v8_scullery cream stoneware -> v9_wetkitchen ivory stoneware",
+  "v8_scullery rack plate 01: v8_scullery cream stoneware -> v9_wetkitchen ivory stoneware",
+  "v8_scullery rack plate 02: v8_scullery cream stoneware -> v9_wetkitchen ivory stoneware",
+  "v8_scullery rack plate 03: v8_scullery cream stoneware -> v9_wetkitchen ivory stoneware",
+  "v8_scullery rack plate 04: v8_scullery cream stoneware -> v9_wetkitchen ivory stoneware",
+  "v8_scullery rack plate 05: v8_scullery cream stoneware -> v9_wetkitchen ivory stoneware",
+  "v8_scullery rack plate 10: v8_scullery cream stoneware -> v9_wetkitchen ivory stoneware",
+  "v8_scullery rack plate 11: v8_scullery sage stoneware -> v9_wetkitchen ivory stoneware",
+  "v8_scullery rack plate 110: v8_scullery sage stoneware -> v9_wetkitchen ivory stoneware",
+  "v8_scullery rack plate 12: v8_scullery indigo stoneware -> v9_wetkitchen ivory stoneware",
+  "v8_scullery rack plate 13: v8_scullery cream stoneware -> v9_wetkitchen ivory stoneware",
+  "v8_scullery rack plate 14: v8_scullery sage stoneware -> v9_wetkitchen ivory stoneware",
+  "v8_scullery rack plate 15: v8_scullery indigo stoneware -> v9_wetkitchen ivory stoneware",
+  "v8_scullery rack plate 16: v8_scullery cream stoneware -> v9_wetkitchen ivory stoneware",
+  "v8_scullery rack plate 17: v8_scullery sage stoneware -> v9_wetkitchen ivory stoneware",
+  "v8_scullery rack plate 18: v8_scullery indigo stoneware -> v9_wetkitchen ivory stoneware",
+  "v8_scullery rack plate 19: v8_scullery cream stoneware -> v9_wetkitchen ivory stoneware",
+  "v8_scullery sink brush handle: v8_scullery light oak Z -> v9_wetkitchen ivory stoneware",
+  "v8_scullery larder 1.40 dabba 0 cap: Antique brass -> v9_wetkitchen aged brass",
+  "v8_scullery larder 1.40 dabba 1 cap: Antique brass -> v9_wetkitchen aged brass",
+  "v8_scullery larder 2.15 brass vessel 0: Antique brass -> v9_wetkitchen aged brass",
+  "v8_scullery larder E rack spice 00 lid: Antique brass -> v9_wetkitchen aged brass",
+  "v8_scullery larder E rack spice 01 lid: Antique brass -> v9_wetkitchen aged brass",
+  "v8_scullery larder E rack spice 02 lid: Antique brass -> v9_wetkitchen aged brass",
+  "v8_scullery larder E rack spice 03 lid: Antique brass -> v9_wetkitchen aged brass",
+  "v8_scullery larder E rack spice 04 lid: Antique brass -> v9_wetkitchen aged brass",
+  "v8_scullery larder E rack spice 05 lid: Antique brass -> v9_wetkitchen aged brass",
+  "v8_scullery larder E rack spice 06 lid: Antique brass -> v9_wetkitchen aged brass",
+  "v8_scullery larder E rack spice 20 lid: Antique brass -> v9_wetkitchen aged brass",
+  "v8_scullery larder E rack spice 21 lid: Antique brass -> v9_wetkitchen aged brass",
+  "v8_scullery larder E rack spice 22 lid: Antique brass -> v9_wetkitchen aged brass",
+  "v8_scullery larder E rack spice 23 lid: Antique brass -> v9_wetkitchen aged brass",
+  "v8_scullery larder E rack spice 24 lid: Antique brass -> v9_wetkitchen aged brass",
+  "v8_scullery larder E rack spice 25 lid: Antique brass -> v9_wetkitchen aged brass",
+  "v8_scullery larder E rack spice 26 lid: Antique brass -> v9_wetkitchen aged brass",
+  "v8_scullery larder E rack spice 40 lid: Antique brass -> v9_wetkitchen aged brass",
+  "v8_scullery larder E rack spice 41 lid: Antique brass -> v9_wetkitchen aged brass",
+  "v8_scullery larder E rack spice 42 lid: Antique brass -> v9_wetkitchen aged brass",
+  "v8_scullery larder E rack spice 43 lid: Antique brass -> v9_wetkitchen aged brass",
+  "v8_scullery larder E rack spice 44 lid: Antique brass -> v9_wetkitchen aged brass",
+  "v8_scullery larder E rack spice 45 lid: Antique brass -> v9_wetkitchen aged brass",
+  "v8_scullery larder E rack spice 46 lid: Antique brass -> v9_wetkitchen aged brass",
+  "v8_scullery larder kitchen scales base: Antique brass -> v9_wetkitchen aged brass",
+  "v8_scullery larder kitchen scales body: Antique brass -> v9_wetkitchen aged brass",
+  "v8_scullery larder kitchen scales bowl: Antique brass -> v9_wetkitchen aged brass",
+  "v8_scullery larder stand mixer hub: Antique brass -> v9_wetkitchen aged brass",
+  "v8_scullery larder W rack spice 10 lid: Antique brass -> v9_wetkitchen aged brass",
+  "v8_scullery larder W rack spice 11 lid: Antique brass -> v9_wetkitchen aged brass",
+  "v8_scullery larder W rack spice 12 lid: Antique brass -> v9_wetkitchen aged brass",
+  "v8_scullery larder W rack spice 13 lid: Antique brass -> v9_wetkitchen aged brass",
+  "v8_scullery larder W rack spice 14 lid: Antique brass -> v9_wetkitchen aged brass",
+  "v8_scullery larder W rack spice 15 lid: Antique brass -> v9_wetkitchen aged brass",
+  "v8_scullery larder W rack spice 16 lid: Antique brass -> v9_wetkitchen aged brass",
+  "v8_scullery larder W rack spice 30 lid: Antique brass -> v9_wetkitchen aged brass",
+  "v8_scullery larder W rack spice 31 lid: Antique brass -> v9_wetkitchen aged brass",
+  "v8_scullery larder W rack spice 32 lid: Antique brass -> v9_wetkitchen aged brass",
+  "v8_scullery larder W rack spice 33 lid: Antique brass -> v9_wetkitchen aged brass",
+  "v8_scullery larder W rack spice 34 lid: Antique brass -> v9_wetkitchen aged brass",
+  "v8_scullery larder W rack spice 35 lid: Antique brass -> v9_wetkitchen aged brass",
+  "v8_scullery larder W rack spice 36 lid: Antique brass -> v9_wetkitchen aged brass",
+  "v8_scullery larder W rack spice 40 lid: Antique brass -> v9_wetkitchen aged brass",
+  "v8_scullery larder W rack spice 41 lid: Antique brass -> v9_wetkitchen aged brass",
+  "v8_scullery larder W rack spice 42 lid: Antique brass -> v9_wetkitchen aged brass",
+  "v8_scullery larder W rack spice 43 lid: Antique brass -> v9_wetkitchen aged brass",
+  "v8_scullery larder W rack spice 44 lid: Antique brass -> v9_wetkitchen aged brass",
+  "v8_scullery larder W rack spice 45 lid: Antique brass -> v9_wetkitchen aged brass",
+  "v8_scullery larder W rack spice 46 lid: Antique brass -> v9_wetkitchen aged brass",
+  "v8_scullery N larder wall.bronze: Antique brass -> v9_wetkitchen aged brass",
+  "v8_scullery sink brush pot: Antique brass -> v9_wetkitchen aged brass",
+  "Wet Kitchen \u2013 beam spot 0: Decor brass aged -> v9_wetkitchen aged brass, Beam spot brass patina -> v9_wetkitchen aged brass",
+  "Wet Kitchen \u2013 beam spot 1: Decor brass aged -> v9_wetkitchen aged brass, Beam spot brass patina -> v9_wetkitchen aged brass",
+  "Wet Kitchen \u2013 brass sconce arm: Antique brass -> v9_wetkitchen aged brass",
+  "Wet Kitchen \u2013 brass sconce cup: Antique brass -> v9_wetkitchen aged brass",
+  "Wet Kitchen \u2013 brass sconce plate: Antique brass -> v9_wetkitchen aged brass",
+  "Wet Kitchen \u2013 brass soap dish: Antique brass -> v9_wetkitchen aged brass",
+  "Wet Kitchen \u2013 copper bell pendant canopy: Antique brass -> v9_wetkitchen aged brass",
+  "Wet Kitchen \u2013 copper bell pendant rod: Antique brass -> v9_wetkitchen aged brass",
+  "Wet Kitchen \u2013 copper bell pendant shade: Antique brass -> v9_wetkitchen aged brass"
+ ],
+ "created": [
+  "v9_wetkitchen zellige field.grout",
+  "v9_wetkitchen zellige field.tile",
+  "v9_wetkitchen locker carcass",
+  "v9_wetkitchen toe-kick return",
+  "v9_wetkitchen pendant glow",
+  "v9_wetkitchen plate rack LED 0",
+  "v9_wetkitchen plate rack LED 1"
+ ],
+ "lights": [
+  "pendant glow: new, 24.0 W, 2700 K",
+  "plate rack LED 0: new, 1.5 W, 2700 K",
+  "plate rack LED 1: new, 1.5 W, 2700 K",
+  "Wet Kitchen \u2013 copper bell pendant lamp: x0.35"
+ ],
+ "asserts": {
+  "no_sage_or_terrazzo_left": {
+   "ok": true,
+   "value": []
+  },
+  "one_brass": {
+   "ok": true,
+   "value": []
+  },
+  "oak_only_behind_closed_leaves": {
+   "ok": true,
+   "value": "22 oak objects, all behind the larder leaves"
+  },
+  "larder_leaves_closed": {
+   "ok": true,
+   "value": []
+  },
+  "everything_else_unchanged": {
+   "ok": true,
+   "value": {
+    "changed": [],
+    "new": [],
+    "compared": 4516
+   }
+  },
+  "nothing_moved": {
+   "ok": true,
+   "value": []
+  },
+  "shared_materials_unedited": {
+   "ok": true,
+   "value": {
+    "Sage paint": "8d11b7435767438e",
+    "Terrazzo worktop": "7a9cabd11e9ba6b2",
+    "Antique brass": "72b7b5e07f2cf296",
+    "Decor brass aged": "2661a140e352f4f4",
+    "PBR Floor terra": "a2484e5b5c5025d1",
+    "V7 cabinet glass thin": "0f377d406bb5e448"
+   }
+  },
+  "outlines_kept": {
+   "ok": true,
+   "value": {
+    "v8_scullery dishwasher door.bronze": {
+     "old": [
+      -5.282,
+      5.417,
+      0.8,
+      -5.176,
+      5.443,
+      0.845
+     ],
+     "new": [
+      -5.312,
+      5.416,
+      0.804,
+      -5.146,
+      5.447,
+      0.816
+     ]
+    },
+    "v8_scullery larder E leaf lower.bronze": {
+     "old": [
+      -5.011,
+      6.767,
+      0.266,
+      -4.442,
+      6.875,
+      2.214
+     ],
+     "new": [
+      -5.003,
+      6.768,
+      0.266,
+      -4.442,
+      6.875,
+      2.214
+     ]
+    },
+    "v8_scullery larder E leaf upper.bronze": {
+     "old": [
+      -5.011,
+      6.767,
+      2.466,
+      -4.442,
+      6.798,
+      2.789
+     ],
+     "new": [
+      -4.452,
+      6.788,
+      2.466,
+      -4.442,
+      6.797,
+      2.789
+     ]
+    },
+    "v8_scullery larder W leaf lower.bronze": {
+     "old": [
+      -5.616,
+      6.767,
+      0.266,
+      -5.047,
+      6.875,
+      2.214
+     ],
+     "new": [
+      -5.616,
+      6.768,
+      0.266,
+      -5.055,
+      6.875,
+      2.214
+     ]
+    },
+    "v8_scullery larder W leaf upper.bronze": {
+     "old": [
+      -5.616,
+      6.767,
+      2.466,
+      -5.047,
+      6.798,
+      2.789
+     ],
+     "new": [
+      -5.616,
+      6.788,
+      2.466,
+      -5.606,
+      6.797,
+      2.789
+     ]
+    },
+    "v8_scullery N larder wall.sage": {
+     "old": [
+      -6.289,
+      6.746,
+      0.0,
+      -3.769,
+      7.397,
+      2.902
+     ],
+     "new": [
+      -6.289,
+      6.797,
+      0.0,
+      -3.769,
+      7.397,
+      2.902
+     ]
+    },
+    "v8_scullery S run.bronze": {
+     "old": [
+      -6.151,
+      4.806,
+      0.357,
+      -4.015,
+      5.443,
+      1.392
+     ],
+     "new": [
+      -5.992,
+      4.806,
+      0.357,
+      -3.985,
+      5.447,
+      1.392
+     ]
+    },
+    "v8_scullery tall E leaf lower.bronze": {
+     "old": [
+      -4.416,
+      6.767,
+      0.266,
+      -3.806,
+      6.798,
+      2.214
+     ],
+     "new": [
+      -4.416,
+      6.768,
+      0.266,
+      -3.813,
+      6.799,
+      2.214
+     ]
+    },
+    "v8_scullery tall E leaf upper.bronze": {
+     "old": [
+      -4.416,
+      6.767,
+      2.466,
+      -3.806,
+      6.798,
+      2.789
+     ],
+     "new": [
+      -4.416,
+      6.788,
+      2.466,
+      -4.406,
+      6.797,
+      2.789
+     ]
+    },
+    "v8_scullery tall W leaf lower.bronze": {
+     "old": [
+      -6.253,
+      6.767,
+      0.266,
+      -5.642,
+      6.798,
+      2.214
+     ],
+     "new": [
+      -6.245,
+      6.768,
+      0.266,
+      -5.642,
+      6.799,
+      2.214
+     ]
+    },
+    "v8_scullery tall W leaf upper.bronze": {
+     "old": [
+      -6.253,
+      6.767,
+      2.466,
+      -5.642,
+      6.798,
+      2.789
+     ],
+     "new": [
+      -5.652,
+      6.788,
+      2.466,
+      -5.642,
+      6.797,
+      2.789
+     ]
+    },
+    "v8_scullery uppers.bronze": {
+     "old": [
+      -6.254,
+      5.048,
+      1.443,
+      -3.809,
+      5.148,
+      2.208
+     ],
+     "new": [
+      -6.254,
+      5.048,
+      1.443,
+      -3.809,
+      5.091,
+      2.1
+     ]
+    },
+    "v8_scullery uppers.pane": {
+     "old": [
+      -4.867,
+      5.105,
+      1.529,
+      -3.839,
+      5.109,
+      2.036
+     ],
+     "new": [
+      -4.863,
+      5.105,
+      1.524,
+      -3.845,
+      5.111,
+      2.041
+     ]
+    },
+    "v8_scullery uppers.sage": {
+     "old": [
+      -6.289,
+      4.797,
+      1.422,
+      -3.769,
+      5.149,
+      2.902
+     ],
+     "new": [
+      -6.289,
+      4.797,
+      1.422,
+      -3.769,
+      5.117,
+      2.904
+     ]
+    },
+    "v8_scullery uppers.sage_in": {
+     "old": [
+      -6.271,
+      4.797,
+      1.45,
+      -3.787,
+      5.095,
+      2.843
+     ],
+     "new": [
+      -4.92,
+      4.797,
+      1.45,
+      -3.787,
+      5.091,
+      2.1
+     ]
+    },
+    "Wet Kitchen \u2013 copper bell pendant opal diffuser": {
+     "old": [
+      -5.099,
+      6.003,
+      2.156,
+      -4.979,
+      6.123,
+      2.16
+     ],
+     "new": [
+      -5.077,
+      6.025,
+      2.346,
+      -5.001,
+      6.101,
+      2.42
+     ]
+    },
+    "Wet Kitchen \u2013 copper bell pendant rod": {
+     "old": [
+      -5.043,
+      6.059,
+      2.259,
+      -5.035,
+      6.067,
+      2.889
+     ],
+     "new": [
+      -5.045,
+      6.057,
+      2.41,
+      -5.033,
+      6.069,
+      2.888
+     ]
+    },
+    "Wet Kitchen \u2013 copper bell pendant shade": {
+     "old": [
+      -5.169,
+      5.933,
+      2.097,
+      -4.909,
+      6.193,
+      2.259
+     ],
+     "new": [
+      -5.129,
+      5.973,
+      2.1,
+      -4.949,
+      6.153,
+      2.352
+     ]
+    }
+   }
+  },
+  "inside_room": {
+   "ok": true,
+   "value": [
+    -6.289,
+    4.797,
+    0.0,
+    -3.769,
+    7.397,
+    2.904
+   ]
+  },
+  "aisle_between_pulls": {
+   "ok": true,
+   "value": 1.321
+  },
+  "opening_clear": {
+   "ok": true,
+   "value": []
+  },
+  "pendant_headroom": {
+   "ok": true,
+   "value": 2.1
+  },
+  "lights_2700K": {
+   "ok": true,
+   "value": {
+    "v8_scullery glazed cupboard LED 0": 2700.0,
+    "v8_scullery glazed cupboard LED 1": 2700.0,
+    "v8_scullery glazed cupboard LED 2": 2700.0,
+    "v8_scullery glazed cupboard LED 3": 2700.0,
+    "v8_scullery glazed cupboard LED 4": 2700.0,
+    "v8_scullery glazed cupboard LED 5": 2700.0,
+    "v8_scullery larder LED 1.40": 2700.0,
+    "v8_scullery larder LED 1.90 E": 2700.0,
+    "v8_scullery larder LED 1.90 W": 2700.0,
+    "v8_scullery task strip landing": 2700.0,
+    "v8_scullery task strip sink + DW": 2700.0,
+    "v9_wetkitchen pendant glow": 2700.0,
+    "v9_wetkitchen plate rack LED 0": 2700.0,
+    "v9_wetkitchen plate rack LED 1": 2700.0,
+    "Wet Kitchen \u2013 beam spot 0 lamp": 2700.0,
+    "Wet Kitchen \u2013 beam spot 1 lamp": 2700.0,
+    "Wet Kitchen \u2013 brass sconce lamp": 2700.0,
+    "Wet Kitchen \u2013 copper bell pendant lamp": 2700.0
+   }
+  },
+  "same_as_main_kitchen_materials": {
+   "ok": true,
+   "value": {
+    "bank": "v9_kitchen bank finish",
+    "marble": "v9_kitchen calacatta marble",
+    "tile": "v9_kitchen zellige",
+    "brass": "v9_kitchen aged brass",
+    "plinth": "v9_kitchen plinth"
+   }
+  },
+  "same_colourway_as_main_kitchen": {
+   "ok": true,
+   "value": [
+    "C",
+    "C"
+   ]
+  },
+  "second_apply_is_a_no_op": {
+   "ok": true,
+   "value": {
+    "diff": [],
+    "datablocks": [
+     [
+      3923,
+      787,
+      177
+     ],
+     [
+      3923,
+      787,
+      177
+     ]
+    ]
+   }
+  },
+  "revert_restores_the_original": {
+   "ok": true,
+   "value": {
+    "diff": [],
+    "datablocks": [
+     [
+      3923,
+      787,
+      177
+     ],
+     [
+      3923,
+      787,
+      177
+     ]
+    ]
+   }
+  }
+ },
+ "summary": {
+  "no_sage_or_terrazzo_left": true,
+  "one_brass": true,
+  "oak_only_behind_closed_leaves": true,
+  "larder_leaves_closed": true,
+  "everything_else_unchanged": true,
+  "nothing_moved": true,
+  "shared_materials_unedited": true,
+  "outlines_kept": true,
+  "inside_room": true,
+  "aisle_between_pulls": true,
+  "opening_clear": true,
+  "pendant_headroom": true,
+  "lights_2700K": true,
+  "same_as_main_kitchen_materials": true,
+  "same_colourway_as_main_kitchen": true,
+  "second_apply_is_a_no_op": true,
+  "revert_restores_the_original": true
+ }
+}
