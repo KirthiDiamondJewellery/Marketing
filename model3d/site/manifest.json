@@ -181,21 +181,21 @@
     3.02,
     6.403
    ],
-   "tris": 149414,
-   "bytes": 5322348,
+   "tris": 161901,
+   "bytes": 5566888,
    "kinds": {
-    "beam": 188,
-    "ceiling": 46,
+    "beam": 224,
+    "ceiling": 1150,
     "floor": 225,
-    "furn": 1806,
-    "glass": 5102,
-    "outdoor": 141867,
+    "furn": 16711,
+    "glass": 5350,
+    "outdoor": 138061,
     "wall": 180
    },
    "atlases": {
-    "arch": 512,
-    "furn": 1536,
-    "metal": 1024
+    "arch": 768,
+    "metal": 1024,
+    "furn": 1536
    }
   },
   {
@@ -210,20 +210,20 @@
     3.02,
     0.49
    ],
-   "tris": 107059,
-   "bytes": 3058880,
+   "tris": 106750,
+   "bytes": 3054608,
    "kinds": {
     "beam": 1960,
-    "ceiling": 4549,
+    "ceiling": 4539,
     "floor": 110,
-    "furn": 97374,
+    "furn": 97075,
     "glass": 2028,
     "wall": 1038
    },
    "atlases": {
     "arch": 768,
-    "furn": 1536,
-    "metal": 512
+    "metal": 512,
+    "furn": 1536
    }
   },
   {
@@ -238,21 +238,21 @@
     3.02,
     5.38
    ],
-   "tris": 83406,
-   "bytes": 2775916,
+   "tris": 82588,
+   "bytes": 2760572,
    "kinds": {
-    "beam": 5052,
-    "ceiling": 5612,
+    "beam": 5056,
+    "ceiling": 5611,
     "floor": 2,
-    "furn": 61869,
+    "furn": 61045,
     "glass": 2796,
     "sheer": 3394,
-    "wall": 4681
+    "wall": 4684
    },
    "atlases": {
     "arch": 768,
-    "furn": 2048,
-    "metal": 512
+    "metal": 512,
+    "furn": 2048
    }
   },
   {
@@ -294,12 +294,12 @@
     3.02,
     -3.948
    ],
-   "tris": 40659,
-   "bytes": 1718936,
+   "tris": 40469,
+   "bytes": 1706464,
    "kinds": {
     "ceiling": 22,
     "floor": 326,
-    "furn": 39328,
+    "furn": 39138,
     "glass": 146,
     "wall": 837
    },
@@ -321,21 +321,21 @@
     3.02,
     0.652
    ],
-   "tris": 66333,
-   "bytes": 2236316,
+   "tris": 65632,
+   "bytes": 2223172,
    "kinds": {
     "beam": 2362,
-    "ceiling": 4295,
+    "ceiling": 4228,
     "floor": 110,
-    "furn": 54711,
+    "furn": 54077,
     "glass": 750,
     "sheer": 3458,
     "wall": 647
    },
    "atlases": {
+    "metal": 512,
     "arch": 512,
-    "furn": 1792,
-    "metal": 512
+    "furn": 1792
    }
   },
   {
@@ -403,14 +403,15 @@
     3.02,
     9.285
    ],
-   "tris": 8685,
-   "bytes": 535504,
+   "tris": 8656,
+   "bytes": 539072,
    "kinds": {
-    "ceiling": 18,
+    "beam": 36,
+    "ceiling": 30,
     "floor": 108,
-    "furn": 1230,
+    "furn": 1184,
     "glass": 34,
-    "outdoor": 7196,
+    "outdoor": 7165,
     "wall": 99
    },
    "atlases": {
@@ -458,16 +459,16 @@
     2.903,
     9.722
    ],
-   "tris": 101292,
-   "bytes": 4143212,
+   "tris": 100748,
+   "bytes": 4133348,
    "kinds": {
     "beam": 564,
-    "ceiling": 5949,
+    "ceiling": 5892,
     "floor": 218,
-    "furn": 80133,
+    "furn": 79636,
     "glass": 29,
     "sheer": 3356,
-    "wall": 11043
+    "wall": 11053
    },
    "atlases": {
     "arch": 1024,
@@ -514,14 +515,14 @@
     2.903,
     -3.166
    ],
-   "tris": 29560,
-   "bytes": 766752,
+   "tris": 29284,
+   "bytes": 762456,
    "kinds": {
-    "ceiling": 2824,
+    "ceiling": 2750,
     "floor": 2,
-    "furn": 19303,
+    "furn": 19105,
     "glass": 3024,
-    "wall": 4407
+    "wall": 4403
    },
    "atlases": {
     "arch": 512,
@@ -539,18 +540,20 @@
     -9.337,
     9.751,
     3.02,
-    9.363
+    9.833
    ],
-   "tris": 8878,
-   "bytes": 1784504,
+   "tris": 25907,
+   "bytes": 1598488,
    "kinds": {
-    "ceiling": 976,
+    "ceiling": 2262,
     "floor": 168,
-    "glass": 4,
-    "wall": 7730
+    "furn": 14334,
+    "glass": 52,
+    "wall": 9091
    },
    "atlases": {
     "arch": 2560,
+    "furn": 1024,
     "metal": 512
    }
   },
@@ -586,25 +589,26 @@
    "name": "West Balcony",
    "glb": "room_west_balcony.glb",
    "bbox": [
-    -9.88,
+    -9.634,
     -0.061,
-    -9.277,
+    -9.205,
     -7.863,
     3.02,
-    8.037
+    7.957
    ],
-   "tris": 133658,
-   "bytes": 5219760,
+   "tris": 131450,
+   "bytes": 5171960,
    "kinds": {
-    "ceiling": 64,
+    "beam": 36,
+    "ceiling": 76,
     "floor": 224,
-    "furn": 16540,
+    "furn": 19234,
     "glass": 4,
-    "outdoor": 116099,
+    "outdoor": 111149,
     "wall": 727
    },
    "atlases": {
-    "arch": 512,
+    "arch": 768,
     "furn": 1792,
     "metal": 512
    }
