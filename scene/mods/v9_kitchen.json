@@ -1,8 +1,7 @@
 {
  "package": "v9_kitchen",
  "colourway": "C",
- "removed": [],
- "missing": [
+ "removed": [
   "Kitchen v7.sage",
   "Kitchen v7.terrazzo",
   "Kitchen v7.range",
@@ -48,8 +47,12 @@
   "Kitchen v7 \u2013 pendant light 3",
   "Kitchen v7 \u2013 picture light 1",
   "v8_cw Kitchen \u2013 tall dresser sage frieze (cornice to ceiling)",
+  "Kitchen \u2013 Vase #58 stems",
+  "Kitchen \u2013 Vase #58 vase",
   "Kitchen \u2013 Vase #58"
  ],
+ "removed_this_run": [],
+ "missing": [],
  "modified": [
   "Kitchen arch wall: opening x -2.769..0.181, spring 1.85, crown 2.55",
   "Kitchen v7 \u2013 beam spot 1: moved to the section-11 position, 2700 K",
@@ -68,8 +71,9 @@
   "v9_kitchen Zellige field.tile",
   "v9_kitchen Zellige field.grout",
   "v9_kitchen West cabinet.west",
-  "v9_kitchen West cabinet.stone",
+  "v9_kitchen West cabinet.stone_dark",
   "v9_kitchen West cabinet.shadow_west",
+  "v9_kitchen West cabinet.rust",
   "v9_kitchen West cabinet.led",
   "v9_kitchen West cabinet.ivory",
   "v9_kitchen West cabinet.interior",
@@ -95,8 +99,10 @@
   "v9_kitchen North run.plinth",
   "v9_kitchen North run.north",
   "v9_kitchen North run.marble",
+  "v9_kitchen North run.led",
   "v9_kitchen North run.fireclay",
   "v9_kitchen North run.brass",
+  "v9_kitchen north nosing light",
   "v9_kitchen Island.shadow_island",
   "v9_kitchen Island.plinth_island",
   "v9_kitchen Island.marble",
@@ -104,6 +110,7 @@
   "v9_kitchen Island.island",
   "v9_kitchen Island.brass",
   "v9_kitchen island overhang light",
+  "v9_kitchen island drawer light",
   "v9_kitchen Hood.plaster",
   "v9_kitchen Hood.led",
   "v9_kitchen Hood.filter",
@@ -137,8 +144,8 @@
    "lime",
    "olive"
   ],
-  "parts": 1118,
-  "triangles": 135440,
+  "parts": 1120,
+  "triangles": 135464,
   "removed_first_run": 48
  },
  "asserts": {
@@ -151,7 +158,7 @@
      1.05
     ],
     "north fronts - island fronts": [
-     1.127,
+     1.099,
      "need",
      1.05
     ],
@@ -222,7 +229,7 @@
   },
   "nothing_floats": {
    "ok": true,
-   "value": "1118 parts all chained to floor, wall or ceiling"
+   "value": "1120 parts all chained to floor, wall or ceiling"
   },
   "no_solid_clash": {
    "ok": true,
@@ -269,7 +276,9 @@
     "v9_kitchen glazed bay light 1": 2700.0,
     "v9_kitchen glazed bay light 2": 2700.0,
     "v9_kitchen hood light": 2700.0,
-    "v9_kitchen island overhang light": 2700.0
+    "v9_kitchen island drawer light": 2700.0,
+    "v9_kitchen island overhang light": 2700.0,
+    "v9_kitchen north nosing light": 2700.0
    }
   },
   "arch_opening_2.95": {
@@ -286,6 +295,26 @@
     0.2,
     0.211
    ]
+  },
+  "cores_inside_arch": {
+   "ok": true,
+   "value": {
+    "E 60 1": 0.0049,
+    "W 70 1": 0.0049
+   }
+  },
+  "arch_skirting_on_flat_wall": {
+   "ok": true,
+   "value": {
+    "E": [
+     0.211,
+     1.036
+    ],
+    "W": [
+     -3.52,
+     -2.799
+    ]
+   }
   },
   "wet_kitchen_opening_clear": {
    "ok": true,
@@ -311,6 +340,8 @@
   "nothing_else_changed": true,
   "lights_2700K": true,
   "arch_opening_2.95": true,
+  "cores_inside_arch": true,
+  "arch_skirting_on_flat_wall": true,
   "wet_kitchen_opening_clear": true,
   "idempotent": true
  }

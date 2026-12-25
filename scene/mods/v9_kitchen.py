@@ -43,10 +43,13 @@ IX0, IX1, IY0, IY1 = -2.229, -0.869, 4.870, 5.920                # island top
 XW = -3.169                                                      # west cabinet door face
 STOOLS = [(-1.869, 4.95), (-1.229, 4.95)]
 PEND = [(-1.869, 5.395), (-1.229, 5.395)]
-SPOTS = [((-2.217, 6.55), (-2.217, 7.25, W1), 34.0), ((-0.615, 6.55), (-0.615, 7.62, 1.45), 26.0), ((-2.70, 6.10), (-2.70, 6.35, 0.0), 26.0),
-         ((-2.70, 4.90), (-3.10, 4.90, 0.9), 26.0), ((-0.34, 5.95), (0.19, 5.95, 1.15), 60.0), ((-0.34, 4.75), (0.19, 4.80, 1.15), 60.0)]
+SPOTS = [((-2.217, 6.55), (-2.217, 7.25, W1), 34.0), ((-0.615, 6.55), (-0.615, 7.62, 1.45), 26.0), ((-2.70, 6.10), (-1.60, 6.30, 0.0), 48.0),
+         ((-2.70, 4.90), (-3.10, 4.90, 0.9), 26.0), ((-0.80, 6.00), (0.19, 6.10, 0.95), 68.0), ((-0.80, 4.75), (0.19, 4.70, 0.95), 60.0)]      # the last two wash the bank: 1 m off it, so no scallop at the lockers
 _IVT = ('#D6C8AE', '#E9DFCC', '#F3ECDD')                          # ivory zellige, darkest to lightest tile
 COLOUR = {'C': dict(bank='#4A4F35', north='#4A4F35', island='#4A4F35', west='#EFE6D8', plinth='#2E3122', plinth_island='#2E3122', shadow='#1E2016', shadow_island='#1E2016', tile=_IVT, grout='#CFC6B4', stool='#91502C')}
+AISLE = 9.0                                                       # strip under the north worktop nosing, W
+NSTRIP, NTILT = 6.5, 58.0                                         # drawer-side strip of the island: W, tilt away from the fronts
+PAINT = {'#4A4F35': '#3E472C'}                                    # design colour -> shader base: under 2700 K lamps and the renders' own white balance (3000 K kitchen, 3500 K dining) the plain hex drifts to khaki
 LOG = {}; PARTS = []
 def log(*a): print('v9_kitchen:', *a, flush=True)
 def _alive(o):
@@ -86,44 +89,48 @@ def _tone(nt):
     at = _N(nt, 'Attribute', _attribute_name='tone'); s = nt.nodes.new('ShaderNodeSeparateColor'); nt.links.new(at.outputs['Color'], s.inputs[0]); return s.outputs[0], s.outputs[1]
 
 def _paint(name, hexc, rough=0.5, var=0.03):
-    """hand-brushed satin paint: faint tone shift from door to door, very fine brush bump"""
-    m, nt, p = _m(name); c = col(hexc); vec = K._obj_coords(nt); tn, _ = _tone(nt)
-    n = K._noise(nt, vec, 2.2, 4.0); v = _ma(nt, 'ADD', _step(nt, n, 0.3, 0.7, 0.97, 1.02), _ma(nt, 'MULTIPLY', _ma(nt, 'SUBTRACT', tn, 0.5), 2 * var))
+    """hand-brushed paint (eggshell, the olive dead flat): faint tone shift from door to door, patchy sheen, brush drag along the piece (UV V runs along the grain)"""
+    m, nt, p = _m(name); c = col(PAINT.get(hexc, hexc)); vec = K._obj_coords(nt); tn, tn2 = _tone(nt); uv = _N(nt, 'UVMap', _uv_map='UVMap')
+    mp = nt.nodes.new('ShaderNodeMapping'); mp.inputs['Scale'].default_value = (1.0, 0.045, 1.0); nt.links.new(uv.outputs[0], mp.inputs['Vector']); drag = K._noise(nt, mp.outputs[0], 210.0, 3.0, 0.55)
+    n = K._noise(nt, vec, 2.2, 4.0); v = _ma(nt, 'ADD', _step(nt, n, 0.3, 0.7, 0.975, 1.02), _ma(nt, 'MULTIPLY', _ma(nt, 'SUBTRACT', tn, 0.5), 2 * var))
+    v = _ma(nt, 'ADD', v, _step(nt, drag, 0.3, 0.7, -0.35 * var, 0.35 * var))
     hs = nt.nodes.new('ShaderNodeHueSaturation'); hs.inputs['Color'].default_value = (*c, 1); nt.links.new(v, hs.inputs['Value']); nt.links.new(hs.outputs[0], p.inputs['Base Color'])
-    nt.links.new(K._maprange(nt, n, rough - 0.05, rough + 0.06, 0.3, 0.7), p.inputs['Roughness']); K._bump(nt, p, K._noise(nt, vec, 260.0, 2.0), 0.05, 0.0004); return m
+    p.inputs['Specular IOR Level'].default_value = 0.0 if hexc in PAINT else 0.26                            # the olive is dead flat: seen along the bank from the dining room, any sheen lays the lamps' amber over the green and it reads khaki
+    r = _ma(nt, 'ADD', K._maprange(nt, K._noise(nt, vec, 5.5, 5.0, 0.6), rough - 0.04, rough + 0.06, 0.3, 0.7), K._maprange(nt, drag, -0.03, 0.03, 0.3, 0.7))
+    nt.links.new(_ma(nt, 'ADD', r, _ma(nt, 'MULTIPLY', _ma(nt, 'SUBTRACT', tn2, 0.5), 0.04)), p.inputs['Roughness'])
+    K._bump(nt, p, _ma(nt, 'ADD', drag, _ma(nt, 'MULTIPLY', K._noise(nt, vec, 34.0, 2.0), 0.8)), 0.12, 0.0006); return m
 
 def _plain(name, hexc, rough, metal=0.0, **kw):
     m, nt, p = _m(name); p.inputs['Base Color'].default_value = (*col(hexc), 1); p.inputs['Roughness'].default_value = rough; p.inputs['Metallic'].default_value = metal
     for k, v in kw.items(): p.inputs[k.replace('_', ' ')].default_value = v
     return m
 
-def _N_out(nt, mp, sc, seed):
-    o = nt.nodes.new('ShaderNodeVectorMath'); o.operation = 'ADD'; nt.links.new(mp.outputs[0], o.inputs[0]); o.inputs[1].default_value = (seed, -seed, seed * 0.6)
-    n = _N(nt, 'TexNoise', Scale=sc, Detail=2.0); nt.links.new(o.outputs[0], n.inputs['Vector']); return n.outputs[0]
-
+QUIET = ((-0.615, 7.33, 0.50, 0.44), (-2.217, 7.29, 0.33, 0.44), (-5.91, 5.11, 0.40, 0.34))                        # hob, sink, wet-kitchen sink: x, y, half sizes kept free of the strong veins
 def _marble():
-    """honed Calacatta look: warm ground, a few broad taupe veins with a soft halo, thin dark threads, faint wine-brown thread. Solid (3D), so veins run over the edges"""
-    m, nt, p = _m('calacatta marble'); L = nt.links.new; tc = nt.nodes.new('ShaderNodeTexCoord'); mp = nt.nodes.new('ShaderNodeMapping'); L(tc.outputs['Object'], mp.inputs['Vector'])
-    mp.inputs['Rotation'].default_value = (0.55, 0.35, 0.75); mp.inputs['Scale'].default_value = (1.0, 0.42, 0.85); mp.inputs['Location'].default_value = (0.37, 0.11, 0.23)
-    def vein(d, freq, amount, wsc, seed):
-        """distance to the nearest of a family of roughly parallel, wandering planes: even width, no smudges (0 on the vein, 0.5 half way between two)"""
-        o = nt.nodes.new('ShaderNodeVectorMath'); o.operation = 'DOT_PRODUCT'; L(mp.outputs[0], o.inputs[0]); o.inputs[1].default_value = d
-        q = nt.nodes.new('ShaderNodeVectorMath'); q.operation = 'ADD'; L(mp.outputs[0], q.inputs[0]); q.inputs[1].default_value = (seed, seed * 1.7, -seed)
-        w = _N(nt, 'TexNoise', Scale=wsc, Detail=6.0, Roughness=0.50); L(q.outputs[0], w.inputs['Vector'])
-        t = _ma(nt, 'ADD', _ma(nt, 'MULTIPLY_ADD', o.outputs['Value'], freq, seed), _ma(nt, 'MULTIPLY', w.outputs[0], amount)); return _ma(nt, 'ABSOLUTE', _ma(nt, 'SUBTRACT', _ma(nt, 'FRACT', t), 0.5))
-    def mask(sc, seed, lo, hi):
-        o = nt.nodes.new('ShaderNodeVectorMath'); o.operation = 'ADD'; L(mp.outputs[0], o.inputs[0]); o.inputs[1].default_value = (seed, -seed, seed * 0.6)
-        n = _N(nt, 'TexNoise', Scale=sc, Detail=2.0); L(o.outputs[0], n.inputs['Vector']); return _step(nt, n.outputs[0], lo, hi)
-    c = _mix(nt, mask(1.8, 3.1, 0.35, 0.68), col('#EBE2D4'), col('#DDD1BE'))
-    r1, r2, r3 = vein((0.90, 0.35, 0.25), 2.0, 0.90, 1.5, 0.0), vein((0.55, -0.75, 0.35), 2.6, 1.3, 1.9, 5.3), vein((0.95, 0.10, -0.30), 4.3, 1.5, 2.6, 9.1); k1 = mask(1.6, 7.7, 0.32, 0.50)
-    wv = _step(nt, _N_out(nt, mp, 5.0, 31.0), 0.30, 0.72, 0.55, 1.7)                                             # vein thickness swells and pinches
-    sh = lambda r, lo, hi, a: _step(nt, _ma(nt, 'DIVIDE', r, wv), lo, hi, a, 0.0)
-    c = _mix(nt, _ma(nt, 'MULTIPLY', sh(r1, 0.0, 0.085, 0.42), k1), c, col('#C9B79C'))                           # soft halo
-    c = _mix(nt, _ma(nt, 'MULTIPLY', sh(r1, 0.007, 0.024, 0.90), k1), c, col('#8C7A66'))                         # broad vein
-    c = _mix(nt, _ma(nt, 'MULTIPLY', sh(r1, 0.002, 0.010, 0.85), mask(2.4, 1.9, 0.38, 0.52)), c, col('#5E5148'))
-    c = _mix(nt, _ma(nt, 'MULTIPLY', sh(r2, 0.002, 0.012, 0.75), mask(1.7, 12.0, 0.44, 0.58)), c, col('#75665A'))
-    c = _mix(nt, _ma(nt, 'MULTIPLY', sh(r3, 0.002, 0.011, 0.45), mask(1.9, 20.0, 0.50, 0.62)), c, col('#7A4A3E'))
-    L(c, p.inputs['Base Color']); vec = K._obj_coords(nt); L(K._maprange(nt, K._noise(nt, vec, 7.0, 3.0), 0.30, 0.40, 0.3, 0.7), p.inputs['Roughness']); return m
+    """honed Calacatta look: warm ivory ground, few broad greige veins on the diagonal with a feathered edge, thinner companions, faint hairlines.
+    Solid (3D): every family is a set of planes tilted against x, y AND z, so a vein crosses tops, edges and waterfalls at a slant and never runs along an arris"""
+    m, nt, p = _m('calacatta marble'); L = nt.links.new; vec = K._obj_coords(nt)
+    def noise(sc, seed, det=2.0, ro=0.5):
+        o = nt.nodes.new('ShaderNodeVectorMath'); o.operation = 'ADD'; L(vec, o.inputs[0]); o.inputs[1].default_value = (seed, -seed * 0.7, seed * 0.4); return K._noise(nt, o.outputs[0], sc, det, ro)
+    def vein(d, period, wander, wsc, seed, off):
+        """distance in metres to the nearest of a family of parallel wandering planes"""
+        o = nt.nodes.new('ShaderNodeVectorMath'); o.operation = 'DOT_PRODUCT'; L(vec, o.inputs[0]); o.inputs[1].default_value = Vector(d).normalized()
+        t = _ma(nt, 'MULTIPLY_ADD', noise(wsc, seed, 2.6, 0.40), wander, _ma(nt, 'ADD', o.outputs['Value'], off))
+        return _ma(nt, 'MULTIPLY', _ma(nt, 'ABSOLUTE', _ma(nt, 'SUBTRACT', _ma(nt, 'FRACT', _ma(nt, 'DIVIDE', t, period)), 0.5)), period)
+    def band(d, w, soft, op): return _ma(nt, 'MULTIPLY', _step(nt, _ma(nt, 'DIVIDE', d, w), 1 - soft, 1.0, 1.0, 0.0), op)
+    sx = nt.nodes.new('ShaderNodeSeparateXYZ'); L(vec, sx.inputs[0]); q = None
+    for x, y, hx, hy in QUIET:
+        k = _ma(nt, 'MAXIMUM', _ma(nt, 'DIVIDE', _ma(nt, 'ABSOLUTE', _ma(nt, 'SUBTRACT', sx.outputs[0], x)), hx), _ma(nt, 'DIVIDE', _ma(nt, 'ABSOLUTE', _ma(nt, 'SUBTRACT', sx.outputs[1], y)), hy)); k = _step(nt, k, 0.95, 1.45, 0.10, 1.0)
+        q = k if q is None else _ma(nt, 'MULTIPLY', q, k)
+    q = _ma(nt, 'MULTIPLY', q, _ma(nt, 'SUBTRACT', 1.0, _ma(nt, 'MULTIPLY', _ma(nt, 'MULTIPLY', _step(nt, sx.outputs[2], 0.850, 0.880), _step(nt, sx.outputs[2], 0.908, 0.9185, 1.0, 0.0)), 0.55)))      # quieter on the 40 mm worktop edge: it lies in shade, a full-strength vein there reads as a notch
+    c = _mix(nt, _step(nt, noise(1.5, 3.1, 3.0), 0.35, 0.70), col('#EAE3D7'), col('#E1D9CC'))
+    a = vein((0.62, 0.50, 0.60), 0.62, 0.60, 0.85, 2.0, 0.10); w = _step(nt, noise(2.2, 7.7), 0.30, 0.70, 0.010, 0.048); s = _ma(nt, 'MULTIPLY', _step(nt, noise(1.7, 13.0), 0.28, 0.56, 0.35, 1.0), q)
+    c = _mix(nt, band(a, _ma(nt, 'MULTIPLY', w, 1.9), 1.0, _ma(nt, 'MULTIPLY', s, 0.45)), c, col('#C8BDAD'))         # feather
+    c = _mix(nt, band(a, w, 0.85, _ma(nt, 'MULTIPLY', s, 0.78)), c, col('#A09384'))                                  # body
+    c = _mix(nt, band(a, _ma(nt, 'MULTIPLY', w, 0.26), 0.9, _ma(nt, 'MULTIPLY', s, 0.42)), c, col('#7C7268'))        # core
+    a = vein((0.74, 0.20, 0.64), 0.47, 0.38, 1.7, 5.3, 0.0); c = _mix(nt, band(a, _step(nt, noise(4.0, 21.0), 0.3, 0.7, 0.002, 0.009), 0.9, _ma(nt, 'MULTIPLY', _step(nt, noise(1.9, 12.0), 0.42, 0.62, 0.0, 0.62), q)), c, col('#94897D'))
+    a = vein((0.34, 0.78, 0.52), 0.31, 0.34, 2.1, 9.1, 0.0); c = _mix(nt, band(a, _step(nt, noise(5.0, 27.0), 0.3, 0.7, 0.0010, 0.0035), 0.9, _step(nt, noise(2.3, 20.0), 0.48, 0.66, 0.0, 0.32)), c, col('#A0917F'))
+    L(c, p.inputs['Base Color']); L(K._maprange(nt, noise(7.0, 1.0, 3.0), 0.30, 0.40, 0.3, 0.7), p.inputs['Roughness']); return m
 
 def _plaster(name, hexc='#EFE6D8'):
     m, nt, p = _m(name); c = col(hexc); vec = K._obj_coords(nt); w = _N(nt, 'TexNoise', Scale=1.9, Detail=5.0, Roughness=0.6, Distortion=0.5); nt.links.new(vec, w.inputs['Vector'])
@@ -145,6 +152,17 @@ def _wool(name, hexc):
 
 def _emit(name, hexc, strength, kelvin=2700.0):
     m = _plain(name, hexc, 0.4); return MK._warm_emit(m, strength, kelvin)
+
+def _oven():
+    """black oven glass with a faint, even gloss: a plain dielectric turns into a silver mirror at the flat angle of the dining axis"""
+    m = _plain('oven glass', '#110F0D', 0.5, Specular_IOR_Level=0.0); nt = m.node_tree; L = nt.links.new; out = next(n for n in nt.nodes if n.type == 'OUTPUT_MATERIAL'); p = next(n for n in nt.nodes if n.type == 'BSDF_PRINCIPLED')
+    g = nt.nodes.new('ShaderNodeBsdfAnisotropic'); g.inputs['Roughness'].default_value = 0.22; mx = nt.nodes.new('ShaderNodeMixShader'); mx.inputs[0].default_value = 0.022; L(p.outputs[0], mx.inputs[1]); L(g.outputs[0], mx.inputs[2]); L(mx.outputs[0], out.inputs['Surface']); return m
+
+def _opal(glow=0.85):
+    """lit opal glass as the eye sees it: brightest at the lamp, dimmer to the ends and to the silhouette, so the capsule keeps its shape.  The room light comes from the lamp inside"""
+    m = _emit('opal glass', '#F6ECD8', glow); nt = m.node_tree; p = next(n for n in nt.nodes if n.type == 'BSDF_PRINCIPLED'); lw = _N(nt, 'LayerWeight', Blend=0.35); p.inputs['Roughness'].default_value = 0.28
+    tc = nt.nodes.new('ShaderNodeTexCoord'); sp = nt.nodes.new('ShaderNodeSeparateXYZ'); nt.links.new(tc.outputs['Generated'], sp.inputs[0]); e = _ma(nt, 'ABSOLUTE', _ma(nt, 'SUBTRACT', sp.outputs[2], 0.45))
+    nt.links.new(_ma(nt, 'MULTIPLY', _ma(nt, 'MULTIPLY', _step(nt, lw.outputs['Facing'], 0.05, 0.95, 1.0, 0.45), _step(nt, e, 0.05, 0.58, 1.0, 0.50)), glow), p.inputs['Emission Strength']); return m
 
 def _fluted():
     """fluted glass pane: pale, half-obscuring; straight-through for shadow rays so the cabinet stays lit"""
@@ -185,22 +203,25 @@ def shared_materials(way=None):
     return {k: bpy.data.materials.get(PFX + NAMES[k]) or f(COLOUR[way]) for k, f in BUILD.items()}
 
 def _brass():
-    m, nt, p = _m('aged brass'); vec = K._obj_coords(nt); p.inputs['Metallic'].default_value = 1.0
-    nt.links.new(K._ramp(nt, K._noise(nt, vec, 12.0, 2.0, 0.5), [(0.28, col('#AC9452')), (0.6, col('#BFA462')), (0.85, col('#C8AE6C'))]), p.inputs['Base Color'])
-    nt.links.new(K._maprange(nt, K._noise(nt, vec, 14.0, 2.0), 0.31, 0.38, 0.3, 0.7), p.inputs['Roughness']); return m
+    """antique brass #C0A066: darker, matter patina in patches, brighter where hands polish it; base set yellower than the hex, the lamps add the red"""
+    m, nt, p = _m('aged brass'); vec = K._obj_coords(nt); tn, _ = _tone(nt); p.inputs['Metallic'].default_value = 0.92
+    n = _ma(nt, 'ADD', K._noise(nt, vec, 16.0, 4.0, 0.55), _ma(nt, 'MULTIPLY', _ma(nt, 'SUBTRACT', tn, 0.5), 0.16))
+    nt.links.new(K._ramp(nt, n, [(0.28, col('#9A925A')), (0.55, col('#BAB06E')), (0.82, col('#CDC584'))]), p.inputs['Base Color'])
+    nt.links.new(K._maprange(nt, n, 0.42, 0.25, 0.3, 0.7), p.inputs['Roughness']); return m
 
 def materials(way):
     c = COLOUR[way]; M = {k: f(c) for k, f in BUILD.items()}
     M['wall'] = bpy.data.materials.get('Plaster Paint Kitchen') or M['plaster']; M['steel'] = M['brass']
     M['teak'] = bpy.data.materials['V7 old teak']                                                               # the flat's skirting timber (shared, only assigned): the one wood left here besides the floor
-    M['oven'] = _plain('oven glass', '#1E1A17', 0.26, Specular_IOR_Level=0.22); M['hob'] = _plain('hob enamel', '#1B1A19', 0.28)
+    M['oven'] = _oven(); M['hob'] = _plain('hob enamel', '#1B1A19', 0.28)
     M['iron'] = C.add_bump(_plain('cast iron', '#1C1A19', 0.62), 600.0, 0.25, 0.0006); M['stool_frame'] = C.add_bump(_plain('stool blackened iron', '#23201D', 0.45, 0.6), 500.0, 0.08, 0.0004)
     M['filter'] = _plain('hood filter', '#2B2723', 0.55); M['duct'] = _plain('galvanised duct (concealed)', '#8D8F8E', 0.5, 0.8)
-    M['opal'] = _emit('opal glass', '#F6ECD8', 2.6); M['lens'] = _emit('spot lens', '#FFF4E0', 8.0); M['led'] = _emit('LED diffuser 2700K', '#FFF1DC', 5.0)
+    M['opal'] = _opal(); M['lens'] = _emit('spot lens', '#FFF4E0', 8.0); M['led'] = _emit('LED diffuser 2700K', '#FFF1DC', 5.0)
     M['fluted'] = _fluted(); M['frame_black'] = C.add_bump(_plain('window steel black', '#1F1D1A', 0.5), 500.0, 0.06, 0.0004)
     M['ivory'] = _plain('ivory stoneware', '#EBE2D0', 0.35, Coat_Weight=0.25, Coat_Roughness=0.15)
     m, nt, p = _m('speckled stoneware'); vec = K._obj_coords(nt); c2 = col('#CDBFA6')
     b = K._ramp(nt, K._noise(nt, vec, 7.0, 4.0), [(0.3, tuple(v * 0.75 for v in c2)), (0.7, c2)]); nt.links.new(_mix(nt, _step(nt, K._noise(nt, vec, 330.0, 1.0), 0.66, 0.72, 0.0, 0.5), b, col('#6E5A44')), p.inputs['Base Color']); p.inputs['Roughness'].default_value = 0.55; M['stone'] = m
+    M['stone_dark'] = _plain('brown stoneware', '#8C7C64', 0.42, Coat_Weight=0.2, Coat_Roughness=0.2); M['rust'] = _plain('muted rust glaze', '#8F4F33', 0.38, Coat_Weight=0.25, Coat_Roughness=0.18)
     m, nt, p = _m('terracotta'); vec = K._obj_coords(nt); c2 = col('#9C5C38'); nt.links.new(K._ramp(nt, K._noise(nt, vec, 14.0, 5.0), [(0.3, tuple(v * 0.75 for v in c2)), (0.7, c2)]), p.inputs['Base Color']); p.inputs['Roughness'].default_value = 0.85; K._bump(nt, p, K._noise(nt, vec, 240.0, 3.0), 0.25, 0.001); M['terracotta'] = m
     M['lime'] = K.peel_material(PFX + 'lime fruit', '#7C9130', '#98A440', 0.42, 0.25, 900.0); M['leaf'] = _plain('olive leaf', '#66734A', 0.5); M['leaf2'] = _plain('olive leaf pale', '#8A9470', 0.6); M['twig'] = _plain('olive twig', '#6B5842', 0.8)
     m, nt, p = _m('runner'); tx = nt.nodes.new('ShaderNodeTexImage'); tx.image = _runner_image(); uv = _N(nt, 'UVMap', _uv_map='UVMap'); nt.links.new(uv.outputs[0], tx.inputs[0]); nt.links.new(tx.outputs[0], p.inputs['Base Color'])
@@ -269,7 +290,7 @@ def front(B, key, F, x0, x1, z0, z1, pull=None, yf=0.0, fr=0.060, name='', glass
             B.add('fluted', bm, F, None, name + ' pane')
         else:
             wide = (b - a - 2 * f) > 1.3 * (d - c - 2 * f)
-            B.box(key, a + f - 0.004, b - f + 0.004, yf + 0.007, yf + t - 0.002, c + f - 0.004, d - f + 0.004, 'x' if wide else 'z', F, bevel=0.001, name=name + ' panel', tone=tn())
+            B.box(key, a + f - 0.004, b - f + 0.004, yf + 0.010, yf + t - 0.001, c + f - 0.004, d - f + 0.004, 'x' if wide else 'z', F, bevel=0.001, name=name + ' panel', tone=tn())
     if pull and pull[0] == 'h': bar(B, F, (a + b) / 2, yf, d - max(f, 0.05) / 2, pull[1], True)
     if pull and pull[0] == 'v': bar(B, F, (b - f / 2) if pull[1] > 0 else (a + f / 2), yf, pull[2], pull[3], False)
 
@@ -279,6 +300,7 @@ KILL = ['.sage', '.terrazzo', '.range', '.black', '.iron', '.glass', '.oven_glas
         '.soil', '.stem', '.terracotta', '.tea towel', '.frame_wood', '.frosted', ' – botanical print', ' – runner rug', ' – teak skirting', ' – pendant light 3', ' – picture light 1']
 KILL_X = ['v8_cw Kitchen – tall dresser sage frieze (cornice to ceiling)', 'Kitchen – Vase #58']
 def remove_old():
+    sc = bpy.context.scene; past = json.loads(sc.get('v9_kitchen_removed', '[]'))                                  # what earlier runs took out of this blend: kept on the scene, so a re-run still reports it
     for o in [o for o in bpy.data.objects if o.name.startswith(PFX)]:
         if _alive(o): bpy.data.objects.remove(o, do_unlink=True)
     for coll in (bpy.data.meshes, bpy.data.lights):
@@ -286,10 +308,13 @@ def remove_old():
             if d.users == 0 and d.name.startswith(PFX): coll.remove(d)
     for n in ['Kitchen v7' + s for s in KILL] + KILL_X:
         o = bpy.data.objects.get(n)
-        if not o: LOG['missing'].append(n); continue
+        if not o:
+            if n not in past: LOG['missing'].append(n)
+            continue
         for q in C.family(o)[::-1]:
-            LOG['removed'].append(q.name); me = q.data if q.type == 'MESH' else None; bpy.data.objects.remove(q, do_unlink=True)
+            LOG['removed_this_run'].append(q.name); me = q.data if q.type == 'MESH' else None; bpy.data.objects.remove(q, do_unlink=True)
             if me and me.users == 0: bpy.data.meshes.remove(me)
+    LOG['removed'] = past + [n for n in LOG['removed_this_run'] if n not in past]; sc['v9_kitchen_removed'] = json.dumps(LOG['removed'], ensure_ascii=False)
 
 def _slide_x(name, side, target):
     """move one x end of a box-like mesh (side -1 = min, +1 = max) to target; world space, idempotent"""
@@ -309,8 +334,8 @@ def shell():
     old = o.data; o.data = n.data; o.data.name = 'Kitchen arch wall'; o.matrix_world = Matrix.Identity(4); bpy.data.objects.remove(n)
     if old.users == 0: bpy.data.meshes.remove(old)
     o.data.name = 'Kitchen arch wall'; LOG['modified'].append(f'Kitchen arch wall: opening x {A0}..{A1}, spring {SPRING}, crown {SPRING + RISE}')
-    _slide_x('v8_wallfix Z4-2 kitchen/dining stub E 60 1', -1, A1 + 0.004); _slide_x('v8_wallfix Z4-2 kitchen/dining stub W 70 1', 1, A0 - 0.004)      # core stays 4 mm inside the plaster
-    _slide_x('Kitchen arch – teak skirting E', -1, A1); _slide_x('Kitchen arch – teak skirting W', 1, A0)
+    _slide_x('v8_wallfix Z4-2 kitchen/dining stub E 60 1', -1, A1 + 0.015); _slide_x('v8_wallfix Z4-2 kitchen/dining stub W 70 1', 1, A0 - 0.015)      # core clear of the 30 mm rounded arris
+    _slide_x('Kitchen arch – teak skirting E', -1, A1 + 0.03); _slide_x('Kitchen arch – teak skirting W', 1, A0 - 0.03)      # stop where the flat wall ends and the arris begins
 
 # ================================================================================================ joinery
 def _skirting(B):
@@ -432,6 +457,7 @@ def _island(B):
         B.add('island', K._prism(pts, 0.0, W0, exposed=[False] * len(pts)), None, 'z', 'reed', 'rail', r)
 
 def _island_glow(B): B.box('led', IX0 + 0.24, IX1 - 0.24, 5.140, 5.152, W0 - 0.006, W0, None, bevel=0.001, name='island overhang light strip')      # 28 cm behind the worktop edge: seen only from floor level
+def _island_north_glow(B): B.box('led', IX0 + 0.06, IX1 - 0.06, IY1 - 0.022, IY1 - 0.012, W0 - 0.0012, W0, None, bevel=0.0, name='island drawer-side light strip')      # let into the 40 mm nosing, 1 mm proud: hidden from standing height, clear of the drawers (tops at 0.87)
 
 def _west(B):
     F = K._frame(XW, 0, 90); ys = [4.151 + 0.38 * i for i in range(5)]; ye = 5.692
@@ -451,14 +477,14 @@ def _west(B):
         for z in SH[1:]: B.box('interior', WX0 + 0.010, x1 - 0.016, lo, hi, z - 0.018, z, 'y', name='bay shelf')
         for z in [q - 0.018 for q in SH[1:]] + [ZJ2 - 0.012]: B.box('led', x1 - 0.027, x1 - 0.0215, lo + 0.01, hi - 0.01, z - 0.003, z, None, bevel=0.001, name='bay light strip'); B.box('interior', x1 - 0.021, x1 - 0.0165, lo, hi, z - 0.014, z, 'y', bevel=0.001, name='bay light lip')
     r = B.rng; X = -3.330
-    def plates(y, z, n, R): [B.add('ivory', K._lathe([(0, 0), (R * 0.55, 0), (R * 0.6, 0.003), (R, 0.014), (R - 0.003, 0.0165), (R * 0.58, 0.007), (0, 0.006)], 36), _T(X + r.uniform(-.002, .002), y + r.uniform(-.002, .002), z + i * 0.0062), None, 'plates', 'item') for i in range(n)]
-    def bowls(y, z, n, R, h): [B.add('stone', K._lathe([(0, 0), (R * 0.45, 0), (R * 0.47, 0.005), (R * 0.85, h * 0.55), (R, h), (R - 0.004, h), (R * 0.8, h * 0.58), (R * 0.4, 0.012), (0, 0.011)], 36), _T(X + r.uniform(-.002, .002), y + r.uniform(-.002, .002), z + i * h * 0.36), None, 'bowls', 'item') for i in range(n)]
-    def cup(y, z, x=X): B.add('ivory', K._lathe([(0, 0), (0.028, 0), (0.036, 0.02), (0.039, 0.078), (0.036, 0.078), (0.033, 0.02), (0, 0.008)], 28), _T(x, y, z), None, 'cups', 'item')
-    def jug(y, z): B.add('stone', K._lathe([(0, 0), (0.05, 0), (0.075, 0.05), (0.078, 0.10), (0.05, 0.17), (0.046, 0.20), (0.052, 0.225), (0.048, 0.225), (0.041, 0.20), (0, 0.19)], 36), _T(X, y, z), None, 'jug', 'item')
+    def plates(y, z, n, R, key='ivory'): [B.add(key, K._lathe([(0, 0), (R * 0.55, 0), (R * 0.6, 0.003), (R, 0.014), (R - 0.003, 0.0165), (R * 0.58, 0.007), (0, 0.006)], 36), _T(X + r.uniform(-.002, .002), y + r.uniform(-.002, .002), z + i * 0.0062), None, 'plates', 'item') for i in range(n)]
+    def bowls(y, z, n, R, h, key='stone'): [B.add(key, K._lathe([(0, 0), (R * 0.45, 0), (R * 0.47, 0.005), (R * 0.85, h * 0.55), (R, h), (R - 0.004, h), (R * 0.8, h * 0.58), (R * 0.4, 0.012), (0, 0.011)], 36), _T(X + r.uniform(-.002, .002), y + r.uniform(-.002, .002), z + i * h * 0.36), None, 'bowls', 'item') for i in range(n)]
+    def cup(y, z, x=X, key='ivory'): B.add(key, K._lathe([(0, 0), (0.028, 0), (0.036, 0.02), (0.039, 0.078), (0.036, 0.078), (0.033, 0.02), (0, 0.008)], 28), _T(x, y, z), None, 'cups', 'item')
+    def jug(y, z): B.add('stone_dark', K._lathe([(0, 0), (0.05, 0), (0.075, 0.05), (0.078, 0.10), (0.05, 0.17), (0.046, 0.20), (0.052, 0.225), (0.048, 0.225), (0.041, 0.20), (0, 0.19)], 36), _T(X, y, z), None, 'jug', 'item')
     y1, y2 = (a + m) / 2, (m + b) / 2
-    plates(y1, SH[0], 9, 0.112); bowls(y2, SH[0], 5, 0.095, 0.075); bowls(y1, SH[1], 4, 0.080, 0.065); plates(y2, SH[1], 6, 0.100); jug(y1 + 0.02, SH[2])
-    for dy in (-0.10, 0.0, 0.10): cup(y2 + dy, SH[2], X - 0.02 + 0.03 * (dy == 0))
-    bowls(y2, SH[3], 2, 0.105, 0.09)
+    plates(y1, SH[0], 9, 0.112); bowls(y2, SH[0], 5, 0.095, 0.075, 'stone_dark'); bowls(y1, SH[1], 4, 0.080, 0.065, 'rust'); plates(y2, SH[1], 6, 0.100, 'stone_dark'); jug(y1 + 0.02, SH[2])
+    for dy in (-0.10, 0.0, 0.10): cup(y2 + dy, SH[2], X - 0.02 + 0.03 * (dy == 0), 'rust' if dy == 0 else 'ivory')
+    bowls(y2, SH[3], 2, 0.105, 0.09, 'rust')
 
 # ================================================================================================ stools, lights, objects
 def _stool(B, x, y):
@@ -492,6 +518,8 @@ def _pendant(B, O, x, y):
     O.add('opal', K._lathe(prof, 48), _T(x, y, 0), None, 'pendant glass', 'item')
     B.add('brass', K._lathe([(0, 1.966), (0.036, 1.966), (0.038, 1.972), (0.036, 1.992), (0.020, 2.004), (0.012, 2.035), (0.0065, 2.040), (0, 2.040)], 36), _T(x, y, 0), None, 'pendant cap')
     B.add('brass', K._sweep([(x, y, 2.03), (x, y, CZ - 0.015)], 0.006, 14), None, None, 'pendant rod'); B.add('brass', K._lathe([(0, CZ - 0.022), (0.042, CZ - 0.022), (0.050, CZ - 0.016), (0.050, CZ + 0.0005), (0, CZ + 0.0005)], 36), _T(x, y, 0), None, 'pendant rose')
+
+def _north_glow(B): B.box('led', -2.349, -0.749, 6.991, 7.001, W0 - 0.0012, W0, None, bevel=0.0, name='north nosing light strip')      # the same strip under the north worktop nosing, across the aisle: lights the lower island drawers from the front
 
 def _spot(B, x, y, tgt):
     """small brass ceiling spot, 0.12 overall: plate, knuckle, short can"""
@@ -556,13 +584,15 @@ def _lights(root, aims):
     for i, (loc, d) in enumerate(aims):
         o = bpy.data.objects.get(f'Kitchen v7 – beam spot {i + 1}')
         if not o: LOG['notes'].append(f'beam spot {i + 1} missing'); continue
-        o.matrix_world = Matrix.Translation(loc) @ d.to_track_quat('-Z', 'Y').to_matrix().to_4x4(); o.data.energy = SPOTS[i][2]; o.data.spot_size = math.radians(72 if i > 3 else 60); o.data.spot_blend = 0.75; o.data.shadow_soft_size = 0.03; o.data.use_temperature = True; o.data.temperature = 2700.0
+        o.matrix_world = Matrix.Translation(loc) @ d.to_track_quat('-Z', 'Y').to_matrix().to_4x4(); o.data.energy = SPOTS[i][2]; o.data.spot_size = math.radians({2: 84, 4: 124, 5: 124}.get(i, 60)); o.data.spot_blend = 1.0 if i in (2, 4, 5) else 0.75; o.data.shadow_soft_size = 0.06 if i > 3 else 0.03; o.data.use_temperature = True; o.data.temperature = 2700.0
         LOG['modified'].append(f'{o.name}: moved to the section-11 position, 2700 K')
     for i, (x, y) in enumerate(PEND):
         o = bpy.data.objects.get(f'Kitchen v7 – pendant light {i + 1}')
-        if o: o.matrix_world = Matrix.Translation((x, y, 1.85)); o.data.energy = 20.0; o.data.shadow_soft_size = 0.07; o.data.use_temperature = True; o.data.temperature = 2700.0; LOG['modified'].append(f'{o.name}: moved into the opal pendant')
+        if o: o.matrix_world = Matrix.Translation((x, y, 1.85)); o.data.energy = 20.7; o.data.shadow_soft_size = 0.07; o.data.use_temperature = True; o.data.temperature = 2700.0; LOG['modified'].append(f'{o.name}: moved into the opal pendant')
     _area(root, 'hood light', (-0.615, 7.30, 1.6585), (math.radians(-12), 0, 0), 0.70, 0.05, 5.0)
     _area(root, 'island overhang light', ((IX0 + IX1) / 2, 5.146, W0 - 0.0075), (math.radians(28), 0, 0), 0.88, 0.02, 2.4)                 # washes the olive reeds so they do not go black under the top
+    _area(root, 'island drawer light', ((IX0 + IX1) / 2, IY1 - 0.017, W0 - 0.0030), (math.radians(NTILT), 0, 0), 1.22, 0.008, NSTRIP)               # same strip on the drawer side
+    _area(root, 'north nosing light', (-1.549, 6.996, W0 - 0.0030), (math.radians(-68), 0, 0), 1.60, 0.008, AISLE)                                # across the aisle on to the island drawers
     for i, y in enumerate((4.721, 5.101)): _area(root, f'glazed bay light {i + 1}', (-3.215, y, 2.27), (0, math.radians(-8), 0), 0.03, 0.30, 0.35)
 
 # ================================================================================================ checks
@@ -629,6 +659,16 @@ def checks(fp0):
     chk('nothing_else_changed', not ch and not gone, {'changed': ch[:10], 'gone': gone[:10]})
     lt = {o.name: o.data.temperature for o in bpy.data.objects if o.type == 'LIGHT' and (o.name.startswith(PFX) or o.name.startswith('Kitchen v7'))}; chk('lights_2700K', all(v == 2700.0 for v in lt.values()), lt)
     aw = bpy.data.objects['Kitchen arch wall']; js = sorted({round((aw.matrix_world @ v.co).x, 3) for v in aw.data.vertices if 0.3 < v.co.z < 1.0 or abs(v.co.z - SPRING) < 0.01}); chk('arch_opening_2.95', A0 in js and A1 in js, [x for x in js if -3.5 < x < 0.75])
+    from mathutils.bvhtree import BVHTree
+    bm = bmesh.new(); bm.from_mesh(aw.data); bm.transform(aw.matrix_world); T = BVHTree.FromBMesh(bm); bm.free(); dep = {}
+    for n in ('E 60 1', 'W 70 1'):                                                                              # the masonry cores must stay inside the plaster arch wall
+        o = bpy.data.objects.get('v8_wallfix Z4-2 kitchen/dining stub ' + n); d = []
+        for v in (o.data.vertices if o else ()):
+            q = o.matrix_world @ v.co
+            if A0 - 0.10 < q.x < A1 + 0.10 and q.z < 2.88: c, nn, _, r = T.find_nearest(q); d.append(r if (q - c).dot(nn) < 0 else -r)
+        dep[n] = R(min(d)) if d else None
+    chk('cores_inside_arch', all(v is not None and v > 0.001 for v in dep.values()), dep)
+    sk = {n: [R(f((o.matrix_world @ v.co).x for v in o.data.vertices)) for f in (min, max)] for n in 'EW' for o in [bpy.data.objects['Kitchen arch – teak skirting ' + n]]}; chk('arch_skirting_on_flat_wall', abs(sk['E'][0] - A1 - 0.03) < 1e-3 and abs(sk['W'][1] - A0 + 0.03) < 1e-3, sk)
     sc = bpy.context.scene; dg = bpy.context.evaluated_depsgraph_get(); hits = []
     for z in (0.3, 1.0, 1.9):
         for y in (5.80, 6.25, 6.70):
@@ -643,7 +683,7 @@ def checks(fp0):
 def apply(way=None, save_log=True, strict=True):
     global CZ
     way = (way or os.environ.get('KIT_COLOUR', 'C')).upper(); assert way in COLOUR, 'only colourway C (deep olive) exists: the owner chose it'
-    LOG.clear(); LOG.update({'package': 'v9_kitchen', 'colourway': way, 'removed': [], 'missing': [], 'modified': [], 'created': [], 'notes': [], 'measurements': {}, 'asserts': {}}); PARTS.clear()
+    LOG.clear(); LOG.update({'package': 'v9_kitchen', 'colourway': way, 'removed': [], 'removed_this_run': [], 'missing': [], 'modified': [], 'created': [], 'notes': [], 'measurements': {}, 'asserts': {}}); PARTS.clear()
     sc = bpy.context.scene; h = sc.ray_cast(bpy.context.evaluated_depsgraph_get(), Vector((-1.5, 6.2, 2.2)), Vector((0, 0, 1)), distance=2.0)
     if h[0] and h[4].name == 'Ceilings': CZ = round(h[1].z, 4)
     LOG['measurements']['ceiling_z'] = CZ; fp0 = fingerprint(); remove_old(); shell()
@@ -652,9 +692,9 @@ def apply(way=None, save_log=True, strict=True):
         B = Bat(name)
         for f in fns: f(B)
         objs.extend(B.flush(root, M))
-    grp('Skirting', _skirting); grp('North run', _north); grp('Hob', _hob); grp('Hood', _hood)
+    grp('Skirting', _skirting); grp('North run', _north, _north_glow); grp('Hob', _hob); grp('Hood', _hood)
     B, D = Bat('Plaster band'), Bat('Duct (concealed)'); _band_duct(B, D); objs += B.flush(root, M) + D.flush(root, M)
-    grp('Zellige field', _tiles); grp('East bank', _bank); grp('Island', _island, _island_glow); grp('West cabinet', _west)
+    grp('Zellige field', _tiles); grp('East bank', _bank); grp('Island', _island, _island_glow, _island_north_glow); grp('West cabinet', _west)
     grp('Stools', *[lambda B, p=p: _stool(B, *p) for p in STOOLS])
     B, O = Bat('Pendants'), Bat('Pendant glass')
     for x, y in PEND: _pendant(B, O, x, y)
@@ -676,7 +716,7 @@ def apply(way=None, save_log=True, strict=True):
     bpy.context.view_layer.update(); LOG['created'] = [o.name for o in C.family(root)]; LOG['asserts'] = checks(fp0); LOG['summary'] = {k: v['ok'] for k, v in LOG['asserts'].items()}
     LOG['measurements']['parts'] = len(PARTS); LOG['measurements']['triangles'] = C.tri_count(C.family(root)); sc['v9_kitchen_applied'] = way
     if save_log: json.dump(LOG, open(LOGF, 'w'), indent=1, default=str)
-    log('colourway', way, '| created', len(LOG['created']), '| removed', len(LOG['removed']), '| parts', len(PARTS), '| tris', LOG['measurements']['triangles']); log('checks', json.dumps(LOG['summary']))
+    log('colourway', way, '| created', len(LOG['created']), '| removed', len(LOG['removed_this_run']), '| parts', len(PARTS), '| tris', LOG['measurements']['triangles']); log('checks', json.dumps(LOG['summary']))
     bad = {k: v['value'] for k, v in LOG['asserts'].items() if not v['ok']}
     if bad: log('FAILED', json.dumps(bad, default=str)[:3000])
     if strict: assert not bad, 'v9_kitchen checks failed: ' + ', '.join(bad)
@@ -685,7 +725,7 @@ def apply(way=None, save_log=True, strict=True):
 if __name__ == '__main__':
     args = [a for a in sys.argv[1:] if a != '--']; nosave = '--nosave' in args; args = [a for a in args if not a.startswith('--')]
     if len(args) > 1 and (os.path.abspath(args[0]) == os.path.abspath(args[1]) or (os.path.exists(args[1]) and os.path.samefile(args[0], args[1]))): sys.exit('refusing to overwrite the input blend')
-    bpy.ops.wm.open_mainfile(filepath=args[0]); apply(save_log=False); f1 = fingerprint(); r1 = len(LOG['removed']); L2 = apply(save_log=False); f2 = fingerprint()
-    idem = f1 == f2 and not L2['removed']; LOG['asserts']['idempotent'] = {'ok': idem, 'value': {'diff': [k for k in set(f1) | set(f2) if f1.get(k) != f2.get(k)][:20]}}; LOG['summary']['idempotent'] = idem; LOG['measurements']['removed_first_run'] = r1
+    bpy.ops.wm.open_mainfile(filepath=args[0]); apply(save_log=False); f1 = fingerprint(); r1 = len(LOG['removed_this_run']); L2 = apply(save_log=False); f2 = fingerprint()
+    idem = f1 == f2 and not L2['removed_this_run'] and len(L2['removed']) >= r1; LOG['asserts']['idempotent'] = {'ok': idem, 'value': {'diff': [k for k in set(f1) | set(f2) if f1.get(k) != f2.get(k)][:20]}}; LOG['summary']['idempotent'] = idem; LOG['measurements']['removed_first_run'] = r1
     json.dump(LOG, open(LOGF, 'w'), indent=1, default=str); print('IDEMPOTENT', idem, LOG['asserts']['idempotent']['value'], flush=True); print('SUMMARY', json.dumps(LOG['summary']), flush=True)
     if not nosave and len(args) > 1: bpy.ops.wm.save_as_mainfile(filepath=args[1], compress=True); print('SAVED', args[1])

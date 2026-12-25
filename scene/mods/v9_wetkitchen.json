@@ -168,12 +168,15 @@
   "v9_wetkitchen toe-kick return",
   "v9_wetkitchen pendant glow",
   "v9_wetkitchen plate rack LED 0",
-  "v9_wetkitchen plate rack LED 1"
+  "v9_wetkitchen plate rack LED 1",
+  "v9_wetkitchen larder toe strip",
+  "v9_wetkitchen larder toe light"
  ],
  "lights": [
-  "pendant glow: new, 24.0 W, 2700 K",
-  "plate rack LED 0: new, 1.5 W, 2700 K",
-  "plate rack LED 1: new, 1.5 W, 2700 K",
+  "pendant glow: new, 44.0 W, 2700 K",
+  "plate rack LED 0: new, 1.8 W, 2700 K",
+  "plate rack LED 1: new, 1.8 W, 2700 K",
+  "larder toe light: new, 7.0 W, 2700 K",
   "Wet Kitchen \u2013 copper bell pendant lamp: x0.35"
  ],
  "asserts": {
@@ -198,7 +201,7 @@
    "value": {
     "changed": [],
     "new": [],
-    "compared": 4516
+    "compared": 4522
    }
   },
   "nothing_moved": {
@@ -582,6 +585,7 @@
     "v8_scullery larder LED 1.90 W": 2700.0,
     "v8_scullery task strip landing": 2700.0,
     "v8_scullery task strip sink + DW": 2700.0,
+    "v9_wetkitchen larder toe light": 2700.0,
     "v9_wetkitchen pendant glow": 2700.0,
     "v9_wetkitchen plate rack LED 0": 2700.0,
     "v9_wetkitchen plate rack LED 1": 2700.0,
@@ -614,13 +618,13 @@
     "diff": [],
     "datablocks": [
      [
-      3923,
-      787,
+      3928,
+      789,
       177
      ],
      [
-      3923,
-      787,
+      3928,
+      789,
       177
      ]
     ]
@@ -632,13 +636,13 @@
     "diff": [],
     "datablocks": [
      [
-      3923,
-      787,
+      3928,
+      789,
       177
      ],
      [
-      3923,
-      787,
+      3928,
+      789,
       177
      ]
     ]

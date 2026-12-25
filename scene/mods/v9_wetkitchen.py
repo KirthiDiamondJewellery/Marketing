@@ -221,13 +221,13 @@ def repaint(M):
         if o.type == 'MESH': _paint(o, {'Antique brass': M['brass'], 'Decor brass aged': M['brass'], 'Beam spot brass patina': M['brass']})
 
 PD = 'Wet Kitchen – copper bell pendant'; DZ = 0.38              # the main kitchen's opal capsule, hung higher: glass bottom 2.10 (walkway)
-GLOW = 24.0; RACK = 1.5                                         # W, pendant glow (main kitchen 20 each) and each plate-rack strip
+GLOW = 44.0; RACK = 1.8; TOE = 7.0                                         # W, pendant glow (main kitchen 20 each) and each plate-rack strip
 LIGHTS = {PD + ' lamp': 0.35}                                   # name -> factor on the original energy
-def _light(name, kind, loc, energy, sx=0.0):
+def _light(name, kind, loc, energy, sx=0.0, tilt=0.0):
     li = bpy.data.lights.new(PFX + name, kind); li.energy = energy; li.use_temperature = True; li.temperature = 2700.0; li.color = (1, 1, 1)
     if kind == 'AREA': li.shape = 'RECTANGLE'; li.size = sx; li.size_y = 0.02
     else: li.shadow_soft_size = 0.07
-    o = bpy.data.objects.new(PFX + name, li); ob(ROOT).users_collection[0].objects.link(o); o.location = loc; o.visible_camera = False; C.adopt(ob(ROOT), o); LOG['created'].append(o.name); LOG['lights'].append(f'{name}: new, {energy} W, 2700 K')
+    o = bpy.data.objects.new(PFX + name, li); ob(ROOT).users_collection[0].objects.link(o); o.location = loc; o.rotation_euler = (math.radians(tilt), 0, 0); o.visible_camera = False; C.adopt(ob(ROOT), o); LOG['created'].append(o.name); LOG['lights'].append(f'{name}: new, {energy} W, 2700 K')
 def lights(M):
     """deep olive on both walls of a 2.5 m room needs light from all sides: the closed brass bell becomes the main kitchen's opal pendant on the
     same ceiling point, and the open plate racks get the same strip the glazed cupboards beside them already have"""
@@ -249,6 +249,11 @@ def lights(M):
         B.box('brass', a + 0.03, b - 0.03, yl - 0.009, yl + 0.009, 2.093, 2.100, None, bevel=0.0, name='channel'); B.box('led', a + 0.034, b - 0.034, yl - 0.006, yl + 0.006, 2.091, 2.093, None, bevel=0.0, name='diffuser')
         _light(f'plate rack LED {i}', 'AREA', ((a + b) / 2, yl, 2.089), RACK, b - a - 0.08)
     P = Part(SC + 'uppers.led'); m = P.o.data.materials[0]; P.take(B, 'led'); P.done(m); P = Part(SC + 'uppers.bronze', again=True); P.take(B, 'brass'); P.done(M['brass'])
+    # larder toe-kick strip, tucked up behind the door bottoms: washes the dark base fronts across the aisle, unseen from standing height
+    me = bpy.data.meshes.new(PFX + 'larder toe strip'); bm = bmesh.new(); bmesh.ops.create_cube(bm, size=1.0)
+    for v in bm.verts: v.co = Vector((v.co.x * (WX1 - WX0 - 0.20), v.co.y * 0.012, v.co.z * 0.004))
+    bm.to_mesh(me); bm.free(); me.materials.append(m); o = bpy.data.objects.new(me.name, me); ob(ROOT).users_collection[0].objects.link(o); o.location = ((WX0 + WX1) / 2, NF + 0.036, 0.0975); C.adopt(ob(ROOT), o); LOG['created'].append(o.name)
+    _light('larder toe light', 'AREA', ((WX0 + WX1) / 2, NF + 0.036, 0.080), TOE, WX1 - WX0 - 0.22, -97.0)
     for n, k in LIGHTS.items():
         o = ob(n); o['v9wk_energy'] = o.data.energy; o.data.energy *= k; LOG['lights'].append(f'{n}: x{k}')
 
